@@ -92,7 +92,7 @@ main{padding-block:24px 64px}
 .tag.app{background:color-mix(in srgb,var(--amber) 15%,var(--card));color:var(--amber)}
 .tag.good{background:color-mix(in srgb,var(--green) 14%,var(--card));color:var(--green)}
 .tag.bad{background:color-mix(in srgb,var(--red) 12%,var(--card));color:var(--red)}
-select,input[type=number],input[type=time],input[type=search],input[type=date],input[type=datetime-local],input[type=month],input[type=email],input[type=password],input[type=text],.form input:not([type]),.rowc input:not([type]){border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;min-height:44px;font-size:16px}
+select,input[type=number],input[type=time],input[type=search],input[type=date],input[type=datetime-local],input[type=month],input[type=text],.form input:not([type]),.rowc input:not([type]){border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;min-height:44px;font-size:16px}
 .bar{height:8px;background:var(--soft);border-radius:9px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--green);border-radius:9px;transition:width .4s}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
@@ -581,7 +581,6 @@ body.focus .asof{display:none!important}
 .plink{border:0;background:none;color:var(--red);font-size:13px;cursor:pointer;padding:0;text-decoration:underline}
 .appbar{padding-top:env(safe-area-inset-top)}
 body.focus #v-session>.wrap>.stop{padding-top:calc(14px + env(safe-area-inset-top))}
-.acform{display:grid;gap:12px}.acform label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--ink2,var(--ink))}.acform input{width:100%}.aclinks{display:flex;gap:16px;flex-wrap:wrap}.acmsg{background:var(--soft);border-radius:10px;padding:10px 12px;color:var(--ink)}.acnudge{display:block;color:inherit;text-decoration:none}.acnudge .i{width:26px;height:26px;flex:none;color:var(--blue)}.aclink{border:0;background:none;color:var(--blue);font-weight:600;font-size:14px;cursor:pointer;padding:6px 0}.acn{display:flex;gap:14px;align-items:center}.act{flex:1;min-width:0}.acgo{font-size:26px;color:var(--mute);line-height:1}.acnudge b{display:block;font-size:17px}.acnudge .small{display:block;margin-top:2px}
 </style>
 </head>
 <body>
@@ -1352,7 +1351,7 @@ const dayDate=d=>new Date(d*DAY+new Date().getTimezoneOffset()*60000);
 const dstr=d=>dayDate(d).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"});
 const INT=[0,1,3,7,16,35,70];
 const pct=(a,b)=>b?Math.round(a/b*100):0;
-const P={user:"M12 11.5a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4.5 20.5c.8-3.6 3.8-5.5 7.5-5.5s6.7 1.9 7.5 5.5",home:"M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z",map:"M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14",target:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 11a1 1 0 1 0 0 2 1 1 0 0 0 0-2z",clock:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2",wrench:"M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4z",chart:"M4 20V11M10 20V5M16 20v-6M21 20H3",flame:"M12 22c4 0 7-2.7 7-6.6 0-3.1-2-5.4-3.6-7-.3 1.8-1.2 3-2.4 3.6.4-3.4-1.2-6.6-4-9 0 3.3-1.6 5.3-3.2 7.1C4.6 11.4 5 13 5 15.4 5 19.3 8 22 12 22z",bolt:"M13 2 4 14h7l-1 8 9-12h-7z",check:"M5 12.5 10 17 19 7",x:"M6 6l12 12M18 6 6 18",book:"M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h7",cards:"M8 3h12v14H8zM4 7v14h12",doc:"M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5",trend:"M3 17l6-6 4 4 7-8M14 7h6v6",trophy:"M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4",truck:"M3 6h11v10H3zM14 9h4l3 3v4h-7M6.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM17.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z",star:"M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z",alert:"M12 3 2 20h20zM12 10v4M12 17.5v.5",play:"M7 4v16l13-8z",arrow:"M5 12h14M13 6l6 6-6 6",left:"M19 12H5M11 6l-6 6 6 6",info:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v6M12 7.5v.5"};
+const P={home:"M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z",map:"M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14",target:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 11a1 1 0 1 0 0 2 1 1 0 0 0 0-2z",clock:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2",wrench:"M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4z",chart:"M4 20V11M10 20V5M16 20v-6M21 20H3",flame:"M12 22c4 0 7-2.7 7-6.6 0-3.1-2-5.4-3.6-7-.3 1.8-1.2 3-2.4 3.6.4-3.4-1.2-6.6-4-9 0 3.3-1.6 5.3-3.2 7.1C4.6 11.4 5 13 5 15.4 5 19.3 8 22 12 22z",bolt:"M13 2 4 14h7l-1 8 9-12h-7z",check:"M5 12.5 10 17 19 7",x:"M6 6l12 12M18 6 6 18",book:"M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h7",cards:"M8 3h12v14H8zM4 7v14h12",doc:"M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5",trend:"M3 17l6-6 4 4 7-8M14 7h6v6",trophy:"M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4",truck:"M3 6h11v10H3zM14 9h4l3 3v4h-7M6.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM17.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z",star:"M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z",alert:"M12 3 2 20h20zM12 10v4M12 17.5v.5",play:"M7 4v16l13-8z",arrow:"M5 12h14M13 6l6 6-6 6",left:"M19 12H5M11 6l-6 6 6 6",info:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v6M12 7.5v.5"};
 const ic=(n,cls="i")=>`<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
 const ring=(p,size,w,col,inner="")=>{const r=(size-w)/2,c=2*Math.PI*r;return `<svg class="ring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle class="t" cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke-width="${w}"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-Math.min(1,Math.max(0,p)))}" transform="rotate(-90 ${size/2} ${size/2})"/>${inner}</svg>`};
 
@@ -1419,11 +1418,18 @@ function merge(r){
  for(const k in (r.learn||{})){const a=st.learn[k]||{},b=r.learn[k]||{};st.learn[k]={r:Math.max(a.r||0,b.r||0),b:Math.max(a.b||0,b.b||0),d:Math.max(a.d||0,b.d||0)}}
  if(r.set&&(r.set.su||0)>(st.set.su||0))st.set=Object.assign({np:10,goal:50},r.set);
  if(r.fp&&(r.fpu||0)>(st.fpu||0)){st.fp=r.fp;st.fpu=r.fpu}
- if(r.tv&&typeof r.tv==="object"&&(r.tvu||0)>(st.tvu||0)){st.tv=r.tv;st.tvu=r.tvu}
+ if(r.tv&&typeof r.tv==="object"){
+  // tool data: the newer copy wins, except plan ticks and own tasks, which merge item by item (newest change wins)
+  const mine=st.tv||{},theirs=r.tv,out=Object.assign({},(r.tvu||0)>(st.tvu||0)?theirs:mine),P={},U={},D={},X={};
+  [mine,theirs].forEach(o=>{for(const k in (o.plan||{}))P[k]=Math.max(P[k]||0,+o.plan[k]||1);for(const k in (o.planu||{}))U[k]=Math.max(U[k]||0,+o.planu[k]||0);for(const k in (o.planxd||{}))D[k]=Math.max(D[k]||0,+o.planxd[k]||0)});
+  [mine,theirs].forEach(o=>(Array.isArray(o.planx)?o.planx:[]).forEach(x=>{if(x&&x.id&&!D[x.id]&&!X[x.id])X[x.id]=x}));
+  out.plan={};for(const k in P)if(P[k]>(U[k]||0))out.plan[k]=P[k];out.planu=U;out.planx=Object.values(X);out.planxd=D;
+  if(JSON.stringify(out)!==JSON.stringify(mine)){st.tv=out;st.tvu=Math.max(r.tvu||0,st.tvu||0)}
+ }
 }
 async function initSync(){
  try{
-  if(typeof claude==="undefined"||!claude.use){if(typeof sbOn==="function"&&sbOn()&&sbS)sbConnect();return}
+  if(typeof claude==="undefined"||!claude.use)return;
   const [db,user]=await Promise.all([claude.use("db"),claude.use("user")]);
   if(!db||!user)return;
   const id=await user.id();if(!id)return;
@@ -1552,7 +1558,7 @@ function renderToday(){
  ${tot?`<div class="nums"><div><b>${due.length}</b><span>reviews due</span></div><div><b>${nw.length}</b><span>new questions</span></div><div><b>~${Math.max(1,Math.round(tot*.6))}</b><span>minutes</span></div></div><button class="btn wide" type="button" id="tgo">${ic("play")}Start session</button>`:`<p class="small mt8">${tomorrow} question${tomorrow===1?"":"s"} due tomorrow. Keep going with a lesson or a quick test.</p><div class="row mt"><a class="btn" href="#learn${nk?"/"+nk:""}">${ic("book")}Next lesson</a><a class="btn" href="#practise" style="background:rgb(255 255 255 / .2);color:#fff">${ic("target")}Quick test</a></div>`}</div>
  ${Object.keys(byT).length?`<div class="card"><h3 class="h3">What's due today</h3><div class="chiprow mt8">${Object.entries(byT).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<span class="chipx">${esc(T[k])} <b>${n}</b></span>`).join("")}</div></div>`:""}
  </div><div class="stack">
- ${nk?`<a class="card nextup ${MC(nk)}" href="#${st.learn[nk]&&st.learn[nk].r?"learn":"lesson"}/${nk}"><span class="nodeico">${ic("book")}</span><span><span class="eyebrow">Continue your path · ${esc(MODOF(nk))}</span><br><b style="font-size:18px">${esc(T[nk])}</b><br><span class="small">${st.learn[nk]&&st.learn[nk].r?"Lesson read. Next: pass the check.":"Start with the lesson."}</span></span></a>`:`<div class="card"><h3 class="h3">Path complete</h3><p class="small mt8">Every topic is done. Keep your daily reviews going and sit mock exams.</p></div>`}${typeof planCard==="function"?planCard():""}${typeof acctNudge==="function"?acctNudge():""}
+ ${nk?`<a class="card nextup ${MC(nk)}" href="#${st.learn[nk]&&st.learn[nk].r?"learn":"lesson"}/${nk}"><span class="nodeico">${ic("book")}</span><span><span class="eyebrow">Continue your path · ${esc(MODOF(nk))}</span><br><b style="font-size:18px">${esc(T[nk])}</b><br><span class="small">${st.learn[nk]&&st.learn[nk].r?"Lesson read. Next: pass the check.":"Start with the lesson."}</span></span></a>`:`<div class="card"><h3 class="h3">Path complete</h3><p class="small mt8">Every topic is done. Keep your daily reviews going and sit mock exams.</p></div>`}${typeof planCard==="function"?planCard():""}
  <div class="card"><div class="row" style="justify-content:space-between"><h3 class="h3">Exam readiness</h3><span class="tag ${readyOf(EXQ())>=80?"good":""}">${readyOf(EXQ())}%</span></div><div class="bar mt8"><i style="width:${readyOf(EXQ())}%;background:var(--blue)"></i></div><p class="small mt8">Rises as you recall questions at longer gaps. Aim for 80% before booking the exam.</p>${weak?`<button class="btn line wide mt" type="button" id="tweak">${ic("target")}Practise your weakest: ${esc(T[weak])}</button>`:""}</div>
  <div class="card"><h3 class="h3">Daily settings</h3><label class="small" for="goal" style="display:block;margin-top:10px">Daily XP goal</label><select id="goal" style="width:100%;margin-top:6px">${[[30,"30 XP · casual"],[50,"50 XP · regular"],[100,"100 XP · serious"],[150,"150 XP · intense"]].map(([v,l])=>`<option value="${v}"${g===v?" selected":""}>${l}</option>`).join("")}</select><label class="small" for="np" style="display:block;margin-top:12px">New questions a day</label><select id="np" style="width:100%;margin-top:6px">${[[5,"5 · light"],[10,"10 · steady"],[20,"20 · intensive"],[40,"40 · cramming"]].map(([v,l])=>`<option value="${v}"${st.set.np===v?" selected":""}>${l}</option>`).join("")}</select>
  <details class="more"><summary>${ic("info")}How XP and reviews work</summary><p class="small mt8">Each question returns at growing gaps: 1 day, 3, 7, 16, 35, then 70. If you knew it, the gap grows. A guess or a miss brings it back tomorrow. You earn 10 XP for answers you knew, 6 for guesses and 2 for misses, plus bonuses for passing topic checks and reading lessons.</p></details></div>
@@ -1819,85 +1825,12 @@ function wireReset(){
 const rb=$("#reset");if(rb)rb.addEventListener("click",e=>{const b=e.currentTarget;if(b.dataset.sure){st={v:2,q:{},hist:{},ex:[],cs:{},learn:{},set:Object.assign({},st.set,{su:Date.now()}),fp:null,fpu:0};try{localStorage.setItem(KEY,JSON.stringify(st))}catch(x){}if(dbRef&&synced)dbRef.set(JSON.parse(JSON.stringify(st))).catch(()=>{});refresh();renderProgress()}else{b.dataset.sure="1";b.textContent="Tap again to erase everything";b.classList.add("bad")}});
 }
 
-// ---------- accounts on the web version (Supabase), used when the page isn't running inside Claude ----------
-const SB={url:"",key:""}; // set by setup: project URL and publishable (anon) key
-const SBK="trtAuth";
-let sbS=null;try{sbS=JSON.parse(localStorage.getItem(SBK)||"null")}catch(e){sbS=null}
-let sbMode="in",sbMsg="",sbBusy=false,sbRecover=false,sbEm="";
-const sbOn=()=>!!(SB.url&&SB.key)&&!(typeof claude!=="undefined"&&claude.use);
-function sbSave(s){sbS=s;try{s?localStorage.setItem(SBK,JSON.stringify(s)):localStorage.removeItem(SBK)}catch(e){}}
-function sbSess(d){return {at:d.access_token,rt:d.refresh_token,exp:Date.now()+((+d.expires_in||3600)-60)*1000,email:(d.user&&d.user.email)||(sbS&&sbS.email)||"",id:(d.user&&d.user.id)||(sbS&&sbS.id)||""}}
-async function sbFetch(path,opt={}){
- const r=await fetch(SB.url.replace(/\/$/,"")+path,Object.assign({},opt,{headers:Object.assign({apikey:SB.key,"Content-Type":"application/json"},opt.headers||{})}));
- let j=null;try{j=await r.json()}catch(e){}
- if(!r.ok){const m=(j&&(j.msg||j.error_description||j.message||j.error))||("Error "+r.status);throw new Error(m)}
- return j;
-}
-async function sbToken(){
- if(!sbS)return null;
- if(Date.now()<sbS.exp)return sbS.at;
- try{const d=await sbFetch("/auth/v1/token?grant_type=refresh_token",{method:"POST",body:JSON.stringify({refresh_token:sbS.rt})});sbSave(sbSess(d));return sbS.at}
- catch(e){if(/invalid|not found|revoked|expired/i.test(e.message))sbSave(null);throw e}
-}
-async function sbUser(){const t=await sbToken();if(!t)return null;const u=await sbFetch("/auth/v1/user",{headers:{Authorization:"Bearer "+t}});sbS.email=u.email;sbS.id=u.id;sbSave(sbS);return u}
-const sbDoc={
- async get(){const t=await sbToken();const r=await sbFetch("/rest/v1/trainer_progress?select=data&user_id=eq."+encodeURIComponent(sbS.id),{headers:{Authorization:"Bearer "+t}});return r&&r[0]?{exists:true,data:()=>r[0].data,metadata:{}}:{exists:false,data:()=>null,metadata:{}}},
- async set(v){const t=await sbToken();await sbFetch("/rest/v1/trainer_progress?on_conflict=user_id",{method:"POST",headers:{Authorization:"Bearer "+t,Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({user_id:sbS.id,data:v,updated_at:new Date().toISOString()})})}
-};
-async function sbConnect(){
- if(!sbOn()||!sbS)return false;
- try{
-  setSync("Syncing…");await sbUser();dbRef=sbDoc;
-  const snap=await sbDoc.get();if(snap.exists)merge(snap.data());
-  synced=true;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
-  if(typeof toolsReload==="function")toolsReload();
-  refresh();if(!SES||!SES.live)rerender();await push();return true;
- }catch(e){dbRef=null;synced=false;setSync(sbS?"Sync paused, saved on this device":"Signed out");rerender();return false}
-}
-function sbHash(){ // links from sign-up confirmation and password reset emails
- const h=location.hash;if(!/access_token=/.test(h)&&!/error_description=/.test(h))return;
- const p=new URLSearchParams(h.slice(1));
- if(p.get("error_description"))sbMsg=p.get("error_description").replace(/\+/g," ");
- else{sbSave(sbSess({access_token:p.get("access_token"),refresh_token:p.get("refresh_token"),expires_in:p.get("expires_in")}));sbRecover=p.get("type")==="recovery";sbMsg=sbRecover?"Choose a new password.":"Email confirmed. You're signed in."}
- history.replaceState(null,"",location.pathname+location.search+"#progress");
-}
+// ---------- "Your data" card. Inside Claude, progress syncs through the Claude account; elsewhere it stays in this browser. ----------
+const inClaude=()=>typeof claude!=="undefined"&&!!claude.use;
 function acctHTML(){
- if(typeof claude!=="undefined"&&claude.use)return `<div class="card" id="acct"><h2 class="h2">Your data</h2><p class="small mt8" id="syncmsg">${esc(syncMsg)}</p><p class="small mt8">${synced?"Progress syncs to your Claude account, so phone and computer stay in step.":"Progress is saved in this browser, and syncs to your account when you open the page signed in."}</p><button class="btn ghost mt" type="button" id="reset">Reset all progress</button></div>`;
- if(!sbOn())return `<div class="card" id="acct"><h2 class="h2">Your data</h2><p class="small mt8">Progress is saved in this browser only.</p><button class="btn ghost mt" type="button" id="reset">Reset all progress</button></div>`;
- const msg=sbMsg?`<p class="small mt8 acmsg" role="status">${esc(sbMsg)}</p>`:"";
- if(sbS&&sbRecover)return `<div class="card" id="acct"><h2 class="h2">New password</h2>${msg}<form class="acform mt" id="acf" data-m="new"><label>New password<input type="password" id="acp" autocomplete="new-password" minlength="8" required></label><button class="btn wide" type="submit">Save password</button></form></div>`;
- if(sbS)return `<div class="card" id="acct"><h2 class="h2">Your account</h2><p class="small mt8">Signed in as <b>${esc(sbS.email||"you")}</b></p><p class="small mt8" id="syncmsg">${esc(syncMsg)}</p>${msg}<p class="small mt8">Progress, ticks and tool data sync to your account, so you can pick up on any device.</p><div class="row mt" style="gap:10px;flex-wrap:wrap"><button class="btn line" type="button" id="acsync">Sync now</button><button class="btn line" type="button" id="acout">Sign out</button></div><button class="btn ghost mt" type="button" id="reset">Reset all progress</button></div>`;
- const m=sbMode,ttl={in:"Sign in",up:"Create an account",fp:"Reset your password"}[m];
- return `<div class="card" id="acct"><h2 class="h2">${ttl}</h2><p class="small mt8">${m==="fp"?"We'll email you a link to set a new password.":"Sign in to keep your progress in step on your phone, tablet and computer. Without an account, progress stays in this browser."}</p>${msg}
- <form class="acform mt" id="acf" data-m="${m}"><label>Email<input type="email" id="ace" autocomplete="email" required value="${esc(sbEm||(sbS&&sbS.email)||"")}"></label>${m!=="fp"?`<label>Password<input type="password" id="acp" autocomplete="${m==="up"?"new-password":"current-password"}" minlength="${m==="up"?8:1}" required></label>`:""}
- <button class="btn wide" type="submit"${sbBusy?" disabled":""}>${m==="in"?"Sign in":m==="up"?"Create account":"Send reset link"}</button></form>
- <div class="aclinks mt">${m!=="in"?`<button class="aclink" type="button" data-am="in">I have an account</button>`:`<button class="aclink" type="button" data-am="up">Create an account</button><button class="aclink" type="button" data-am="fp">Forgot password?</button>`}</div>
- <button class="btn ghost mt" type="button" id="reset">Reset all progress</button></div>`;
+ return `<div class="card" id="acct"><h2 class="h2">Your data</h2>${inClaude()?`<p class="small mt8" id="syncmsg">${esc(syncMsg)}</p><p class="small mt8">${synced?"Progress syncs to your Claude account, so phone and computer stay in step.":"Progress is saved in this browser, and syncs to your account when you open the page signed in."}</p>`:`<p class="small mt8">Progress is saved in this browser on this device.</p>`}<button class="btn ghost mt" type="button" id="reset">Reset all progress</button></div>`;
 }
-function acctWire(){
- const box=$("#acct");if(!box)return;
- box.querySelectorAll("[data-am]").forEach(b=>b.addEventListener("click",()=>{sbMode=b.dataset.am;sbMsg="";acctRedraw()}));
- const out=$("#acout");if(out)out.addEventListener("click",async()=>{try{const t=await sbToken();if(t)await sbFetch("/auth/v1/logout",{method:"POST",headers:{Authorization:"Bearer "+t}})}catch(e){}sbSave(null);dbRef=null;synced=false;sbMode="in";sbMsg="Signed out. Progress on this device is kept.";setSync("Saved on this device");acctRedraw()});
- const sy=$("#acsync");if(sy)sy.addEventListener("click",async()=>{sy.disabled=true;sbMsg="";const ok=await sbConnect();sbMsg=ok?"Up to date.":"Couldn't reach the server. Try again shortly.";acctRedraw()});
- const f=$("#acf");if(f)f.addEventListener("submit",async e=>{
-  e.preventDefault();if(sbBusy)return;const m=f.dataset.m,em=(($("#ace")||{}).value||"").trim(),pw=($("#acp")||{}).value;sbBusy=true;sbMsg="";if(em)sbEm=em;
-  const btn=f.querySelector("button[type=submit]");if(btn){btn.disabled=true;btn.textContent="Please wait…"}
-  const back=location.origin+location.pathname;
-  try{
-   if(m==="in"){const d=await sbFetch("/auth/v1/token?grant_type=password",{method:"POST",body:JSON.stringify({email:em,password:pw})});sbSave(sbSess(d));sbMsg="Signed in.";await sbConnect()}
-   else if(m==="up"){const d=await sbFetch("/auth/v1/signup?redirect_to="+encodeURIComponent(back),{method:"POST",body:JSON.stringify({email:em,password:pw})});
-    if(d&&d.access_token){sbSave(sbSess(d));sbMsg="Account created. You're signed in.";await sbConnect()}else{sbMode="in";sbMsg="Check your email and tap the link to confirm your account, then sign in."}}
-   else if(m==="fp"){await sbFetch("/auth/v1/recover?redirect_to="+encodeURIComponent(back),{method:"POST",body:JSON.stringify({email:em})});sbMode="in";sbMsg="If that email has an account, a reset link is on its way."}
-   else if(m==="new"){const t=await sbToken();await sbFetch("/auth/v1/user",{method:"PUT",headers:{Authorization:"Bearer "+t},body:JSON.stringify({password:pw})});sbRecover=false;sbMsg="Password changed.";await sbConnect()}
-  }catch(x){sbMsg=/invalid login/i.test(x.message)?"Email or password not recognised.":/not confirmed/i.test(x.message)?"Confirm your email first: check your inbox for the link.":/already registered/i.test(x.message)?"That email already has an account. Sign in instead.":/failed to fetch|network/i.test(x.message)?"Couldn't reach the server. Check your connection.":x.message}
-  sbBusy=false;acctRedraw();
- });
-}
-function acctRedraw(){const box=$("#acct");if(!box)return;box.outerHTML=acctHTML();acctWire();wireReset()}
-function acctNudge(){
- if(!sbOn()||sbS)return "";
- return `<a class="card acnudge" href="#progress" data-acct="1"><span class="acn">${ic("user")}<span class="act"><b>Use it on any device</b><span class="small">Sign in or create a free account to sync your progress.</span></span><span class="acgo">›</span></span></a>`;
-}
+function acctWire(){}
 
 // ---------- tools hub ----------
 SRC.ctm=["HMRC: Corporation Tax rates, limits and marginal relief fraction","https://www.gov.uk/hmrc-internal-manuals/company-taxation-manual/ctm03910"];
@@ -2478,8 +2411,8 @@ TP.plan={html:()=>`<div class="pfil" id="pfil">${[["all","All"],["todo","To do"]
     return `<section class="psec"><div class="psh"><div><h3 class="h3">${esc(p.h)}</h3><p class="small">${esc(p.sub)}</p></div><span class="stat ${dn===p.i.length?"good":dn?"info":""}">${dn}/${p.i.length}</span></div><div class="bar mt8"><i style="width:${dn/p.i.length*100}%;background:var(--purple)"></i></div>
     <ul class="chk mt8">${its.map(([id,tx,dt,due,c])=>{const late=!d[id]&&due&&pDue(due)<t;return `<li><label><input type="checkbox" data-pl="${id}"${d[id]?" checked":""}><span><b>${esc(tx)}</b>${dt?`<span class="small">${esc(dt)}</span>`:""}<span class="pmeta"><span class="pcat" style="--pc:${PCAT[c]||"var(--mute)"}">${c==="Quals"?"Qualifications":c==="Profile"?"LinkedIn and CV":c==="Job"?"Job search":c==="Life"?"Life admin":c}</span>${due?`<span class="${late?"plate":""}">${late?"Overdue · ":"By "}${pmonth(due)}</span>`:""}${p.own?`<button type="button" class="plink" data-px="${id}">Remove</button>`:""}</span></span></label></li>`}).join("")}</ul></section>`}).join("")||'<p class="small">Nothing to show for this filter.</p>';runT("plan")};
   $("#pfil").addEventListener("click",e=>{const b=e.target.closest("[data-pf]");if(!b)return;pf=b.dataset.pf;document.querySelectorAll("#pfil button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.pf===pf));draw()});
-  $("#pll").addEventListener("change",e=>{const x=e.target;if(!x.dataset.pl)return;tv.plan=tv.plan||{};if(x.checked)tv.plan[x.dataset.pl]=Date.now();else delete tv.plan[x.dataset.pl];tsave();draw()});
-  $("#pll").addEventListener("click",e=>{const b=e.target.closest("[data-px]");if(!b)return;e.preventDefault();tv.planx=(tv.planx||[]).filter(x=>x.id!==b.dataset.px);if(tv.plan)delete tv.plan[b.dataset.px];tsave();draw()});
+  $("#pll").addEventListener("change",e=>{const x=e.target;if(!x.dataset.pl)return;tv.plan=tv.plan||{};tv.planu=tv.planu||{};if(x.checked){tv.plan[x.dataset.pl]=Date.now();delete tv.planu[x.dataset.pl]}else{delete tv.plan[x.dataset.pl];tv.planu[x.dataset.pl]=Date.now()}tsave();draw()});
+  $("#pll").addEventListener("click",e=>{const b=e.target.closest("[data-px]");if(!b)return;e.preventDefault();tv.planx=(tv.planx||[]).filter(x=>x.id!==b.dataset.px);tv.planxd=tv.planxd||{};tv.planxd[b.dataset.px]=Date.now();if(tv.plan)delete tv.plan[b.dataset.px];tsave();draw()});
   $("#px_add").addEventListener("click",()=>{const t=$("#px_t").value.trim();if(!t)return;tv.planx=tv.planx||[];tv.planx.push({id:"x"+uid(),t,due:$("#px_d").value||"",c:$("#px_c").value});tsave();$("#px_t").value="";draw()});
   draw()},
  run(){const all=planAll(),d=tv.plan||{},t=TODAY(),done=all.filter(x=>d[x[0]]).length,od=all.filter(x=>!d[x[0]]&&x[3]&&pDue(x[3])<t),soon=all.filter(x=>!d[x[0]]&&x[3]&&pDue(x[3])>=t).sort((a,b)=>a[3]<b[3]?-1:1).slice(0,4),days=Math.max(0,dayDiff(t,new Date(2028,1,1)));
@@ -2836,8 +2769,6 @@ addEventListener("keydown",e=>{const L=LCUR;if(!L||L.all||!document.body.classLi
 function toolsReload(){if(!st.tv||st.tv===tv)return;tv=st.tv;wk=Array.isArray(tv.wk)&&tv.wk.length===7?tv.wk:wk;wtw=Array.isArray(tv.wtw)?tv.wtw:wtw;drs=Array.isArray(tv.drs)?tv.drs:drs;vhs=Array.isArray(tv.vhs)?tv.vhs:vhs;adrRows=Array.isArray(tv.adr)?tv.adr:adrRows;buildTools();if(view()==="tools")renderTools(location.hash.slice(1).split("/")[1])}
 buildTools();
 $("#segrules").addEventListener("change",renderK);
-if(typeof sbHash==="function")sbHash();
-document.addEventListener("click",e=>{if(e.target.closest("[data-acct]"))window.__goAcct=1});
 buildFp();fpCheck(false);renderS();renderK();route();
 initSync();
 try{window.__trt={TOP,TOOLS,SC,SRC,TMC}}catch(e){}
