@@ -1234,6 +1234,29 @@ body.gm .gend{bottom:calc(env(safe-area-inset-bottom) + 14px)}
 .cfl{position:absolute;left:0;right:0;top:0;bottom:26px;pointer-events:none}.cfl .z,.cfl .od{position:absolute;left:0;right:0;height:0;border-top:1.5px solid var(--line)}.cfl .od{border-top:2px dashed var(--red)}
 .cfl .od em{position:absolute;right:6px;top:-16px;font-style:normal;font-size:10.5px;font-weight:800;color:var(--red)}
 .vatf .ptab td:last-child{text-align:right;font-weight:800}
+.qd{gap:8px}.qrow{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.qrow b{font-size:14.5px}.qrow small{display:block;color:var(--mute);font-size:12.5px}
+.qst{font-style:normal;font-size:12.5px;font-weight:800;padding:4px 8px;border-radius:99px;white-space:nowrap}
+.qst.ok{background:color-mix(in srgb,var(--green) 12%,var(--card));color:var(--green)}.qst.warn{background:#fff3d6;color:#9a5b00}.qst.bad{background:color-mix(in srgb,var(--red) 12%,var(--card));color:var(--red)}
+.qact{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tnd .tpick{display:grid;grid-template-columns:1fr 1fr;gap:6px}.tnd .tpick button{display:grid;gap:2px;text-align:left}.tnd .tpick small{font-weight:600;color:var(--mute);font-size:12px}
+.fval .vrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px}.fval .vrow small{display:block;color:var(--mute);font-size:12px}.fval .vrow b{font-size:15px}
+.goals{list-style:none;margin:0;padding:0;display:grid;gap:2px}.goals li{display:flex;gap:10px;align-items:flex-start;padding:7px 4px;font-size:14px;color:var(--mute)}
+.goals li .i{width:18px;height:18px;flex:none;margin-top:1px}.goals li.done{color:var(--ink)}.goals li.done .i{color:var(--green)}
+.goals li.now{color:var(--ink);font-weight:800;background:color-mix(in srgb,var(--blue) 8%,var(--card));border-radius:10px}.goals li.now .i{color:var(--blue)}
+.goals small{display:block;font-weight:600;color:var(--mute);font-size:12px}
+.rivs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}.riv{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.riv b{display:block;font-size:14.5px}.riv small{color:var(--mute);font-size:12.5px}.riv.gone{opacity:.55}.riv.gone b{text-decoration:line-through}
+.wq .wqq{font-weight:800;font-size:16px;margin:4px 0 2px;line-height:1.35}.wq .gopts{display:grid;gap:8px}
+.gopt.right{border-color:var(--green);background:color-mix(in srgb,var(--green) 9%,var(--card))}.gopt.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 8%,var(--card))}.gopt:disabled{cursor:default;color:var(--ink);opacity:1}
+.qstory .qsl{margin:0;padding-left:18px;display:grid;gap:4px;font-size:14.5px;line-height:1.4}
+.qbars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,56px);gap:8px;height:110px;align-items:end;margin-top:10px}
+.qbars>div{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}.qbars i{width:70%;background:var(--green);border-radius:4px 4px 0 0;display:block}.qbars i.r{background:var(--red)}
+.qbars b{font-size:11px;order:-1;margin-bottom:2px}.qbars small{font-size:11px;color:var(--mute);font-weight:700}
+.bmap .rt{fill:none;stroke:var(--blue);stroke-width:2.5;stroke-dasharray:5 6;opacity:.35;stroke-linecap:round}
+.bmap .lm .pu{fill:var(--blue);opacity:.25;stroke:none;animation:lmp 1.6s ease-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes lmp{0%{transform:scale(.7);opacity:.35}100%{transform:scale(1.8);opacity:0}}
+@media (prefers-reduced-motion:reduce){.bmap .lm .pu{animation:none}}
 
 /* v3: learn why, compliance, trading */
 .gsheet.on,.gsheet.on .gsb{animation:none}

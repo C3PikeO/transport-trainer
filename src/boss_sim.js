@@ -23,7 +23,7 @@ function bNew(df){df=df==null?1:df;const C=BDIFF[df].cash;
 const bDrv=id=>G.drv.find(d=>d.id===id),bVeh=id=>G.veh.find(v=>v.id===id);
 function bCan(d,c){const x=(d.lic.cats.find(e=>e[0]===c)||[])[1];return x!=null&&x>=bWeek()}
 const bInt=v=>G.mplan?(v.age>=12?Math.min(6,G.mplan):G.mplan):6;
-function bHire(c,rate){const d={id:G.nid++,n:c.n,full:c.full,lic:c.lic,adr:c.adr,cpch:c.cpch,cpcExp:c.cpcExp,tc:c.tc,rate,guar:45,morale:70,rush:c.rush,
+function bHire(c,rate){const d={id:G.nid++,n:c.n,full:c.full,age:c.age,adrExp:c.adrExp,lic:c.lic,adr:c.adr,cpch:c.cpch,cpcExp:c.cpcExp,tc:c.tc,rate,guar:45,morale:70,rush:c.rush,
   card:G.day,chk:c.chk.dvla?G.day:-999,seen:c.chk.dvla?(bCan({lic:c.lic},"CE")?"C+E":bCan({lic:c.lic},"C")?"C":"none"):"Not checked",hist:[],wk:{dr:0,wo:0,days:[]},lw:{dr:0,wo:0},sick:0,off:0,start:G.day,rtw:c.rtw,fat:15,hol:[],leave:0,disc:0,infr:0};
  G.drv.push(d);return d}
 function bAddVeh(t,how){const v=bNewVeh(t,how);v.id=G.nid++;const d=G.day;
@@ -138,12 +138,12 @@ function bDvsa(tr){const d=bDrv(tr.d),v=bVeh(tr.v),jobs=tr.jobs.map(id=>G.jobs.f
  v.ty.forEach((mm,i)=>{const age=27-+v.dot[i].slice(2);if(mm<1)add(3,"road",`${v.reg}: tyre ${BV[v.t].pos[i]} below 1 mm`);if(i<2&&age>10)add(3,"road",`${v.reg}: steer tyre ${BV[v.t].pos[i]} over 10 years old`)});
  if(BV[v.t].cat==="CE"&&!bCan(d,"CE"))add(3,"lic",`${d.n} has no valid C+E entitlement for an artic`);
  if(!bCan(d,"C"))add(3,"lic",`${d.n} has no valid lorry entitlement`);
- if(d.cpcExp<bWeek()&&d.cpch<35)add(2,"lic",`${d.n} has no valid Driver CPC`);
+ if(d.cpcExp<bWeek())add(2,"lic",`${d.n} has no valid Driver CPC`);
  if(d.tc<bWeek())add(3,"tacho",`${d.n}'s tachograph card has expired`);
  if(st.cont>4.5)add(2,"breaks",`${d.n}: over 4 h 30 driving today without a 45-minute break`);
  (d.hist||[]).filter(h=>G.day-h.day<=28).forEach(h=>(h.inf||[]).forEach(x=>{if(x.c||x.h)return;x.c=1;add(1.5,x.k==="daily"?"hours":"breaks",`${d.n}, ${bfds(h.day)}: ${BINF[x.k].toLowerCase()}`)}));
  G.hid.filter(h=>!h.c&&(h.d===d.id||h.v===v.id)&&G.day-h.day<=28).forEach(h=>{h.c=1;add(h.s,h.k,h.x)});
- jobs.forEach(j=>{if(j.kg>BV[v.t].pay)add(3,"wts",`${gkg(j.kg)} on a ${BV[v.t].n} with a ${gkg(BV[v.t].pay)} payload`);if(j.adr&&!d.adr)add(3,"dg",`dangerous goods with no ADR-trained driver`);if(j.sp==="intl"&&G.lic.type!=="si")add(4,"olic","hire or reward abroad without a standard international licence");if(j.sp==="wide"&&!j.notified)add(2,"spec","wide load moved without police notice")});
+ jobs.forEach(j=>{if(j.kg>BV[v.t].pay)add(3,"wts",`${gkg(j.kg)} on a ${BV[v.t].n} with a ${gkg(BV[v.t].pay)} payload`);if(j.adr&&!bAdrOk(d))add(3,"dg",d.adr?`dangerous goods with an expired ADR certificate`:`dangerous goods with no ADR-trained driver`);if(j.sp==="intl"&&G.lic.type!=="si")add(4,"olic","hire or reward abroad without a standard international licence");if(j.sp==="wide"&&!j.notified)add(2,"spec","wide load moved without police notice")});
  const SEV={1:[0,2,.25],1.5:[200,3,.25],2:[300,6,.5],3:[300,10,1],4:[1500,12,2]};let fine=0,pro=0,o=0,r=0;
  f.forEach(x=>{const S=SEV[x.s];fine+=S[0];o+=S[1];r+=S[2];if(x.s>=3)pro=1;G.miss[x.k]=(G.miss[x.k]||0)+1});
  const sys=G.did.anal;if(sys)r*=.5;

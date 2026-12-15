@@ -86,7 +86,7 @@ function bQuoteSheet(id){const j=G.jobs.find(x=>x.id===id),C=bCostOf(j),c=bCust(
   <div class="grow2"><button type="button" class="btn ghost" data-x="1">Cancel</button><button type="button" class="btn" data-ok="1">Send quote</button></div></div>`};
  draw();el.addEventListener("click",e=>{const b=e.target.closest("button,input");if(e.target===el||(b&&b.dataset.x)){el.remove();return}if(!b)return;
   if(b.dataset.p){price=Math.max(5,price+ +b.dataset.p);draw()}if(b.dataset.cc){c.chk=1;bPay(-15,`Credit check: ${c.n}`,"other");pf=c.r==="risky";bSave();draw()}if(b.dataset.pf){pf=b.checked;draw()}
-  if(b.dataset.ok){el.remove();if(j.offer&&price<=j.offer&&!pf){j.state="open";j.pay=price;bToast("Accepted.")}else{const w=bQuote(j,price,pf);bToast(w?`${j.c} accepted ${gmoney(price)}.`:`Lost. ${j.c} went with someone about ${gmoney(j.lostBy)} cheaper.`)}bSave();bRender()}});document.body.appendChild(el);setTimeout(()=>el.classList.add("on"),320)}
+  if(b.dataset.ok){el.remove();if(j.offer&&price<=j.offer&&!pf){j.state="open";j.pay=price;bToast("Accepted.")}else{const w=bQuote(j,price,pf);bToast(w?`${j.c} accepted ${gmoney(price)}.`:`Lost. ${j.c} went with ${j.lostTo||"someone"}, about ${gmoney(j.lostBy)} cheaper.`)}bSave();bRender()}});document.body.appendChild(el);setTimeout(()=>el.classList.add("on"),320)}
 function bSubSheet(id){const j=G.jobs.find(x=>x.id===id),S=bSubOffers(j);bSave();
  const el=document.createElement("div");el.className="gsheet";
  const draw=()=>{el.innerHTML=`<div class="gsb"><div class="gsh"><b>Subcontract: ${esc(j.load)}</b><small>${esc(BPL[j.from][0])} → ${esc(BPL[j.to][0])} · you charge ${gmoney(j.pay)}</small></div>

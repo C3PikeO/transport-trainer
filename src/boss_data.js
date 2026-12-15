@@ -57,7 +57,7 @@ function bCand(day){const ce=Math.random()<.65,exp=ce&&Math.random()<.2,ptsN=gpi
  const wk=bWk(day),yrs=gri(1,22),age=21+yrs+gri(0,8),n=gpick(BFN);
  return{id:0,n,full:n+" "+gpick(BSN),age,yrs,claim:ce?"C+E":"C",adr:Math.random()<.3?1:0,want:+(ce?gri(165,190)/10:gri(150,170)/10).toFixed(2),rush:Math.random()<.3?1:0,
   lic:{photo:wk+gri(60,400),cats:[["C",age>=45&&Math.random()<.3?wk+gri(2,10):wk+gri(100,400),"06/20"+String(gri(5,18)).padStart(2,"0")]].concat(ce?[["CE",exp?wk-gri(1,4):wk+gri(100,400),"02/20"+String(gri(6,20)).padStart(2,"0")]]:[]),pts},
-  cpch:gpick([35,35,35,21,28,14]),cpcExp:wk+gri(8,200),tc:wk+gri(10,200),rtw:Math.random()<.96?1:0,ref:Math.random()<.85?1:0,
+  cpch:gpick([35,35,35,21,28,14]),cpcExp:wk+gri(8,200),adrExp:wk+gri(8,240),tc:wk+gri(10,200),rtw:Math.random()<.96?1:0,ref:Math.random()<.85?1:0,
   chk:{}}}
 const BCOURSES=["Drivers' hours and tachographs","Safe loading and load security","Safe and fuel-efficient driving","First aid for drivers","Vulnerable road users","Health, fatigue and wellbeing","Customer service and the law"];
 const BINF={brk:"Over 4 h 30 driving without a 45-minute break",daily:"Over the daily driving limit",rest:"Daily rest too short"};
