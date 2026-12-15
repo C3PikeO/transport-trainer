@@ -1234,6 +1234,8 @@ body.gm .gend{bottom:calc(env(safe-area-inset-bottom) + 14px)}
 .cfl{position:absolute;left:0;right:0;top:0;bottom:26px;pointer-events:none}.cfl .z,.cfl .od{position:absolute;left:0;right:0;height:0;border-top:1.5px solid var(--line)}.cfl .od{border-top:2px dashed var(--red)}
 .cfl .od em{position:absolute;right:6px;top:-16px;font-style:normal;font-size:10.5px;font-weight:800;color:var(--red)}
 .vatf .ptab td:last-child{text-align:right;font-weight:800}
+.seg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:6px}.seg3 button{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:10px;text-align:left;cursor:pointer;display:grid;gap:3px;color:var(--ink)}
+.seg3 button b{font-size:15px}.seg3 button small{font-size:12px;color:var(--mute);line-height:1.3}.seg3 button.on{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 8%,var(--card))}
 .qd{gap:8px}.qrow{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
 .qrow b{font-size:14.5px}.qrow small{display:block;color:var(--mute);font-size:12.5px}
 .qst{font-style:normal;font-size:12.5px;font-weight:800;padding:4px 8px;border-radius:99px;white-space:nowrap}
@@ -6241,7 +6243,7 @@ function bGrow(){const spec=G.veh.length;
  <h3 class="gh">Agency drivers</h3><div class="gtask"><div><b>Drive Force Recruitment</b><small>C+E drivers at £24 an hour plus VAT, minimum 9 hours, booked for today. Check their licence like anyone else's.</small></div><button type="button" class="btn line sm" data-a="agency" ${G.phase==="plan"?"":"disabled"}>Book one</button></div>
  <h3 class="gh">Insurance</h3>${[["git","Goods in transit","£24 a week"],["pl","Public liability","£14 a week"]].map(x=>`<label class="gchk gform"><input type="checkbox" data-a="ins" data-v="${x[0]}" ${G.ins[x[0]]?"checked":""}><span><b>${x[1]}</b><small>${x[2]}</small></span></label>`).join("")}
  ${bAchList()}
- <h3 class="gh">Game</h3><p class="small muted">Difficulty: ${bDf().n}.</p><div class="bbtns"><button type="button" class="gmini" data-a="snd">${ic("bolt")}Sound: ${bSndOn()?"on":"off"}</button><button type="button" class="gmini" data-a="corestart">${ic("info")}Restart the guide</button><button type="button" class="gmini" data-a="restart">${ic("again")}Start a new firm</button></div>`}
+ <h3 class="gh">Game</h3><div class="seg3">${BDIFF.map((x,i)=>`<button type="button" class="${bDf()===x?"on":""}" data-a="diff" data-v="${i}"><b>${x.n}</b><small>${esc(x.d)}</small></button>`).join("")}</div><p class="small muted">Changing it now changes how often trouble happens, how choosy customers are and how often they go bust. Your bank balance stays as it is.</p><div class="bbtns"><button type="button" class="gmini" data-a="snd">${ic("bolt")}Sound: ${bSndOn()?"on":"off"}</button><button type="button" class="gmini" data-a="corestart">${ic("info")}Restart the guide</button><button type="button" class="gmini" data-a="restart">${ic("again")}Start a new firm</button></div>`}
 // ---------- call modal ----------
 function bCallScr(){const c=G.call,o=G.lastOut;
  return `<div class="bcall"><div class="bcb"><div class="bcr"><span class="gav">${esc(c.who[0])}</span><div><small>Incoming call · ${ghm(G.t)}</small><b>${esc(c.who)}</b></div></div><p class="bbub">${esc(c.txt)}</p>
@@ -6551,6 +6553,7 @@ const _bAct=bActPlus;bActPlus=function(a,v){
   if(G.wq.ans.length===G.wq.ids.length&&G.wq.ans.every(Boolean))G.tot.wq5=(G.tot.wq5||0)+1;bSave();bRender();return 1}
  if(a==="wqn"){G.wq.i++;G.wq.pick=null;bSave();bRender();setTimeout(()=>{const e=document.querySelector(".wq");if(e)e.scrollIntoView({block:"center"})},30);return 1}
  if(a==="wqs"){G.wq.skip=1;bSave();bRender();return 1}
+ if(a==="diff"){G.diff=+v;bToast(`Difficulty: ${BDIFF[+v].n}.`);bSave();bRender();return 1}
  if(a==="snd"){try{localStorage.setItem("tt_snd",bSndOn()?"0":"1")}catch(e){}if(bSndOn())bSfx("ach");bRender();return 1}
  return _bAct(a,v)};
 BACH.push(["sharp","Sharp TM","Score 5 out of 5 in a weekly check",()=>(G.tot.wq5||0)>=1],["contract","Contracted","Win a contract tender",()=>(G.tot.con||0)>=1]);

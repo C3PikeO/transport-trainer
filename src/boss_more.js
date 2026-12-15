@@ -204,6 +204,7 @@ const _bAct=bActPlus;bActPlus=function(a,v){
   if(G.wq.ans.length===G.wq.ids.length&&G.wq.ans.every(Boolean))G.tot.wq5=(G.tot.wq5||0)+1;bSave();bRender();return 1}
  if(a==="wqn"){G.wq.i++;G.wq.pick=null;bSave();bRender();setTimeout(()=>{const e=document.querySelector(".wq");if(e)e.scrollIntoView({block:"center"})},30);return 1}
  if(a==="wqs"){G.wq.skip=1;bSave();bRender();return 1}
+ if(a==="diff"){G.diff=+v;bToast(`Difficulty: ${BDIFF[+v].n}.`);bSave();bRender();return 1}
  if(a==="snd"){try{localStorage.setItem("tt_snd",bSndOn()?"0":"1")}catch(e){}if(bSndOn())bSfx("ach");bRender();return 1}
  return _bAct(a,v)};
 BACH.push(["sharp","Sharp TM","Score 5 out of 5 in a weekly check",()=>(G.tot.wq5||0)>=1],["contract","Contracted","Win a contract tender",()=>(G.tot.con||0)>=1]);
