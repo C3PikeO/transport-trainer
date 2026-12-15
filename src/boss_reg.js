@@ -133,3 +133,4 @@ const _bHire7=bHire;bHire=function(c,rate){const d=_bHire7(c,rate);try{bUniqName
 const _bAct7b=bActPlus;bActPlus=function(a,v){if(a==="tab"&&G&&G.phase==="run"&&G.run&&v!=="today"){G.run=0;G.apause=1}if(a==="resume"){G.run=1;G.apause=0;G.tab="today";bSave();bRender();return 1}return _bAct7b(a,v)};
 const _bHelp7=bHelp;bHelp=function(){if(G&&G.phase==="run"&&G.run){G.run=0;G.apause=1;bSave();bRender()}_bHelp7()};
 const _bTabs7=bTabs;bTabs=function(){const h=_bTabs7();if(G.phase==="run"&&!G.run&&!G.call&&!G.lastOut)return h+`<div class="pbar2">${ic("pause2")}<span><b>Day paused at ${ghm(G.t)}.</b> Nothing moves while you do your admin.</span><button type="button" class="btn sm" data-a="resume">Resume</button></div>`;return h};
+const _bSug8=bSuggest;bSuggest=function(){return _bSug8().filter(x=>!(x[2]==="pdrv"&&/has no work yet/.test(x[0])))};
