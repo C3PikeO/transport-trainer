@@ -911,6 +911,57 @@ body.vopen{overflow:hidden}
 .vcalc .ct b{white-space:nowrap}
 .vcard p{font-size:20px}
 .vhb .hbs.ow span{background:var(--card);color:var(--amber);padding:2px 8px;border-radius:7px;font-size:12.5px}
+
+.vflow .fb2.n3{grid-template-columns:1fr 1fr 1fr;gap:8px}.vflow .fb2.n3 .fbr{padding:10px 6px}.vflow .fb2.n3 .fbr b{font-size:15px}.vflow .fb2.n3 .fl{font-size:11px;letter-spacing:.03em}
+.vbnd{width:100%;max-width:380px;display:grid;gap:8px}
+.vbnd .bd{display:flex;align-items:center;gap:14px;padding:10px 14px;border-radius:14px;background:var(--soft)}
+.vbnd .bd i{width:28px;height:28px;border-radius:50%;background:var(--bc);flex:none;box-shadow:0 0 0 5px color-mix(in srgb,var(--bc) 22%,transparent)}
+.vbnd .bd b{font-size:18px;min-width:66px;color:var(--bc)}.vbnd .bd small{font-size:15px;font-weight:700}
+.bd.green{--bc:var(--green)}.bd.amber{--bc:#d98a00}.bd.red{--bc:var(--red)}.bd.grey{--bc:#8a929c}.bd.blue{--bc:#1f6feb}
+.vbnd .bd.cue{transform:translateX(-14px)}.vbnd .bd.cue.in{transform:none}
+.vsteps{width:100%;max-width:430px;display:grid;gap:14px;justify-items:center}
+.vsteps .sr{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px;align-items:end;width:100%}
+.vsteps .sp{display:grid;justify-items:center;gap:3px;text-align:center}
+.vsteps .sb{width:100%;border-radius:10px 10px 4px 4px;background:color-mix(in srgb,var(--red) calc(var(--k)*100%),#e0a400);display:grid;place-items:start center;padding-top:6px;color:#fff;font-weight:900;font-size:15px;transform-origin:bottom;transform:scaleY(0);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.vsteps .sp.in .sb{transform:none}.vsteps .sp.cue{transform:none}
+.vsteps .sp>b{font-size:14px;line-height:1.15;margin-top:4px}.vsteps .sp>small{font-size:11.5px;color:var(--mute);font-weight:700;line-height:1.25}
+.vspd{width:100%;max-width:400px;display:grid;gap:14px;justify-items:center}
+.vspd .sg2{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:10px 8px;align-items:center;width:100%}
+.vspd .sh{font-size:13px;font-weight:800;text-align:center;color:var(--mute);line-height:1.2}
+.vspd .rl{font-size:14.5px;font-weight:800;line-height:1.2}
+.vspd .sgn{display:grid;place-items:center}.vspd .sgn.cue{transform:scale(.4)}.vspd .sgn.cue.in{transform:none}
+.vspd .sgn i{font-style:normal;width:60px;height:60px;box-sizing:border-box;border-radius:50%;background:#fff;border:7px solid #d4202a;display:grid;place-items:center;font-size:23px;font-weight:900;color:#111;letter-spacing:-.03em}
+.vaxl{width:100%;max-width:400px;display:grid;gap:10px;justify-items:center}
+.vaxl .aw{width:100%;max-width:300px;margin:0 auto}.vaxl .av{position:relative;width:100%}.vaxl .av .veh{width:100%}
+.vaxl .ld{position:absolute;bottom:27%;height:30%;border-radius:4px;background:repeating-linear-gradient(90deg,#c98a3a 0 18px,#b0742a 18px 20px);box-shadow:inset 0 0 0 1.5px #8a5a1e}
+.vaxl .ld.cue{transform:translateY(-20px)}.vaxl .ld.cue.in{transform:none}
+.vaxl .ab{position:relative;height:128px;margin-top:4px}
+.vaxl .ax{position:absolute;top:0;translate:-50% 0;display:grid;justify-items:center;gap:3px;width:120px;text-align:center}
+.vaxl .ax .col{position:relative;width:38px;height:70px;border-radius:8px;background:var(--soft);overflow:hidden}
+.vaxl .ax .col i{position:absolute;left:0;right:0;bottom:0;background:var(--green);border-radius:8px 8px 0 0;transform-origin:bottom;transform:scaleY(0);transition:transform .9s cubic-bezier(.2,.8,.2,1) .1s}
+.vaxl .ax.in .col i{transform:none}.vaxl .ax.bad .col i{background:var(--red)}
+.vaxl .ax .col s{position:absolute;left:0;right:0;bottom:83.3%;border-top:2.5px dashed var(--ink)}
+.vaxl .ax b{font-size:14px}.vaxl .ax small{font-size:12.5px;font-weight:800;color:var(--green)}.vaxl .ax.bad small{color:var(--red)}
+.vbadge2{margin:0;padding:6px 14px;border-radius:999px;font-weight:800;font-size:15px;background:color-mix(in srgb,var(--green) 14%,var(--card));color:var(--green)}
+.vplt{width:100%;max-width:420px;display:grid;gap:14px;justify-items:center}
+.vplt .pr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;align-items:start}
+.vplt .pi{display:grid;justify-items:center;gap:8px;text-align:center}.vplt .pi small{font-size:13px;font-weight:700;line-height:1.3}
+.vplt .pi.cue{transform:scale(.6)}.vplt .pi.cue.in{transform:none}
+.vplt .pv{height:74px;display:grid;place-items:center}
+.vplt .op{width:84px;height:63px;box-sizing:border-box;background:#f39200;border:5px solid #111;border-radius:4px;display:grid;grid-template-rows:1fr 1fr}
+.vplt .op.t b{display:grid;place-items:center;font-size:19px;font-weight:900;color:#111;font-family:Arial,sans-serif}
+.vplt .op.t b+b{border-top:3px solid #111}
+.vplt .lqm{width:68px;height:68px}.vplt .lqm svg{display:block;width:68px;height:68px}
+.vcls{width:100%;max-width:420px;display:grid;gap:12px;justify-items:center}
+.vcls .cg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
+.vcls .cc{position:relative;display:grid;justify-items:center;gap:2px;padding:10px 4px;border-radius:14px;background:var(--soft);text-align:center}
+.vcls .cc b{font-size:24px;font-weight:900;color:var(--mc);line-height:1}.vcls .cc small{font-size:12px;font-weight:700;line-height:1.2}
+.vcls .cc.cue{transform:scale(.7)}.vcls .cc.cue.in{transform:none}
+.vcls .rg{position:absolute;inset:0;border-radius:14px;box-shadow:0 0 0 3px var(--amber);background:color-mix(in srgb,var(--amber) 10%,transparent)}
+.vcls .rg.cue{transform:scale(1.15)}.vcls .rg.cue.in{transform:none}
+.vflow .fb2.n3 .fbr{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.vli .vwarn svg path{animation:none!important;stroke-dasharray:none!important;stroke-dashoffset:0!important}
+.vtl2.rows .t{min-width:0}.vtl2.rows .t small{min-width:0;overflow-wrap:anywhere}.vtl2.rows .t b{font-size:28px}
 </style>
 </head>
 <body>
@@ -3153,7 +3204,7 @@ mgr:{w:"These are the systems DVSA uses to decide who to stop and how to deal wi
  s:[{h:"OCRS",p:["The **Operator Compliance Risk Score (OCRS)** is how DVSA decides which lorries to stop at the roadside. Every operator gets a score based on its roadside checks and annual test results over a rolling **3 years**.","**How it works:** each problem found (a defect, an hours offence, a failed test) adds points, weighted by how serious it was. The more points compared with the number of checks, the higher the risk score.","**The scores and bands:** there's a **roadworthiness** score, a **traffic** score (drivers' hours, weights and so on) and a **combined** score. Bands are **green** (low risk), **amber** (medium), **red** (high) and **grey** (not enough data to score). **Blue** is for operators in earned recognition.","**Why it matters:** DVSA's roadside cameras read number plates and link them to the operator's score. A red operator's lorries get pulled in far more often, which means delays, more chances of a prohibition and more evidence against the firm.","**For you as TM:** check your OCRS regularly through DVSA's online service, and look for patterns. Repeated tyre or lighting defects point to a weak walkaround check system."],
    q:["What does a blue OCRS band mean?","The operator is in earned recognition","Low risk","No data yet","High risk","Blue is earned recognition. Green is low risk; grey is unknown."]},
   {h:"Earned recognition",p:["**Earned recognition** is a voluntary DVSA scheme for operators who can prove they're consistently compliant.","**How it works:** members use DVSA-validated IT systems for maintenance and drivers' hours, and report against set targets (key performance indicators). If they miss a target, they report it to DVSA every **4 weeks**.","**Audits:** they're audited when they join and every **2 years** after that.","**What they get in return:** their vehicles are much less likely to be stopped at the roadside, and they show as **blue** on OCRS. It's also a strong selling point when bidding for contracts.","**In plain English:** instead of DVSA checking your lorries at the roadside, you share your compliance data with them, and they trust you more."]},
-  {h:"Penalties at the roadside",p:["DVSA examiners can issue **graduated fixed penalties** of up to **£300** for offences such as drivers' hours breaches, defects or overloading. The amount depends on how serious the offence is.","**Drivers without a satisfactory UK address**, such as foreign drivers, must pay a **deposit** at the roadside. The vehicle can be immobilised until it's paid.","**Offence rectification notice:** for some minor defects, the examiner can issue a notice giving **21 days** to fix the problem and prove it, instead of a fine.","**Prohibitions:** for serious defects or hours offences, the examiner can issue a prohibition, which stops the vehicle or driver going any further until the problem is fixed or the driver has rested.","**For you as TM:** every fixed penalty and prohibition goes on your OCRS, so even small offences add up."]},
+  {h:"Penalties at the roadside",p:["DVSA examiners can issue **graduated fixed penalties** of up to **£300** for offences such as drivers' hours breaches, defects or overloading. The amount depends on how serious the offence is.","**Drivers without a satisfactory UK address**, such as foreign drivers, must pay a **deposit** at the roadside. The vehicle can be immobilised until it's paid.","**Offence rectification notice:** for some infringements that don't affect safety, the examiner can issue a notice giving **21 days** to put things right, instead of a fine.","**Prohibitions:** for serious defects or hours offences, the examiner can issue a prohibition, which stops the vehicle or driver going any further until the problem is fixed or the driver has rested.","**For you as TM:** every fixed penalty and prohibition goes on your OCRS, so even small offences add up."]},
   {h:"Licences, margin and sites",p:["**Licence checks:** a driver can create a **DVLA check code**, which lasts **21 days** and lets you see their entitlements, points and disqualifications online. With the driver's consent, you can also use the DVLA's employer checking service.","**How often:** traffic commissioners' guidance is to check licences regularly, about every **3 months**, and more often for drivers with points.","**Margin:** the operator licence authorises a set number of vehicles. The vehicles actually listed on the licence are 'specified'. **Margin = vehicles authorised − vehicles specified**. You can add vehicles up to the authorised number; going over it needs a **variation** granted before the extra vehicles are used.","**Operating centres:** the place where vehicles are normally kept must be listed on the licence. It must have room for the vehicles and be suitable, for example with safe access to the road.","**Why margin matters:** it lets you add a hired vehicle quickly. But if you're at your authorised number, you can't just add another lorry and tell the traffic commissioner later."],
    x:{t:"Worked example",l:["Authorised for 10 vehicles, 8 specified on the licence.","Margin = 10 − 8 = 2. A 9th and 10th vehicle can be added; an 11th needs a variation first."]},
    q:["An operator is authorised for 10 vehicles and has 8 specified. What is the margin?","2","8","10","18","Margin = authorised − specified = 10 − 8 = 2."]}],
@@ -3470,9 +3521,9 @@ carr:{w:"When goods go missing, the contract decides who pays and how much. Your
 });
 
 // sentence start times (s) for the pre-rendered Kokoro narration in audio/<topic>/<scene>.mp3 (generated by tools/tts/gen.py)
-const VAUD={"lic":[[0.0,3.12,6.41,9.29,11.74],[0.0,4.42,9.22,13.3,17.78],[0.0,5.72],[0.0,1.67],[0.0,3.65],[0.0,1.67],[0.0,5.55,10.18],[0.0,2.56,6.21,10.44,17.29],[0.0,1.67],[0.0,4.21,9.22,13.9],[0.0,5.21,10.2,13.26],[0.0,3.84,8.37,11.55,14.84],[0.0,1.9,9.35,13.98,21.26]],"drv":[[0.0,4.5,6.21,8.86,11.74],[0.0,4.38,8.75,14.75],[0.0,1.67],[0.0,3.42,10.93,13.73,18.55],[0.0,1.67],[0.0,5.7,11.95,17.35],[0.0,1.67],[0.0,4.35,6.04,9.25,13.15,15.5],[0.0,3.39,7.66,14.83],[0.0,2.61,6.23,10.82,14.13],[0.0,1.9,7.24,13.81,20.17]],"hours":[[0.0,3.97,6.58,9.03],[0.0,6.57,11.82,20.49],[0.0,3.93,7.22],[0.0,1.67],[0.0,3.44,8.26],[0.0,4.78,7.94],[0.0,4.97,8.79,14.58],[0.0,1.67],[0.0,3.12,6.96],[0.0,1.9,6.06,10.82,15.31]],"breaks":[[0.0,4.27,7.11,9.61,11.53],[0.0,6.66,10.03,12.98],[0.0,4.27,7.45,9.91,13.34],[0.0,1.67],[0.0,3.69,6.96,10.35],[0.0,1.67],[0.0,3.33,7.88,13.32],[0.0,5.34,8.88,12.96],[0.0,1.67],[0.0,4.7,8.86,13.26],[0.0,1.9,8.62,14.98,19.98]],"weekly":[[0.0,3.2,5.57,7.43,9.87],[0.0,3.99,7.98],[0.0,5.7,9.03],[0.0,1.67],[0.0,6.62,9.09,11.7],[0.0,3.63,7.81,13.49],[0.0,1.67],[0.0,3.1,9.54,15.52],[0.0,5.14,11.18,17.54],[0.0,1.9,9.18,13.7,17.85]],"wt":[[0.0,4.44,6.75,8.9,10.44],[0.0,5.34,7.54],[0.0,2.56,6.34,11.59],[0.0,2.67,7.47,13.34],[0.0,1.67],[0.0,5.02,8.13,10.55],[0.0,4.08,8.47,12.45],[0.0,4.44,7.32],[0.0,1.67],[0.0,1.9,7.11,12.51,17.57]],"gb":[[0.0,3.78,7.47,10.12],[0.0,4.67,6.98,13.04],[0.0,3.82,9.2,12.66],[0.0,1.67],[0.0,5.76,10.67,13.85],[0.0,1.67],[0.0,1.9,6.06,11.14,15.2]],"tacho":[[0.0,4.35,6.68,8.69],[0.0,3.76,7.66,11.29],[0.0,2.31,6.62,11.19],[0.0,1.67],[0.0,6.55,11.16],[0.0,7.0,13.27],[0.0,1.67],[0.0,4.23,11.38],[0.0,2.97,5.23,8.35,12.02],[0.0,1.9,8.5,14.02,17.33]]};
+const VAUD={"lic":[[0.0,2.9,6.02,8.65,10.83],[0.0,4.14,8.79,12.74,16.95],[0.0,5.42],[0.0,1.84],[0.0,3.42],[0.0,1.84],[0.0,5.44,9.75],[0.0,2.39,5.81,9.61,16.18],[0.0,1.84],[0.0,3.91,8.97,13.38],[0.0,4.89,9.65,12.36],[0.0,3.52,7.79,10.74,13.9],[0.0,1.73,9.11,13.47,20.87]],"drv":[[0.0,4.27,6.06,8.48,11.19],[0.0,4.08,8.09,13.81],[0.0,1.84],[0.0,3.07,10.27,12.77,17.06],[0.0,1.84],[0.0,5.4,11.72,17.1],[0.0,1.84],[0.0,3.91,5.79,8.73,12.41,14.61],[0.0,3.18,7.43,14.6],[0.0,2.37,5.66,10.01,13.02],[0.0,1.73,7.05,13.36,19.77]],"hours":[[0.0,3.76,6.09,8.24],[0.0,6.47,11.53,20.0],[0.0,3.61,6.64],[0.0,1.84],[0.0,3.16,7.75],[0.0,4.65,7.51],[0.0,4.8,8.28,13.77],[0.0,1.84],[0.0,2.95,6.41],[0.0,1.73,5.57,9.97,13.98]],"breaks":[[0.0,4.06,6.58,8.9,10.68],[0.0,6.62,9.67,12.3],[0.0,4.18,7.13,9.31,12.41],[0.0,1.84],[0.0,3.46,6.43,9.67],[0.0,1.84],[0.0,3.05,7.32,12.7],[0.0,4.93,8.22,12.04],[0.0,1.84],[0.0,4.31,8.18,12.21],[0.0,1.73,8.37,14.49,19.27]],"weekly":[[0.0,3.03,5.17,6.92,9.18],[0.0,3.67,7.32],[0.0,5.27,8.18],[0.0,1.84],[0.0,6.72,9.01,11.46],[0.0,3.39,7.22,12.66],[0.0,1.84],[0.0,2.82,9.05,15.11],[0.0,5.12,10.99,17.35],[0.0,1.73,9.03,13.19,17.03]],"wt":[[0.0,4.06,6.23,8.22,9.93],[0.0,5.29,7.41],[0.0,2.37,5.79,10.85],[0.0,2.43,6.94,12.51],[0.0,1.84],[0.0,4.99,7.88,10.01],[0.0,3.8,7.83,11.55],[0.0,4.14,6.83],[0.0,1.84],[0.0,1.73,6.73,11.93,16.86]],"gb":[[0.0,3.39,6.77,9.22],[0.0,4.67,6.7,12.45],[0.0,3.57,8.71,11.74],[0.0,1.84],[0.0,5.78,10.5,13.36],[0.0,1.84],[0.0,1.73,5.7,10.7,14.73]],"tacho":[[0.0,4.1,6.23,8.11],[0.0,3.35,6.94,10.31],[0.0,2.16,6.06,10.42],[0.0,1.84],[0.0,6.36,10.69],[0.0,7.09,13.19],[0.0,1.84],[0.0,3.91,10.89],[0.0,2.75,4.78,7.6,11.02],[0.0,1.73,8.37,13.7,16.69]],"olic":[[0.0,4.29,6.09,8.01,10.57],[0.0,5.49,12.68,18.42],[0.0,4.63,11.4,17.37],[0.0,1.84],[0.0,3.39,6.79,16.03],[0.0,3.18,10.61,16.65],[0.0,1.84],[0.0,5.34,8.82,11.04,13.24],[0.0,1.73,7.75,14.26,20.04]],"mgr":[[0.0,5.4,7.15,9.25,11.68],[0.0,9.56,14.02,17.42,20.9],[0.0,1.84],[0.0,5.68,9.48,19.87],[0.0,4.29,10.8,18.76,27.19],[0.0,3.31,11.85,16.73],[0.0,3.59,6.0,10.95,15.78],[0.0,1.84],[0.0,1.73,8.47,16.01,21.77]],"road":[[0.0,6.83,8.84,11.06,13.19],[0.0,7.11,13.38,17.63],[0.0,1.84],[0.0,3.99,8.09],[0.0,5.04,8.88,12.32,17.21],[0.0,1.84],[0.0,2.52,6.98,15.65],[0.0,3.33,11.53],[0.0,4.01,7.24,18.35],[0.0,1.84],[0.0,1.73,7.45,13.28,21.32]],"wts":[[0.0,6.96,8.92,11.12,13.49],[0.0,5.53,9.07,14.47,17.74],[0.0,1.84],[0.0,3.65,11.91,20.77],[0.0,3.01,6.79,12.42],[0.0,3.1,7.41,12.47],[0.0,1.84],[0.0,3.16,9.31],[0.0,3.31,7.92,12.21],[0.0,1.73,9.52,13.73,19.1]],"reg":[[0.0,5.06,7.39,9.39],[0.0,5.51,12.89,18.97],[0.0,1.84],[0.0,4.08,9.73,14.07],[0.0,4.8,12.98],[0.0,5.51,7.56],[0.0,1.84],[0.0,1.73,9.22,12.87,21.39]],"dg":[[0.0,4.03,6.53,8.86,10.85],[0.0,6.19,14.79,20.4],[0.0,4.87,9.41],[0.0,1.84],[0.0,6.3,12.12,16.65],[0.0,1.84],[0.0,5.55,13.79,20.27],[0.0,4.25,10.37,17.1,23.07],[0.0,3.18,9.88,16.24],[0.0,6.77,15.43],[0.0,1.73,6.28,12.59,17.85]],"enf":[[0.0,5.34,7.69,9.44],[0.0,2.61,5.81,7.71,10.53],[0.0,2.54,11.29],[0.0,1.84],[0.0,3.67,10.33,19.93,25.65],[0.0,1.84],[0.0,4.06,7.75,12.19],[0.0,1.73,6.92,10.76,16.82]],"spec":[[0.0,4.99,7.02,8.95],[0.0,9.69,12.74,15.43,18.72],[0.0,3.2,15.0,23.47],[0.0,4.91,10.16,12.55],[0.0,1.84],[0.0,3.39,8.5],[0.0,2.35,12.55],[0.0,1.84],[0.0,1.73,7.37,16.11,21.81]],"ins":[[0.0,3.63,6.47,8.97],[0.0,3.31,7.54,14.22],[0.0,2.41,8.5],[0.0,1.84],[0.0,5.59,14.55,20.49],[0.0,2.11,4.78,10.4],[0.0,1.84],[0.0,8.73,12.7],[0.0,1.73,8.6,17.93,21.24]]};
 // audio version per topic (cache-busting)
-const VAUDV={"lic": "dd43e3c6", "drv": "d5792989", "hours": "d4aaf1d5", "breaks": "73912b76", "weekly": "69e20d4b", "wt": "75b12120", "gb": "2d39a063", "tacho": "27350664"};
+const VAUDV={"lic": "6f98ec0e", "drv": "c2a80d71", "hours": "6c6293fa", "breaks": "662fc74e", "weekly": "037c085b", "wt": "8f5a8141", "gb": "4cac554c", "tacho": "fb1f4090", "olic": "8d0d532f", "mgr": "a78bd6af", "road": "2f369e4b", "wts": "a5fe2485", "reg": "6db8b076", "dg": "2c40e439", "enf": "c206eabf", "spec": "58ad7371", "ins": "c606b9fa"};
 
 // ---------- explainer videos ----------
 // Scene: t (template), h (heading), b (narration, one sentence per beat), optional f (quiz feedback narration).
@@ -3599,7 +3650,7 @@ const VT={
  end:(v,hd)=>`<div class="vli vend">${hd}${v.items.map(t=>vc(t[1],"",`<span>${ic("check")}</span>${esc(t[0])}`)).join("")}
   ${vc(v.btn,"vbtns",`<button class="btn" data-vact="lesson">${ic("play")}Start the lesson</button><button class="btn ghost" data-vact="again">${ic("again")}Watch again</button>`)}</div>`,
  // ---- new templates ----
- stats:(v,hd)=>`<div class="vst">${hd}<div class="vtl2 n${v.tiles.length}${v.cols?" cols":v.tiles.length%2?" rows":""}">${v.tiles.map(t=>vc(t[2],"t "+(t[3]||"blue"),`${t[4]?`<span class="ti">${t[4].startsWith("tg:")?tg(t[4].slice(3)):ic(t[4])}</span>`:""}<b>${esc(t[0])}</b><small>${esc(t[1])}</small>`)).join("")}</div>${vNotes(v)}</div>`,
+ stats:(v,hd)=>`<div class="vst">${hd}<div class="vtl2 n${v.tiles.length}${v.cols?" cols":v.rowl||v.tiles.length%2?" rows":""}">${v.tiles.map(t=>vc(t[2],"t "+(t[3]||"blue"),`${t[4]?`<span class="ti">${t[4].startsWith("tg:")?tg(t[4].slice(3)):ic(t[4])}</span>`:""}<b>${esc(t[0])}</b><small>${esc(t[1])}</small>`)).join("")}</div>${vNotes(v)}</div>`,
  vs:(v,hd)=>{const card=(c,b)=>vc(c[3],"vcard"+(b?" b":""),`<h3>${esc(c[0])}</h3><p>${esc(c[1])}</p>${vc(c[4]??c[3],"vfoot",esc(c[2]),"small")}`);
   return `<div class="vvs-w">${hd}<div class="vvs">${card(v.a)}${card(v.c,1)}</div>${vNotes(v)}</div>`},
  icons:(v,hd)=>`<div class="vic">${hd}<div class="vicg">${v.tiles.map(t=>vc(t[3],"it"+(t[4]?" "+t[4]:""),`<span>${tg(t[0])}</span><b>${esc(t[1])}</b>${t[2]?`<small>${esc(t[2])}</small>`:""}`)).join("")}</div>${vNotes(v)}</div>`,
@@ -3629,14 +3680,14 @@ const VT={
   <g class="cue" data-s="2"><circle cx="276" cy="56" r="21" class="sgw"/><circle cx="276" cy="56" r="17.5" class="sgr"/><text x="276" y="60.5" class="st">${esc(v.sign)}</text></g>
   <g class="cue" data-s="3"><path d="M200 168V130" class="post"/><path d="M200 90l23 38h-46z" class="sgt"/><text x="200" y="121" class="st sm">${esc(v.sign)}</text></g>
   </svg><div class="bkey">${vc(0,"bk",`<i class="h">${esc(v.lorry)}</i>Over 3 m: height shown in the cab`)}${vc(2,"bk",`<i class="c"></i>Red circle: over this height must not pass`)}${vc(3,"bk",`<i class="t"></i>Red triangle: warning of the headroom ahead`)}</div>${vNotes(v)}</div>`,
- flow:(v,hd)=>`<div class="vflow">${hd}${vc(0,"fq",esc(v.q))}<div class="fb2">${v.br.map(b=>vc(b[2],"fbr "+(b[3]||""),`<span class="fl">${esc(b[0])}</span><b>${esc(b[1])}</b>`)).join("")}</div>${vNotes(v)}</div>`
+ flow:(v,hd)=>`<div class="vflow">${hd}${vc(0,"fq",esc(v.q))}<div class="fb2 n${v.br.length}">${v.br.map(b=>vc(b[2],"fbr "+(b[3]||""),`<span class="fl">${esc(b[0])}</span><b>${esc(b[1])}</b>`)).join("")}</div>${vNotes(v)}</div>`
 };
 function vScene(v){const hd=vc(0,"vhd",esc(v.h),"p");return VT[v.t]?VT[v.t](v,hd):""}
 
 const VS={on:false};
 const vCanSpeak=()=>"speechSynthesis" in window&&typeof SpeechSynthesisUtterance!=="undefined";
 function vPickVoice(){if(!vCanSpeak())return null;const vs=speechSynthesis.getVoices();if(!vs.length)return null;
- const sc=v=>(/en[-_]GB/i.test(v.lang)?10:/^en/i.test(v.lang)?2:0)+(/premium/i.test(v.name)?4:/enhanced|neural|natural/i.test(v.name)?3:0)+(/daniel|arthur|serena|kate|martha|oliver|google uk english/i.test(v.name)?1:0);
+ const sc=v=>(/en[-_]GB/i.test(v.lang)?10:/^en/i.test(v.lang)?2:0)+(/premium/i.test(v.name)?4:/enhanced|neural|natural/i.test(v.name)?3:0)+(/serena|kate|martha|stephanie|libby|sonia|female/i.test(v.name)?2:/google uk english/i.test(v.name)?1:0);
  return vs.slice().sort((a,b)=>sc(b)-sc(a))[0]}
 if(vCanSpeak()){try{speechSynthesis.getVoices();speechSynthesis.addEventListener("voiceschanged",()=>{VS.vo=vPickVoice()})}catch(e){}}
 const vSay=t=>t.replace(/\bTM\b/g,"transport manager");
@@ -3975,6 +4026,271 @@ tacho:{s:[
   b:["Downloading is only half the job.","Download on time.","Analyse the data for infringements.","Talk to each driver about them, and keep a record.","And fix the causes, like unrealistic schedules."]},
  {t:"end",h:"In brief",items:[["Driver card 28 days · vehicle unit 90 days · keep 12 months",1],["Lost card: apply within 7 days, drive 15 with printouts",2],["Calibrate at least every 2 years",3]],btn:4,
   b:["Quick recap.","Driver cards every 28 days, vehicle units every 90, and keep the data for 12 months.","A lost card: apply within 7 days, and drive up to 15 with printouts.","And calibrate at least every 2 years.","Now try the lesson to lock it in."]}
+]}
+});
+
+// ---------- Unit 2 explainers (Compliance and risk) ----------
+// New templates: bands, steps, speed, axle, plates, classes. Scene fields: see video.js.
+const PLT={plain:'<div class="op"></div>',tank:'<div class="op t"><b>33</b><b>1203</b></div>',
+ lq:'<div class="lqm"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 2 58 30 30 58 2 30z" fill="#fff" stroke="#111" stroke-width="2.5"/><path d="M30 2 44 16H16z" fill="#111"/><path d="M30 58 44 44H16z" fill="#111"/></svg></div>'};
+Object.assign(VT,{
+ bands:(v,hd)=>`<div class="vbnd">${hd}${v.items.map(b=>vc(b[3],"bd "+b[0],`<i></i><b>${esc(b[1])}</b><small>${esc(b[2])}</small>`)).join("")}${vNotes(v)}</div>`,
+ steps:(v,hd)=>{const n=v.steps.length;return `<div class="vsteps">${hd}<div class="sr" style="--n:${n}">${v.steps.map((s,j)=>vc(s[2],"sp",`<div class="sb" style="height:${34+j*(84/(n-1||1))}px;--k:${(j/(n-1||1)).toFixed(2)}">${j+1}</div><b>${esc(s[0])}</b><small>${esc(s[1])}</small>`)).join("")}</div>${vNotes(v)}</div>`},
+ speed:(v,hd)=>`<div class="vspd">${hd}<div class="sg2"><span></span>${v.cols.map(c=>vc(c[1],"sh",esc(c[0]),"span")).join("")}${v.rows.map(r=>`<span class="rl">${esc(r[0])}</span>${[1,2].map(k=>vc(v.cols[k-1][1],"sgn",`<i>${r[k]}</i>`,"span")).join("")}`).join("")}</div>${vNotes(v)}</div>`,
+ axle:(v,hd)=>{const W=VEH[v.veh],x=a=>(a/W*100).toFixed(1);
+  return `<div class="vaxl">${hd}<div class="aw"><div class="av">${vVeh(v.veh,3)}${v.load?vc(v.load[2],"ld","","div",` style="left:${v.load[0]}%;width:${v.load[1]}%"`):""}</div>
+  <div class="ab">${v.axles.map(a=>vc(a[4],"ax "+a[5],`<div class="col"><i style="height:${Math.min(a[2],118)/120*100}%"></i><s></s></div><b>${esc(a[1])}</b><small>${esc(a[3])}</small>`,"div",` style="left:${x(a[0])}%"`)).join("")}</div></div>
+  ${v.gross?vc(v.gross[1],"vbadge2",esc(v.gross[0]),"p"):""}${vNotes(v)}</div>`},
+ plates:(v,hd)=>`<div class="vplt">${hd}<div class="pr">${v.items.map(p=>vc(p[2],"pi",`<div class="pv">${PLT[p[0]]}</div><small>${esc(p[1])}</small>`)).join("")}</div>${vNotes(v)}</div>`,
+ classes:(v,hd)=>`<div class="vcls">${hd}<div class="cg">${v.cl.map((c,j)=>vc(v.at,"cc",`${c[1]!=null?vc(c[1],"rg","","i"):""}<b>${j+1}</b><small>${esc(c[0])}</small>`)).join("")}</div>${vNotes(v)}</div>`
+});
+Object.assign(VID,{
+olic:{s:[
+ {t:"title",h:"Operator licences",sub:"The licence to run lorries",
+  chips:[["doc","Who needs one",1],["map","The three types",2],["user","The transport manager",3],["alert","Keeping the licence",4]],
+  b:["Before a business can run lorries, it needs an operator licence.","Who needs one.","The three types.","The transport manager's role.","And how to keep the licence safe."]},
+ {t:"stats",h:"Who needs one",tiles:[["3.5 t","goods vehicles over this, for hire or reward, or for a business",1,"blue","truck"],["2.5 t","vans over this on international hire or reward work",2,"amber","truck"]],
+  notes:[["The traffic commissioner decides who runs lorries",3,"info"]],
+  b:["An operator licence, or O licence, is what lets a business run goods vehicles.","It's needed for vehicles over 3.5 tonnes, used for hire or reward, or in connection with a business.","Vans over 2.5 tonnes doing international hire or reward work need one too.","The licence lets the traffic commissioner control who runs lorries, and take the licence away from anyone unsafe."]},
+ {t:"flow",h:"The three types",q:"Whose goods, and where?",br:[["Own goods only","Restricted",1,"a"],["Others' goods, UK","Standard national",2,"a"],["Others' goods, abroad too","Standard international",3,"g"]],
+  b:["There are three types of licence, and the work decides which one you need.","A restricted licence is for carrying your own goods only, like a builders' merchant delivering its own stock.","A standard national licence adds hire or reward in the UK, plus your own goods anywhere.","A standard international licence covers hire or reward in the UK and abroad."]},
+ {t:"quiz",h:"Quick check",q:"A firm delivers its own products only, in the UK. Which licence is enough?",o:[["Standard national",0],["Restricted",1],["Standard international",0]],
+  b:["Quick check.","A firm delivers its own products only, in the UK. Which licence is enough?"],
+  f:["Restricted.","Own goods only can use a restricted licence. Paid haulage would need a standard licence."]},
+ {t:"list",h:"The transport manager",items:[["Holds the Transport Manager CPC",1,"doc"],["Continuous and effective responsibility",2,"check"],["Runs maintenance, hours and drivers",2,"wrench"]],
+  notes:[["External TM: up to 4 operators, 50 vehicles in total",3,"info"]],
+  b:["A standard licence needs a transport manager.","They must hold the Transport Manager CPC.","And they must have continuous and effective responsibility: actually managing maintenance, drivers' hours and drivers, not just lending their name.","An external transport manager can act for no more than 4 operators, with 50 vehicles in total."]},
+ {t:"stats",h:"Keeping it accurate",tiles:[["28 days","to report changes, like a new director",1,"blue","cal"],["5 years","continue the licence: pay the fee, confirm the details",2,"green","again"],["9 weeks","apply this far ahead for a new licence",3,"amber","clock"]],
+  b:["Keeping the licence means keeping it accurate.","Relevant changes, like a new director or a new transport manager, must be reported within 28 days.","Every 5 years, the licence is continued by paying a fee and confirming the details.","And for a new licence, apply at least 9 weeks before you need it."]},
+ {t:"quiz",h:"Quick check",q:"A new director joins the company. How long does the operator have to tell the traffic commissioner?",o:[["7 days",0],["3 months",0],["28 days",1]],
+  b:["Quick check.","A new director joins the company. How long does the operator have to tell the traffic commissioner?"],
+  f:["28 days.","Don't wait for the next continuation. Relevant changes are reported within 28 days."]},
+ {t:"steps",h:"When it goes wrong",steps:[["Curtail","fewer vehicles",1],["Suspend","stopped for a time",2],["Revoke","licence taken away",3],["Disqualify","operator or TM",4]],
+  b:["If an operator breaks the rules, the traffic commissioner can act against the licence.","They can curtail it, cutting the number of vehicles.","Suspend it for a time.","Revoke it altogether.","And disqualify the operator, or the transport manager."]},
+ {t:"end",h:"In brief",items:[["Over 3.5 t for hire, reward or a business: O licence",1],["Restricted · standard national · standard international",2],["Report changes within 28 days · continue every 5 years",3]],btn:4,
+  b:["Quick recap.","Lorries over 3.5 tonnes used for hire, reward or a business need an O licence.","Restricted for your own goods, standard national for the UK, and standard international for abroad.","Report changes within 28 days, and continue the licence every 5 years.","Now try the lesson to lock it in."]}
+]},
+mgr:{s:[
+ {t:"title",h:"DVSA and your risk score",sub:"How DVSA decides who to stop",
+  chips:[["target","OCRS risk scores",1],["star","Earned recognition",2],["alert","Roadside penalties",3],["idc","Licence checks and margin",4]],
+  b:["DVSA can't stop every lorry, so it targets the riskiest operators.","Risk scores.","Earned recognition.","Penalties at the roadside.","And licence checks and margin."]},
+ {t:"bands",h:"OCRS bands",items:[["green","Green","Low risk",1],["amber","Amber","Medium risk",1],["red","Red","High risk",1],["grey","Grey","Not enough data",2],["blue","Blue","Earned recognition",3]],
+  warn:["Red: your lorries get stopped far more often",4],
+  b:["Every operator gets an Operator Compliance Risk Score, or OCRS, based on its roadside checks and annual tests over a rolling 3 years.","The bands are green for low risk, amber for medium, and red for high.","Grey means there isn't enough data to give a score.","And blue is for operators in earned recognition.","Roadside cameras read number plates, so a red operator's lorries get pulled in far more often."]},
+ {t:"quiz",h:"Quick check",q:"What does a blue OCRS band mean?",o:[["The operator is in earned recognition",1],["Low risk",0],["Not enough data",0]],
+  b:["Quick check.","What does a blue OCRS band mean?"],
+  f:["Earned recognition.","Green means low risk, and grey means there isn't enough data."]},
+ {t:"vs",h:"Earned recognition",a:["Normally","Roadside checks","DVSA stops and inspects your lorries",1],c:["Earned recognition","You share data","validated systems, targets, audits every 2 years",2],
+  notes:[["Fewer roadside stops, and blue on OCRS",3,"ok"]],
+  b:["Earned recognition is a voluntary scheme for operators who are consistently compliant.","Normally, DVSA checks your lorries at the roadside.","In earned recognition, you share your maintenance and drivers' hours data through validated systems, report against set targets, and get audited every 2 years.","In return, your lorries are far less likely to be stopped, and you show blue on OCRS."]},
+ {t:"stats",h:"Roadside penalties",tiles:[["£300","maximum graduated fixed penalty",1,"red","alert"],["Deposit","paid on the spot with no satisfactory UK address",2,"amber","idc"],["21 days","to put it right under an offence rectification notice",3,"blue","clock"]],
+  warn:["Every penalty and prohibition counts on OCRS",4],
+  b:["At the roadside, DVSA examiners have several options.","Graduated fixed penalties go up to £300, depending on how serious the offence is.","Drivers without a satisfactory UK address pay a deposit on the spot, and the vehicle can be immobilised until it's paid.","For some problems that don't affect safety, an offence rectification notice gives 21 days to put things right instead of a fine.","Every penalty and prohibition goes on your OCRS, so small offences add up."]},
+ {t:"stats",h:"Checking licences",rowl:1,tiles:[["21 days","how long a DVLA check code lasts",1,"blue","idc"],["3 months","check every driver's licence about this often",2,"green","cal"]],
+  notes:[["More often for drivers with points",3,"info"]],
+  b:["Drivers' licences need checking regularly.","A driver can create a DVLA check code, which lasts 21 days, so you can see their entitlements and points online.","Traffic commissioners expect licences to be checked about every 3 months.","And more often for drivers with points."]},
+ {t:"calc",h:"Margin",rows:[[["10",1,"a","authorised"],["−",2,"op"],["8",2,"b","specified"],["=",3,"op"],["2",3,"res","margin"]]],
+  warn:["Over the authorised number? Variation first",4],
+  b:["The licence authorises a set number of vehicles.","Say it's authorised for 10.","8 vehicles are actually listed on the licence. Those are specified.","10 minus 8 gives a margin of 2, so 2 more vehicles can be added.","But going over the authorised number needs a variation, granted before the extra vehicle is used."]},
+ {t:"quiz",h:"Quick check",q:"An operator is authorised for 12 vehicles and has 12 specified. Can they add a hired lorry today and tell the traffic commissioner later?",o:[["Yes, within 28 days",0],["No, they need a variation first",1]],
+  b:["Quick check.","An operator is authorised for 12 vehicles, and has 12 specified. Can they add a hired lorry today, and tell the traffic commissioner later?"],
+  f:["No.","There's no margin left, so a variation must be granted before the extra lorry is used."]},
+ {t:"end",h:"In brief",items:[["OCRS: green, amber, red · grey no data · blue earned recognition",1],["Fixed penalties up to £300 · ORN: 21 days to fix",2],["Margin = authorised − specified",3]],btn:4,
+  b:["Quick recap.","OCRS bands are green, amber and red, with grey for no data and blue for earned recognition.","Roadside fixed penalties go up to £300, and an offence rectification notice gives 21 days.","Margin is authorised minus specified, and going over needs a variation first.","Now try the lesson to lock it in."]}
+]},
+road:{s:[
+ {t:"title",h:"Roadworthiness",sub:"Keeping every vehicle safe",
+  chips:[["check","Walkaround checks",1],["wrench","Safety inspections",2],["truck","Wheels and tyres",3],["user","Who's responsible",4]],
+  b:["Most maintenance investigations start with roadworthiness, and the paperwork matters as much as the vehicle.","Walkaround checks.","Safety inspections.","Wheels and tyres.","And who's responsible."]},
+ {t:"list",h:"The walkaround check",items:[["At least once every 24 hours in service",0,"clock"],["Lights, tyres, wheel nuts, brakes, mirrors",1,"check"],["Coupling, load and warning lamps",1,"check"],["Defects reported in writing",2,"doc"],["Nil report when nothing's found",3,"doc"]],
+  b:["Drivers must check the vehicle at least once in every 24 hours it's in service, before it goes on the road.","They check the lights, tyres, wheel nuts, brakes and mirrors, plus the coupling, the load and the warning lamps.","Any defect is reported in writing, on paper or an app.","And when nothing is found, a nil defect report proves the check was done."]},
+ {t:"quiz",h:"Quick check",q:"A driver finds a cracked brake hose, but the load is urgent. What happens?",o:[["Drive carefully, fix it tonight",0],["It's fixed before the lorry goes out",1],["Report it at the next inspection",0]],
+  b:["Quick check.","A driver finds a cracked brake hose, but the load is urgent. What happens?"],
+  f:["It's fixed first.","A dangerous defect must be repaired before the vehicle is used, however urgent the load."]},
+ {t:"vs",h:"Two different checks",a:["Walkaround check","Every day","by the driver: what they can see",1],c:["Safety inspection","Every 4–13 weeks","by a technician: brakes, steering, suspension underneath",2],
+  b:["A safety inspection is very different from the walkaround check.","The walkaround is the driver's daily check of what they can see.","A safety inspection is a full check by a trained technician, every 4 to 13 weeks, including the brakes, steering and suspension underneath."]},
+ {t:"hbars",h:"Inspection intervals",max:13,rows:[["Newer, light work",[[13,"var(--green)","up to 13 weeks"]],"",1],["Hard work, heavy loads",[[8.5,"var(--amber)","shorter"]],"",2],["12 years or older",[[6,"var(--red)","6 weeks or less"]],"",3]],
+  notes:[["Plan 6 months ahead · keep records 15 months",4,"info"]],
+  b:["The interval depends on the vehicle's age, how hard it works, and what it carries.","A newer vehicle on light work could go up to 13 weeks.","A vehicle that works hard needs a shorter interval.","And any vehicle or trailer aged 12 years or more should be on 6 weeks or less.","Plan inspections about 6 months ahead, and keep the records and defect reports for at least 15 months."]},
+ {t:"quiz",h:"Quick check",q:"A trailer is 13 years old. What's the longest safety inspection interval to plan?",o:[["6 weeks",1],["8 weeks",0],["13 weeks",0]],
+  b:["Quick check.","A trailer is 13 years old. What's the longest safety inspection interval to plan?"],
+  f:["6 weeks.","Vehicles or trailers aged 12 years or more go on 6-week inspections, or less."]},
+ {t:"list",h:"Brakes",items:[["Brake performance assessment at every inspection",1,"check"],["Laden roller brake test: best practice",2,"truck"]],
+  warn:["A road test alone isn't enough",3],
+  b:["Brakes get special attention.","Every safety inspection should include a brake performance assessment.","The best practice is a laden roller brake test: the vehicle is loaded and tested on a rolling road, so the braking is actually measured.","A road test alone isn't enough."]},
+ {t:"stats",h:"Wheels and tyres",rowl:1,tiles:[["10 years","oldest tyre allowed on a front steered axle",1,"red","alert"],["40–80 km","re-torque wheel nuts after this, or 30 minutes standing",2,"amber","wrench"]],
+  b:["Wheels and tyres can cause serious crashes.","Tyres over 10 years old aren't allowed on the front steered axles, because rubber breaks down with age, even when the tread looks fine.","After any wheel work, the wheel nuts are re-torqued after 40 to 80 kilometres, or 30 minutes of standing, because they can settle and come loose."]},
+ {t:"vs",h:"Who's responsible",a:["Contracted garage","Does the work","inspections and repairs",1],c:["Transport manager","Keeps the duty","checks the records and the garage",2],
+  warn:["You can contract out the work, not the responsibility",3],
+  b:["Many operators use an outside garage for maintenance.","The garage does the inspections and repairs.","But the transport manager keeps legal responsibility for roadworthiness: checking inspections happen on time, reading the records, and making sure defects are properly fixed.","You can contract out the work, but not the responsibility."]},
+ {t:"quiz",h:"Quick check",q:"A contracted garage misses a worn brake disc, and DVSA issues a prohibition. Who must answer to the traffic commissioner?",o:[["Only the garage",0],["Only the driver",0],["The operator and transport manager",1]],
+  b:["Quick check.","A contracted garage misses a worn brake disc, and DVSA issues a prohibition. Who must answer to the traffic commissioner?"],
+  f:["The operator and transport manager.","Contracting out maintenance doesn't hand over the responsibility. They'll be asked what checks they made on the garage's work."]},
+ {t:"end",h:"In brief",items:[["Walkaround every 24 h · defects in writing",1],["Inspections every 4–13 weeks · 6 weeks at 12+ years",2],["No tyres over 10 years on front steered axles",3]],btn:4,
+  b:["Quick recap.","A walkaround check at least every 24 hours, with defects reported in writing.","Safety inspections every 4 to 13 weeks, and 6 weeks or less at 12 years old.","No tyres over 10 years old on the front steered axles. And you keep the responsibility, even when a garage does the work.","Now try the lesson to lock it in."]}
+]},
+wts:{s:[
+ {t:"title",h:"Weights and sizes",sub:"Every axle counts",
+  chips:[["truck","Maximum weights",1],["map","Maximum sizes",2],["chart","Payload and axle weights",3],["cal","The annual test",4]],
+  b:["Overloading is dangerous, easy to do by accident, and each overloaded axle is a separate offence.","Maximum weights.","Maximum sizes.","Payload and axle weights.","And the annual test."]},
+ {t:"weigh",h:"Maximum gross weights",plate:["Gross weight","vehicle + load",0],
+  rows:[["r18","2-axle rigid","18 t","c1",1],["r26","3-axle rigid","26 t","c",2],["artic","5-axle artic","40 t","ce",3],["artic","6-axle artic","44 t","ce2",4]],
+  b:["Each type of lorry has a maximum gross weight: the most it can weigh with its load.","A 2-axle rigid can weigh up to 18 tonnes.","A 3-axle rigid, up to 26 tonnes with road-friendly suspension.","A 5-axle artic, up to 40 tonnes.","And a 6-axle artic or drawbar combination, up to 44 tonnes, if it meets the conditions."]},
+ {t:"quiz",h:"Quick check",q:"What's the most a 5-axle artic can weigh?",o:[["40,000 kg",1],["44,000 kg",0],["38,000 kg",0]],
+  b:["Quick check.","What's the most a 5-axle artic can weigh?"],
+  f:["40 tonnes.","44 tonnes needs 6 axles, and conditions such as road-friendly suspension."]},
+ {t:"stats",h:"Maximum sizes",tiles:[["12 m","rigid lorry length",1,"blue"],["16.5 m","artic length",1,"blue"],["18.75 m","drawbar length",1,"blue"],["2.55 m","width, or 2.6 m for fridges",2,"amber"]],
+  notes:[["No legal height limit, but bridges decide the route",3,"info"]],
+  b:["Sizes are checked at the roadside, just like weights.","A rigid can be up to 12 metres long, an artic 16.5, and a drawbar combination 18.75.","The maximum width is 2.55 metres, or 2.6 for refrigerated bodies, to allow for thicker insulated walls.","There's no legal height limit in the UK, but bridges and cables decide where a tall lorry can go."]},
+ {t:"calc",h:"Payload",rows:[[["26,000",1,"a","kg plated weight"],["−",2,"op"],["9,500",2,"b","kg ready to go"]],[["=",3,"op sm"],["16,500 kg",3,"res sm","payload"]]],
+  b:["Payload is how much the vehicle can carry.","Take a rigid plated at 26,000 kilograms.","Ready to go, with driver, fuel and equipment, it weighs 9,500.","So the payload is 16,500 kilograms. Load more, and it's overweight."]},
+ {t:"axle",h:"Axle weights",veh:"r18",load:[44,29,2],axles:[[16,"Rear axle",60,"Within its limit",1,"ok"],[78,"Front axle",112,"Over its limit",2,"bad"]],gross:["Gross weight: within 18 t",1],
+  warn:["Each overloaded axle is a separate offence",3],
+  b:["Each axle has its own weight limit too.","This lorry is under its gross weight, and the rear axle is fine.","But the whole part-load sits at the front, so the front axle is over its limit.","That's an offence, even though the gross weight is legal."]},
+ {t:"quiz",h:"Quick check",q:"A lorry is within its gross weight, but one axle is overloaded. Is it legal?",o:[["Yes, gross weight is what counts",0],["No, it's an offence",1]],
+  b:["Quick check.","A lorry is within its gross weight, but one axle is overloaded. Is it legal?"],
+  f:["No.","Each overloaded axle, the gross weight and the train weight are separate offences, and both the company and the driver can be prosecuted."]},
+ {t:"list",h:"Load security",items:[["The operator",1,"truck"],["The driver",1,"user"],["The consignor sending the goods",1,"doc"]],
+  warn:["An insecure load can get a prohibition",2],
+  b:["Keeping the load secure is a shared duty.","The operator, the driver, and the consignor, the person sending the goods, are all responsible.","A load that shifts can kill, and an insecure load can get the vehicle prohibited."]},
+ {t:"stats",h:"The annual test",tiles:[["12 months","a lorry's first test, after first registration",1,"blue","cal"],["1 year","a trailer's first test, after first sold",2,"purple","cal"]],
+  notes:[["Checked against the plating certificate",3,"info"]],
+  b:["Every lorry and trailer must pass an annual test.","A lorry's first test is due 12 months after it was first registered.","A trailer's is due one year after it was first sold or supplied.","The vehicle is checked against its plating certificate, which shows its legal weights."]},
+ {t:"end",h:"In brief",items:[["18 t (2 axles) · 26 t (3) · 40 t (5-axle artic) · 44 t (6)",1],["Payload = plated weight − ready-to-go weight",2],["Every overloaded axle is a separate offence",3]],btn:4,
+  b:["Quick recap.","18 tonnes for 2 axles, 26 for 3, 40 for a 5-axle artic, and 44 with 6 axles.","Payload is the plated weight minus the vehicle ready to go.","And every overloaded axle is a separate offence, even within the gross weight.","Now try the lesson to lock it in."]}
+]},
+reg:{s:[
+ {t:"title",h:"Speed and accidents",sub:"Limits, limiters and what to do after a crash",
+  chips:[["chart","Lorry speed limits",1],["clock","Speed limiters",2],["alert","After an accident",3]],
+  b:["Speed and accident rules come up in the exam, and in every driver briefing.","Speed limits for lorries.","Speed limiters.","And what to do after an accident."]},
+ {t:"speed",h:"Lorries over 7.5 tonnes",cols:[["England and Wales",1],["Scotland",2]],rows:[["Single carriageway",50,40],["Dual carriageway",60,50],["Motorway",60,60]],
+  notes:[["Built-up areas: 30 mph, or 20 on most in Wales",3,"info"]],
+  b:["Lorries over 7.5 tonnes have their own speed limits, lower than cars.","In England and Wales, it's 50 on single carriageways, 60 on dual carriageways, and 60 on motorways.","Scotland is lower: 40 on single carriageways, 50 on duals, and 60 on motorways.","In built-up areas, it's 30 unless signs say otherwise, and in Wales most of those roads are now 20."]},
+ {t:"quiz",h:"Quick check",q:"What's the speed limit for an artic on a single carriageway in Scotland?",o:[["40 mph",1],["50 mph",0],["60 mph",0]],
+  b:["Quick check.","What's the speed limit for an artic on a single carriageway in Scotland?"],
+  f:["40 miles an hour.","In Scotland, lorries are limited to 40 on single carriageways, and 50 on dual carriageways."]},
+ {t:"stats",h:"Speed limiters",tiles:[["56 mph","the most a limiter can be set at, about 90 km/h",1,"red","clock"]],
+  notes:[["So a lorry can't reach the 60 mph motorway limit",2,"info"]],warn:["Tampering is a serious offence",3],
+  b:["Lorries over 3.5 tonnes must have a speed limiter.","It's set at no more than 56 miles an hour, which is about 90 kilometres an hour.","So even on a motorway, the lorry can't reach the 60 limit.","Tampering with a limiter is a serious offence, and can get the vehicle prohibited."]},
+ {t:"list",h:"After an accident",items:[["Stop",0,"alert"],["Give name, address, owner and registration",1,"user"],["Injury? Show the insurance certificate",2,"doc"]],
+  b:["After an accident involving injury or damage, the driver must stop.","They must give their name and address, the vehicle owner's details, and the registration number, to anyone with good reason to ask.","If someone's injured, they must also show their insurance certificate, or produce it to the police within 7 days."]},
+ {t:"day",h:"If details weren't exchanged",from:0,to:24,ticks:[[0,"Accident"],[12,"12 h"],[24,"24 h"]],
+  segs:[[0,24,"work","As soon as possible",1]],marks:[[24,"Latest: 24 hours",2]],nolegend:1,
+  b:["If details weren't exchanged at the scene, the accident must be reported to the police.","As soon as possible,","and in any case within 24 hours."]},
+ {t:"quiz",h:"Quick check",q:"After a minor bump, no one is hurt and details are swapped at the scene. Who must still be told?",o:[["The police, within 24 hours",0],["The insurer",1],["Nobody",0]],
+  b:["Quick check.","After a minor bump, no one is hurt, and details are swapped at the scene. Who must still be told?"],
+  f:["The insurer.","The police only need a report if details weren't exchanged. But tell the insurer about every accident, even with no claim, or the policy could be invalid."]},
+ {t:"end",h:"In brief",items:[["England and Wales: 50 · 60 · 60 — Scotland: 40 · 50 · 60",1],["Speed limiter: 56 mph",2],["No details swapped? Police within 24 h · always tell the insurer",3]],btn:4,
+  b:["Quick recap.","Single, dual and motorway: 50, 60 and 60 in England and Wales, and 40, 50 and 60 in Scotland.","Speed limiters are set at 56 miles an hour.","After an accident, stop and swap details. If you couldn't, report it to the police within 24 hours, and always tell the insurer.","Now try the lesson to lock it in."]}
+]},
+dg:{s:[
+ {t:"title",h:"Dangerous goods",sub:"Fuel, gas, paint and batteries: more common than you think",
+  chips:[["alert","Classes and UN numbers",1],["chart","Small loads",2],["truck","Marking the vehicle",3],["doc","Documents, kit and people",4]],
+  b:["Dangerous goods turn up in more loads than people expect.","Classes and UN numbers.","The small load exemption.","Marking the vehicle.","And the documents, equipment and people."]},
+ {t:"classes",h:"The 9 classes",at:1,cl:[["Explosives"],["Gases",2],["Flammable liquids",2],["Flammable solids"],["Oxidisers"],["Toxic and infectious"],["Radioactive"],["Corrosive"],["Miscellaneous"]],
+  notes:[["UN 1203 = petrol, the same number worldwide",3,"info"]],
+  b:["ADR is the agreement on carrying dangerous goods by road, and the UK still follows it.","Dangerous goods fall into 9 classes, from explosives in class 1, to miscellaneous goods, like lithium batteries, in class 9.","You'll often see class 3, flammable liquids like fuel and paint, and class 2, gases.","Each substance also has a 4-digit UN number, the same worldwide. UN 1203, for example, is petrol."]},
+ {t:"stats",h:"Packing groups",cols:1,tiles:[["I","high danger",1,"red"],["II","medium danger",1,"amber"],["III","low danger",1,"green"]],
+  warn:["The lower the number, the more dangerous",2],
+  b:["Each substance also has a packing group, showing how dangerous it is.","Packing group one is high danger, two is medium, and three is low.","So the lower the number, the more dangerous the substance."]},
+ {t:"quiz",h:"Quick check",q:"Which packing group is the most dangerous?",o:[["Packing group III",0],["Packing group II",0],["Packing group I",1]],
+  b:["Quick check.","Which packing group is the most dangerous?"],
+  f:["Packing group one.","One is high danger, two is medium, and three is low."]},
+ {t:"calc",h:"Small load points",rows:[[["200 L",1,"a","category 2"],["× 3",1,"op"],["=",1,"op"],["600",1,"b","points"]],[["300 L",2,"a","category 3"],["× 1",2,"op"],["=",2,"op"],["300",2,"b","points"]],[["Total",3,"op sm"],["900",3,"res sm","1,000 or less: exempt"]]],
+  notes:[["Category 1 × 50 · 2 × 3 · 3 × 1 · category 0: no exemption",0,"info"]],
+  b:["Small loads are exempt from most ADR rules. To check a mixed load, you multiply, then add.","200 litres of a category 2 substance, times 3, is 600 points.","300 litres of category 3, times 1, is 300.","The total is 900. That's 1,000 or less, so the small load exemption applies."]},
+ {t:"quiz",h:"Quick check",q:"A van carries 10 kg of a category 1 substance and 200 litres of category 2. Does the small load exemption apply?",o:[["Yes, both amounts are small",0],["No: 500 + 600 = 1,100",1]],
+  b:["Quick check.","A van carries 10 kilograms of a category 1 substance, and 200 litres of category 2. Does the small load exemption apply?"],
+  f:["No.","10 times 50 is 500, and 200 times 3 is 600. That's 1,100, which is over 1,000."]},
+ {t:"plates",h:"Marking the vehicle",items:[["plain","Orange plates, front and rear",0],["tank","Tankers: hazard number over UN number",1],["lq","Limited quantities",2]],
+  warn:["Nothing dangerous on board? Cover or remove the plates",3],
+  b:["Above the small load threshold, vehicles show plain orange plates at the front and rear.","Tankers show numbers: a hazard identification number on top, and the UN number below. 1203 is petrol.","Small inner packages, like aerosols, can go as limited quantities, marked with this diamond.","And when there's nothing dangerous on board, the plates are covered or removed."]},
+ {t:"stats",h:"Fire extinguishers",tiles:[["4 kg","up to 3.5 t: two 2 kg extinguishers",1,"blue","alert"],["8 kg","3.5 to 7.5 t, including at least one 6 kg",2,"amber","alert"],["12 kg","over 7.5 t, including at least one 6 kg",3,"red","alert"]],
+  notes:[["Small load: just one 2 kg",4,"info"]],
+  b:["Above the threshold, extinguishers depend on the vehicle's size.","Up to 3.5 tonnes: two 2-kilogram extinguishers, 4 kilograms in total.","3.5 to 7.5 tonnes: 8 kilograms in total, including at least one 6.","Over 7.5 tonnes: 12 kilograms in total, including at least one 6.","A small load needs just one 2-kilogram extinguisher."]},
+ {t:"list",h:"Documents and kit",items:[["Transport document: UN number, name, class, packing group",1,"doc"],["Instructions in writing, within reach in the cab",2,"book"],["Wheel chock, warning signs, safety kit for each crew member",3,"check"]],
+  b:["The load travels with paperwork and equipment.","A transport document shows the UN number, the shipping name, the class, the packing group and the quantity.","Instructions in writing tell the driver what to do in an emergency, in a language they can read.","And the vehicle carries a wheel chock, two warning signs, and safety kit for each crew member, like a high-vis vest, a torch, gloves and eye protection."]},
+ {t:"stats",h:"People",tiles:[["5 years","ADR driver training certificate",0,"blue","idc"],["DGSA","safety adviser, writes an annual report",1,"purple","user"]],
+  notes:[["Small loads: general awareness training instead",2,"info"]],
+  b:["Drivers carrying loads above the threshold need an ADR training certificate, valid for 5 years.","Businesses that regularly move or handle dangerous goods must appoint a dangerous goods safety adviser, who writes an annual report.","Under the small load exemption, drivers need general awareness training instead."]},
+ {t:"end",h:"In brief",items:[["9 classes · packing group I is the most dangerous",1],["Small loads: cat 1 × 50, 2 × 3, 3 × 1 · 1,000 or less",2],["Orange plates above the threshold · cover when empty",3]],btn:4,
+  b:["Quick recap.","There are 9 classes, and packing group one is the most dangerous.","For mixed small loads, multiply by 50, 3 or 1, and add: 1,000 or less is exempt.","Orange plates above the threshold, covered when there's nothing dangerous on board.","Now try the lesson to lock it in."]}
+]},
+enf:{s:[
+ {t:"title",h:"Enforcement",sub:"When it goes wrong, and how to stop it",
+  chips:[["check","Operator duties",1],["heart","Pay schemes",2],["alert","The consequences",3]],
+  b:["This is what happens when things go wrong, and what operators must do to stop it.","The operator's duties.","Pay schemes.","And the consequences."]},
+ {t:"list",h:"Operator duties",items:[["Plan work so drivers can keep to the rules",1,"cal"],["Train drivers",2,"book"],["Check records regularly",3,"chart"]],
+  warn:["Impossible schedule? The operator is liable too",4],
+  b:["Operators have three duties.","Plan work so drivers can keep to the rules.","Train drivers.","And check their records regularly.","If a driver breaks the rules because the schedule made it impossible not to, the operator is liable too."]},
+ {t:"vs",h:"Pay schemes",a:["Pay by distance, speed or load","Banned","if it encourages breaking the rules",1],c:["Pay and bonuses","Allowed","if they don't push drivers to break the rules",2],
+  b:["How drivers are paid matters.","Paying by distance, speed or the amount carried is banned, if it would encourage drivers to break the rules, for example by skipping breaks.","Pay schemes and bonuses are fine, as long as they don't push drivers to break the rules."]},
+ {t:"quiz",h:"Quick check",q:"A firm pays a bonus per drop, and drivers skip breaks to earn it. What's wrong?",o:[["Nothing: bonuses are private",0],["The scheme encourages breaches, so it's banned",1],["Only the drivers are at fault",0]],
+  b:["Quick check.","A firm pays a bonus per drop, and drivers skip breaks to earn it. What's wrong?"],
+  f:["The pay scheme.","Pay linked to distance or load is banned if it encourages drivers' hours breaches."]},
+ {t:"steps",h:"The consequences",steps:[["Prohibition","stopped, maybe clamped",1],["Prosecution","falsifying: up to 2 years' prison",2],["Public inquiry","action on the licence",3],["Lost repute","TM disqualified",4]],
+  b:["When rules are broken, the consequences escalate.","At the roadside, a prohibition stops the vehicle or driver, and the vehicle can be clamped until it's sorted.","Falsifying records, like using someone else's card, or a magnet on the tachograph, is a crime: up to 2 years in prison at the Crown Court.","The traffic commissioner can call the operator and transport manager to a public inquiry.","And the transport manager can lose their good repute, and be disqualified from the job."]},
+ {t:"quiz",h:"Quick check",q:"A driver uses a magnet to stop the tachograph recording. What's the maximum penalty?",o:[["Up to 2 years in prison",1],["A £300 fixed penalty",0],["A written warning",0]],
+  b:["Quick check.","A driver uses a magnet to stop the tachograph recording. What's the maximum penalty?"],
+  f:["Up to 2 years in prison.","Falsifying records is a criminal offence, and it can be tried in the Crown Court."]},
+ {t:"list",h:"Your protection as TM",items:[["Training records",1,"book"],["Tachograph analysis",1,"chart"],["Notes of every talk with drivers",2,"doc"]],
+  notes:[["Evidence that your systems work protects your repute",3,"ok"]],
+  b:["As transport manager, your best protection is evidence.","Keep training records, and your tachograph analysis.","And notes of every conversation with drivers about infringements.","At a public inquiry, evidence that your systems work is what protects your good repute."]},
+ {t:"end",h:"In brief",items:[["Plan, train, check: or the operator is liable too",1],["Pay must not encourage breaches",2],["Falsifying: up to 2 years · TM can lose good repute",3]],btn:4,
+  b:["Quick recap.","Plan work, train drivers and check records, or the operator shares the blame.","Pay schemes mustn't encourage drivers to break the rules.","Falsifying records can mean prison, and the transport manager can lose their good repute.","Now try the lesson to lock it in."]}
+]},
+spec:{s:[
+ {t:"title",h:"Abnormal and special loads",sub:"Weights, notice periods and permits",
+  chips:[["truck","Abnormal loads",1],["map","Width and length",2],["heart","Food and animals",3]],
+  b:["Abnormal loads, food and livestock each have their own rules and paperwork.","Abnormal loads.","Width and length.","And food and animals."]},
+ {t:"hbars",h:"STGO weight categories",max:150,rows:[["Category 1",[[50,"var(--green)","50 t"]],"up to",1],["Category 2",[[80,"var(--amber)","80 t"]],"up to",2],["Category 3",[[150,"var(--red)","150 t"]],"up to",3]],
+  warn:["Over 150 t, or 16.5 t on one axle: special order",4],
+  b:["Abnormal indivisible loads are single items that can't be split, like a transformer. They move under the Special Types General Order, or STGO.","Category 1 goes up to 50 tonnes.","Category 2, up to 80.","Category 3, up to 150.","Anything heavier, or more than 16.5 tonnes on one axle, needs a special order from the government."]},
+ {t:"vs",h:"Who needs notice",a:["Heavy loads","Road and bridge authorities","categories 2 and 3: 5 clear working days, plus 2 to the police",1],c:["Wide or long loads","Police","over 3 m wide or 18.75 m long: 2 clear working days",2],
+  notes:[["Clear working days skip weekends and bank holidays",3,"info"]],
+  b:["Abnormal loads need notice in advance.","For heavy loads, the road and bridge authorities need notice, so they can check the route can take the weight. Categories 2 and 3 need 5 clear working days, plus 2 days to the police.","Loads over 3 metres wide, or over 18.75 metres long, need 2 clear working days' notice to the police.","Clear working days don't count weekends or bank holidays."]},
+ {t:"day",h:"A wide load on Monday",from:0,to:6,ticks:[[0.5,"Wed"],[1.5,"Thu"],[2.5,"Fri"],[3.5,"Sat"],[4.5,"Sun"],[5.5,"Mon"]],
+  segs:[[5,6,"drive","Move",0],[1,2,"brk","Clear",1],[2,3,"brk","Clear",1],[3,5,"rest","Weekend",2],[0,1,"work","Notice",3]],nolegend:1,
+  b:["Here's an example: a 4.2-metre-wide load moving on Monday.","It needs 2 clear working days' notice to the police: Thursday and Friday.","The weekend doesn't count.","So the notice must go in by Wednesday."]},
+ {t:"quiz",h:"Quick check",q:"A 95-tonne abnormal load. How much notice do the road and bridge authorities need?",o:[["5 clear working days",1],["2 clear working days",0],["None",0]],
+  b:["Quick check.","A 95-tonne abnormal load. How much notice do the road and bridge authorities need?"],
+  f:["5 clear working days.","95 tonnes is category 3: 5 days to the road and bridge authorities, plus 2 to the police."]},
+ {t:"stats",h:"Very wide loads",tiles:[["5 m+","wide: VR1 permit from National Highways",1,"amber"],["6.1 m+","wide: special order",2,"red"]],
+  b:["Wider loads need permission, not just notice.","Over 5 metres wide needs a VR1 permit from National Highways.","Over 6.1 metres needs a special order."]},
+ {t:"vs",h:"Food and animals",a:["Chilled and frozen food","ATP","approved equipment, first certificate 6 years",1],c:["Live animals, over 65 km","Authorisation","Type 1 up to 8 h · Type 2 longer",2],
+  b:["Two more special cases.","Perishable food carried between countries in the ATP agreement needs approved equipment, with an ATP certificate. The first certificate lasts 6 years.","Carrying live animals more than 65 kilometres for business needs a transporter authorisation: Type 1 for journeys up to 8 hours, and Type 2 for longer ones."]},
+ {t:"quiz",h:"Quick check",q:"Which authorisation covers a 10-hour livestock journey?",o:[["Type 1",0],["ATP",0],["Type 2",1]],
+  b:["Quick check.","Which authorisation covers a 10-hour livestock journey?"],
+  f:["Type 2.","Type 1 covers journeys up to 8 hours. Longer journeys need Type 2."]},
+ {t:"end",h:"In brief",items:[["STGO: 50 t · 80 t · 150 t",1],["Police: 2 clear working days · cat 2–3: 5 days to authorities",2],["ATP = food · animals: Type 1 up to 8 h, Type 2 longer",3]],btn:4,
+  b:["Quick recap.","STGO categories go up to 50, 80 and 150 tonnes.","Width and length notice goes to the police, with 2 clear working days. Heavy loads need 5 days to the road and bridge authorities.","ATP is for food. Animals need Type 1 up to 8 hours, and Type 2 beyond.","Now try the lesson to lock it in."]}
+]},
+ins:{s:[
+ {t:"title",h:"Insurance and RIDDOR",sub:"The safety net under the business",
+  chips:[["doc","Compulsory insurance",1],["alert","Reporting injuries",2],["map","Drivers abroad",3]],
+  b:["Insurance is the safety net under the whole business.","What's compulsory, and what's a choice.","Reporting injuries at work.","And drivers working abroad."]},
+ {t:"vs",h:"Compulsory insurance",a:["Motor","Third party","every vehicle on the road",1],c:["Employers' liability","£5 million","minimum, from the first employee",2],
+  warn:["No employers' liability: up to £2,500 a day",3],
+  b:["Only two types of insurance are compulsory.","Third-party motor insurance, for every vehicle on the road.","And employers' liability, with at least 5 million pounds of cover, from the first day you employ anyone.","Without it, the fine can be up to £2,500 for each day."]},
+ {t:"list",h:"Optional, but sensible",items:[["Goods in transit",1,"truck"],["Comprehensive vehicle cover",1,"check"],["Public liability",1,"user"]],
+  notes:[["One uninsured claim could close the business",2,"info"]],
+  b:["Everything else is a choice.","But most hauliers buy goods in transit, comprehensive vehicle cover and public liability.","Because one uninsured claim could close the business."]},
+ {t:"quiz",h:"Quick check",q:"Which insurance is a legal requirement?",o:[["Goods in transit",0],["Employers' liability",1],["Public liability",0]],
+  b:["Quick check.","Which of these insurances is a legal requirement?"],
+  f:["Employers' liability.","That, and third-party motor cover, are the two compulsory ones."]},
+ {t:"stats",h:"RIDDOR",tiles:[["10 days","deaths and specified injuries: report at once, in writing within",1,"red","alert"],["15 days","off work over 7 days: report within",2,"amber","cal"],["Record","off over 3 days: accident book only",3,"grey","book"]],
+  b:["RIDDOR says which workplace accidents must be reported to the Health and Safety Executive.","Deaths and specified injuries, like amputations or most broken bones, are reported without delay, and in writing within 10 days.","If someone's off work for more than 7 days, report it within 15 days of the accident.","Injuries that keep someone off for more than 3 days only need recording, for example in the accident book."]},
+ {t:"day",h:"Counting the days",from:0,to:16,ticks:[[0,"Day 0"],[7,"Day 7"],[15,"Day 15"]],
+  segs:[[1,11,"rest","Off work: 10 days",2]],marks:[[0,"Accident",1],[15,"Report by day 15",3]],nolegend:1,
+  b:["Here's how to count.","An accident happens on a Monday.","The worker is off until the Thursday of the following week: 10 days, counting the weekend.","That's over 7 days, so it's reported within 15 days of the Monday."]},
+ {t:"quiz",h:"Quick check",q:"A worker is off for 5 days after an accident at work. What does RIDDOR need?",o:[["Record it, no report",1],["Report within 15 days",0],["Report without delay",0]],
+  b:["Quick check.","A worker is off for 5 days after an accident at work. What does RIDDOR need?"],
+  f:["Record it.","Over 3 days is recorded, for example in the accident book. Only over 7 days must be reported."]},
+ {t:"vs",h:"Drivers abroad",a:["GHIC or EHIC","State healthcare","in the EU, at the same cost as locals",0],c:["Not covered","Getting home","or private treatment",1],
+  notes:[["Drivers abroad need insurance too",2,"info"]],
+  b:["For drivers working in the EU, a GHIC or EHIC gives state healthcare at the same cost as locals, often free.","But it doesn't cover bringing someone home, or private treatment.","So drivers working abroad need insurance with healthcare cover too."]},
+ {t:"end",h:"In brief",items:[["Compulsory: third-party motor + employers' liability (£5m)",1],["RIDDOR: specified 10 days · over 7 days 15 days · over 3 days record",2],["A GHIC isn't travel insurance",3]],btn:4,
+  b:["Quick recap.","Two compulsory covers: third-party motor, and employers' liability of at least 5 million pounds.","RIDDOR: specified injuries in writing within 10 days, over-7-day injuries within 15, and over-3-day injuries just recorded.","And a GHIC isn't travel insurance.","Now try the lesson to lock it in."]}
 ]}
 });
 

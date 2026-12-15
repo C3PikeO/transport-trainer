@@ -123,7 +123,7 @@ const VT={
  end:(v,hd)=>`<div class="vli vend">${hd}${v.items.map(t=>vc(t[1],"",`<span>${ic("check")}</span>${esc(t[0])}`)).join("")}
   ${vc(v.btn,"vbtns",`<button class="btn" data-vact="lesson">${ic("play")}Start the lesson</button><button class="btn ghost" data-vact="again">${ic("again")}Watch again</button>`)}</div>`,
  // ---- new templates ----
- stats:(v,hd)=>`<div class="vst">${hd}<div class="vtl2 n${v.tiles.length}${v.cols?" cols":v.tiles.length%2?" rows":""}">${v.tiles.map(t=>vc(t[2],"t "+(t[3]||"blue"),`${t[4]?`<span class="ti">${t[4].startsWith("tg:")?tg(t[4].slice(3)):ic(t[4])}</span>`:""}<b>${esc(t[0])}</b><small>${esc(t[1])}</small>`)).join("")}</div>${vNotes(v)}</div>`,
+ stats:(v,hd)=>`<div class="vst">${hd}<div class="vtl2 n${v.tiles.length}${v.cols?" cols":v.rowl||v.tiles.length%2?" rows":""}">${v.tiles.map(t=>vc(t[2],"t "+(t[3]||"blue"),`${t[4]?`<span class="ti">${t[4].startsWith("tg:")?tg(t[4].slice(3)):ic(t[4])}</span>`:""}<b>${esc(t[0])}</b><small>${esc(t[1])}</small>`)).join("")}</div>${vNotes(v)}</div>`,
  vs:(v,hd)=>{const card=(c,b)=>vc(c[3],"vcard"+(b?" b":""),`<h3>${esc(c[0])}</h3><p>${esc(c[1])}</p>${vc(c[4]??c[3],"vfoot",esc(c[2]),"small")}`);
   return `<div class="vvs-w">${hd}<div class="vvs">${card(v.a)}${card(v.c,1)}</div>${vNotes(v)}</div>`},
  icons:(v,hd)=>`<div class="vic">${hd}<div class="vicg">${v.tiles.map(t=>vc(t[3],"it"+(t[4]?" "+t[4]:""),`<span>${tg(t[0])}</span><b>${esc(t[1])}</b>${t[2]?`<small>${esc(t[2])}</small>`:""}`)).join("")}</div>${vNotes(v)}</div>`,
@@ -153,14 +153,14 @@ const VT={
   <g class="cue" data-s="2"><circle cx="276" cy="56" r="21" class="sgw"/><circle cx="276" cy="56" r="17.5" class="sgr"/><text x="276" y="60.5" class="st">${esc(v.sign)}</text></g>
   <g class="cue" data-s="3"><path d="M200 168V130" class="post"/><path d="M200 90l23 38h-46z" class="sgt"/><text x="200" y="121" class="st sm">${esc(v.sign)}</text></g>
   </svg><div class="bkey">${vc(0,"bk",`<i class="h">${esc(v.lorry)}</i>Over 3 m: height shown in the cab`)}${vc(2,"bk",`<i class="c"></i>Red circle: over this height must not pass`)}${vc(3,"bk",`<i class="t"></i>Red triangle: warning of the headroom ahead`)}</div>${vNotes(v)}</div>`,
- flow:(v,hd)=>`<div class="vflow">${hd}${vc(0,"fq",esc(v.q))}<div class="fb2">${v.br.map(b=>vc(b[2],"fbr "+(b[3]||""),`<span class="fl">${esc(b[0])}</span><b>${esc(b[1])}</b>`)).join("")}</div>${vNotes(v)}</div>`
+ flow:(v,hd)=>`<div class="vflow">${hd}${vc(0,"fq",esc(v.q))}<div class="fb2 n${v.br.length}">${v.br.map(b=>vc(b[2],"fbr "+(b[3]||""),`<span class="fl">${esc(b[0])}</span><b>${esc(b[1])}</b>`)).join("")}</div>${vNotes(v)}</div>`
 };
 function vScene(v){const hd=vc(0,"vhd",esc(v.h),"p");return VT[v.t]?VT[v.t](v,hd):""}
 
 const VS={on:false};
 const vCanSpeak=()=>"speechSynthesis" in window&&typeof SpeechSynthesisUtterance!=="undefined";
 function vPickVoice(){if(!vCanSpeak())return null;const vs=speechSynthesis.getVoices();if(!vs.length)return null;
- const sc=v=>(/en[-_]GB/i.test(v.lang)?10:/^en/i.test(v.lang)?2:0)+(/premium/i.test(v.name)?4:/enhanced|neural|natural/i.test(v.name)?3:0)+(/daniel|arthur|serena|kate|martha|oliver|google uk english/i.test(v.name)?1:0);
+ const sc=v=>(/en[-_]GB/i.test(v.lang)?10:/^en/i.test(v.lang)?2:0)+(/premium/i.test(v.name)?4:/enhanced|neural|natural/i.test(v.name)?3:0)+(/serena|kate|martha|stephanie|libby|sonia|female/i.test(v.name)?2:/google uk english/i.test(v.name)?1:0);
  return vs.slice().sort((a,b)=>sc(b)-sc(a))[0]}
 if(vCanSpeak()){try{speechSynthesis.getVoices();speechSynthesis.addEventListener("voiceschanged",()=>{VS.vo=vPickVoice()})}catch(e){}}
 const vSay=t=>t.replace(/\bTM\b/g,"transport manager");

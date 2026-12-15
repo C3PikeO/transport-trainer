@@ -2,10 +2,10 @@
 import json,sys,os,re,subprocess,numpy as np,soundfile as sf
 from kokoro_onnx import Kokoro
 H=os.path.dirname(os.path.abspath(__file__));R=os.path.abspath(os.path.join(H,'..','..'))
-VOICE=os.environ.get('VOICE','bm_daniel');SPEED=float(os.environ.get('SPEED','0.9'));GAP=0.6
+VOICE=os.environ.get('VOICE','bf_emma');SPEED=float(os.environ.get('SPEED','0.9'));GAP=0.6
 k=Kokoro(os.path.join(H,"kokoro-v1.0.onnx"),os.path.join(H,"voices-v1.0.bin"))
 N=json.load(open(os.path.join(H,'narr.json')));topics=sys.argv[1:] or list(N)
-SAY=[(r'£([\d,]+)',lambda m:m.group(1).replace(',','')+' pounds'),(r'\bC1\b','C one'),(r'\bD4\b','D four'),(r'\bTM\b','transport manager'),(r'\bCPC\b','C P C'),(r'\bADR\b','A D R'),(r'\bkg\b','kilograms')]
+SAY=[(r'£([\d,]+)',lambda m:m.group(1).replace(',','')+' pounds'),(r'\bC1\b','C one'),(r'\bD4\b','D four'),(r'\bTM\b','transport manager'),(r'\bCPC\b','C P C'),(r'\bADR\b','A D R'),(r'\bkg\b','kilograms'),(r'\bVR1\b','V R 1'),(r'\bSTGO\b','S T G O'),(r'\bATP\b','A T P'),(r'\bGHIC\b','G H I C'),(r'\bEHIC\b','E H I C'),(r'\bOCRS\b','O C R S'),(r'\bDVSA\b','D V S A'),(r'\bDVLA\b','D V L A'),(r'\bUN 1203\b','U N one two oh three'),(r'\b1203\b','one two oh three'),(r'\bRIDDOR\b','Riddor')]
 def say(t):
     for a,b in SAY:t=re.sub(a,b,t)
     return t
