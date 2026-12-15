@@ -926,6 +926,8 @@ body.vopen{overflow:hidden}
 .tlm small{font-size:13px;font-weight:600;line-height:1.25;color:var(--ink)}
 .tlm.tb{--tc:var(--amber)}.tlm.tr{--tc:var(--red)}.tlm.tg{--tc:var(--green)}
 .tlm.cue{transform:scale(.7)}.tlm.cue.in{transform:none}
+/* no double-tap zoom: taps act at once; pinch zoom still works */
+html,body,button,a,input,select,label,[data-a],.vstage{touch-action:manipulation}
 .bbub{white-space:pre-line}
 .ccl{display:grid;gap:8px}
 .cco{border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:6px;background:var(--card)}
@@ -1026,7 +1028,7 @@ body.vopen{overflow:hidden}
 .cysvg .ca.in .arc{stroke:var(--mc);stroke-dashoffset:0;transition:stroke-dashoffset .9s ease}
 .cysvg .ca.cue{transform:none}.cysvg .ah{fill:var(--mc)}
 .vcyc .cc{position:absolute;left:50%;top:50%;translate:-50% -50%;width:34%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;background:color-mix(in srgb,var(--mc) 10%,var(--card));color:var(--mc);font-size:14px;line-height:1.1}
-.vcyc .cn{position:absolute;translate:-50% -50%;width:36%;display:grid;gap:2px;justify-items:center;text-align:center;padding:9px 6px;border-radius:14px;background:var(--card);border:2px solid var(--line);font-size:13.5px;line-height:1.15}
+.vcyc .cn{position:absolute;translate:-50% -50%;width:31%;display:grid;gap:2px;justify-items:center;text-align:center;padding:9px 6px;border-radius:14px;background:var(--card);border:2px solid var(--line);font-size:13.5px;line-height:1.15}
 .vcyc .cn small{font-size:11px;color:var(--mute);font-weight:700}
 .vcyc .cn.in{border-color:var(--mc)}.vcyc .cn.now{box-shadow:0 0 0 3px color-mix(in srgb,var(--mc) 35%,transparent)}
 .vcyc .cn.cue{transform:scale(.7)}.vcyc .cn.cue.in{transform:none}

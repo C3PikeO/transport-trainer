@@ -159,23 +159,24 @@ function bDaySheet(did){const d=bDrv(did),p=bPlanFor(d,bDayJobs(d));if(!p){bDrvS
  document.body.appendChild(el);setTimeout(()=>el.classList.add("on"),320)}
 const _bAct9=bActPlus;bActPlus=function(a,v){if(a==="pday"){bDaySheet(+v);return 1}return _bAct9(a,v)};
 // won jobs: renegotiate the price, or hand the work back (the customer doesn't have to agree)
-const _bJC9=bJobCard;bJobCard=function(j){const h=_bJC9(j);if(j.hb&&j.state==="lost")return h.replace("Declined.","Handed back to the customer.");
+const _bJC9=bJobCard;bJobCard=function(j){if(G&&!G.v9){G.v9=1;(G.jobs||[]).forEach(x=>{if((x.state==="open"||x.state==="booked")&&!x.rn&&!x.sub)x.aq=1})}const h=_bJC9(j);if(j.hb&&j.state==="lost")return h.replace("Declined.","Handed back to the customer.");
  const can=(j.state==="open"||j.state==="booked")&&!j.sub&&!j.leg&&(j.date>G.day||(j.date===G.day&&G.phase==="plan"));if(!can)return h;
- return h.replace(/<\/div>\s*$/,`<div class="bbtns"><button type="button" class="gmini" data-a="reneg" data-v="${j.id}">${ic("pen")}Change price or hand back</button></div></div>`)};
+ return h.replace(/<\/div>\s*$/,`<div class="bbtns"><button type="button" class="gmini" data-a="reneg" data-v="${j.id}">${ic("pen")}${j.aq?"Set your price":"Change price or hand back"}</button></div></div>`)};
 function bRenegSheet(id){const j=G.jobs.find(x=>x.id===id);if(!j)return;const C=bCostOf(j),c=bCust(j.c),was=j.pay;let price=was;
  const el=document.createElement("div");el.className="gsheet";
  const draw=()=>{const m=price-C.tot,mp=Math.round(m/price*100);el.innerHTML=`<div class="gsb qsb"><div class="gsh"><b>${esc(j.load)}</b><small>${esc(j.c)} · ${esc(BPL[j.from][0])} → ${esc(BPL[j.to][0])} · agreed at ${gmoney(was)}</small></div>
-  <p class="small">${esc(j.c)} accepted your quote, so <b>${gmoney(was)}</b> is now a contract. You can ask to change it, but they don't have to agree.</p>
+  ${j.aq?`<p class="small">This price was sent automatically by the old "Quote all" button, before you could review it. Set the price you want: ${esc(j.c)} will accept it, this once, with no hard feelings.</p>`:`<p class="small">${esc(j.c)} accepted your quote, so <b>${gmoney(was)}</b> is now a contract. You can ask to change it, but they don't have to agree.</p>`}
   ${j.rn?`<p class="small">You've already asked once. They won't discuss the price again.</p>`:`<h3 class="gh">New price</h3><div class="qprice"><button type="button" class="gmini" data-p="-50">−50</button><button type="button" class="gmini" data-p="-10">−10</button><b>${gmoney(price)}</b><button type="button" class="gmini" data-p="10">+10</button><button type="button" class="gmini" data-p="50">+50</button></div>
   <p class="qm ${m<0?"neg":m<C.tot*.08?"warnc":"pos"}">Cost ${gmoney(C.tot)} · ${m<0?`loss ${gmoney(-m)}`:`margin ${gmoney(m)} (${mp}%)`}</p>
-  <p class="small muted">${price<was?"A lower price: they'll take it.":price>was?"Asking for more after agreeing a price annoys customers. They may say no.":"Change the price to ask."}</p>`}
-  <div class="grow2"><button type="button" class="btn ghost" data-hb="1">Hand the job back</button>${j.rn?`<button type="button" class="btn" data-x="1">Close</button>`:`<button type="button" class="btn" data-ok="1" ${price===was?"disabled":""}>Ask ${esc(j.c.split(" ")[0])}</button>`}</div>
+  <p class="small muted">${j.aq?(price===was?"Change the price, then confirm it.":"They'll accept this price."):price<was?"A lower price: they'll take it.":price>was?"Asking for more after agreeing a price annoys customers. They may say no.":"Change the price to ask."}</p>`}
+  <div class="grow2"><button type="button" class="btn ghost" data-hb="1">Hand the job back</button>${j.rn?`<button type="button" class="btn" data-x="1">Close</button>`:`<button type="button" class="btn" data-ok="1" ${price===was?"disabled":""}>${j.aq?"Confirm price":"Ask "+esc(j.c.split(" ")[0])}</button>`}</div>
   <p class="small muted">Handing work back after agreeing to do it costs you goodwill with this customer.</p>
   ${bWhy(["biz","cust"],"Contracts and customers")}</div>`};
  draw();el.addEventListener("click",e=>{const b=e.target.closest("button");if(e.target===el||(b&&b.dataset.x)){el.remove();return}if(!b)return;
   if(b.dataset.p){price=Math.max(5,price+ +b.dataset.p);draw();return}
   if(b.dataset.ok){j.rn=1;el.remove();
-   if(price<was){j.pay=price;c.rel=Math.min(1.15,c.rel+.03);bToast(`${j.c} agreed ${gmoney(price)}.`)}
+   if(j.aq){j.aq=0;j.pay=price;j.q=price;bToast(`${j.c}: ${gmoney(price)} agreed.`)}
+   else if(price<was){j.pay=price;c.rel=Math.min(1.15,c.rel+.03);bToast(`${j.c} agreed ${gmoney(price)}.`)}
    else{const p=Math.max(.05,Math.min(.85,(1-(price/was-1)*4)*Math.min(1,c.rel)));c.rel=Math.max(.4,c.rel-.05);
     if(Math.random()<p){j.pay=price;bToast(`${j.c} reluctantly agreed ${gmoney(price)}.`)}else bToast(`${j.c} said no. The agreed ${gmoney(was)} stands.`)}
    bSave();bRender();return}

@@ -926,6 +926,8 @@ body.vopen{overflow:hidden}
 .tlm small{font-size:13px;font-weight:600;line-height:1.25;color:var(--ink)}
 .tlm.tb{--tc:var(--amber)}.tlm.tr{--tc:var(--red)}.tlm.tg{--tc:var(--green)}
 .tlm.cue{transform:scale(.7)}.tlm.cue.in{transform:none}
+/* no double-tap zoom: taps act at once; pinch zoom still works */
+html,body,button,a,input,select,label,[data-a],.vstage{touch-action:manipulation}
 .bbub{white-space:pre-line}
 .ccl{display:grid;gap:8px}
 .cco{border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:6px;background:var(--card)}
@@ -1026,7 +1028,7 @@ body.vopen{overflow:hidden}
 .cysvg .ca.in .arc{stroke:var(--mc);stroke-dashoffset:0;transition:stroke-dashoffset .9s ease}
 .cysvg .ca.cue{transform:none}.cysvg .ah{fill:var(--mc)}
 .vcyc .cc{position:absolute;left:50%;top:50%;translate:-50% -50%;width:34%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;background:color-mix(in srgb,var(--mc) 10%,var(--card));color:var(--mc);font-size:14px;line-height:1.1}
-.vcyc .cn{position:absolute;translate:-50% -50%;width:36%;display:grid;gap:2px;justify-items:center;text-align:center;padding:9px 6px;border-radius:14px;background:var(--card);border:2px solid var(--line);font-size:13.5px;line-height:1.15}
+.vcyc .cn{position:absolute;translate:-50% -50%;width:31%;display:grid;gap:2px;justify-items:center;text-align:center;padding:9px 6px;border-radius:14px;background:var(--card);border:2px solid var(--line);font-size:13.5px;line-height:1.15}
 .vcyc .cn small{font-size:11px;color:var(--mute);font-weight:700}
 .vcyc .cn.in{border-color:var(--mc)}.vcyc .cn.now{box-shadow:0 0 0 3px color-mix(in srgb,var(--mc) 35%,transparent)}
 .vcyc .cn.cue{transform:scale(.7)}.vcyc .cn.cue.in{transform:none}
@@ -5253,12 +5255,12 @@ Object.assign(VT,{
   return `<div class="vcal">${hd}<div class="cg" style="--n:${n}">${v.days.map((d,i)=>{const b=band(i);return `<div class="cd"><small>${esc(d)}</small><b>${i+1}</b>${b?vc(b[4],"cf "+b[3],"","i",` style="--k:${i-b[0]}"`):""}</div>`}).join("")}</div>
   <div class="cb" style="--n:${n}">${v.bands.map(b=>vc(b[4],"cbd "+b[3],`<b>${esc(b[2])}</b>`,"div",` style="grid-column:${b[0]+1}/${b[1]+1}"`)).join("")}</div>
   ${v.bar?vc(v.bar[1],"cssp",`${ic("pound")}<b>${esc(v.bar[0])}</b>`):""}${vNotes(v)}</div>`},
- cycle:(v,hd)=>{const n=v.nodes.length,pos=i=>{const a=-Math.PI/2+i*2*Math.PI/n;return[(50+38*Math.cos(a)).toFixed(1),(50+38*Math.sin(a)).toFixed(1)]};
+ cycle:(v,hd)=>{const n=v.nodes.length,pos=i=>{const a=-Math.PI/2+i*2*Math.PI/n;return[(50+34*Math.cos(a)).toFixed(1),(50+34*Math.sin(a)).toFixed(1)]};
   return `<div class="vcyc">${hd}<div class="cw"><svg viewBox="0 0 100 100" class="cysvg" aria-hidden="true"><defs><marker id="cyar" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs>
-  ${v.nodes.map((x,i)=>{const a1=-Math.PI/2+i*2*Math.PI/n+.42,a2=-Math.PI/2+(i+1)*2*Math.PI/n-.42,p=a=>[(50+38*Math.cos(a)).toFixed(1),(50+38*Math.sin(a)).toFixed(1)],s=p(a1),e=p(a2);
-   return `<g class="cue ca" data-s="${v.nodes[Math.min(i+1,n-1)][1]}"><path d="M${s[0]} ${s[1]}A38 38 0 0 1 ${e[0]} ${e[1]}" pathLength="1" class="arc" marker-end="url(#cyar)"/></g>`}).join("")}</svg>
+  ${v.nodes.map((x,i)=>{const a1=-Math.PI/2+i*2*Math.PI/n+.52,a2=-Math.PI/2+(i+1)*2*Math.PI/n-.52,p=a=>[(50+34*Math.cos(a)).toFixed(1),(50+34*Math.sin(a)).toFixed(1)],s=p(a1),e=p(a2);
+   return `<g class="cue ca" data-s="${v.nodes[Math.min(i+1,n-1)][2]}"><path d="M${s[0]} ${s[1]}A34 34 0 0 1 ${e[0]} ${e[1]}" pathLength="1" class="arc" marker-end="url(#cyar)"/></g>`}).join("")}</svg>
   ${vc(0,"cc",`<b>${esc(v.mid)}</b>`)}
-  ${v.nodes.map((x,i)=>{const p=pos(i);return vc(x[1],"cn",`<b>${esc(x[0])}</b>${x[2]?`<small>${esc(x[2])}</small>`:""}`,"div",` style="left:${p[0]}%;top:${p[1]}%"`)}).join("")}</div>${vNotes(v)}</div>`},
+  ${v.nodes.map((x,i)=>{const p=pos(i);return vc(x[2],"cn",`<b>${esc(x[0])}</b>${x[1]?`<small>${esc(x[1])}</small>`:""}`,"div",` style="left:${p[0]}%;top:${p[1]}%"`)}).join("")}</div>${vNotes(v)}</div>`},
  levels:(v,hd)=>{const n=v.lv.length;return `<div class="vlvl">${hd}<div class="lr" style="--n:${n}">${v.lv.map((l,j)=>vc(l[2],"lc",`<i class="md" style="--c:${l[3]}">${esc(l[4]||l[0][0])}</i><div class="lb" style="height:${40+j*(70/(n-1||1))}px;--c:${l[3]}"></div><b>${esc(l[0])}</b><small>${esc(l[1])}</small>`)).join("")}</div>${v.axis?vc(v.axis[1],"lax",`<b>${esc(v.axis[0])}</b>`):""}${vNotes(v)}</div>`},
  chain:(v,hd)=>`<div class="vchn">${hd}<ol>${v.items.map((s,i)=>vc(s[2],"",`<i>${i+1}</i><div><b>${esc(s[0])}</b>${s[1]?`<small>${esc(s[1])}</small>`:""}</div>`,"li")).join("")}</ol>${vNotes(v)}</div>`
 });
@@ -5428,9 +5430,11 @@ cust:{s:[
  {t:"quiz",h:"Quick check",q:"On UK domestic work, what decides your liability for damaged goods?",o:[["Your contract terms",1],["The CMR convention",0],["Whatever the customer says",0]],
   b:["Quick check.","On UK domestic work, what decides your liability for damaged goods?"],
   f:["Your contract terms.","CMR is for international journeys."]},
- {t:"stats",h:"Measure your service",tiles:[["On time","delivery %: reliability",1,"blue","clock"],["POD","returned same day: admin",1,"green","doc"],["Claims","damage or loss: load care",2,"amber","box"],["Complaints","overall service",2,"red","alert"]],
+ {t:"quad",h:"Measure your service",q:[["On-time delivery %","shows reliability",1,"b"],["Proof of delivery, same day","shows admin quality",1,"g"],["Damage and loss claims","show load care",2,"n"],["Complaints","show overall service",2,"r"]],
   notes:[["Report it regularly: customers renew with hauliers they trust",3,"info"]],
   b:["Agree what good service looks like, then measure it.","On-time delivery shows reliability, and proof of delivery returned the same day shows good admin.","Damage claims show load care, and complaints show overall service.","Report the figures regularly. Customers renew with hauliers they trust."]},
+ {t:"vs",h:"When a delivery will be late",a:["Tell them early","A realistic new time, now","They can plan around it",1],c:["Tell them late","When it's already late","Trust is lost",2],
+  b:["Delays happen. What matters is how you handle them.","Tell the customer early, with a realistic new time, and they can plan around it.","Leave it until the delivery is already late, and you lose their trust."]},
  {t:"flow",h:"Saying no",q:"A customer wants a 6am delivery that means the driver missing their daily rest.",br:[["Make it work","Breaks the law: your licence at risk",1,"r"],["Offer a legal option","A later slot, or another driver",2,"ok"]],
   notes:[["\"The customer insisted\" is no defence at a public inquiry",3]],
   b:["A customer wants a 6 in the morning delivery that would mean the driver missing their daily rest.","Making it work somehow breaks the law, and puts your licence at risk.","Offer a legal alternative instead: a later slot, or a different driver.","At a public inquiry, the customer insisted is no defence."]},
@@ -5448,7 +5452,7 @@ dplan:{s:[
   b:["Know your three inputs.","Orders: what, where, when, how heavy, and any special needs, like a tail lift or a booking time.","Vehicles: which are off the road or due for inspection, and what each one can carry.","Drivers: hours left this week and fortnight, rest due, licence categories, and qualifications like ADR.","A brilliant plan for a lorry that's in for repair is no plan at all."]},
  {t:"list",h:"Legal loads and routes",items:[["Gross weight, and every axle weight",1,"box"],["Plan how the load is secured",1,"shield"],["Route: height, weight and width limits",2,"map"],["Hours: with a buffer for traffic",3,"clock"]],
   b:["Every load and route must be legal.","Check gross weight and every axle weight, and plan how the load will be secured.","Make sure the route suits the vehicle: height, weight and width limits, and low bridges.","And plan within drivers' hours, with a buffer for traffic."]},
- {t:"day",h:"Rest within 24 hours",from:4,to:32,step:4,segs:[[6,19,"work","Duty",1],[19,30,"rest","11 h rest",3]],
+ {t:"day",h:"Rest within 24 hours",from:4,to:32,nolegend:1,ticks:[[6,"06:00"],[12,"12:00"],[19,"19:00"],[30,"06:00"]],segs:[[6,19,"work","Duty",1],[19,30,"rest","11 h rest",3]],
   braces:[[6,30,"Rest done within 24 h of the start",2]],marks:[[19,"Rest starts by 19:00",3]],
   b:["Here's a timing rule that catches planners out.","A driver starts at 6 in the morning, after a full rest.","Their next daily rest must be finished within 24 hours: by 6 the next morning.","For a regular 11 hour rest, that means stopping by 7 in the evening. So plan the last drop well before that."]},
  {t:"quiz",h:"Quick check",q:"A driver starts at 05:00. When must an 11-hour daily rest start, at the latest?",o:[["16:00",0],["18:00",1],["20:00",0]],
@@ -5469,7 +5473,7 @@ soft:{s:[
  {t:"title",h:"Transport software",sub:"What the systems do, and what you do with them",
   chips:[["search","Types of system",1],["doc","Acting on reports",2],["book","Learning a system",3]],
   b:["Almost every operator runs compliance and planning through software.","What each type of system does.","What you're expected to do with the reports.","And how to learn a new system quickly."]},
- {t:"quad",h:"The main types",q:[["Tachograph analysis","hours left, infringements",1,"b"],["Telematics","location, driving style, fuel",2,"g"],["Compliance apps","walkarounds, defects, inspections",3,"a"],["Route planning","routes and loads within limits",4,"b"]],
+ {t:"quad",h:"The main types",q:[["Tachograph analysis","hours left, infringements",1,"b"],["Telematics","location, driving style, fuel",2,"g"],["Compliance apps","walkarounds, defects, inspections",3,"n"],["Route planning","routes and loads within limits",4,"b"]],
   notes:[["Many products combine several of these",5,"info"]],
   b:["There are four main types.","Tachograph analysis reads downloaded data, flags infringements, and shows each driver's hours left.","Telematics shows where vehicles are, driving style like harsh braking, and fuel use. It often includes remote tachograph download.","Compliance apps handle digital walkaround checks, defect reports and inspection planning.","And route planning builds daily routes and loads within the hours and vehicle limits.","Many products combine several of these."]},
  {t:"vs",h:"The software flags. You act.",a:["The software","Crunches the numbers","Flags infringements and defects",1],c:["You","Decide and act","Talk, record, fix the cause",2],
@@ -7465,23 +7469,24 @@ function bDaySheet(did){const d=bDrv(did),p=bPlanFor(d,bDayJobs(d));if(!p){bDrvS
  document.body.appendChild(el);setTimeout(()=>el.classList.add("on"),320)}
 const _bAct9=bActPlus;bActPlus=function(a,v){if(a==="pday"){bDaySheet(+v);return 1}return _bAct9(a,v)};
 // won jobs: renegotiate the price, or hand the work back (the customer doesn't have to agree)
-const _bJC9=bJobCard;bJobCard=function(j){const h=_bJC9(j);if(j.hb&&j.state==="lost")return h.replace("Declined.","Handed back to the customer.");
+const _bJC9=bJobCard;bJobCard=function(j){if(G&&!G.v9){G.v9=1;(G.jobs||[]).forEach(x=>{if((x.state==="open"||x.state==="booked")&&!x.rn&&!x.sub)x.aq=1})}const h=_bJC9(j);if(j.hb&&j.state==="lost")return h.replace("Declined.","Handed back to the customer.");
  const can=(j.state==="open"||j.state==="booked")&&!j.sub&&!j.leg&&(j.date>G.day||(j.date===G.day&&G.phase==="plan"));if(!can)return h;
- return h.replace(/<\/div>\s*$/,`<div class="bbtns"><button type="button" class="gmini" data-a="reneg" data-v="${j.id}">${ic("pen")}Change price or hand back</button></div></div>`)};
+ return h.replace(/<\/div>\s*$/,`<div class="bbtns"><button type="button" class="gmini" data-a="reneg" data-v="${j.id}">${ic("pen")}${j.aq?"Set your price":"Change price or hand back"}</button></div></div>`)};
 function bRenegSheet(id){const j=G.jobs.find(x=>x.id===id);if(!j)return;const C=bCostOf(j),c=bCust(j.c),was=j.pay;let price=was;
  const el=document.createElement("div");el.className="gsheet";
  const draw=()=>{const m=price-C.tot,mp=Math.round(m/price*100);el.innerHTML=`<div class="gsb qsb"><div class="gsh"><b>${esc(j.load)}</b><small>${esc(j.c)} · ${esc(BPL[j.from][0])} → ${esc(BPL[j.to][0])} · agreed at ${gmoney(was)}</small></div>
-  <p class="small">${esc(j.c)} accepted your quote, so <b>${gmoney(was)}</b> is now a contract. You can ask to change it, but they don't have to agree.</p>
+  ${j.aq?`<p class="small">This price was sent automatically by the old "Quote all" button, before you could review it. Set the price you want: ${esc(j.c)} will accept it, this once, with no hard feelings.</p>`:`<p class="small">${esc(j.c)} accepted your quote, so <b>${gmoney(was)}</b> is now a contract. You can ask to change it, but they don't have to agree.</p>`}
   ${j.rn?`<p class="small">You've already asked once. They won't discuss the price again.</p>`:`<h3 class="gh">New price</h3><div class="qprice"><button type="button" class="gmini" data-p="-50">−50</button><button type="button" class="gmini" data-p="-10">−10</button><b>${gmoney(price)}</b><button type="button" class="gmini" data-p="10">+10</button><button type="button" class="gmini" data-p="50">+50</button></div>
   <p class="qm ${m<0?"neg":m<C.tot*.08?"warnc":"pos"}">Cost ${gmoney(C.tot)} · ${m<0?`loss ${gmoney(-m)}`:`margin ${gmoney(m)} (${mp}%)`}</p>
-  <p class="small muted">${price<was?"A lower price: they'll take it.":price>was?"Asking for more after agreeing a price annoys customers. They may say no.":"Change the price to ask."}</p>`}
-  <div class="grow2"><button type="button" class="btn ghost" data-hb="1">Hand the job back</button>${j.rn?`<button type="button" class="btn" data-x="1">Close</button>`:`<button type="button" class="btn" data-ok="1" ${price===was?"disabled":""}>Ask ${esc(j.c.split(" ")[0])}</button>`}</div>
+  <p class="small muted">${j.aq?(price===was?"Change the price, then confirm it.":"They'll accept this price."):price<was?"A lower price: they'll take it.":price>was?"Asking for more after agreeing a price annoys customers. They may say no.":"Change the price to ask."}</p>`}
+  <div class="grow2"><button type="button" class="btn ghost" data-hb="1">Hand the job back</button>${j.rn?`<button type="button" class="btn" data-x="1">Close</button>`:`<button type="button" class="btn" data-ok="1" ${price===was?"disabled":""}>${j.aq?"Confirm price":"Ask "+esc(j.c.split(" ")[0])}</button>`}</div>
   <p class="small muted">Handing work back after agreeing to do it costs you goodwill with this customer.</p>
   ${bWhy(["biz","cust"],"Contracts and customers")}</div>`};
  draw();el.addEventListener("click",e=>{const b=e.target.closest("button");if(e.target===el||(b&&b.dataset.x)){el.remove();return}if(!b)return;
   if(b.dataset.p){price=Math.max(5,price+ +b.dataset.p);draw();return}
   if(b.dataset.ok){j.rn=1;el.remove();
-   if(price<was){j.pay=price;c.rel=Math.min(1.15,c.rel+.03);bToast(`${j.c} agreed ${gmoney(price)}.`)}
+   if(j.aq){j.aq=0;j.pay=price;j.q=price;bToast(`${j.c}: ${gmoney(price)} agreed.`)}
+   else if(price<was){j.pay=price;c.rel=Math.min(1.15,c.rel+.03);bToast(`${j.c} agreed ${gmoney(price)}.`)}
    else{const p=Math.max(.05,Math.min(.85,(1-(price/was-1)*4)*Math.min(1,c.rel)));c.rel=Math.max(.4,c.rel-.05);
     if(Math.random()<p){j.pay=price;bToast(`${j.c} reluctantly agreed ${gmoney(price)}.`)}else bToast(`${j.c} said no. The agreed ${gmoney(was)} stands.`)}
    bSave();bRender();return}
