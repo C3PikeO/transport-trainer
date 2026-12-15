@@ -622,6 +622,11 @@ body.focus #v-session>.wrap>.stop{padding-top:calc(14px + env(safe-area-inset-to
 .lsum dl>div:first-child{border-top:0}
 .lsum dt{font-weight:700}
 .lsum dd{margin:0;color:var(--ink)}
+.ssheet{padding:16px}
+.ssheet .lsum{margin-top:8px;border:0;background:none;padding:0}
+.ssh{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:800;color:var(--ink);text-decoration:none}
+.ssh>span{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:50%;background:var(--mc,var(--blue));color:#fff;font-size:14px}
+.ssh svg{width:18px;height:18px;margin-left:auto;color:var(--mute)}
 </style>
 </head>
 <body>
@@ -1766,6 +1771,7 @@ function renderLearn(k){
  if(k&&T[k])return learnTopic(k);
  const V=$("#v-learn"),um=/^u(\d)$/.exec(k||"");
  if(um&&PATH[um[1]-1])return learnUnit(+um[1]-1);
+ const sm=/^s(\d)$/.exec(k||"");if(sm&&PATH[sm[1]-1])return learnSheet(+sm[1]-1);
  if(k==="about"){V.innerHTML=`${BACK("learn","Learn")}<div class="stack mt8">
  <div class="card"><h2 class="h2">How the path works</h2><div class="legend mt8"><span><i style="background:var(--blue)"></i>Done or current</span><span><i style="background:var(--soft);border:1px solid var(--line)"></i>Still to do</span></div><p class="small mt8">Each topic has three steps: read the lesson, pass a check with 80%, then apply it. The ring round each circle is your readiness for that topic. You can open any topic at any time.</p></div>
  <div class="card"><h2 class="h2">About the exam</h2><div class="stack mt8" style="gap:10px"><div class="tile"><b style="font-size:16px">Paper 1 · knowledge test</b><span>Multiple choice, closed book, 2 hours. 40 marks, pass mark 28 (70%).</span></div><div class="tile"><b style="font-size:16px">Paper 2 · case study</b><span>Open book, 2 hours 15 minutes. 3 questions of 20 marks, pass mark 30. Based on case studies published in advance.</span></div><div class="tile"><b style="font-size:16px">Passing</b><span>Pass both papers. Fail one and you resit only that one.</span></div><div class="tile"><b style="font-size:16px">Check your exam body</b><span>This is the CILT(UK) format. Other awarding bodies may use a different number of questions, so check with yours.</span></div></div><p class="small mt8">Source: ${srcLink("cpc")}</p></div></div>`;return}
@@ -1782,7 +1788,9 @@ function renderLearn(k){
 function learnUnit(mi){
  const p=PATH[mi],nk=nextTopic(),zz=[0,1,1.5,1,0,-1,-1.5,-1],done=p.k.filter(t=>st.learn[t]&&st.learn[t].d).length;
  $("#v-learn").innerHTML=`${BACK("learn","Learn")}<div class="stack mt8"><div class="unit m${mi+1}"><div><p class="eyebrow">Unit ${mi+1}${mi===PATH.length-1&&typeof XT!=="undefined"&&XT.has(p.k[0])?" · not in the exam":""}</p><h1 class="h2">${esc(p.m)}</h1></div><span class="prog">${done} / ${p.k.length}</span></div>
+ <a class="btn ghost wide" href="#learn/s${mi+1}">${ic("doc")}Unit ${mi+1} summary sheet</a>
  <div class="path">${p.k.map((t,n)=>{const x=zz[n%8],l=st.learn[t]||{},cls=l.d?"done":t===nk?"cur":"",r=ready(t)/100;return `<a class="node m${mi+1} ${cls}" href="#learn/${t}" style="--x:${x}" aria-label="${esc(T[t])}: ${esc(lstate(t))}, ${ready(t)}% ready">${t===nk?`<span class="bubble">${l.r?"Continue":"Start"}</span>`:""}<span class="disc">${ring(r,78,6,"var(--mc)")}<span class="face">${l.d?ic("check"):t===nk?ic("book"):n+1}</span></span><span class="lbl">${esc(T[t])}</span><span class="st">${esc(lstate(t))} · ${ready(t)}%</span></a>`}).join("")}</div>
+ <a class="btn ghost wide" href="#learn/s${mi+1}">${ic("doc")}Unit ${mi+1} summary sheet</a>
  ${mi<PATH.length-1?`<a class="btn line wide" href="#learn/u${mi+2}">Next unit: ${esc(PATH[mi+1].m)}${ic("arrow")}</a>`:""}</div>`;
 }
 function topicQuiz(k,back){
@@ -2744,6 +2752,14 @@ data:[["Personal data","Tacho, tracking, cameras, licence checks"],["Monitoring"
 carr:[["RHA conditions","£1,300 per tonne"],["Not in contract","Liability can be unlimited"],["Consequential loss","Usually excluded"],["CMR claims","Hidden damage 7 days · delay 21 days · court 1 year"],["CMR liability","8.33 SDR/kg"],["Forwarder","Principal = carrier's liability · agent = none"]]
 };
 const SUMBOX=(k,bare)=>SUM[k]?`<div class="lsum">${bare?"":`<p class="lsumh">${ic("bolt")}Summary</p>`}<dl>${SUM[k].map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl></div>`:"";
+function learnSheet(mi){
+ const p=PATH[mi];
+ $("#v-learn").innerHTML=`${BACK("learn/u"+(mi+1),"Unit "+(mi+1))}<div class="stack mt8"><div class="unit m${mi+1}"><div><p class="eyebrow">Unit ${mi+1} · summary sheet</p><h1 class="h2">${esc(p.m)}</h1></div><span class="prog">${p.k.length} topics</span></div>
+ <p class="muted">Every key rule and figure from the ${p.k.length} lessons in this unit, as briefly as possible. Tap a topic name to open its lesson.</p>
+ ${p.k.map((t,n)=>`<section class="card ssheet m${mi+1}"><a class="ssh" href="#learn/${t}"><span>${n+1}</span>${esc(T[t])}${ic("arrow")}</a>${SUMBOX(t,1)}</section>`).join("")}
+ ${mi<PATH.length-1?`<a class="btn line wide" href="#learn/s${mi+2}">Next: Unit ${mi+2} summary sheet${ic("arrow")}</a>`:""}</div>`;
+ scrollTo(0,0);
+}
 
 // ---------- step-by-step lessons ----------
 // Each topic: w = why it matters, s = steps {h heading, p paragraphs, d diagram fn, x worked example {t,l}, q quick check [question, correct, wrong, wrong, wrong, explanation]}, t = common traps.
