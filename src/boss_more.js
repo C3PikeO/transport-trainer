@@ -209,3 +209,25 @@ const _bAct=bActPlus;bActPlus=function(a,v){
  return _bAct(a,v)};
 BACH.push(["sharp","Sharp TM","Score 5 out of 5 in a weekly check",()=>(G.tot.wq5||0)>=1],["contract","Contracted","Win a contract tender",()=>(G.tot.con||0)>=1]);
 try{Object.assign(window.__boss,{bWeek,bQMig,bTenderNew,bFirmVal,bWQMake,bQuarter,bWeekClose,bIncFire,bNeedsAns,bMsg,bRender,bQItems,bTSqual})}catch(e){}
+// ===== how to play =====
+function bHelpNow(){if(!G||G.over)return["Pick a difficulty and start a firm.","Easy gives you more money and fewer surprises while you learn."];
+ if(G.stage==="setup")return["Finish setting up the firm.","Work through each step: operating centre, maintenance plan, insurance, operator licence, lorries and drivers. Tap Next when a step is done."];
+ if(G.call)return["Answer the call.","Pick what you'd tell the driver. Each answer is a real rule; wrong ones cost money, repute or your risk score."];
+ if(G.phase==="run")return["Watch the day unfold.","Tap a lorry to see its tachograph. Answer calls as they come in. Use 2× or 4× to speed up, or End of day to skip to the finish."];
+ if(G.phase==="report")return["Read how the day went.","Check what was delivered and invoiced, then tap Next day. Customers pay in about 30 days, so watch your cash."];
+ if(G.phase==="week")return["Close the week.","Wages, leases, rent and insurance have gone out. Try the weekly check, then start Monday."];
+ const un=G.phone.filter(m=>m.day===G.day&&bNeedsAns(m)&&m.ans==null).length,enq=G.jobs.filter(j=>j.state==="enq").length,won=G.jobs.filter(j=>j.date===G.day&&(j.state==="open"||j.state==="booked")&&!j.a&&!j.sub).length;
+ if(un)return[`Answer ${un} message${un>1?"s":""} on the Phone tab.`,"Drivers report defects, ask for time off and more. You can't start the day until they're answered."];
+ if(enq)return[`Price ${enq} enquir${enq>1?"ies":"y"}.`,"Tap Quote all at rate card on Today, or price jobs one by one. Too high and you lose them; too low and you work for nothing."];
+ if(won)return[`Plan ${won} won job${won>1?"s":""}.`,"Tap Plan next to a driver, pick a lorry and add jobs. Red warnings mean the plan breaks a rule."];
+ return["Start the day.","Everything's planned. Tap Start the day. Between days, keep up with the Office and Fleet tasks."]}
+function bHelp(){document.querySelectorAll(".gsheet").forEach(x=>x.remove());const n=bHelpNow(),el=document.createElement("div");el.className="gsheet";
+ el.innerHTML=`<div class="gsb hlp"><div class="gsh"><b>How to play</b><small>Run a haulage firm without losing your operator licence.</small></div>
+ <div class="now"><b>What to do now</b>${esc(n[0])}<br><span class="small">${esc(n[1])}</span></div>
+ <h3>How you win</h3><ul><li>Keep your <b>licence</b>: repute high, risk score (OCRS) green, no prohibitions.</li><li>Keep enough money in the bank to meet <b>financial standing</b> every quarter.</li><li>Make a <b>profit</b> and grow: goals and firm value are in Grow.</li></ul>
+ <h3>Each day</h3><ol><li><b>Phone:</b> answer drivers' messages.</li><li><b>Price:</b> quote for enquiries (Quote all is quickest).</li><li><b>Plan:</b> give each driver a lorry and jobs, within the hours rules.</li><li><b>Start the day:</b> handle calls as they come in.</li><li><b>Results:</b> invoices go out; the money arrives about 30 days later.</li></ol>
+ <h3>Keep on top of</h3><ul><li><b>Office:</b> tacho analysis weekly, driver cards every 28 days, vehicle units every 90 days, DVLA licence checks, driver qualifications, VAT returns.</li><li><b>Fleet:</b> safety inspections, annual tests and tachograph calibration before they're due; tired or unhappy drivers.</li><li><b>Money:</b> cash-flow forecast, profit and loss, your rate card.</li></ul>
+ <h3>Words you'll see</h3><dl><dt>OCRS</dt><dd>DVSA's risk score. Green is good; red brings more checks and a visit.</dd><dt>Repute</dt><dd>How the traffic commissioner sees you. Hit zero and you're called to an inquiry.</dd><dt>PMI</dt><dd>Safety inspection of a lorry, every few weeks.</dd><dt>VOR</dt><dd>Vehicle off road: can't be used.</dd><dt>Financial standing</dt><dd>Money you must be able to show: £8,000 for the first lorry, £4,500 each after.</dd><dt>Backload</dt><dd>A paid load on the way home instead of running empty.</dd><dt>Rate card</dt><dd>Your full cost plus the margin you add when quoting.</dd></dl>
+ <div class="grow2"><button type="button" class="btn ghost" data-h="guide">Restart the guide</button><a class="btn" href="#learn">Staff training</a></div><button type="button" class="btn line wide" data-x="1">Close</button></div>`;
+ el.addEventListener("click",e=>{const b=e.target.closest("button,a");if(e.target===el||(b&&b.dataset.x)){el.remove();return}if(b&&b.dataset.h==="guide"&&G){el.remove();G.coach={on:1,done:{},tabs:{}};bSave();bRender();scrollTo(0,0)}if(b&&b.tagName==="A")el.remove()});
+ document.body.appendChild(el);setTimeout(()=>el.classList.add("on"),30)}

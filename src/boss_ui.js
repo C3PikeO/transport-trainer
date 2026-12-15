@@ -1,6 +1,6 @@
 // ---------- Transport Boss v2: screens ----------
 const bEl=()=>$("#v-game");
-const bTop=()=>`<div class="gtopb"><span class="gname"><i>${ic("truck")}</i>Transport Boss</span><a class="gtrain" href="#learn">${ic("book")}Staff training</a></div>`;
+const bTop=()=>`<div class="gtopb"><span class="gname"><i>${ic("truck")}</i>Transport Boss</span><button type="button" class="ghelp" data-a="help" aria-label="How to play">?</button><a class="gtrain" href="#learn">${ic("book")}<span class="gtw">Staff training</span><span class="gtn">Training</span></a></div>`;
 let BTIMER=null,BDET=null;
 function bToast(t){const e=document.createElement("div");e.className="gtoast";e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2800)}
 function bHud(){const b=bBand(),clock=G.phase==="run"?ghm(G.t):G.phase==="plan"?"05:45":"";
@@ -258,6 +258,7 @@ function bSheet(j){const job=G.jobs.find(x=>x.id===j),cur=job.a||{};let sd=cur.d
  draw();el.addEventListener("click",e=>{const b=e.target.closest("button");if(e.target===el||(b&&b.dataset.x)){el.remove();return}if(!b)return;
   if(b.dataset.d){sd=+b.dataset.d;draw()}if(b.dataset.v){sv=+b.dataset.v;draw()}if(b.dataset.ok){job.a={d:sd,v:sv};job.state="booked";el.remove();bSave();bRender()}});document.body.appendChild(el);setTimeout(()=>el.classList.add("on"),320)}
 function bAct(a,v,el){
+ if(a==="help"){bHelp();return}
  if(bActTask(a,v)||bActComp(a,v)||bActTrade(a,v)||bActPlus(a,v))return;
  if(a==="new"){if(G&&!G.over&&G.stage!=="setup"&&G.day>0&&!confirm("Start a new firm? Your current one will be lost."))return;bNew(v==null?1:+v);G.cand=[];bRender();scrollTo(0,0);return}
  if(a==="cont"){G=bMig(bLoad());bRender();return}
