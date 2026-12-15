@@ -215,7 +215,7 @@ function vToggle(){
 function vFit(){const st=$("#vstage"),inn=st&&st.firstElementChild;if(!inn)return;inn.style.zoom="";inn.style.width="";
  const cs=getComputedStyle(st),ah=st.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom),aw=st.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
  const cw=Math.min(inn.scrollWidth,460),mx=aw>=560?1.4:1,s=Math.floor(Math.min(mx,ah/inn.scrollHeight,aw/cw)*1000)/1000;
- if(s!==1){inn.style.zoom=String(s);inn.style.width=(100/s).toFixed(2)+"%"}}
+ if(s!==1){inn.style.zoom=String(s);inn.style.width=(100/s).toFixed(2)+"%";if(inn.getBoundingClientRect().width>aw+2)inn.style.width="100%"}}
 function vCount(e){const n=parseInt(e.dataset.count,10);if(!n)return;const t0=performance.now(),dur=+e.dataset.cdur||900,run=t=>{const p=Math.min(1,(t-t0)/dur);e.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(run)};requestAnimationFrame(run)}
 function vCue(j){
  const st=$("#vstage"),s=VID[VS.k].s[VS.i];if(!st)return;VS.cur=j;
