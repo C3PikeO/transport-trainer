@@ -124,6 +124,7 @@ function vPickVoice(){if(!vCanSpeak())return null;const vs=speechSynthesis.getVo
  return vs.slice().sort((a,b)=>sc(b)-sc(a))[0]}
 if(vCanSpeak()){try{speechSynthesis.getVoices();speechSynthesis.addEventListener("voiceschanged",()=>{VS.vo=vPickVoice()})}catch(e){}}
 const vSay=t=>t.replace(/\bTM\b/g,"transport manager");
+const vSrc=i=>`audio/${VS.k}/${i}.mp3`+(typeof VAUDV!=="undefined"&&VAUDV[VS.k]?"?v="+VAUDV[VS.k]:"");
 const vTimes=i=>typeof VAUD!=="undefined"&&VAUD[VS.k]?VAUD[VS.k][i]:null;
 
 function vOpen(k){
@@ -190,7 +191,7 @@ function vGo(i){
  const st=$("#vstage");st.innerHTML=`<div class="vsc-in">${vScene(s)}</div>`;vFit();vBtn();
  if(s.t==="quiz"&&VS.ans[i]!=null){vCue(99);vShowFb(i,false);return}
  if(!VS.playing){VS.mode="";vCue(99);return}
- vCue(0);const tok=VS.tok;vSpeak(s.b,vTimes(i),`audio/${VS.k}/${i}.mp3`,d,()=>vNext(tok));
+ vCue(0);const tok=VS.tok;vSpeak(s.b,vTimes(i),vSrc(i),d,()=>vNext(tok));
 }
 function vSpeak(sents,times,src,d,done){
  const tok=VS.tok,el=$("#vid");
@@ -231,7 +232,7 @@ function vShowFb(i,speak){
  vFit();const cap=$("#vcap");if(cap){cap.classList.remove("all");cap.textContent=s.f[0]}
  if(!speak){VS.playing=false;vBtn();return}
  vBtn();const tok=VS.tok;
- vSpeak(s.f,false,`audio/${VS.k}/${i}f.mp3`,vWords(s.f.join(" "))/2.3+1.5,()=>{if(tok===VS.tok){VS.playing=false;vBtn();if(cap)cap.textContent="Press Continue when you're ready."}});
+ vSpeak(s.f,false,vSrc(i+"f"),vWords(s.f.join(" "))/2.3+1.5,()=>{if(tok===VS.tok){VS.playing=false;vBtn();if(cap)cap.textContent="Press Continue when you're ready."}});
  if(s.f[1]){const L=s.f[0].length/s.f.join(" ").length,au=VS.au,step=()=>{if(tok!==VS.tok||!cap)return;
   if(VS.mode==="aud"&&au.duration&&au.currentTime>au.duration*L){cap.textContent=s.f[1];return}
   if(VS.mode!=="aud"){VS.tt.push(setTimeout(()=>{if(tok===VS.tok)cap.textContent=s.f[1]},vWords(s.f[0])/2.3*1000+500));return}
