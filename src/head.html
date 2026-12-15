@@ -1130,6 +1130,55 @@ button.gnote.bwarn{border:0;cursor:pointer;text-align:left;background:color-mix(
 @keyframes bring{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--green) 45%,transparent)}50%{box-shadow:0 0 0 10px transparent}}
 .bq .ggrade{width:64px;height:64px;font-size:34px;border-radius:18px;justify-self:center}
 .game .gpanel{animation:none}
+/* v3: learn why, compliance, trading */
+.gsheet.on,.gsheet.on .gsb{animation:none}
+.bwhy{display:grid;gap:6px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--blue) 6%,var(--card));border:1px solid color-mix(in srgb,var(--blue) 18%,var(--line))}
+.bwhy>span{font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--blue)}
+.bwr{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.bwr b{flex:1 1 100%;font-size:14px}
+.bwr .gmini{background:var(--card);border:1px solid var(--line);min-height:32px;padding:6px 10px}
+.bcall .bwhy{margin-top:2px}
+.otc{border-top:4px solid var(--ink)}
+.otch{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.otch span{font-weight:800;letter-spacing:.01em}.otch small{color:var(--mute);font-size:12px}
+.otc ol,.otc ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.pil{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.pil li{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.4}
+.pil li .i{flex:none;width:17px;height:17px;margin-top:2px}
+.pil li.ok .i{color:var(--green)}.pil li.bad .i{color:var(--red)}.pil li.mid .i{color:#d98a00}
+.pihd{display:flex;gap:10px;align-items:center}.pihd>div{display:grid}.pihd small{color:var(--mute);font-size:12.5px}
+.pires{border-radius:14px;padding:12px 14px;display:grid;gap:4px}
+.pires b{font-size:20px}.pires p{margin:0;font-size:14px}
+.pires.none,.pires.warn{background:color-mix(in srgb,var(--green) 10%,var(--card))}.pires.none b,.pires.warn b{color:var(--green)}
+.pires.warn{background:color-mix(in srgb,#d98a00 10%,var(--card))}.pires.warn b{color:#a15c00}
+.pires.curt,.pires.susp,.pires.revoke{background:color-mix(in srgb,var(--red) 9%,var(--card))}.pires.curt b,.pires.susp b,.pires.revoke b{color:var(--red)}
+.mivr .ptab td small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+.mivr .ptab td:last-child{text-align:right;width:40%}
+.mvo{display:inline-block;font-size:12px;font-weight:800;padding:4px 8px;border-radius:8px;line-height:1.25}
+.mvo.S{background:color-mix(in srgb,var(--green) 12%,var(--card));color:var(--green)}
+.mvo.M{background:color-mix(in srgb,var(--blue) 10%,var(--card));color:var(--blue)}
+.mvo.U,.mvo.pending{background:color-mix(in srgb,#d98a00 14%,var(--card));color:#a15c00}
+.mvo.R{background:color-mix(in srgb,var(--red) 12%,var(--card));color:var(--red)}
+.mvo.na{background:var(--soft);color:var(--mute)}
+.ptab tr.missr td{color:var(--red)}
+.bcomp{border-color:color-mix(in srgb,var(--red) 35%,var(--line))}.bcomp .gfh b{display:flex;align-items:center;gap:6px}.bcomp .gfh .i{width:18px;height:18px;color:var(--red)}
+.bqall{border-color:color-mix(in srgb,var(--blue) 30%,var(--line))}
+.gtag.g{background:color-mix(in srgb,var(--green) 13%,var(--card));color:var(--green)}
+.gpay small{display:block;font-size:11px;font-weight:700;color:var(--mute);text-align:right}
+.gjob.lost{opacity:.6;gap:4px}.gjob.lost .gpay{color:var(--mute);text-decoration:line-through}
+.glost summary{cursor:pointer;font-size:14px;color:var(--mute);font-weight:700;padding:6px 0}.glost[open]{display:grid;gap:10px}
+.qsb .gh small{font-weight:600;color:var(--mute);font-size:12px;margin-left:6px}
+.qcost{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.qcost td{padding:7px 2px;border-bottom:1px solid var(--line);vertical-align:top}.qcost td:last-child{text-align:right;font-weight:700;white-space:nowrap}
+.qcost td small{display:block;color:var(--mute);font-size:12px}
+.qcost tr.qt td{font-weight:800;border-bottom:2px solid var(--ink)}.qcost tr.qr td{color:var(--mute)}
+.qcus{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:700}
+.crd{font-size:12px;font-weight:800;padding:4px 8px;border-radius:8px}.crd.good{background:color-mix(in srgb,var(--green) 12%,var(--card));color:var(--green)}.crd.slow{background:color-mix(in srgb,#d98a00 14%,var(--card));color:#a15c00}.crd.risky{background:color-mix(in srgb,var(--red) 12%,var(--card));color:var(--red)}
+.qprice{display:flex;align-items:center;justify-content:center;gap:6px}.qprice b{font-size:24px;min-width:110px;text-align:center;font-variant-numeric:tabular-nums}
+.qm{text-align:center;font-weight:800;margin:0}
+.brec{display:grid;gap:8px}.brec>div{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:var(--soft)}
+.brec>div>div:first-child{display:grid;gap:2px;flex:1 1 180px}.brec small{color:var(--mute);font-size:12.5px}.brec>div.od{background:color-mix(in srgb,var(--red) 6%,var(--card))}
+.brec .gmini{background:var(--card);border:1px solid var(--line)}
+
 /* the game is the app; training sits behind Staff training */
 body.gm .appbar,body.gm .desk-tabs,body.gm .bottom,body.gm .asof,body.gm .disc{display:none!important}
 body.gm{padding-bottom:0}

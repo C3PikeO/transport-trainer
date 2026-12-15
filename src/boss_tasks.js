@@ -18,7 +18,7 @@ function bTSanal(t){const R=bLastWeekRecs();
  return `<h2>Tachograph analysis</h2><p class="muted">Last week's downloaded records. Tap a day to read every activity, then flag any day with an infringement. Weekly limits are flagged on the driver's last day.</p>
  <div class="tleg">${Object.values(BTY).map(x=>`<span><i style="background:${x[1]}"></i>${x[0]}</span>`).join("")}<span><i style="background:var(--soft)"></i>Rest</span></div>
  <div class="gtabs">${R.map((r,i)=>`<button type="button" data-a="anald" data-v="${i}" class="${i===di?"on":""}">${esc(r.n)}</button>`).join("")}</div>${rows}
- ${res?`<div class="gout ${res.miss?"bad":"ok"}"><b>${ic(res.miss?"alert":"check")}${res.found} found · ${res.miss} missed · ${res.wrong} wrongly flagged</b><p>${res.miss?"Missed infringements stay on the record. DVSA can check the last 28 days at the roadside.":"Every infringement found. Each driver signs a debrief: evidence your systems work."}</p></div>
+ ${res?`<div class="gout ${res.miss?"bad":"ok"}"><b>${ic(res.miss?"alert":"check")}${res.found} found · ${res.miss} missed · ${res.wrong} wrongly flagged</b><p>${res.miss?"Missed infringements stay on the record. DVSA can check the last 28 days at the roadside.":"Every infringement found. Each driver signs a debrief: evidence your systems work."}</p></div>${res.miss||res.wrong?bWhy(["breaks","hours","tacho"]):""}
  <button type="button" class="btn wide" data-a="tsdone" data-v="anal">Debrief drivers and file the records</button>`:`<button type="button" class="btn wide" data-a="ansub">Submit analysis</button>`}`}
 function bTScards(t){return `<h2>Driver cards</h2><p class="muted">Download every card at least every 28 days, and keep the files for 12 months.</p>
  ${G.drv.map(d=>{const s=G.day-d.card,exp=d.tc-bWeek();return `<div class="gform"><div class="gfh"><b>${esc(d.n)}</b><small>Last download ${bfd(d.card)} · <span class="${s>28?"neg":s>21?"warnc":""}">${s} days ago</span></small></div>
@@ -37,7 +37,7 @@ function bTSchk(t){if(!G.drv.length)return `<h2>DVLA licence checks</h2><p class
  return `<h2>DVLA licence checks</h2><p class="muted">Each driver gives you a check code (valid 21 days). Read the record and decide.</p>
  <div class="gtabs">${G.drv.map((x,i)=>`<button type="button" data-a="chkd" data-v="${i}" class="${i===di?"on":""}">${esc(x.n)}${(t.a||{})[x.id]?" ✓":""}</button>`).join("")}</div>${bLicCard(d)}
  ${!ans?`<p class="small"><b>What can ${esc(d.n)} drive for you?</b></p><div class="tpick">${[["ce","Rigids and artics"],["c","Rigids only"],["none","No lorries"]].map(o=>`<button type="button" data-a="chka" data-v="${d.id}|${o[0]}">${o[1]}</button>`).join("")}</div>`:
- `<div class="gout ${ans===truthC?"ok":"bad"}"><b>${ic(ans===truthC?"check":"x")}${ans===truthC?"Correct":"Check again"}</b><p>${truthC==="ce"?"Valid C and C+E: rigids and artics.":truthC==="c"?"Only category C is valid: rigids, but not artics or drawbars.":"No valid lorry entitlement. Lorry entitlement runs to 45, then needs renewing every 5 years with a D4 medical."}${soon?" Lorry entitlement runs out soon: get the D4 medical and renewal done first.":""}${pts>=6?` ${pts} points: check more often and talk to the driver. 12 points within 3 years usually means a ban.`:""}</p>
+ `${ans===truthC?"":bWhy(["lic"])}<div class="gout ${ans===truthC?"ok":"bad"}"><b>${ic(ans===truthC?"check":"x")}${ans===truthC?"Correct":"Check again"}</b><p>${truthC==="ce"?"Valid C and C+E: rigids and artics.":truthC==="c"?"Only category C is valid: rigids, but not artics or drawbars.":"No valid lorry entitlement. Lorry entitlement runs to 45, then needs renewing every 5 years with a D4 medical."}${soon?" Lorry entitlement runs out soon: get the D4 medical and renewal done first.":""}${pts>=6?` ${pts} points: check more often and talk to the driver. 12 points within 3 years usually means a ban.`:""}</p>
   ${(soon||truthC!=="ce"&&d.lic.cats.some(c=>c[1]<bWeek()))&&!d.d4?`<button type="button" class="gmini" data-a="d4" data-v="${d.id}">${ic("doc")}Book D4 medical and renewal · £120</button>`:d.d4?`<p class="small pos">D4 done: entitlement renewed for 5 years.</p>`:""}</div>`}
  ${G.drv.every(x=>(t.a||{})[x.id])?`<button type="button" class="btn wide" data-a="tsx">File the checks</button>`:""}`}
 function bTScpc(t){return `<h2>Driver CPC</h2><p class="muted">35 hours of periodic training every 5 years, in courses of at least 7 hours. A course takes the driver off the road for the day.</p>
@@ -47,24 +47,27 @@ function bTScpc(t){return `<h2>Driver CPC</h2><p class="muted">35 hours of perio
 // ---------- workshop ----------
 function bPmiMake(v){const pos=BV[v.t].pos,notes=[["Lamps and reflectors","Satisfactory",0],["Steering","Satisfactory",0],["Wheel nuts torqued, indicators fitted","Yes",0]];
  v.faults.filter(f=>!f.fixed).forEach(f=>notes.push(["Defect found",f.txt+": NOT rectified",1,f]));
- return{v:v.id,svc:Math.floor(v.brk.svc),sec:Math.floor(v.brk.sec),park:Math.floor(v.brk.park),ty:pos.map((p,i)=>({p,mm:v.ty[i],dot:v.dot[i]})),notes,fl:{},done:0}}
+ return{v:v.id,svc:Math.floor(v.brk.svc),sec:Math.floor(v.brk.sec),park:Math.floor(v.brk.park),ty:pos.map((p,i)=>({p,mm:v.ty[i],dot:v.dot[i]})),notes,fl:{},done:0,bm:"laden"}}
 function bPmiTruth(r){const t={};if(r.svc<50)t.svc=1;if(r.sec<25)t.sec=1;if(r.park<16)t.park=1;r.ty.forEach((x,i)=>{const age=27-+x.dot.slice(2);if(x.mm<1)t["t"+i]=1;if(i<2&&age>10)t["t"+i]=1});r.notes.forEach((n,i)=>{if(n[2])t["n"+i]=1});return t}
 function bTSpmi(t){const r=t.r,v=bVeh(r.v),tr=bPmiTruth(r),fl=r.fl,done=r.done;
  const row=(k,a,b,c)=>`<tr class="${fl[k]?"fl":""} ${done?(tr[k]?(fl[k]?"okr":"missr"):(fl[k]?"falr":"")):""}" data-a="${done?"":"pmf"}" data-v="${k}"><td>${a}</td><td>${b}</td><td>${c||""}</td></tr>`;
  return `<h2>Safety inspection report</h2><p class="muted">${esc(v.reg)} is off the road today for its inspection. Tap every line that needs repair before you sign it off as roadworthy.</p>
  <div class="gform pmi"><div class="gfh"><b>Safety inspection record</b><small>${esc(v.reg)} · ${esc(BV[v.t].n)} · ${v.km.toLocaleString("en-GB")} km · ${bfd(G.day)}</small></div>
- <h4>Laden roller brake test</h4><table class="ptab"><tr><th>Brake</th><th>Efficiency</th><th></th></tr>${row("svc","Service",r.svc+"%")}${row("sec","Secondary",r.sec+"%")}${row("park","Parking",r.park+"%")}</table>
+ <h4>Brake performance</h4>${done?"":`<div class="tpick">${[["laden","Laden roller brake test · +£60"],["road","Road test only"]].map(o=>`<button type="button" data-a="pmbm" data-v="${o[0]}" class="${r.bm===o[0]?"on":""}">${o[1]}</button>`).join("")}</div>`}
+ ${r.bm==="laden"?`<table class="ptab"><tr><th>Brake</th><th>Efficiency</th><th></th></tr>${row("svc","Service",r.svc+"%")}${row("sec","Secondary",r.sec+"%")}${row("park","Parking",r.park+"%")}</table>`:`<p class="small warnc">Road test: "brakes pull up straight, feel fine." No efficiency figures, so a weak brake can't be seen. DVSA expects a laden roller brake test at every inspection.</p>`}
  <h4>Tyres <small>(tread, DOT code week then year)</small></h4><table class="ptab"><tr><th>Position</th><th>Tread</th><th>DOT</th></tr>${r.ty.map((x,i)=>row("t"+i,x.p+(i<2?" (steer)":""),x.mm.toFixed(1)+" mm",x.dot)).join("")}</table>
  <h4>Inspector's notes</h4><table class="ptab">${r.notes.map((n,i)=>row("n"+i,n[0],n[1],"")).join("")}</table></div>
- ${done?`<div class="gout ${done.miss?"bad":"ok"}"><b>${ic(done.miss?"alert":"check")}${done.found} repaired · ${done.miss} missed · ${done.wrong} not needed</b><p>Minimums: service brake 50%, secondary 25%, parking 16%. Tread at least 1 mm across three-quarters of the breadth. No tyre over 10 years old on a front steered axle. Defects must be rectified before use.</p></div>
+ ${done?`<div class="gout ${done.miss?"bad":"ok"}"><b>${ic(done.miss?"alert":"check")}${done.found} repaired · ${done.miss} missed · ${done.wrong} not needed</b><p>Minimums: service brake 50%, secondary 25%, parking 16%. Tread at least 1 mm across three-quarters of the breadth. No tyre over 10 years old on a front steered axle. Defects must be rectified before use.</p></div>${done.miss||done.wrong?bWhy(["road","wts"]):""}
  <button type="button" class="btn wide" data-a="tsx">File the record (keep 15 months)</button>`:`<button type="button" class="btn wide" data-a="pmis">Repair flagged items and sign off</button>`}`}
 function bTSmot(t){const v=bVeh(t.v),opt=t.o||{};
- if(t.res)return `<h2>Annual test: ${esc(v.reg)}</h2><div class="gout ${t.res.p?"ok":"bad"}"><b>${ic(t.res.p?"check":"x")}${t.res.p?"Pass":"Fail"}</b><p>${esc(t.res.x)}</p></div><button type="button" class="btn wide" data-a="tsx">Done</button>`;
+ if(t.res)return `<h2>Annual test: ${esc(v.reg)}</h2><div class="gout ${t.res.p?"ok":"bad"}"><b>${ic(t.res.p?"check":"x")}${t.res.p?"Pass":"Fail"}</b><p>${esc(t.res.x)}</p></div>${t.res.p?"":bWhy(["wts","road"])}<button type="button" class="btn wide" data-a="tsx">Done</button>`;
  return `<h2>Annual test: ${esc(v.reg)}</h2><p class="muted">Certificate expires ${bfd(v.test)}. The lorry is off the road today for the test. Bring the plating certificate.</p>
  <div class="gform"><label class="gchk"><input type="checkbox" data-a="moto" data-v="pre" ${opt.pre?"checked":""}><span><b>Pre-test inspection</b><small>£180. The garage checks and fixes it first.</small></span></label>
  <label class="gchk"><input type="checkbox" data-a="moto" data-v="lad" ${opt.lad?"checked":""}><span><b>Present it laden</b><small>DVSA advice: at least 65% of design axle weight, so the brake test is accurate.</small></span></label></div>
  <button type="button" class="btn wide" data-a="motb">Take the test · £450</button>`}
-function bTS(){const t=G.ts,f={anal:bTSanal,cards:bTScards,vu:bTSvu,chk:bTSchk,cpc:bTScpc,pmi:bTSpmi,mot:bTSmot}[t.k];
+// a prohibited lorry stays off the road until it's put right
+function bClearPn(v){if(!v.pn)return;const ok=!v.faults.some(f=>!f.fixed&&f.sev>=2)&&!v.ty.some((mm,i)=>mm<1||(i<2&&27-+v.dot[i].slice(2)>10))&&G.day<=v.test;if(ok){v.pn=0;v.hist.unshift({d:G.day,t:"Prohibition cleared"})}}
+function bTS(){const t=G.ts,f={anal:bTSanal,cards:bTScards,vu:bTSvu,chk:bTSchk,cpc:bTScpc,pmi:bTSpmi,mot:bTSmot,pi:bTSpi,mv:bTSmv}[t.k];if(t.k==="pi"||t.k==="mv")return `<div class="gts">${t.k==="pi"&&G.pi&&G.pi.step===0?`<button type="button" class="gback" data-a="tsx">${ic("left")}Back</button>`:""}${f(t)}</div>`;
  return `<div class="gts"><button type="button" class="gback" data-a="tsx">${ic("left")}Back</button>${f(t)}</div>`}
 function bActTask(a,v){
  if(a==="ts"){const k=v.replace(/\d+$/,""),id=+(v.match(/\d+$/)||[])[0]||0;
@@ -85,18 +88,20 @@ function bActTask(a,v){
  if(a==="d4"){const d=bDrv(+v);d.d4=1;d.lic.cats.forEach(c=>c[1]=Math.max(c[1],bWeek())+260);bPay(-120,`D4 medical and licence renewal, ${d.n}`,"staff");d.seen=bCan(d,"CE")?"C+E":"C";bSave();bRender();return 1}
  if(a==="cpcb"){const d=bDrv(+v);d.off=1;d.cpch=Math.min(35,d.cpch+7);if(d.cpch>=35)d.cpcExp=bWeek()+260;bPay(-120,`Driver CPC course, ${d.n}`,"staff");G.jobs.forEach(j=>{if(j.a&&j.a.d===d.id&&j.date===G.day)j.a=null});bSave();bRender();return 1}
  if(a==="pmf"){const r=G.ts.r;r.fl[v]=!r.fl[v];bSave();bRender();return 1}
+ if(a==="pmbm"){const r=G.ts.r;r.bm=v;if(v==="road"){delete r.fl.svc;delete r.fl.sec;delete r.fl.park}bSave();bRender();return 1}
  if(a==="pmis"){const r=G.ts.r,tr=bPmiTruth(r),ve=bVeh(r.v);let found=0,miss=0,wrong=0,cost=180;
   Object.keys(r.fl).filter(k=>r.fl[k]).forEach(k=>{if(tr[k]){found++;if(k==="svc"||k==="sec"||k==="park"){ve.brk={svc:gri(56,64),sec:gri(30,40),park:gri(20,26)};cost+=320}else if(k[0]==="t"){const i=+k.slice(1);ve.ty[i]=14;ve.dot[i]=String(bWeek()%52+1).padStart(2,"0")+"27";cost+=450}else{const f=r.notes[+k.slice(1)][3];if(f)f.fixed=1;cost+=180}}else{wrong++;cost+=60}});
   Object.keys(tr).forEach(k=>{if(!r.fl[k]){miss++;G.miss.road=(G.miss.road||0)+1}});
-  ve.faults=ve.faults.filter(f=>!f.fixed);ve.faults.forEach(f=>f.hidden=0);bPay(-cost,`Safety inspection and repairs, ${ve.reg}`,"maint");r.done={found,miss,wrong};ve.insp=G.day;
+  if(r.bm==="laden")cost+=60;ve.faults=ve.faults.filter(f=>!f.fixed);ve.faults.forEach(f=>f.hidden=0);bPay(-cost,`Safety inspection${r.bm==="laden"?" with laden brake test":""} and repairs, ${ve.reg}`,"maint");r.done={found,miss,wrong};
+  (ve.pmis=ve.pmis||[]).push({d:G.day,gap:G.day-ve.insp,lim:bInt(ve)*7,bm:r.bm,miss});if(ve.pmis.length>20)ve.pmis.shift();ve.insp=G.day;ve.odF=0;bClearPn(ve);
   ve.hist.unshift({d:G.day,t:`Safety inspection: ${found} repaired, ${miss} missed`});bSave();bRender();return 1}
  if(a==="moto"){G.ts.o=G.ts.o||{};G.ts.o[v]=!G.ts.o[v];bSave();return 1}
  if(a==="motb"){const ve=bVeh(G.ts.v),o=G.ts.o||{};let r=bPmiTruth(bPmiMake(ve)),bad=Object.keys(r).length>0;bPay(-(450+(o.pre?180:0)),`Annual test${o.pre?" and pre-test inspection":""}, ${ve.reg}`,"maint");
   if(o.pre&&bad){ve.brk={svc:gri(56,64),sec:gri(30,40),park:gri(20,26)};ve.ty=ve.ty.map((mm,i)=>mm<2?14:mm);ve.faults=[];bad=false;bPay(-400,`Pre-test repairs, ${ve.reg}`,"maint")}
   const p=!bad&&Math.random()>(o.lad?.04:.2);let x;
-  if(p){ve.test=Math.max(ve.test,G.day)+365;x="New certificate issued, valid for 12 months."}else x=bad?"Failed on defects your maintenance should have caught. Repair them and retest.":"The brakes couldn't be properly assessed unladen. Present it laden and retest.";
+  if(p){ve.test=Math.max(ve.test,G.day)+365;x="New certificate issued, valid for 12 months.";bClearPn(ve)}else x=bad?"Failed on defects your maintenance should have caught. Repair them and retest.":"The brakes couldn't be properly assessed unladen. Present it laden and retest.";
   ve.hist.unshift({d:G.day,t:`Annual test: ${p?"pass":"fail"}`});G.ts.res={p,x};bSave();bRender();return 1}
  if(a==="cal"){const ve=bVeh(+v);ve.cal=G.day+730;ve.vor=1;bPay(-120,`Tachograph calibration, ${ve.reg}`,"maint");ve.hist.unshift({d:G.day,t:"Tachograph calibrated"});bToast(`${ve.reg} calibrated. Off the road today.`);bSave();bRender();return 1}
  if(a==="svc"){const ve=bVeh(+v);ve.svcKm=ve.km+60000;ve.vor=1;bPay(-380,`Service, ${ve.reg}`,"maint");ve.hist.unshift({d:G.day,t:"Full service"});bToast(`${ve.reg} serviced. Off the road today.`);bSave();bRender();return 1}
- if(a==="fix"){const[vid,i]=v.split(":"),ve=bVeh(+vid),f=ve.faults[+i];bPay(-(f.sev>=3?450:f.sev===2?250:60),`Repair: ${f.txt}, ${ve.reg}`,"maint");ve.faults.splice(+i,1);ve.hist.unshift({d:G.day,t:"Repaired: "+f.txt});bSave();bRender();return 1}
+ if(a==="fix"){const[vid,i]=v.split(":"),ve=bVeh(+vid),f=ve.faults[+i];bPay(-(f.sev>=3?450:f.sev===2?250:60),`Repair: ${f.txt}, ${ve.reg}`,"maint");ve.faults.splice(+i,1);ve.hist.unshift({d:G.day,t:"Repaired: "+f.txt});bClearPn(ve);bSave();bRender();return 1}
  return 0}

@@ -8,15 +8,15 @@ function bHud(){const b=bBand(),clock=G.phase==="run"?ghm(G.t):G.phase==="plan"?
  <div class="gst"><div><small>Bank</small><b class="${G.cash<0?"neg":""}">${gmoney(G.cash)}</b></div>
  <div><small>Repute</small><span class="grep">${[0,1,2,3,4].map(i=>`<i class="${G.rep>=i+1?"on":G.rep>i?"half":""}">${ic("shield")}</i>`).join("")}</span></div>
  <div><small>OCRS</small><span class="gband ${b[0]}"><i></i>${b[1]}</span></div></div></div>`}
-function bTabs(){const un=G.phone.filter(m=>!m.read||m.ans==null&&bNeedsAns(m)).length;
- return `<div class="gtabs btabs">${[["today","Today",ic("sun")],["phone","Phone",ic("phone2"),un],["office","Office",ic("office")],["fleet","Fleet",ic("truck")],["money","Money",ic("bank")],["grow","Grow",ic("plus")]].map(t=>`<button type="button" data-a="tab" data-v="${t[0]}" class="${G.tab===t[0]?"on":""}">${t[2]}<span>${t[1]}</span>${t[3]?`<em class="r">${t[3]}</em>`:""}</button>`).join("")}</div>`}
+function bTabs(){const un=G.phone.filter(m=>!m.read||m.ans==null&&bNeedsAns(m)).length,oc=(G.pi&&G.pi.st!=="done"?1:0)+(G.mv&&G.mv.st==="booked"?1:0);
+ return `<div class="gtabs btabs">${[["today","Today",ic("sun")],["phone","Phone",ic("phone2"),un],["office","Office",ic("office"),oc],["fleet","Fleet",ic("truck")],["money","Money",ic("bank")],["grow","Grow",ic("plus")]].map(t=>`<button type="button" data-a="tab" data-v="${t[0]}" class="${G.tab===t[0]?"on":""}">${t[2]}<span>${t[1]}</span>${t[3]?`<em class="r">${t[3]}</em>`:""}</button>`).join("")}</div>`}
 const bNeedsAns=m=>m.kind==="def"||m.kind==="gd"||m.kind==="staff";
 // ---------- start, setup ----------
 function bStartScr(){const s=bLoad();
- return `<div class="gstart"><div class="ghero">${vVeh("artic",2.2)}</div><h1 class="h2">Transport Boss</h1><p class="muted">Start a haulage firm from nothing. Get your operator licence, lease lorries, hire drivers, win work and run every day live: breaks, breakdowns, DVSA checks and all. Every rule is a real one.</p>
- <div class="gfeat"><span>${ic("doc")}Get licensed</span><span>${ic("truck")}Run live days</span><span>${ic("phone2")}Take the calls</span><span>${ic("wrench2")}Keep it legal</span></div>
+ return `<div class="gstart"><div class="ghero">${vVeh("artic",2.2)}</div><h1 class="h2">Transport Boss</h1><p class="muted">Start a haulage firm from nothing. Get your operator licence, lease lorries, hire drivers, price and win work, and run every day live: breaks, breakdowns, DVSA checks and all. Cut corners and you'll answer to the traffic commissioner. Every rule is a real one.</p>
+ <div class="gfeat"><span>${ic("doc")}Get licensed</span><span>${ic("pound")}Price the work</span><span>${ic("truck")}Run live days</span><span>${ic("phone2")}Take the calls</span><span>${ic("wrench2")}Pass DVSA visits</span><span>${ic("shield")}Face the TC</span></div>
  ${s&&!s.over?`<button type="button" class="btn wide" data-a="cont">Continue: ${s.stage==="setup"?"setting up":bfds(s.day)}</button><button type="button" class="btn ghost wide mt8" data-a="new">Start a new firm</button>`:`<button type="button" class="btn wide" data-a="new">Start your firm</button>`}
- <p class="small muted mt8">Licence fees and financial standing are the real figures. Pay, wages and prices are game figures.</p></div>`}
+ <p class="small muted mt8">Licence fees, financial standing and the inquiry and DVSA processes are real. Pay, wages, prices and fuel are game figures.</p></div>`}
 const BSTEPS=["Your company","Operating centre","Maintenance","Insurance","Operator licence","Lorries","Drivers","Open for business"];
 function bSetup(){const s=G.step,head=`<div class="bsteps">${BSTEPS.map((x,i)=>`<i class="${i<s?"done":i===s?"on":""}"></i>`).join("")}</div><p class="bstep">Step ${s+1} of ${BSTEPS.length}</p><h2 class="bh">${BSTEPS[s]}</h2>`;
  let b="";
@@ -75,20 +75,34 @@ function bRecruit(){const C=G.cand;
 function bDayPlan(d){const js=G.jobs.filter(j=>j.date===G.day&&j.a&&j.a.d===d.id).sort((a,b)=>a.ready-b.ready);if(!js.length)return null;
  const tr={d:d.id,rushRoll:1};const segs=bSched(tr,Math.max(6,js[0].ready-(bHrs(bKm(G.oc.k,js[0].from))+.25)),0,bTasks(d,js));
  return{js,segs,dr:segs.filter(s=>s.ty==="drive").reduce((a,s)=>a+s.e-s.s,0),wo:segs.filter(s=>s.ty!=="brk").reduce((a,s)=>a+s.e-s.s,0),st:segs[0].s,en:segs[segs.length-1].e,km:segs.reduce((a,s)=>a+(s.km||0),0)}}
-function bJobCard(j){const d=j.a&&bDrv(j.a.d),v=j.a&&bVeh(j.a.v),fut=j.date>G.day,tags=[[gkg(j.kg),""],[`${Math.round(j.km)} km`,""],[`Ready ${ghm(j.ready)} · due ${ghm(j.due)}`,""]];
+function bJobCard(j){const d=j.a&&bDrv(j.a.d),v=j.a&&bVeh(j.a.v),fut=j.date>G.day,tags=[[gkg(j.kg),""],[`${Math.round(j.km)} km`,""],[`Ready ${ghm(j.ready)} · due ${ghm(j.due)}`,""]],cu=bCust(j.c);
+ if(j.bl)tags.unshift(["Backload","g"]);if(cu.chk&&cu.r!=="good")tags.push([cu.r==="risky"?"High credit risk":"Slow payer","r"]);
+ if(j.state==="lost")return `<div class="gjob lost"><div class="gjt"><div><b>${esc(j.load)}</b><small>${esc(j.c)} · ${esc(BPL[j.from][0])} → ${esc(BPL[j.to][0])}</small></div><span class="gpay">${j.q?gmoney(j.q):"—"}</span></div><p class="small muted">${j.lostBy?`Lost: they went with someone about ${gmoney(j.lostBy)} cheaper.`:"Declined."}</p></div>`;
  if(j.sp==="small")tags.push(["Small load?","w"]);else if(j.adr)tags.push(["Dangerous goods","r"]);if(j.sp==="lq")tags.push(["Limited quantities","w"]);if(j.sp==="intl")tags.push(["International","p"]);if(j.sp==="wide")tags.push(["Wide load","w"]);if(j.sp==="rush")tags.push(["Urgent","r"]);
- return `<div class="gjob ${j.a?"on":""}"><div class="gjt"><div><b>${esc(j.load)}</b><small>${esc(j.c)} · ${esc(BPL[j.from][0])} → ${esc(BPL[j.to][0])}${fut?` · <b>${bfds(j.date)}</b>`:""}</small></div><span class="gpay">${gmoney(j.pay)}</span></div>
+ return `<div class="gjob ${j.a?"on":""}"><div class="gjt"><div><b>${esc(j.load)}</b><small>${esc(j.c)} · ${esc(BPL[j.from][0])} → ${esc(BPL[j.to][0])}${fut?` · <b>${bfds(j.date)}</b>`:""}</small></div><span class="gpay">${j.state==="enq"?(j.offer?`<small>Offer</small>${gmoney(j.offer)}`:`<small>Price wanted</small>`):gmoney(j.pay)}</span></div>
  <div class="gtags">${tags.map(x=>`<span class="gtag ${x[1]}">${esc(x[0])}</span>`).join("")}</div>${j.note?`<p class="gjn">${esc(j.note)}</p>`:""}
  ${j.sp==="wide"?`<button type="button" class="gmini ${j.notified?"done":""}" data-a="notify" data-v="${j.id}">${ic(j.notified?"check":"doc")}${j.notified?"Police notified "+bfds(j.notified):"Send police notice"}</button>`:""}
- <div class="gja">${fut?(j.state==="booked"?`<span class="gwho">${ic("cal")}Booked for ${bfds(j.date)}</span>`:`<button type="button" class="btn line sm" data-a="book" data-v="${j.id}">${ic("cal")}Accept for ${bfds(j.date)}</button>`):
- j.a?`<span class="gwho">${ic("user")}${esc(d?d.n:"?")} · ${esc(v?v.reg:"?")}</span><button type="button" class="gmini" data-a="assign" data-v="${j.id}">Change</button><button type="button" class="gmini x" data-a="unassign" data-v="${j.id}">${ic("x")}</button>`:`<button type="button" class="btn line sm" data-a="assign" data-v="${j.id}">${ic("plus")}Assign</button>`}</div></div>`}
-function bPlanScr(){const today=G.jobs.filter(j=>j.date===G.day),fut=G.jobs.filter(j=>j.date>G.day),un=G.phone.filter(m=>m.day===G.day&&bNeedsAns(m)&&m.ans==null).length;
+ <div class="gja">${j.state==="enq"?(j.offer?`<button type="button" class="btn line sm" data-a="qacc" data-v="${j.id}">Accept ${gmoney(j.offer)}</button><button type="button" class="gmini" data-a="qopen" data-v="${j.id}">Counter</button><button type="button" class="gmini x" data-a="qdec" data-v="${j.id}">${ic("x")}</button>`:`<button type="button" class="btn line sm" data-a="qopen" data-v="${j.id}">${ic("pound")}Price it</button><button type="button" class="gmini x" data-a="qdec" data-v="${j.id}">${ic("x")}</button>`):
+ j.sub?`<span class="gwho">${ic("truck")}Subcontracted: ${esc(j.sub.n)} · ${gmoney(j.sub.cost)}</span><button type="button" class="gmini x" data-a="unsub" data-v="${j.id}">${ic("x")}</button>`:
+ fut?(j.state==="booked"?`<span class="gwho">${ic("cal")}Booked for ${bfds(j.date)}</span>`:`<button type="button" class="btn line sm" data-a="book" data-v="${j.id}">${ic("cal")}Accept for ${bfds(j.date)}</button>`):
+ j.a?`<span class="gwho">${ic("user")}${esc(d?d.n:"?")} · ${esc(v?v.reg:"?")}</span><button type="button" class="gmini" data-a="assign" data-v="${j.id}">Change</button><button type="button" class="gmini x" data-a="unassign" data-v="${j.id}">${ic("x")}</button>`:`<button type="button" class="btn line sm" data-a="assign" data-v="${j.id}" ${G.lic.sus>=G.day?"disabled":""}>${ic("plus")}Assign</button><button type="button" class="gmini" data-a="sub" data-v="${j.id}">Subcontract</button>`}</div></div>`}
+function bPlanScr(){const today=G.jobs.filter(j=>j.date===G.day&&j.state!=="lost"),lost=G.jobs.filter(j=>j.state==="lost"),fut=G.jobs.filter(j=>j.date>G.day&&j.state!=="lost"),un=G.phone.filter(m=>m.day===G.day&&bNeedsAns(m)&&m.ans==null).length,enq=G.jobs.filter(j=>j.state==="enq").length;
  const drv=G.drv.map(d=>{const p=bDayPlan(d),st=d.sick?"Sick":d.off?"On a course":p?"Working":"Free";return `<div class="bdrv"><div class="gav">${esc(d.n[0])}</div><div><b>${esc(d.n)}</b><small class="${d.sick||d.off?"neg":""}">${st}${p?` · ${ghm(p.st)}–${ghm(p.en)} · driving ${gdur(p.dr)} · duty ${gdur(p.wo)}`:""}</small><small>This week ${gdur(d.wk.dr)} driving · last week ${gdur(d.lw.dr)}</small></div></div>`}).join("");
- return `${un?`<button type="button" class="gnote bwarn" data-a="tab" data-v="phone">${ic("phone2")}<span><b>${un} message${un>1?"s":""} need${un>1?"":"s"} an answer</b> before you start the day.</span></button>`:""}
+ return `${bCompToday()}${G.lic.sus>=G.day?`<div class="gwarn">${ic("alert")}<span><b>Licence suspended until ${bfds(G.lic.sus)}.</b> Your lorries can't work. Subcontract jobs to a licensed haulier.</span></div>`:""}
+ ${G.lic.cur?`<div class="gnote">${ic("info")}<span>Curtailed until ${bfds(G.lic.cur.until)}: ${esc((bVeh(G.lic.cur.v)||{}).reg||"")} can't be used.</span></div>`:""}
+ ${enq?`<div class="gform bqall"><div class="gfh"><b>${enq} enquir${enq>1?"ies need":"y needs"} a price</b><small>Rate card: full cost plus ${G.rc}% (change it in Money)</small></div><div class="bbtns"><button type="button" class="btn sm" data-a="qall">${ic("pound")}Quote all at rate card</button></div><p class="small muted">Or price each job yourself below.</p></div>`:""}
+ ${un?`<button type="button" class="gnote bwarn" data-a="tab" data-v="phone">${ic("phone2")}<span><b>${un} message${un>1?"s":""} need${un>1?"":"s"} an answer</b> before you start the day.</span></button>`:""}
  <h3 class="gh">Drivers today</h3>${drv||`<p class="muted small">No drivers. Recruit in Grow.</p>`}
  <h3 class="gh">Today's work</h3>${today.length?today.map(bJobCard).join(""):`<p class="muted small">No work today.</p>`}
  ${fut.length?`<h3 class="gh">Coming up</h3>${fut.map(bJobCard).join("")}`:""}
+ ${lost.length?`<details class="glost"><summary>${lost.length} lost or declined</summary>${lost.map(bJobCard).join("")}</details>`:""}
  <div class="gend"><button type="button" class="btn wide" data-a="startday">${ic("play")}Start the day</button></div>`}
+function bCompToday(){let h="";
+ if(G.pi&&G.pi.st!=="done"&&G.pi.date===G.day)h+=`<div class="gform bcomp"><div class="gfh"><b>${ic("alert")}Public inquiry today, 10:00</b><small>${esc(G.pi.venue)}. You must attend before the day starts.</small></div><button type="button" class="btn wide" data-a="pihear">Go into the hearing</button></div>`;
+ else if(G.pi&&G.pi.st!=="done")h+=`<button type="button" class="gnote bwarn" data-a="tab" data-v="office">${ic("alert")}<span><b>Public inquiry on ${bfds(G.pi.date)}.</b> ${G.pi.sent?"Evidence sent.":`Evidence due ${bfds(G.pi.due)}.`} Prepare in the Office tab.</span></button>`;
+ if(G.mv&&G.mv.st!=="done"&&G.mv.date===G.day)h+=`<div class="gform bcomp"><div class="gfh"><b>${ic("wrench2")}DVSA maintenance investigation, 08:00</b><small>The examiner is at the gate. Meet them before the day starts.</small></div><button type="button" class="btn wide" data-a="mvvisit">Meet the examiner</button></div>`;
+ else if(G.mv&&G.mv.st==="booked")h+=`<div class="gnote">${ic("info")}<span>DVSA maintenance investigation on <b>${bfds(G.mv.date)}</b>. Get overdue inspections and repairs done first.</span></div>`;
+ return h}
 function bModeOf(tr,st){if(st.notStarted)return["Not started","rest"];if(st.fin)return["Finished","rest"];const s=st.seg;if(!s)return["Rest","rest"];
  const L={drive:"Driving",work:s.txt.startsWith("Loading")?"Loading":s.txt.startsWith("Unloading")?"Unloading":"Other work",brk:"Break",avail:"Availability"};return[L[s.ty],s.ty]}
 function bRunScr(){
@@ -112,46 +126,54 @@ function bLive(){const c=document.querySelector(".bclk em");if(c)c.lastChild.tex
 function bReport(){const R=G.res;
  return `<div class="gdeb"><h2>${bfds(R.day)}: end of day</h2>
  <div class="gsum"><div><small>Invoiced</small><b class="pos">${gmoney(R.jobs.reduce((a,j)=>a+j.amt,0))}</b></div><div><small>Fuel</small><b>${gmoney(R.fuel)}</b></div><div><small>Distance</small><b>${Math.round(R.km).toLocaleString("en-GB")} km</b></div><div><small>Bank</small><b class="${G.cash<0?"neg":""}">${gmoney(G.cash)}</b></div></div>
- ${R.jobs.length?`<ul class="glist">${R.jobs.map(j=>`<li class="${j.ok?(j.late?"missed":"ok"):"caught"}"><span>${ic(j.ok?"check":"x")}</span><div>${esc(j.t)}<small>${esc(j.c)} · ${esc(j.d)} · ${j.ok?(j.late?"Late: 15% knocked off · ":"")+gmoney(j.amt)+" invoiced, paid in 30 days":"Not delivered, not paid"}</small></div></li>`).join("")}</ul>`:`<p class="muted small">No work ran today.</p>`}
- <p class="small muted">Customers pay on 30-day terms, so cash comes in a month after the work. Fuel and wages go out now.</p>
+ ${R.jobs.length?`<ul class="glist">${R.jobs.map(j=>`<li class="${j.ok?(j.late?"missed":"ok"):"caught"}"><span>${ic(j.ok?"check":"x")}</span><div>${esc(j.t)}<small>${esc(j.c)} · ${esc(j.d)} · ${j.ok?(j.late?"Late: 15% knocked off · ":"")+gmoney(j.amt)+(j.sub?` invoiced, margin ${gmoney(j.margin)}`:" invoiced"):j.claim?`Goods damaged: ${gmoney(j.claim)} claim`:"Not delivered, not paid"}</small></div></li>`).join("")}</ul>${R.jobs.some(j=>j.claim)?bWhy(["carr"]):""}`:`<p class="muted small">No work ran today.</p>`}
+ <p class="small muted">Customers pay on 30-day terms, so cash comes in a month or more after the work. Fuel and wages go out now.</p>
  <button type="button" class="btn wide mt16" data-a="nextday">${bDow(G.day)===4?"Close the week":"Next day"}</button></div>`}
 function bWeekScr(){const W=G.wres,Q=G.qres;
  return `<div class="gdeb"><h2>Week ${W.wk} closed</h2>
  <ul class="glist">${W.list.map(x=>`<li class="ok"><span>${ic("user")}</span><div>${esc(x[0])}: ${gdur(x[1])} worked<small>Paid ${gmoney(x[2])} (contract minimum 45 h)</small></div></li>`).join("")}</ul>
  <div class="gsum"><div><small>Wages</small><b>${gmoney(W.wages)}</b></div><div><small>Leases</small><b>${gmoney(W.lease)}</b></div><div><small>Rent</small><b>${gmoney(W.rent)}</b></div><div><small>Insurance</small><b>${gmoney(W.ins)}</b></div></div>
+ ${W.fuel?`<p class="small">Diesel now ${(1.15*W.fuel).toFixed(2)} a litre before VAT (${W.fuel>=W.fuel0?"up":"down"} from ${(1.15*W.fuel0).toFixed(2)}). ${W.fuel>W.fuel0*1.02?"Check your rate card still covers it.":""}</p>`:""}
  ${Q?`<div class="gform bq"><div class="gfh"><b>Quarter ${Q.q} review</b><small>Average balance ${gmoney(Q.avg)} · financial standing ${gmoney(Q.need)}</small></div>
   <ul class="glist">${Q.goals.map(g=>`<li class="${g[1]?"ok":"caught"}"><span>${ic(g[1]?"check":"x")}</span><div>${esc(g[0])}</div></li>`).join("")}</ul>
-  <div class="ggrade g${["F","C","C","B","A","S"][Q.score]}">${["F","C","C","B","A","S"][Q.score]}</div>${Q.tc?`<div class="gwarn">${ic("alert")}<span>The traffic commissioner has written: your average balance is below financial standing. Repute down.</span></div>`:""}</div>`:""}
+  <div class="ggrade g${["F","C","C","B","A","S"][Q.score]}">${["F","C","C","B","A","S"][Q.score]}</div>${Q.tc?`<div class="gwarn">${ic("alert")}<span>${Q.tc>=2?"Second quarter below financial standing in a row. Expect a call-up letter.":"The traffic commissioner has written: your available funds averaged below financial standing. Show you meet it by next quarter, or you'll be called to a public inquiry."}</span></div>${bWhy(["olic","fin"])}`:""}</div>`:""}
  <button type="button" class="btn wide mt16" data-a="monday">Start ${bfds(G.day)}</button></div>`}
 // ---------- phone ----------
 function bPhoneScr(){if(!G.phone.length)return `<div class="gempty">${ic("phone2")}<b>No messages</b><span>Drivers, customers and the garage will message you here.</span></div>`;
  return `<div class="bphone">${G.phone.map(m=>{m.read=1;const opts=bMsgOpts(m);return `<div class="bmsg ${m.ans==null&&opts?"need":""}"><div class="bmh"><span class="gav">${esc(m.from[0])}</span><div><b>${esc(m.from)}</b><small>${bfds(m.day)} ${ghm(m.t)}</small></div></div>
-  <p class="bbub">${esc(m.txt)}</p>${m.ans!=null?`<div class="gout ${m.out[0]}"><b>${ic(m.out[0]==="ok"?"check":m.out[0]==="bad"?"x":"info")}${esc(m.out[1])}</b><p>${esc(m.out[2])}</p>${m.k?`<a class="gmini" href="#lesson/${m.k}">${ic("book")}Read the rule</a>`:""}</div>`:opts?`<div class="gopts">${opts.map((o,i)=>`<button type="button" class="gopt" data-a="ans" data-v="${m.id}|${i}">${esc(o)}</button>`).join("")}</div>`:""}</div>`}).join("")}</div>`}
+  <p class="bbub">${esc(m.txt)}</p>${m.ans!=null?`<div class="gout ${m.out[0]}"><b>${ic(m.out[0]==="ok"?"check":m.out[0]==="bad"?"x":"info")}${esc(m.out[1])}</b><p>${esc(m.out[2])}</p>${m.out[0]!=="ok"?bWhy(m.out[3]||[m.k]):""}</div>`:m.data&&m.data.why&&m.kind==="info"?bWhy(m.data.why,"Read up"):opts?`<div class="gopts">${opts.map((o,i)=>`<button type="button" class="gopt" data-a="ans" data-v="${m.id}|${i}">${esc(o)}</button>`).join("")}</div>`:""}</div>`}).join("")}</div>`}
 function bMsgOpts(m){if(m.kind==="def")return["Roadworthy: record it and carry on","Not roadworthy: fix it before it goes out"];if(m.kind==="gd")return GD[m.data.gd].o.map(o=>o[0]);if(m.kind==="staff")return["Yes, sort it","Not this time"];return null}
 function bMsgAns(id,i){const m=G.phone.find(x=>x.id===id);if(!m||m.ans!=null)return;m.ans=i;
  if(m.kind==="def"){const D=GDEF[m.data.def],v=bVeh(m.data.v),c=i===1?"fix":"ok";
   if(c==="fix"){bPay(-(D[2]||50),`Repair: ${D[0]}, ${v.reg}`,"maint");if(D[2]>=250)v.vor=1;v.hist.unshift({d:G.day,t:"Repaired: "+D[0]})}
   else if(D[1]==="fix"){v.faults.push({txt:D[0],sev:D[2]>=250?3:2,day:G.day,fixed:0});G.miss.road=(G.miss.road||0)+1}
+  G.ddr=G.ddr||{ok:0,bad:0};if(c==="ok"&&D[1]==="fix")G.ddr.bad++;else G.ddr.ok++;
   m.out=c===D[1]?["ok","Correct",D[3]+(c==="fix"&&D[2]>=250?" It's off the road today while it's repaired.":"")]:["bad","Not quite",D[3]];m.k="road"}
  else if(m.kind==="gd"){const d=GD[m.data.gd],o=d.o[i],fx=o[2];if(fx.c)bPay(fx.c,"Decision: "+o[0],"other");G.rep=Math.max(0,Math.min(5,G.rep+(fx.r||0)));G.ocrs=Math.max(0,G.ocrs+(fx.o||0));if(o[1]==="b")G.miss[d.k]=(G.miss[d.k]||0)+1;
   m.out=[{g:"ok",o:"mid",b:"bad"}[o[1]],{g:"Good call",o:"Legal, but…",b:"Costly mistake"}[o[1]],o[3]];m.k=d.k}
  else if(m.kind==="staff"){const d=G.drv.find(x=>x.n===m.from);if(d)d.morale=Math.max(0,Math.min(100,d.morale+(i===0?6:-6)));m.out=i===0?["ok","Sorted","Looking after drivers keeps them, and keeps them honest."]:["mid","Noted","Fair enough, but morale matters: unhappy drivers call in sick and leave."]}
- if(G.rep<=0)G.over="revoked";bSave();bRender()}
+ if(G.rep<=0){G.rep=.25;bPICall("rep")}bSave();bRender()}
 // ---------- office, fleet, money, grow ----------
 function bDue(days,lim){return days>lim?"bad":days>=lim-7?"warn":""}
 function bRow(k,ttl,sub,stat,cls,btn){const done=G.did[k];return `<div class="gtask ${done?"done":""}"><div><b>${esc(ttl)}</b><small>${sub}</small>${stat?`<small class="gl ${cls||""}">${stat}</small>`:""}</div>${done?`<span class="gdone">${ic("check")}Done</span>`:`<button type="button" class="btn line sm" data-a="ts" data-v="${k}">${btn||"Open"}</button>`}</div>`}
+function bCompOffice(){let h="";const p=G.pi,M=G.mv;
+ if(p&&p.st!=="done")h+=`<div class="gform bcomp"><div class="gfh"><b>${ic("alert")}Public inquiry, ${bfdl(p.date)}</b><small>Called ${bfds(p.called)} · evidence ${p.sent?"sent "+bfds(p.sent):"due "+bfds(p.due)}</small></div><p class="small">${p.iss.map(x=>esc(BPII[x.k].t(x.n||1))).join(" ")}</p><button type="button" class="btn sm" data-a="ts" data-v="pi">${p.sent?"Review the letter":"Read the letter and prepare"}</button></div>`;
+ if(M&&M.st==="booked")h+=`<div class="gform bcomp"><div class="gfh"><b>${ic("wrench2")}DVSA maintenance investigation, ${bfds(M.date)}</b><small>${M.why?esc(M.why):"Routine visit"}</small></div><p class="small">The examiner checks the lorries in the yard, 15 months of records, defect reporting, tyres, prohibitions and you as transport manager.</p></div>`;
+ if((G.und||[]).length)h+=`<h3 class="gh">Undertakings on your licence</h3><ul class="glist">${G.und.map(u=>`<li class="${u.br?"caught":"ok"}"><span>${ic(u.br?"alert":"check")}</span><div>${esc(BUND[u.k][0])}<small>Since ${bfds(u.from)}${u.br?` · broken ${u.br} time${u.br>1?"s":""}`:""}</small></div></li>`).join("")}</ul>`;
+ const hist=(G.piLog||[]).map(l=>`<li class="${l.out==="none"?"ok":"caught"}"><span>${ic("doc")}</span><div>Public inquiry: ${esc(BPIO[l.out][0])}<small>${bfds(l.day)} · transport manager repute ${l.tm}</small></div></li>`).concat((G.mvLog||[]).map(l=>`<li class="${l.ov==="S"||l.ov==="M"?"ok":"caught"}"><span>${ic("wrench2")}</span><div>Maintenance investigation: ${esc(BMVO["SMUR".indexOf(l.ov)][1].toLowerCase())}<small>${bfds(l.day)}</small></div></li>`));
+ if(hist.length)h+=`<h3 class="gh">Licence record</h3><ul class="glist">${hist.join("")}</ul>`;return h}
 function bOffice(){if(!G.drv.length)return `<p class="muted">No drivers yet.</p>`;const cd=Math.max(...G.drv.map(d=>G.day-d.card)),vu=G.veh.length?Math.max(...G.veh.map(v=>G.day-v.vu)):0,ck=Math.max(...G.drv.map(d=>G.day-d.chk)),R=bLastWeekRecs();
- return `<div class="gnote">${ic("info")}<span>The transport manager's paperwork. None of it happens unless you do it, and DVSA can check any of it.</span></div>
+ return `${bCompOffice()}<div class="gnote">${ic("info")}<span>The transport manager's paperwork. None of it happens unless you do it, and DVSA can check any of it.</span></div>
  <a class="gtrcard" href="#learn"><span class="nodeico" style="--mc:var(--ink);background:var(--ink)">${ic("book")}</span><span><b>Staff training</b><br><span class="small muted">Unsure of a rule? Videos, lessons, flashcards and tests for every unit.</span></span>${ic("arrow")}</a>
  ${bRow("anal","Tachograph analysis",R.length?`Last week's records for ${R.length} driver${R.length>1?"s":""}. Find the infringements, then debrief.`:"No records from last week yet.",R.length&&!G.did.anal?"Due this week":"","warn")}
- ${bRow("cards","Driver card downloads","At least every 28 days.",`Oldest: ${cd} days ago`,bDue(cd,28),"Open")}
- ${bRow("vu","Vehicle unit downloads","At least every 90 days.",`Oldest: ${vu} days ago`,bDue(vu,90),"Open")}
- ${bRow("chk","DVLA licence checks","About every 3 months, more often with points, and before anyone new drives.",G.drv.some(d=>d.seen==="Not checked")?"New driver not checked":ck>900?"":`Oldest: ${ck} days ago`,G.drv.some(d=>d.seen==="Not checked")?"bad":bDue(ck,91),"Open")}
+ ${bRow("cards","Driver card downloads","At least every 28 days.",`Oldest: ${cd} day${cd===1?"":"s"} ago`,bDue(cd,28),"Open")}
+ ${bRow("vu","Vehicle unit downloads","At least every 90 days.",`Oldest: ${vu} day${vu===1?"":"s"} ago`,bDue(vu,90),"Open")}
+ ${bRow("chk","DVLA licence checks","About every 3 months, more often with points, and before anyone new drives.",G.drv.some(d=>d.seen==="Not checked")?"New driver not checked":ck>900?"":`Oldest: ${ck} day${ck===1?"":"s"} ago`,G.drv.some(d=>d.seen==="Not checked")?"bad":bDue(ck,91),"Open")}
  ${bRow("cpc","Driver CPC","35 hours every 5 years.",G.drv.filter(d=>d.cpch<35).map(d=>`${esc(d.n)} ${d.cpch}/35 h, expires ${bfd(d.cpcExp*7)}`).join("<br>"),G.drv.some(d=>d.cpch<35&&d.cpcExp-bWeek()<6)?"bad":"","Open")}`}
 function bFleet(){const plan=G.phase==="plan";
  return `<h3 class="gh">Lorries</h3>${G.veh.map(v=>{const iv=bInt(v),pd=G.day-v.insp,minT=Math.min(...v.ty),open=v.faults.filter(f=>!f.hidden);
-  return `<div class="gform bveh"><div class="bvh"><div class="gvi">${vVeh(v.t,.7)}</div><div><b>${esc(v.reg)}</b><small>${esc(BV[v.t].n)} · ${v.age} yrs · ${v.km.toLocaleString("en-GB")} km${v.vor?' · <b class="neg">off the road today</b>':""}</small></div></div>
-  <div class="bvs"><div class="${pd>iv*7?"bad":pd>=iv*7-7?"warn":""}"><small>Safety inspection</small><b>${pd>iv*7?"Overdue":"Due "+bfds(v.insp+iv*7)}</b><small>every ${iv} weeks</small></div>
+  return `<div class="gform bveh"><div class="bvh"><div class="gvi">${vVeh(v.t,.7)}</div><div><b>${esc(v.reg)}</b><small>${esc(BV[v.t].n)} · ${v.age} yrs · ${v.km.toLocaleString("en-GB")} km${v.pn?' · <b class="neg">prohibited until put right</b>':v.vor?' · <b class="neg">off the road today</b>':""}</small></div></div>
+  <div class="bvs"><div class="${pd>iv*7?"bad":pd>=iv*7-7?"warn":""}"><small>Safety inspection</small><b>${pd>iv*7?"Overdue":"Due "+bfds(v.insp+iv*7)}</b><small>every ${iv} weeks${(v.pmis||[]).filter(p=>!p.first).slice(-1).map(p=>p.bm==="laden"?" · laden RBT":" · road test").join("")}</small></div>
   <div class="${G.day>v.test?"bad":v.test-G.day<35?"warn":""}"><small>Annual test</small><b>${G.day>v.test?"Expired":"to "+bfds(v.test)}</b></div>
   <div class="${G.day>v.cal?"bad":v.cal-G.day<35?"warn":""}"><small>Tacho calibration</small><b>${G.day>v.cal?"Expired":"to "+bfds(v.cal)}</b><small>every 2 years</small></div>
   <div class="${v.km>v.svcKm?"bad":v.svcKm-v.km<5000?"warn":""}"><small>Service</small><b>${v.km>v.svcKm?"Overdue":"at "+Math.round(v.svcKm/1000)+"k km"}</b></div>
@@ -160,10 +182,15 @@ function bFleet(){const plan=G.phase==="plan";
   ${plan&&!v.vor?`<div class="bbtns"><button type="button" class="btn line sm" data-a="ts" data-v="pmi${v.id}">Safety inspection · £180</button><button type="button" class="btn line sm" data-a="ts" data-v="mot${v.id}">Annual test</button><button type="button" class="btn line sm" data-a="cal" data-v="${v.id}">Calibrate · £120</button><button type="button" class="btn line sm" data-a="svc" data-v="${v.id}">Service · £380</button></div>`:plan?"":`<p class="small muted">Book workshop jobs at the start of a day.</p>`}
   ${v.hist.length?`<details class="small"><summary>History</summary>${v.hist.slice(0,8).map(h=>`<p class="small">${bfds(h.d)}: ${esc(h.t)}</p>`).join("")}</details>`:""}</div>`}).join("")}
  <h3 class="gh">Drivers</h3>${G.drv.map(d=>`<div class="gunit"><span class="gav">${esc(d.n[0])}</span><div><b>${esc(d.full)}</b><small>£${d.rate.toFixed(2)}/h · 45 h contract · licence on file: ${d.seen}${d.adr?" · ADR":""}</small><small>This week: ${gdur(d.wk.dr)} driving, ${gdur(d.wk.wo)} other work · last week ${gdur(d.lw.dr)} driving</small><div class="bmor"><i style="width:${d.morale}%"></i></div></div></div>`).join("")}`}
-function bMoney(){const rec=G.rec.reduce((a,r)=>a+r.amt,0),nx=G.rec.slice().sort((a,b)=>a.due-b.due)[0],wk=G.drv.reduce((a,d)=>a+d.guar*d.rate,0)+G.veh.reduce((a,v)=>a+(v.how==="lease"?BV[v.t].lease[0]:0)+(G.ins.motor?BV[v.t].ins:0),0)+(G.oc?G.oc.rent:0),fs=bFS(G.auth),avg=G.fsd.length?G.fsd.reduce((a,b)=>a+b,0)/G.fsd.length:G.cash;
+function bMoney(){const rec=G.rec.reduce((a,r)=>a+r.amt,0),nx=G.rec.slice().sort((a,b)=>a.due-b.due)[0],wk=G.drv.reduce((a,d)=>a+d.guar*d.rate,0)+G.veh.reduce((a,v)=>a+(v.how==="lease"?BV[v.t].lease[0]:0)+(G.ins.motor?BV[v.t].ins:0),0)+(G.oc?G.oc.rent:0),fs=bFS(G.auth),avg=G.fsd.length?G.fsd.reduce((a,b)=>a+b,0)/G.fsd.length:bAvail();
  return `<div class="ggrid"><div><small>Bank</small><b class="${G.cash<0?"neg":""}">${gmoney(G.cash)}</b><small>Overdraft limit ${gmoney(G.od)}</small></div><div><small>Owed to you</small><b>${gmoney(rec)}</b><small>${nx?`Next ${gmoney(nx.amt)} on ${bfds(nx.due)}`:"Nothing outstanding"}</small></div>
- <div><small>Weekly fixed costs</small><b>${gmoney(wk)}</b><small>Wages, leases, rent, insurance</small></div><div class="${avg<fs?"bad":""}"><small>Financial standing</small><b>${gmoney(fs)}</b><small>Quarter average ${gmoney(avg)}</small></div></div>
- <h3 class="gh">Bank statement</h3><div class="bled">${G.led.slice(0,40).map(l=>`<div><span>${bfds(l.d)}</span><span>${esc(l.t)}</span><b class="${l.a<0?"":"pos"}">${l.a<0?"":"+"}${gmoney(l.a)}</b></div>`).join("")}</div>`}
+ <div><small>Weekly fixed costs</small><b>${gmoney(wk)}</b><small>Wages, leases, rent, insurance</small></div><div class="${avg<fs?"bad":""}"><small>Financial standing</small><b>${gmoney(fs)}</b><small>Available funds, quarter average ${gmoney(avg)}</small></div></div>
+ <div class="ggrid"><div><small>Diesel</small><b>£${(1.15*G.fuel).toFixed(2)}</b><small>a litre before VAT · changes weekly</small></div><div><small>Bad debts</small><b class="${G.bad?"neg":""}">${gmoney(G.bad||0)}</b><small>Customers who went bust</small></div></div>
+ <h3 class="gh">Rate card</h3><div class="gform"><div class="gfh"><b>Quote at full cost plus ${G.rc}%</b><small>Used by "Quote all" and as the starting price when you price a job</small></div><div class="qprice"><button type="button" class="gmini" data-a="rc" data-v="-5">−5%</button><b>${G.rc}%</b><button type="button" class="gmini" data-a="rc" data-v="5">+5%</button></div>${bWhy(["cost"],"Costing")}</div>
+ <h3 class="gh">Money owed to you</h3>${G.rec.length?`<div class="brec">${G.rec.slice().sort((a,b)=>a.due-b.due).map(r=>{const od=G.day-r.due;return `<div class="${od>0?"od":""}"><div><b>${esc(r.c||r.txt)}</b><small>${esc(r.txt)} · ${gmoney(r.amt)} · ${od>0?`<b class="neg">${od} day${od>1?"s":""} overdue</b>`:`due ${bfds(r.due)}`}${r.lc?` · claimed ${gmoney(r.lc)} + interest`:""}</small></div>${od>0?`<div class="bbtns">${r.ch?"":`<button type="button" class="gmini" data-a="chase" data-v="${r.id}">Chase</button>`}${r.lc?"":`<button type="button" class="gmini" data-a="claim" data-v="${r.id}">Claim ${gmoney(bLateFix(r.amt))} + interest</button>`}</div>`:""}</div>`}).join("")}</div>
+ <p class="small muted">Late Payment Act: on overdue business invoices you can claim interest at 8% above the Bank of England base rate, plus a fixed £40, £70 or £100 depending on the size of the debt.</p>${bWhy(["comm"],"Payments and credit")}`:`<p class="small muted">Nothing owed.</p>`}
+ <h3 class="gh">Customers</h3><div class="brec">${Object.values(G.cust||{}).map(c=>`<div><div><b>${esc(c.n)}</b><small>${c.gone?"In administration":c.chk?{good:"Pays on time",slow:"Slow payer",risky:"High risk: ask for payment upfront"}[c.r]:"Credit not checked"}${c.rel<.95?" · unhappy with you":""}</small></div>${c.chk?"":`<button type="button" class="gmini" data-a="cchk2" data-v="${esc(c.n)}">Credit check · £15</button>`}</div>`).join("")}</div>
+ <h3 class="gh">Bank statement</h3><div class="bled">${G.led.slice(0,40).map(l=>`<div><span>${bfds(l.d)}</span><span>${esc(l.t)}</span><b class="${l.a<0?"":"pos"}">${l.a===0?"—":(l.a<0?"":"+")+gmoney(l.a)}</b></div>`).join("")}</div>`}
 function bGrow(){const spec=G.veh.length;
  return `<div class="ggrid"><div><small>Licence</small><b>${G.lic.type==="si"?"Standard international":"Standard national"}</b>${G.lic.up?`<small>International from ${bfds(G.lic.up)}</small>`:""}</div><div><small>Authorised</small><b>${G.lic.auth} vehicles</b>${G.lic.var?`<small>+1 from ${bfds(G.lic.var)}</small>`:""}</div><div><small>Specified</small><b>${spec}</b><small>Margin ${G.lic.auth-spec}</small></div><div><small>Operating centre</small><b>${G.oc.cap} spaces</b></div></div>
  <h3 class="gh">Licence changes</h3>
@@ -176,11 +203,11 @@ function bGrow(){const spec=G.veh.length;
 function bCallScr(){const c=G.call,o=G.lastOut;
  return `<div class="bcall"><div class="bcb"><div class="bcr"><span class="gav">${esc(c.who[0])}</span><div><small>Incoming call · ${ghm(G.t)}</small><b>${esc(c.who)}</b></div></div><p class="bbub">${esc(c.txt)}</p>
  <div class="gopts">${c.opts.map((x,i)=>`<button type="button" class="gopt" data-a="callans" data-v="${i}">${esc(x[0])}</button>`).join("")}</div></div></div>`}
-function bOutScr(){const o=G.lastOut;return `<div class="bcall"><div class="bcb"><div class="gout ${o[0]}"><b>${ic(o[0]==="ok"?"check":o[0]==="bad"?"x":"info")}${esc(o[1])}</b>${o[2].split("\n").map(x=>`<p>${esc(x)}</p>`).join("")}</div><button type="button" class="btn wide" data-a="outok">Carry on</button></div></div>`}
+function bOutScr(){const o=G.lastOut;return `<div class="bcall"><div class="bcb"><div class="gout ${o[0]}"><b>${ic(o[0]==="ok"?"check":o[0]==="bad"?"x":"info")}${esc(o[1])}</b>${o[2].split("\n").map(x=>`<p>${esc(x)}</p>`).join("")}</div>${o[0]!=="ok"&&o[3]?bWhy(o[3]):""}<button type="button" class="btn wide" data-a="outok">Carry on</button></div></div>`}
 // ---------- results ----------
 function bResult(){const weak=Object.entries(G.miss).sort((a,b)=>b[1]-a[1]).slice(0,5);
- return `<div class="gres"><div class="ggrade gF">${G.over==="bust"?"£":"!"}</div><h2>${G.over==="bust"?"Out of money":"Licence revoked"}</h2><p class="muted">${G.over==="bust"?"The bank stopped your payments past the overdraft limit. The firm went into administration.":"Your repute hit zero, so the traffic commissioner revoked the licence and disqualified you as transport manager."} You lasted until ${bfds(G.day)}.</p>
- ${weak.length?`<h3 class="gh">Rules to revisit</h3><div class="gweak">${weak.map(([k,n])=>`<a href="#lesson/${k}">${esc(T[k]||k)}<em>${n}</em></a>`).join("")}</div>`:""}
+ return `<div class="gres"><div class="ggrade gF">${G.over==="bust"?"£":"!"}</div><h2>${G.over==="bust"?"Out of money":"Licence revoked"}</h2><p class="muted">${G.over==="bust"?"The bank stopped your payments past the overdraft limit. The firm went into administration.":"After a public inquiry, the traffic commissioner revoked your licence, disqualified the company and found that you lost your good repute as transport manager."} You lasted until ${bfds(G.day)}.</p>
+ ${weak.length?`<h3 class="gh">Rules to revisit</h3><div class="gweak">${weak.map(([k,n])=>`<a href="#lesson/${k}">${esc(T[k]||k)}<em>${n}</em></a>`).join("")}</div>${bWhy(weak.map(x=>x[0]).slice(0,3),"Start with these")}`:""}
  <button type="button" class="btn wide mt16" data-a="new">Start a new firm</button></div>`}
 // ---------- render & actions ----------
 function bRender(){const el=bEl();if(!el)return;let body;
@@ -194,19 +221,19 @@ function bRender(){const el=bEl();if(!el)return;let body;
  el.onclick=e=>{const b=e.target.closest("[data-a]");if(!b||!el.contains(b))return;bAct(b.dataset.a,b.dataset.v,b)};
  bLoop()}
 function bLoop(){clearInterval(BTIMER);BTIMER=null;if(!G||G.phase!=="run"||!G.run||G.call||G.lastOut)return;
- BTIMER=setInterval(()=>{if(!bEl()||bEl().hidden||view()!=="game"){clearInterval(BTIMER);return}
+ BTIMER=setInterval(()=>{if(!bEl()||bEl().hidden||view()!=="game"){clearInterval(BTIMER);return}if(document.getElementById("vid"))return;
   bTick(.025*G.spd);if(G.phase!=="run"||G.call){bSave();bRender();return}if(G.tab==="today")bLive();else{const c=document.querySelector(".bclk em");if(c)c.lastChild.textContent=ghm(G.t)}},100)}
 function bSheet(j){const job=G.jobs.find(x=>x.id===j),cur=job.a||{};let sd=cur.d,sv=cur.v;
  const el=document.createElement("div");el.className="gsheet";const draw=()=>{el.innerHTML=`<div class="gsb"><div class="gsh"><b>${esc(job.load)}</b><small>${gkg(job.kg)} · ${esc(BPL[job.from][0])} → ${esc(BPL[job.to][0])} · ${Math.round(job.km)} km · ready ${ghm(job.ready)}, due ${ghm(job.due)}</small></div>
   <h3 class="gh">Driver</h3><div class="gch">${G.drv.map(d=>{const p=bDayPlan(d),dis=d.sick||d.off;return `<button type="button" data-d="${d.id}" class="${sd===d.id?"on":""}" ${dis?"disabled":""}><b>${esc(d.n)}</b><small>${dis?(d.sick?"Sick":"On a course"):d.seen==="Not checked"?"Licence not checked":d.seen}${d.adr?" · ADR":""}</small><small>${p?`Today: driving ${gdur(p.dr)}`:"Free today"} · week ${gdur(d.wk.dr)}</small></button>`}).join("")}</div>
-  <h3 class="gh">Lorry</h3><div class="gch">${G.veh.map(v=>`<button type="button" data-v="${v.id}" class="${sv===v.id?"on":""}" ${v.vor?"disabled":""}><b>${esc(BV[v.t].n)}</b><small>${gkg(BV[v.t].pay)} payload</small><small>${esc(v.reg)}${v.vor?" · off road":""}</small></button>`).join("")}</div>
+  <h3 class="gh">Lorry</h3><div class="gch">${G.veh.map(v=>`<button type="button" data-v="${v.id}" class="${sv===v.id?"on":""}" ${v.vor?"disabled":""}><b>${esc(BV[v.t].n)}</b><small>${gkg(BV[v.t].pay)} payload</small><small>${esc(v.reg)}${v.pn?" · prohibited":G.lic.cur&&G.lic.cur.v===v.id?" · curtailed":v.vor?" · off road":""}</small></button>`).join("")}</div>
   <div class="grow2"><button type="button" class="btn ghost" data-x="1">Cancel</button><button type="button" class="btn" data-ok="1" ${sd&&sv?"":"disabled"}>Assign</button></div></div>`};
  draw();el.addEventListener("click",e=>{const b=e.target.closest("button");if(e.target===el||(b&&b.dataset.x)){el.remove();return}if(!b)return;
-  if(b.dataset.d){sd=+b.dataset.d;draw()}if(b.dataset.v){sv=+b.dataset.v;draw()}if(b.dataset.ok){job.a={d:sd,v:sv};job.state="booked";el.remove();bSave();bRender()}});document.body.appendChild(el)}
+  if(b.dataset.d){sd=+b.dataset.d;draw()}if(b.dataset.v){sv=+b.dataset.v;draw()}if(b.dataset.ok){job.a={d:sd,v:sv};job.state="booked";el.remove();bSave();bRender()}});document.body.appendChild(el);setTimeout(()=>el.classList.add("on"),320)}
 function bAct(a,v,el){
- if(bActTask(a,v))return;
+ if(bActTask(a,v)||bActComp(a,v)||bActTrade(a,v))return;
  if(a==="new"){bNew();G.cand=[];bRender();scrollTo(0,0);return}
- if(a==="cont"){G=bLoad();bRender();return}
+ if(a==="cont"){G=bMig(bLoad());bRender();return}
  if(a==="restart"){if(confirm("Start a new firm? This one will be lost.")){bNew();bRender()}return}
  if(a==="tab"){G.tab=v;BDET=null;bSave();bRender();scrollTo(0,0);return}
  // setup
@@ -238,8 +265,9 @@ function bAct(a,v,el){
  if(a==="unassign"){const j=G.jobs.find(j=>j.id===+v);j.a=null;j.state="open";bSave();bRender();return}
  if(a==="book"){const j=G.jobs.find(j=>j.id===+v);j.state="booked";bToast(`Booked for ${bfds(j.date)}. Assign it on the day.`);bSave();bRender();return}
  if(a==="notify"){const j=G.jobs.find(j=>j.id===+v);if(!j.notified){let clear=0,d=G.day+1;while(d<j.date){if(bDow(d)<5)clear++;d++}j.notified=G.day;if(clear<2){j.lateN=1;bToast("Less than 2 clear working days' notice: too late for this date.")}else bToast("Police notified with "+clear+" clear working days.")}bSave();bRender();return}
- if(a==="startday"){if(!G.ins.motor){bToast("You can't put lorries on the road without motor insurance.");return}if(G.phone.some(m=>m.day===G.day&&bNeedsAns(m)&&m.ans==null)){G.tab="phone";bRender();bToast("Answer today's messages first.");return}
-  if(!G.jobs.some(j=>j.date===G.day&&j.a)){if(!confirm("No work assigned. Start the day anyway?"))return}
+ if(a==="startday"){if(G.pi&&G.pi.st!=="done"&&G.pi.date===G.day){bToast("Your public inquiry is this morning.");return}if(G.mv&&G.mv.st!=="done"&&G.mv.date===G.day){bToast("The DVSA examiner is waiting.");return}
+  if(!G.ins.motor){bToast("You can't put lorries on the road without motor insurance.");return}if(G.phone.some(m=>m.day===G.day&&bNeedsAns(m)&&m.ans==null)){G.tab="phone";bRender();bToast("Answer today's messages first.");return}
+  if(!G.jobs.some(j=>j.date===G.day&&(j.a||j.sub))){if(!confirm("No work assigned. Start the day anyway?"))return}
   G.jobs.filter(j=>j.sp==="wide"&&j.lateN).forEach(j=>j.notified=0);bStartDay();BDET=null;bRender();return}
  if(a==="spd"){if(+v===0)G.run=G.run?0:1;else{G.spd=+v;G.run=1}bSave();bRender();return}
  if(a==="skip"){let n=0;G.run=1;while(G.phase==="run"&&!G.call&&n<2000){bTick(.05);n++}bSave();bRender();return}
@@ -253,6 +281,9 @@ function bAct(a,v,el){
   bMorning();bRender();scrollTo(0,0);return}
  if(a==="ans"){const[id,i]=v.split("|");bMsgAns(+id,+i);return}
 }
-function bossGame(){if(!G||G.over){const s=bLoad();G=s&&!s.over?s:null}if(G&&G.phase==="run")G.run=0;bRender()}
+function bossGame(){if(!G||G.over){const s=bLoad();G=s&&!s.over?s:null}if(G)bMig(G);if(G&&G.phase==="run")G.run=0;bRender()}
 // leaving the game for training: pause the clock and save where you are
 function bLeave(){clearInterval(BTIMER);BTIMER=null;if(G&&!G.over){if(G.phase==="run")G.run=0;bSave()}}
+
+// test hook (used by automated checks)
+try{window.__boss={get G(){return G},set G(x){G=x},bMVBook,bPICall,bRender,bSave}}catch(e){}

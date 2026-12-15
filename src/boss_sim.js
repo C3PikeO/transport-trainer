@@ -6,11 +6,16 @@ function bLoad(){try{const s=localStorage.getItem(BKEY);return s?JSON.parse(s):n
 const bWeek=()=>bWk(G.day);
 const bFS=n=>n?8000+(n-1)*4500:0;
 function bPay(amt,txt,cat){G.cash+=amt;G.led.unshift({d:G.day,t:txt,a:Math.round(amt),c:cat||""});if(G.led.length>120)G.led.length=120}
+// fields added in v3 (compliance and trading); also upgrades older saves
+function bMig(g){const D={v:3,fuel:1,rc:15,cust:{},pi:null,piLog:[],piCool:0,piFrom:-999,mv:null,mvLog:[],und:[],lapse:[],proh:[],ddr:{ok:0,bad:0},anw:{},anl:{},fs3:[],fsWarn:{n:0},fsGrace:0,bad:0,rbt:0,ddrSys:0};
+ for(const k in D)if(g[k]==null)g[k]=JSON.parse(JSON.stringify(D[k]));(g.veh||[]).forEach(v=>{if(!v.pmis)v.pmis=[{d:v.insp,first:1}]});
+ (g.jobs||[]).forEach(j=>{if(!j.state||j.state==="open"&&j.pay==null)j.state="open";if(j.mkt==null)j.mkt=j.pay||0});(g.rec||[]).forEach(r=>{if(r.pay==null){r.pay=r.due;r.id=r.id||Math.random()}});return g}
 function bNew(){
  G={v:2,stage:"setup",step:0,co:"Kestrel Haulage Ltd",day:0,cash:60000,od:10000,led:[],rec:[],nid:1,
   oc:null,mplan:null,ins:{el:0,motor:0,git:0,pl:0},lic:null,auth:0,veh:[],drv:[],cand:[],ad:0,
   rep:5,ocrs:0,phone:[],jobs:[],trips:[],phase:"plan",t:5.75,spd:1,run:0,call:null,res:null,wres:null,qres:null,
   hid:[],miss:{},did:{},ts:null,fsd:[],q:1,qStart:0,stats:{inc:0,prohib:0,late:0,jobs:0,pmiLate:0},over:0,tab:"today",nextMsg:0,seen:[]};
+ bMig(G);
  bPay(60000,"Opening balance: share capital and start-up loan","bank");G.cash=60000;
  bSave();
 }
@@ -22,7 +27,7 @@ function bHire(c,rate){const d={id:G.nid++,n:c.n,full:c.full,lic:c.lic,adr:c.adr
   card:G.day,chk:c.chk.dvla?G.day:-999,seen:c.chk.dvla?(bCan({lic:c.lic},"CE")?"C+E":bCan({lic:c.lic},"C")?"C":"none"):"Not checked",hist:[],wk:{dr:0,wo:0,days:[]},lw:{dr:0,wo:0},sick:0,off:0,start:G.day,rtw:c.rtw};
  G.drv.push(d);return d}
 function bAddVeh(t,how){const v=bNewVeh(t,how);v.id=G.nid++;const d=G.day;
- v.insp=how==="lease"?d:d-7*gri(2,5);v.test=how==="lease"?d+gri(150,300):d+gri(20,120);v.cal=d+(how==="lease"?gri(300,600):gri(30,200));v.vu=d;v.svcKm=v.km+gri(5000,50000);
+ v.insp=how==="lease"?d:d-7*gri(2,5);v.pmis=[{d:v.insp,first:1}];v.test=how==="lease"?d+gri(150,300):d+gri(20,120);v.cal=d+(how==="lease"?gri(300,600):gri(30,200));v.vu=d;v.svcKm=v.km+gri(5000,50000);
  if(how==="buy"){bPay(-BV[t].buy[0],`Bought ${BV[t].n} ${v.reg}`,"veh")}
  G.veh.push(v);return v}
 // ---------- jobs ----------
@@ -35,12 +40,13 @@ function bMakeJob(date){const T=gpick(BJT),from=gpick(T[4]),to=gpick(T[5]),kg=gr
  if(T[3]==="adr")j.adr=1;if(T[3]==="wide"){j.note="Over 3 m wide: the police need 2 clear working days' notice.";j.date=bWorkAdd(G.day,3)}
  if(T[3]==="intl")j.note="Hire or reward abroad. The Eurotunnel crossing counts as a break for the driver.";
  if(T[3]==="rush")j.note="Customer wants it delivered and the lorry back today.";
+j.mkt=bMarket(j);j.state="enq";j.pay=null;if(Math.random()<.4)j.offer=bRound5(j.mkt*(.84+Math.random()*.16));bCust(j.c);
  return j}
 function bWorkAdd(day,n){let d=day;while(n>0){d++;if(bDow(d)<5)n--}return d}
 function bBoard(){
- G.jobs=G.jobs.filter(j=>j.date>=G.day&&(j.a||j.date===G.day||j.state==="booked"||j.date>G.day));
+ G.jobs=G.jobs.filter(j=>j.date>=G.day&&j.state!=="lost"&&(j.a||j.date===G.day||j.state==="booked"||j.date>G.day));
  G.jobs=G.jobs.filter(j=>!(j.date<G.day));
- const n=Math.max(3,Math.min(9,G.veh.length*2+2));for(let i=0;i<n;i++)G.jobs.push(bMakeJob(G.day));
+ const n=Math.max(4,Math.min(11,G.veh.length*2+3));for(let i=0;i<n;i++){const j=bMakeJob(G.day);G.jobs.push(j);if(Math.random()<.4){const b=bBackload(j);if(b)G.jobs.push(b)}}
  if(Math.random()<.6){const j=bMakeJob(bWorkAdd(G.day,gri(1,3)));G.jobs.push(j)}
 }
 // ---------- day plan (tasks -> timed segments) ----------
@@ -105,21 +111,21 @@ function bFire(tr,e){const d=bDrv(tr.d),v=bVeh(tr.v),s=bSegAt(tr,G.t)||{};
  else if(e.k==="dvsa"){G.call={tr:tr.id,k:"dvsa",who:d.n,txt:`DVSA have pulled me into a check site ${near}. They want my card and the vehicle docs.`,opts:[["OK, cooperate fully",0]]}}
  else if(e.k==="wait"){G.call={tr:tr.id,k:"wait",who:d.n,txt:`The load isn't ready at the collection. They reckon about an hour and a half. How do I record the wait on the tacho?`,opts:[["Other work: I'm waiting to load, not free to leave",0],["Break: put it on the bed symbol",1],["Availability: we knew about it in advance",2]]}}
  else if(e.k==="push"){G.call={tr:tr.id,k:"push",who:d.n,txt:`I'm about 25 minutes from the drop and I'm due my 45-minute break. Can I push on and take it after I've tipped?`,opts:[["No: take the full 45 now",0],["Yes, push on",1]]}}
- else if(e.k==="extra"){const j=bMakeJob(G.day);j.extra=1;G.call={tr:tr.id,k:"extra",who:"Customer",txt:`Hi, it's ${j.c}. Can your driver collect "${j.load}" (${gkg(j.kg)}) from ${BPL[j.from][0]} to ${BPL[j.to][0]} on the way back? We'll pay ${gmoney(j.pay)}.`,j,opts:[["Yes, add it to his day",0],["No thanks, not today",1]]}}
+ else if(e.k==="extra"){const j=bMakeJob(G.day);j.extra=1;j.pay=bRound5(j.mkt*(1.05+Math.random()*.15));G.call={tr:tr.id,k:"extra",who:"Customer",txt:`Hi, it's ${j.c}. Can your driver collect "${j.load}" (${gkg(j.kg)}) from ${BPL[j.from][0]} to ${BPL[j.to][0]} on the way back? We'll pay ${gmoney(j.pay)}.`,j,opts:[["Yes, add it to his day",0],["No thanks, not today",1]]}}
  G.run=0;bSave();
 }
 function bAnswer(i){const c=G.call,tr=G.trips.find(x=>x.id===c.tr),d=tr&&bDrv(tr.d),v=tr&&bVeh(tr.v);let out=null;
- if(c.k==="bd"){if(i===0){bPay(-450,`Breakdown recovery and roadside repair, ${v.reg}`,"maint");bReplan(tr,G.t,[{k:"work",h:2,txt:"Waiting for recovery and repair"}]);out=["ok","Correct","Safety first. The wait isn't known in advance, so the driver records it as other work. Repair cost £450."]}
+ if(c.k==="bd"){if(i===0){bPay(-450,`Breakdown recovery and roadside repair, ${v.reg}`,"maint");bReplan(tr,G.t,[{k:"work",h:2,txt:"Waiting for recovery and repair"}]);out=["ok","Correct","Safety first. Never drive on with a safety-critical defect. While he waits for the repair he records other work. Repair cost £450.",["road"]]}
   else{v.faults.push({txt:c.f,sev:c.sev,day:G.day,fixed:0});G.miss.road=(G.miss.road||0)+1;
-   if(Math.random()<.35){bPay(-6000,`Crash: ${v.reg} driven with a known fault`,"fine");G.rep=Math.max(0,G.rep-1.5);G.ocrs+=10;tr.stopped=1;bReplan(tr,G.t,[{k:"work",h:1.5,txt:"Accident: police and recovery"}],{cut:tr.jobs});out=["bad","Crash","The fault caused a collision. Never drive with a safety-critical defect. £6,000 and the traffic commissioner wants to know why."]}
-   else{G.rep=Math.max(0,G.rep-.5);out=["bad","Got away with it, this time","Driving with a safety-critical defect is dangerous and an offence. The fault is still on the vehicle until it's repaired."]}}}
+   if(Math.random()<.35){bPay(-6000,`Crash: ${v.reg} driven with a known fault`,"fine");G.rep=Math.max(0,G.rep-1.5);G.ocrs+=10;tr.stopped=1;bReplan(tr,G.t,[{k:"work",h:1.5,txt:"Accident: police and recovery"}],{cut:tr.jobs});out=["bad","Crash","The fault caused a collision. Never drive with a safety-critical defect. £6,000 and the traffic commissioner wants to know why.",["road","ins"]];(G.proh=G.proh||[]).push({d:G.day,v:v.id,x:`${v.reg}: crash with a known defect`})}
+   else{G.rep=Math.max(0,G.rep-.5);out=["bad","Got away with it, this time","Driving with a safety-critical defect is dangerous and an offence. The fault is still on the vehicle until it's repaired.",["road"]]}}}
  else if(c.k==="dvsa")out=bDvsa(tr);
  else if(c.k==="wait"){bReplan(tr,G.t,[{k:i===2?"avail":"work",h:1.5,txt:i===1?"Waiting (recorded as break)":"Waiting to load"}]);
-  if(i===0)out=["ok","Correct","He's waiting to load and not free to leave, so it's other work. Availability is only for waits known about in advance."];
-  else{G.miss.tacho=(G.miss.tacho||0)+1;G.rep=Math.max(0,G.rep-.25);out=["bad","Not right",i===1?"A break is time the driver can freely use to rest. Waiting at the bay, ready to load, isn't a break.":"Availability needs the wait and its likely length known in advance. This wasn't."]}}
- else if(c.k==="push"){if(i===1){const k=tr.segs.findIndex(s=>s.ty==="brk"&&Math.abs(s.s-G.t)<.05);bReplan(tr,G.t,[],{over:1});G.miss.breaks=(G.miss.breaks||0)+1;out=["bad","Infringement","He'll go past 4 h 30 of driving without a 45-minute break. It's on the tachograph."]}else out=["ok","Correct","A late drop beats an infringement. Tell the customer."]}
+  if(i===0)out=["ok","Correct","He's waiting to load and not free to leave, so it's other work. Availability is only for waits known about in advance.",["tacho"]];
+  else{G.miss.tacho=(G.miss.tacho||0)+1;G.rep=Math.max(0,G.rep-.25);out=["bad","Not right",i===1?"A break is time the driver can freely use to rest. Waiting at the bay, ready to load, isn't a break.":"Availability needs the wait and its likely length known in advance. This wasn't.",["tacho","wt"]]}}
+ else if(c.k==="push"){if(i===1){const k=tr.segs.findIndex(s=>s.ty==="brk"&&Math.abs(s.s-G.t)<.05);bReplan(tr,G.t,[],{over:1});G.miss.breaks=(G.miss.breaks||0)+1;out=["bad","Infringement","He'll go past 4 h 30 of driving without a 45-minute break. It's on the tachograph.",["breaks"]]}else out=["ok","Correct","A late drop beats an infringement. Tell the customer.",["breaks"]]}
  else if(c.k==="extra"){if(i===0){const j=c.j;j.date=G.day;j.a={d:tr.d,v:tr.v};j.state="booked";G.jobs.push(j);tr.jobs.push(j.id);
-   const lastJob=tr.jobs.slice(0,-1).map(id=>G.jobs.find(x=>x.id===id)).filter(Boolean).pop();bReplan(tr,G.t,[],{extra:j,loc:lastJob?(lastJob.sp==="intl"?"FOL":lastJob.to):G.oc.k});out=["mid","Added","Check his driving and duty time still fit the limits. Extra work late in the day is how infringements happen."]}else out=["ok","Fine","Not every job is worth it."]}
+   const lastJob=tr.jobs.slice(0,-1).map(id=>G.jobs.find(x=>x.id===id)).filter(Boolean).pop();bReplan(tr,G.t,[],{extra:j,loc:lastJob?(lastJob.sp==="intl"?"FOL":lastJob.to):G.oc.k});out=["mid","Added","Check his driving and duty time still fit the limits. Extra work late in the day is how infringements happen.",["hours","dplan"]]}else out=["ok","Fine","Not every job is worth it.",["dplan"]]}
  G.call=null;G.lastOut=out;bSave();return out}
 function bDvsa(tr){const d=bDrv(tr.d),v=bVeh(tr.v),jobs=tr.jobs.map(id=>G.jobs.find(j=>j.id===id)).filter(Boolean),f=[];const st=bTripState(tr,G.t);
  const add=(s,k,x)=>f.push({s,k,x});
@@ -142,18 +148,20 @@ function bDvsa(tr){const d=bDrv(tr.d),v=bVeh(tr.v),jobs=tr.jobs.map(id=>G.jobs.f
  if(fine)bPay(-fine,`DVSA fixed penalties (${f.length})`,"fine");G.ocrs+=o;G.rep=Math.max(0,G.rep-r);
  if(pro){G.stats.prohib++;bReplan(tr,G.t,[{k:"work",h:.75,txt:"DVSA roadside check"},{k:"work",h:1.5,txt:"Prohibition: waiting for the fix or recovery"}],{cut:tr.jobs.filter(id=>{const j=G.jobs.find(x=>x.id===id);return j&&j.state!=="done"})});tr.stopped=1}
  else bReplan(tr,G.t,[{k:"work",h:.75,txt:"DVSA roadside check"}]);
- if(!f.length)G.ocrs=Math.max(0,G.ocrs-3);tr.dvsa=f;return f.length?["bad",pro?"Prohibition":"Fixed penalties",f.map(x=>"• "+x.x).join("\n")+(sys?"\nYour tacho analysis records halved the repute damage.":"")]:["ok","Clean check","DVSA found nothing. Good systems pay off."]}
+ f.forEach(x=>{if(["hours","breaks","tacho","wt"].includes(x.k))bLapse("hrs",x.x)});
+ if(pro){(G.proh=G.proh||[]).push({d:G.day,v:v.id,x:f.filter(x=>x.s>=3).map(x=>x.x).join("; ")});if(f.some(x=>x.s>=3&&(x.k==="road"||x.k==="wts")&&x.x.indexOf(v.reg)===0)){v.pn=1;bMVBook("after a prohibition on "+v.reg)}}
+ if(!f.length)G.ocrs=Math.max(0,G.ocrs-3);tr.dvsa=f;return f.length?["bad",pro?"Prohibition":"Fixed penalties",f.map(x=>"• "+x.x).join("\n")+(sys?"\nYour tacho analysis records halved the repute damage.":""),[...new Set(f.map(x=>x.k))]]:["ok","Clean check","DVSA found nothing. Good systems pay off."]}
 // ---------- start / end of day ----------
-function bStartDay(){const by={};G.jobs.filter(j=>j.date===G.day&&j.a).forEach(j=>{(by[j.a.d]=by[j.a.d]||[]).push(j)});
+function bStartDay(){const by={};G.jobs.filter(j=>j.date===G.day&&j.a&&!j.sub&&!(G.lic.sus>=G.day)).forEach(j=>{(by[j.a.d]=by[j.a.d]||[]).push(j)});
  G.trips=Object.keys(by).map(id=>{const js=by[id].sort((a,b)=>a.ready-b.ready);return bBuildTrip(bDrv(+id),js)});
  G.t=Math.min(6,...G.trips.map(t=>t.start))-.1;G.phase="run";G.run=1;bSave()}
 function bEndDay(){const R={day:G.day,jobs:[],fuel:0,inc:0,km:0,dvsa:[]};
  G.trips.forEach(tr=>{const d=bDrv(tr.d),v=bVeh(tr.v),end=bTripEnd(tr);
   tr.jobs.forEach(id=>{const j=G.jobs.find(x=>x.id===id);if(!j)return;const un=tr.segs.find(s=>s.j===id&&s.end);const ok=!!un;
    const late=un&&un.e>j.due+.25;let amt=ok?j.pay*(late?.85:1):0;j.state=ok?"done":"failed";
-   if(ok){G.rec.push({amt:Math.round(amt),due:G.day+30,txt:`${j.c}: ${j.load}`});G.stats.inc+=amt;G.stats.jobs++}if(late)G.stats.late++;
+   if(ok){bInvoice(j,amt,R);G.stats.inc+=amt;G.stats.jobs++;const c=bCust(j.c);c.rel=Math.max(.5,Math.min(1.1,c.rel+(late?-.08:.02)))}if(late)G.stats.late++;
    R.jobs.push({t:j.load,c:j.c,ok,late,amt:Math.round(amt),d:d.n})});
-  const km=tr.segs.reduce((a,s)=>a+(s.km||0),0);R.km+=km;const fuel=km*BV[v.t].fuel;R.fuel+=fuel;
+  const km=tr.segs.reduce((a,s)=>a+(s.km||0),0);R.km+=km;const fuel=km*BV[v.t].fuel*(G.fuel||1);R.fuel+=fuel;
   v.km+=Math.round(km);v.ty=v.ty.map(mm=>Math.max(0,+(mm-km/22000).toFixed(2)));v.brk.svc=Math.max(30,v.brk.svc-km/9000);v.brk.park=Math.max(8,v.brk.park-km/30000);
   if(Math.random()<(v.age>=10?.05:.02))v.faults.push({txt:gpick(["Nearside marker lamp out","Wiper blade split","Air leak, slight, near the trailer coupling","Suspension bush worn"]),sev:1,day:G.day,fixed:0,hidden:1});
   // tacho record for the driver
@@ -164,9 +172,10 @@ function bEndDay(){const R={day:G.day,jobs:[],fuel:0,inc:0,km:0,dvsa:[]};
  // daily rest between yesterday and today
  G.drv.forEach(d=>{const h=d.hist.filter(x=>x.day>=G.day-1);if(h.length===2&&h[0].day===G.day-1){const rest=24-h[0].s[h[0].s.length-1][1]+h[1].s[0][0];if(rest<9){h[0].inf.push({k:"rest"})}}});
  if(R.fuel)bPay(-R.fuel,`Fuel cards (${Math.round(R.km).toLocaleString("en-GB")} km)`,"fuel");
- G.rec.filter(r=>r.due<=G.day).forEach(r=>bPay(r.amt,"Payment received: "+r.txt,"inc"));G.rec=G.rec.filter(r=>r.due>G.day);
- G.fsd.push(G.cash);G.res=R;G.phase="report";G.run=0;
- if(G.cash<-G.od)G.over="bust";if(G.rep<=0)G.over="revoked";bSave()}
+ G.jobs.filter(j=>j.date===G.day&&j.sub&&j.state==="booked").forEach(j=>bSubDone(j,R));
+ bCollect();
+ G.fsd.push(bAvail());G.fs3.push(bAvail());if(G.fs3.length>65)G.fs3.shift();G.res=R;G.phase="report";G.run=0;
+ if(G.cash<-G.od)G.over="bust";if(G.rep<=0){G.rep=.25;bPICall("rep")}bSave()}
 function bInfDay(segs){const inf=[];let run=0,part=0,bad=0,dr=0;for(const g of segs){const l=g[1]-g[0];if(g[2]==="drive"){run+=l;dr+=l;if(run>4.51)bad=1}else if(g[2]==="brk"){if(l>=.74||(part&&l>=.49)){run=0;part=0}else if(l>=.24)part=1}}
  if(bad)inf.push({k:"brk"});if(dr>10.01)inf.push({k:"daily"});return inf}
 function bNextDay(){const dow=bDow(G.day);G.res=null;
@@ -180,18 +189,27 @@ function bWeekClose(){const W={wk:bWeek(),wages:0,lease:0,rent:G.oc.rent,ins:0,l
   d.lw={dr:d.wk.dr,wo:d.wk.wo};d.wk={dr:0,wo:0,days:[]};d.morale=Math.max(0,Math.min(100,d.morale+(d.rate>=d.want?1:-2)))});
  G.veh.forEach(v=>{if(v.how==="lease")W.lease+=BV[v.t].lease[0];W.ins+=G.ins.motor?BV[v.t].ins:0});W.ins+=(G.ins.el?32:0)+(G.ins.git?24:0)+(G.ins.pl?14:0);
  bPay(-W.wages,`Payroll, week ${W.wk} (${G.drv.length} drivers)`,"wage");if(W.lease)bPay(-W.lease,"Vehicle leases","veh");bPay(-W.rent,"Operating centre rent","rent");if(W.ins)bPay(-W.ins,"Insurance premiums","ins");
+ // compliance bookkeeping before the week's "done" list is cleared
+ if(bLastWeekRecs().length){G.anw[bWeek()-1]=1;if(G.did.anal)G.anl[bWeek()-1]=1}bUndCheck();
+ W.fuel0=G.fuel;G.fuel=Math.max(.85,Math.min(1.3,G.fuel*(1+(Math.random()-.48)*.07)));W.fuel=G.fuel;
  G.ocrs=Math.round(G.ocrs*.9);W.cash=G.cash;G.wres=W;
+ if(bBand()[0]==="red")bMVBook("your risk score is red");else if(G.veh.length&&Math.random()<.03)bMVBook("");
  if(bWeek()%13===0)G.qres=bQuarter();
+ if(bPITrig())bPICall();
  G.day+=3;G.did={};G.phase="week";
  if(G.cash<-G.od)G.over="bust";bSave()}
 function bBand(){return G.ocrs<10?["green","Green"]:G.ocrs<25?["amber","Amber"]:["red","Red"]}
 function bQuarter(){const n=G.fsd.length||1,avg=G.fsd.reduce((a,b)=>a+b,0)/n,need=bFS(G.auth),Q={q:G.q,avg,need,band:bBand()[1],rep:G.rep,stats:{...G.stats},cash:G.cash,veh:G.veh.length,drv:G.drv.length};
- const goals=[["Average bank balance at or above financial standing",avg>=need],["OCRS band green",bBand()[0]==="green"],["No prohibitions",!G.stats.prohib],["Repute 4 or more",G.rep>=4],["At least "+(10+G.q*15)+" jobs delivered",G.stats.jobs>=10+G.q*15]];
- Q.goals=goals;Q.score=goals.filter(g=>g[1]).length;if(avg<need){G.rep=Math.max(0,G.rep-1);Q.tc=1}
+ const goals=[["Average available funds (bank plus unused overdraft) at or above financial standing",avg>=need],["OCRS band green",bBand()[0]==="green"],["No prohibitions",!G.stats.prohib],["Repute 4 or more",G.rep>=4],["At least "+(10+G.q*15)+" jobs delivered",G.stats.jobs>=10+G.q*15]];
+ Q.goals=goals;Q.score=goals.filter(g=>g[1]).length;
+ if(avg<need&&!(G.fsGrace>G.day)){G.fsWarn.n++;G.rep=Math.max(0,G.rep-.5);Q.tc=G.fsWarn.n}else if(avg>=need)G.fsWarn.n=0;
  G.q++;G.fsd=[];G.stats={inc:0,prohib:0,late:0,jobs:0,pmiLate:0};return Q}
 function bMorning(){G.phase="plan";G.t=5.75;G.trips=[];G.call=null;
  G.jobs.forEach(j=>{if(j.a&&j.date<G.day)j.a=null});G.jobs=G.jobs.filter(j=>j.date>=G.day&&j.state!=="done"&&j.state!=="failed");
- bBoard();G.drv.forEach(d=>{d.sick=0;d.off=0});G.veh.forEach(v=>v.vor=0);
+ bBoard();G.drv.forEach(d=>{d.sick=0;d.off=0});
+ if(G.lic.cur&&G.day>G.lic.cur.until){G.lic.cur=null;bMsg("Office of the Traffic Commissioner","Your curtailment has ended. Your full authority is restored.",null,"info")}
+ if(G.lic.sus&&G.day>G.lic.sus){G.lic.sus=0;bMsg("Office of the Traffic Commissioner","Your suspension has ended. You may operate again.",null,"info")}
+ G.veh.forEach(v=>{v.vor=v.pn||(G.lic.cur&&G.lic.cur.v===v.id)?1:0;if(G.day-v.insp>bInt(v)*7&&!v.odF){v.odF=1;bLapse("pmi",`${v.reg} safety inspection overdue`)}});
  // morning phone: sickness, walkaround defects, staff and dilemmas
  G.drv.forEach(d=>{if(Math.random()<(d.morale<40?.06:.018)){d.sick=1;bMsg(d.n,`Morning boss. I've been up all night ill, I can't come in today. Sorry.`,null,"sick")}});
  G.veh.forEach(v=>{if(Math.random()<.12){const i=gri(0,GDEF.length-1);const dd=gpick(G.drv)||{n:"Driver"};bMsg(dd.n,`Walkaround check on ${v.reg}: ${GDEF[i][0]}.`,{def:i,v:v.id},"def")}});
