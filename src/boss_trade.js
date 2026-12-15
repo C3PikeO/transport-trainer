@@ -59,7 +59,7 @@ function bCollect(){G.rec.forEach(r=>{if(r.done)return;
  G.rec=G.rec.filter(r=>!r.done)}
 const bLateFix=a=>a<1000?40:a<10000?70:100;
 function bActTrade(a,v){
- if(a==="qall"){const[w,n]=bQuoteAll();bToast(`Quoted ${n}: won ${w}, lost ${n-w}.`);bSave();bRender();return 1}
+ if(a==="qall"){bQAllSheet();return 1}
  if(a==="qacc"){const j=G.jobs.find(x=>x.id===+v);j.state="open";j.pay=j.offer;bSave();bRender();return 1}
  if(a==="qdec"){const j=G.jobs.find(x=>x.id===+v);j.state="lost";j.lostBy=0;bSave();bRender();return 1}
  if(a==="qopen"){bQuoteSheet(+v);return 1}
@@ -87,6 +87,26 @@ function bQuoteSheet(id){const j=G.jobs.find(x=>x.id===id),C=bCostOf(j),c=bCust(
  draw();el.addEventListener("click",e=>{const b=e.target.closest("button,input");if(e.target===el||(b&&b.dataset.x)){el.remove();return}if(!b)return;
   if(b.dataset.p){price=Math.max(5,price+ +b.dataset.p);draw()}if(b.dataset.cc){c.chk=1;bPay(-15,`Credit check: ${c.n}`,"other");pf=c.r==="risky";bSave();draw()}if(b.dataset.pf){pf=b.checked;draw()}
   if(b.dataset.ok){el.remove();if(j.offer&&price<=j.offer&&!pf){j.state="open";j.pay=price;bToast("Accepted.")}else{const w=bQuote(j,price,pf);bToast(w?`${j.c} accepted ${gmoney(price)}.`:`Lost. ${j.c} went with ${j.lostTo||"someone"}, about ${gmoney(j.lostBy)} cheaper.`)}bSave();bRender()}});document.body.appendChild(el);setTimeout(()=>el.classList.add("on"),320)}
+// review every enquiry at the rate card, adjust any price, then send them together
+function bQAllSheet(){const E=G.jobs.filter(j=>j.state==="enq").sort((a,b)=>a.date-b.date||a.ready-b.ready);if(!E.length)return;const P={},C={};
+ E.forEach(j=>{C[j.id]=bCostOf(j);const r=bRC(j);P[j.id]=j.offer&&j.offer>=r?j.offer:r});
+ const pfOf=j=>{const c=bCust(j.c);return !!(c.chk&&c.r==="risky")};
+ const el=document.createElement("div");el.className="gsheet";
+ const draw=()=>{const sb=el.querySelector(".gsb"),y=sb?sb.scrollTop:0;let sum=0;
+  el.innerHTML=`<div class="gsb qsb"><div class="gsh"><b>Price ${E.length} enquir${E.length>1?"ies":"y"}</b><small>Each starts at your rate card: full cost plus ${G.rc==null?15:G.rc}%. Change any price, then send them all. Once a customer accepts, the price is agreed.</small></div>
+  <div class="qal">${E.map(j=>{const c=C[j.id],p=P[j.id],m=p-c.tot,mp=Math.round(m/p*100);sum+=p;return `<div class="qai"><div class="qah"><b>${esc(j.load)}</b><small>${esc(j.c)} · ${esc(BPL[j.from][0].split(",")[0])} → ${esc(BPL[j.to][0].split(",")[0])} · ${Math.round(j.km)} km${j.date!==G.day?` · ${bfds(j.date)}`:""}</small>${j.offer?`<small class="qoff">They've offered ${gmoney(j.offer)}${p<=j.offer?": accepted at that price":""}</small>`:""}${pfOf(j)?`<small class="neg">High-risk payer: payment asked for upfront</small>`:""}</div>
+   <div class="qprice"><button type="button" class="gmini" data-j="${j.id}" data-p="-50">−50</button><button type="button" class="gmini" data-j="${j.id}" data-p="-10">−10</button><b>${gmoney(p)}</b><button type="button" class="gmini" data-j="${j.id}" data-p="10">+10</button><button type="button" class="gmini" data-j="${j.id}" data-p="50">+50</button></div>
+   <p class="qm ${m<0?"neg":m<c.tot*.08?"warnc":"pos"}">Cost ${gmoney(c.tot)} · ${m<0?`loss ${gmoney(-m)}`:`margin ${gmoney(m)} (${mp}%)`}</p>
+   <button type="button" class="gmini qdet" data-q1="${j.id}">${ic("pound")}Full costing</button></div>`}).join("")}</div>
+  <p class="small muted">Total quoted ${gmoney(sum)}. Too high and you lose the work; too low and you're busy for nothing.</p>
+  <div class="grow2"><button type="button" class="btn ghost" data-x="1">Cancel</button><button type="button" class="btn" data-ok="1">Send ${E.length} quote${E.length>1?"s":""}</button></div></div>`;
+  const nb=el.querySelector(".gsb");if(nb)nb.scrollTop=y};
+ draw();el.addEventListener("click",e=>{const b=e.target.closest("button");if(e.target===el||(b&&b.dataset.x)){el.remove();return}if(!b)return;
+  if(b.dataset.p){const id=+b.dataset.j;P[id]=Math.max(5,P[id]+ +b.dataset.p);draw();return}
+  if(b.dataset.q1){el.remove();bQuoteSheet(+b.dataset.q1);return}
+  if(b.dataset.ok){el.remove();let w=0;E.forEach(j=>{const p=P[j.id],pf=pfOf(j);if(j.offer&&p<=j.offer&&!pf){j.state="open";j.pay=p;w++}else w+=bQuote(j,p,pf)});
+   bToast(`Quoted ${E.length}: won ${w}, lost ${E.length-w}.`);bSave();bRender()}});
+ document.body.appendChild(el);setTimeout(()=>el.classList.add("on"),320)}
 function bSubSheet(id){const j=G.jobs.find(x=>x.id===id),S=bSubOffers(j);bSave();
  const el=document.createElement("div");el.className="gsheet";
  const draw=()=>{el.innerHTML=`<div class="gsb"><div class="gsh"><b>Subcontract: ${esc(j.load)}</b><small>${esc(BPL[j.from][0])} → ${esc(BPL[j.to][0])} · you charge ${gmoney(j.pay)}</small></div>

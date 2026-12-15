@@ -520,9 +520,12 @@ addEventListener("keydown",e=>{
 // ---------- routing ----------
 const VIEWS=["game","today","learn","practise","scenarios","tools","progress"];
 const view=()=>{const v=location.hash.slice(1).split("/")[0];return v==="lesson"?"lesson":VIEWS.includes(v)?v:"game"};
+let RLAST="",LFROM=null;
 function route(){
+ const prev=RLAST;RLAST=location.hash.slice(1).split("/")[0]||"game";
+ if(RLAST!=="game")document.querySelectorAll(".gsheet,.gtoast").forEach(x=>x.remove());
  if(SES||document.body.classList.contains("focus")){if(SES){clearInterval(SES.tick);SES.live=false}SES=null;hideSheet();document.body.classList.remove("focus");$("#v-session").hidden=true;document.querySelectorAll(".confetti").forEach(c=>c.remove())}
- const hv=location.hash.slice(1).split("/");if(hv[0]==="lesson"&&typeof LES!=="undefined"&&LES[hv[1]]){VIEWS.forEach(x=>$("#v-"+x).hidden=true);document.body.classList.remove("gm");if(typeof bLeave==="function")bLeave();openLesson(hv[1],hv[2]==="all");refresh();scrollTo(0,0);return}
+ const hv=location.hash.slice(1).split("/");if(hv[0]==="lesson"&&typeof LES!=="undefined"&&LES[hv[1]]){if(prev==="game")LFROM="game";else if(prev!=="lesson")LFROM=null;VIEWS.forEach(x=>$("#v-"+x).hidden=true);document.body.classList.remove("gm");if(typeof bLeave==="function")bLeave();openLesson(hv[1],hv[2]==="all");refresh();scrollTo(0,0);return}
  const v=view(),sub=location.hash.slice(1).split("/")[1];
  VIEWS.forEach(x=>$("#v-"+x).hidden=x!==v);
  document.body.classList.toggle("gm",v==="game");

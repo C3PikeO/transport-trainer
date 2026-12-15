@@ -926,6 +926,49 @@ body.vopen{overflow:hidden}
 .tlm small{font-size:13px;font-weight:600;line-height:1.25;color:var(--ink)}
 .tlm.tb{--tc:var(--amber)}.tlm.tr{--tc:var(--red)}.tlm.tg{--tc:var(--green)}
 .tlm.cue{transform:scale(.7)}.tlm.cue.in{transform:none}
+.tapc{cursor:pointer;transition:transform .12s}.tapc:active{transform:scale(.985)}
+.qal{display:grid;gap:10px;margin:4px 0 10px}
+.qai{border:1px solid var(--line);border-radius:14px;padding:10px 10px 8px;display:grid;gap:6px;background:var(--card)}
+.qah b{display:block;font-size:15px}.qah small{display:block;color:var(--mute);font-size:12.5px;font-weight:600;line-height:1.35}
+.qah .qoff{color:var(--green)}
+.qai .qprice b{font-size:20px;min-width:84px}.qai .qprice .gmini{min-width:48px;justify-content:center}
+.qai .qm{margin:0;text-align:center;font-size:13px}
+.qai .qdet{justify-self:center}
+.dsj{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:6px}.dsj li{font-size:13.5px;line-height:1.4;color:var(--mute);padding:8px 10px;border-radius:12px;background:var(--soft)}.dsj li b{color:var(--ink,inherit);display:block;font-size:14px}
+.dsl{display:grid;gap:2px;margin:4px 0 10px}
+.dsr{display:grid;grid-template-columns:48px 30px 1fr;gap:8px;align-items:start;padding:7px 4px;border-bottom:1px solid var(--line)}
+.dsr:last-child{border-bottom:0}
+.dst{font-weight:800;font-size:13px;font-variant-numeric:tabular-nums;line-height:1.2}.dst small{display:block;color:var(--mute);font-weight:600}
+.dsi{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--soft)}
+.dsi .i{width:16px;height:16px}
+.dsr.drive .dsi{background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue)}
+.dsr.brk .dsi{background:color-mix(in srgb,var(--green) 14%,transparent);color:var(--green)}
+.dsr.work .dsi{background:color-mix(in srgb,var(--amber) 16%,transparent);color:var(--amber)}
+.dsr b{display:block;font-size:14px;line-height:1.3}.dsr small{display:block;color:var(--mute);font-size:12.5px;font-weight:600;line-height:1.35}
+.dsf{display:flex;gap:6px;align-items:center;font-size:13px;font-weight:800;padding:6px 8px;border-radius:10px;margin:2px 0}
+.dsf .i{width:15px;height:15px;flex:none}
+.dsf.r{background:color-mix(in srgb,var(--red) 10%,transparent);color:var(--red)}.dsf.a{background:color-mix(in srgb,var(--amber) 14%,transparent);color:var(--amber)}
+.vquad{width:100%;max-width:440px;display:grid;justify-items:center;gap:10px}
+.vquad .qw{width:100%;display:grid;gap:6px}.vquad .qw.ax{grid-template-columns:22px 1fr;grid-template-rows:1fr 1fr;column-gap:8px}
+.vquad .qw.ax .qg{grid-column:2;grid-row:1/3}
+.qax{writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);text-align:center;display:grid;place-items:center;border-radius:10px;background:var(--soft)}
+.qax.cue{transform:rotate(180deg) translateY(-10px)}.qax.cue.in{transform:rotate(180deg)}
+.qax.qt{grid-column:1;grid-row:1}.qax.qb{grid-column:1;grid-row:2}
+.vquad .qg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qc{display:grid;align-content:start;gap:4px;padding:14px 12px;border-radius:16px;background:var(--card);border:2px solid var(--line);min-height:92px}
+.qc b{font-size:17px;font-weight:900;letter-spacing:-.01em}.qc small{font-size:13px;color:var(--mute);font-weight:600;line-height:1.3}
+.qc.g{border-color:color-mix(in srgb,var(--green) 45%,var(--line));background:color-mix(in srgb,var(--green) 7%,var(--card))}.qc.g b{color:var(--green)}
+.qc.r{border-color:color-mix(in srgb,var(--red) 40%,var(--line));background:color-mix(in srgb,var(--red) 6%,var(--card))}.qc.r b{color:var(--red)}
+.qc.b{border-color:color-mix(in srgb,var(--blue) 40%,var(--line));background:color-mix(in srgb,var(--blue) 6%,var(--card))}.qc.b b{color:var(--blue)}
+.qc.cue{transform:scale(.9)}.qc.cue.in{transform:none}
+.vorg{width:100%;max-width:440px;display:grid;justify-items:center;gap:0}
+.vorg .ot{display:grid;justify-items:center;gap:2px;padding:12px 22px;border-radius:16px;background:var(--mc);color:#fff;text-align:center;box-shadow:0 8px 22px color-mix(in srgb,var(--mc) 28%,transparent)}
+.vorg .ot b{font-size:17px;font-weight:900}.vorg .ot small{font-size:12px;opacity:.9;font-weight:700}
+.vorg .ol{width:100%;height:30px}.vorg .ol svg{width:100%;height:100%;display:block}
+.vorg .ol path{fill:none;stroke:var(--line);stroke-width:2.5;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .8s ease}.vorg .ol.in path{stroke-dashoffset:0}.vorg .ol.cue{transform:none}
+.vorg .ok{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px;width:100%;margin-bottom:12px}
+.vorg .oc{display:grid;justify-items:center;gap:3px;padding:12px 6px;border-radius:14px;background:var(--soft);text-align:center}
+.vorg .oc b{font-size:14px;line-height:1.15}.vorg .oc small{font-size:11.5px;color:var(--mute);font-weight:600;line-height:1.25}
 .vmrg{width:100%;max-width:400px;display:grid;justify-items:center;gap:0}
 .vmrg .mi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
 .mc2{display:grid;justify-items:center;gap:3px;padding:10px 6px;border-radius:14px;background:var(--soft);text-align:center}
@@ -1077,7 +1120,7 @@ body.vopen{overflow:hidden}
 .gch button.on{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 8%,var(--card));box-shadow:0 0 0 1.5px var(--blue)}
 .gch b{font-size:15px}.gch small{font-size:12px;color:var(--mute)}
 .gsb .btn[disabled]{opacity:.45}
-.gtoast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 140px);translate:-50% 0;z-index:70;background:#1f2328;color:#fff;font-weight:700;font-size:14px;padding:11px 16px;border-radius:14px;max-width:88vw;box-shadow:0 10px 30px rgb(0 0 0/.25);animation:gin .25s}
+.gtoast{pointer-events:none;position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 140px);translate:-50% 0;z-index:70;background:#1f2328;color:#fff;font-weight:700;font-size:14px;padding:11px 16px;border-radius:14px;max-width:88vw;box-shadow:0 10px 30px rgb(0 0 0/.25);animation:gin .25s}
 .gdeb,.gres{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;display:grid;gap:10px}
 .gdeb h2,.gres h2{margin:0;font-size:24px}
 .gsum{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.gsum>div{background:var(--soft);border-radius:12px;padding:8px;display:grid;gap:2px;text-align:center}.gsum small{font-size:11px;color:var(--mute);font-weight:700}.gsum b{font-size:15px;font-variant-numeric:tabular-nums}.gsum .pos{color:var(--green)}.gsum .neg{color:var(--red)}
@@ -2779,9 +2822,12 @@ addEventListener("keydown",e=>{
 // ---------- routing ----------
 const VIEWS=["game","today","learn","practise","scenarios","tools","progress"];
 const view=()=>{const v=location.hash.slice(1).split("/")[0];return v==="lesson"?"lesson":VIEWS.includes(v)?v:"game"};
+let RLAST="",LFROM=null;
 function route(){
+ const prev=RLAST;RLAST=location.hash.slice(1).split("/")[0]||"game";
+ if(RLAST!=="game")document.querySelectorAll(".gsheet,.gtoast").forEach(x=>x.remove());
  if(SES||document.body.classList.contains("focus")){if(SES){clearInterval(SES.tick);SES.live=false}SES=null;hideSheet();document.body.classList.remove("focus");$("#v-session").hidden=true;document.querySelectorAll(".confetti").forEach(c=>c.remove())}
- const hv=location.hash.slice(1).split("/");if(hv[0]==="lesson"&&typeof LES!=="undefined"&&LES[hv[1]]){VIEWS.forEach(x=>$("#v-"+x).hidden=true);document.body.classList.remove("gm");if(typeof bLeave==="function")bLeave();openLesson(hv[1],hv[2]==="all");refresh();scrollTo(0,0);return}
+ const hv=location.hash.slice(1).split("/");if(hv[0]==="lesson"&&typeof LES!=="undefined"&&LES[hv[1]]){if(prev==="game")LFROM="game";else if(prev!=="lesson")LFROM=null;VIEWS.forEach(x=>$("#v-"+x).hidden=true);document.body.classList.remove("gm");if(typeof bLeave==="function")bLeave();openLesson(hv[1],hv[2]==="all");refresh();scrollTo(0,0);return}
  const v=view(),sub=location.hash.slice(1).split("/")[1];
  VIEWS.forEach(x=>$("#v-"+x).hidden=x!==v);
  document.body.classList.toggle("gm",v==="game");
@@ -3214,7 +3260,7 @@ TP.drill={html:()=>`<div class="form">${S("x_t","Topic",[["all","Mixed"],...[...
  init(){const next=()=>{const t=$("#x_t").value,pool=DRL.filter(d=>t==="all"||d[0]===t),g=pick(pool);dq=Object.assign({t:g[0]},g[1]());dq.done=false;
    $("#xdq").innerHTML=`<div class="drq"><span class="tag">${esc(dq.t)}</span><p class="dq">${esc(dq.q)}</p><div class="row mt"><label class="ans">${dq.u==="£"?"<span>£</span>":""}<input id="x_a" type="number" step="any" inputmode="decimal" placeholder="Your answer" aria-label="Your answer">${dq.u!=="£"?`<span>${esc(dq.u)}</span>`:""}</label><button class="btn" type="button" id="x_go">Check</button><button class="btn ghost" type="button" id="x_sk">Skip</button></div><div id="x_r" class="mt"></div></div>`;
    $("#x_a").focus({preventScroll:true});runT("drill")};
-  const check=()=>{if(!dq||dq.done)return next();const v=parseFloat($("#x_a").value);if(isNaN(v))return;const tol=dq.tol??0.5,ok=Math.abs(v-dq.a)<=tol+1e-9;dq.done=true;dsc.n++;if(ok){dsc.r++;dsc.s++;addXP(10);save();refresh()}else dsc.s=0;
+  const check=()=>{if(!dq||dq.done)return next();const v=parseFloat($("#x_a").value);if(isNaN(v)){$("#x_r").innerHTML=RES([["w","Type your answer first, then press Check."]]);$("#x_a").focus();return}const tol=dq.tol??0.5,ok=Math.abs(v-dq.a)<=tol+1e-9;dq.done=true;dsc.n++;if(ok){dsc.r++;dsc.s++;addXP(10);save();refresh()}else dsc.s=0;
    const fmtA=dq.u==="£"?gbp(dq.a,!Number.isInteger(Math.round(dq.a*100)/100)):Number.isInteger(dq.a)?dq.a.toLocaleString("en-GB")+" "+dq.u:dq.a.toLocaleString("en-GB",{maximumFractionDigits:2})+" "+dq.u;
    $("#x_r").innerHTML=RES([[ok?"p":"f",`<b>${ok?"Correct. +10 XP":"Not quite."}</b> Answer: ${fmtA}.`],["w",`Working: ${dq.w}`]]);$("#x_go").textContent="Next question";$("#x_sk").hidden=true;runT("drill")};
   $("#xdq").addEventListener("click",e=>{if(e.target.closest("#x_go"))check();if(e.target.closest("#x_sk"))next()});
@@ -3822,7 +3868,7 @@ function openLesson(k,all){
  LCUR={k,sc,i,ans:{},all,dir:1,ord:{}};document.body.classList.add("focus");$("#v-session").hidden=false;drawL();
 }
 function lGo(d){const L=LCUR;if(!L)return;const ni=Math.max(0,Math.min(L.sc.length-1,L.i+d));if(ni===L.i)return;L.dir=d;L.i=ni;lpos[L.k]=ni>=L.sc.length-1?0:ni;lsave();drawL();scrollTo(0,0)}
-function lClose(){const k=LCUR&&LCUR.k;LCUR=null;location.hash="learn/"+(k||"")}
+function lClose(){const k=LCUR&&LCUR.k;LCUR=null;location.hash=LFROM==="game"?"game":"learn/"+(k||"")}
 function lFinish(k){const first=!(st.learn[k]&&st.learn[k].r);if(first)addXP(20);st.learn[k]=Object.assign({},st.learn[k],{r:1});lpos[k]=0;lsave();save();refresh();return first}
 function lQ(scr,idx){const q=scr.s.q,L=LCUR,a=L.ans[idx],opts=[q[1],q[2],q[3],q[4]],ord=L.ord[idx]||(L.ord[idx]=[0,1,2,3].sort(()=>Math.random()-.5));
  return `<div class="opts">${ord.map((j,n)=>`<button class="opt${a!=null?(j===0?" right":j===a?" wrong":" dim"):""}" type="button" data-lq="${idx}" data-j="${j}"${a!=null?" disabled":""}><span class="k">${n+1}</span><span>${esc(opts[j])}</span></button>`).join("")}</div>`}
@@ -3840,7 +3886,7 @@ function lScreen(scr,idx){const L=LCUR,k=L.k,LE=LES[k],n=NOTES[k];
   case "end":{const qs=Object.keys(L.ans),right=qs.filter(x=>L.ans[x]===0).length,ti=TOP.indexOf(k),nk=TOP[ti+1];
    return `<div class="end"><div class="burst">${ic("star")}</div><h1 class="h2" style="font-size:30px">Lesson complete</h1><p class="lp" style="margin:10px auto 0;max-width:46ch;text-align:center">${esc(T[k])} done. Lock it in now with the topic check while it's fresh.</p>
    <div class="tiles"><div class="tile gold"><b>+${L.xp||0}</b><span>XP earned</span></div><div class="tile green"><b>${right}/${LE.s.filter(s=>s.q).length}</b><span>quick checks right</span></div><div class="tile blue"><b>~${lessonMins(k)}</b><span>minutes</span></div></div>
-   <div class="stack lendb"><button class="btn wide" type="button" id="lchk">${ic("play")}Take the topic check</button>${nk?`<a class="btn line wide" href="#lesson/${nk}">Next lesson: ${esc(T[nk])}${ic("arrow")}</a>`:""}<a class="btn ghost wide" href="#learn/${k}">Back to the topic</a></div></div>`}
+   <div class="stack lendb"><button class="btn wide" type="button" id="lchk">${ic("play")}Take the topic check</button>${nk?`<a class="btn line wide" href="#lesson/${nk}">Next lesson: ${esc(T[nk])}${ic("arrow")}</a>`:""}${LFROM==="game"?`<a class="btn ghost wide" href="#game">Back to your firm</a>`:`<a class="btn ghost wide" href="#learn/${k}">Back to the topic</a>`}</div></div>`}
  }}
 function drawL(){
  const L=LCUR;if(!L)return;const k=L.k,sc=L.sc,n=sc.length,V=$("#v-session");
@@ -3858,7 +3904,7 @@ function drawL(){
  }
  const on=(id,f)=>{const e=$("#"+id);if(e)e.addEventListener("click",f)};
  on("lx",lClose);on("lnext",()=>lGo(1));on("lprev",()=>lGo(-1));
- on("lfin",()=>{lFinish(k);location.hash="learn/"+k});
+ on("lfin",()=>{lFinish(k);location.hash=LFROM==="game"?"game":"learn/"+k});
  on("lchk",()=>{LCUR=null;document.body.classList.remove("focus");location.hash="learn/"+k;setTimeout(()=>startCheck(k),60)});
  V.querySelectorAll("[data-lq]").forEach(b=>b.addEventListener("click",()=>lAns(+b.dataset.lq,+b.dataset.j)));
 }
@@ -3947,9 +3993,9 @@ carr:{w:"When goods go missing, the contract decides who pays and how much. Your
 });
 
 // sentence start times (s) for the pre-rendered Kokoro narration in audio/<topic>/<scene>.mp3 (generated by tools/tts/gen.py)
-const VAUD={"lic":[[0.0,2.9,6.02,8.65,10.83],[0.0,4.14,8.79,12.74,16.95],[0.0,5.42],[0.0,1.84],[0.0,3.42],[0.0,1.84],[0.0,5.44,9.75],[0.0,2.39,5.81,9.61,16.18],[0.0,1.84],[0.0,3.91,8.97,13.38],[0.0,4.89,9.65,12.36],[0.0,3.52,7.79,10.74,13.9],[0.0,1.73,9.11,13.47,20.87]],"drv":[[0.0,4.27,6.06,8.48,11.19],[0.0,4.08,8.09,13.81],[0.0,1.84],[0.0,3.07,10.27,12.77,17.06],[0.0,1.84],[0.0,5.4,11.72,17.1],[0.0,1.84],[0.0,3.91,5.79,8.73,12.41,14.61],[0.0,3.18,7.43,14.6],[0.0,2.37,5.66,10.01,13.02],[0.0,1.73,7.05,13.36,19.77]],"hours":[[0.0,3.76,6.09,8.24],[0.0,6.47,11.53,20.0],[0.0,3.61,6.64],[0.0,1.84],[0.0,3.16,7.75],[0.0,4.65,7.51],[0.0,4.8,8.28,13.77],[0.0,1.84],[0.0,2.95,6.41],[0.0,1.73,5.57,9.97,13.98]],"breaks":[[0.0,4.06,6.58,8.9,10.68],[0.0,6.62,9.67,12.3],[0.0,4.18,7.13,9.31,12.41],[0.0,1.84],[0.0,3.46,6.43,9.67],[0.0,1.84],[0.0,3.05,7.32,12.7],[0.0,4.93,8.22,12.04],[0.0,1.84],[0.0,4.31,8.18,12.21],[0.0,1.73,8.37,14.49,19.27]],"weekly":[[0.0,3.03,5.17,6.92,9.18],[0.0,3.67,7.32],[0.0,5.27,8.18],[0.0,1.84],[0.0,6.72,9.01,11.46],[0.0,3.39,7.22,12.66],[0.0,1.84],[0.0,2.82,9.05,15.11],[0.0,5.12,10.99,17.35],[0.0,1.73,9.03,13.19,17.03]],"wt":[[0.0,4.06,6.23,8.22,9.93],[0.0,5.29,7.41],[0.0,2.37,5.79,10.85],[0.0,2.43,6.94,12.51],[0.0,1.84],[0.0,4.99,7.88,10.01],[0.0,3.8,7.83,11.55],[0.0,4.14,6.83],[0.0,1.84],[0.0,1.73,6.73,11.93,16.86]],"gb":[[0.0,3.39,6.77,9.22],[0.0,4.67,6.7,12.45],[0.0,3.57,8.71,11.74],[0.0,1.84],[0.0,5.78,10.5,13.36],[0.0,1.84],[0.0,1.73,5.7,10.7,14.73]],"tacho":[[0.0,4.1,6.23,8.11],[0.0,3.35,6.94,10.31],[0.0,2.16,6.06,10.42],[0.0,1.84],[0.0,6.36,10.69],[0.0,7.09,13.19],[0.0,1.84],[0.0,3.91,10.89],[0.0,2.75,4.78,7.6,11.02],[0.0,1.73,8.37,13.7,16.69]],"olic":[[0.0,4.29,6.09,8.01,10.57],[0.0,5.49,12.68,18.42],[0.0,4.63,11.4,17.37],[0.0,1.84],[0.0,3.39,6.79,16.03],[0.0,3.18,10.61,16.65],[0.0,1.84],[0.0,5.34,8.82,11.04,13.24],[0.0,1.73,7.75,14.26,20.04]],"mgr":[[0.0,5.4,7.15,9.25,11.68],[0.0,9.56,14.02,17.42,20.9],[0.0,1.84],[0.0,5.68,9.48,19.87],[0.0,4.29,10.8,18.76,27.19],[0.0,3.31,11.85,16.73],[0.0,3.59,6.0,10.95,15.78],[0.0,1.84],[0.0,1.73,8.47,16.01,21.77]],"road":[[0.0,6.83,8.84,11.06,13.19],[0.0,7.11,13.38,17.63],[0.0,1.84],[0.0,3.99,8.09],[0.0,5.04,8.88,12.32,17.21],[0.0,1.84],[0.0,2.52,6.98,15.65],[0.0,3.33,11.53],[0.0,4.01,7.24,18.35],[0.0,1.84],[0.0,1.73,7.45,13.28,21.32]],"wts":[[0.0,6.96,8.92,11.12,13.49],[0.0,5.53,9.07,14.47,17.74],[0.0,1.84],[0.0,3.65,11.91,20.77],[0.0,3.01,6.79,12.42],[0.0,3.1,7.41,12.47],[0.0,1.84],[0.0,3.16,9.31],[0.0,3.31,7.92,12.21],[0.0,1.73,9.52,13.73,19.1]],"reg":[[0.0,5.06,7.39,9.39],[0.0,5.51,12.89,18.97],[0.0,1.84],[0.0,4.08,9.73,14.07],[0.0,4.8,12.98],[0.0,5.51,7.56],[0.0,1.84],[0.0,1.73,9.22,12.87,21.39]],"dg":[[0.0,4.03,6.53,8.86,10.85],[0.0,6.19,14.79,20.4],[0.0,4.87,9.41],[0.0,1.84],[0.0,6.3,12.12,16.65],[0.0,1.84],[0.0,5.55,13.79,20.27],[0.0,4.25,10.37,17.1,23.07],[0.0,3.18,9.88,16.24],[0.0,6.77,15.43],[0.0,1.73,6.28,12.59,17.85]],"enf":[[0.0,5.34,7.69,9.44],[0.0,2.61,5.81,7.71,10.53],[0.0,2.54,11.29],[0.0,1.84],[0.0,3.67,10.33,19.93,25.65],[0.0,1.84],[0.0,4.06,7.75,12.19],[0.0,1.73,6.92,10.76,16.82]],"spec":[[0.0,4.99,7.02,8.95],[0.0,9.69,12.74,15.43,18.72],[0.0,3.2,15.0,23.47],[0.0,4.91,10.16,12.55],[0.0,1.84],[0.0,3.39,8.5],[0.0,2.35,12.55],[0.0,1.84],[0.0,1.73,7.37,16.11,21.81]],"ins":[[0.0,3.63,6.47,8.97],[0.0,3.31,7.54,14.22],[0.0,2.41,8.5],[0.0,1.84],[0.0,5.59,14.55,20.49],[0.0,2.11,4.78,10.4],[0.0,1.84],[0.0,8.73,12.7],[0.0,1.73,8.6,17.93,21.24]],"intl":[[0.0,2.99,6.21,9.2,12.28],[0.0,6.45,11.14],[0.0,5.42,9.37],[0.0,3.59,9.2,11.91,14.69],[0.0,1.84],[0.0,3.05,6.36,12.98,21.15],[0.0,6.66,12.66,14.96,17.16],[0.0,11.44,16.97,24.67],[0.0,1.84],[0.0,6.38,13.89,22.6],[0.0,1.73,7.0,14.69,22.52]],"cost":[[0.0,3.57,5.98,8.41,10.38],[0.0,3.07,7.56,16.5,20.58],[0.0,1.84],[0.0,3.86,12.7],[0.0,5.38,9.16],[0.0,3.99,8.75,12.17,18.36],[0.0,1.84],[0.0,2.82,10.97,20.08],[0.0,4.38,11.38],[0.0,3.46,13.25,17.59,21.92],[0.0,1.73,7.05,11.61,19.36]],"carr":[[0.0,4.27,6.51,8.84,11.1],[0.0,3.71,9.11,17.71,23.54],[0.0,4.35,10.46,13.96],[0.0,1.84],[0.0,4.14,9.93,17.35],[0.0,3.2,6.55,12.98,16.5,21.73],[0.0,1.84],[0.0,6.15,13.81,19.57],[0.0,1.73,9.54,19.49,23.8]],"border":[[0.0,5.27,7.96,11.06],[0.0,4.97,10.65],[0.0,5.08,10.71],[0.0,1.84],[0.0,3.07,14.62,23.11],[0.0,1.84],[0.0,5.25,10.67,17.74],[0.0,4.33,6.92,11.95,15.9],[0.0,1.73,6.81,13.15,20.87]],"env":[[0.0,4.78,7.28,10.06,12.47],[0.0,5.63,10.03,13.83,17.23],[0.0,1.84],[0.0,3.59,9.97,15.65],[0.0,3.69,11.31,17.01],[0.0,1.84],[0.0,3.82,6.98],[0.0,3.5,8.77,11.61,16.97],[0.0,1.73,10.69,16.05,25.89]],"data":[[0.0,3.89,6.49,8.99,11.66],[0.0,4.23,11.44],[0.0,3.61,6.55,9.12,11.83],[0.0,1.84],[0.0,4.14,15.09,19.7,23.58],[0.0,3.65,7.13,10.23],[0.0,1.84],[0.0,6.77,9.99],[0.0,1.73,6.68,11.85,17.7]]};
+const VAUD={"lic":[[0.0,2.9,6.02,8.65,10.83],[0.0,4.14,8.79,12.74,16.95],[0.0,5.42],[0.0,1.84],[0.0,3.42],[0.0,1.84],[0.0,5.44,9.75],[0.0,2.39,5.81,9.61,16.18],[0.0,1.84],[0.0,3.91,8.97,13.38],[0.0,4.89,9.65,12.36],[0.0,3.52,7.79,10.74,13.9],[0.0,1.73,9.11,13.47,20.87]],"drv":[[0.0,4.27,6.06,8.48,11.19],[0.0,4.08,8.09,13.81],[0.0,1.84],[0.0,3.07,10.27,12.77,17.06],[0.0,1.84],[0.0,5.4,11.72,17.1],[0.0,1.84],[0.0,3.91,5.79,8.73,12.41,14.61],[0.0,3.18,7.43,14.6],[0.0,2.37,5.66,10.01,13.02],[0.0,1.73,7.05,13.36,19.77]],"hours":[[0.0,3.76,6.09,8.24],[0.0,6.47,11.53,20.0],[0.0,3.61,6.64],[0.0,1.84],[0.0,3.16,7.75],[0.0,4.65,7.51],[0.0,4.8,8.28,13.77],[0.0,1.84],[0.0,2.95,6.41],[0.0,1.73,5.57,9.97,13.98]],"breaks":[[0.0,4.06,6.58,8.9,10.68],[0.0,6.62,9.67,12.3],[0.0,4.18,7.13,9.31,12.41],[0.0,1.84],[0.0,3.46,6.43,9.67],[0.0,1.84],[0.0,3.05,7.32,12.7],[0.0,4.93,8.22,12.04],[0.0,1.84],[0.0,4.31,8.18,12.21],[0.0,1.73,8.37,14.49,19.27]],"weekly":[[0.0,3.03,5.17,6.92,9.18],[0.0,3.67,7.32],[0.0,5.27,8.18],[0.0,1.84],[0.0,6.72,9.01,11.46],[0.0,3.39,7.22,12.66],[0.0,1.84],[0.0,2.82,9.05,15.11],[0.0,5.12,10.99,17.35],[0.0,1.73,9.03,13.19,17.03]],"wt":[[0.0,4.06,6.23,8.22,9.93],[0.0,5.29,7.41],[0.0,2.37,5.79,10.85],[0.0,2.43,6.94,12.51],[0.0,1.84],[0.0,4.99,7.88,10.01],[0.0,3.8,7.83,11.55],[0.0,4.14,6.83],[0.0,1.84],[0.0,1.73,6.73,11.93,16.86]],"gb":[[0.0,3.39,6.77,9.22],[0.0,4.67,6.7,12.45],[0.0,3.57,8.71,11.74],[0.0,1.84],[0.0,5.78,10.5,13.36],[0.0,1.84],[0.0,1.73,5.7,10.7,14.73]],"tacho":[[0.0,4.1,6.23,8.11],[0.0,3.35,6.94,10.31],[0.0,2.16,6.06,10.42],[0.0,1.84],[0.0,6.36,10.69],[0.0,7.09,13.19],[0.0,1.84],[0.0,3.91,10.89],[0.0,2.75,4.78,7.6,11.02],[0.0,1.73,8.37,13.7,16.69]],"olic":[[0.0,4.29,6.09,8.01,10.57],[0.0,5.49,12.68,18.42],[0.0,4.63,11.4,17.37],[0.0,1.84],[0.0,3.39,6.79,16.03],[0.0,3.18,10.61,16.65],[0.0,1.84],[0.0,5.34,8.82,11.04,13.24],[0.0,1.73,7.75,14.26,20.04]],"mgr":[[0.0,5.4,7.15,9.25,11.68],[0.0,9.56,14.02,17.42,20.9],[0.0,1.84],[0.0,5.68,9.48,19.87],[0.0,4.29,10.8,18.76,27.19],[0.0,3.31,11.85,16.73],[0.0,3.59,6.0,10.95,15.78],[0.0,1.84],[0.0,1.73,8.47,16.01,21.77]],"road":[[0.0,6.83,8.84,11.06,13.19],[0.0,7.11,13.38,17.63],[0.0,1.84],[0.0,3.99,8.09],[0.0,5.04,8.88,12.32,17.21],[0.0,1.84],[0.0,2.52,6.98,15.65],[0.0,3.33,11.53],[0.0,4.01,7.24,18.35],[0.0,1.84],[0.0,1.73,7.45,13.28,21.32]],"wts":[[0.0,6.96,8.92,11.12,13.49],[0.0,5.53,9.07,14.47,17.74],[0.0,1.84],[0.0,3.65,11.91,20.77],[0.0,3.01,6.79,12.42],[0.0,3.1,7.41,12.47],[0.0,1.84],[0.0,3.16,9.31],[0.0,3.31,7.92,12.21],[0.0,1.73,9.52,13.73,19.1]],"reg":[[0.0,5.06,7.39,9.39],[0.0,5.51,12.89,18.97],[0.0,1.84],[0.0,4.08,9.73,14.07],[0.0,4.8,12.98],[0.0,5.51,7.56],[0.0,1.84],[0.0,1.73,9.22,12.87,21.39]],"dg":[[0.0,4.03,6.53,8.86,10.85],[0.0,6.19,14.79,20.4],[0.0,4.87,9.41],[0.0,1.84],[0.0,6.3,12.12,16.65],[0.0,1.84],[0.0,5.55,13.79,20.27],[0.0,4.25,10.37,17.1,23.07],[0.0,3.18,9.88,16.24],[0.0,6.77,15.43],[0.0,1.73,6.28,12.59,17.85]],"enf":[[0.0,5.34,7.69,9.44],[0.0,2.61,5.81,7.71,10.53],[0.0,2.54,11.29],[0.0,1.84],[0.0,3.67,10.33,19.93,25.65],[0.0,1.84],[0.0,4.06,7.75,12.19],[0.0,1.73,6.92,10.76,16.82]],"spec":[[0.0,4.99,7.02,8.95],[0.0,9.69,12.74,15.43,18.72],[0.0,3.2,15.0,23.47],[0.0,4.91,10.16,12.55],[0.0,1.84],[0.0,3.39,8.5],[0.0,2.35,12.55],[0.0,1.84],[0.0,1.73,7.37,16.11,21.81]],"ins":[[0.0,3.63,6.47,8.97],[0.0,3.31,7.54,14.22],[0.0,2.41,8.5],[0.0,1.84],[0.0,5.59,14.55,20.49],[0.0,2.11,4.78,10.4],[0.0,1.84],[0.0,8.73,12.7],[0.0,1.73,8.6,17.93,21.24]],"intl":[[0.0,2.99,6.21,9.2,12.28],[0.0,6.45,11.14],[0.0,5.42,9.37],[0.0,3.59,9.2,11.91,14.69],[0.0,1.84],[0.0,3.05,6.36,12.98,21.15],[0.0,6.66,12.66,14.96,17.16],[0.0,11.44,16.97,24.67],[0.0,1.84],[0.0,6.38,13.89,22.6],[0.0,1.73,7.0,14.69,22.52]],"cost":[[0.0,3.57,5.98,8.41,10.38],[0.0,3.07,7.56,16.5,20.58],[0.0,1.84],[0.0,3.86,12.7],[0.0,5.38,9.16],[0.0,3.99,8.75,12.17,18.36],[0.0,1.84],[0.0,2.82,10.97,20.08],[0.0,4.38,11.38],[0.0,3.46,13.25,17.59,21.92],[0.0,1.73,7.05,11.61,19.36]],"carr":[[0.0,4.27,6.51,8.84,11.1],[0.0,3.71,9.11,17.71,23.54],[0.0,4.35,10.46,13.96],[0.0,1.84],[0.0,4.14,9.93,17.35],[0.0,3.2,6.55,12.98,16.5,21.73],[0.0,1.84],[0.0,6.15,13.81,19.57],[0.0,1.73,9.54,19.49,23.8]],"border":[[0.0,5.27,7.96,11.06],[0.0,4.97,10.65],[0.0,5.08,10.71],[0.0,1.84],[0.0,3.07,14.62,23.11],[0.0,1.84],[0.0,5.25,10.67,17.74],[0.0,4.33,6.92,11.95,15.9],[0.0,1.73,6.81,13.15,20.87]],"env":[[0.0,4.78,7.28,10.06,12.47],[0.0,5.63,10.03,13.83,17.23],[0.0,1.84],[0.0,3.59,9.97,15.65],[0.0,3.69,11.31,17.01],[0.0,1.84],[0.0,3.82,6.98],[0.0,3.5,8.77,11.61,16.97],[0.0,1.73,10.69,16.05,25.89]],"data":[[0.0,3.89,6.49,8.99,11.66],[0.0,4.23,11.44],[0.0,3.61,6.55,9.12,11.83],[0.0,1.84],[0.0,4.14,15.09,19.7,23.58],[0.0,3.65,7.13,10.23],[0.0,1.84],[0.0,6.77,9.99],[0.0,1.73,6.68,11.85,17.7]],"biz":[[0.0,3.2,6.53,9.71],[0.0,4.31,12.98,19.42],[0.0,3.22,7.3,13.53],[0.0,3.42,8.45,12.19,17.38],[0.0,3.05,8.07,11.87,15.22],[0.0,1.84],[0.0,5.59,8.07,11.55],[0.0,2.88,10.29,16.26],[0.0,1.84],[0.0,1.73,8.67,15.3,19.74]],"fin":[[0.0,3.91,6.85,9.63],[0.0,6.79,11.23,15.13,23.73],[0.0,2.11,7.24,11.55],[0.0,1.84],[0.0,3.05,7.51,12.4,18.49],[0.0,3.91,11.38],[0.0,3.8,11.65,21.81,26.55],[0.0,2.52,9.8],[0.0,4.59,13.53,16.73],[0.0,1.84],[0.0,1.73,12.36,18.99,27.7]],"hr":[[0.0,3.29,5.98,9.03],[0.0,7.58,13.79],[0.0,2.73,7.28,10.14],[0.0,1.84],[0.0,5.91,9.9],[0.0,4.35,10.39,17.84],[0.0,1.84],[0.0,3.67,10.25,15.03,18.95],[0.0,1.73,7.47,13.83,17.5]],"comm":[[0.0,5.29,8.5,11.7,13.9],[0.0,3.33,8.09,11.53,15.46],[0.0,3.52,10.61,17.35,24.67],[0.0,1.84],[0.0,3.01,6.41,9.48,12.21,15.59],[0.0,2.8,11.01,17.8],[0.0,2.78,6.81,11.17],[0.0,3.37,10.44,15.15,19.0],[0.0,1.84],[0.0,1.73,6.45,14.86,22.6]],"mkt":[[0.0,2.97,5.79,7.73,10.27],[0.0,3.33,9.48],[0.0,3.31,9.07,14.77,19.02],[0.0,1.84],[0.0,3.48,5.98,8.37,11.08],[0.0,2.9,7.34,14.0],[0.0,4.63,10.25],[0.0,3.46,7.34,11.55,14.88],[0.0,3.63,6.41,12.42],[0.0,1.84],[0.0,1.73,8.82,13.34,19.36]]};
 // audio version per topic (cache-busting)
-const VAUDV={"lic": "6f98ec0e", "drv": "c2a80d71", "hours": "6c6293fa", "breaks": "662fc74e", "weekly": "037c085b", "wt": "8f5a8141", "gb": "4cac554c", "tacho": "fb1f4090", "olic": "8d0d532f", "mgr": "a78bd6af", "road": "2f369e4b", "wts": "a5fe2485", "reg": "6db8b076", "dg": "2c40e439", "enf": "c206eabf", "spec": "58ad7371", "ins": "c606b9fa", "intl": "17892b81", "cost": "d7465683", "carr": "495e554a", "border": "7cd9bbbe", "env": "3e4ed358", "data": "9b3ad5ad"};
+const VAUDV={"lic": "6f98ec0e", "drv": "c2a80d71", "hours": "6c6293fa", "breaks": "662fc74e", "weekly": "037c085b", "wt": "8f5a8141", "gb": "4cac554c", "tacho": "fb1f4090", "olic": "8d0d532f", "mgr": "a78bd6af", "road": "2f369e4b", "wts": "a5fe2485", "reg": "6db8b076", "dg": "2c40e439", "enf": "c206eabf", "spec": "58ad7371", "ins": "c606b9fa", "intl": "17892b81", "cost": "d7465683", "carr": "495e554a", "border": "7cd9bbbe", "env": "3e4ed358", "data": "9b3ad5ad", "biz": "50911400", "fin": "94ebd9f9", "hr": "3792eaae", "comm": "d1a9037f", "mkt": "3777735a"};
 
 // ---------- explainer videos ----------
 // Scene: t (template), h (heading), b (narration, one sentence per beat), optional f (quiz feedback narration).
@@ -4907,9 +4953,164 @@ data:{s:[
 ]}
 });
 
+// ---------- Unit 4 explainers (Business and finance) ----------
+// New templates: quad (2x2 grid, e.g. SWOT or the 4 Ps, with optional axis labels), org (organisation chart).
+Object.assign(VT,{
+ quad:(v,hd)=>`<div class="vquad">${hd}<div class="qw${v.ax?" ax":""}">${v.ax?`${vc(v.ax[0][1],"qax qt",esc(v.ax[0][0]),"span")}${vc(v.ax[1][1],"qax qb",esc(v.ax[1][0]),"span")}`:""}<div class="qg">${v.q.map(c=>vc(c[2],"qc "+(c[3]||"a"),`<b>${esc(c[0])}</b>${c[1]?`<small>${esc(c[1])}</small>`:""}`)).join("")}</div></div>${vNotes(v)}</div>`,
+ org:(v,hd)=>`<div class="vorg">${hd}${vc(v.top[1],"ot",`<b>${esc(v.top[0])}</b>${v.top[2]?`<small>${esc(v.top[2])}</small>`:""}`)}
+  ${vc(v.kids[0][2],"ol",`<svg viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path d="M150 0V12M${v.kids.map((k,i)=>(300/v.kids.length)*(i+.5)).join(" 12V30M")} 12V30M${300/v.kids.length*.5} 12H${300-300/v.kids.length*.5}" pathLength="1"/></svg>`)}
+  <div class="ok" style="--n:${v.kids.length}">${v.kids.map(k=>vc(k[2],"oc",`<b>${esc(k[0])}</b>${k[1]?`<small>${esc(k[1])}</small>`:""}`)).join("")}</div>${vNotes(v)}</div>`
+});
+Object.assign(VID,{
+biz:{s:[
+ {t:"title",h:"Business and contracts",sub:"Who carries the risk, and what makes a deal binding",
+  chips:[["user","Types of business",1],["doc","Contracts",2],["shield","The right licence",3]],
+  b:["Before the lorries, there's the business behind them.","How it's set up decides who pays if it fails.","What turns a quote into a binding contract.","And which operator licence the work needs."]},
+ {t:"vs",h:"Who pays if it fails?",a:["Sole trader","Unlimited liability","The owner's house can be at risk",1],c:["Limited company","A separate legal person","Owners risk only what they put in",2],
+  notes:[["Ordinary partnership: each partner is personally liable",3,"info"]],
+  b:["How a business is set up decides who pays its debts if it fails.","A sole trader owns the business alone, with unlimited liability. Creditors can take personal assets, even the owner's house.","A limited company is a separate legal person. Its shareholders only risk what they invested.","In an ordinary partnership, each partner is personally responsible for the firm's debts."]},
+ {t:"list",h:"Directors still have duties",items:[["Most hauliers are limited companies",1,"office"],["Directors can be made personally liable for wrongful trading",2,"alert"],["The traffic commissioner looks at the people behind the company",3,"shield"]],
+  b:["Limited liability isn't a free pass.","Most hauliers are limited companies, which protects the owners.","But directors who break the law, for example by wrongful trading, can be made personally liable.","And the traffic commissioner looks at the people behind the company, not just the company itself."]},
+ {t:"steps",h:"What makes a contract",steps:[["Offer","you quote £437",1],["Acceptance","they say yes",2],["Consideration","work for money",3],["Intention","both mean it",4]],
+  b:["A legally binding contract needs four things.","An offer, such as your quote of £437 for a delivery.","Acceptance of that offer, exactly as it was made.","Consideration: something of value exchanged, usually money for your service.","And an intention to create legal relations: both sides mean it to be binding."]},
+ {t:"tline",h:"A contract by email",marks:[["Quote","£437 for a delivery",0,1,"a","up"],["\"Yes please\"","customer's email",40,2,"b","dn"],["Deliver","and they pay",100,3,"g","up"]],
+  notes:[["No signature needed: it's still a contract",4,"ok"]],
+  b:["Here's how it often happens in practice.","You email a quote of £437. That's the offer.","The customer replies, yes please. That's acceptance.","You deliver, and they pay. That's consideration.","Nothing was signed, but it's still a binding contract."]},
+ {t:"quiz",h:"Quick check",q:"A customer accepts your emailed quote. Nothing is signed. Is there a contract?",o:[["No, it must be signed",0],["Yes, if all four parts are there",1],["Only once the invoice is paid",0]],
+  b:["Quick check.","A customer accepts your emailed quote. Nothing is signed. Is there a contract?"],
+  f:["Yes, if all four parts are there.","Offer, acceptance, consideration and intention. A signature isn't required."]},
+ {t:"list",h:"Your terms and conditions",items:[["Put them on every quote",1,"doc"],["Make them part of the deal before the work starts",2,"check"],["If they weren't agreed, you can't rely on them",3,"alert"]],
+  b:["Your terms and conditions decide things like payment days and liability limits.","So put them on every quote.","Make sure they're part of the deal before the work starts.","If they weren't part of the contract, you can't rely on them later."]},
+ {t:"vs",h:"Which operator licence?",a:["Restricted","Own goods only","A garden centre delivering its own plants",1],c:["Standard","Hire or reward","Carrying other people's goods for payment",2],
+  notes:[["Standard needs a qualified TM, higher financial standing and good repute",3,"info"]],
+  b:["The kind of work decides the licence.","A restricted licence is for a business carrying only its own goods, like a garden centre delivering its own plants.","Carrying other people's goods for payment, called hire or reward, needs a standard licence.","A standard licence comes with stricter conditions: a transport manager with the CPC, higher financial standing, and good repute."]},
+ {t:"quiz",h:"Quick check",q:"A garden centre starts delivering a neighbour's goods for a fee. What does it need?",o:[["A standard licence",1],["Its restricted licence is enough",0],["No licence at all",0]],
+  b:["Quick check.","A garden centre starts delivering a neighbour's goods for a fee. What does it need?"],
+  f:["A standard licence.","Carrying someone else's goods for payment is hire or reward."]},
+ {t:"end",h:"In brief",items:[["Sole traders and partners are personally liable",1],["Contract: offer, acceptance, consideration, intention",2],["Hire or reward needs a standard licence",3]],btn:4,
+  b:["Quick recap.","Sole traders and partners are personally liable; limited company owners only risk what they invested.","A contract needs an offer, acceptance, consideration and intention, and it doesn't need a signature.","And carrying other people's goods for payment needs a standard licence.","Now try the lesson."]}
+]},
+fin:{s:[
+ {t:"title",h:"Finance and tax",sub:"The money a licence needs, and the taxes that follow",
+  chips:[["bank","Financial standing",1],["pound","VAT and Corporation Tax",2],["chart","Reading the accounts",3]],
+  b:["Money is a licence requirement, not just a business one.","How much you must show to hold a licence.","VAT and Corporation Tax.","And how to read a set of accounts."]},
+ {t:"stats",h:"Financial standing",tiles:[["£8,000","first lorry, standard licence",1,"blue","truck"],["£4,500","each extra lorry",2,"blue"],["£3,100","first lorry, restricted",3,"amber"],["£1,700","each extra, restricted",3,"amber"]],
+  notes:[["Must be available at all times, not just on the day you apply",4,"info"]],
+  b:["Financial standing is money you must show you have, so the lorries can be run safely without cutting corners.","On a standard licence it's £8,000 for the first lorry.","And £4,500 for each extra one.","A restricted licence needs less: £3,100 for the first, and £1,700 for each extra.","And the money must be there all the time, not just on the day you apply."]},
+ {t:"calc",h:"Five lorries, standard licence",rows:[[["£8,000",1,"a sm","the first"],["+",2,"op"],["4 × £4,500",2,"b sm","the other four"]],[["=",3,"op"],["£26,000",3,"res","financial standing"]]],
+  b:["Let's work one out.","Five lorries on a standard licence. £8,000 for the first.","Plus four times £4,500 for the other four.","That's £26,000 of financial standing."]},
+ {t:"quiz",h:"Quick check",q:"What financial standing does a standard licence need for 3 lorries?",o:[["£13,500",0],["£24,000",0],["£17,000",1]],
+  b:["Quick check.","What financial standing does a standard licence need for 3 lorries?"],
+  f:["£17,000.","£8,000 for the first, plus 2 times £4,500."]},
+ {t:"list",h:"How it's checked",items:[["Bank balances, averaged over about 3 months",1,"bank"],["Overdraft and invoice finance facilities can count",2,"doc"],["Fall short, and a standard licence must be revoked",3,"alert"]],
+  notes:[["A short period of grace may be given to put it right",4,"info"]],
+  b:["So how does the traffic commissioner check it?","Usually by looking at average bank balances over about 3 months.","Unused overdraft and invoice finance facilities can count towards it.","If a standard licence no longer meets financial standing, the traffic commissioner must revoke it.","Though they can give a short period of grace to put it right."]},
+ {t:"stats",h:"VAT",tiles:[["20%","standard rate",0,"blue","pound"],["£90,000","register when taxable turnover passes this in any 12 months",1,"amber"]],
+  notes:[["You reclaim VAT on fuel, repairs and lorries. VAT isn't your money",2,"info"]],
+  b:["VAT is charged at 20 percent at the standard rate.","A business must register once its taxable turnover goes over £90,000 in any rolling 12 months.","You add VAT to your invoices and reclaim the VAT you pay on fuel, repairs and vehicles. The difference goes to HMRC: it was never your money."]},
+ {t:"calc",h:"Corporation Tax",rows:[[["£100,000",1,"a sm","profit"],["× 25%",1,"op"],["=",1,"op"],["£25,000",1,"b sm","before relief"]],[["−",2,"op"],["£2,250",2,"b sm","marginal relief"],["=",3,"op"],["£22,750",3,"res","tax to pay"]]],
+  notes:[["19% on profits up to £50,000 · 25% over £250,000",4,"info"]],
+  b:["Corporation Tax is tax on a company's profits.","For a profit of £100,000, start at the main rate of 25 percent: £25,000.","Then take off marginal relief: three two-hundredths of £250,000 minus the profit, which is £2,250.","So the tax to pay is £22,750.","Profits up to £50,000 pay 19 percent, and profits over £250,000 pay the full 25 percent."]},
+ {t:"vs",h:"Two kinds of accounts",a:["Balance sheet","A snapshot on one date","What the business owns and owes",1],c:["Profit and loss","Performance over a period","Income minus costs, usually for a year",2],
+  b:["There are two main sets of figures.","The balance sheet is a snapshot on one date: what the business owns, its assets, and what it owes, its liabilities.","The profit and loss account shows performance over a period, usually a year: income minus costs."]},
+ {t:"calc",h:"Current ratio",rows:[[["£150,000",1,"a sm","current assets"],["÷",1,"op"],["£100,000",1,"b sm","current liabilities"]],[["=",2,"op"],["1.5",2,"res","current ratio"]]],
+  notes:[["Above 1: more short-term assets than short-term debts",3,"ok"]],
+  b:["The current ratio shows whether a business can pay the bills due in the next year.","Divide current assets by current liabilities. Here, £150,000 divided by £100,000.","That's a current ratio of 1.5.","Above 1 means the business has more short-term assets than short-term debts."]},
+ {t:"quiz",h:"Quick check",q:"Current assets are £90,000 and current liabilities are £120,000. What's the current ratio?",o:[["1.33",0],["0.75",1],["£30,000",0]],
+  b:["Quick check.","Current assets are £90,000 and current liabilities are £120,000. What's the current ratio?"],
+  f:["0.75.","£90,000 divided by £120,000. Below 1 is a warning sign."]},
+ {t:"end",h:"In brief",items:[["Standard licence: £8,000 + £4,500 per extra lorry",1],["VAT 20% · register over £90,000",2],["Corporation Tax 19% to 25% · current ratio = assets ÷ liabilities",3]],btn:4,
+  b:["Quick recap.","Financial standing on a standard licence is £8,000 for the first lorry and £4,500 for each extra, available at all times.","VAT is 20 percent, and you register when taxable turnover passes £90,000.","Corporation Tax runs from 19 to 25 percent, and the current ratio is current assets divided by current liabilities.","Now try the lesson."]}
+]},
+hr:{s:[
+ {t:"title",h:"Employing people",sub:"Insurance, holidays and working time for your staff",
+  chips:[["shield","Employers' liability",1],["clock","Holidays and the 48-hour week",2],["truck","Motor insurance",3]],
+  b:["Employing drivers brings duties of its own.","Insurance for when staff get hurt.","Holidays and the 48-hour week.","And insuring the lorries themselves."]},
+ {t:"stats",h:"Employers' liability insurance",tiles:[["£5 million","minimum cover, from the first employee",0,"blue","shield"],["£2,500","fine for each day without cover",1,"red"],["£1,000","fine for not displaying the certificate",2,"amber"]],
+  b:["Employers' liability insurance is compulsory from the day you employ anyone, with cover of at least £5 million.","Not having it can mean a fine of up to £2,500 for each day without cover.","And not displaying the certificate where staff can see it can mean a fine of up to £1,000."]},
+ {t:"list",h:"What it covers",items:[["Staff injured at work, like a driver falling from a trailer",1,"user"],["Staff made ill by their work",2,"user"],["Compensation is paid even if the firm goes bust",3,"shield"]],
+  b:["It covers claims from your own staff.","Employees injured at work, like a driver who falls from a trailer.","Employees made ill by their work.","And it makes sure they're compensated, even if the business can't pay or goes bust."]},
+ {t:"quiz",h:"Quick check",q:"What's the minimum employers' liability cover?",o:[["£5 million",1],["£1 million",0],["£2,500 a day",0]],
+  b:["Quick check.","What's the minimum employers' liability cover?"],
+  f:["£5 million.","From the first day you employ anyone. £2,500 is the daily fine, not the cover."]},
+ {t:"stats",h:"Paid holiday",tiles:[["5.6 weeks","paid holiday a year",0,"green","sun"],["28 days","for someone working 5 days a week",1,"green"]],
+  notes:[["Bank holidays can be counted in it",2,"info"]],
+  b:["The Working Time Regulations give workers 5.6 weeks of paid holiday a year.","For someone working 5 days a week, that's 28 days.","The employer can count bank holidays as part of it."]},
+ {t:"vs",h:"The 48-hour average",a:["Warehouse worker","Can opt out","in writing, under the 1998 rules",1],c:["HGV driver","Can't opt out","under the 2005 road transport rules",2],
+  notes:[["Drivers still get 5.6 weeks' paid holiday",3,"info"]],
+  b:["Most workers can choose to work more than a 48-hour average.","A warehouse worker can opt out, in writing, under the 1998 rules.","But a lorry driver under the 2005 road transport rules can't opt out of the 48-hour average.","They still get 5.6 weeks of paid holiday under the 1998 rules."]},
+ {t:"quiz",h:"Quick check",q:"A driver offers to sign an opt-out so they can average 55 hours a week. Can they?",o:[["Yes, if it's in writing",0],["No: mobile workers can't opt out",1],["Yes, for up to 17 weeks",0]],
+  b:["Quick check.","A driver offers to sign an opt-out so they can average 55 hours a week. Can they?"],
+  f:["No: mobile workers can't opt out.","The 48-hour average is fixed for drivers under the road transport rules."]},
+ {t:"list",h:"Motor insurance",items:[["Third party: the legal minimum",1,"shield"],["Third party, fire and theft",2,"shield"],["Comprehensive: covers your own lorry too",3,"shield"],["Goods in transit: the customer's load",4,"doc"]],
+  b:["Every vehicle on the road needs motor insurance.","Third party cover is the legal minimum. It pays for injury to others and damage to their property.","Third party, fire and theft adds cover if your lorry is stolen or burns.","Comprehensive also covers damage to your own vehicles.","And goods in transit insurance covers the customer's load."]},
+ {t:"end",h:"In brief",items:[["Employers' liability: £5 million from day one",1],["5.6 weeks' holiday · drivers can't opt out of 48 hours",2],["Third party motor cover is the legal minimum",3]],btn:4,
+  b:["Quick recap.","Employers' liability insurance of at least £5 million, from the first employee.","5.6 weeks of paid holiday, and drivers can't opt out of the 48-hour average.","And third party is the minimum motor insurance.","Now try the lesson."]}
+]},
+comm:{s:[
+ {t:"title",h:"Getting paid",sub:"Cash keeps a haulier alive",
+  chips:[["doc","Invoices and terms",1],["clock","Late payment",2],["bank","Cash flow and finance",3],["alert","Insolvency",4]],
+  b:["Most transport firms that fail are profitable on paper, but run out of cash.","Getting invoices and payment terms right.","What you can charge when customers pay late.","Keeping cash flowing.","And what happens when a company can't pay its debts."]},
+ {t:"list",h:"A proper invoice",items:[["A unique number and the date",1,"doc"],["Your details and the customer's",1,"user"],["What the work was, and when",2,"truck"],["Amounts, VAT and the total owed",3,"pound"],["Your payment terms, such as 30 days",4,"clock"]],
+  b:["A proper invoice makes it easier to get paid.","It needs a unique number, the date, and both your details and the customer's.","A clear description of the work, and when it was done.","The amounts, VAT if you're registered, and the total owed.","And the payment terms you agreed up front, such as 30 days."]},
+ {t:"stats",h:"When customers pay late",tiles:[["£40","debts under £1,000",2,"blue"],["£70","£1,000 to £9,999.99",3,"blue"],["£100","£10,000 or more",4,"blue"]],
+  notes:[["Statutory interest: 8% plus the Bank of England base rate",1,"info"]],
+  b:["If a business customer pays late, the law helps you.","Unless you agreed another rate, you can charge statutory interest of 8 percent plus the Bank of England base rate.","You can also add a fixed sum for the cost of chasing it: £40 for a debt under £1,000.","£70 for £1,000 up to £9,999.99.","And £100 for £10,000 or more."]},
+ {t:"quiz",h:"Quick check",q:"A £12,000 invoice is paid late. What fixed sum can you add?",o:[["£70",0],["£100",1],["£40",0]],
+  b:["Quick check.","A £12,000 invoice is paid late. What fixed sum can you add?"],
+  f:["£100.","It's £10,000 or more, so the top band applies, on top of statutory interest."]},
+ {t:"tline",h:"The cash gap",marks:[["Do the job","fuel and wages paid now",0,1,"r","up"],["Invoice","30-day terms",28,2,"b","dn"],["Day 30","payment due",62,3,"a","up"],["Day 60","a slow payer pays",100,4,"g","dn"]],
+  notes:[["Profit isn't cash",5,"info"]],
+  b:["Here's why cash is so tight in haulage.","You pay for fuel and wages as you do the job.","You send the invoice on 30-day terms.","The payment is due a month later.","And a slow payer might take 60 days or more.","So a firm can make a profit on paper and still run out of money."]},
+ {t:"vs",h:"Turning invoices into cash",a:["Factoring","The factor collects","Sell your invoices for most of their value now; customers know",1],c:["Invoice discounting","You still collect","Borrow against your invoices; customers don't know",2],
+  notes:[["Hire purchase and leasing spread the cost of lorries",3,"info"]],
+  b:["Two common ways to get paid sooner.","Factoring sells your invoices to a finance company for most of their value now. The factor collects the debt, so customers know.","Invoice discounting borrows against your invoices while you still collect them yourself, so customers don't know.","And hire purchase or leasing spread the cost of lorries over several years."]},
+ {t:"vs",h:"Is the company insolvent?",a:["Balance sheet test","Owes more than it owns","liabilities are more than assets",1],c:["Cash flow test","Can't pay its bills on time","debts can't be paid as they fall due",2],
+  warn:["Fail either test: the company is insolvent",3],
+  b:["There are two tests of insolvency.","The balance sheet test: the company owes more than it owns.","The cash flow test: it can't pay its debts as they fall due.","Fail either one, and the company is insolvent."]},
+ {t:"list",h:"Directors at risk",items:[["Wrongful trading: carrying on when going under can't be avoided",1,"alert"],["Fraudulent trading: carrying on to cheat creditors",2,"alert"],["Disqualification as a director for up to 15 years",3,"user"]],
+  notes:[["Directors can be made personally liable for the debts",4]],
+  b:["Directors who carry on regardless are at risk.","Wrongful trading is carrying on when the directors know, or should know, the company can't avoid going under.","Fraudulent trading is carrying on business intending to cheat creditors.","Directors can be disqualified for up to 15 years.","And they can be made personally liable for the company's debts."]},
+ {t:"quiz",h:"Quick check",q:"A director keeps taking orders, knowing the company can't avoid liquidation. What's that?",o:[["Fraudulent trading",0],["Overtrading",0],["Wrongful trading",1]],
+  b:["Quick check.","A director keeps taking orders, knowing the company can't avoid liquidation. What's that?"],
+  f:["Wrongful trading.","Fraudulent trading needs an intention to cheat creditors."]},
+ {t:"end",h:"In brief",items:[["Agree payment terms up front, on every invoice",1],["Late payment: 8% + base rate, plus £40, £70 or £100",2],["Insolvent if either test fails · directors can be liable",3]],btn:4,
+  b:["Quick recap.","Agree payment terms up front, and put them on every quote and invoice.","For late payment, statutory interest is 8 percent plus base rate, plus a fixed £40, £70 or £100.","A company failing either insolvency test is insolvent, and directors who trade on can be made personally liable.","Now try the lesson."]}
+]},
+mkt:{s:[
+ {t:"title",h:"Business analysis",sub:"Understanding your firm and your market",
+  chips:[["target","SWOT and PESTLE",1],["chart","Marketing",2],["check","KPIs",3],["user","Organisation charts",4]],
+  b:["Directors want facts, not hunches.","Two tools for analysing a business.","How to market it.","Key performance indicators.","And how to show who reports to whom."]},
+ {t:"quad",h:"SWOT",ax:[["Inside the business",1],["Outside the business",2]],q:[["Strengths","Modern Euro VI fleet",1,"g"],["Weaknesses","High driver turnover",1,"r"],["Opportunities","New warehouse opening nearby",2,"g"],["Threats","Rising fuel prices",2,"r"]],
+  b:["SWOT is a simple way to analyse a business.","Strengths and weaknesses are inside the business, like a modern fleet, or high driver turnover.","Opportunities and threats come from outside, like a new warehouse opening nearby, or rising fuel prices."]},
+ {t:"list",h:"PESTLE",items:[["Political",1,"office"],["Economic",1,"pound"],["Social",2,"user"],["Technological",2,"bolt"],["Legal",3,"doc"],["Environmental",3,"sun"]],
+  notes:[["PESTLE looks only at the outside world",4,"info"]],
+  b:["PESTLE looks only at the world outside the business.","Political and economic factors, such as new laws in the pipeline, or interest rates.","Social and technological ones, such as a shortage of drivers, or new telematics.","And legal and environmental ones, such as clean air zones.","So it has no strengths or weaknesses: those are inside the business."]},
+ {t:"quiz",h:"Quick check",q:"A new clean air zone opens in your main city. Where does it go in PESTLE?",o:[["Legal or environmental",1],["Social",0],["It's a weakness",0]],
+  b:["Quick check.","A new clean air zone opens in your main city. Where does it go in PESTLE?"],
+  f:["Legal or environmental.","In a SWOT it's a threat if your fleet isn't compliant, or an opportunity if it is and your rivals' aren't."]},
+ {t:"quad",h:"The 4 Ps of marketing",q:[["Product","the service you offer",1,"b"],["Price","what you charge",2,"b"],["Place","where and how it's delivered",3,"b"],["Promotion","how customers hear of you",4,"b"]],
+  b:["Marketing is often summed up as the 4 Ps.","Product: the service you offer.","Price: what you charge for it.","Place: where and how it's delivered.","And promotion: how customers hear about you."]},
+ {t:"list",h:"Segmentation",items:[["Group customers by sector, size or need",1,"user"],["Food retailers needing temperature control",2,"truck"],["Builders' merchants needing crane offloading",2,"truck"],["Find the customers who need what you do well",3,"target"]],
+  b:["Don't try to sell everything to everyone.","Segmentation groups customers by sector, size or need.","For example, food retailers needing temperature control, or builders' merchants needing crane offloading.","Then target the customers who need what you do well."]},
+ {t:"vs",h:"What makes a KPI",a:["Just a number","96% on time","means nothing on its own",1],c:["A KPI","96% against a 98% target","measured against a target",2],
+  b:["A key performance indicator measures performance against a target.","96 percent on time is just a number. On its own, you can't tell if it's good.","Against a target of 98 percent, it becomes a KPI: and it shows you're falling short."]},
+ {t:"list",h:"A haulier's KPIs",items:[["On-time delivery: target 98%",1,"clock"],["Fuel: target 9 miles per gallon on artics",2,"chart"],["Empty running: under 20% of miles",3,"truck"],["Walkaround checks: 100% of shifts",4,"check"]],
+  b:["Here's a typical set of KPIs for a haulier.","On-time delivery, with a target of 98 percent.","Fuel use, with a target of 9 miles per gallon on artics.","Empty running, under 20 percent of the miles.","And walkaround checks recorded on every shift."]},
+ {t:"org",h:"Organisation chart",top:["Managing director",1,"chain of command starts here"],kids:[["Transport manager","drivers and planners",2],["Workshop manager","fitters",2],["Office manager","admin and accounts",2]],
+  notes:[["Span of control: 3 people report to the MD",3,"info"]],
+  b:["An organisation chart shows who reports to whom.","At the top, the managing director.","Below, the managers who report to them. That line from top to bottom is the chain of command.","The number of people reporting to one manager is their span of control. Here, the managing director's span is 3."]},
+ {t:"quiz",h:"Quick check",q:"Which of these is a proper KPI?",o:[["We did 1,200 deliveries",0],["Our lorries are all Euro VI",0],["8.6 mpg against a 9 mpg target",1]],
+  b:["Quick check.","Which of these is a proper KPI?"],
+  f:["8.6 miles per gallon against a 9 miles per gallon target.","A KPI needs a target to measure against."]},
+ {t:"end",h:"In brief",items:[["SWOT: inside S and W, outside O and T · PESTLE: outside only",1],["4 Ps: product, price, place, promotion",2],["A KPI needs a target · span of control: who reports to one manager",3]],btn:4,
+  b:["Quick recap.","In a SWOT, strengths and weaknesses are inside, opportunities and threats outside; PESTLE is outside only.","The 4 Ps of marketing are product, price, place and promotion.","A KPI needs a target, and span of control is how many people report to one manager.","Now try the lesson."]}
+]}
+});
+
 // ---------- Transport Boss v2: data and helpers ----------
 // Real rules (UK, Dec 2026). Money figures for pay, wages, leases and repairs are game figures; licence fees and financial standing are real.
-Object.assign(P,{shield:"M12 3l8 3v6c0 4.6-3.4 8.3-8 9-4.6-.7-8-4.4-8-9V6z",inbox:"M4 5h16v14H4zM4 13h5l1.5 2.5h3L15 13h5",plus:"M12 5v14M5 12h14",
+Object.assign(P,{box:"M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8",pen:"M4 20h4L19 9l-4-4L4 16zM14 6l4 4",shield:"M12 3l8 3v6c0 4.6-3.4 8.3-8 9-4.6-.7-8-4.4-8-9V6z",inbox:"M4 5h16v14H4zM4 13h5l1.5 2.5h3L15 13h5",plus:"M12 5v14M5 12h14",
  phone2:"M7 3h10a1.5 1.5 0 0 1 1.5 1.5v15A1.5 1.5 0 0 1 17 21H7a1.5 1.5 0 0 1-1.5-1.5v-15A1.5 1.5 0 0 1 7 3zM10.5 18h3",
  pause2:"M8 5v14M16 5v14",ff:"M4 6l7 6-7 6zM13 6l7 6-7 6",pound:"M15 6.5a3.5 3.5 0 0 0-6.5 1.8V12m-2 0h7m-7.5 6.5h10M8.5 12c0 3-1 5-2.5 6.5",bank:"M3 10h18M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18M12 3l9 5H3z",
  office:"M4 21V5l8-2v18M12 8h8v13M7 8h2M7 12h2M7 16h2M15 12h2M15 16h2",wrench2:"M14.5 5.5a4 4 0 0 0 4.9 4.9L21 12l-9 9-3-3 9-9-1.6-1.6a4 4 0 0 1-.9-4.9z",
@@ -5180,7 +5381,7 @@ function bBoard(){
 function bTasks(d,jobs){const base=G.oc.k,T=[{k:"work",h:.25,txt:"Walkaround check"}];let loc=(d&&d.loc)||base,away=0;
  jobs.forEach(j=>{if(away)return;if(j.leg===2){if(loc!==j.to)T.push({k:"drive",h:bRtH(loc,j.to),km:bKm(loc,j.to),cf:bRte(loc,j.to).cf,from:loc,to:j.to,txt:"To "+BPL[j.to][0]});T.push({k:"unload",h:j.unT,txt:"Unloading at "+BPL[j.to][0],j:j.id,end:1});loc=j.to;return}if(loc!==j.from)T.push({k:"drive",h:bRtH(loc,j.from),km:bKm(loc,j.from),from:loc,to:j.from,txt:"To "+BPL[j.from][0]});
   T.push({k:"load",h:j.loadT,txt:"Loading at "+BPL[j.from][0],j:j.id});
-  if(j.sp==="intl"){T.push({k:"drive",h:bRtH(j.from,"FOL"),km:bKm(j.from,"FOL"),from:j.from,to:"FOL",txt:"To Eurotunnel, Folkestone"});T.push({k:"brk",h:.6,txt:"Eurotunnel crossing (break)"});T.push({k:"drive",h:.4,km:25,from:"FOL",to:"FOL",txt:"Coquelles to Calais"});T.push({k:"unload",h:j.unT,txt:"Unloading in Calais",j:j.id,end:1});T.push({k:"brk",h:.6,txt:"Eurotunnel crossing (break)"});loc="FOL"}
+  if(j.sp==="intl"){T.push({k:"drive",h:bRtH(j.from,"FOL"),km:bKm(j.from,"FOL"),from:j.from,to:"FOL",txt:"To Eurotunnel, Folkestone",j:j.id});T.push({k:"brk",h:.6,txt:"Eurotunnel crossing (break)"});T.push({k:"drive",h:.4,km:25,from:"FOL",to:"FOL",txt:"Coquelles to Calais",j:j.id});T.push({k:"unload",h:j.unT,txt:"Unloading in Calais",j:j.id,end:1});T.push({k:"brk",h:.6,txt:"Eurotunnel crossing (break)"});loc="FOL"}
   else if(j.two){T.push({k:"drive",h:bRtH(j.from,j.to),km:bKm(j.from,j.to),cf:bRte(j.from,j.to).cf,from:j.from,to:j.to,txt:"To "+BPL[j.to][0]+" for a night out",j:j.id,leg1:1});T.push({k:"work",h:.25,txt:"Park up: night out "+(BV[(bVeh((j.a||{}).v)||{t:"artic"}).t].sleep?"in the sleeper cab":"in a hotel"),j:j.id});loc=j.to;away=1}
   else{T.push({k:"drive",h:bRtH(j.from,j.to),km:bKm(j.from,j.to),cf:bRte(j.from,j.to).cf,from:j.from,to:j.to,txt:"To "+BPL[j.to][0],j:j.id});T.push({k:"unload",h:j.unT,txt:"Unloading at "+BPL[j.to][0],j:j.id,end:1});loc=j.to}});
  if(away)return T;
@@ -5536,7 +5737,7 @@ function bCollect(){G.rec.forEach(r=>{if(r.done)return;
  G.rec=G.rec.filter(r=>!r.done)}
 const bLateFix=a=>a<1000?40:a<10000?70:100;
 function bActTrade(a,v){
- if(a==="qall"){const[w,n]=bQuoteAll();bToast(`Quoted ${n}: won ${w}, lost ${n-w}.`);bSave();bRender();return 1}
+ if(a==="qall"){bQAllSheet();return 1}
  if(a==="qacc"){const j=G.jobs.find(x=>x.id===+v);j.state="open";j.pay=j.offer;bSave();bRender();return 1}
  if(a==="qdec"){const j=G.jobs.find(x=>x.id===+v);j.state="lost";j.lostBy=0;bSave();bRender();return 1}
  if(a==="qopen"){bQuoteSheet(+v);return 1}
@@ -5564,6 +5765,26 @@ function bQuoteSheet(id){const j=G.jobs.find(x=>x.id===id),C=bCostOf(j),c=bCust(
  draw();el.addEventListener("click",e=>{const b=e.target.closest("button,input");if(e.target===el||(b&&b.dataset.x)){el.remove();return}if(!b)return;
   if(b.dataset.p){price=Math.max(5,price+ +b.dataset.p);draw()}if(b.dataset.cc){c.chk=1;bPay(-15,`Credit check: ${c.n}`,"other");pf=c.r==="risky";bSave();draw()}if(b.dataset.pf){pf=b.checked;draw()}
   if(b.dataset.ok){el.remove();if(j.offer&&price<=j.offer&&!pf){j.state="open";j.pay=price;bToast("Accepted.")}else{const w=bQuote(j,price,pf);bToast(w?`${j.c} accepted ${gmoney(price)}.`:`Lost. ${j.c} went with ${j.lostTo||"someone"}, about ${gmoney(j.lostBy)} cheaper.`)}bSave();bRender()}});document.body.appendChild(el);setTimeout(()=>el.classList.add("on"),320)}
+// review every enquiry at the rate card, adjust any price, then send them together
+function bQAllSheet(){const E=G.jobs.filter(j=>j.state==="enq").sort((a,b)=>a.date-b.date||a.ready-b.ready);if(!E.length)return;const P={},C={};
+ E.forEach(j=>{C[j.id]=bCostOf(j);const r=bRC(j);P[j.id]=j.offer&&j.offer>=r?j.offer:r});
+ const pfOf=j=>{const c=bCust(j.c);return !!(c.chk&&c.r==="risky")};
+ const el=document.createElement("div");el.className="gsheet";
+ const draw=()=>{const sb=el.querySelector(".gsb"),y=sb?sb.scrollTop:0;let sum=0;
+  el.innerHTML=`<div class="gsb qsb"><div class="gsh"><b>Price ${E.length} enquir${E.length>1?"ies":"y"}</b><small>Each starts at your rate card: full cost plus ${G.rc==null?15:G.rc}%. Change any price, then send them all. Once a customer accepts, the price is agreed.</small></div>
+  <div class="qal">${E.map(j=>{const c=C[j.id],p=P[j.id],m=p-c.tot,mp=Math.round(m/p*100);sum+=p;return `<div class="qai"><div class="qah"><b>${esc(j.load)}</b><small>${esc(j.c)} · ${esc(BPL[j.from][0].split(",")[0])} → ${esc(BPL[j.to][0].split(",")[0])} · ${Math.round(j.km)} km${j.date!==G.day?` · ${bfds(j.date)}`:""}</small>${j.offer?`<small class="qoff">They've offered ${gmoney(j.offer)}${p<=j.offer?": accepted at that price":""}</small>`:""}${pfOf(j)?`<small class="neg">High-risk payer: payment asked for upfront</small>`:""}</div>
+   <div class="qprice"><button type="button" class="gmini" data-j="${j.id}" data-p="-50">−50</button><button type="button" class="gmini" data-j="${j.id}" data-p="-10">−10</button><b>${gmoney(p)}</b><button type="button" class="gmini" data-j="${j.id}" data-p="10">+10</button><button type="button" class="gmini" data-j="${j.id}" data-p="50">+50</button></div>
+   <p class="qm ${m<0?"neg":m<c.tot*.08?"warnc":"pos"}">Cost ${gmoney(c.tot)} · ${m<0?`loss ${gmoney(-m)}`:`margin ${gmoney(m)} (${mp}%)`}</p>
+   <button type="button" class="gmini qdet" data-q1="${j.id}">${ic("pound")}Full costing</button></div>`}).join("")}</div>
+  <p class="small muted">Total quoted ${gmoney(sum)}. Too high and you lose the work; too low and you're busy for nothing.</p>
+  <div class="grow2"><button type="button" class="btn ghost" data-x="1">Cancel</button><button type="button" class="btn" data-ok="1">Send ${E.length} quote${E.length>1?"s":""}</button></div></div>`;
+  const nb=el.querySelector(".gsb");if(nb)nb.scrollTop=y};
+ draw();el.addEventListener("click",e=>{const b=e.target.closest("button");if(e.target===el||(b&&b.dataset.x)){el.remove();return}if(!b)return;
+  if(b.dataset.p){const id=+b.dataset.j;P[id]=Math.max(5,P[id]+ +b.dataset.p);draw();return}
+  if(b.dataset.q1){el.remove();bQuoteSheet(+b.dataset.q1);return}
+  if(b.dataset.ok){el.remove();let w=0;E.forEach(j=>{const p=P[j.id],pf=pfOf(j);if(j.offer&&p<=j.offer&&!pf){j.state="open";j.pay=p;w++}else w+=bQuote(j,p,pf)});
+   bToast(`Quoted ${E.length}: won ${w}, lost ${E.length-w}.`);bSave();bRender()}});
+ document.body.appendChild(el);setTimeout(()=>el.classList.add("on"),320)}
 function bSubSheet(id){const j=G.jobs.find(x=>x.id===id),S=bSubOffers(j);bSave();
  const el=document.createElement("div");el.className="gsheet";
  const draw=()=>{el.innerHTML=`<div class="gsb"><div class="gsh"><b>Subcontract: ${esc(j.load)}</b><small>${esc(BPL[j.from][0])} → ${esc(BPL[j.to][0])} · you charge ${gmoney(j.pay)}</small></div>
@@ -6176,7 +6397,7 @@ function bPlanScr(){const today=G.jobs.filter(j=>j.date===G.day&&j.state!=="lost
  const W0=today.filter(j=>(j.state==="open"||j.state==="booked")&&!j.a&&!j.sub).length,fd=G.drv.find(d=>!bDrvStatus(d)&&!bDayJobs(d).length),done=k=>`<span class="bci ok">${ic("check")}</span>`,todo=n=>`<span class="bci">${n}</span>`;
  return `${bCompToday()}<div class="gform bchk"><div class="gfh"><b>Before you start the day</b><small>Work down the list, then tap Start the day</small></div>
   <div class="bcr ${un?"":"dn"}">${un?todo(1):done()}<div><b>${un?`Answer ${un} message${un>1?"s":""}`:"Messages answered"}</b><small>${un?"Defects, time off and more: each answer is a rule":"Nothing waiting on the phone"}</small></div>${un?`<button type="button" class="gmini" data-a="tab" data-v="phone">Phone</button>`:""}</div>
-  <div class="bcr ${enq?"":"dn"}">${enq?todo(2):done()}<div><b>${enq?`Price ${enq} enquir${enq>1?"ies":"y"}`:"All work priced"}</b><small>${enq?`Rate card: full cost plus ${G.rc}% (change it in Money). Or price each one below.`:"Won jobs are below"}</small></div>${enq?`<button type="button" class="gmini pri" data-a="qall">${ic("pound")}Quote all</button>`:""}</div>
+  <div class="bcr ${enq?"":"dn"}">${enq?todo(2):done()}<div><b>${enq?`Price ${enq} enquir${enq>1?"ies":"y"}`:"All work priced"}</b><small>${enq?`Rate card: full cost plus ${G.rc}% (change it in Money). Or price each one below.`:"Won jobs are below"}</small></div>${enq?`<button type="button" class="gmini pri" data-a="qall">${ic("pound")}Price all</button>`:""}</div>
   ${(()=>{const any=G.jobs.some(j=>j.date===G.day&&j.a);return `<div class="bcr ${W0||!any?"":"dn"}">${W0||!any?todo(3):done()}<div><b>${W0?`Plan ${W0} won job${W0>1?"s":""}`:any?"Work planned":"Plan the work"}</b><small>${W0?"Give each driver a lorry and jobs within the hours rules":any?"Check the drivers' plans below for warnings":"Win some work first, then give each driver a lorry and jobs"}</small></div>`})()}${W0&&fd?`<button type="button" class="gmini" data-a="pdrv" data-v="${fd.id}">Plan ${esc(fd.n)}</button>`:""}</div></div>
  ${G.yd?`<div class="ydc"><div class="ydh"><b>Yesterday, ${bfds(G.yd.day)}</b><button type="button" class="gmini x" data-a="ydx" aria-label="Dismiss">${ic("x")}</button></div><div class="ydg"><span><b>${G.yd.n}</b>delivered</span><span><b>${gmoney(G.yd.inv)}</b>invoiced</span><span><b>${gmoney(G.yd.fuel)}</b>fuel</span><span><b>${G.yd.calls}</b>call${G.yd.calls===1?"":"s"}</span></div>${G.yd.late||G.yd.fail?`<p class="small neg">${G.yd.late?`${G.yd.late} late`:""}${G.yd.late&&G.yd.fail?" · ":""}${G.yd.fail?`${G.yd.fail} not delivered`:""}</p>`:""}</div>`:""}${G.lic.sus>=G.day?`<div class="gwarn">${ic("alert")}<span><b>Licence suspended until ${bfds(G.lic.sus)}.</b> Your lorries can't work. Subcontract jobs to a licensed haulier.</span></div>`:""}
  ${G.tender&&!G.tender.bid?`<button type="button" class="gnote tndn" data-a="tab" data-v="grow">${ic("doc")}<span><b>Contract tender open: ${esc(G.tender.c)}</b> · bids close ${bfds(G.tender.due)}. See it in Grow.</span></button>`:""}
@@ -6295,7 +6516,7 @@ function bMoney(){const rec=G.rec.reduce((a,r)=>a+r.amt,0),nx=G.rec.slice().sort
  <h3 class="gh">VAT</h3><div class="ggrid"><div><small>Collected this quarter</small><b>${gmoney(G.vat.out)}</b><small>on payments received</small></div><div><small>Reclaimable</small><b>${gmoney(G.vat.inp)}</b><small>on fuel, repairs, leases</small></div></div>
  <p class="small muted">Prices are plus VAT at 20%. You hold the difference for HMRC until the quarter's return is due.${G.vatR?` Return due ${bfds(G.vatR.due)}: ${gmoney(G.vatR.b1-G.vatR.b4)}.`:""}</p>
  <h3 class="gh">Your real costs</h3>${(()=>{const M=bMyCost();return M?`<div class="ggrid"><div><small>Standing cost</small><b>${gmoney(M.day)}</b><small>per lorry per day</small></div><div><small>Running cost</small><b>${(M.km*100).toFixed(0)}p</b><small>per km</small></div></div><p class="small muted">From your last ${M.weeks} week${M.weeks>1?"s":""} of accounts: wages, leases, insurance, rent and depreciation per lorry-day; fuel and repairs per km.</p><button type="button" class="btn line sm" data-a="myc">${G.myc?"Price with standard costs":"Price with my real costs"}</button>`:`<p class="small muted">After a full week of trading, your real cost per day and per km appear here, ready to use in your rate card.</p>`})()}
- <h3 class="gh">Rate card</h3><div class="gform"><div class="gfh"><b>Quote at full cost plus ${G.rc}%</b><small>Used by "Quote all" and as the starting price when you price a job</small></div><div class="qprice"><button type="button" class="gmini" data-a="rc" data-v="-5">−5%</button><b>${G.rc}%</b><button type="button" class="gmini" data-a="rc" data-v="5">+5%</button></div>${bWhy(["cost"],"Costing")}</div>
+ <h3 class="gh">Rate card</h3><div class="gform"><div class="gfh"><b>Quote at full cost plus ${G.rc}%</b><small>Starting price in "Price all" and when you price a job</small></div><div class="qprice"><button type="button" class="gmini" data-a="rc" data-v="-5">−5%</button><b>${G.rc}%</b><button type="button" class="gmini" data-a="rc" data-v="5">+5%</button></div>${bWhy(["cost"],"Costing")}</div>
  <h3 class="gh">Money owed to you</h3>${G.rec.length?`<div class="brec">${G.rec.slice().sort((a,b)=>a.due-b.due).map(r=>{const od=G.day-r.due;return `<div class="${od>0?"od":""}"><div><b>${esc(r.c||r.txt)}</b><small>${esc(r.txt)} · ${gmoney(r.amt)} · ${od>0?`<b class="neg">${od} day${od>1?"s":""} overdue</b>`:`due ${bfds(r.due)}`}${r.lc?` · claimed ${gmoney(r.lc)} + interest`:""}</small></div>${od>0?`<div class="bbtns">${r.ch?"":`<button type="button" class="gmini" data-a="chase" data-v="${r.id}">Chase</button>`}${r.lc?"":`<button type="button" class="gmini" data-a="claim" data-v="${r.id}">Claim ${gmoney(bLateFix(r.amt))} + interest</button>`}</div>`:""}</div>`}).join("")}</div>
  <p class="small muted">Late Payment Act: on overdue business invoices you can claim interest at 8% above the Bank of England base rate, plus a fixed £40, £70 or £100 depending on the size of the debt.</p>${bWhy(["comm"],"Payments and credit")}`:`<p class="small muted">Nothing owed.</p>`}
  <details class="glost"><summary>Customers and credit checks (${Object.keys(G.cust||{}).length})</summary><div class="brec">${Object.values(G.cust||{}).map(c=>`<div><div><b>${esc(c.n)}</b><small>${c.gone?"In administration":c.chk?{good:"Pays on time",slow:"Slow payer",risky:"High risk: ask for payment upfront"}[c.r]:"Credit not checked"}${c.rel<.95?" · unhappy with you":""}</small></div>${c.chk?"":`<button type="button" class="gmini" data-a="cchk2" data-v="${esc(c.n)}">Credit check · £15</button>`}</div>`).join("")}</div></details>
@@ -6635,14 +6856,14 @@ function bHelpNow(){if(!G||G.over)return["Pick a difficulty and start a firm.","
  if(G.phase==="week")return["Close the week.","Wages, leases, rent and insurance have gone out. Try the weekly check, then start Monday."];
  const un=G.phone.filter(m=>m.day===G.day&&bNeedsAns(m)&&m.ans==null).length,enq=G.jobs.filter(j=>j.state==="enq").length,won=G.jobs.filter(j=>j.date===G.day&&(j.state==="open"||j.state==="booked")&&!j.a&&!j.sub).length;
  if(un)return[`Answer ${un} message${un>1?"s":""} on the Phone tab.`,"Drivers report defects, ask for time off and more. You can't start the day until they're answered."];
- if(enq)return[`Price ${enq} enquir${enq>1?"ies":"y"}.`,"Tap Quote all at rate card on Today, or price jobs one by one. Too high and you lose them; too low and you work for nothing."];
+ if(enq)return[`Price ${enq} enquir${enq>1?"ies":"y"}.`,"Tap Price all on Today to review every price at your rate card, or price jobs one by one. Too high and you lose them; too low and you work for nothing."];
  if(won)return[`Plan ${won} won job${won>1?"s":""}.`,"Tap Plan next to a driver, pick a lorry and add jobs. Red warnings mean the plan breaks a rule."];
  return["Start the day.","Everything's planned. Tap Start the day. Between days, keep up with the Office and Fleet tasks."]}
 function bHelp(){document.querySelectorAll(".gsheet").forEach(x=>x.remove());const n=bHelpNow(),el=document.createElement("div");el.className="gsheet";
  el.innerHTML=`<div class="gsb hlp"><div class="gsh"><b>How to play</b><small>Run a haulage firm without losing your operator licence.</small></div>
  <div class="now"><b>What to do now</b>${esc(n[0])}<br><span class="small">${esc(n[1])}</span></div>
  <h3>How you win</h3><ul><li>Keep your <b>licence</b>: repute high, risk score (OCRS) green, no prohibitions.</li><li>Keep enough money in the bank to meet <b>financial standing</b> every quarter.</li><li>Make a <b>profit</b> and grow: goals and firm value are in Grow.</li></ul>
- <h3>Each day</h3><ol><li><b>Phone:</b> answer drivers' messages.</li><li><b>Price:</b> quote for enquiries (Quote all is quickest).</li><li><b>Plan:</b> give each driver a lorry and jobs, within the hours rules.</li><li><b>Start the day:</b> handle calls as they come in.</li><li><b>Results:</b> invoices go out; the money arrives about 30 days later.</li></ol>
+ <h3>Each day</h3><ol><li><b>Phone:</b> answer drivers' messages.</li><li><b>Price:</b> quote for enquiries (Price all lists them together, at your rate card, to adjust and send).</li><li><b>Plan:</b> give each driver a lorry and jobs, within the hours rules.</li><li><b>Start the day:</b> handle calls as they come in.</li><li><b>Results:</b> invoices go out; the money arrives about 30 days later.</li></ol>
  <h3>Keep on top of</h3><ul><li><b>Office:</b> tacho analysis weekly, driver cards every 28 days, vehicle units every 90 days, DVLA licence checks, driver qualifications, VAT returns.</li><li><b>Fleet → Checks and dates:</b> every due date for the next 8 weeks, the daily walkaround register (chase any missed check) and open defects. Trailers and tail lifts have their own inspections.</li><li><b>Licence admin:</b> tell the traffic commissioner about changes within 28 days, and keep up your transport manager time.</li><li><b>Europe:</b> build the GMR before a load reaches Eurotunnel; after a UK delivery you may do 2 EU jobs, only 1 of them inside one country (cabotage).</li><li><b>Money:</b> cash-flow forecast, profit and loss, your rate card.</li><li><b>Rest:</b> 11 hours a night (9 up to 3 times a week) and 45 hours at the weekend. Saturday work makes it a reduced weekly rest you must pay back within 3 weeks.</li></ul>
  <h3>Words you'll see</h3><dl><dt>OCRS</dt><dd>DVSA's risk score. Green is good; red brings more checks and a visit.</dd><dt>Repute</dt><dd>How the traffic commissioner sees you. Hit zero and you're called to an inquiry.</dd><dt>PMI</dt><dd>Safety inspection of a lorry, every few weeks.</dd><dt>VOR</dt><dd>Vehicle off road: can't be used.</dd><dt>Financial standing</dt><dd>Money you must be able to show: £8,000 for the first lorry, £4,500 each after.</dd><dt>Night out</dt><dd>A two-day trunk: daily rest away, in a sleeper cab or a hotel.</dd><dt>Rush hour</dt><dd>07:00 to 09:30 and 16:00 to 18:30: busy roads slow the lorries.</dd><dt>Backload</dt><dd>A paid load on the way home instead of running empty.</dd><dt>Rate card</dt><dd>Your full cost plus the margin you add when quoting.</dd></dl>
  <div class="grow2"><button type="button" class="btn ghost" data-h="guide">Restart the guide</button><a class="btn" href="#learn">Staff training</a></div><button type="button" class="btn line wide" data-x="1">Close</button></div>`;
@@ -6834,6 +7055,30 @@ const _bAct7b=bActPlus;bActPlus=function(a,v){if(a==="tab"&&G&&G.phase==="run"&&
 const _bHelp7=bHelp;bHelp=function(){if(G&&G.phase==="run"&&G.run){G.run=0;G.apause=1;bSave();bRender()}_bHelp7()};
 const _bTabs7=bTabs;bTabs=function(){const h=_bTabs7();if(G.phase==="run"&&!G.run&&!G.call&&!G.lastOut)return h+`<div class="pbar2">${ic("pause2")}<span><b>Day paused at ${ghm(G.t)}.</b> Nothing moves while you do your admin.</span><button type="button" class="btn sm" data-a="resume">Resume</button></div>`;return h};
 const _bSug8=bSuggest;bSuggest=function(){return _bSug8().filter(x=>!(x[2]==="pdrv"&&/has no work yet/.test(x[0])))};
+// tap a driver on the plan screen: the day broken down step by step
+const _bDrvRow9=bDrvRow;bDrvRow=function(d){return _bDrvRow9(d).replace('<div class="bdrv2',`<div data-a="pday" data-v="${d.id}" role="button" tabindex="0" aria-label="See ${esc(d.n)}'s day" class="tapc bdrv2`)};
+function bDaySheet(did){const d=bDrv(did),p=bPlanFor(d,bDayJobs(d));if(!p){bDrvSheet(did);return}
+ const W=bWarn(d,p),v=bVeh(p.js[0].a.v),TY={drive:["truck","Driving"],brk:["pause2","Break"],work:["box","Other work"],avail:["clock","Waiting"]};
+ let cont=0,tot=0,hit10=0,hit9=0;const rows=p.segs.map(s=>{const h=s.e-s.s;let note="";
+  if(s.ty==="drive"){cont+=h;tot+=h;note=`${s.km?Math.round(s.km)+" km · ":""}${s.j?"loaded":"<span class='neg'>empty</span>"} · ${gdur(cont)} since last break`}
+  else if(s.ty==="brk"&&h>=.74)cont=0;
+  const ic2=/night out/i.test(s.txt)?"bed":TY[s.ty][0];let flag="";
+  if(s.ty==="drive"&&tot>9.01&&!hit9){hit9=1;flag=`<div class="dsf a">${ic("alert")}9 h daily driving passed here</div>`}
+  if(s.ty==="drive"&&tot>10.01&&!hit10){hit10=1;flag=`<div class="dsf r">${ic("alert")}10 h maximum passed here: the rest of this day is illegal</div>`}
+  return `<div class="dsr ${s.ty}"><span class="dst">${ghm(s.s)}<small>${ghm(s.e)}</small></span><span class="dsi">${ic(ic2)}</span><div><b>${esc(s.txt)}</b><small>${TY[s.ty][1]} · ${gdur(h)}${note?" · "+note:""}</small></div></div>${flag}`}).join("");
+ const loaded=p.km-p.empty;
+ const el=document.createElement("div");el.className="gsheet";
+ el.innerHTML=`<div class="gsb"><div class="gsh"><b>${esc(d.n)}'s day</b><small>${esc(v?v.reg+" · "+BV[v.t].n:"")} · ${p.js.length} job${p.js.length>1?"s":""} · ${gmoney(p.pay)}</small></div>
+  ${bMiniBar(p)}<div class="pst"><span>Drive <b>${gdur(p.dr)}</b></span><span>Duty <b>${gdur(p.wo)}</b></span><span>${ghm(p.st)}–<b>${ghm(p.en)}</b></span><span>Loaded <b>${Math.round(loaded)} km</b></span><span>Empty <b>${Math.round(p.empty)} km</b></span></div>
+  ${W.length?`<ul class="pwn">${W.map(w=>`<li class="${w[0]}">${ic("alert")}${esc(w[1])}</li>`).join("")}</ul>`:`<div class="gok">${ic("check")}<span>Legal as planned.</span></div>`}
+  <h3 class="gh">Jobs</h3><ul class="dsj">${p.js.map(j=>`<li><b>${esc(j.load)}</b> · ${esc(BPL[j.from][0].split(",")[0])} → ${esc(BPL[j.to][0].split(",")[0])} · ready ${ghm(j.ready)}, due ${ghm(j.due)} · ${gmoney(j.pay||0)}</li>`).join("")}</ul>
+  <h3 class="gh">Step by step</h3><div class="dsl">${rows}</div>
+  ${p.dr>10.01?`<p class="small">Too much for one driver in one day. Split the work between drivers, drop a job, or subcontract it. Long empty runs to a far collection point eat the hours: price that empty running in, or turn the job down.</p>`:p.empty>loaded?`<p class="small">More empty than loaded running. A backload or a closer collection would make this day pay better.</p>`:""}
+  ${bWhy(["hours","breaks","dplan"],"The rules")}
+  <div class="grow2"><button type="button" class="btn ghost" data-x="1">Close</button><button type="button" class="btn" data-pe="1">${ic("pen")}Edit the plan</button></div></div>`;
+ el.addEventListener("click",e=>{const b=e.target.closest("button,a");if(e.target===el||(b&&b.dataset.x)){el.remove();return}if(b&&b.dataset.pe){el.remove();bDrvSheet(did)}});
+ document.body.appendChild(el);setTimeout(()=>el.classList.add("on"),320)}
+const _bAct9=bActPlus;bActPlus=function(a,v){if(a==="pday"){bDaySheet(+v);return 1}return _bAct9(a,v)};
 
 // ---------- Paper 2: full CILT-style case study papers ----------
 // Each paper: a fictional company in the six standard CILT sections, then 3 questions x 20 marks.
@@ -6999,7 +7244,7 @@ buildFp();fpCheck(false);renderS();renderK();route();
 initSync();
 // offline: the GitHub Pages copy keeps working without a signal after the first visit
 try{if("serviceWorker" in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
-try{window.__trt={TOP,TOOLS,SC,SRC,TMC}}catch(e){}
+try{window.__trt={TOP,TOOLS,SC,SRC,TMC,T,LES,VID:typeof VID!=="undefined"?VID:{},PATH}}catch(e){}
 
 }
 </script>

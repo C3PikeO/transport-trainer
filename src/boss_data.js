@@ -1,6 +1,6 @@
 // ---------- Transport Boss v2: data and helpers ----------
 // Real rules (UK, Dec 2026). Money figures for pay, wages, leases and repairs are game figures; licence fees and financial standing are real.
-Object.assign(P,{shield:"M12 3l8 3v6c0 4.6-3.4 8.3-8 9-4.6-.7-8-4.4-8-9V6z",inbox:"M4 5h16v14H4zM4 13h5l1.5 2.5h3L15 13h5",plus:"M12 5v14M5 12h14",
+Object.assign(P,{box:"M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8",pen:"M4 20h4L19 9l-4-4L4 16zM14 6l4 4",shield:"M12 3l8 3v6c0 4.6-3.4 8.3-8 9-4.6-.7-8-4.4-8-9V6z",inbox:"M4 5h16v14H4zM4 13h5l1.5 2.5h3L15 13h5",plus:"M12 5v14M5 12h14",
  phone2:"M7 3h10a1.5 1.5 0 0 1 1.5 1.5v15A1.5 1.5 0 0 1 17 21H7a1.5 1.5 0 0 1-1.5-1.5v-15A1.5 1.5 0 0 1 7 3zM10.5 18h3",
  pause2:"M8 5v14M16 5v14",ff:"M4 6l7 6-7 6zM13 6l7 6-7 6",pound:"M15 6.5a3.5 3.5 0 0 0-6.5 1.8V12m-2 0h7m-7.5 6.5h10M8.5 12c0 3-1 5-2.5 6.5",bank:"M3 10h18M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18M12 3l9 5H3z",
  office:"M4 21V5l8-2v18M12 8h8v13M7 8h2M7 12h2M7 16h2M15 12h2M15 16h2",wrench2:"M14.5 5.5a4 4 0 0 0 4.9 4.9L21 12l-9 9-3-3 9-9-1.6-1.6a4 4 0 0 1-.9-4.9z",

@@ -298,7 +298,7 @@ function openLesson(k,all){
  LCUR={k,sc,i,ans:{},all,dir:1,ord:{}};document.body.classList.add("focus");$("#v-session").hidden=false;drawL();
 }
 function lGo(d){const L=LCUR;if(!L)return;const ni=Math.max(0,Math.min(L.sc.length-1,L.i+d));if(ni===L.i)return;L.dir=d;L.i=ni;lpos[L.k]=ni>=L.sc.length-1?0:ni;lsave();drawL();scrollTo(0,0)}
-function lClose(){const k=LCUR&&LCUR.k;LCUR=null;location.hash="learn/"+(k||"")}
+function lClose(){const k=LCUR&&LCUR.k;LCUR=null;location.hash=LFROM==="game"?"game":"learn/"+(k||"")}
 function lFinish(k){const first=!(st.learn[k]&&st.learn[k].r);if(first)addXP(20);st.learn[k]=Object.assign({},st.learn[k],{r:1});lpos[k]=0;lsave();save();refresh();return first}
 function lQ(scr,idx){const q=scr.s.q,L=LCUR,a=L.ans[idx],opts=[q[1],q[2],q[3],q[4]],ord=L.ord[idx]||(L.ord[idx]=[0,1,2,3].sort(()=>Math.random()-.5));
  return `<div class="opts">${ord.map((j,n)=>`<button class="opt${a!=null?(j===0?" right":j===a?" wrong":" dim"):""}" type="button" data-lq="${idx}" data-j="${j}"${a!=null?" disabled":""}><span class="k">${n+1}</span><span>${esc(opts[j])}</span></button>`).join("")}</div>`}
@@ -316,7 +316,7 @@ function lScreen(scr,idx){const L=LCUR,k=L.k,LE=LES[k],n=NOTES[k];
   case "end":{const qs=Object.keys(L.ans),right=qs.filter(x=>L.ans[x]===0).length,ti=TOP.indexOf(k),nk=TOP[ti+1];
    return `<div class="end"><div class="burst">${ic("star")}</div><h1 class="h2" style="font-size:30px">Lesson complete</h1><p class="lp" style="margin:10px auto 0;max-width:46ch;text-align:center">${esc(T[k])} done. Lock it in now with the topic check while it's fresh.</p>
    <div class="tiles"><div class="tile gold"><b>+${L.xp||0}</b><span>XP earned</span></div><div class="tile green"><b>${right}/${LE.s.filter(s=>s.q).length}</b><span>quick checks right</span></div><div class="tile blue"><b>~${lessonMins(k)}</b><span>minutes</span></div></div>
-   <div class="stack lendb"><button class="btn wide" type="button" id="lchk">${ic("play")}Take the topic check</button>${nk?`<a class="btn line wide" href="#lesson/${nk}">Next lesson: ${esc(T[nk])}${ic("arrow")}</a>`:""}<a class="btn ghost wide" href="#learn/${k}">Back to the topic</a></div></div>`}
+   <div class="stack lendb"><button class="btn wide" type="button" id="lchk">${ic("play")}Take the topic check</button>${nk?`<a class="btn line wide" href="#lesson/${nk}">Next lesson: ${esc(T[nk])}${ic("arrow")}</a>`:""}${LFROM==="game"?`<a class="btn ghost wide" href="#game">Back to your firm</a>`:`<a class="btn ghost wide" href="#learn/${k}">Back to the topic</a>`}</div></div>`}
  }}
 function drawL(){
  const L=LCUR;if(!L)return;const k=L.k,sc=L.sc,n=sc.length,V=$("#v-session");
@@ -334,7 +334,7 @@ function drawL(){
  }
  const on=(id,f)=>{const e=$("#"+id);if(e)e.addEventListener("click",f)};
  on("lx",lClose);on("lnext",()=>lGo(1));on("lprev",()=>lGo(-1));
- on("lfin",()=>{lFinish(k);location.hash="learn/"+k});
+ on("lfin",()=>{lFinish(k);location.hash=LFROM==="game"?"game":"learn/"+k});
  on("lchk",()=>{LCUR=null;document.body.classList.remove("focus");location.hash="learn/"+k;setTimeout(()=>startCheck(k),60)});
  V.querySelectorAll("[data-lq]").forEach(b=>b.addEventListener("click",()=>lAns(+b.dataset.lq,+b.dataset.j)));
 }

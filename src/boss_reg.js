@@ -134,3 +134,27 @@ const _bAct7b=bActPlus;bActPlus=function(a,v){if(a==="tab"&&G&&G.phase==="run"&&
 const _bHelp7=bHelp;bHelp=function(){if(G&&G.phase==="run"&&G.run){G.run=0;G.apause=1;bSave();bRender()}_bHelp7()};
 const _bTabs7=bTabs;bTabs=function(){const h=_bTabs7();if(G.phase==="run"&&!G.run&&!G.call&&!G.lastOut)return h+`<div class="pbar2">${ic("pause2")}<span><b>Day paused at ${ghm(G.t)}.</b> Nothing moves while you do your admin.</span><button type="button" class="btn sm" data-a="resume">Resume</button></div>`;return h};
 const _bSug8=bSuggest;bSuggest=function(){return _bSug8().filter(x=>!(x[2]==="pdrv"&&/has no work yet/.test(x[0])))};
+// tap a driver on the plan screen: the day broken down step by step
+const _bDrvRow9=bDrvRow;bDrvRow=function(d){return _bDrvRow9(d).replace('<div class="bdrv2',`<div data-a="pday" data-v="${d.id}" role="button" tabindex="0" aria-label="See ${esc(d.n)}'s day" class="tapc bdrv2`)};
+function bDaySheet(did){const d=bDrv(did),p=bPlanFor(d,bDayJobs(d));if(!p){bDrvSheet(did);return}
+ const W=bWarn(d,p),v=bVeh(p.js[0].a.v),TY={drive:["truck","Driving"],brk:["pause2","Break"],work:["box","Other work"],avail:["clock","Waiting"]};
+ let cont=0,tot=0,hit10=0,hit9=0;const rows=p.segs.map(s=>{const h=s.e-s.s;let note="";
+  if(s.ty==="drive"){cont+=h;tot+=h;note=`${s.km?Math.round(s.km)+" km · ":""}${s.j?"loaded":"<span class='neg'>empty</span>"} · ${gdur(cont)} since last break`}
+  else if(s.ty==="brk"&&h>=.74)cont=0;
+  const ic2=/night out/i.test(s.txt)?"bed":TY[s.ty][0];let flag="";
+  if(s.ty==="drive"&&tot>9.01&&!hit9){hit9=1;flag=`<div class="dsf a">${ic("alert")}9 h daily driving passed here</div>`}
+  if(s.ty==="drive"&&tot>10.01&&!hit10){hit10=1;flag=`<div class="dsf r">${ic("alert")}10 h maximum passed here: the rest of this day is illegal</div>`}
+  return `<div class="dsr ${s.ty}"><span class="dst">${ghm(s.s)}<small>${ghm(s.e)}</small></span><span class="dsi">${ic(ic2)}</span><div><b>${esc(s.txt)}</b><small>${TY[s.ty][1]} · ${gdur(h)}${note?" · "+note:""}</small></div></div>${flag}`}).join("");
+ const loaded=p.km-p.empty;
+ const el=document.createElement("div");el.className="gsheet";
+ el.innerHTML=`<div class="gsb"><div class="gsh"><b>${esc(d.n)}'s day</b><small>${esc(v?v.reg+" · "+BV[v.t].n:"")} · ${p.js.length} job${p.js.length>1?"s":""} · ${gmoney(p.pay)}</small></div>
+  ${bMiniBar(p)}<div class="pst"><span>Drive <b>${gdur(p.dr)}</b></span><span>Duty <b>${gdur(p.wo)}</b></span><span>${ghm(p.st)}–<b>${ghm(p.en)}</b></span><span>Loaded <b>${Math.round(loaded)} km</b></span><span>Empty <b>${Math.round(p.empty)} km</b></span></div>
+  ${W.length?`<ul class="pwn">${W.map(w=>`<li class="${w[0]}">${ic("alert")}${esc(w[1])}</li>`).join("")}</ul>`:`<div class="gok">${ic("check")}<span>Legal as planned.</span></div>`}
+  <h3 class="gh">Jobs</h3><ul class="dsj">${p.js.map(j=>`<li><b>${esc(j.load)}</b> · ${esc(BPL[j.from][0].split(",")[0])} → ${esc(BPL[j.to][0].split(",")[0])} · ready ${ghm(j.ready)}, due ${ghm(j.due)} · ${gmoney(j.pay||0)}</li>`).join("")}</ul>
+  <h3 class="gh">Step by step</h3><div class="dsl">${rows}</div>
+  ${p.dr>10.01?`<p class="small">Too much for one driver in one day. Split the work between drivers, drop a job, or subcontract it. Long empty runs to a far collection point eat the hours: price that empty running in, or turn the job down.</p>`:p.empty>loaded?`<p class="small">More empty than loaded running. A backload or a closer collection would make this day pay better.</p>`:""}
+  ${bWhy(["hours","breaks","dplan"],"The rules")}
+  <div class="grow2"><button type="button" class="btn ghost" data-x="1">Close</button><button type="button" class="btn" data-pe="1">${ic("pen")}Edit the plan</button></div></div>`;
+ el.addEventListener("click",e=>{const b=e.target.closest("button,a");if(e.target===el||(b&&b.dataset.x)){el.remove();return}if(b&&b.dataset.pe){el.remove();bDrvSheet(did)}});
+ document.body.appendChild(el);setTimeout(()=>el.classList.add("on"),320)}
+const _bAct9=bActPlus;bActPlus=function(a,v){if(a==="pday"){bDaySheet(+v);return 1}return _bAct9(a,v)};
