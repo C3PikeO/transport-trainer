@@ -19,7 +19,11 @@ function bTSanal(t){const R=bLastWeekRecs();
  <div class="tleg">${Object.values(BTY).map(x=>`<span><i style="background:${x[1]}"></i>${x[0]}</span>`).join("")}<span><i style="background:var(--soft)"></i>Rest</span></div>
  <div class="gtabs">${R.map((r,i)=>`<button type="button" data-a="anald" data-v="${i}" class="${i===di?"on":""}">${esc(r.n)}</button>`).join("")}</div>${rows}
  ${res?`<div class="gout ${res.miss?"bad":"ok"}"><b>${ic(res.miss?"alert":"check")}${res.found} found · ${res.miss} missed · ${res.wrong} wrongly flagged</b><p>${res.miss?"Missed infringements stay on the record. DVSA can check the last 28 days at the roadside.":"Every infringement found. Each driver signs a debrief: evidence your systems work."}</p></div>${res.miss||res.wrong?bWhy(["breaks","hours","tacho"]):""}
- <button type="button" class="btn wide" data-a="tsdone" data-v="anal">Debrief drivers and file the records</button>`:`<button type="button" class="btn wide" data-a="ansub">Submit analysis</button>`}`}
+ ${bDiscBlock(t)}<button type="button" class="btn wide" data-a="tsdone" data-v="anal" ${Object.keys(res.who||{}).every(id=>(t.disc||{})[id]||!bDrv(+id))?"":"disabled"}>File the records</button>`:`<button type="button" class="btn wide" data-a="ansub">Submit analysis</button>`}`}
+function bDiscBlock(t){const ids=Object.keys(t.res.who||{}).filter(id=>bDrv(+id));if(!ids.length)return "";
+ return `<h3 class="gh">Debriefs and discipline</h3><p class="small muted">Each infringement is discussed with the driver. Repeat offences call for the next step, done the Acas way.</p>${ids.map(id=>{const d=bDrv(+id),D=(t.disc||{})[id];
+  return `<div class="gform"><div class="gfh"><b>${esc(d.n)}</b><small>${t.res.who[id]} infringement${t.res.who[id]>1?"s":""} this week · ${d.infr} in total · on file: ${d.disc?BDISC[d.disc].toLowerCase():"nothing"}</small></div>
+  ${D?`<div class="gout ${D.o[0]}"><b>${ic(D.o[0]==="ok"?"check":D.o[0]==="bad"?"x":"info")}${esc(BDISC[D.lvl])}: ${esc(D.o[1])}</b><p>${esc(D.o[2])}</p></div>${D.o[0]!=="ok"?bWhy(["emp"]):""}`:`<div class="tpick">${BDISC.map((x,l)=>`<button type="button" data-a="disc" data-v="${id}|${l}">${esc(x)}</button>`).join("")}</div>`}</div>`}).join("")}`}
 function bTScards(t){return `<h2>Driver cards</h2><p class="muted">Download every card at least every 28 days, and keep the files for 12 months.</p>
  ${G.drv.map(d=>{const s=G.day-d.card,exp=d.tc-bWeek();return `<div class="gform"><div class="gfh"><b>${esc(d.n)}</b><small>Last download ${bfd(d.card)} · <span class="${s>28?"neg":s>21?"warnc":""}">${s} days ago</span></small></div>
   <p class="small">Tachograph card expires ${bfd((d.tc)*7-7)}${exp<=4&&!d.tcr?` · <b class="neg">apply now: at least 15 working days before expiry</b>`:d.tcr?" · renewal applied for":""}</p>
@@ -67,7 +71,7 @@ function bTSmot(t){const v=bVeh(t.v),opt=t.o||{};
  <button type="button" class="btn wide" data-a="motb">Take the test · £450</button>`}
 // a prohibited lorry stays off the road until it's put right
 function bClearPn(v){if(!v.pn)return;const ok=!v.faults.some(f=>!f.fixed&&f.sev>=2)&&!v.ty.some((mm,i)=>mm<1||(i<2&&27-+v.dot[i].slice(2)>10))&&G.day<=v.test;if(ok){v.pn=0;v.hist.unshift({d:G.day,t:"Prohibition cleared"})}}
-function bTS(){const t=G.ts,f={anal:bTSanal,cards:bTScards,vu:bTSvu,chk:bTSchk,cpc:bTScpc,pmi:bTSpmi,mot:bTSmot,pi:bTSpi,mv:bTSmv}[t.k];if(t.k==="pi"||t.k==="mv")return `<div class="gts">${t.k==="pi"&&G.pi&&G.pi.step===0?`<button type="button" class="gback" data-a="tsx">${ic("left")}Back</button>`:""}${f(t)}</div>`;
+function bTS(){const t=G.ts,f={anal:bTSanal,cards:bTScards,vu:bTSvu,chk:bTSchk,cpc:bTScpc,pmi:bTSpmi,mot:bTSmot,pi:bTSpi,mv:bTSmv,vat:bTSvat}[t.k];if(t.k==="pi"||t.k==="mv")return `<div class="gts">${t.k==="pi"&&G.pi&&G.pi.step===0?`<button type="button" class="gback" data-a="tsx">${ic("left")}Back</button>`:""}${f(t)}</div>`;
  return `<div class="gts"><button type="button" class="gback" data-a="tsx">${ic("left")}Back</button>${f(t)}</div>`}
 function bActTask(a,v){
  if(a==="ts"){const k=v.replace(/\d+$/,""),id=+(v.match(/\d+$/)||[])[0]||0;
@@ -77,15 +81,15 @@ function bActTask(a,v){
  if(a==="anald"){G.ts.d=+v;G.ts.o=null;bSave();bRender();return 1}
  if(a==="ando"){G.ts.o=G.ts.o===v?null:v;bSave();bRender();return 1}
  if(a==="anm"){const[k,m]=v.split("|");G.ts.m=G.ts.m||{};G.ts.m[k]=m;bSave();bRender();return 1}
- if(a==="ansub"){const m=G.ts.m||{};let found=0,miss=0,wrong=0;bLastWeekRecs().forEach(r=>r.days.forEach(h=>{const f=m[r.id+":"+h.day],tr=h.inf||[];
-   if(tr.length){const hit=tr.find(x=>x.k===f);if(hit){found++;tr.forEach(x=>x.h=1)}else{miss++;const mk=tr[0].k==="daily"?"hours":"breaks";G.miss[mk]=(G.miss[mk]||0)+1}}else if(f&&f!=="none")wrong++}));
-  G.ts.res={found,miss,wrong};bSave();bRender();return 1}
+ if(a==="ansub"){const m=G.ts.m||{},who={};let found=0,miss=0,wrong=0;bLastWeekRecs().forEach(r=>r.days.forEach(h=>{const f=m[r.id+":"+h.day],tr=h.inf||[];
+   if(tr.length){const hit=tr.find(x=>x.k===f);if(hit){found++;tr.forEach(x=>x.h=1);who[r.id]=(who[r.id]||0)+1;const dd=bDrv(r.id);if(dd)dd.infr=(dd.infr||0)+1}else{miss++;const mk=tr[0].k==="daily"?"hours":"breaks";G.miss[mk]=(G.miss[mk]||0)+1}}else if(f&&f!=="none")wrong++}));
+  G.ts.res={found,miss,wrong,who};bSave();bRender();return 1}
  if(a==="dlc"){G.drv.forEach(d=>d.card=G.day);G.ts.run=1;bSave();bRender();return 1}
  if(a==="tcr"){const d=bDrv(+v);d.tcr=1;d.tc+=260;bSave();bRender();return 1}
  if(a==="dlv"){G.veh.forEach(x=>x.vu=G.day);G.ts.run=1;bSave();bRender();return 1}
  if(a==="chkd"){G.ts.d=+v;bSave();bRender();return 1}
  if(a==="chka"){const[id,x]=v.split("|"),d=bDrv(+id);G.ts.a=G.ts.a||{};G.ts.a[id]=x;d.chk=G.day;d.seen=bCan(d,"CE")?"C+E":bCan(d,"C")?"C":"none";bSave();bRender();return 1}
- if(a==="d4"){const d=bDrv(+v);d.d4=1;d.lic.cats.forEach(c=>c[1]=Math.max(c[1],bWeek())+260);bPay(-120,`D4 medical and licence renewal, ${d.n}`,"staff");d.seen=bCan(d,"CE")?"C+E":"C";bSave();bRender();return 1}
+ if(a==="d4"){const d=bDrv(+v);d.d4=1;d.lic.cats.forEach(c=>c[1]=Math.max(c[1],bWeek())+260);bPay(-120,`D4 medical and licence renewal, ${d.n}`,"med");d.seen=bCan(d,"CE")?"C+E":"C";bSave();bRender();return 1}
  if(a==="cpcb"){const d=bDrv(+v);d.off=1;d.cpch=Math.min(35,d.cpch+7);if(d.cpch>=35)d.cpcExp=bWeek()+260;bPay(-120,`Driver CPC course, ${d.n}`,"staff");G.jobs.forEach(j=>{if(j.a&&j.a.d===d.id&&j.date===G.day)j.a=null});bSave();bRender();return 1}
  if(a==="pmf"){const r=G.ts.r;r.fl[v]=!r.fl[v];bSave();bRender();return 1}
  if(a==="pmbm"){const r=G.ts.r;r.bm=v;if(v==="road"){delete r.fl.svc;delete r.fl.sec;delete r.fl.park}bSave();bRender();return 1}

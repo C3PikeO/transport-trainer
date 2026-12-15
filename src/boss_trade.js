@@ -14,8 +14,9 @@ function bMarket(j){const t=bVT(j.kg),V=BV[t],fuel=V.fuel*(G.fuel||1);
  if(j.bl){const lk=bKm(j.from,j.to);return bRound5((lk*(fuel+.12)+(bHrs(lk)+j.loadT+j.unT)*16)*1.4+60)}
  let m=j.km*(fuel+.12)+bJobHrs(j)*16+{r18:150,r26:170,artic:205}[t];
  if(j.adr)m*=1.2;if(j.sp==="intl")m=m*1.3+220;if(j.sp==="rush")m*=1.3;if(j.sp==="wide")m*=1.25;if(j.sp==="lq")m*=1.05;
- return bRound5(m*1.3*(.9+Math.random()*.22))}
-function bCostOf(j){const t=bVT(j.kg),V=BV[t],hrs=bJobHrs(j),rate=G.drv.length?G.drv.reduce((a,d)=>a+d.rate,0)/G.drv.length:15,n=Math.max(1,G.veh.length);
+ return bRound5(m*1.37*(.9+Math.random()*.22))}
+function bCostOf(j){if(G.myc){const t=bVT(j.kg),L=[["Standing cost (your figure)",G.myc.day,"per lorry per day, from your accounts: wages, leases, insurance, rent","f"],["Running cost (your figure)",j.km*G.myc.km,`${Math.round(j.km)} km at ${(G.myc.km*100).toFixed(0)}p, from your fuel and repair bills`,"v"]];if(j.sp==="intl")L.push(["Eurotunnel crossing",220,"Return, game figure","v"]);const tot=L.reduce((a,x)=>a+x[1],0);return{t,L,tot,run:L.filter(x=>x[3]==="v").reduce((a,x)=>a+x[1],0),extra:j.bl?bKm(j.from,j.to)*G.myc.km+G.myc.day*.25:null,mine:1}}
+ const t=bVT(j.kg),V=BV[t],hrs=bJobHrs(j),rate=G.drv.length?G.drv.reduce((a,d)=>a+d.rate,0)/G.drv.length:15,n=Math.max(1,G.veh.length);
  const mine=G.veh.find(v=>v.t===t),fixedV=(mine&&mine.how==="buy"?V.buy[0]/1250:V.lease[0]/5)+V.ins/5,over=((G.oc?G.oc.rent:400)+150)/5/n;
  const L=[["Fuel",j.km*V.fuel*(G.fuel||1),`${Math.round(j.km)} km at ${(V.fuel*(G.fuel||1)*100).toFixed(0)}p a km`,"v"],["Tyres, maintenance and inspections",j.km*.12,"12p a km","v"],
   ["Driver",hrs*rate,`${gdur(hrs)} at £${rate.toFixed(2)}`,"v"],["Lorry (lease or depreciation, insurance)",fixedV,`${V.n}, one day`,"f"],["Overheads",over,"Yard, licence and office, per lorry per day","f"]];
@@ -23,7 +24,7 @@ function bCostOf(j){const t=bVT(j.kg),V=BV[t],hrs=bJobHrs(j),rate=G.drv.length?G
  const tot=L.reduce((a,x)=>a+x[1],0),run=L.filter(x=>x[3]==="v").reduce((a,x)=>a+x[1],0);
  let extra=null;if(j.bl){const lk=bKm(j.from,j.to);extra=lk*(V.fuel*(G.fuel||1)+.12)+(bHrs(lk)+j.loadT+j.unT)*rate}
  return{t,L,tot,run,extra}}
-function bWinP(j,price,pf){const c=bCust(j.c);let p=1/(1+Math.exp((price/j.mkt-1.02)*11));p*=Math.min(1.15,c.rel);if(pf)p*=c.r==="risky"?.35:.55;return Math.max(.02,Math.min(.97,p))}
+function bWinP(j,price,pf){const c=bCust(j.c),D=bDf();let p=1/(1+Math.exp((price/j.mkt-1.02-D.off)*D.k));p*=Math.min(1.15,c.rel);if(pf)p*=c.r==="risky"?.35:.55;return Math.max(.02,Math.min(.97,p))}
 function bQuote(j,price,pf){const won=Math.random()<bWinP(j,price,pf);j.q=price;
  if(won){j.state="open";j.pay=price;j.pf=pf?1:0;return 1}
  j.state="lost";j.lostBy=Math.max(5,bRound5(price-j.mkt*(.9+Math.random()*.08)));return 0}
@@ -47,13 +48,14 @@ function bSubDone(j,R){const s=j.sub,bad=s.lic!=="valid"||!s.git;
  bInvoice(j,j.pay,R);bPay(-s.cost,`Subcontractor ${s.n}: ${j.load.split(",")[0]}`,"sub");j.state="done";G.stats.jobs++;R.jobs.push({t:j.load,c:j.c,ok:1,amt:j.pay,d:"Subcontracted: "+s.n,margin:j.pay-s.cost,sub:1})}
 // invoicing and credit control
 function bInvoice(j,amt,R){const c=bCust(j.c);amt=Math.round(amt);
- if(j.pf){bPay(amt,`Paid upfront: ${j.c}, ${j.load.split(",")[0]}`,"inc");return}
- const late=c.r==="good"?(Math.random()<.15?gri(2,8):0):c.r==="slow"?gri(10,35):gri(15,45),bust=c.r==="risky"?Math.random()<.14:c.r==="slow"?Math.random()<.015:0;
- G.rec.push({id:G.nid++,amt,due:G.day+30,pay:G.day+30+late,txt:`${j.c}: ${j.load.split(",")[0]}`,c:j.c,bust:bust?1:0,inv:G.day})}
+ G.pl.cur.sales=(G.pl.cur.sales||0)+amt;
+ if(j.pf){bPay(Math.round(amt*1.2),`Paid upfront with VAT: ${j.c}, ${j.load.split(",")[0]}`,"inc");G.vat.out+=amt*.2;G.vat.sales+=amt;return}
+ const late=c.r==="good"?(Math.random()<.15?gri(2,8):0):c.r==="slow"?gri(10,35):gri(15,45),bust=c.r==="risky"?Math.random()<.14*bDf().bust:c.r==="slow"?Math.random()<.015*bDf().bust:0;
+ G.rec.push({id:G.nid++,amt,vat:Math.round(amt*.2),due:G.day+30,pay:G.day+30+late,txt:`${j.c}: ${j.load.split(",")[0]}`,c:j.c,bust:bust?1:0,inv:G.day})}
 function bCollect(){G.rec.forEach(r=>{if(r.done)return;
-  if(r.bust&&G.day>=r.due+3){r.done=1;G.bad=(G.bad||0)+r.amt;bCust(r.c).r="risky";bCust(r.c).chk=1;bCust(r.c).gone=1;
+  if(r.bust&&G.day>=r.due+3){r.done=1;G.bad=(G.bad||0)+r.amt;G.pl.cur.bad=(G.pl.cur.bad||0)+r.amt;bCust(r.c).r="risky";bCust(r.c).chk=1;bCust(r.c).gone=1;
    bMsg("Insolvency practitioner",`${r.c} has gone into administration. You're an unsecured creditor for ${gmoney(r.amt)}. Expect to get little or nothing back.`,{why:["comm"]},"info");bPay(0,`Bad debt written off: ${r.c}, ${gmoney(r.amt)}`,"inc");return}
-  if(!r.bust&&G.day>=r.pay){r.done=1;const extra=r.lc?r.lc+Math.round(r.amt*BLR*Math.max(0,G.day-r.due)/365):0;bPay(r.amt+extra,`Payment received: ${r.txt}${extra?` (+${gmoney(extra)} late payment compensation and interest)`:""}`,"inc")}});
+  if(!r.bust&&G.day>=r.pay){r.done=1;const extra=r.lc?r.lc+Math.round(r.amt*BLR*Math.max(0,G.day-r.due)/365):0;G.vat.out+=r.vat||0;G.vat.sales+=r.amt;bPay(r.amt+(r.vat||0)+extra,`Payment received with VAT: ${r.txt}${extra?` (+${gmoney(extra)} late payment compensation and interest)`:""}`,"inc")}});
  G.rec=G.rec.filter(r=>!r.done)}
 const bLateFix=a=>a<1000?40:a<10000?70:100;
 function bActTrade(a,v){
@@ -65,7 +67,7 @@ function bActTrade(a,v){
  if(a==="unsub"){const j=G.jobs.find(x=>x.id===+v);j.sub=null;j.state="open";bSave();bRender();return 1}
  if(a==="cchk2"){const c=bCust(v);if(!c.chk){c.chk=1;bPay(-15,`Credit check: ${c.n}`,"other")}bSave();bRender();return 1}
  if(a==="chase"){const r=G.rec.find(x=>x.id===+v);r.ch=1;if(!r.bust&&Math.random()<.7)r.pay=Math.min(r.pay,G.day+gri(1,5));bToast(r.bust?"No answer. Their phones go to voicemail.":"They've promised to pay this week.");bSave();bRender();return 1}
- if(a==="claim"){const r=G.rec.find(x=>x.id===+v);r.lc=bLateFix(r.amt);bCust(r.c).rel=Math.max(.5,bCust(r.c).rel-.1);if(!r.bust)r.pay=Math.min(r.pay,G.day+gri(3,10));bToast(`Claimed ${gmoney(r.lc)} plus interest. They won't love you for it.`);bSave();bRender();return 1}
+ if(a==="claim"){const r=G.rec.find(x=>x.id===+v);r.lc=bLateFix(r.amt);G.tot.lpa++;bCust(r.c).rel=Math.max(.5,bCust(r.c).rel-.1);if(!r.bust)r.pay=Math.min(r.pay,G.day+gri(3,10));bToast(`Claimed ${gmoney(r.lc)} plus interest. They won't love you for it.`);bSave();bRender();return 1}
  if(a==="rc"){G.rc=Math.max(0,Math.min(40,(G.rc==null?15:G.rc)+ +v));bSave();bRender();return 1}
  return 0}
 // price sheet
