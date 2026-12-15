@@ -631,7 +631,8 @@ body.focus #v-session>.wrap>.stop{padding-top:calc(14px + env(safe-area-inset-to
 .node.cur{margin-top:34px}
 
 body.vopen{overflow:hidden}
-.vid{--mc:var(--blue);position:fixed;inset:0;z-index:1000;background:var(--bg);display:flex;flex-direction:column;gap:12px;padding:max(12px,env(safe-area-inset-top)) 16px max(14px,env(safe-area-inset-bottom));max-width:640px;margin:0 auto}
+.vid{--mc:var(--blue);position:fixed;inset:0;z-index:1000;background:var(--bg);display:flex;flex-direction:column;gap:12px;padding:max(12px,env(safe-area-inset-top)) max(16px,calc((100vw - 760px)/2)) max(14px,env(safe-area-inset-bottom))}
+@media(min-width:700px){.vid{padding-top:20px;padding-bottom:24px;gap:16px}.vcap{font-size:20px}.vstage{padding:28px}}
 .vtop{display:flex;align-items:center;gap:10px}
 .vseg{flex:1;display:flex;gap:4px}
 .vseg button{flex:1;height:22px;padding:0;border:0;background:none;display:grid;align-items:center;cursor:pointer}
