@@ -26,7 +26,7 @@ function bWarn(d,p){const W=[];if(!p)return W;const ext=d.wk.days.filter(x=>x>9.
  if((d.fat||0)>=70&&p.wo>9)W.push(["a",`${d.n} is tired: a long day raises the crash risk`]);
  return W}
 function bVehFits(v,jobs,d){const V=BV[v.t],pl=k=>BPL[k][0].split(",")[0];if(d&&d.loc&&v.loc!==d.loc)return`${d.n} is away at ${pl(d.loc)}`;if(v.loc&&!(d&&d.loc===v.loc))return`Away overnight at ${pl(v.loc)}`;
- if(jobs.some(j=>j.two&&j.leg!==2)&&jobs.length>1)return"A night-out trunk ends the day away: plan it on its own";if(jobs.some(j=>j.kg>V.pay))return"Too heavy for this lorry";if(V.cat==="CE"&&d&&d.seen!=="Not checked"&&!bCan(d,"CE"))return`${d.n} can't drive an artic`;return""}
+ if(jobs.some(j=>j.two&&j.leg!==2)&&jobs.length>1)return"A night-out trunk ends the day away: plan it on its own";if(jobs.some(j=>j.two&&j.leg!==2)&&bDow(G.day)===4)return"No night-out trunks on a Friday: a regular weekly rest can't be taken in the cab";if(jobs.some(j=>j.kg>V.pay))return"Too heavy for this lorry";if(V.cat==="CE"&&d&&d.seen!=="Not checked"&&!bCan(d,"CE"))return`${d.n} can't drive an artic`;return""}
 const bBusyVeh=(vid,did)=>G.jobs.some(j=>j.date===G.day&&j.a&&j.a.v===vid&&j.a.d!==did&&!j.sub);
 function bDrvStatus(d){return d.sick?["Sick","r"]:d.onhol?["On holiday","p"]:d.off?["On a course","p"]:d.quit?[`Leaving ${bfds(d.quit)}`,"r"]:null}
 function bMiniBar(p){return p?`<div class="pbar">${bBar(p.segs.map(s=>[s.s,s.e,s.ty]))}<div class="pax"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div></div>`:""}
