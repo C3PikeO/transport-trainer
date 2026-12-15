@@ -188,7 +188,7 @@ const _bMA=bMsgAns;bMsgAns=function(id,i){const m=G.phone.find(x=>x.id===id);if(
 const _bWP=bWinP;bWinP=function(j,price,pf){return Math.max(.02,Math.min(.97,_bWP(j,price,pf)*bRivF()*(G.relHit?Math.pow(.97,Math.min(5,G.relHit)):1)))};
 const _bQ=bQuote;bQuote=function(j,price,pf){const w=_bQ(j,price,pf);if(!w&&j.state==="lost"){const r=bRivPick();if(r){j.lostTo=r.n;r.won=(r.won||0)+1}}return w};
 const _bMor=bMorning;bMorning=function(){_bMor();bQualMorning();bMorningMix();bConMorning();bTenderNew();bTenderDecide();G.wq=null;bSave()};
-const _bED=bEndDay;bEndDay=function(){const R=_bED();try{const r=G.res;if(r){bConEnd(r);G.cjq=G.cjq||{};r.jobs.forEach(x=>{if(x.ok&&x.c)G.cjq[x.c]=(G.cjq[x.c]||0)+1});G.qkm=(G.qkm||0)+(r.km||0);if(r.jobs.length)bSfx("cash")}
+const _bED=bEndDay;bEndDay=function(){const R=_bED();try{const r=G.res;if(r){bConEnd(r);G.tot.nights=(G.tot.nights||0)+(r.nights||0);G.cjq=G.cjq||{};r.jobs.forEach(x=>{if(x.ok&&x.c)G.cjq[x.c]=(G.cjq[x.c]||0)+1});G.qkm=(G.qkm||0)+(r.km||0);if(r.jobs.length)bSfx("cash")}
 }catch(e){}bGoalAt();return R};
 const _bWC=bWeekClose;bWeekClose=function(){const ref=G.pl.cur,s0=(ref.sales||0),c0=bPlCost(ref),q0=G.q;_bWC();try{bQualWeek();bRivWeek();
  const P=G.q!==q0?G.pl.last:G.pl.cur,last=(G.wkh||[])[G.wkh.length-1];if(last)last.prof=(P.sales||0)-s0-(bPlCost(P)-c0);if(G.q===q0)G.qres=null;
@@ -226,8 +226,57 @@ function bHelp(){document.querySelectorAll(".gsheet").forEach(x=>x.remove());con
  <div class="now"><b>What to do now</b>${esc(n[0])}<br><span class="small">${esc(n[1])}</span></div>
  <h3>How you win</h3><ul><li>Keep your <b>licence</b>: repute high, risk score (OCRS) green, no prohibitions.</li><li>Keep enough money in the bank to meet <b>financial standing</b> every quarter.</li><li>Make a <b>profit</b> and grow: goals and firm value are in Grow.</li></ul>
  <h3>Each day</h3><ol><li><b>Phone:</b> answer drivers' messages.</li><li><b>Price:</b> quote for enquiries (Quote all is quickest).</li><li><b>Plan:</b> give each driver a lorry and jobs, within the hours rules.</li><li><b>Start the day:</b> handle calls as they come in.</li><li><b>Results:</b> invoices go out; the money arrives about 30 days later.</li></ol>
- <h3>Keep on top of</h3><ul><li><b>Office:</b> tacho analysis weekly, driver cards every 28 days, vehicle units every 90 days, DVLA licence checks, driver qualifications, VAT returns.</li><li><b>Fleet:</b> safety inspections, annual tests and tachograph calibration before they're due; tired or unhappy drivers.</li><li><b>Money:</b> cash-flow forecast, profit and loss, your rate card.</li></ul>
- <h3>Words you'll see</h3><dl><dt>OCRS</dt><dd>DVSA's risk score. Green is good; red brings more checks and a visit.</dd><dt>Repute</dt><dd>How the traffic commissioner sees you. Hit zero and you're called to an inquiry.</dd><dt>PMI</dt><dd>Safety inspection of a lorry, every few weeks.</dd><dt>VOR</dt><dd>Vehicle off road: can't be used.</dd><dt>Financial standing</dt><dd>Money you must be able to show: £8,000 for the first lorry, £4,500 each after.</dd><dt>Backload</dt><dd>A paid load on the way home instead of running empty.</dd><dt>Rate card</dt><dd>Your full cost plus the margin you add when quoting.</dd></dl>
+ <h3>Keep on top of</h3><ul><li><b>Office:</b> tacho analysis weekly, driver cards every 28 days, vehicle units every 90 days, DVLA licence checks, driver qualifications, VAT returns.</li><li><b>Fleet:</b> safety inspections, annual tests and tachograph calibration before they're due; tired or unhappy drivers.</li><li><b>Money:</b> cash-flow forecast, profit and loss, your rate card.</li><li><b>Rest:</b> 11 hours a night (9 up to 3 times a week) and 45 hours at the weekend. Saturday work makes it a reduced weekly rest you must pay back within 3 weeks.</li></ul>
+ <h3>Words you'll see</h3><dl><dt>OCRS</dt><dd>DVSA's risk score. Green is good; red brings more checks and a visit.</dd><dt>Repute</dt><dd>How the traffic commissioner sees you. Hit zero and you're called to an inquiry.</dd><dt>PMI</dt><dd>Safety inspection of a lorry, every few weeks.</dd><dt>VOR</dt><dd>Vehicle off road: can't be used.</dd><dt>Financial standing</dt><dd>Money you must be able to show: £8,000 for the first lorry, £4,500 each after.</dd><dt>Night out</dt><dd>A two-day trunk: daily rest away, in a sleeper cab or a hotel.</dd><dt>Rush hour</dt><dd>07:00 to 09:30 and 16:00 to 18:30: busy roads slow the lorries.</dd><dt>Backload</dt><dd>A paid load on the way home instead of running empty.</dd><dt>Rate card</dt><dd>Your full cost plus the margin you add when quoting.</dd></dl>
  <div class="grow2"><button type="button" class="btn ghost" data-h="guide">Restart the guide</button><a class="btn" href="#learn">Staff training</a></div><button type="button" class="btn line wide" data-x="1">Close</button></div>`;
  el.addEventListener("click",e=>{const b=e.target.closest("button,a");if(e.target===el||(b&&b.dataset.x)){el.remove();return}if(b&&b.dataset.h==="guide"&&G){el.remove();G.coach={on:1,done:{},tabs:{}};bSave();bRender();scrollTo(0,0)}if(b&&b.tagName==="A")el.remove()});
  document.body.appendChild(el);setTimeout(()=>el.classList.add("on"),30)}
+// ===== v6: Saturday work, weekly rest and compensation =====
+function bSatOffer(){if(bDow(G.day)!==4||Math.random()>.45)return;const ds=G.drv.filter(d=>!d.agency&&!d.quit&&!d.loc).sort((a,b)=>a.wk.dr-b.wk.dr).slice(0,2);if(!ds.length)return;
+ const base=G.oc.k,from=gpick(["AVO","BRI","SWI","GLO"].filter(k=>k!==base)),to=gpick(["BHM","RDG","SOU","OXF","COV"]),dr=bRtH(base,from)+bRtH(from,to)+bRtH(to,base);if(dr>5.5)return;
+ const c=gpick(["Severn Foods","BuildRight","Wessex Timber","Cotswold Stone"]),km=bKm(base,from)+bKm(from,to)+bKm(to,base),pay=bRound5((km*(BV.artic.fuel*(G.fuel||1)+.12)+(dr+1.5)*18*1.5+205)*1.3),end=Math.round((6+.25+dr+1.25+.75+.25)*4)/4;
+ bMsg(c,`Can you do a Saturday run? ${BPL[from][0]} to ${BPL[to][0]}, loading at 06:30, back about ${ghm(end)}. We'll pay ${gmoney(pay)}.`,{sat:{c,from,to,dr,km,pay,end},ids:ds.map(d=>d.id)},"sat")}
+function bSatAns(m,i){const S=m.data.sat,id=m.data.ids[i];const d=id!=null&&bDrv(id);if(!d){m.out=["mid","Turned down","Fair enough: a full weekend off keeps everyone on a regular weekly rest."];return}
+ d.sat=S;const rest=54-S.end,over=d.wk.dr+S.dr>56;m.out=[over||d.wr==="red"?"bad":"mid",over?"Over the weekly limit":d.wr==="red"?"Two reduced weekly rests":"Booked: a reduced weekly rest",
+  over?`${d.n} would pass 56 hours' driving this week. That's an offence, and it'll show in the tachograph analysis.`:d.wr==="red"?`${d.n} had a reduced weekly rest last week too. In any two weeks in a row you need two regular weekly rests, or one regular and one reduced.`:
+  `Finishing about ${ghm(S.end)} on Saturday leaves about ${Math.round(rest)} hours before Monday: a reduced weekly rest (24 to 45 hours). The ${Math.ceil(45-rest)} hours short must be paid back, attached to another rest of at least 9 hours, by the end of the third week after this one.`,["weekly"]]}
+function bWkRest(){G.drv.forEach(d=>{if(d.agency)return;d.comp=d.comp||[];const S=d.sat;let rest;
+  if(S){d.wk.dr+=S.dr;d.wk.wo+=1.75;const fuel=S.km*BV.artic.fuel*(G.fuel||1);bPay(-fuel,`Fuel cards, Saturday run (${S.km} km)`,"fuel");bInvoice({c:S.c,load:"Saturday run"},S.pay,{jobs:[]});G.tot.jobs++;
+   const t1=6.25+S.dr*.55;d.hist.push({day:G.day+1,s:[[6,6.25,"work"],[6.25,t1,"drive"],[t1,t1+.75,"work"],[t1+.75,t1+1.5,"brk"],[t1+1.5,S.end-.25,"drive"],[S.end-.25,S.end,"work"]],inf:[],veh:(G.veh[0]||{}).reg||""});
+   rest=54-S.end;d.sat=null}
+  else{const f=d.hist.filter(h=>h.day===G.day)[0];rest=f?78-f.s[f.s.length-1][1]:80}
+  const type=rest>=45?"reg":rest>=24?"red":"short";
+  if(type==="short")G.hid.push({s:2,k:"weekly",x:`${d.n}: weekly rest of only ${Math.round(rest)} hours`,d:d.id,day:G.day});
+  if(type==="red"){if(d.wr==="red")G.hid.push({s:2,k:"weekly",x:`${d.n}: two reduced weekly rests in a row`,d:d.id,day:G.day});d.comp.push({h:Math.ceil(45-rest),due:bWeek()+3})}
+  if(type==="reg"){let spare=rest-45;d.comp.forEach(c=>{const x=Math.min(spare,c.h);c.h-=x;spare-=x});d.comp=d.comp.filter(c=>c.h>.01)}
+  d.comp.filter(c=>c.due<bWeek()).forEach(c=>G.hid.push({s:1.5,k:"weekly",x:`${d.n}: ${c.h} hours of weekly rest compensation not taken in time`,d:d.id,day:G.day}));d.comp=d.comp.filter(c=>c.due>=bWeek());
+  d.wr=type;d.wrh=Math.round(rest)})}
+function bWkRestNote(){const L=G.drv.filter(d=>!d.agency&&(d.wrh||(d.comp||[]).length||d.sat));if(!L.length)return "";
+ return `<div class="gform"><div class="gfh"><b>Weekly rest</b><small>45 hours, or a reduced 24 every other week; shortfalls paid back within 3 weeks</small></div><ul class="qsl">${L.map(d=>`<li><b>${esc(d.n)}</b>: ${d.sat?`Saturday run booked, back about ${ghm(d.sat.end)}`:d.wrh?`last weekly rest ${d.wrh} h (${d.wr==="reg"?"regular":d.wr==="red"?"reduced":"too short"})`:""}${(d.comp||[]).length?` · owes ${d.comp.reduce((a,c)=>a+c.h,0)} h compensation by the end of week ${Math.min(...d.comp.map(c=>c.due))}, taken with a weekend off`:""}</li>`).join("")}</ul></div>`}
+
+// ===== v6: incident follow-ups (fewer incidents, bigger consequences) =====
+const BFUP={crash:{ok:[3,"Insurer","Claim accepted. The third party's repairs are £3,800 against your policy; you've paid the £500 excess. The lorry's in the bodyshop for two days, and your premium rises at renewal.",0,2,0],
+  bad:[3,"Police","The other driver reported a failure to stop and report. Your driver is asked to attend an interview under caution, and the insurer has cut its cover for late notice.",1500,2,.25]},
+ bridge:{bad:[4,"Network Rail","Invoice for bridge inspection, train delays and repairs. The traffic commissioner has also written asking how you'll stop it happening again.",9800,5,.25]},
+ shift:{bad:[3,"Customer","Claim for damaged goods from the spilled load.",2400,0,0]},
+ theft:{ok:[5,"Police","Crime reference updated: no suspects. Use secure lorry parks for breaks where you can.",0,0,0],bad:[5,"Customer","Our insurers are chasing yours for the stolen pallets. They've noted it was reported late.",800,0,0]},
+ injury:{ok:[10,"HSE","Thank you for your RIDDOR report. No further action.",0,0,0],bad:[10,"HSE","Improvement notice: your RIDDOR report was late and your safe-access risk assessment for trailers needs updating. Fee for intervention.",1200,0,.25]},
+ dgleak:{ok:[4,"Clean-up contractor","Invoice for the spill clean-up, less what your insurer covers.",1200,1,0],bad:[4,"Environment Agency","Clean-up costs and a warning letter about pollution of the verge and drain.",6500,2,.5]},
+ refuse:{bad:[4,"Customer","Final claim for the refused pallets, with no paperwork to dispute it.",900,0,0]}};
+function bFupAdd(k,out,v){const F=BFUP[k];if(!F)return;const f=out[0]==="ok"?F.ok:F.bad;if(!f)return;(G.fup=G.fup||[]).push({day:G.day+f[0],from:f[1],txt:f[2],cost:f[3],vor:f[4],v:v&&v.id,rep:f[5],k})}
+function bFupRun(){G.fup=(G.fup||[]).filter(f=>{if(f.day>G.day)return true;const v=bVeh(f.v);
+ if(f.cost)bPay(-f.cost,`${f.from}: ${f.k==="crash"?"accident":f.k==="bridge"?"bridge strike":f.k} follow-up`,"fine");if(f.rep)G.rep=Math.max(0,G.rep-f.rep);if(f.vor&&v){v.rep=G.day+f.vor-1}
+ bMsg(f.from,f.txt+(f.cost?` Cost: ${gmoney(f.cost)}.`:"")+(f.vor&&v?` ${v.reg} is off the road for ${f.vor} day${f.vor>1?"s":""}.`:""),{why:BXWHY[f.k]||["ins"]},"info");return false});
+ G.veh.forEach(v=>{if(v.rep>=G.day)v.vor=1})}
+const BXWHY={crash:["ins","reg"],bridge:["bridge"],shift:["depot","carr"],theft:["ins","carr"],injury:["ins","depot"],dgleak:["dg"],refuse:["carr"]};
+Object.keys(BX).forEach(k=>BX[k].w*=.5);
+
+// hooks
+const _bIA6=bIncAns;bIncAns=function(c,i,tr,d,v){const out=_bIA6(c,i,tr,d,v);try{if(out)bFupAdd(c.k,out,v)}catch(e){}return out};
+const _bMor6=bMorning;bMorning=function(){_bMor6();bFupRun();bSatOffer();G.drv.forEach(d=>{if(d.loc&&d.sick){d.sick=0}});bSave()};
+const _bWC6=bWeekClose;bWeekClose=function(){try{bWkRest()}catch(e){console.error(e)}_bWC6()};
+const _bMO6=bMsgOpts;bMsgOpts=function(m){if(m.kind==="sat")return m.data.ids.map(id=>{const d=bDrv(id);return d?`Give it to ${d.n} (${gdur(d.wk.dr)} driving so far)`:"—"}).concat(["Turn it down"]);return _bMO6(m)};
+const _bMA6=bMsgAns;bMsgAns=function(id,i){const m=G.phone.find(x=>x.id===id);if(m&&m.kind==="sat"&&m.ans==null){m.ans=i;bSatAns(m,i);bWTop(["weekly"]);bSfx(m.out[0]==="bad"?"bad":"tap");bSave();bRender();return}_bMA6(id,i)};
+const _bRow6=bDrvRow;bDrvRow=function(d){const h=_bRow6(d),ch=(d.loc?`<em class="chip p">Away: ${esc(BPL[d.loc][0].split(",")[0])}</em> `:"")+((d.comp||[]).length?`<em class="chip a">Owes ${d.comp.reduce((a,c)=>a+c.h,0)} h rest</em> `:"");return ch?h.replace("<small>","<small>"+ch):h};
+const _bWk6=bWkPlan;bWkPlan=function(){return _bWk6()+bWkRestNote()};
+try{Object.assign(window.__boss,{bRte,bSatOffer,bWkRest,bFupRun,bMakeJob,bDrv,bVeh,bPlanFor,bDayJobs})}catch(e){}

@@ -20,14 +20,39 @@ const ghm=h=>{const m=Math.round(h*60);return String(Math.floor(m/60)%24).padSta
 const gdur=h=>{const m=Math.max(0,Math.round(h*60));return Math.floor(m/60)+" h "+String(m%60).padStart(2,"0")};
 // Places: approximate grid (km east, km north)
 const BPL={CHP:["Chippenham",391,173],CAL:["Calne",400,171],SWI:["Swindon",415,185],BRI:["Bristol",359,173],AVO:["Avonmouth",351,179],BAT:["Bath",375,165],GLO:["Gloucester",383,218],CAR:["Cardiff",318,176],NPT:["Newport",331,188],SOU:["Southampton",442,112],POR:["Portsmouth",464,100],RDG:["Reading",471,173],OXF:["Oxford",451,206],BHM:["Birmingham",407,287],COV:["Coventry",433,279],DIR:["Daventry DIRFT",457,268],MK:["Milton Keynes",485,238],LON:["Park Royal, London",520,182],EXE:["Exeter",292,92],PLY:["Plymouth",248,55],LEI:["Leicester",459,304],NOT:["Nottingham",457,340],SHE:["Sheffield",435,387],MAN:["Manchester",384,398],LDS:["Leeds",430,433],FXT:["Felixstowe",630,234],DOV:["Dover",632,141],FOL:["Folkestone",622,136],NOR:["Norwich",623,308],GLA:["Glasgow",259,665]};
-const bKm=(a,b)=>{const A=BPL[a],B=BPL[b];return Math.round(Math.hypot(A[1]-B[1],A[2]-B[2])*1.25)};
+// ---------- road network: motorway / A-road graph with real-world link distances (km) ----------
+// Junction nodes in the same OS-grid km as BPL. Link: [a, b, km, type, congested]. Types: M motorway, D dual carriageway, A single carriageway, U urban.
+const BJN={J17:[393,178],J16:[410,183],J15:[422,182],J13:[450,172],J11:[471,168],M25W:[504,178],ALM:[361,183],J18:[377,178],M5G:[385,220],M5B:[397,270],M42S:[412,272],M6C:[420,290],M6J2:[440,282],CAT:[456,278],M1J18:[458,266],M1J21:[455,300],M1J26:[452,342],M1J33:[440,387],M1J42:[432,425],M6S:[397,300],M6K:[385,342],M6J19:[373,378],LAN:[348,460],CARL:[340,557],M1J14:[488,240],M25N:[509,200],M25NW:[503,186],M25NE:[545,199],M25E:[557,178],M25S:[552,158],M20:[575,155],M3J9:[448,131],M25SW:[500,168],TAU:[322,125],KET:[487,279],CAMB:[546,262],BURY:[585,264],IPS:[616,245],THE:[587,283]};
+const BRL=[["CAR","NPT",18,"M",1],["NPT","ALM",31,"M",0],["ALM","J18",16,"M",1],["J18","J17",17,"M",0],["J17","J16",18,"M",0],["J16","J15",7,"M",0],["J15","J13",40,"M",0],["J13","J11",22,"M",0],["J11","M25W",36,"M",1],["M25W","LON",17,"U",1],
+ ["CHP","J17",6,"A",0],["CAL","CHP",10,"A",0],["BAT","J18",15,"A",0],["SWI","J16",5,"U",0],["RDG","J11",6,"U",1],["BRI","ALM",11,"U",1],["AVO","ALM",10,"M",0],
+ ["ALM","M5G",50,"M",0],["GLO","M5G",6,"U",0],["M5G","M5B",53,"M",0],["M5B","BHM",20,"U",1],["M5B","M42S",14,"M",0],["M5B","M6S",28,"M",1],["M42S","M6C",21,"M",1],["M6C","BHM",14,"U",1],["M6C","M6J2",22,"M",1],["COV","M6J2",9,"U",0],["M6J2","CAT",18,"M",0],
+ ["CAT","M1J18",8,"M",0],["DIR","M1J18",3,"A",0],["M1J18","M1J21",38,"M",0],["LEI","M1J21",7,"U",1],["M1J21","M1J26",44,"M",0],["NOT","M1J26",11,"U",0],["M1J26","M1J33",46,"M",0],["SHE","M1J33",8,"U",1],["M1J33","M1J42",40,"M",1],["LDS","M1J42",9,"M",1],["M1J42","MAN",70,"M",1],["SHE","MAN",62,"A",0],
+ ["M6C","M6S",22,"M",1],["M6S","M6K",48,"M",0],["M6K","M6J19",41,"M",0],["M6J19","MAN",24,"M",1],["M6J19","LAN",85,"M",0],["LAN","CARL",106,"M",0],["CARL","GLA",155,"M",1],
+ ["M1J18","M1J14",42,"M",0],["MK","M1J14",6,"U",0],["M1J14","M25N",48,"M",0],["M25N","LON",22,"U",1],["M25N","M25NW",16,"M",1],["M25NW","M25W",9,"M",1],["M25W","M25SW",13,"M",1],["M25N","M25NE",33,"M",1],["M25NE","M25E",22,"M",1],["M25E","M25S",18,"M",1],["M25S","M25SW",55,"M",1],["M25S","M20",25,"M",0],["M20","FOL",50,"M",0],["FOL","DOV",13,"A",0],
+ ["OXF","M42S",85,"M",0],["OXF","M25NW",60,"M",1],["J13","OXF",38,"D",0],["J13","M3J9",42,"D",0],["M3J9","SOU",20,"M",1],["M3J9","M25SW",70,"M",0],["SOU","POR",32,"M",1],
+ ["ALM","TAU",75,"M",0],["TAU","EXE",50,"M",0],["EXE","PLY",72,"D",0],["GLO","J15",52,"D",0],["SWI","OXF",47,"A",0],
+ ["CAT","KET",32,"D",0],["KET","CAMB",70,"D",0],["CAMB","BURY",45,"D",0],["BURY","IPS",42,"D",0],["IPS","FXT",18,"D",0],["M25NE","CAMB",70,"M",0],["CAMB","THE",48,"D",0],["THE","NOR",47,"D",0],["IPS","NOR",70,"A",0],["M25NE","IPS",100,"D",1],["MK","CAMB",70,"D",0]];
+const BSPD={M:80,D:70,A:54,U:28},bNode=k=>BPL[k]?[BPL[k][1],BPL[k][2]]:BJN[k];
+const BADJ={};BRL.forEach(([a,b,km,t,c])=>{const h=km/BSPD[t];(BADJ[a]=BADJ[a]||[]).push({n:b,km,h,c});(BADJ[b]=BADJ[b]||[]).push({n:a,km,h,c})});
+const BRTC={};
+function bRte(a,b){if(a===b)return{km:0,h:0,cf:0,p:[a],legs:[]};const k=a+">"+b;if(BRTC[k])return BRTC[k];
+ const D={[a]:0},P={},Q=new Set(Object.keys(BADJ));while(Q.size){let u=null;Q.forEach(x=>{if(D[x]!=null&&(u==null||D[x]<D[u]))u=x});if(u==null||u===b)break;Q.delete(u);(BADJ[u]||[]).forEach(e=>{const nd=D[u]+e.h;if(D[e.n]==null||nd<D[e.n]){D[e.n]=nd;P[e.n]={u,e}}})}
+ if(D[b]==null){const A=bNode(a),B=bNode(b),km=Math.round(Math.hypot(A[0]-B[0],A[1]-B[1])*1.3);return BRTC[k]={km,h:km/60,cf:0,p:[a,b],legs:[{km,h:km/60,c:0}]}}
+ const legs=[];let x=b;while(x!==a){legs.unshift({...P[x].e,from:P[x].u});x=P[x].u}
+ const km=legs.reduce((s,l)=>s+l.km,0),h=legs.reduce((s,l)=>s+l.h,0),ch=legs.filter(l=>l.c).reduce((s,l)=>s+l.h,0);
+ return BRTC[k]={km,h,cf:h?ch/h:0,p:[a].concat(legs.map(l=>l.n)),legs}}
+const bKm=(a,b)=>bRte(a,b).km;
+const bRtH=(a,b)=>bRte(a,b).h;
 const bHrs=km=>km/62;
+// rush hour on congested links: weekday 07:00-09:30 and 16:00-18:30
+const bPeak=t=>(t>=7&&t<9.5)||(t>=16&&t<18.5);
+const bTraf=(cf,t)=>1+cf*(bPeak(t)?.65:.08);
 // Operating centres (yards)
 const BOC=[{k:"CAL",n:"Calne Industrial Estate",cap:4,rent:320},{k:"CHP",n:"Bumpers Farm, Chippenham",cap:6,rent:480},{k:"SWI",n:"Kembrey Park, Swindon",cap:10,rent:760}];
 // Vehicle catalogue. pay = payload kg. Lease = newer vehicle, weekly. Buy = used, cash.
-const BV={r18:{n:"18 t rigid",cat:"C",pay:10000,fuel:.36,ins:55,lease:[380,2],buy:[26000,9],pos:["1 NS","1 OS","2 NS","2 OS"]},
- r26:{n:"26 t rigid",cat:"C",pay:16500,fuel:.42,ins:62,lease:[455,2],buy:[21000,13],pos:["1 NS","1 OS","2 NS","2 OS","3 NS","3 OS"]},
- artic:{n:"44 t artic",cat:"CE",pay:29000,fuel:.55,ins:78,lease:[565,2],buy:[39000,8],pos:["1 NS","1 OS","2 NS","2 OS","T1 NS","T1 OS"]}};
+const BV={r18:{n:"18 t rigid",cat:"C",pay:10000,lpk:.24,fuel:.24*1.55,ved:9,ins:55,lease:[380,2],buy:[26000,9],pos:["1 NS","1 OS","2 NS","2 OS"]},
+ r26:{n:"26 t rigid",cat:"C",pay:16500,lpk:.29,fuel:.29*1.55,ved:19,ins:62,lease:[455,2],buy:[21000,13],pos:["1 NS","1 OS","2 NS","2 OS","3 NS","3 OS"]},
+ artic:{n:"44 t artic",cat:"CE",pay:29000,lpk:.34,fuel:.34*1.55,sleep:1,ved:46,ins:78,lease:[565,2],buy:[39000,8],pos:["1 NS","1 OS","2 NS","2 OS","T1 NS","T1 OS"]}};
 const BREGS=["KX","YD","WN","LK","SN","DE","WR","AV","CF","BV"];
 const bReg=age=>{const y=27-age;const yy=String((y<0?100+y:y)%100).padStart(2,"0");return gpick(BREGS)+(age>=12?String(Math.max(1,yy)).padStart(2,"0"):yy)+" "+"ABCDEFGHJKLMNPRSTUVWXY".split("").sort(()=>Math.random()-.5).slice(0,3).join("")};
 function bNewVeh(t,how){const V=BV[t],age=how==="lease"?V.lease[1]:V.buy[1]+gri(-1,1),worn=age>=10;
@@ -48,7 +73,11 @@ const BJT=[
  ["BuildRight","Cement, 24 pallets",[14000,16000],"",["AVO"],["BHM","RDG","OXF","CAR"]],
  ["Wessex Timber","Sawn timber",[18000,24000],"",["SOU","POR"],["BRI","GLO","SWI","BHM"]],
  ["Felix Freight","Container from the port",[15000,25000],"",["FXT"],["SWI","BRI","AVO"]],
- ["Parcelline","Parcels trunk, night",[6000,9000],"",["MK"],["BRI","EXE","SWI"]]
+ ["Parcelline","Parcels trunk, night",[6000,9000],"",["MK"],["BRI","EXE","SWI"]],
+ ["Highland Paper","Paper reels for a print works",[20000,26000],"",["AVO","BRI"],["GLA"]],
+ ["Pennine Polymers","Plastic granules, 26 bulk bags",[18000,24000],"",["GLO","SWI"],["LDS","MAN","SHE"]],
+ ["Anglia Maltings","Malting barley in bulk bags",[24000,28000],"",["AVO"],["NOR"]],
+ ["Kernow Dairies","Long-life milk, 26 pallets",[18000,24000],"",["EXE"],["NOT","LEI","SHE"]]
 ];
 // Candidates
 const BFN=["Jas","Priya","Tom","Ellie","Rich","Gaz","Nadia","Luke","Chris","Amy","Dan","Shaz","Becky","Owen","Marek","Tariq","Kelly","Stu","Jordan","Bilal"];
@@ -60,7 +89,7 @@ function bCand(day){const ce=Math.random()<.65,exp=ce&&Math.random()<.2,ptsN=gpi
   cpch:gpick([35,35,35,21,28,14]),cpcExp:wk+gri(8,200),adrExp:wk+gri(8,240),tc:wk+gri(10,200),rtw:Math.random()<.96?1:0,ref:Math.random()<.85?1:0,
   chk:{}}}
 const BCOURSES=["Drivers' hours and tachographs","Safe loading and load security","Safe and fuel-efficient driving","First aid for drivers","Vulnerable road users","Health, fatigue and wellbeing","Customer service and the law"];
-const BINF={brk:"Over 4 h 30 driving without a 45-minute break",daily:"Over the daily driving limit",rest:"Daily rest too short"};
+const BINF={brk:"Over 4 h 30 driving without a 45-minute break",daily:"Over the daily driving limit",rest:"Daily rest too short",weekly:"Weekly rest too short",comp:"Weekly rest compensation not taken"};
 const GD=[
 {k:"breaks",w:"Dave, driver",t:"I've done 4 h 20 of driving and the depot's 25 minutes away. Can I take a 15-minute break now and the 30 at the depot?",o:[
  ["Yes, split it 15 then 30","b",{r:-.5,o:4},"The split only completes when the 30 is taken. By then he'd have driven 4 h 45 without a full break, over the 4 h 30 limit."],

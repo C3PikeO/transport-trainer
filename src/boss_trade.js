@@ -9,18 +9,18 @@ const BNEAR=["CHP","CAL","SWI","BRI","AVO","BAT","GLO"];
 const bRound5=x=>Math.max(5,Math.round(x/5)*5);
 function bCust(n){G.cust=G.cust||{};if(!G.cust[n]){const r=Math.random();G.cust[n]={n,r:r<.6?"good":r<.88?"slow":"risky",chk:0,rel:1}}return G.cust[n]}
 const bVT=kg=>kg<=BV.r18.pay?"r18":kg<=BV.r26.pay?"r26":"artic";
-function bJobHrs(j){return bHrs(j.km)+j.loadT+j.unT+.5}
+function bJobHrs(j){return (j.hrs||bHrs(j.km))+j.loadT+j.unT+.5}
 function bMarket(j){const t=bVT(j.kg),V=BV[t],fuel=V.fuel*(G.fuel||1);
  if(j.bl){const lk=bKm(j.from,j.to);return bRound5((lk*(fuel+.12)+(bHrs(lk)+j.loadT+j.unT)*16)*1.4+60)}
- let m=j.km*(fuel+.12)+bJobHrs(j)*16+{r18:150,r26:170,artic:205}[t];
+ let m=j.km*(fuel+.12)+bJobHrs(j)*16*1.16+{r18:150,r26:170,artic:205}[t]+(j.two?(V.sleep?55:115)+90:0);
  if(j.adr)m*=1.2;if(j.sp==="intl")m=m*1.3+220;if(j.sp==="rush")m*=1.3;if(j.sp==="wide")m*=1.25;if(j.sp==="lq")m*=1.05;
  return bRound5(m*1.37*(.9+Math.random()*.22))}
 function bCostOf(j){if(G.myc){const t=bVT(j.kg),L=[["Standing cost (your figure)",G.myc.day,"per lorry per day, from your accounts: wages, leases, insurance, rent","f"],["Running cost (your figure)",j.km*G.myc.km,`${Math.round(j.km)} km at ${(G.myc.km*100).toFixed(0)}p, from your fuel and repair bills`,"v"]];if(j.sp==="intl")L.push(["Eurotunnel crossing",220,"Return, game figure","v"]);const tot=L.reduce((a,x)=>a+x[1],0);return{t,L,tot,run:L.filter(x=>x[3]==="v").reduce((a,x)=>a+x[1],0),extra:j.bl?bKm(j.from,j.to)*G.myc.km+G.myc.day*.25:null,mine:1}}
  const t=bVT(j.kg),V=BV[t],hrs=bJobHrs(j),rate=G.drv.length?G.drv.reduce((a,d)=>a+d.rate,0)/G.drv.length:15,n=Math.max(1,G.veh.length);
  const mine=G.veh.find(v=>v.t===t),fixedV=(mine&&mine.how==="buy"?V.buy[0]/1250:V.lease[0]/5)+V.ins/5,over=((G.oc?G.oc.rent:400)+150)/5/n;
  const L=[["Fuel",j.km*V.fuel*(G.fuel||1),`${Math.round(j.km)} km at ${(V.fuel*(G.fuel||1)*100).toFixed(0)}p a km`,"v"],["Tyres, maintenance and inspections",j.km*.12,"12p a km","v"],
-  ["Driver",hrs*rate,`${gdur(hrs)} at £${rate.toFixed(2)}`,"v"],["Lorry (lease or depreciation, insurance)",fixedV,`${V.n}, one day`,"f"],["Overheads",over,"Yard, licence and office, per lorry per day","f"]];
- if(j.sp==="intl")L.push(["Eurotunnel crossing",220,"Return, game figure","v"]);
+  ["Driver",hrs*rate*1.16,`${gdur(hrs)} at £${rate.toFixed(2)}, plus about 16% employer's NI and pension`,"v"],["Lorry (lease or depreciation, insurance)",fixedV,`${V.n}, one day`,"f"],["Overheads",over,"Yard, licence and office, per lorry per day","f"]];
+ if(j.sp==="intl")L.push(["Eurotunnel crossing",220,"Return, game figure","v"]);if(j.two)L.push(["Night out",(V.sleep?55:115)+hrs*0,V.sleep?"Allowance and secure parking (sleeper cab)":"Hotel: a day cab has no bunk","v"],["Second day",fixedV+over,"Lorry and overheads for the extra day","f"]);
  const tot=L.reduce((a,x)=>a+x[1],0),run=L.filter(x=>x[3]==="v").reduce((a,x)=>a+x[1],0);
  let extra=null;if(j.bl){const lk=bKm(j.from,j.to);extra=lk*(V.fuel*(G.fuel||1)+.12)+(bHrs(lk)+j.loadT+j.unT)*rate}
  return{t,L,tot,run,extra}}
@@ -34,7 +34,7 @@ function bQuoteAll(){let n=0,w=0;G.jobs.filter(j=>j.state==="enq").forEach(j=>{n
 // backloads: a load from near a far drop back towards the yard, so the lorry isn't running empty
 function bBackload(j){const base=G.oc?G.oc.k:"CHP";if(bKm(base,j.to)<110||j.sp==="intl")return null;
  const B=gpick(BBL),to=BNEAR.slice().sort((a,b)=>bKm(base,a)-bKm(base,b))[gri(0,3)];
- const kg=gri(B[2][0],B[2][1]),bj={id:G.nid++,date:j.date,c:B[0],load:B[1],kg,sp:"",from:j.to,to,bl:j.id,ready:Math.min(17,j.due-.5),due:Math.min(21,j.due+.5+bHrs(bKm(j.to,to))+1.5),loadT:.5,unT:.5,a:null,notified:0,state:"enq"};
+ const kg=gri(B[2][0],B[2][1]),bj={id:G.nid++,date:j.date,c:B[0],load:B[1],kg,sp:"",from:j.to,to,bl:j.id,ready:Math.min(17,j.due-.5),due:Math.min(21,j.due+.5+bRtH(j.to,to)+1.5),loadT:.5,unT:.5,a:null,notified:0,state:"enq"};
  bj.km=bKm(base,bj.from)+bKm(bj.from,to)+bKm(to,base);bj.mkt=bMarket(bj);if(Math.random()<.5)bj.offer=bRound5(bj.mkt*(.85+Math.random()*.15));
  bj.note=`Backload from ${BPL[j.to][0]}, where the ${j.load.split(",")[0].toLowerCase()} job drops. Give both to the same driver and lorry and the return trip isn't empty.`;return bj}
 // subcontracting
