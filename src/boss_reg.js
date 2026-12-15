@@ -182,3 +182,46 @@ function bRenegSheet(id){const j=G.jobs.find(x=>x.id===id);if(!j)return;const C=
   if(b.dataset.hb){bConfirm("Hand the job back?",`${j.c} will have to find another haulier at short notice, and will think less of you.`,"Hand it back",()=>{el.remove();j.state="lost";j.a=null;j.lostBy=0;j.hb=1;c.rel=Math.max(.4,c.rel-.15);bToast("Job handed back.");bSave();bRender()})}});
  document.body.appendChild(el);setTimeout(()=>el.classList.add("on"),320)}
 const _bAct9b=bActPlus;bActPlus=function(a,v){if(a==="reneg"){bRenegSheet(+v);return 1}return _bAct9b(a,v)};
+// Driver CPC: course offers to check before booking (approved? International or National? long enough? already done?)
+const BCPV={ok:["Wessex Driver Training","Midshires Transport Academy","Northgate Skills Centre","Pennine Fleet Training","Severn Road Skills"],bad:["QuickCPC Online","DriveSafe Webinars","FastTrack Driver Courses"]};
+function bRng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function bCpcOffers(d){const r=bRng(d.id*7919+bWeek()*131+3),pk=a=>a[Math.floor(r()*a.length)],ci=()=>Math.floor(r()*BCOURSES.length),num=p=>p+String(1000+Math.floor(r()*8999)).padStart(5,"0");
+ const mk=ty=>{const c=ci();if(ty==="int")return{ty,c,p:pk(BCPV.ok),h:7,cost:70+Math.round(r()*8)*5,ac:num("AC0"),cn:num("C"),claim:"International Driver CPC · 7 hours, one day"};
+  if(ty==="nat")return{ty,c,p:pk(BCPV.ok),h:3.5,cost:45+Math.round(r()*4)*5,ac:num("AC0"),cn:num("C"),claim:"Driver CPC · half a day, back on the road by lunch"};
+  return{ty:"bad",c,p:pk(BCPV.bad),h:r()<.5?7:2,cost:30+Math.round(r()*4)*5,claim:r()<.5?"Counts towards your CPC*  · certificate included":"CPC-style refresher · fully online"}};
+ const o=[mk("int"),mk(r()<.5?"nat":"bad"),mk(r()<.55?"int":r()<.5?"nat":"bad")];
+ for(let i=o.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return o}
+function bCpcVerdict(d,o){if(o.ty==="bad")return["r","Not on DVSA's course finder. It isn't an approved Driver CPC course, so the hours won't count."];
+ if((d.crsT||[]).includes(o.c))return["r",`Approved, but ${d.n} has already done this course in this 5-year period. It won't count twice.`];
+ if(o.ty==="nat")return["a",`Approved National course, 3 h 30 (centre ${o.ac}, course ${o.cn}). Counts, but any National hours make the next card valid in the UK only.`];
+ return["g",`Approved International course, 7 h (centre ${o.ac}, course ${o.cn}). Counts in the UK and the EU.`]}
+bTScpc=function(){const w=bWeek();G.cck=G.cck||{};
+ return `<h2>Driver CPC</h2><p class="muted">35 hours of periodic training every 5 years, only on DVSA-approved courses. International courses are at least 7 hours; National ones at least 3 h 30, but they make the card valid in the UK only. The same course can't count twice in the 5 years. Check each course on DVSA's course finder before you book.</p>
+ ${G.drv.map(d=>{const off=bCpcOffers(d);return `<div class="gform"><div class="gfh"><b>${esc(d.n)}</b><small>Card valid to ${bfd(d.cpcExp*7)}${d.cpcUK?" · <b>UK only</b>":""} · ${d.cpch} of 35 hours done for the next one${d.natH?` (${d.natH} h National)`:""}</small></div><div class="cbar"><i style="width:${Math.min(100,d.cpch/35*100)}%"></i></div>
+  ${(d.crsT||[]).length?`<p class="small muted">Done this period: ${d.crsT.map(i=>esc(BCOURSES[i])).join(", ")}</p>`:""}
+  ${d.off?`<p class="small pos">On a course today.</p>`:G.phase!=="plan"?`<p class="small muted">Book courses at the start of a day.</p>`:`<div class="ccl">${off.map((o,i)=>{const key=`${d.id}-${w}-${i}`,ck=G.cck[key],v=ck&&bCpcVerdict(d,o);
+   return `<div class="cco"><div class="ccr"><div><b>${esc(BCOURSES[o.c])}</b><small>${esc(o.p)} · ${o.h===3.5?"3 h 30":o.h+" h"} · £${o.cost}</small><small class="ccl2">“${esc(o.claim)}”</small></div></div>
+   ${v?`<p class="ccv ${v[0]}">${ic(v[0]==="g"?"check":"alert")}<span>${esc(v[1])}</span></p>`:""}
+   <div class="bbtns">${ck?"":`<button type="button" class="gmini" data-a="cpck" data-v="${d.id}|${i}">${ic("search")}Check DVSA's course finder</button>`}<button type="button" class="gmini" data-a="cpcb2" data-v="${d.id}|${i}">${ic("cal")}Book · £${o.cost}</button></div></div>`}).join("")}</div>`}</div>`}).join("")}
+ ${bWhy(["drv"],"Driver CPC rules")}<button type="button" class="btn wide" data-a="tsx">Done</button>`};
+const _bAct9c=bActPlus;bActPlus=function(a,v){
+ if(a==="cpck"){const[di,i]=String(v).split("|");G.cck=G.cck||{};G.cck[`${di}-${bWeek()}-${i}`]=1;bSave();bRender();return 1}
+ if(a==="cpcb2"){const[di,i]=String(v).split("|"),d=bDrv(+di),o=bCpcOffers(d)[+i],vd=bCpcVerdict(d,o);
+  d.off=1;G.jobs.forEach(j=>{if(j.a&&j.a.d===d.id&&j.date===G.day)j.a=null});bPay(-o.cost,`Driver CPC course, ${d.n}`,"staff");
+  if(vd[0]==="r"){G.cpcW=(G.cpcW||0)+1;bToast(o.ty==="bad"?`${d.n}'s day was wasted: not an approved course, so no hours.`:`No hours: ${d.n} had already done that course.`)}
+  else{d.crsT=d.crsT||[];d.crsT.push(o.c);if(o.ty==="nat")d.natH=(d.natH||0)+3.5;d.cpch=Math.min(35,d.cpch+o.h);
+   if(d.cpch>=35){d.cpcExp=Math.max(d.cpcExp,bWeek())+260;d.cpch=0;d.crsT=[];d.cpcUK=d.natH?1:0;d.natH=0;bToast(`${d.n} has 35 hours: new card${d.cpcUK?", valid in the UK only":""}.`)}
+   else bToast(`${d.n} booked: ${o.h===3.5?"3 h 30":"7 h"} towards the 35.`)}
+  bSave();bRender();return 1}
+ return _bAct9c(a,v)};
+// a UK-only Driver CPC card can't be used on international work
+const _bWarn9=bWarn;bWarn=function(d,p){const W=_bWarn9(d,p);if(p&&d.cpcUK&&p.js.some(j=>j.sp==="intl"))W.push(["r",`${d.n}'s Driver CPC card is valid in the UK only: no international work`]);return W};
+// Office reminders on the phone: a nudge when compliance work is due soon or overdue. On by default; switch off in Grow.
+function bRemind(){if(G.remOff||!G.drv||!G.drv.length)return;G.remS=G.remS||{};const out=[];
+ bCal().forEach(x=>{const left=x.d-G.day,key=x.t+"|"+x.w;if(left>7)return;const st=left<0?"o":left<=2?"s":"w";if(G.remS[key]&&G.remS[key][0]===x.d&&G.remS[key][1]<=st)return;
+  if(G.remS[key]&&G.remS[key][0]===x.d&&st==="w")return;G.remS[key]=[x.d,st];out.push(`${x.t} · ${x.w}: ${left<0?`overdue since ${bfds(x.d)}`:left===0?"due today":`due ${bfds(x.d)} (${left} day${left>1?"s":""})`}`)});
+ try{if(bDow(G.day)===1&&bLastWeekRecs().length&&!G.did.anal&&G.remS.anal!==bWeek()){G.remS.anal=bWeek();out.push("Tachograph analysis: last week's records are in. Check them and debrief drivers this week.")}}catch(e){}
+ if(out.length)bMsg("Office reminders",(out.length>1?"Coming up:\n• ":"")+out.slice(0,6).join("\n• ")+(out.length>6?`\n• and ${out.length-6} more in Fleet › Checks and dates`:"")+"\n\nOffice and Fleet tabs. Turn these reminders off in Grow.",null,"rem")}
+const _bMor9=bMorning;bMorning=function(){_bMor9();try{bRemind()}catch(e){console.error(e)}};
+const _bGrow9=bGrow;bGrow=function(){return _bGrow9()+`<h3 class="gh">Reminders</h3><div class="gform"><div class="gfh"><b>Office reminders on the phone</b><small>A message each morning when inspections, downloads, licence checks and other dates are due within 7 days or overdue. Handy while you learn; switch off when you'd rather keep track yourself.</small></div><div class="seg2"><button type="button" class="${G.remOff?"":"on"}" data-a="remset" data-v="1">On</button><button type="button" class="${G.remOff?"on":""}" data-a="remset" data-v="0">Off</button></div></div>`};
+const _bAct9d=bActPlus;bActPlus=function(a,v){if(a==="remset"){G.remOff=v==="0"?1:0;if(!G.remOff){G.remS={};bRemind()}bToast(G.remOff?"Reminders off.":"Reminders on.");bSave();bRender();return 1}return _bAct9d(a,v)};

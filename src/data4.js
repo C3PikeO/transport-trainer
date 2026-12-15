@@ -89,7 +89,7 @@ NOTES.fors={s:["fors","clocs","clocsfa","forsop"],b:[
 "FORS Silver itself isn't compulsory for CLOCS: other fleet accreditations can show the same standard, and FORS Silver operators are treated as CLOCS compliant.",
 "Construction clients write CLOCS into tender and contract documents, so it decides who can win construction work."]};
 NOTES.bridge={s:["stcb","nrb","satnav"],b:[
-"Bridge strikes are common: 1,624 on Network Rail's infrastructure alone in 2020/21.",
+"Bridge strikes are common: 1,706 on Network Rail's bridges alone in 2025/26, about one every five hours.",
 "The Senior Traffic Commissioner warns regulatory action is a real possibility for operators without proper control measures, and for drivers.",
 "After a strike in St Helens, the operator's licence was permanently curtailed because it could have done more to prevent it.",
 "Controls: drivers know the vehicle's height (shown in the cab if over 3 metres), routes are planned around low bridges, and lorry-specific route information is used, not car sat navs.",
