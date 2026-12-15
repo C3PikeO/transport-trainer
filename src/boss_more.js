@@ -94,8 +94,8 @@ function bRivWeek(){bRivInit();const live=G.riv.filter(r=>r.alive);if(!live.leng
 function bRivPick(){bRivInit();const live=G.riv.filter(r=>r.alive);if(!live.length)return null;const w=live.map(r=>r.size/r.ag);let x=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<live.length;i++){x-=w[i];if(x<=0)return live[i]}return live[0]}
 
 // ===== contracts (tenders) =====
-function bTenderNew(){if(G.tender||!G.lic||!G.lic.granted||G.veh.length<1)return;if((G.tnext||0)>G.day)return;if((G.con||[]).filter(c=>!c.ended&&c.until>=G.day).reduce((a,c)=>a+c.days.length,0)>=G.veh.length*3)return;if(Math.random()>.35)return;
- let j;for(let n=0;n<20;n++){j=bMakeJob(G.day+1);if(!j.adr&&!j.two&&j.sp!=="wide"&&j.sp!=="intl"&&j.kg<=Math.max(...G.veh.map(v=>BV[v.t].pay)))break}
+function bTenderNew(){if(G.tender||!G.lic||!G.lic.granted||G.veh.length<1||G.day<5)return;if((G.tnext||0)>G.day)return;if((G.con||[]).filter(c=>!c.ended&&c.until>=G.day).reduce((a,c)=>a+c.days.length,0)>=G.veh.length*3)return;if(Math.random()>.35)return;
+ let j;for(let n=0;n<20;n++){j=bMakeJob(G.day+1);if(!j.adr&&!j.two&&!j.sp&&j.hrs+j.loadT+j.unT<8.5&&j.kg<=Math.max(...G.veh.map(v=>BV[v.t].pay)))break}
  const days=gpick([[0,2,4],[1,3],[0,1,2,3,4],[0,3],[1,2,4]]);bRivInit();
  G.tender={c:j.c,j0:Object.assign({},j,{state:"open",a:null,offer:null,q:null}),days,wks:13,due:bWorkAdd(G.day,3),cost:Math.round(bCostOf(j).tot),mkt:j.mkt,bids:G.riv.filter(r=>r.alive).map(r=>({n:r.n,p:bRound5(j.mkt*r.ag*(.8+Math.random()*.13)*(G.pwar>G.day?.95:1))})),bid:null};
  bMsg(j.c,`We're tendering a contract: ${j.load}, ${BPL[j.from][0].split(",")[0]} to ${BPL[j.to][0].split(",")[0]}, every ${days.map(x=>["Mon","Tue","Wed","Thu","Fri"][x]).join(", ")} for 13 weeks. Bids by ${bfds(G.tender.due)}.`,{why:["comm","cost"]},"info")}

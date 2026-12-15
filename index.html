@@ -1031,7 +1031,7 @@ body.vopen{overflow:hidden}
 .gnote{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4;color:var(--ink);background:color-mix(in srgb,var(--blue) 7%,var(--card));border-radius:14px;padding:10px 12px}.gnote .i{flex:none;width:18px;height:18px;color:var(--blue);margin-top:1px}
 .gjob{background:var(--card);border:1px solid var(--line);border-radius:var(--gr);padding:14px;display:grid;gap:9px;transition:border-color .2s,box-shadow .2s}
 .gjob.on{border-color:color-mix(in srgb,var(--blue) 55%,var(--line));box-shadow:0 0 0 1.5px color-mix(in srgb,var(--blue) 35%,transparent)}
-.gjt{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.gjt b{font-size:16px;display:block}.gjt small{color:var(--mute);font-size:13px;font-weight:600}
+.gjt{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.gjt .gpay{flex:none}.gjt>div:first-child{min-width:0}.gjt b{font-size:16px;display:block}.gjt small{color:var(--mute);font-size:13px;font-weight:600}
 .gpay{font-weight:800;font-size:17px;color:var(--green);white-space:nowrap}
 .gtags{display:flex;flex-wrap:wrap;gap:6px}.gtag{font-size:12px;font-weight:700;padding:4px 8px;border-radius:8px;background:var(--soft);color:var(--ink)}
 .gtag.w{background:color-mix(in srgb,#d98a00 14%,var(--card));color:#a15c00}.gtag.r{background:color-mix(in srgb,var(--red) 12%,var(--card));color:var(--red)}.gtag.p{background:color-mix(in srgb,var(--purple) 12%,var(--card));color:var(--purple)}
@@ -1156,7 +1156,7 @@ button.gnote.bwarn{border:0;cursor:pointer;text-align:left;background:color-mix(
 .btrip{display:grid;gap:8px;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:12px 14px;cursor:pointer;color:var(--ink)}.btrip.sel{border-color:var(--blue);box-shadow:0 0 0 1.5px var(--blue)}
 .bt1{display:flex;align-items:center;gap:8px}.bt1 b{font-size:16px}.bt1 small{color:var(--mute);font-weight:700;font-size:12.5px;flex:1}
 .bmode{font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;color:#fff;background:#8a929c}.bmode.drive{background:var(--blue)}.bmode.work{background:#d98a00}.bmode.brk{background:var(--green)}.bmode.avail{background:var(--purple)}
-.broute{position:relative;height:28px}.broute .ln{position:absolute;left:0;right:0;top:12px;height:4px;border-radius:2px;background:var(--soft)}.broute .dn{position:absolute;left:0;top:12px;height:4px;border-radius:2px;background:var(--blue)}
+.broute{position:relative;height:28px;margin:0 14px}.broute .ln{position:absolute;left:0;right:0;top:12px;height:4px;border-radius:2px;background:var(--soft)}.broute .dn{position:absolute;left:0;top:12px;height:4px;border-radius:2px;background:var(--blue)}
 .broute .st{position:absolute;top:8px;width:12px;height:12px;border-radius:50%;translate:-50% 0;background:var(--card);border:2.5px solid #d98a00}.broute .st.U{border-color:var(--green)}
 .broute .lor{position:absolute;top:0;translate:-50% 0;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;box-shadow:0 2px 8px rgb(10 98 201/.4);transition:left .1s linear}.broute .lor .i{width:16px;height:16px}
 .bt2{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--mute);font-weight:600}.bt2 span:first-child{color:var(--ink);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1242,6 +1242,8 @@ body.gm .gend{bottom:calc(env(safe-area-inset-bottom) + 14px)}
 .wct{border-collapse:collapse;width:100%;font-size:13.5px}.wct th,.wct td{padding:6px 4px;text-align:center;border-bottom:1px solid var(--line)}.wct td:first-child{text-align:left;white-space:nowrap}
 .wok{color:var(--green);font-weight:900}.wdef{color:#9a5b00;font-weight:900}.wn{color:var(--mute)}.wfu{color:var(--mute);font-size:11px;font-weight:800}
 .wmiss{color:var(--red);font-weight:900;background:color-mix(in srgb,var(--red) 10%,var(--card));border:0;border-radius:8px;padding:3px 9px;cursor:pointer;font-size:13px}
+.pbar2{display:flex;align-items:center;gap:10px;background:color-mix(in srgb,var(--blue) 9%,var(--card));border:1.5px solid color-mix(in srgb,var(--blue) 35%,var(--line));border-radius:14px;padding:10px 12px;margin:0 0 12px;font-size:14px;line-height:1.35}.pbar2 .i{width:20px;height:20px;flex:none;color:var(--blue)}.pbar2 span{flex:1}.pbar2 .btn{flex:none}.tndn{width:100%;text-align:left;border:0;cursor:pointer;margin-bottom:12px}
+@media (max-width:420px){.bt2{flex-wrap:wrap;row-gap:2px}.bt2 span{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}.bt2 span:first-child{flex:1 1 100%}}
 .qd{gap:8px}.qrow{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
 .qrow b{font-size:14.5px}.qrow small{display:block;color:var(--mute);font-size:12.5px}
 .qst{font-style:normal;font-size:12.5px;font-weight:800;padding:4px 8px;border-radius:99px;white-space:nowrap}
@@ -1330,7 +1332,7 @@ body.gm main.wrap{padding-top:0}
 .gtopb .gname{display:flex;align-items:center;gap:8px;font-weight:800;font-size:17px;margin-right:auto;letter-spacing:-.01em}
 .gtopb .gname i{width:32px;height:32px;border-radius:10px;background:var(--blue);color:#fff;display:grid;place-items:center}
 .gtopb .gname i svg{width:19px;height:19px;stroke-width:2.2}
-.gname{white-space:nowrap}.gtn{display:none}@media (max-width:430px){.gtw{display:none}.gtn{display:inline}}
+.gname{white-space:nowrap}@media (max-width:360px){.gtrain .gtn{display:none}.gtrain{padding:9px 11px}.gname{font-size:16px}.ghelp{width:36px;height:36px;margin-right:6px}}.hlp .grow2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hlp .grow2>*{min-width:0;justify-content:center;text-align:center}@media (max-width:360px){.hlp .grow2{grid-template-columns:1fr}}@media (max-width:560px){.seg3{grid-template-columns:1fr}.seg3 button{grid-template-columns:auto 1fr;align-items:baseline;gap:10px}}.gtn{display:none}@media (max-width:430px){.gtw{display:none}.gtn{display:inline}}
 .ghelp{width:40px;height:40px;flex:none;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:900;font-size:18px;cursor:pointer;margin-right:8px;display:grid;place-items:center}
 .hlp h3{margin:14px 0 6px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}.hlp ol,.hlp ul{margin:0;padding-left:20px;display:grid;gap:6px;font-size:14.5px;line-height:1.4}
 .hlp .now{background:color-mix(in srgb,var(--blue) 9%,var(--card));border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.4}.hlp .now b{display:block;color:var(--blue);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
@@ -6079,7 +6081,7 @@ function bActPlus(a,v){
 const bEl=()=>$("#v-game");
 const bTop=()=>`<div class="gtopb"><span class="gname"><i>${ic("truck")}</i>Transport Boss</span><button type="button" class="ghelp" data-a="help" aria-label="How to play">?</button><a class="gtrain" href="#learn">${ic("book")}<span class="gtw">Staff training</span><span class="gtn">Training</span></a></div>`;
 let BTIMER=null,BDET=null;
-function bToast(t){const e=document.createElement("div");e.className="gtoast";e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2800)}
+function bToast(t){document.querySelectorAll(".gtoast").forEach(x=>x.remove());const e=document.createElement("div");e.className="gtoast";e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2800)}
 function bHud(){const b=bBand(),clock=G.phase==="run"?ghm(G.t):G.phase==="plan"?"05:45":"";
  return `<div class="ghud"><div class="bclk"><div><b>${bfds(G.day)}</b><span>Week ${bWeek()} · Q${G.q}</span></div>${clock?`<em class="${G.phase==="run"?"live":""}">${G.phase==="run"&&G.run?`<i></i>`:""}${clock}</em>`:""}</div>
  <div class="gst"><div><small>Bank</small><b class="${G.cash<0?"neg":""}">${gmoney(G.cash)}</b></div>
@@ -6166,7 +6168,7 @@ function bJobCard(j){const d=j.a&&bDrv(j.a.d),v=j.a&&bVeh(j.a.v),fut=j.date>G.da
  j.a?`<span class="gwho">${ic("user")}${esc(d?d.n:"?")} · ${esc(v?v.reg:"?")}</span><button type="button" class="gmini" data-a="assign" data-v="${j.id}">Change</button><button type="button" class="gmini x" data-a="unassign" data-v="${j.id}">${ic("x")}</button>`:`<button type="button" class="btn line sm" data-a="assign" data-v="${j.id}" ${G.lic.sus>=G.day?"disabled":""}>${ic("plus")}Assign</button><button type="button" class="gmini" data-a="sub" data-v="${j.id}">Subcontract</button>`}</div></div>`}
 function bPlanScr(){const today=G.jobs.filter(j=>j.date===G.day&&j.state!=="lost"),lost=G.jobs.filter(j=>j.state==="lost"),fut=G.jobs.filter(j=>j.date>G.day&&j.state!=="lost"),un=G.phone.filter(m=>m.day===G.day&&bNeedsAns(m)&&m.ans==null).length,enq=G.jobs.filter(j=>j.state==="enq").length;
  const drv=G.drv.map(d=>{const p=bDayPlan(d),st=d.sick?"Sick":d.off?"On a course":p?"Working":"Free";return `<div class="bdrv"><div class="gav">${esc(d.n[0])}</div><div><b>${esc(d.n)}</b><small class="${d.sick||d.off?"neg":""}">${st}${p?` · ${ghm(p.st)}–${ghm(p.en)} · driving ${gdur(p.dr)} · duty ${gdur(p.wo)}`:""}</small><small>This week ${gdur(d.wk.dr)} driving · last week ${gdur(d.lw.dr)}</small></div></div>`}).join("");
- return `${bCompToday()}${G.tender&&!G.tender.bid?bTenderSheet():""}${G.yd?`<div class="ydc"><div class="ydh"><b>Yesterday, ${bfds(G.yd.day)}</b><button type="button" class="gmini x" data-a="ydx" aria-label="Dismiss">${ic("x")}</button></div><div class="ydg"><span><b>${G.yd.n}</b>delivered</span><span><b>${gmoney(G.yd.inv)}</b>invoiced</span><span><b>${gmoney(G.yd.fuel)}</b>fuel</span><span><b>${G.yd.calls}</b>call${G.yd.calls===1?"":"s"}</span></div>${G.yd.late||G.yd.fail?`<p class="small neg">${G.yd.late?`${G.yd.late} late`:""}${G.yd.late&&G.yd.fail?" · ":""}${G.yd.fail?`${G.yd.fail} not delivered`:""}</p>`:""}</div>`:""}${G.lic.sus>=G.day?`<div class="gwarn">${ic("alert")}<span><b>Licence suspended until ${bfds(G.lic.sus)}.</b> Your lorries can't work. Subcontract jobs to a licensed haulier.</span></div>`:""}
+ return `${bCompToday()}${G.tender&&!G.tender.bid?`<button type="button" class="gnote tndn" data-a="tab" data-v="grow">${ic("doc")}<span><b>Contract tender open: ${esc(G.tender.c)}</b> · bids close ${bfds(G.tender.due)}. See it in Grow.</span></button>`:""}${G.yd?`<div class="ydc"><div class="ydh"><b>Yesterday, ${bfds(G.yd.day)}</b><button type="button" class="gmini x" data-a="ydx" aria-label="Dismiss">${ic("x")}</button></div><div class="ydg"><span><b>${G.yd.n}</b>delivered</span><span><b>${gmoney(G.yd.inv)}</b>invoiced</span><span><b>${gmoney(G.yd.fuel)}</b>fuel</span><span><b>${G.yd.calls}</b>call${G.yd.calls===1?"":"s"}</span></div>${G.yd.late||G.yd.fail?`<p class="small neg">${G.yd.late?`${G.yd.late} late`:""}${G.yd.late&&G.yd.fail?" · ":""}${G.yd.fail?`${G.yd.fail} not delivered`:""}</p>`:""}</div>`:""}${G.lic.sus>=G.day?`<div class="gwarn">${ic("alert")}<span><b>Licence suspended until ${bfds(G.lic.sus)}.</b> Your lorries can't work. Subcontract jobs to a licensed haulier.</span></div>`:""}
  ${G.lic.cur?`<div class="gnote">${ic("info")}<span>Curtailed until ${bfds(G.lic.cur.until)}: ${esc((bVeh(G.lic.cur.v)||{}).reg||"")} can't be used.</span></div>`:""}
  ${enq?`<div class="gform bqall"><div class="gfh"><b>${enq} enquir${enq>1?"ies need":"y needs"} a price</b><small>Rate card: full cost plus ${G.rc}% (change it in Money)</small></div><div class="bbtns"><button type="button" class="btn sm" data-a="qall">${ic("pound")}Quote all at rate card</button></div><p class="small muted">Or price each job yourself below.</p></div>`:""}
  ${un?`<button type="button" class="gnote bwarn" data-a="tab" data-v="phone">${ic("phone2")}<span><b>${un} message${un>1?"s":""} need${un>1?"":"s"} an answer</b> before you start the day.</span></button>`:""}
@@ -6499,8 +6501,8 @@ function bRivWeek(){bRivInit();const live=G.riv.filter(r=>r.alive);if(!live.leng
 function bRivPick(){bRivInit();const live=G.riv.filter(r=>r.alive);if(!live.length)return null;const w=live.map(r=>r.size/r.ag);let x=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<live.length;i++){x-=w[i];if(x<=0)return live[i]}return live[0]}
 
 // ===== contracts (tenders) =====
-function bTenderNew(){if(G.tender||!G.lic||!G.lic.granted||G.veh.length<1)return;if((G.tnext||0)>G.day)return;if((G.con||[]).filter(c=>!c.ended&&c.until>=G.day).reduce((a,c)=>a+c.days.length,0)>=G.veh.length*3)return;if(Math.random()>.35)return;
- let j;for(let n=0;n<20;n++){j=bMakeJob(G.day+1);if(!j.adr&&!j.two&&j.sp!=="wide"&&j.sp!=="intl"&&j.kg<=Math.max(...G.veh.map(v=>BV[v.t].pay)))break}
+function bTenderNew(){if(G.tender||!G.lic||!G.lic.granted||G.veh.length<1||G.day<5)return;if((G.tnext||0)>G.day)return;if((G.con||[]).filter(c=>!c.ended&&c.until>=G.day).reduce((a,c)=>a+c.days.length,0)>=G.veh.length*3)return;if(Math.random()>.35)return;
+ let j;for(let n=0;n<20;n++){j=bMakeJob(G.day+1);if(!j.adr&&!j.two&&!j.sp&&j.hrs+j.loadT+j.unT<8.5&&j.kg<=Math.max(...G.veh.map(v=>BV[v.t].pay)))break}
  const days=gpick([[0,2,4],[1,3],[0,1,2,3,4],[0,3],[1,2,4]]);bRivInit();
  G.tender={c:j.c,j0:Object.assign({},j,{state:"open",a:null,offer:null,q:null}),days,wks:13,due:bWorkAdd(G.day,3),cost:Math.round(bCostOf(j).tot),mkt:j.mkt,bids:G.riv.filter(r=>r.alive).map(r=>({n:r.n,p:bRound5(j.mkt*r.ag*(.8+Math.random()*.13)*(G.pwar>G.day?.95:1))})),bid:null};
  bMsg(j.c,`We're tendering a contract: ${j.load}, ${BPL[j.from][0].split(",")[0]} to ${BPL[j.to][0].split(",")[0]}, every ${days.map(x=>["Mon","Tue","Wed","Thu","Fri"][x]).join(", ")} for 13 weeks. Bids by ${bfds(G.tender.due)}.`,{why:["comm","cost"]},"info")}
@@ -6693,7 +6695,7 @@ const bTrlNo=()=>"C"+gri(100000,999999);
 function bRegVeh(v){if(v.euro==null)v.euro=v.age>=13?5:6;if(v.dvs==null)v.dvs=v.how==="lease"?(v.t==="artic"?gri(1,3):gri(2,4)):(v.t==="artic"?gri(0,2):gri(1,3));if(v.pss==null)v.pss=0;if(v.dvsP==null)v.dvsP=0;
  if(v.t!=="artic"&&!v.tl)v.tl={ex:G.day-gri(20,150)};
  if(v.t==="artic"){G.trl=G.trl||[];if(!G.trl.some(t=>t.v===v.id))G.trl.push({id:G.nid++,no:bTrlNo(),v:v.id,how:v.how,insp:v.insp!=null?v.insp:G.day,test:G.day+gri(60,330)})}return v}
-function bRegMig(){if(!G||!G.veh)return;G.veh.forEach(bRegVeh);G.trl=(G.trl||[]).filter(t=>!t.v||G.veh.some(v=>v.id===t.v));G.wc=G.wc||{};G.dfl=G.dfl||[];G.wth=G.wth||{};if(G.dap==null)G.dap=0;if(G.lic&&G.lic.granted&&G.licDay==null)G.licDay=Math.min(G.day,0)}
+function bRegMig(){if(!G||!G.veh)return;try{bUniqNames()}catch(e){}G.veh.forEach(bRegVeh);G.trl=(G.trl||[]).filter(t=>!t.v||G.veh.some(v=>v.id===t.v));G.wc=G.wc||{};G.dfl=G.dfl||[];G.wth=G.wth||{};if(G.dap==null)G.dap=0;if(G.lic&&G.lic.granted&&G.licDay==null)G.licDay=Math.min(G.day,0)}
 const bTrlOf=v=>(G.trl||[]).find(t=>t.v===v.id);
 const bTLdue=v=>v.tl?v.tl.ex+182:null;
 // ===== daily walkaround register =====
@@ -6816,6 +6818,12 @@ const _bW7=bWarn;bWarn=function(d,p){const W=_bW7(d,p);if(!p)return W;try{const 
  if(v&&v.tl&&G.day>bTLdue(v))W.push(["a",`${v.reg}'s tail lift is overdue its thorough examination`]);const T=v&&bTrlOf(v);if(T&&(G.day>T.test||G.day-T.insp>bInt(v)*7))W.push(["r",`Trailer ${T.no} is ${G.day>T.test?"out of test":"overdue its inspection"}`]);}catch(e){}return W};
 try{Object.assign(window.__boss,{bCal,bChecks,bNoteRoll,bTMweek,bWTavg,bRegMig})}catch(e){}
 const _bSug7=bSuggest;bSuggest=function(){const S=_bSug7();G.jobs.filter(j=>j.sp==="intl"&&j.a&&!j.gmr&&j.date===G.day).forEach(j=>S.unshift([`${j.c}'s load to France needs a goods movement reference (GMR) before it reaches Eurotunnel.`,"Build the GMR","gmr",j.id]));return S.slice(0,3)};
+// ===== unique driver names, auto-pause =====
+function bUniqNames(){const seen={};G.drv.forEach(d=>{if(seen[d.n]&&d.full){const s=d.full.split(" ")[1]||"";d.n=d.n+" "+s[0]+"."}seen[d.n]=1})}
+const _bHire7=bHire;bHire=function(c,rate){const d=_bHire7(c,rate);try{bUniqNames()}catch(e){}return d};
+const _bAct7b=bActPlus;bActPlus=function(a,v){if(a==="tab"&&G&&G.phase==="run"&&G.run&&v!=="today"){G.run=0;G.apause=1}if(a==="resume"){G.run=1;G.apause=0;G.tab="today";bSave();bRender();return 1}return _bAct7b(a,v)};
+const _bHelp7=bHelp;bHelp=function(){if(G&&G.phase==="run"&&G.run){G.run=0;G.apause=1;bSave();bRender()}_bHelp7()};
+const _bTabs7=bTabs;bTabs=function(){const h=_bTabs7();if(G.phase==="run"&&!G.run&&!G.call&&!G.lastOut)return h+`<div class="pbar2">${ic("pause2")}<span><b>Day paused at ${ghm(G.t)}.</b> Nothing moves while you do your admin.</span><button type="button" class="btn sm" data-a="resume">Resume</button></div>`;return h};
 
 // ---------- Paper 2: full CILT-style case study papers ----------
 // Each paper: a fictional company in the six standard CILT sections, then 3 questions x 20 marks.

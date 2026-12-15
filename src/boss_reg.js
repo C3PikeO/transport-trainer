@@ -4,7 +4,7 @@ const bTrlNo=()=>"C"+gri(100000,999999);
 function bRegVeh(v){if(v.euro==null)v.euro=v.age>=13?5:6;if(v.dvs==null)v.dvs=v.how==="lease"?(v.t==="artic"?gri(1,3):gri(2,4)):(v.t==="artic"?gri(0,2):gri(1,3));if(v.pss==null)v.pss=0;if(v.dvsP==null)v.dvsP=0;
  if(v.t!=="artic"&&!v.tl)v.tl={ex:G.day-gri(20,150)};
  if(v.t==="artic"){G.trl=G.trl||[];if(!G.trl.some(t=>t.v===v.id))G.trl.push({id:G.nid++,no:bTrlNo(),v:v.id,how:v.how,insp:v.insp!=null?v.insp:G.day,test:G.day+gri(60,330)})}return v}
-function bRegMig(){if(!G||!G.veh)return;G.veh.forEach(bRegVeh);G.trl=(G.trl||[]).filter(t=>!t.v||G.veh.some(v=>v.id===t.v));G.wc=G.wc||{};G.dfl=G.dfl||[];G.wth=G.wth||{};if(G.dap==null)G.dap=0;if(G.lic&&G.lic.granted&&G.licDay==null)G.licDay=Math.min(G.day,0)}
+function bRegMig(){if(!G||!G.veh)return;try{bUniqNames()}catch(e){}G.veh.forEach(bRegVeh);G.trl=(G.trl||[]).filter(t=>!t.v||G.veh.some(v=>v.id===t.v));G.wc=G.wc||{};G.dfl=G.dfl||[];G.wth=G.wth||{};if(G.dap==null)G.dap=0;if(G.lic&&G.lic.granted&&G.licDay==null)G.licDay=Math.min(G.day,0)}
 const bTrlOf=v=>(G.trl||[]).find(t=>t.v===v.id);
 const bTLdue=v=>v.tl?v.tl.ex+182:null;
 // ===== daily walkaround register =====
@@ -127,3 +127,9 @@ const _bW7=bWarn;bWarn=function(d,p){const W=_bW7(d,p);if(!p)return W;try{const 
  if(v&&v.tl&&G.day>bTLdue(v))W.push(["a",`${v.reg}'s tail lift is overdue its thorough examination`]);const T=v&&bTrlOf(v);if(T&&(G.day>T.test||G.day-T.insp>bInt(v)*7))W.push(["r",`Trailer ${T.no} is ${G.day>T.test?"out of test":"overdue its inspection"}`]);}catch(e){}return W};
 try{Object.assign(window.__boss,{bCal,bChecks,bNoteRoll,bTMweek,bWTavg,bRegMig})}catch(e){}
 const _bSug7=bSuggest;bSuggest=function(){const S=_bSug7();G.jobs.filter(j=>j.sp==="intl"&&j.a&&!j.gmr&&j.date===G.day).forEach(j=>S.unshift([`${j.c}'s load to France needs a goods movement reference (GMR) before it reaches Eurotunnel.`,"Build the GMR","gmr",j.id]));return S.slice(0,3)};
+// ===== unique driver names, auto-pause =====
+function bUniqNames(){const seen={};G.drv.forEach(d=>{if(seen[d.n]&&d.full){const s=d.full.split(" ")[1]||"";d.n=d.n+" "+s[0]+"."}seen[d.n]=1})}
+const _bHire7=bHire;bHire=function(c,rate){const d=_bHire7(c,rate);try{bUniqNames()}catch(e){}return d};
+const _bAct7b=bActPlus;bActPlus=function(a,v){if(a==="tab"&&G&&G.phase==="run"&&G.run&&v!=="today"){G.run=0;G.apause=1}if(a==="resume"){G.run=1;G.apause=0;G.tab="today";bSave();bRender();return 1}return _bAct7b(a,v)};
+const _bHelp7=bHelp;bHelp=function(){if(G&&G.phase==="run"&&G.run){G.run=0;G.apause=1;bSave();bRender()}_bHelp7()};
+const _bTabs7=bTabs;bTabs=function(){const h=_bTabs7();if(G.phase==="run"&&!G.run&&!G.call&&!G.lastOut)return h+`<div class="pbar2">${ic("pause2")}<span><b>Day paused at ${ghm(G.t)}.</b> Nothing moves while you do your admin.</span><button type="button" class="btn sm" data-a="resume">Resume</button></div>`;return h};
