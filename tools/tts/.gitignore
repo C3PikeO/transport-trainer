@@ -1,0 +1,4 @@
+*.onnx
+voices-*.bin
+narr.json
+timing.json

@@ -69,12 +69,14 @@ if(vCanSpeak()){try{speechSynthesis.getVoices();speechSynthesis.addEventListener
 function vOpen(k){
  if(!VID[k])return;vStop();
  let voice=true;try{voice=localStorage.getItem("tt_vvoice")!=="0"}catch(e){}
- Object.assign(VS,{on:true,k,i:0,playing:true,voice:voice&&vCanSpeak(),cc:true,tok:0});
+ const hasAud=typeof VAUD!=="undefined"&&!!VAUD[k];
+ Object.assign(VS,{on:true,k,i:0,playing:true,voice:voice&&(hasAud||vCanSpeak()),cc:true,tok:0,aud:hasAud});
+ if(hasAud){VS.au=VS.au||new Audio();VS.au.preload="auto";try{VS.au.play().catch(()=>{})}catch(e){}}
  VS.voice&&(VS.vo=VS.voice&&vPickVoice());
  const el=document.createElement("div");const mi=PATH.findIndex(p=>p.k.includes(k));el.className="vid m"+(mi+1);el.id="vid";el.setAttribute("role","dialog");el.setAttribute("aria-label","Explainer: "+T[k]);
  el.innerHTML=`<div class="vtop"><button class="xbtn" id="vx" aria-label="Close explainer">${ic("x")}</button><div class="vseg">${VID[k].s.map(()=>"<i></i>").join("")}</div></div>
  <div class="vstage" id="vstage"></div><div class="vcap" id="vcap" aria-live="polite"></div>
- <div class="vctl"><button id="vvo" aria-label="Voice" aria-pressed="${VS.voice}"${vCanSpeak()?"":" hidden"}>${ic(VS.voice?"vol":"mute")}</button><button id="vprev" aria-label="Previous scene">${ic("prev")}</button><button class="vplay" id="vpp" aria-label="Pause">${ic("pause")}</button><button id="vnext" aria-label="Next scene">${ic("next")}</button><button id="vcc" aria-label="Captions" aria-pressed="true">${ic("cc")}</button></div>`;
+ <div class="vctl"><button id="vvo" aria-label="Voice" aria-pressed="${VS.voice}"${hasAud||vCanSpeak()?"":" hidden"}>${ic(VS.voice?"vol":"mute")}</button><button id="vprev" aria-label="Previous scene">${ic("prev")}</button><button class="vplay" id="vpp" aria-label="Pause">${ic("pause")}</button><button id="vnext" aria-label="Next scene">${ic("next")}</button><button id="vcc" aria-label="Captions" aria-pressed="true">${ic("cc")}</button></div>`;
  document.body.appendChild(el);document.body.classList.add("vopen");
  el.querySelector("#vx").onclick=vClose;
  el.querySelector("#vprev").onclick=()=>vGo(VS.i-1);
@@ -84,7 +86,7 @@ function vOpen(k){
  el.querySelector("#vcc").onclick=e=>{VS.cc=!VS.cc;e.currentTarget.setAttribute("aria-pressed",VS.cc);$("#vcap").classList.toggle("off",!VS.cc)};
  vGo(0);
 }
-function vStop(){VS.tok=(VS.tok||0)+1;clearTimeout(VS.t1);clearTimeout(VS.t2);(VS.tt||[]).forEach(clearTimeout);VS.tt=[];if(vCanSpeak())try{speechSynthesis.cancel()}catch(e){}}
+function vStop(){VS.tok=(VS.tok||0)+1;if(VS.au){try{VS.au.pause();VS.au.onended=VS.au.ontimeupdate=VS.au.onerror=null}catch(e){}}clearTimeout(VS.t1);clearTimeout(VS.t2);(VS.tt||[]).forEach(clearTimeout);VS.tt=[];if(vCanSpeak())try{speechSynthesis.cancel()}catch(e){}}
 function vClose(){vStop();VS.on=false;const el=$("#vid");if(el)el.remove();document.body.classList.remove("vopen")}
 function vPause(){vStop();VS.playing=false;const el=$("#vid");if(!el)return;el.classList.add("paused");const b=$("#vpp");b.innerHTML=ic("play");b.setAttribute("aria-label","Play")}
 function vGo(i){
@@ -99,7 +101,13 @@ function vGo(i){
  if(!VS.playing)return;
  const tok=VS.tok,hl=j=>{if(tok!==VS.tok)return;$("#vcap").querySelectorAll("span").forEach(x=>x.classList.toggle("on",+x.dataset.j===j))},
   nx=()=>{if(tok!==VS.tok)return;VS.t2=setTimeout(()=>{if(tok===VS.tok)vGo(VS.i+1)},700)};
- if(VS.voice&&vCanSpeak()){
+ if(VS.voice&&VS.aud&&VS.au&&!VS.noaud){
+  const au=VS.au,st=VAUD[VS.k][i]||[0];au.src=`audio/${VS.k}/${i}.mp3`;
+  au.ontimeupdate=()=>{if(tok!==VS.tok)return;let j=0;st.forEach((t,n)=>{if(au.currentTime+0.05>=t)j=n});hl(j)};
+  au.onended=nx;au.onerror=()=>{if(tok!==VS.tok)return;VS.noaud=true;vGo(VS.i)};
+  au.onloadedmetadata=()=>{if(tok===VS.tok&&au.duration)el.querySelectorAll(".vseg i.c").forEach(x=>x.style.setProperty("--dur",au.duration.toFixed(1)+"s"))};
+  hl(0);const p=au.play();if(p&&p.catch)p.catch(()=>{if(tok===VS.tok)vPause()});VS.t1=setTimeout(nx,(d*2.5+8)*1000);
+ }else if(VS.voice&&vCanSpeak()){
   sents.forEach((x,j)=>{const u=new SpeechSynthesisUtterance(x);u.lang="en-GB";if(VS.vo)u.voice=VS.vo;u.rate=1;u.onstart=()=>hl(j);if(j===sents.length-1)u.onend=nx;speechSynthesis.speak(u)});
   hl(0);VS.t1=setTimeout(nx,(d*1.8+3)*1000);
  }else{
