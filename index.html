@@ -628,81 +628,90 @@ body.focus #v-session>.wrap>.stop{padding-top:calc(14px + env(safe-area-inset-to
 .ssh>span{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:50%;background:var(--mc,var(--blue));color:#fff;font-size:14px}
 .ssh svg{width:18px;height:18px;margin-left:auto;color:var(--mute)}
 
+.node.cur{margin-top:34px}
+
 body.vopen{overflow:hidden}
-.vid{--mc:var(--blue);position:fixed;inset:0;z-index:1000;background:var(--bg);display:flex;flex-direction:column;gap:12px;padding:max(14px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));max-width:640px;margin:0 auto}
-.vtop{display:flex;align-items:center;gap:12px}
+.vid{--mc:var(--blue);position:fixed;inset:0;z-index:1000;background:var(--bg);display:flex;flex-direction:column;gap:12px;padding:max(12px,env(safe-area-inset-top)) 16px max(14px,env(safe-area-inset-bottom));max-width:640px;margin:0 auto}
+.vtop{display:flex;align-items:center;gap:10px}
 .vseg{flex:1;display:flex;gap:4px}
-.vseg i{flex:1;height:5px;border-radius:3px;background:var(--line);overflow:hidden;position:relative}
-.vseg i.d{background:var(--mc,var(--blue))}
-.vseg i.c::after{content:"";position:absolute;inset:0;background:var(--mc,var(--blue));transform-origin:left;transform:scaleX(0);animation:vfill var(--dur) linear forwards}
-.vstage{flex:1;min-height:0;background:var(--card);border:1px solid var(--line);border-radius:24px;display:grid;place-items:center;padding:22px 18px;overflow:hidden}
+.vseg button{flex:1;height:22px;padding:0;border:0;background:none;display:grid;align-items:center;cursor:pointer}
+.vseg i{display:block;height:5px;border-radius:3px;background:var(--line);overflow:hidden;position:relative}
+.vseg .d i{background:var(--mc)}
+.vseg .c i::after{content:"";position:absolute;inset:0;background:var(--mc);transform-origin:left;transform:scaleX(0);animation:vfill var(--dur) linear forwards}
+.vid.paused .vseg .c i::after{animation-play-state:paused}
+@keyframes vfill{to{transform:scaleX(1)}}
+.vstage{flex:1;min-height:0;background:var(--card);border:1px solid var(--line);border-radius:24px;display:grid;place-items:center;padding:20px 16px;overflow:hidden;cursor:pointer}
 .vsc-in{width:100%;display:grid;justify-items:center}
-.vcap{min-height:124px;font-size:17px;line-height:1.45;color:var(--mute)}
-.vcap span{transition:color .25s}.vcap span.on{color:var(--ink)}
+.vcap{margin:0;min-height:4.35em;font-size:18px;line-height:1.45;color:var(--ink);text-align:center;font-weight:500;display:flex;align-items:center;justify-content:center}
+.vcap.all{font-size:15px;color:var(--mute);font-weight:500}
 .vcap.off{visibility:hidden}
 .vctl{display:flex;justify-content:center;align-items:center;gap:14px}
 .vctl button{width:50px;height:50px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);display:grid;place-items:center;cursor:pointer}
 .vctl button svg{width:22px;height:22px}
-.vctl .vplay{width:66px;height:66px;background:var(--mc,var(--blue));color:#fff}
+.vctl .vplay{width:66px;height:66px;background:var(--mc);color:#fff}
 .vctl .vplay svg{width:26px;height:26px}
 .vctl button[aria-pressed=false]{opacity:.45}
-.va{opacity:0;animation:vin .55s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--dl,0s)}
-.vid.paused .va,.vid.paused .vtrack i,.vid.paused .vcells i,.vid.paused .vseg i.c::after{animation-play-state:paused}
-@keyframes vin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@keyframes vfill{to{transform:scaleX(1)}}
-@keyframes vgrow{to{transform:scaleX(1)}}
-@keyframes vpop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
-.vhd{margin:0 0 14px;font-size:13px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--mc,var(--blue));text-align:center}
-.vt{text-align:center;display:grid;gap:10px;justify-items:center;width:100%}
-.vk{margin:0;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mc,var(--blue))}
-.vh{margin:0;font-size:29px;font-weight:800;line-height:1.15;letter-spacing:-.01em}
+.cue{opacity:0;transform:translateY(10px);transition:opacity .45s ease,transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.cue.in{opacity:1;transform:none}
+.vhd{margin:0 0 12px;font-size:13px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--mc);text-align:center}
+.vt{text-align:center;display:grid;gap:8px;justify-items:center;width:100%}
+.vk{margin:0;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mc)}
+.vh{margin:0;font-size:27px;font-weight:800;line-height:1.15;letter-spacing:-.01em}
 .vsub{margin:0;color:var(--mute);font-size:16px}
-.vchips{display:grid;gap:10px;margin-top:12px;width:100%;max-width:320px}
-.vchip{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--soft);font-weight:700;text-align:left}
-.vchip span,.vli span{width:38px;height:38px;flex:none;border-radius:50%;background:var(--mc,var(--blue));color:#fff;display:grid;place-items:center}
-.vchip svg,.vli svg{width:20px;height:20px}
-.vok{width:76px;height:76px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center}.vok svg{width:38px;height:38px}
-.vsc{width:100%;max-width:440px;display:grid;gap:16px}
+.vchips{display:grid;gap:9px;margin-top:10px;width:100%;max-width:320px}
+.vchip{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:14px;background:var(--soft);font-weight:700;font-size:16px;text-align:left}
+.vchip span,.vli span{width:36px;height:36px;flex:none;border-radius:50%;background:var(--mc);color:#fff;display:grid;place-items:center}
+.vchip svg,.vli svg{width:19px;height:19px}
+.cue.now.vchip,.vli>.cue.now,.cue.now.vcard{box-shadow:0 0 0 2.5px var(--mc)}
+.vtag{margin-top:6px;padding:8px 14px;border-radius:999px;background:color-mix(in srgb,var(--mc) 12%,var(--card));color:var(--mc);font-weight:800;font-size:14px}
+.vsc{width:100%;max-width:440px;display:grid;gap:14px}
+.vdef{justify-self:center;padding:8px 14px;border-radius:12px;background:var(--soft);font-weight:700;font-size:15px;text-align:center}
 .vrow{display:grid;gap:6px}
 .vrl{display:flex;align-items:baseline;gap:10px}.vrl b{font-size:22px;font-weight:800}.vrl small{color:var(--mute);font-size:14px}
-.vtrack{height:28px;border-radius:9px;background:var(--soft);position:relative;overflow:hidden}
-.vtrack i{position:absolute;top:0;bottom:0;border-radius:9px;background:var(--mc,var(--blue));transform-origin:left;transform:scaleX(0);animation:vgrow 1s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--dl,0s)}
-.vrow+.vrow .vtrack i{background:color-mix(in srgb,var(--mc,var(--blue)) 60%,var(--card))}
-.vaxis{position:relative;height:46px;border-top:2px solid var(--line);margin:4px 0 0}
-.vaxis .m{position:absolute;top:6px;transform:translateX(-50%);font-size:11.5px;line-height:1.25;color:var(--mute);text-align:center;display:grid;white-space:nowrap}
+.vtrack{height:26px;border-radius:9px;background:var(--soft);position:relative;overflow:hidden}
+.vtrack i{position:absolute;top:0;bottom:0;border-radius:9px;background:var(--mc);transform-origin:left;transform:scaleX(0);transition:transform 1s cubic-bezier(.2,.8,.2,1) .15s}
+.vrow.in .vtrack i{transform:none}
+.vrow+.vrow .vtrack i{background:color-mix(in srgb,var(--mc) 60%,var(--card))}
+.vaxis{position:relative;height:46px;border-top:2px solid var(--line);margin-top:2px}
+.vaxis .z{position:absolute;left:0;top:6px;font-size:12px;color:var(--mute)}
+.vaxis .m{position:absolute;top:6px;translate:-50% 0;font-size:11.5px;line-height:1.25;color:var(--mute);text-align:center;display:grid;white-space:nowrap}
 .vaxis .m::before{content:"";position:absolute;left:50%;top:-12px;width:2px;height:8px;background:var(--mute)}
-.vaxis .m.r{transform:translateX(-100%);text-align:right}.vaxis .m.r::before{left:auto;right:0}
+.vaxis .m.r{translate:-100% 0;text-align:right}.vaxis .m.r::before{left:auto;right:0}
 .vaxis .m b{color:var(--ink);font-size:13px}
-.vvs-w{width:100%}
+.vvs-w{width:100%;display:grid;justify-items:center}
 .vvs{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
-.vcard{border-radius:18px;padding:18px 14px;background:color-mix(in srgb,var(--mc,var(--blue)) 9%,var(--card));border:1px solid color-mix(in srgb,var(--mc,var(--blue)) 25%,var(--line));display:grid;gap:10px;align-content:start;text-align:center}
+.vcard{border-radius:18px;padding:16px 12px;background:color-mix(in srgb,var(--mc) 9%,var(--card));border:1px solid color-mix(in srgb,var(--mc) 25%,var(--line));display:grid;gap:8px;align-content:start;text-align:center}
 .vcard.b{background:color-mix(in srgb,var(--amber) 9%,var(--card));border-color:color-mix(in srgb,var(--amber) 30%,var(--line))}
-.vcard h3{margin:0;font-size:20px;font-weight:800;color:var(--mc,var(--blue))}.vcard.b h3{color:var(--amber)}
-.vcard p{margin:0;font-weight:800;font-size:18px;line-height:1.25}
+.vcard h3{margin:0;font-size:19px;font-weight:800;color:var(--mc)}.vcard.b h3{color:var(--amber)}
+.vcard p{margin:0;font-weight:800;font-size:17px;line-height:1.25}
 .vcard small{color:var(--mute);font-size:14px;line-height:1.3}
+.vwarn{margin-top:14px;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:14px;background:color-mix(in srgb,var(--red) 9%,var(--card));color:var(--red);font-weight:800;font-size:15px;text-align:left}
+.vwarn.info{background:color-mix(in srgb,var(--mc) 10%,var(--card));color:var(--mc)}
+.vwarn svg{width:20px;height:20px;flex:none}
 .vbig{text-align:center;display:grid;justify-items:center}
-.vbig .n{font-size:120px;font-weight:900;line-height:1;color:var(--mc,var(--blue));letter-spacing:-.04em}
+.vbig .n{font-size:116px;font-weight:900;line-height:1;color:var(--mc);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .vbig .u{font-weight:700;font-size:19px;margin-top:4px}
-.vnote{margin:16px 0 0;display:inline-block;padding:9px 15px;border-radius:999px;background:var(--soft);font-weight:700;font-size:15px;text-align:center}
-.vhr{display:grid;justify-items:center;gap:12px;width:100%;max-width:360px;text-align:center}
-.vbigt{margin:0;font-size:22px;font-weight:800}
-.vcells{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;width:100%}
-.vcells i{aspect-ratio:1;border-radius:7px;background:var(--c);opacity:0;animation:vpop .35s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--dl,0s)}
-.vleg{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;font-size:14px;font-weight:600}
+.vnote{margin-top:16px;padding:9px 15px;border-radius:999px;background:var(--soft);font-weight:700;font-size:15px}
+.vhr{display:grid;justify-items:center;gap:10px;width:100%;max-width:320px;text-align:center}
+.vbigt{margin:0;font-size:21px;font-weight:800}.vbigt.sub{font-size:15px;color:var(--mute);font-weight:600}
+.vcells{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;width:100%;max-width:270px}
+.vcells i.cue{aspect-ratio:1;border-radius:6px;background:var(--soft);box-shadow:inset 0 0 0 1.5px var(--line);opacity:1;transform:none;transition:background .3s ease calc(var(--k)*28ms),box-shadow .3s ease calc(var(--k)*28ms)}
+.vcells i.cue.in{background:var(--c);box-shadow:none}
+.vleg{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;font-size:14px;font-weight:600}
 .vleg span{display:flex;align-items:center;gap:6px}.vleg i{width:12px;height:12px;border-radius:3px}
-.vhr .vnote{margin-top:2px}
-.vtl{width:100%;max-width:440px}
-.vline{display:flex;justify-content:space-between;position:relative;margin-top:10px}
+.vleg i.ring{border-radius:50%;box-shadow:inset 0 0 0 2px var(--purple)}
+.vhr .vwarn{margin-top:4px}
+.vtl{width:100%;max-width:440px;display:grid;justify-items:center}
+.vline{display:flex;justify-content:space-between;position:relative;margin-top:10px;width:100%}
 .vline::before{content:"";position:absolute;left:8%;right:8%;top:10px;height:3px;background:var(--line);border-radius:2px}
 .vline .p{position:relative;display:grid;justify-items:center;gap:6px;width:16%;text-align:center}
-.vline .dot{width:22px;height:22px;border-radius:50%;background:var(--mc,var(--blue));border:4px solid var(--card)}
+.vline .dot{width:22px;height:22px;border-radius:50%;background:var(--mc);border:4px solid var(--card)}
 .vline b{font-size:18px;font-weight:800}.vline small{color:var(--mute);font-size:12px;line-height:1.2}
-.vli{display:grid;gap:10px;width:100%;max-width:360px}
-.vli>div{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--soft);font-weight:700;font-size:16px}
+.vli{display:grid;gap:9px;width:100%;max-width:340px}
+.vli>div{display:flex;gap:12px;align-items:center;padding:11px 14px;border-radius:14px;background:var(--soft);font-weight:700;font-size:15.5px;line-height:1.3}
 .vli span{background:var(--green)}
-.node.cur{margin-top:34px}
-.vid.still .va,.vid.still .vcells i{animation:none;opacity:1}
-.vid.still .vtrack i{animation:none;transform:none}
+.vli>div.vbtns{background:none;padding:6px 0 0;display:grid;gap:8px}
+.vbtns .btn{width:100%;justify-content:center}
 </style>
 </head>
 <body>
@@ -3262,9 +3271,13 @@ carr:{w:"When goods go missing, the contract decides who pays and how much. Your
 });
 
 // sentence start times (s) for the pre-rendered Kokoro narration in audio/<topic>/<scene>.mp3
-const VAUD={"lic":[[0.0,2.58,5.42,7.77,9.74],[0.0,3.86,7.94,11.76],[0.0,4.95],[0.0,3.16],[0.0,4.87,8.92],[0.0,2.05,5.1,8.63],[0.0,2.37,9.84],[0.0,3.89,9.33],[0.0,5.74,9.05],[0.0,1.73]]};
+const VAUD={"lic":[[0.0,2.58,5.42,7.77,9.74],[0.0,3.86,7.94,11.76],[0.0,4.95],[0.0,3.16],[0.0,4.87,8.92],[0.0,2.05,5.1,8.63],[0.0,3.65,8.13,12.25],[0.0,4.53,8.86,11.36],[0.0,3.14,7.05,9.57,12.36],[0.0,1.41,8.07,12.13,18.57]]};
 
-// ---------- explainer videos: animated scenes + free on-device voice ----------
+// ---------- explainer videos ----------
+// Each scene: h (heading), t (template), b (narration, one sentence per beat).
+// Every visual element carries the beat index (s) at which it appears, so the picture
+// never runs ahead of the voice. Voice: pre-rendered Kokoro MP3s (VAUD timings), else
+// the phone's own speech, else timed captions.
 Object.assign(P,{
  pause:"M8 5v14M16 5v14",
  vol:"M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12",
@@ -3280,47 +3293,57 @@ Object.assign(P,{
 
 const VID={
 lic:{s:[
- {v:{t:"title",h:"Driver licensing and CPC",sub:"Three things every lorry driver needs",chips:[["idc","The right licence category"],["doc","A valid Driver CPC"],["heart","An in-date medical"]]},
-  n:"Every lorry driver needs three things. The right licence category for the vehicle. A valid Driver CPC. And an in-date medical. Checking all three is one of your basic jobs as a transport manager."},
- {v:{t:"scale",h:"Licence categories",max:44,bands:[[3.5,7.5,"C1","3.5 to 7.5 tonnes"],[3.5,44,"C","Anything over 3.5 tonnes"]],marks:[[7.5,"7.5 t","box van"],[18,"18 t","rigid"],[26,"26 t","rigid"],[44,"44 t","artic"]]},
-  n:"Lorry licences are based on maximum authorised mass. That's the plated weight: the most the vehicle can weigh when fully loaded. C1 covers 3.5 to 7.5 tonnes. Category C covers anything over 3.5 tonnes."},
- {v:{t:"vs",h:"Towing a trailer",a:["C or C1","Trailer up to 750 kg","Rigid lorries"],b:["C+E","Trailer over 750 kg","Artics and drawbars"]},
-  n:"With C or C1, any trailer must be 750 kilograms or less. To drive an artic, or a rigid towing a drawbar trailer, the driver needs C plus E."},
- {v:{t:"big",h:"Minimum age",n:"21",u:"for category C",note:"18 with Driver CPC, or training for it"},
-  n:"The minimum age for category C is 21. A driver can start at 18 if they hold the Driver CPC, or are training for it."},
- {v:{t:"hours",h:"Driver CPC",big:"35 hours every 5 years",segs:[[35,"Periodic training","var(--mc)"]],note:"No valid Driver CPC: fine up to £1,000"},
-  n:"Driver CPC is the professional qualification on top of the licence. Drivers must do 35 hours of training every 5 years. Driving professionally without it can mean a fine of up to £1,000."},
- {v:{t:"vs",h:"Two types of course",a:["International","At least 7 hours","Card valid in UK and EU"],b:["National","At least 3½ hours","Makes the card UK only"]},
-  n:"There are two types of course. International courses last at least 7 hours. National courses can be as short as three and a half hours. But include even one National course, and the card is valid in the UK only."},
- {v:{t:"hours",h:"Other training can count",big:"Up to 14 hours from other courses",segs:[[14,"ADR course: up to 14 h","var(--amber)"],[21,"Driver CPC courses","var(--mc)"]],note:"TM CPC study: up to 7 h · 14 h max from all of these"},
-  n:"Some other training counts too. Up to 14 hours of an ADR dangerous goods course, and up to 7 hours of Transport Manager CPC study. But no more than 14 hours in total can come from these other courses."},
- {v:{t:"timeline",h:"D4 medicals",pts:[["Start","first licence"],["45",""],["50",""],["55",""],["60",""],["65","then yearly"]]},
-  n:"Lorry drivers need a D4 medical when they first apply. Then again at 45, every 5 years until 65, and every year after that. If the medical is late, the lorry entitlement lapses."},
- {v:{t:"list",h:"Your job as TM",items:["Category matches the vehicle","Licence checked about every 3 months","Driver CPC expiry tracked","D4 medical dates tracked"]},
-  n:"So, as transport manager: check each driver's category matches the vehicle they actually drive. Check licences regularly, about every three months. And track every Driver CPC and medical expiry date."},
- {v:{t:"end",h:"That's the overview",sub:"Now work through the lesson and quick checks"},
-  n:"That's the overview. Now work through the lesson and the quick checks to lock it in."}
+ {t:"title",h:"Driver licensing and CPC",sub:"What every lorry driver needs",
+  chips:[["idc","The right licence category",1],["doc","A valid Driver CPC",2],["heart","An in-date medical",3]],foot:["Checking all three is a core TM duty",4],
+  b:["Every lorry driver needs three things.","The right licence category for the vehicle.","A valid Driver CPC.","And an in-date medical.","Checking all three is one of your basic jobs as a transport manager."]},
+ {t:"scale",h:"Licence categories",max:32,def:["MAM = the plated weight, fully loaded",1],
+  bands:[[3.5,7.5,"C1","3.5 to 7.5 tonnes",2],[3.5,32,"C","Any rigid over 3.5 tonnes",3]],
+  marks:[[7.5,"7.5 t","box van",2],[18,"18 t","rigid",3],[26,"26 t","rigid",3],[32,"32 t","rigid",3]],
+  b:["Lorry licences are based on maximum authorised mass.","That's the plated weight: the most the vehicle can weigh when fully loaded.","C1 covers 3.5 to 7.5 tonnes.","Category C covers any rigid lorry over 3.5 tonnes."]},
+ {t:"vs",h:"Towing a trailer",a:["C or C1","Trailer up to 750 kg","Rigid lorries",0],c:["C+E","Trailer over 750 kg","Artics and drawbars",1],
+  b:["With C or C1, any trailer must be 750 kilograms or less.","To drive an artic, or a rigid towing a drawbar trailer, the driver needs C plus E."]},
+ {t:"big",h:"Minimum age",n:"21",u:"for category C",note:["18 with Driver CPC, or training for it",1],
+  b:["The minimum age for category C is 21.","A driver can start at 18 if they hold the Driver CPC, or are training for it."]},
+ {t:"hours",h:"Driver CPC",top:[["Certificate of Professional Competence",0,"sub"],["35 hours every 5 years",1]],
+  segs:[[35,"Periodic training","var(--mc)",1]],warn:["No valid Driver CPC: fine up to £1,000",2],
+  b:["Driver CPC is the professional qualification on top of the licence.","Drivers must do 35 hours of training every 5 years.","Driving professionally without it can mean a fine of up to £1,000."]},
+ {t:"vs",h:"Two types of course",a:["International","At least 7 hours","Card valid in UK and EU",1],c:["National","At least 3½ hours","Card valid in UK only",2,3],warn:["Just one National course = a UK-only card",3],
+  b:["There are two types of course.","International courses last at least 7 hours.","National courses can be as short as three and a half hours.","But include even one National course, and the card is valid in the UK only."]},
+ {t:"hours",h:"Other training can count",top:[["Out of the 35 hours…",0,"sub"]],
+  segs:[[14,"ADR course: up to 14 h","var(--amber)",1],[21,"Driver CPC courses","var(--mc)",3]],chips:[["TM CPC study: up to 7 h",2]],warn:["14 h max from all other courses put together",3,"info"],
+  b:["Some other training can count towards the 35 hours.","A dangerous goods course, called ADR, can count for up to 14 hours.","Transport Manager CPC study can count for up to 7.","But no more than 14 hours in total can come from these other courses."]},
+ {t:"timeline",h:"D4 medicals",pts:[["Start","first licence",0],["45","",1],["50","",1],["55","",1],["60","",1],["65","then yearly",1,2]],warn:["Late D4 = lorry entitlement lapses",3],
+  b:["Lorry drivers need a D4 medical when they first apply for the licence.","Then again at 45, and every 5 years until 65.","From 65, it's every year.","If the medical is late, the lorry entitlement lapses."]},
+ {t:"list",h:"Your checks as TM",items:[["Category matches the vehicle",1],["Licence checked about every 3 months",2],["Driver CPC expiry date",3],["D4 medical due date",4]],
+  b:["So, as transport manager, you check four things.","The driver's category matches the vehicle they actually drive.","Their licence, about every three months.","Their Driver CPC expiry date.","And their medical due date."]},
+ {t:"end",h:"In brief",items:[["C1 3.5–7.5 t · C over 3.5 t · +E for big trailers",1],["Driver CPC: 35 h every 5 years",2],["D4: first licence, 45, every 5 years, yearly from 65",3]],btn:4,
+  b:["Quick recap.","C1 is 3.5 to 7.5 tonnes, C is over 3.5, and big trailers need the E.","Driver CPC is 35 hours every 5 years.","D4 medicals are at the first licence, at 45, every 5 years, then yearly from 65.","Now try the lesson to lock it in."]}
 ]}
 };
 
 const vWords=t=>t.split(/\s+/).length;
-const vDur=s=>vWords(s.n)/2.5+0.6;
-function vidMins(k){const t=VID[k].s.reduce((a,s)=>a+vDur(s)+0.7,0)/60;return t<1.25?"1":t<1.75?"1½":t<2.25?"2":t<2.75?"2½":String(Math.round(t))}
+const vDur=s=>vWords(s.b.join(" "))/2.5+0.3*s.b.length;
+function vidMins(k){const t=VID[k].s.reduce((a,s)=>a+vDur(s)+0.6,0)/60;return t<1.25?"1":t<1.75?"1½":t<2.25?"2":t<2.75?"2½":t<3.25?"3":String(Math.round(t))}
 
-function vScene(v,d){
- const D=(j,n,f=0.7)=>`--dl:${(0.2+j*(d*f)/Math.max(1,n)).toFixed(2)}s`;
- const hd=`<p class="vhd va" style="--dl:0s">${esc(v.h)}</p>`;
+const vc=(s,cls,inner,tag="div",ex="")=>`<${tag} class="cue ${cls}" data-s="${s}"${ex}>${inner}</${tag}>`;
+function vScene(v){
+ const hd=vc(0,"vhd",esc(v.h),"p"),warn=w=>w?vc(w[1],"vwarn"+(w[2]==="info"?" info":""),`${ic(w[2]==="info"?"info":"alert")}<span>${esc(w[0])}</span>`):"";
  switch(v.t){
- case"title":return `<div class="vt"><p class="vk va" style="--dl:.1s">Explainer</p><h2 class="vh va" style="--dl:.25s">${esc(v.h)}</h2><p class="vsub va" style="--dl:.45s">${esc(v.sub)}</p><div class="vchips">${v.chips.map((c,j)=>`<div class="vchip va" style="${D(j+1,v.chips.length+1)}"><span>${ic(c[0])}</span>${esc(c[1])}</div>`).join("")}</div></div>`;
- case"scale":return `<div class="vsc">${hd}${v.bands.map((b,j)=>`<div class="vrow va" style="${D(j+1,v.bands.length+1)}"><div class="vrl"><b>${esc(b[2])}</b><small>${esc(b[3])}</small></div><div class="vtrack"><i style="left:${b[0]/v.max*100}%;width:${(b[1]-b[0])/v.max*100}%;${D(j+1,v.bands.length+1)}"></i></div></div>`).join("")}
-  <div class="vaxis va" style="--dl:.4s">${v.marks.map((m,j)=>`<span class="m${m[0]>=v.max?" r":""}" style="left:${m[0]/v.max*100}%"><b>${esc(m[1])}</b>${esc(m[2])}</span>`).join("")}</div></div>`;
- case"vs":return `<div class="vvs-w">${hd}<div class="vvs">${[v.a,v.b].map((c,j)=>`<div class="vcard${j?" b":""} va" style="${D(j+0.5,2,0.6)}"><h3>${esc(c[0])}</h3><p>${esc(c[1])}</p><small>${esc(c[2])}</small></div>`).join("")}</div></div>`;
- case"big":return `<div class="vbig">${hd}<div class="n va" style="--dl:.3s">${esc(v.n)}</div><div class="u va" style="--dl:.5s">${esc(v.u)}</div><div class="vnote va" style="${D(1,1,0.55)}">${esc(v.note)}</div></div>`;
- case"hours":{let cells=[],c=0;v.segs.forEach(s=>{for(let i=0;i<s[0];i++)cells.push(`<i style="--c:${s[2]};--dl:${(0.5+c++*0.045).toFixed(2)}s"></i>`)});
-  return `<div class="vhr">${hd}<p class="vbigt va" style="--dl:.2s">${esc(v.big)}</p><div class="vcells">${cells.join("")}</div><div class="vleg">${v.segs.map((s,j)=>`<span class="va" style="--dl:${(0.6+j*0.5).toFixed(2)}s"><i style="background:${s[2]}"></i>${esc(s[1])}</span>`).join("")}</div><p class="vnote va" style="${D(1,1,0.6)}">${esc(v.note)}</p></div>`}
- case"timeline":return `<div class="vtl">${hd}<div class="vline">${v.pts.map((p,j)=>`<div class="p va" style="${D(j,v.pts.length)}"><span class="dot"></span><b>${esc(p[0])}</b><small>${esc(p[1])}</small></div>`).join("")}</div></div>`;
- case"list":return `<div class="vli">${hd}${v.items.map((t,j)=>`<div class="va" style="${D(j+0.5,v.items.length)}"><span>${ic("check")}</span>${esc(t)}</div>`).join("")}</div>`;
- case"end":return `<div class="vt"><span class="vok va" style="--dl:.1s">${ic("check")}</span><h2 class="vh va" style="--dl:.3s">${esc(v.h)}</h2><p class="vsub va" style="--dl:.5s">${esc(v.sub)}</p></div>`;
+ case"title":return `<div class="vt">${vc(0,"vk","Explainer","p")}${vc(0,"vh",esc(v.h),"h2")}${vc(0,"vsub",esc(v.sub),"p")}
+  <div class="vchips">${v.chips.map(c=>vc(c[2],"vchip",`<span>${ic(c[0])}</span>${esc(c[1])}`)).join("")}</div>${v.foot?vc(v.foot[1],"vtag",esc(v.foot[0])):""}</div>`;
+ case"scale":return `<div class="vsc">${hd}${v.def?vc(v.def[1],"vdef",esc(v.def[0])):""}
+  ${v.bands.map(b=>vc(b[4],"vrow",`<div class="vrl"><b>${esc(b[2])}</b><small>${esc(b[3])}</small></div><div class="vtrack"><i style="left:${b[0]/v.max*100}%;width:${(b[1]-b[0])/v.max*100}%"></i></div>`)).join("")}
+  <div class="vaxis"><span class="z">0</span>${v.marks.map(m=>vc(m[3],"m"+(m[0]>=v.max?" r":""),`<b>${esc(m[1])}</b>${esc(m[2])}`,"span",` style="left:${m[0]/v.max*100}%"`)).join("")}</div></div>`;
+ case"vs":{const card=(c,b)=>vc(c[3],"vcard"+(b?" b":""),`<h3>${esc(c[0])}</h3><p>${esc(c[1])}</p>${vc(c[4]??c[3],"vfoot",esc(c[2]),"small")}`);
+  return `<div class="vvs-w">${hd}<div class="vvs">${card(v.a)}${card(v.c,1)}</div>${warn(v.warn)}</div>`}
+ case"big":return `<div class="vbig">${hd}${vc(0,"n",esc(v.n),"div",` data-count="${esc(v.n)}"`)}${vc(0,"u",esc(v.u))}${v.note?vc(v.note[1],"vnote",esc(v.note[0])):""}</div>`;
+ case"hours":{let c=[];v.segs.forEach(s=>{for(let k=0;k<s[0];k++)c.push(`<i class="cue" data-s="${s[3]}" style="--c:${s[2]};--k:${k}"></i>`)});
+  return `<div class="vhr">${hd}${v.top.map(t=>vc(t[1],"vbigt"+(t[2]?" "+t[2]:""),esc(t[0]),"p")).join("")}<div class="vcells">${c.join("")}</div>
+  <div class="vleg">${v.segs.map(s=>vc(s[3],"",`<i style="background:${s[2]}"></i>${esc(s[1])}`,"span")).join("")}${(v.chips||[]).map(x=>vc(x[1],"",`<i class="ring"></i>${esc(x[0])}`,"span")).join("")}</div>${warn(v.warn)}</div>`}
+ case"timeline":return `<div class="vtl">${hd}<div class="vline">${v.pts.map(p=>vc(p[2],"p",`<span class="dot"></span><b>${esc(p[0])}</b>${p[1]?vc(p[3]??p[2],"",esc(p[1]),"small"):"<small>&nbsp;</small>"}`)).join("")}</div>${warn(v.warn)}</div>`;
+ case"list":return `<div class="vli">${hd}${v.items.map(t=>vc(t[1],"",`<span>${ic("check")}</span>${esc(t[0])}`)).join("")}</div>`;
+ case"end":return `<div class="vli vend">${hd}${v.items.map(t=>vc(t[1],"",`<span>${ic("check")}</span>${esc(t[0])}`)).join("")}
+  ${vc(v.btn,"vbtns",`<button class="btn" data-vact="lesson">${ic("play")}Start the lesson</button><button class="btn ghost" data-vact="again">${ic("again")}Watch again</button>`)}</div>`;
  }
  return "";
 }
@@ -3330,58 +3353,87 @@ const vCanSpeak=()=>"speechSynthesis" in window&&typeof SpeechSynthesisUtterance
 function vPickVoice(){if(!vCanSpeak())return null;const vs=speechSynthesis.getVoices();if(!vs.length)return null;
  const sc=v=>(/en[-_]GB/i.test(v.lang)?10:/^en/i.test(v.lang)?2:0)+(/premium/i.test(v.name)?4:/enhanced|neural|natural/i.test(v.name)?3:0)+(/daniel|arthur|serena|kate|martha|oliver|google uk english/i.test(v.name)?1:0);
  return vs.slice().sort((a,b)=>sc(b)-sc(a))[0]}
-if(vCanSpeak()){try{speechSynthesis.getVoices();speechSynthesis.addEventListener("voiceschanged",()=>{VS.voice=vPickVoice()})}catch(e){}}
+if(vCanSpeak()){try{speechSynthesis.getVoices();speechSynthesis.addEventListener("voiceschanged",()=>{VS.vo=vPickVoice()})}catch(e){}}
 
 function vOpen(k){
  if(!VID[k])return;vStop();
  let voice=true;try{voice=localStorage.getItem("tt_vvoice")!=="0"}catch(e){}
- const hasAud=typeof VAUD!=="undefined"&&!!VAUD[k];
- Object.assign(VS,{on:true,k,i:0,playing:true,voice:voice&&(hasAud||vCanSpeak()),cc:true,tok:0,aud:hasAud});
- if(hasAud){VS.au=VS.au||new Audio();VS.au.preload="auto";try{VS.au.play().catch(()=>{})}catch(e){}}
- VS.voice&&(VS.vo=VS.voice&&vPickVoice());
- const el=document.createElement("div");const mi=PATH.findIndex(p=>p.k.includes(k));el.className="vid m"+(mi+1);el.id="vid";el.setAttribute("role","dialog");el.setAttribute("aria-label","Explainer: "+T[k]);
- el.innerHTML=`<div class="vtop"><button class="xbtn" id="vx" aria-label="Close explainer">${ic("x")}</button><div class="vseg">${VID[k].s.map(()=>"<i></i>").join("")}</div></div>
- <div class="vstage" id="vstage"></div><div class="vcap" id="vcap" aria-live="polite"></div>
- <div class="vctl"><button id="vvo" aria-label="Voice" aria-pressed="${VS.voice}"${hasAud||vCanSpeak()?"":" hidden"}>${ic(VS.voice?"vol":"mute")}</button><button id="vprev" aria-label="Previous scene">${ic("prev")}</button><button class="vplay" id="vpp" aria-label="Pause">${ic("pause")}</button><button id="vnext" aria-label="Next scene">${ic("next")}</button><button id="vcc" aria-label="Captions" aria-pressed="true">${ic("cc")}</button></div>`;
+ const aud=typeof VAUD!=="undefined"&&!!VAUD[k];
+ Object.assign(VS,{on:true,k,i:0,playing:true,voice:voice&&(aud||vCanSpeak()),cc:true,aud,noaud:false,done:false,cur:-1});
+ if(aud&&!VS.au){VS.au=new Audio();VS.au.preload="auto"}
+ if(!VS.vo)VS.vo=vPickVoice();
+ const mi=PATH.findIndex(p=>p.k.includes(k)),el=document.createElement("div");
+ el.className="vid m"+(mi+1);el.id="vid";el.setAttribute("role","dialog");el.setAttribute("aria-label","Explainer: "+T[k]);
+ el.innerHTML=`<div class="vtop"><button class="xbtn" id="vx" aria-label="Close explainer">${ic("x")}</button><div class="vseg">${VID[k].s.map((s,j)=>`<button data-j="${j}" aria-label="Scene ${j+1}: ${esc(s.h)}"><i></i></button>`).join("")}</div></div>
+ <div class="vstage" id="vstage"></div><p class="vcap" id="vcap" aria-live="polite"></p>
+ <div class="vctl"><button id="vvo" aria-label="Voice" aria-pressed="${VS.voice}"${aud||vCanSpeak()?"":" hidden"}>${ic(VS.voice?"vol":"mute")}</button><button id="vprev" aria-label="Previous scene">${ic("prev")}</button><button class="vplay" id="vpp" aria-label="Pause">${ic("pause")}</button><button id="vnext" aria-label="Next scene">${ic("next")}</button><button id="vcc" aria-label="Captions" aria-pressed="true">${ic("cc")}</button></div>`;
  document.body.appendChild(el);document.body.classList.add("vopen");
  el.querySelector("#vx").onclick=vClose;
- el.querySelector("#vprev").onclick=()=>vGo(VS.i-1);
+ el.querySelector("#vprev").onclick=()=>{VS.playing=VS.playing||VS.done;vGo(VS.cur>0&&VS.playing?VS.i:VS.i-1)};
  el.querySelector("#vnext").onclick=()=>vGo(VS.i+1);
- el.querySelector("#vpp").onclick=()=>{if(VS.playing)vPause();else{VS.playing=true;vGo(VS.done?0:VS.i)}};
- el.querySelector("#vvo").onclick=e=>{VS.voice=!VS.voice;try{localStorage.setItem("tt_vvoice",VS.voice?"1":"0")}catch(x){}const b=e.currentTarget;b.setAttribute("aria-pressed",VS.voice);b.innerHTML=ic(VS.voice?"vol":"mute");if(VS.voice&&!VS.vo)VS.vo=vPickVoice();if(VS.playing)vGo(VS.i)};
+ el.querySelector("#vpp").onclick=vToggle;
+ el.querySelector("#vstage").onclick=e=>{if(!e.target.closest("button"))vToggle()};
+ el.querySelector(".vseg").onclick=e=>{const b=e.target.closest("button");if(b)vGo(+b.dataset.j)};
+ el.querySelector("#vvo").onclick=e=>{VS.voice=!VS.voice;try{localStorage.setItem("tt_vvoice",VS.voice?"1":"0")}catch(x){}const b=e.currentTarget;b.setAttribute("aria-pressed",VS.voice);b.innerHTML=ic(VS.voice?"vol":"mute");if(VS.playing)vGo(VS.i)};
  el.querySelector("#vcc").onclick=e=>{VS.cc=!VS.cc;e.currentTarget.setAttribute("aria-pressed",VS.cc);$("#vcap").classList.toggle("off",!VS.cc)};
+ el.addEventListener("click",e=>{const a=e.target.closest("[data-vact]");if(!a)return;if(a.dataset.vact==="lesson"){vClose();location.hash="lesson/"+k}else{VS.playing=true;vGo(0)}});
+ VS.onrs=()=>vFit();addEventListener("resize",VS.onrs);
  vGo(0);
 }
-function vStop(){VS.tok=(VS.tok||0)+1;if(VS.au){try{VS.au.pause();VS.au.onended=VS.au.ontimeupdate=VS.au.onerror=null}catch(e){}}clearTimeout(VS.t1);clearTimeout(VS.t2);(VS.tt||[]).forEach(clearTimeout);VS.tt=[];if(vCanSpeak())try{speechSynthesis.cancel()}catch(e){}}
-function vClose(){vStop();VS.on=false;const el=$("#vid");if(el)el.remove();document.body.classList.remove("vopen")}
-function vPause(){vStop();VS.playing=false;const el=$("#vid");if(!el)return;el.classList.add("paused");const b=$("#vpp");b.innerHTML=ic("play");b.setAttribute("aria-label","Play")}
+function vStop(){VS.tok=(VS.tok||0)+1;cancelAnimationFrame(VS.raf);clearTimeout(VS.t1);clearTimeout(VS.t2);(VS.tt||[]).forEach(clearTimeout);VS.tt=[];
+ if(VS.au){try{VS.au.pause();VS.au.onended=VS.au.onerror=VS.au.onloadedmetadata=null}catch(e){}}
+ if(vCanSpeak())try{speechSynthesis.cancel()}catch(e){}}
+function vClose(){vStop();VS.on=false;const el=$("#vid");if(el)el.remove();document.body.classList.remove("vopen");if(VS.onrs)removeEventListener("resize",VS.onrs)}
+function vBtn(){const b=$("#vpp");if(!b)return;const n=VS.playing?"pause":VS.done?"again":"play";b.innerHTML=ic(n);b.setAttribute("aria-label",VS.playing?"Pause":VS.done?"Watch again":"Play");$("#vid").classList.toggle("paused",!VS.playing)}
+function vToggle(){
+ if(VS.playing){ // pause where we are
+  VS.playing=false;cancelAnimationFrame(VS.raf);clearTimeout(VS.t1);clearTimeout(VS.t2);(VS.tt||[]).forEach(clearTimeout);
+  if(VS.mode==="aud"){try{VS.au.pause()}catch(e){}}else{vStop();vCue(99)}
+  vBtn();return}
+ VS.playing=true;
+ if(VS.done){vGo(0);return}
+ if(VS.mode==="aud"&&VS.au&&VS.au.currentTime>0&&!VS.au.ended){VS.tok++;const tok=VS.tok;vAudGo(tok);vBtn();return}
+ vGo(VS.i);
+}
+function vFit(){const st=$("#vstage"),inn=st&&st.firstElementChild;if(!inn)return;inn.style.zoom="";
+ const cs=getComputedStyle(st),ah=st.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom),aw=st.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+ const s=Math.min(1,ah/inn.scrollHeight,aw/inn.scrollWidth);if(s<1)inn.style.zoom=(Math.floor(s*1000)/1000).toString()}
+function vCount(e){const n=parseInt(e.dataset.count,10);if(!n)return;const t0=performance.now(),run=t=>{const p=Math.min(1,(t-t0)/700);e.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(run)};requestAnimationFrame(run)}
+function vCue(j){
+ const st=$("#vstage"),s=VID[VS.k].s[VS.i];if(!st)return;VS.cur=j;
+ st.querySelectorAll(".cue").forEach(e=>{const n=+e.dataset.s,was=e.classList.contains("in");e.classList.toggle("in",n<=j);e.classList.toggle("now",n===j&&j<99&&n>0);if(!was&&n<=j&&e.dataset.count&&j<99)vCount(e)});
+ const cap=$("#vcap");if(cap){cap.classList.toggle("all",j>=99);cap.textContent=j>=99?(VS.done?"Finished. Tap a scene to jump back to it.":"Paused. Press play to hear this scene."):(s.b[j]||"")}
+}
 function vGo(i){
- const V=VID[VS.k];if(!V||i<0)return;if(i>=V.s.length){vEnd();return}
- vStop();VS.i=i;VS.done=false;const s=V.s[i],d=vDur(s),el=$("#vid");if(!el)return;
- el.classList.toggle("paused",!VS.playing);el.classList.toggle("still",!VS.playing);
- const b=$("#vpp");b.innerHTML=ic(VS.playing?"pause":"play");b.setAttribute("aria-label",VS.playing?"Pause":"Play");
- el.querySelectorAll(".vseg i").forEach((x,j)=>{x.className=j<i?"d":j===i?"c":"";x.style.setProperty("--dur",d.toFixed(1)+"s")});
- const st=$("#vstage");st.innerHTML=`<div class="vsc-in">${vScene(s.v,d)}</div>`;
- const sents=s.n.replace(/([.!?])\s+/g,"$1\u0001").split("\u0001").map(x=>x.trim()).filter(Boolean);
- $("#vcap").innerHTML=sents.map((x,j)=>`<span data-j="${j}">${esc(x)}</span>`).join(" ");
- if(!VS.playing)return;
- const tok=VS.tok,hl=j=>{if(tok!==VS.tok)return;$("#vcap").querySelectorAll("span").forEach(x=>x.classList.toggle("on",+x.dataset.j===j))},
-  nx=()=>{if(tok!==VS.tok)return;VS.t2=setTimeout(()=>{if(tok===VS.tok)vGo(VS.i+1)},700)};
- if(VS.voice&&VS.aud&&VS.au&&!VS.noaud){
-  const au=VS.au,st=VAUD[VS.k][i]||[0];au.src=`audio/${VS.k}/${i}.mp3`;
-  au.ontimeupdate=()=>{if(tok!==VS.tok)return;let j=0;st.forEach((t,n)=>{if(au.currentTime+0.05>=t)j=n});hl(j)};
-  au.onended=nx;au.onerror=()=>{if(tok!==VS.tok)return;VS.noaud=true;vGo(VS.i)};
-  au.onloadedmetadata=()=>{if(tok===VS.tok&&au.duration)el.querySelectorAll(".vseg i.c").forEach(x=>x.style.setProperty("--dur",au.duration.toFixed(1)+"s"))};
-  hl(0);const p=au.play();if(p&&p.catch)p.catch(()=>{if(tok===VS.tok)vPause()});VS.t1=setTimeout(nx,(d*2.5+8)*1000);
+ const V=VID[VS.k];if(!V)return;if(i<0)i=0;if(i>=V.s.length){vEnd();return}
+ vStop();VS.i=i;VS.done=false;VS.cur=-1;const s=V.s[i],d=vDur(s),el=$("#vid");if(!el)return;
+ el.querySelectorAll(".vseg button").forEach((x,j)=>{x.className=j<i?"d":j===i?"c":"";x.style.setProperty("--dur",d.toFixed(1)+"s")});
+ const st=$("#vstage");st.innerHTML=`<div class="vsc-in">${vScene(s)}</div>`;vFit();vBtn();
+ if(!VS.playing){VS.mode="";vCue(99);return}
+ vCue(0);const tok=VS.tok;
+ if(VS.voice&&VS.aud&&!VS.noaud){
+  VS.mode="aud";const au=VS.au;au.src=`audio/${VS.k}/${i}.mp3`;
+  au.onloadedmetadata=()=>{if(tok===VS.tok&&au.duration)el.querySelectorAll(".vseg button.c").forEach(x=>x.style.setProperty("--dur",au.duration.toFixed(1)+"s"))};
+  au.onerror=()=>{if(tok!==VS.tok)return;VS.noaud=true;vGo(VS.i)};
+  vAudGo(tok);
  }else if(VS.voice&&vCanSpeak()){
-  sents.forEach((x,j)=>{const u=new SpeechSynthesisUtterance(x);u.lang="en-GB";if(VS.vo)u.voice=VS.vo;u.rate=1;u.onstart=()=>hl(j);if(j===sents.length-1)u.onend=nx;speechSynthesis.speak(u)});
-  hl(0);VS.t1=setTimeout(nx,(d*1.8+3)*1000);
+  VS.mode="tts";
+  s.b.forEach((x,j)=>{const u=new SpeechSynthesisUtterance(x.replace(/\bTM\b/g,"transport manager"));u.lang="en-GB";if(VS.vo)u.voice=VS.vo;u.onstart=()=>{if(tok===VS.tok)vCue(j)};if(j===s.b.length-1)u.onend=()=>vNext(tok);speechSynthesis.speak(u)});
+  VS.t1=setTimeout(()=>vNext(tok),(d*2+4)*1000);
  }else{
-  let t=0;const tot=vWords(s.n);sents.forEach((x,j)=>{VS.tt.push(setTimeout(()=>hl(j),t*1000));t+=vWords(x)/tot*d});
-  VS.t1=setTimeout(nx,d*1000+300);
+  VS.mode="txt";let t=0;const tot=vWords(s.b.join(" "));
+  s.b.forEach((x,j)=>{VS.tt.push(setTimeout(()=>{if(tok===VS.tok)vCue(j)},t*1000));t+=vWords(x)/tot*(d-0.3*s.b.length)+0.3});
+  VS.t1=setTimeout(()=>vNext(tok),d*1000+400);
  }
 }
-function vEnd(){vStop();VS.playing=false;VS.done=true;const el=$("#vid");if(!el)return;el.classList.add("paused","still");el.querySelectorAll(".vseg i").forEach(x=>x.className="d");const b=$("#vpp");b.innerHTML=ic("again");b.setAttribute("aria-label","Watch again")}
+function vAudGo(tok){
+ const au=VS.au,st=VAUD[VS.k][VS.i]||[0];
+ au.onended=()=>vNext(tok);
+ const p=au.play();if(p&&p.catch)p.catch(()=>{if(tok===VS.tok){VS.playing=false;vBtn()}});
+ const loop=()=>{if(tok!==VS.tok||!VS.playing)return;let j=0;st.forEach((t,n)=>{if(au.currentTime+0.06>=t)j=n});if(j!==VS.cur)vCue(j);VS.raf=requestAnimationFrame(loop)};loop();
+}
+function vNext(tok){if(tok!==VS.tok)return;vCue(99);VS.t2=setTimeout(()=>{if(tok===VS.tok)vGo(VS.i+1)},800)}
+function vEnd(){vStop();VS.playing=false;VS.done=true;const el=$("#vid");if(!el)return;el.querySelectorAll(".vseg button").forEach(x=>x.className="d");vCue(99);vBtn()}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-vid]");if(b){e.preventDefault();vOpen(b.dataset.vid)}});
 addEventListener("hashchange",()=>{if(VS.on)vClose()});
 

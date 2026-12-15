@@ -4,7 +4,7 @@
 - Edit the source in `src/`, then run `python3 src/build.py`. It rebuilds `index.html` (a single file). Never edit `index.html` by hand.
 - Deploy = commit + push to `main` (GitHub C3PikeO/transport-trainer). GitHub Pages serves it. No accounts, no Supabase, no paid hosting.
 - Lessons: `src/lessons.js` + `src/lessons2.js` (`LES`). Paragraphs support `**bold**`. Lesson summaries: `src/summary.js` (`SUM`); unit summary sheets: `learnSheet()`.
-- Explainer videos: `src/video.js` (`VID`). Each scene has a visual spec `v` and narration `n`.
+- Explainer videos: `src/video.js` (`VID`). Each scene: `t` template, `h` heading, `b` narration (one sentence per beat); every visual element carries the beat index it appears on, so visuals never run ahead of the voice. The stage auto-zooms to fit small screens.
   Voice: pre-rendered Kokoro TTS (voice bm_daniel, British) in `audio/<topic>/<scene>.mp3`; sentence timings in `src/vaudio.js` (`VAUD`, generated). Falls back to phone speech if no audio.
   To (re)voice: `pip install kokoro-onnx soundfile`; download kokoro-v1.0.onnx + voices-v1.0.bin (github thewh1teagle/kokoro-onnx releases, model-files-v1.0) into tools/tts/ (don't commit them);
   `node tools/tts/exp.js` (writes narr.json), then `python3 tools/tts/gen.py <topic...>` from tools/tts, then `python3 src/build.py`.
