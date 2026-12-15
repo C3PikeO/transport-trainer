@@ -5,7 +5,7 @@
 - Deploy = commit + push to `main` (GitHub C3PikeO/transport-trainer). GitHub Pages serves it. No accounts, no Supabase, no paid hosting.
 - Lessons: `src/lessons.js` + `src/lessons2.js` (`LES`). Paragraphs support `**bold**`. Lesson summaries: `src/summary.js` (`SUM`); unit summary sheets: `learnSheet()`.
 - Explainer videos: `src/video.js` (`VID`). Each scene has a visual spec `v` and narration `n`.
-  Voice: pre-rendered Kokoro TTS (voice bf_emma, British) in `audio/<topic>/<scene>.mp3`; sentence timings in `src/vaudio.js` (`VAUD`, generated). Falls back to phone speech if no audio.
+  Voice: pre-rendered Kokoro TTS (voice bm_daniel, British) in `audio/<topic>/<scene>.mp3`; sentence timings in `src/vaudio.js` (`VAUD`, generated). Falls back to phone speech if no audio.
   To (re)voice: `pip install kokoro-onnx soundfile`; download kokoro-v1.0.onnx + voices-v1.0.bin (github thewh1teagle/kokoro-onnx releases, model-files-v1.0) into tools/tts/ (don't commit them);
   `node tools/tts/exp.js` (writes narr.json), then `python3 tools/tts/gen.py <topic...>` from tools/tts, then `python3 src/build.py`.
   Done so far: lic only. Next: explainers for the other 35 topics.

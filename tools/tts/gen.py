@@ -1,6 +1,6 @@
 import json,sys,os,re,subprocess,numpy as np,soundfile as sf
 from kokoro_onnx import Kokoro
-VOICE=os.environ.get('VOICE','bf_emma')
+VOICE=os.environ.get('VOICE','bm_daniel')
 k=Kokoro("kokoro-v1.0.onnx","voices-v1.0.bin")
 N=json.load(open('narr.json'));topics=sys.argv[1:] or list(N)
 SAY=[(r'£([\d,]+)',lambda m:m.group(1).replace(',','')+' pounds'),(r'\bC1\b','C one'),(r'\bD4\b','D four'),(r'\bTM\b','transport manager'),(r'\bCPC\b','C P C'),(r'\bADR\b','A D R'),(r'\bkg\b','kilograms')]
