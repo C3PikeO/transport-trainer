@@ -3793,7 +3793,7 @@ fors:{w:"Many customers won't give you work without the right accreditation. FOR
  t:["FORS is voluntary in law, but often compulsory in contracts.","CLOCS is about construction work and vulnerable road users, not general haulage.","You can't jump straight to FORS Gold.","FORS accreditation is renewed by an annual audit."]},
 
 bridge:{w:"Bridge strikes happen every day in Great Britain. They're almost always avoidable, and traffic commissioners treat them very seriously.",
- s:[{h:"How big the problem is",p:["**Bridge strikes** (a vehicle hitting a bridge) happen every day in Great Britain. There were **1,624** on Network Rail's infrastructure alone in 2020/21.","**Why they're serious:** a strike can damage the bridge, derail trains if the track is knocked out of line, and cause long delays. The cost to the railway runs into millions each year.","**The Senior Traffic Commissioner** warns that regulatory action is a real possibility for operators who don't take proper control measures, and for the drivers involved.","**Real case:** a lorry hit a railway bridge in St Helens. The traffic commissioner found the driver mainly at fault: his HGV licence was revoked and he was disqualified for 6 months. The operator could have done more to prevent it, and its licence was permanently curtailed."],
+ s:[{h:"How big the problem is",p:["**Bridge strikes** (a vehicle hitting a bridge) happen every day in Great Britain. Network Rail recorded **1,706** strikes on its bridges alone in 2025/26: about one every five hours.","**Why they're serious:** a strike can damage the bridge, derail trains if the track is knocked out of line, and cause long delays. The cost to the railway runs into millions each year.","**The Senior Traffic Commissioner** warns that regulatory action is a real possibility for operators who don't take proper control measures, and for the drivers involved.","**Real case:** a lorry hit a railway bridge in St Helens. The traffic commissioner found the driver mainly at fault: his HGV licence was revoked and he was disqualified for 6 months. The operator could have done more to prevent it, and its licence was permanently curtailed."],
    x:{t:"Real case",l:["A lorry hit a railway bridge in St Helens.","The traffic commissioner found the driver mainly at fault: his HGV licence was revoked and he was disqualified for 6 months.","The operator could have done more to prevent it, and its licence was permanently curtailed."]}},
   {h:"Prevention: the operator's job",p:["**Make sure every driver knows the vehicle's travelling height.** The height must be shown in the cab of vehicles over 3 metres, and must be right for the trailer or body being used.","**Plan routes** that avoid low bridges, using lorry route information or truck sat navs that know the vehicle's height. Car sat navs don't, and will send a lorry under any bridge.","**Train drivers** on bridge strikes, what the signs mean and what to do if they hit one. Keep training records.","**Use the guides:** the government and Network Rail publish good practice guides for operators."],
    q:["What's the best single control against bridge strikes?","Drivers knowing the vehicle height, with routes planned around low bridges","Driving slowly under bridges","Using a car sat nav","Lowering tyre pressures","Height awareness plus route planning prevents most strikes."]},
@@ -5610,9 +5610,9 @@ function bTSchk(t){if(!G.drv.length)return `<h2>DVLA licence checks</h2><p class
  `${ans===truthC?"":bWhy(["lic"])}<div class="gout ${ans===truthC?"ok":"bad"}"><b>${ic(ans===truthC?"check":"x")}${ans===truthC?"Correct":"Check again"}</b><p>${truthC==="ce"?"Valid C and C+E: rigids and artics.":truthC==="c"?"Only category C is valid: rigids, but not artics or drawbars.":"No valid lorry entitlement. Lorry entitlement runs to 45, then needs renewing every 5 years with a D4 medical."}${soon?" Lorry entitlement runs out soon: get the D4 medical and renewal done first.":""}${pts>=6?` ${pts} points: check more often and talk to the driver. 12 points within 3 years usually means a ban.`:""}</p>
   ${(soon||truthC!=="ce"&&d.lic.cats.some(c=>c[1]<bWeek()))&&!d.d4?`<button type="button" class="gmini" data-a="d4" data-v="${d.id}">${ic("doc")}Book D4 medical and renewal · £120</button>`:d.d4?`<p class="small pos">D4 done: entitlement renewed for 5 years.</p>`:""}</div>`}
  ${G.drv.every(x=>(t.a||{})[x.id])?`<button type="button" class="btn wide" data-a="tsx">File the checks</button>`:""}`}
-function bTScpc(t){return `<h2>Driver CPC</h2><p class="muted">35 hours of periodic training every 5 years, in courses of at least 7 hours. A course takes the driver off the road for the day.</p>
+function bTScpc(t){return `<h2>Driver CPC</h2><p class="muted">35 hours of periodic training every 5 years, on courses at a DVSA-approved training centre. These are International courses: 7 hours each, so the card is valid in the UK and the EU. The same course can't count twice in the 5 years. A course takes the driver off the road for the day.</p>
  ${G.drv.map(d=>`<div class="gform"><div class="gfh"><b>${esc(d.n)}</b><small>${`Card valid to ${bfd(d.cpcExp*7)} · ${d.cpch} of 35 hours done for the next one`}</small></div><div class="cbar"><i style="width:${Math.min(100,d.cpch/35*100)}%"></i></div>
-  ${d.cpcExp-bWeek()<=104?(d.off?`<p class="small pos">On a course today.</p>`:G.phase!=="plan"?`<p class="small muted">Book courses at the start of a day.</p>`:`<div class="tpick">${shuffle(BCOURSES).slice(0,2).map(c=>`<button type="button" data-a="cpcb" data-v="${d.id}">${esc(c)} · today · £120</button>`).join("")}</div>`):""}</div>`).join("")}
+  ${d.cpcExp-bWeek()<=104?(d.off?`<p class="small pos">On a course today.</p>`:G.phase!=="plan"?`<p class="small muted">Book courses at the start of a day.</p>`:`${(()=>{const left=BCOURSES.map((c,i)=>[c,i]).filter(x=>!(d.crsT||[]).includes(x[1]));return `${(d.crsT||[]).length?`<p class="small muted">Done this period: ${d.crsT.map(i=>esc(BCOURSES[i])).join(", ")}</p>`:""}<div class="tpick">${left.slice(0,3).map(x=>`<button type="button" data-a="cpcb" data-v="${d.id}|${x[1]}">${esc(x[0])} · 7 h · £90</button>`).join("")}</div>`})()}`):""}</div>`).join("")}
  <button type="button" class="btn wide" data-a="tsx">Done</button>`}
 // ---------- workshop ----------
 function bPmiMake(v){const pos=BV[v.t].pos,notes=[["Lamps and reflectors","Satisfactory",0],["Steering","Satisfactory",0],["Wheel nuts torqued, indicators fitted","Yes",0]];
@@ -5656,7 +5656,7 @@ function bActTask(a,v){
  if(a==="chkd"){G.ts.d=+v;bSave();bRender();return 1}
  if(a==="chka"){const[id,x]=v.split("|"),d=bDrv(+id);G.ts.a=G.ts.a||{};G.ts.a[id]=x;d.chk=G.day;d.seen=bCan(d,"CE")?"C+E":bCan(d,"C")?"C":"none";bSave();bRender();return 1}
  if(a==="d4"){const d=bDrv(+v);d.d4=1;bQRenew(d,"lic");bPay(-120,`D4 medical and licence renewal, ${d.n}`,"med");d.seen=bCan(d,"CE")?"C+E":"C";bSave();bRender();return 1}
- if(a==="cpcb"){const d=bDrv(+v);d.off=1;bQRenew(d,"cpc");bPay(-120,`Driver CPC course, ${d.n}`,"staff");G.jobs.forEach(j=>{if(j.a&&j.a.d===d.id&&j.date===G.day)j.a=null});bSave();bRender();return 1}
+ if(a==="cpcb"){const[di,ci]=String(v).split("|"),d=bDrv(+di);d.off=1;d.crsT=d.crsT||[];if(ci!=null)d.crsT.push(+ci);bQRenew(d,"cpc");if(d.cpch===0)d.crsT=[];bPay(-90,`Driver CPC course, ${d.n}`,"staff");G.jobs.forEach(j=>{if(j.a&&j.a.d===d.id&&j.date===G.day)j.a=null});bSave();bRender();return 1}
  if(a==="pmf"){const r=G.ts.r;r.fl[v]=!r.fl[v];bSave();bRender();return 1}
  if(a==="pmbm"){const r=G.ts.r;r.bm=v;if(v==="road"){delete r.fl.svc;delete r.fl.sec;delete r.fl.park}bSave();bRender();return 1}
  if(a==="pmis"){const r=G.ts.r,tr=bPmiTruth(r),ve=bVeh(r.v);let found=0,miss=0,wrong=0,cost=180;
@@ -7079,6 +7079,30 @@ function bDaySheet(did){const d=bDrv(did),p=bPlanFor(d,bDayJobs(d));if(!p){bDrvS
  el.addEventListener("click",e=>{const b=e.target.closest("button,a");if(e.target===el||(b&&b.dataset.x)){el.remove();return}if(b&&b.dataset.pe){el.remove();bDrvSheet(did)}});
  document.body.appendChild(el);setTimeout(()=>el.classList.add("on"),320)}
 const _bAct9=bActPlus;bActPlus=function(a,v){if(a==="pday"){bDaySheet(+v);return 1}return _bAct9(a,v)};
+// won jobs: renegotiate the price, or hand the work back (the customer doesn't have to agree)
+const _bJC9=bJobCard;bJobCard=function(j){const h=_bJC9(j);if(j.hb&&j.state==="lost")return h.replace("Declined.","Handed back to the customer.");
+ const can=(j.state==="open"||j.state==="booked")&&!j.sub&&!j.leg&&(j.date>G.day||(j.date===G.day&&G.phase==="plan"));if(!can)return h;
+ return h.replace(/<\/div>\s*$/,`<div class="bbtns"><button type="button" class="gmini" data-a="reneg" data-v="${j.id}">${ic("pen")}Change price or hand back</button></div></div>`)};
+function bRenegSheet(id){const j=G.jobs.find(x=>x.id===id);if(!j)return;const C=bCostOf(j),c=bCust(j.c),was=j.pay;let price=was;
+ const el=document.createElement("div");el.className="gsheet";
+ const draw=()=>{const m=price-C.tot,mp=Math.round(m/price*100);el.innerHTML=`<div class="gsb qsb"><div class="gsh"><b>${esc(j.load)}</b><small>${esc(j.c)} · ${esc(BPL[j.from][0])} → ${esc(BPL[j.to][0])} · agreed at ${gmoney(was)}</small></div>
+  <p class="small">${esc(j.c)} accepted your quote, so <b>${gmoney(was)}</b> is now a contract. You can ask to change it, but they don't have to agree.</p>
+  ${j.rn?`<p class="small">You've already asked once. They won't discuss the price again.</p>`:`<h3 class="gh">New price</h3><div class="qprice"><button type="button" class="gmini" data-p="-50">−50</button><button type="button" class="gmini" data-p="-10">−10</button><b>${gmoney(price)}</b><button type="button" class="gmini" data-p="10">+10</button><button type="button" class="gmini" data-p="50">+50</button></div>
+  <p class="qm ${m<0?"neg":m<C.tot*.08?"warnc":"pos"}">Cost ${gmoney(C.tot)} · ${m<0?`loss ${gmoney(-m)}`:`margin ${gmoney(m)} (${mp}%)`}</p>
+  <p class="small muted">${price<was?"A lower price: they'll take it.":price>was?"Asking for more after agreeing a price annoys customers. They may say no.":"Change the price to ask."}</p>`}
+  <div class="grow2"><button type="button" class="btn ghost" data-hb="1">Hand the job back</button>${j.rn?`<button type="button" class="btn" data-x="1">Close</button>`:`<button type="button" class="btn" data-ok="1" ${price===was?"disabled":""}>Ask ${esc(j.c.split(" ")[0])}</button>`}</div>
+  <p class="small muted">Handing work back after agreeing to do it costs you goodwill with this customer.</p>
+  ${bWhy(["biz","cust"],"Contracts and customers")}</div>`};
+ draw();el.addEventListener("click",e=>{const b=e.target.closest("button");if(e.target===el||(b&&b.dataset.x)){el.remove();return}if(!b)return;
+  if(b.dataset.p){price=Math.max(5,price+ +b.dataset.p);draw();return}
+  if(b.dataset.ok){j.rn=1;el.remove();
+   if(price<was){j.pay=price;c.rel=Math.min(1.15,c.rel+.03);bToast(`${j.c} agreed ${gmoney(price)}.`)}
+   else{const p=Math.max(.05,Math.min(.85,(1-(price/was-1)*4)*Math.min(1,c.rel)));c.rel=Math.max(.4,c.rel-.05);
+    if(Math.random()<p){j.pay=price;bToast(`${j.c} reluctantly agreed ${gmoney(price)}.`)}else bToast(`${j.c} said no. The agreed ${gmoney(was)} stands.`)}
+   bSave();bRender();return}
+  if(b.dataset.hb){bConfirm("Hand the job back?",`${j.c} will have to find another haulier at short notice, and will think less of you.`,"Hand it back",()=>{el.remove();j.state="lost";j.a=null;j.lostBy=0;j.hb=1;c.rel=Math.max(.4,c.rel-.15);bToast("Job handed back.");bSave();bRender()})}});
+ document.body.appendChild(el);setTimeout(()=>el.classList.add("on"),320)}
+const _bAct9b=bActPlus;bActPlus=function(a,v){if(a==="reneg"){bRenegSheet(+v);return 1}return _bAct9b(a,v)};
 
 // ---------- Paper 2: full CILT-style case study papers ----------
 // Each paper: a fictional company in the six standard CILT sections, then 3 questions x 20 marks.
