@@ -53,7 +53,7 @@ lic:{s:[
   f:["No. An artic needs C plus E.","Category C alone only allows a trailer up to 750 kilograms."]},
  {t:"age",h:"Minimum age for category C",from:16,to:26,
   b:["The minimum age for category C is 21.","A driver can start at 18 if they hold the Driver CPC, or are training for it."]},
- {t:"quiz",h:"Quick check",q:"Can an 18-year-old drive a category C lorry?",o:[["No, not until 21",0],["Yes, with Driver CPC",1]],
+ {t:"quiz",h:"Quick check",q:"Can an 18-year-old drive a category C lorry?",o:[["Yes, with Driver CPC",1],["No, not until 21",0]],
   b:["Quick check.","Can an 18-year-old drive a category C lorry?"],
   f:["Yes, if they hold the Driver CPC, or are training for it.","Without it, the minimum age is 21."]},
  {t:"cpc",h:"Driver CPC",
@@ -81,41 +81,81 @@ function vidMins(k){const t=VID[k].s.reduce((a,s)=>a+vDur(s)+1.2+(s.f?vWords(s.f
 
 const vc=(s,cls,inner,tag="div",ex="")=>`<${tag} class="cue ${cls}" data-s="${s}"${ex}>${inner}</${tag}>`;
 const vcu=(s,u,cls,inner,tag="div",ex="")=>vc(s,cls,inner,tag,` data-u="${u}"${ex}`);
-function vScene(v){
- const hd=vc(0,"vhd",esc(v.h),"p"),warn=w=>w?vc(w[1],"vwarn"+(w[2]==="info"?" info":""),`${ic(w[2]==="info"?"info":"alert")}<span>${esc(w[0])}</span>`):"";
- switch(v.t){
- case"title":return `<div class="vt">${vc(0,"vk","Explainer","p")}${vc(0,"vh",esc(v.h),"h2")}${vc(0,"vsub",esc(v.sub),"p")}
-  <div class="vchips">${v.chips.map(c=>vc(c[2],"vchip",`<span>${ic(c[0])}</span>${esc(c[1])}`)).join("")}</div>${v.foot?vc(v.foot[1],"vtag",esc(v.foot[0])):""}</div>`;
- case"weigh":return `<div class="vwg">${hd}${vc(v.plate[2],"vplate",`<small>${esc(v.plate[0])}</small><b>${esc(v.plate[1])}</b>`)}
-  ${v.rows.map(r=>vc(0,"vvrow",`<div class="vvi">${vVeh(r[0],1.75)}</div><b class="vwt">${esc(r[1])}</b>${vc(r[4],"vbadge "+r[3],esc(r[2]),"span")}`)).join("")}</div>`;
- case"tow":return `<div class="vwg">${hd}${v.rows.map(r=>vc(r[4],"vvrow slide",`<div class="vvi">${vVeh(r[0],1.45)}<small>${esc(r[1])}</small></div>${vc(r[4],"vbadge "+r[3],esc(r[2]),"span")}`)).join("")}</div>`;
- case"quiz":return `<div class="vquiz">${vc(0,"vqk",`${ic("target")}Quick check`,"p")}${vc(1,"vqq",esc(v.q),"h3")}
-  <div class="vqo">${v.o.map((o,j)=>vc(1,"",`<button class="vopt" data-vq="${j}">${esc(o[0])}</button>`)).join("")}</div><div class="vqf" id="vqf"></div></div>`;
- case"age":{const p=a=>(a-v.from)/(v.to-v.from)*100,ticks=[];for(let a=v.from;a<=v.to;a++)ticks.push(`<span style="left:${p(a)}%"${a===18||a===21?' class="k"':""}>${a}</span>`);
+const TG={ // tachograph mode symbols
+ drive:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.2"/><path d="M12 14.2v6.3M9.9 11.4 3.8 9.6M14.1 11.4l6.1-1.8"/>',
+ work:'<path d="M5 20 15 9M19 20 9 9"/><path d="M12.3 6.3l5.4 5.4M6.3 11.7l5.4-5.4" stroke-width="3.4"/>',
+ avail:'<rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 20 20 4"/>',
+ rest:'<path d="M3 19V7M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-8v6"/><circle cx="6.6" cy="11.6" r="1.9"/>'};
+const tg=k=>`<svg class="tg" viewBox="0 0 24 24" aria-hidden="true">${TG[k]}</svg>`;
+const SEGC={drive:"var(--mc)",work:"var(--amber)",brk:"var(--green)",rest:"var(--rest)",avail:"var(--purple)",gb:"#8b5cf6",owed:"repeating-linear-gradient(135deg,var(--amber) 0 5px,color-mix(in srgb,var(--amber) 35%,var(--card)) 5px 10px)"};
+const SEGN={drive:"Driving",work:"Other work",brk:"Break",rest:"Rest",avail:"Availability",gb:"GB driving"};
+const hh=h=>String(((Math.round(h*60)/60%24)+24)%24|0).padStart(2,"0")+":"+String(Math.round((h%1+1)%1*60)%60).padStart(2,"0");
+function vNotes(v){const n=[];if(v.warn)n.push(v.warn);(v.notes||[]).forEach(x=>n.push(x));
+ return n.map(w=>vc(w[1],"vwarn"+(w[2]==="info"?" info":w[2]==="ok"?" good":""),`${ic(w[2]==="info"?"info":w[2]==="ok"?"check":"alert")}<span>${esc(w[0])}</span>`)).join("")}
+const VT={
+ title:(v)=>`<div class="vt">${vc(0,"vk","Explainer","p")}${vc(0,"vh",esc(v.h),"h2")}${vc(0,"vsub",esc(v.sub),"p")}
+  <div class="vchips">${v.chips.map(c=>vc(c[2],"vchip",`<span>${ic(c[0])}</span>${esc(c[1])}`)).join("")}</div>${v.foot?vc(v.foot[1],"vtag",esc(v.foot[0])):""}</div>`,
+ weigh:(v,hd)=>`<div class="vwg">${hd}${vc(v.plate[2],"vplate",`<small>${esc(v.plate[0])}</small><b>${esc(v.plate[1])}</b>`)}
+  ${v.rows.map(r=>vc(0,"vvrow",`<div class="vvi">${vVeh(r[0],1.75)}</div><b class="vwt">${esc(r[1])}</b>${vc(r[4],"vbadge "+r[3],esc(r[2]),"span")}`)).join("")}</div>`,
+ tow:(v,hd)=>`<div class="vwg">${hd}${v.rows.map(r=>vc(r[4],"vvrow slide",`<div class="vvi">${vVeh(r[0],1.45)}<small>${esc(r[1])}</small></div>${vc(r[4],"vbadge "+r[3],esc(r[2]),"span")}`)).join("")}</div>`,
+ quiz:(v)=>`<div class="vquiz">${vc(0,"vqk",`${ic("target")}Quick check`,"p")}${vc(1,"vqq",esc(v.q),"h3")}
+  <div class="vqo">${v.o.map((o,j)=>vc(1,"",`<button class="vopt" data-vq="${j}">${esc(o[0])}</button>`)).join("")}</div><div class="vqf" id="vqf"></div></div>`,
+ age:(v,hd)=>{const p=a=>(a-v.from)/(v.to-v.from)*100,ticks=[];for(let a=v.from;a<=v.to;a++)ticks.push(`<span style="left:${p(a)}%"${a===18||a===21?' class="k"':""}>${a}</span>`);
   return `<div class="vage">${hd}<div class="vagew">${vc(0,"amk",`<b>21</b><small>Category C</small>`,"div",` style="left:${p(21)}%"`)}${vc(1,"amk b",`<b>18</b><small>with Driver CPC</small>`,"div",` style="left:${p(18)}%"`)}
-  <div class="vab">${vc(0,"fa","","i",` style="left:${p(21)}%;right:0"`)}${vc(1,"fb","","i",` style="left:${p(18)}%;width:${p(21)-p(18)}%"`)}</div><div class="vat">${ticks.join("")}</div></div><p class="vagel">Driver's age</p></div>`}
- case"cpc":return `<div class="vcpc">${hd}
+  <div class="vab">${vc(0,"fa","","i",` style="left:${p(21)}%;right:0"`)}${vc(1,"fb","","i",` style="left:${p(18)}%;width:${p(21)-p(18)}%"`)}</div><div class="vat">${ticks.join("")}</div></div><p class="vagel">Driver's age</p></div>`},
+ cpc:(v,hd)=>`<div class="vcpc">${hd}
   ${vc(0,"vdqc",`<div class="ph">${ic("user")}</div><div><b>Driver Qualification Card</b><small>On top of the driving licence</small></div>`)}
   <div class="vring cue" data-s="1"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="bg"/><circle cx="60" cy="60" r="52" class="fg"/></svg><div class="rc"><b class="cue" data-s="1" data-count="35" data-cdur="2000">35</b><small>hours</small><small>every 5 years</small></div></div>
-  ${warn(["No valid Driver CPC: fine up to £1,000",2])}</div>`;
- case"stack":{const blk=j=>`<div class="sb">${j<4?vc(3,"l","7 h","span"):vcu(3,3,"l","7 h","span")+vc(4,"l nat","National","span")}</div>`;
+  ${vNotes({warn:["No valid Driver CPC: fine up to £1,000",2]})}</div>`,
+ stack:(v,hd)=>{const blk=j=>`<div class="sb">${j<4?vc(3,"l","7 h","span"):vcu(3,3,"l","7 h","span")+vc(4,"l nat","National","span")}</div>`;
   return `<div class="vstk">${hd}<div class="vtiles">${vc(1,"vtile",`<h3>International</h3><b>7 h</b><small>minimum</small>`)}${vc(2,"vtile b",`<h3>National</h3><b>3½ h</b><small>can be this short</small>`)}</div>
   <div class="vblocks cue" data-s="3"><p>Your 35 hours</p><div class="row">${[0,1,2,3,4].map(blk).join("")}</div></div>
-  <div class="vres">${vcu(3,3,"vbadge ce2","Card valid in UK + EU","span")}${vc(4,"vbadge uk","Card valid in UK only","span")}</div></div>`}
- case"hours":{let c=[];v.segs.forEach(s=>{for(let k=0;k<s[0];k++)c.push(`<i class="cue" data-s="${s[3]}" style="--c:${s[2]};--k:${k}"></i>`)});
+  <div class="vres">${vcu(3,3,"vbadge ce2","Card valid in UK + EU","span")}${vc(4,"vbadge uk","Card valid in UK only","span")}</div></div>`},
+ hours:(v,hd)=>{let c=[];v.segs.forEach(s=>{for(let k=0;k<s[0];k++)c.push(`<i class="cue" data-s="${s[3]}" style="--c:${s[2]};--k:${k}"></i>`)});
   return `<div class="vhr">${hd}${v.top.map(t=>vc(t[1],"vbigt"+(t[2]?" "+t[2]:""),esc(t[0]),"p")).join("")}<div class="vcells">${c.join("")}</div>
-  <div class="vleg">${v.segs.map(s=>vc(s[3],"",`<i style="background:${s[2]}"></i>${esc(s[1])}`,"span")).join("")}${(v.chips||[]).map(x=>vc(x[1],"",`<i class="ring"></i>${esc(x[0])}`,"span")).join("")}</div>${warn(v.warn)}</div>`}
- case"track":{const P2={"1st":0,45:28,50:41,55:54,60:67,65:80},yr=[[66,84],[67,88],[68,92],[69,96],[70,100]],pts=[["1st","First licence",0],[45,"",1],[50,"",1],[55,"",1],[60,"",1],[65,"",1]];
+  <div class="vleg">${v.segs.map(s=>vc(s[3],"",`<i style="background:${s[2]}"></i>${esc(s[1])}`,"span")).join("")}${(v.chips||[]).map(x=>vc(x[1],"",`<i class="ring"></i>${esc(x[0])}`,"span")).join("")}</div>${vNotes(v)}</div>`},
+ track:(v,hd)=>{const P2={"1st":0,45:28,50:41,55:54,60:67,65:80},yr=[[66,84],[67,88],[68,92],[69,96],[70,100]],pts=[["1st","First licence",0],[45,"",1],[50,"",1],[55,"",1],[60,"",1],[65,"",1]];
   return `<div class="vtrk">${hd}<div class="vax"><span class="gap"></span><div class="tmk" data-mv='{"0":"0%","1":"80%","2":"100%"}' style="left:0%"><span>${ic("truck")}</span></div>
   ${pts.map(x=>vc(x[2],"td",`<i></i><b>${x[0]==="1st"?"Start":x[0]}</b>${x[1]?`<small>${x[1]}</small>`:""}`,"div",` style="left:${P2[x[0]]}%;--dl:${(x[2]?((P2[x[0]]-20)/60*2.4):0).toFixed(2)}s"`)).join("")}
   ${yr.map((a,j)=>vc(2,"ty","<i></i>","div",` style="left:${a[1]}%;--dl:${(0.4+j*0.15).toFixed(2)}s"`)).join("")}</div>
-  ${vc(2,"tyl","Then every year from 65","p")}<p class="vagel">Driver's age</p>${warn(["Late D4 = lorry entitlement lapses",3])}</div>`}
- case"list":return `<div class="vli">${hd}${v.items.map(t=>vc(t[1],"",`<span>${ic("check")}</span>${esc(t[0])}`)).join("")}</div>`;
- case"end":return `<div class="vli vend">${hd}${v.items.map(t=>vc(t[1],"",`<span>${ic("check")}</span>${esc(t[0])}`)).join("")}
-  ${vc(v.btn,"vbtns",`<button class="btn" data-vact="lesson">${ic("play")}Start the lesson</button><button class="btn ghost" data-vact="again">${ic("again")}Watch again</button>`)}</div>`;
- }
- return "";
-}
+  ${vc(2,"tyl","Then every year from 65","p")}<p class="vagel">Driver's age</p>${vNotes({warn:["Late D4 = lorry entitlement lapses",3]})}</div>`},
+ list:(v,hd)=>`<div class="vli">${hd}${v.items.map(t=>vc(t[1],"",`<span>${ic(t[2]||"check")}</span>${esc(t[0])}`)).join("")}${vNotes(v)}</div>`,
+ end:(v,hd)=>`<div class="vli vend">${hd}${v.items.map(t=>vc(t[1],"",`<span>${ic("check")}</span>${esc(t[0])}`)).join("")}
+  ${vc(v.btn,"vbtns",`<button class="btn" data-vact="lesson">${ic("play")}Start the lesson</button><button class="btn ghost" data-vact="again">${ic("again")}Watch again</button>`)}</div>`,
+ // ---- new templates ----
+ stats:(v,hd)=>`<div class="vst">${hd}<div class="vtl2 n${v.tiles.length}${v.cols?" cols":v.tiles.length%2?" rows":""}">${v.tiles.map(t=>vc(t[2],"t "+(t[3]||"blue"),`${t[4]?`<span class="ti">${t[4].startsWith("tg:")?tg(t[4].slice(3)):ic(t[4])}</span>`:""}<b>${esc(t[0])}</b><small>${esc(t[1])}</small>`)).join("")}</div>${vNotes(v)}</div>`,
+ vs:(v,hd)=>{const card=(c,b)=>vc(c[3],"vcard"+(b?" b":""),`<h3>${esc(c[0])}</h3><p>${esc(c[1])}</p>${vc(c[4]??c[3],"vfoot",esc(c[2]),"small")}`);
+  return `<div class="vvs-w">${hd}<div class="vvs">${card(v.a)}${card(v.c,1)}</div>${vNotes(v)}</div>`},
+ icons:(v,hd)=>`<div class="vic">${hd}<div class="vicg">${v.tiles.map(t=>vc(t[3],"it"+(t[4]?" "+t[4]:""),`<span>${tg(t[0])}</span><b>${esc(t[1])}</b>${t[2]?`<small>${esc(t[2])}</small>`:""}`)).join("")}</div>${vNotes(v)}</div>`,
+ day:(v,hd)=>{const span=v.to-v.from,x=h=>((h-v.from)/span*100).toFixed(2),step=v.step||(span>30?24:span>12?2:1),types=[];
+  v.segs.forEach(s=>{if(!types.find(t=>t[0]===s[2]))types.push([s[2],s[4]]);else{const t=types.find(t=>t[0]===s[2]);t[1]=Math.min(t[1],s[4])}});
+  const ticks=[];if(v.ticks)v.ticks.forEach(t=>ticks.push([t[0],t[1]]));else for(let h=Math.ceil(v.from/step)*step;h<=v.to+1e-6;h+=step)ticks.push([h,v.hours?h+" h":hh(h)]);
+  return `<div class="vday">${hd}<div class="vdw${v.zones&&v.braces?" hz":""}">
+  <div class="vbr">${(v.braces||[]).map(b=>vc(b[3],"br",`<span>${esc(b[2])}</span>`,"div",` style="left:${x(b[0])}%;width:${x(b[1]-b[0]+v.from)}%"`)).join("")}</div>
+  <div class="vtr">${(v.zones||[]).map(z=>vc(z[3],"zn",`<span>${esc(z[2])}</span>`,"div",` style="left:${x(z[0])}%;width:${x(z[1]-z[0]+v.from)}%"`)).join("")}
+  ${v.segs.map(s=>(s[5]!=null?vcu:(a,u,...r)=>vc(a,...r))(s[4],s[5],"sg"+(s[1]-s[0]<span*0.13?" sm":"")+(s[6]?" "+s[6]:""),`<span>${esc(s[3]||"")}</span>`,"div",` style="left:${x(s[0])}%;width:${x(s[1]-s[0]+v.from)}%;--c:${SEGC[s[2]]}"`)).join("")}
+  ${(v.marks||[]).map(m=>vc(m[2],"mk"+(+x(m[0])>70?" r":+x(m[0])<30?" l":""),`<span>${esc(m[1])}</span>`,"div",` style="left:${x(m[0])}%"`)).join("")}</div>
+  <div class="vtk">${ticks.map((t,j)=>`<span class="${+x(t[0])<4?"f":+x(t[0])>96?"l":""}" style="left:${x(t[0])}%">${esc(t[1])}</span>`).join("")}</div>${(v.marks||[]).length?'<div class="vmkpad"></div>':""}</div>
+  <div class="vleg">${types.filter(t=>!v.nolegend).map(t=>vc(t[1],"",`<i style="background:${SEGC[t[0]]}"></i>${SEGN[t[0]]}`,"span")).join("")}</div>${vNotes(v)}</div>`},
+ week:(v,hd)=>{const mx=v.max||11;
+  return `<div class="vwk">${hd}<div class="vwb">${v.cap?vc(v.cap[2],"cap",`<span>${esc(v.cap[1])}</span>`,"div",` style="bottom:${v.cap[0]/mx*100}%"`):""}
+  ${v.days.map(d=>`<div class="dc">${vc(d[3],"bar"+(d[2]?" "+d[2]:""),d[1]?`<b>${d[1]}</b>`:"","div",` style="height:${d[1]/mx*100}%"`)}<small>${esc(d[0])}</small></div>`).join("")}</div>
+  ${v.total?vc(v.total[1],"vtot",esc(v.total[0]),"p"):""}${v.brace?vc(v.brace[1],"wbr",`<span>${esc(v.brace[0])}</span>`):""}${vNotes(v)}</div>`},
+ calc:(v,hd)=>`<div class="vcalc">${hd}${v.rows.map(r=>`<div class="cr">${r.map(t=>vc(t[1],"ct"+(t[2]?" "+t[2].split(" ").map(c=>"k"+c).join(" "):""),`<b>${esc(t[0])}</b>${t[3]?`<small>${esc(t[3])}</small>`:""}`,"span")).join("")}</div>`).join("")}${vNotes(v)}</div>`,
+ hbars:(v,hd)=>`<div class="vhb">${hd}${v.rows.map(r=>vc(r[3],"hbr",`<div class="hbl"><b>${esc(r[0])}</b>${r[2]?`<small>${esc(r[2])}</small>`:""}</div><div class="hbt">${r[1].map(sg=>vc(sg[3]??r[3],"hbs"+(sg[1]==="owed"?" ow":""),`<span>${esc(sg[2]||"")}</span>`,"i",` style="width:${sg[0]/v.max*100}%;--c:${SEGC[sg[1]]||sg[1]}"`)).join("")}</div>`)).join("")}${vNotes(v)}</div>`,
+ bridge:(v,hd)=>`<div class="vbrg">${hd}<svg viewBox="0 0 320 180" class="bsvg" aria-hidden="true">
+  <rect x="0" y="168" width="320" height="4" class="rd"/>
+  <g class="cue lorry" data-s="0">${vVeh("r18",1.5).replace('<svg class="veh"','<svg class="veh" x="22" y="96"')}
+   <path d="M14 99v69M10 99h8M10 168h8" class="dim"/><text x="18" y="92" class="dt">${esc(v.lorry)}</text>
+   <rect x="120" y="113" width="34" height="14" rx="3" class="ntc"/><text x="137" y="123" class="ntt">${esc(v.lorry)}</text></g>
+  <g class="cue" data-s="1"><rect x="232" y="80" width="88" height="24" class="dk"/><rect x="232" y="104" width="14" height="64" class="pl"/><rect x="306" y="104" width="14" height="64" class="pl"/>
+   <path d="M224 104v64M220 104h8M220 168h8" class="dim"/></g>
+  <g class="cue" data-s="2"><circle cx="276" cy="56" r="21" class="sgw"/><circle cx="276" cy="56" r="17.5" class="sgr"/><text x="276" y="60.5" class="st">${esc(v.sign)}</text></g>
+  <g class="cue" data-s="3"><path d="M200 168V130" class="post"/><path d="M200 90l23 38h-46z" class="sgt"/><text x="200" y="121" class="st sm">${esc(v.sign)}</text></g>
+  </svg><div class="bkey">${vc(0,"bk",`<i class="h">${esc(v.lorry)}</i>Over 3 m: height shown in the cab`)}${vc(2,"bk",`<i class="c"></i>Red circle: over this height must not pass`)}${vc(3,"bk",`<i class="t"></i>Red triangle: warning of the headroom ahead`)}</div>${vNotes(v)}</div>`,
+ flow:(v,hd)=>`<div class="vflow">${hd}${vc(0,"fq",esc(v.q))}<div class="fb2">${v.br.map(b=>vc(b[2],"fbr "+(b[3]||""),`<span class="fl">${esc(b[0])}</span><b>${esc(b[1])}</b>`)).join("")}</div>${vNotes(v)}</div>`
+};
+function vScene(v){const hd=vc(0,"vhd",esc(v.h),"p");return VT[v.t]?VT[v.t](v,hd):""}
 
 const VS={on:false};
 const vCanSpeak=()=>"speechSynthesis" in window&&typeof SpeechSynthesisUtterance!=="undefined";

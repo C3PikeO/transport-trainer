@@ -8,6 +8,6 @@
   Voice: pre-rendered Kokoro TTS (voice bm_daniel, British) in `audio/<topic>/<scene>.mp3`; sentence timings in `src/vaudio.js` (`VAUD`, generated). Falls back to phone speech if no audio.
   To (re)voice: `pip install kokoro-onnx soundfile`; download kokoro-v1.0.onnx + voices-v1.0.bin (github thewh1teagle/kokoro-onnx releases, model-files-v1.0) into tools/tts/ (don't commit them);
   `node tools/tts/exp.js` (writes narr.json), then `python3 tools/tts/gen.py <topic...>` (speed 0.9, 0.6 s between sentences; also renders quiz feedback as `<n>f.mp3`), then `python3 src/build.py`.
-  Done so far: lic only. Next: explainers for the other 35 topics.
+  Done so far: all 8 Unit 1 topics (lic drv hours breaks weekly wt gb tacho). Next: Units 2-8. Checks: python3 tools/tts/check.py (sync), screenshots at 390x844 and 375x667. Vary the correct quiz option position.
 - Facts are UK rules as of Dec 2026. Verify anything new against GOV.UK/DVSA before adding.
 - Check layout at 390x844 in headless Chrome before pushing.

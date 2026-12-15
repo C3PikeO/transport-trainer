@@ -661,7 +661,7 @@ body.vopen{overflow:hidden}
 .vsub{margin:0;color:var(--mute);font-size:16px}
 .vchips{display:grid;gap:9px;margin-top:10px;width:100%;max-width:320px}
 .vchip{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:14px;background:var(--soft);font-weight:700;font-size:16px;text-align:left}
-.vchip span,.vli span{width:36px;height:36px;flex:none;border-radius:50%;background:var(--mc);color:#fff;display:grid;place-items:center}
+.vchip span,.vli>.cue:not(.vwarn)>span{width:36px;height:36px;flex:none;border-radius:50%;background:var(--mc);color:#fff;display:grid;place-items:center}
 .vchip svg,.vli svg{width:19px;height:19px}
 .cue.now.vchip,.vli>.cue.now,.cue.now.vcard{box-shadow:0 0 0 2.5px var(--mc)}
 .vtag{margin-top:6px;padding:8px 14px;border-radius:999px;background:color-mix(in srgb,var(--mc) 12%,var(--card));color:var(--mc);font-weight:800;font-size:14px}
@@ -710,7 +710,7 @@ body.vopen{overflow:hidden}
 .vline b{font-size:18px;font-weight:800}.vline small{color:var(--mute);font-size:12px;line-height:1.2}
 .vli{display:grid;gap:9px;width:100%;max-width:340px}
 .vli>div{display:flex;gap:12px;align-items:center;padding:11px 14px;border-radius:14px;background:var(--soft);font-weight:700;font-size:15.5px;line-height:1.3}
-.vli span{background:var(--green)}
+.vli>.cue:not(.vwarn)>span{background:var(--green)}
 .vli>div.vbtns{background:none;padding:6px 0 0;display:grid;gap:8px}
 .vbtns .btn{width:100%;justify-content:center}
 
@@ -807,6 +807,110 @@ body.vopen{overflow:hidden}
 .tyl{margin:4px 0 0;font-size:13px;font-weight:800;color:var(--amber)}
 .vli .cue.in svg path{stroke-dasharray:30;stroke-dashoffset:30;animation:vdraw .5s .15s forwards}
 @keyframes vdraw{to{stroke-dashoffset:0}}
+
+.vwarn.good{background:color-mix(in srgb,var(--green) 10%,var(--card));color:var(--green)}
+.tg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.vst{width:100%;max-width:420px;display:grid;justify-items:center;gap:12px}
+.vtl2{display:grid;gap:10px;width:100%;grid-template-columns:repeat(var(--n,2),minmax(0,1fr))}
+.vtl2.n1{--n:1}.vtl2.n2{--n:2}.vtl2.n3{--n:3}.vtl2.n4{--n:2}
+.vtl2 .t{display:grid;justify-items:center;align-content:start;gap:4px;padding:16px 10px;border-radius:18px;text-align:center;--tc:var(--mc);background:color-mix(in srgb,var(--tc) 9%,var(--card));border:1px solid color-mix(in srgb,var(--tc) 28%,var(--line))}
+.vtl2 .t b{font-size:30px;font-weight:900;line-height:1.05;color:var(--tc);letter-spacing:-.02em}
+.vtl2 .t small{font-size:13.5px;line-height:1.3;color:var(--ink);font-weight:600}
+.vtl2 .t.red{--tc:var(--red)}.vtl2 .t.amber{--tc:var(--amber)}.vtl2 .t.green{--tc:var(--green)}.vtl2 .t.purple{--tc:var(--purple)}.vtl2 .t.grey{--tc:var(--mute)}
+.vtl2 .ti{width:40px;height:40px;border-radius:50%;background:var(--tc);color:#fff;display:grid;place-items:center;margin-bottom:2px}.vtl2 .ti svg{width:22px;height:22px}
+.vtl2 .t.cue{transform:scale(.85)}.vtl2 .t.cue.in{transform:none}
+.cue.now.t{box-shadow:0 0 0 2.5px var(--tc)}
+.vic{width:100%;max-width:400px;display:grid;justify-items:center;gap:12px}
+.vicg{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.vicg .it{display:grid;justify-items:center;gap:6px;padding:14px 8px;border-radius:16px;background:var(--soft);text-align:center}
+.vicg .it span{width:52px;height:52px;border-radius:14px;background:var(--card);display:grid;place-items:center;color:var(--mc);box-shadow:0 0 0 1.5px var(--line)}
+.vicg .it span .tg{width:32px;height:32px}
+.vicg .it b{font-size:16px}.vicg .it small{font-size:12.5px;color:var(--mute);line-height:1.3}
+.vicg .it.yes small{color:var(--green);font-weight:800}.vicg .it.no small{color:var(--red);font-weight:800}.vicg .it.no span{color:var(--mute)}
+.cue.now.it{box-shadow:0 0 0 2.5px var(--mc)}
+.vday{width:100%;max-width:460px;display:grid;justify-items:center;gap:8px}
+.vdw{width:100%;padding:0 6px}
+.vbr{position:relative;height:30px}
+.vdw.hz .vbr{height:50px}.vdw.hz .vbr .br{bottom:24px}
+.vbr .br{position:absolute;bottom:4px;height:12px;border:2px solid var(--ink);border-bottom:0;border-radius:6px 6px 0 0}
+.vbr .br span{position:absolute;bottom:12px;left:50%;translate:-50% 0;white-space:nowrap;font-size:13px;font-weight:800;background:var(--card);padding:0 4px}
+.vtr{position:relative;height:46px;border-radius:10px;background:var(--soft)}
+.vtr .sg{position:absolute;top:0;bottom:0;background:var(--c);border-radius:8px;display:grid;place-items:center;overflow:hidden;transform-origin:left;transform:scaleX(0);opacity:1;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .3s;box-shadow:inset 0 0 0 1.5px var(--card)}
+.vtr .sg.in{transform:none}.vtr .sg[data-u]:not(.in){opacity:0}
+.vtr .sg span{color:#fff;font-size:12.5px;font-weight:800;white-space:nowrap;padding:0 4px}.vtr .sg.sm span{display:none}
+.vtr .sg.ra{place-items:center end}.vtr .sg.ra span{padding-right:12px}
+.vtr .zn{position:absolute;top:-6px;bottom:-6px;border-radius:10px;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--purple) 16%,transparent) 0 6px,transparent 6px 12px);border:1.5px dashed var(--purple)}
+.vtr .zn span{position:absolute;bottom:calc(100% + 2px);left:50%;translate:-50% 0;font-size:12px;font-weight:800;color:var(--purple);white-space:nowrap}
+.vtr .mk{position:absolute;top:-8px;bottom:-30px;width:0;border-left:2.5px solid var(--red);z-index:2}
+.vtr .mk span{position:absolute;top:calc(100% + 4px);left:0;translate:-50% 0;white-space:nowrap;font-size:12.5px;font-weight:800;color:var(--red);background:var(--card);padding:2px 6px;border-radius:6px;box-shadow:0 0 0 1.5px color-mix(in srgb,var(--red) 30%,var(--line))}
+.vtr .mk.r span{translate:-100% 0;left:2px}.vtr .mk.l span{translate:0 0;left:-2px}
+.vtk{position:relative;height:40px;margin-top:4px}
+.vtk span{position:absolute;top:0;z-index:3;background:var(--card);padding:0 3px;translate:-50% 0;font-size:11px;color:var(--mute);white-space:nowrap}
+.vtk span.f{translate:0 0}.vtk span.l{translate:-100% 0}
+.vtk{height:20px}.vmkpad{height:24px}
+.vwk{width:100%;max-width:400px;display:grid;justify-items:center;gap:10px}
+.vwb{position:relative;width:100%;height:170px;display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;padding:0 4px;border-bottom:2px solid var(--line)}
+.vwb .dc{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.vwb .dc small{position:absolute;bottom:-22px;font-size:12px;font-weight:700;color:var(--mute)}
+.vwb .bar{width:100%;border-radius:8px 8px 3px 3px;background:var(--mc);display:grid;justify-items:center;align-content:start;padding-top:4px;transform-origin:bottom;transform:scaleY(0);opacity:1;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.vwb .bar.in{transform:none}.vwb .bar b{color:#fff;font-size:13px}
+.vwb .bar.hi{background:var(--amber)}.vwb .bar.lo{background:var(--green)}.vwb .bar.off{background:var(--line)}
+.vwb .cap{position:absolute;left:0;right:0;border-top:2.5px dashed var(--red);z-index:2;opacity:0;transform:none}.vwb .cap.in{opacity:1}
+.vwb .cap span{position:absolute;right:0;bottom:2px;font-size:12px;font-weight:800;color:var(--red);background:var(--card);padding:0 4px;border-radius:4px}
+.vtot{margin:22px 0 0;font-size:22px;font-weight:900;color:var(--mc)}
+.wbr{margin-top:22px;width:100%;border-top:2px solid var(--ink);position:relative;height:6px}.wbr span{white-space:nowrap;position:absolute;top:-11px;left:50%;translate:-50% 0;background:var(--card);padding:0 6px;font-size:13px;font-weight:800}
+.vwk .vtot+.wbr{margin-top:8px}
+.vcalc{width:100%;max-width:420px;display:grid;justify-items:center;gap:14px}
+.vcalc .cr{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:8px 10px}
+.vcalc .ct{display:grid;justify-items:center;gap:2px;text-align:center}
+.vcalc .ct b{font-size:34px;font-weight:900;line-height:1.1;letter-spacing:-.02em}
+.vcalc .ct small{font-size:12px;color:var(--mute);font-weight:700;max-width:96px;line-height:1.25}
+.vcalc .ct.kop b{color:var(--mute);font-weight:600}
+.vcalc .ct.ka b{color:var(--mc)}.vcalc .ct.kb b{color:var(--amber)}
+.vcalc .ct.kres b{color:#fff;background:var(--green);padding:2px 14px;border-radius:14px}
+.vcalc .ct.kbad b{color:#fff;background:var(--red);padding:2px 14px;border-radius:14px}
+.vcalc .ct.ksm b{font-size:22px}
+.vhb{width:100%;max-width:420px;display:grid;gap:14px}
+.vhb .hbr{display:grid;gap:6px}
+.vhb .hbl{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.vhb .hbl b{font-size:17px}.vhb .hbl small{font-size:13px;color:var(--mute)}
+.vhb .hbt{display:flex;gap:3px;height:34px;border-radius:10px;background:var(--soft);overflow:hidden}
+.vhb .hbs{font-style:normal;display:grid;place-items:center;height:100%;background:var(--c);border-radius:8px;transform-origin:left;transform:scaleX(0);opacity:1;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.vhb .hbs.in{transform:none}.vhb .hbs span{color:#fff;font-weight:800;font-size:13px;white-space:nowrap}
+.vbrg{width:100%;max-width:440px;display:grid;justify-items:center;gap:8px}
+.bsvg{width:100%;height:auto;overflow:visible}
+.bsvg .rd{fill:var(--line)}
+.bsvg .lorry{transform:translateX(-60px)}.bsvg .lorry.in{transform:none;transition:transform 1.6s cubic-bezier(.2,.8,.2,1),opacity .5s}
+.bsvg .dim{stroke:var(--ink);stroke-width:1.5;fill:none}
+.bsvg .dt,.bsvg .dt2{font-size:12px;font-weight:800;fill:var(--ink)}
+.bsvg .dk{fill:#9aa3ad}.bsvg .pl{fill:#b4bcc6}
+.bsvg .sgw{fill:#fff;stroke:#c9ced6;stroke-width:1}.bsvg .sgr{fill:#fff;stroke:#d71920;stroke-width:4}
+.bsvg .sgt{fill:#fff;stroke:#d71920;stroke-width:3.5;stroke-linejoin:round}
+.bsvg .st{font-size:10.5px;font-weight:900;text-anchor:middle;fill:#111}.bsvg .st.sm{font-size:9px}
+.bsvg .post{stroke:#8a929c;stroke-width:3}
+.bsvg .ntc{fill:#ffd400;stroke:#111;stroke-width:1}.bsvg .ntt{font-size:9px;font-weight:900;text-anchor:middle;fill:#111}
+.bk i.h{width:auto;height:auto;border:1px solid #111;border-radius:3px;background:#ffd400;font-style:normal;font-size:11px;font-weight:900;padding:1px 4px}
+.bkey{display:grid;gap:6px;width:100%}
+.bk{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:12px;background:var(--soft);font-weight:700;font-size:14px}
+.bk i{width:18px;height:18px;flex:none;border:3.5px solid #d71920;background:#fff}.bk i.c{border-radius:50%}.bk i.t{border:0;background:none;width:0;height:0;border-left:10px solid transparent;border-right:10px solid transparent;border-bottom:17px solid #d71920}
+.vflow{width:100%;max-width:400px;display:grid;justify-items:center;gap:12px}
+.vflow .fq{padding:14px 16px;border-radius:16px;background:var(--mc);color:#fff;font-weight:800;font-size:17px;text-align:center}
+.vflow .fb2{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.vflow .fbr{display:grid;gap:6px;padding:12px;border-radius:14px;background:var(--soft);text-align:center;position:relative}
+.vflow .fbr::before{content:"";position:absolute;top:-12px;left:50%;height:12px;border-left:2px solid var(--line)}
+.vflow .fl{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.vflow .fbr b{font-size:16px}
+.vflow .fbr.a b{color:var(--mc)}.vflow .fbr.g b{color:#8b5cf6}
+.cue.now.fbr{box-shadow:0 0 0 2.5px var(--mc)}
+
+.vtl2.rows{grid-template-columns:1fr}
+.vtl2.rows .t{display:flex;align-items:center;justify-content:flex-start;gap:14px;text-align:left;padding:12px 16px}
+.vtl2.rows .t b{min-width:92px;font-size:30px;flex:none}
+.vtl2.rows .t small{font-size:14.5px;flex:1}
+.vtl2.rows .ti{margin:0;flex:none}
+.vtl2.cols{grid-template-columns:repeat(3,minmax(0,1fr))}
+.vcalc .ct b{white-space:nowrap}
+.vcard p{font-size:20px}
+.vhb .hbs.ow span{background:var(--card);color:var(--amber);padding:2px 8px;border-radius:7px;font-size:12.5px}
 </style>
 </head>
 <body>
@@ -2963,7 +3067,7 @@ lic:{w:"Every driver needs the right licence category, a valid Driver CPC and an
  t:["C1 stops at 7,500 kg. Anything heavier is category C, so a 7.5-tonne licence won't cover an 18-tonner.","C or C1 without +E only allows a trailer up to 750 kg. An artic or drawbar needs C+E.","Including even one National course in the 35 hours makes the Driver CPC card UK-only, because National courses don't meet the EU standard.","International courses are at least 7 hours; National courses can be 3 hours 30. Don't assume every course is 7 hours.","ADR can count towards Driver CPC, but only up to 14 hours, and that's the maximum from all non-Driver CPC courses put together.","The first D4 at 45 is the one people forget: drivers who passed young may not have had a medical for over 20 years."]},
 
 drv:{w:"Transport managers are judged on how their drivers behave. These are the rules drivers most often get wrong, and the ones that cost licences.",
- s:[{h:"Phones",p:["Using a **handheld phone** while driving means **6 penalty points** and a **£200 fine**. If the case goes to court, a lorry driver can be fined up to **£2,500**, much more than a car driver.","**It still counts when stopped.** Sitting in a queue, at traffic lights or in a jam is still driving. The driver must be safely parked with the engine off before picking up the phone. The only exception is calling 999 or 112 in a real emergency when it isn't safe to stop.","**New drivers:** a driver who gets 6 points within 2 years of passing their first driving test loses their licence and has to pass again. So one phone offence ends a new driver's licence.","**Hands-free** (a cradle, voice control or a headset) is legal, but the police can still charge a driver with careless driving if they're distracted. Many operators ban phone calls while driving altogether.","**For you as TM:** never phone a driver you know is driving. Ask them to call back from their next stop, and put it in your company phone policy."],
+ s:[{h:"Phones",p:["Using a **handheld phone** while driving means **6 penalty points** and a **£200 fine**. If the case goes to court, a lorry driver can be fined up to **£2,500**, much more than a car driver.","**It still counts when stopped.** Sitting in a queue, at traffic lights or in a jam is still driving. The driver must be safely parked before picking up the phone. The only exception is calling 999 or 112 in a real emergency when it isn't safe to stop.","**New drivers:** a driver who gets 6 points within 2 years of passing their first driving test loses their licence and has to pass again. So one phone offence ends a new driver's licence.","**Hands-free** (a cradle, voice control or a headset) is legal, but the police can still charge a driver with careless driving if they're distracted. Many operators ban phone calls while driving altogether.","**For you as TM:** never phone a driver you know is driving. Ask them to call back from their next stop, and put it in your company phone policy."],
    q:["A driver reads a text while queuing at traffic lights. Is it an offence?","Yes: the law still applies when stopped in traffic","No, the lorry isn't moving","Only if the engine is running","Only on a motorway","Being stopped in traffic still counts as driving."]},
   {h:"Drink, points and health",p:["**Drink-driving:** the limit is **35 micrograms** of alcohol per 100 ml of breath in England, Wales and Northern Ireland, and **22** in Scotland. The government has consulted on cutting the limit in England and Wales to 22. Check whether that has happened, and teach drivers to have none at all before driving.","**Why it matters for lorry drivers:** a drink-drive ban takes away the whole licence, car and lorry. And alcohol stays in the body overnight, so a driver who drank heavily the night before can still be over the limit for an early start.","**Penalty points:** points from any vehicle go on the driver's one licence. **12 or more points within 3 years** usually means a ban (often 6 months) under the 'totting up' rules. So speeding points in the driver's own car count towards losing their lorry licence too.","**The traffic commissioner** can also act separately on a lorry driver's vocational licence. They can suspend or revoke the lorry entitlement for bad conduct, even when the courts haven't banned the driver from driving a car.","**Health:** drivers must tell DVLA about notifiable medical conditions, or face a fine of up to £1,000. A driver who feels unfit to drive, for example on new medication that makes them drowsy, must say so."],
    q:["What is the breath alcohol limit for driving in Scotland?","22 micrograms per 100 ml","35 micrograms per 100 ml","0","50 micrograms per 100 ml","Scotland's limit is 22. England, Wales and Northern Ireland use 35."]},
@@ -3010,8 +3114,8 @@ weekly:{w:"Weekly rest is where planning goes wrong: a missed or short weekly re
 
 wt:{w:"Working time is separate from drivers' hours. A driver can be legal on driving and still break working time.",
  s:[{h:"What counts",p:["**Working time** is a separate set of rules from drivers' hours. Drivers' hours limit driving to keep roads safe; working time limits total work to protect the worker's health. A driver must meet both.","**What counts as working time:** driving plus **other work**, such as loading, unloading, cleaning the vehicle, checks and paperwork. **Breaks** and **periods of availability** (waiting time known about in advance, when the driver can rest) don't count.","**The limits:** under the Road Transport (Working Time) Regulations 2005, mobile workers can work a maximum of **60 hours** in any single week, and an **average of 48 hours** a week over the reference period. That's normally **17 weeks**, or up to **26 weeks** if a workforce agreement allows.","**No opt-out:** unlike most workers, drivers under the 2005 rules **cannot opt out** of the 48-hour average.","**Example:** a driver drives 45 hours in a week (legal under the 56-hour driving limit) and does 18 hours of loading and checks. That's 63 hours of working time, which breaks the 60-hour weekly maximum, even though the driving was legal."]},
-  {h:"Working out the average",p:["**The average:** add up the hours worked in the reference period, add any leave or sickness, then divide by the number of weeks.","**Leave and sickness count as work for the average.** Each whole day of annual leave, sick leave or family leave counts as **8 hours**, and a whole week as **48**. This stops a driver being made to work extra hours to 'make up' for their holiday.","**Example:** in a 17-week reference period a driver works 760 hours and takes 5 days of annual leave. (760 + 5 × 8) ÷ 17 = 800 ÷ 17 = 47.1 hours a week. That's within the 48-hour average.","**Why the average matters:** a driver can do a 60-hour week when it's busy, but only if they work less in other weeks so the average stays at 48 or below."],
-   x:{t:"Worked example",l:["17-week reference period: 760 hours worked and 5 days of annual leave.","(760 + 5 × 8) ÷ 17 = 800 ÷ 17 = 47.1 hours a week. Within 48."]},
+  {h:"Working out the average",p:["**The average:** add up the hours worked in the reference period, add any leave or sickness, then divide by the number of weeks.","**Leave and sickness count as work for the average.** Each whole day of annual leave, sick leave or family leave counts as **8 hours**, and a whole week as **48**. This stops a driver being made to work extra hours to 'make up' for their holiday.","**Example:** in a 17-week reference period a driver works 760 hours and takes 3 separate days of annual leave. (760 + 3 × 8) ÷ 17 = 784 ÷ 17 = 46.1 hours a week. That's within the 48-hour average.","**Why the average matters:** a driver can do a 60-hour week when it's busy, but only if they work less in other weeks so the average stays at 48 or below."],
+   x:{t:"Worked example",l:["17-week reference period: 760 hours worked and 3 separate days of annual leave.","(760 + 3 × 8) ÷ 17 = 784 ÷ 17 = 46.1 hours a week. Within 48."]},
    q:["How does a day of annual leave count towards the 48-hour average?","As 8 hours","As 0 hours","As 9.6 hours","As 12 hours","Each whole day of leave or sick leave counts as 8 hours."]},
   {h:"Breaks in working time",p:["No more than **6 hours** of work without a break.","If the working day is **6 to 9 hours**, the driver needs at least **30 minutes** of breaks in total. **Over 9 hours** needs at least **45 minutes**. Breaks can be split, but each part must be at least **15 minutes**.","**How it fits with drivers' hours:** both sets of rules apply at once. The drivers' hours 45-minute break after 4h30 of driving often covers the working time break too, but not always.","**Example:** a driver loads for 2 hours, then drives for 4 hours. Driving is under 4h30, but they've worked 6 hours, so they need a break now under working time rules."],
    d:()=>TLD([["O",60],["D",240],["B",45],["D",150],["O",60]],"5 hours of work before the break (under 6). 8h30 in total needs 30 minutes, and 45 were taken."),
@@ -3366,9 +3470,9 @@ carr:{w:"When goods go missing, the contract decides who pays and how much. Your
 });
 
 // sentence start times (s) for the pre-rendered Kokoro narration in audio/<topic>/<scene>.mp3 (generated by tools/tts/gen.py)
-const VAUD={"lic":[[0.0,3.12,6.41,9.29,11.74],[0.0,4.42,9.22,13.3,17.78],[0.0,5.72],[0.0,1.67],[0.0,3.65],[0.0,1.67],[0.0,5.55,10.18],[0.0,2.56,6.21,10.44,17.29],[0.0,1.67],[0.0,4.21,9.22,13.9],[0.0,5.21,10.2,13.26],[0.0,3.84,8.37,11.55,14.84],[0.0,1.9,9.35,13.98,21.26]]};
+const VAUD={"lic":[[0.0,3.12,6.41,9.29,11.74],[0.0,4.42,9.22,13.3,17.78],[0.0,5.72],[0.0,1.67],[0.0,3.65],[0.0,1.67],[0.0,5.55,10.18],[0.0,2.56,6.21,10.44,17.29],[0.0,1.67],[0.0,4.21,9.22,13.9],[0.0,5.21,10.2,13.26],[0.0,3.84,8.37,11.55,14.84],[0.0,1.9,9.35,13.98,21.26]],"drv":[[0.0,4.5,6.21,8.86,11.74],[0.0,4.38,8.75,14.75],[0.0,1.67],[0.0,3.42,10.93,13.73,18.55],[0.0,1.67],[0.0,5.7,11.95,17.35],[0.0,1.67],[0.0,4.35,6.04,9.25,13.15,15.5],[0.0,3.39,7.66,14.83],[0.0,2.61,6.23,10.82,14.13],[0.0,1.9,7.24,13.81,20.17]],"hours":[[0.0,3.97,6.58,9.03],[0.0,6.57,11.82,20.49],[0.0,3.93,7.22],[0.0,1.67],[0.0,3.44,8.26],[0.0,4.78,7.94],[0.0,4.97,8.79,14.58],[0.0,1.67],[0.0,3.12,6.96],[0.0,1.9,6.06,10.82,15.31]],"breaks":[[0.0,4.27,7.11,9.61,11.53],[0.0,6.66,10.03,12.98],[0.0,4.27,7.45,9.91,13.34],[0.0,1.67],[0.0,3.69,6.96,10.35],[0.0,1.67],[0.0,3.33,7.88,13.32],[0.0,5.34,8.88,12.96],[0.0,1.67],[0.0,4.7,8.86,13.26],[0.0,1.9,8.62,14.98,19.98]],"weekly":[[0.0,3.2,5.57,7.43,9.87],[0.0,3.99,7.98],[0.0,5.7,9.03],[0.0,1.67],[0.0,6.62,9.09,11.7],[0.0,3.63,7.81,13.49],[0.0,1.67],[0.0,3.1,9.54,15.52],[0.0,5.14,11.18,17.54],[0.0,1.9,9.18,13.7,17.85]],"wt":[[0.0,4.44,6.75,8.9,10.44],[0.0,5.34,7.54],[0.0,2.56,6.34,11.59],[0.0,2.67,7.47,13.34],[0.0,1.67],[0.0,5.02,8.13,10.55],[0.0,4.08,8.47,12.45],[0.0,4.44,7.32],[0.0,1.67],[0.0,1.9,7.11,12.51,17.57]],"gb":[[0.0,3.78,7.47,10.12],[0.0,4.67,6.98,13.04],[0.0,3.82,9.2,12.66],[0.0,1.67],[0.0,5.76,10.67,13.85],[0.0,1.67],[0.0,1.9,6.06,11.14,15.2]],"tacho":[[0.0,4.35,6.68,8.69],[0.0,3.76,7.66,11.29],[0.0,2.31,6.62,11.19],[0.0,1.67],[0.0,6.55,11.16],[0.0,7.0,13.27],[0.0,1.67],[0.0,4.23,11.38],[0.0,2.97,5.23,8.35,12.02],[0.0,1.9,8.5,14.02,17.33]]};
 // audio version per topic (cache-busting)
-const VAUDV={"lic": "dd43e3c6"};
+const VAUDV={"lic": "dd43e3c6", "drv": "d5792989", "hours": "d4aaf1d5", "breaks": "73912b76", "weekly": "69e20d4b", "wt": "75b12120", "gb": "2d39a063", "tacho": "27350664"};
 
 // ---------- explainer videos ----------
 // Scene: t (template), h (heading), b (narration, one sentence per beat), optional f (quiz feedback narration).
@@ -3425,7 +3529,7 @@ lic:{s:[
   f:["No. An artic needs C plus E.","Category C alone only allows a trailer up to 750 kilograms."]},
  {t:"age",h:"Minimum age for category C",from:16,to:26,
   b:["The minimum age for category C is 21.","A driver can start at 18 if they hold the Driver CPC, or are training for it."]},
- {t:"quiz",h:"Quick check",q:"Can an 18-year-old drive a category C lorry?",o:[["No, not until 21",0],["Yes, with Driver CPC",1]],
+ {t:"quiz",h:"Quick check",q:"Can an 18-year-old drive a category C lorry?",o:[["Yes, with Driver CPC",1],["No, not until 21",0]],
   b:["Quick check.","Can an 18-year-old drive a category C lorry?"],
   f:["Yes, if they hold the Driver CPC, or are training for it.","Without it, the minimum age is 21."]},
  {t:"cpc",h:"Driver CPC",
@@ -3453,41 +3557,81 @@ function vidMins(k){const t=VID[k].s.reduce((a,s)=>a+vDur(s)+1.2+(s.f?vWords(s.f
 
 const vc=(s,cls,inner,tag="div",ex="")=>`<${tag} class="cue ${cls}" data-s="${s}"${ex}>${inner}</${tag}>`;
 const vcu=(s,u,cls,inner,tag="div",ex="")=>vc(s,cls,inner,tag,` data-u="${u}"${ex}`);
-function vScene(v){
- const hd=vc(0,"vhd",esc(v.h),"p"),warn=w=>w?vc(w[1],"vwarn"+(w[2]==="info"?" info":""),`${ic(w[2]==="info"?"info":"alert")}<span>${esc(w[0])}</span>`):"";
- switch(v.t){
- case"title":return `<div class="vt">${vc(0,"vk","Explainer","p")}${vc(0,"vh",esc(v.h),"h2")}${vc(0,"vsub",esc(v.sub),"p")}
-  <div class="vchips">${v.chips.map(c=>vc(c[2],"vchip",`<span>${ic(c[0])}</span>${esc(c[1])}`)).join("")}</div>${v.foot?vc(v.foot[1],"vtag",esc(v.foot[0])):""}</div>`;
- case"weigh":return `<div class="vwg">${hd}${vc(v.plate[2],"vplate",`<small>${esc(v.plate[0])}</small><b>${esc(v.plate[1])}</b>`)}
-  ${v.rows.map(r=>vc(0,"vvrow",`<div class="vvi">${vVeh(r[0],1.75)}</div><b class="vwt">${esc(r[1])}</b>${vc(r[4],"vbadge "+r[3],esc(r[2]),"span")}`)).join("")}</div>`;
- case"tow":return `<div class="vwg">${hd}${v.rows.map(r=>vc(r[4],"vvrow slide",`<div class="vvi">${vVeh(r[0],1.45)}<small>${esc(r[1])}</small></div>${vc(r[4],"vbadge "+r[3],esc(r[2]),"span")}`)).join("")}</div>`;
- case"quiz":return `<div class="vquiz">${vc(0,"vqk",`${ic("target")}Quick check`,"p")}${vc(1,"vqq",esc(v.q),"h3")}
-  <div class="vqo">${v.o.map((o,j)=>vc(1,"",`<button class="vopt" data-vq="${j}">${esc(o[0])}</button>`)).join("")}</div><div class="vqf" id="vqf"></div></div>`;
- case"age":{const p=a=>(a-v.from)/(v.to-v.from)*100,ticks=[];for(let a=v.from;a<=v.to;a++)ticks.push(`<span style="left:${p(a)}%"${a===18||a===21?' class="k"':""}>${a}</span>`);
+const TG={ // tachograph mode symbols
+ drive:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.2"/><path d="M12 14.2v6.3M9.9 11.4 3.8 9.6M14.1 11.4l6.1-1.8"/>',
+ work:'<path d="M5 20 15 9M19 20 9 9"/><path d="M12.3 6.3l5.4 5.4M6.3 11.7l5.4-5.4" stroke-width="3.4"/>',
+ avail:'<rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 20 20 4"/>',
+ rest:'<path d="M3 19V7M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-8v6"/><circle cx="6.6" cy="11.6" r="1.9"/>'};
+const tg=k=>`<svg class="tg" viewBox="0 0 24 24" aria-hidden="true">${TG[k]}</svg>`;
+const SEGC={drive:"var(--mc)",work:"var(--amber)",brk:"var(--green)",rest:"var(--rest)",avail:"var(--purple)",gb:"#8b5cf6",owed:"repeating-linear-gradient(135deg,var(--amber) 0 5px,color-mix(in srgb,var(--amber) 35%,var(--card)) 5px 10px)"};
+const SEGN={drive:"Driving",work:"Other work",brk:"Break",rest:"Rest",avail:"Availability",gb:"GB driving"};
+const hh=h=>String(((Math.round(h*60)/60%24)+24)%24|0).padStart(2,"0")+":"+String(Math.round((h%1+1)%1*60)%60).padStart(2,"0");
+function vNotes(v){const n=[];if(v.warn)n.push(v.warn);(v.notes||[]).forEach(x=>n.push(x));
+ return n.map(w=>vc(w[1],"vwarn"+(w[2]==="info"?" info":w[2]==="ok"?" good":""),`${ic(w[2]==="info"?"info":w[2]==="ok"?"check":"alert")}<span>${esc(w[0])}</span>`)).join("")}
+const VT={
+ title:(v)=>`<div class="vt">${vc(0,"vk","Explainer","p")}${vc(0,"vh",esc(v.h),"h2")}${vc(0,"vsub",esc(v.sub),"p")}
+  <div class="vchips">${v.chips.map(c=>vc(c[2],"vchip",`<span>${ic(c[0])}</span>${esc(c[1])}`)).join("")}</div>${v.foot?vc(v.foot[1],"vtag",esc(v.foot[0])):""}</div>`,
+ weigh:(v,hd)=>`<div class="vwg">${hd}${vc(v.plate[2],"vplate",`<small>${esc(v.plate[0])}</small><b>${esc(v.plate[1])}</b>`)}
+  ${v.rows.map(r=>vc(0,"vvrow",`<div class="vvi">${vVeh(r[0],1.75)}</div><b class="vwt">${esc(r[1])}</b>${vc(r[4],"vbadge "+r[3],esc(r[2]),"span")}`)).join("")}</div>`,
+ tow:(v,hd)=>`<div class="vwg">${hd}${v.rows.map(r=>vc(r[4],"vvrow slide",`<div class="vvi">${vVeh(r[0],1.45)}<small>${esc(r[1])}</small></div>${vc(r[4],"vbadge "+r[3],esc(r[2]),"span")}`)).join("")}</div>`,
+ quiz:(v)=>`<div class="vquiz">${vc(0,"vqk",`${ic("target")}Quick check`,"p")}${vc(1,"vqq",esc(v.q),"h3")}
+  <div class="vqo">${v.o.map((o,j)=>vc(1,"",`<button class="vopt" data-vq="${j}">${esc(o[0])}</button>`)).join("")}</div><div class="vqf" id="vqf"></div></div>`,
+ age:(v,hd)=>{const p=a=>(a-v.from)/(v.to-v.from)*100,ticks=[];for(let a=v.from;a<=v.to;a++)ticks.push(`<span style="left:${p(a)}%"${a===18||a===21?' class="k"':""}>${a}</span>`);
   return `<div class="vage">${hd}<div class="vagew">${vc(0,"amk",`<b>21</b><small>Category C</small>`,"div",` style="left:${p(21)}%"`)}${vc(1,"amk b",`<b>18</b><small>with Driver CPC</small>`,"div",` style="left:${p(18)}%"`)}
-  <div class="vab">${vc(0,"fa","","i",` style="left:${p(21)}%;right:0"`)}${vc(1,"fb","","i",` style="left:${p(18)}%;width:${p(21)-p(18)}%"`)}</div><div class="vat">${ticks.join("")}</div></div><p class="vagel">Driver's age</p></div>`}
- case"cpc":return `<div class="vcpc">${hd}
+  <div class="vab">${vc(0,"fa","","i",` style="left:${p(21)}%;right:0"`)}${vc(1,"fb","","i",` style="left:${p(18)}%;width:${p(21)-p(18)}%"`)}</div><div class="vat">${ticks.join("")}</div></div><p class="vagel">Driver's age</p></div>`},
+ cpc:(v,hd)=>`<div class="vcpc">${hd}
   ${vc(0,"vdqc",`<div class="ph">${ic("user")}</div><div><b>Driver Qualification Card</b><small>On top of the driving licence</small></div>`)}
   <div class="vring cue" data-s="1"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="bg"/><circle cx="60" cy="60" r="52" class="fg"/></svg><div class="rc"><b class="cue" data-s="1" data-count="35" data-cdur="2000">35</b><small>hours</small><small>every 5 years</small></div></div>
-  ${warn(["No valid Driver CPC: fine up to £1,000",2])}</div>`;
- case"stack":{const blk=j=>`<div class="sb">${j<4?vc(3,"l","7 h","span"):vcu(3,3,"l","7 h","span")+vc(4,"l nat","National","span")}</div>`;
+  ${vNotes({warn:["No valid Driver CPC: fine up to £1,000",2]})}</div>`,
+ stack:(v,hd)=>{const blk=j=>`<div class="sb">${j<4?vc(3,"l","7 h","span"):vcu(3,3,"l","7 h","span")+vc(4,"l nat","National","span")}</div>`;
   return `<div class="vstk">${hd}<div class="vtiles">${vc(1,"vtile",`<h3>International</h3><b>7 h</b><small>minimum</small>`)}${vc(2,"vtile b",`<h3>National</h3><b>3½ h</b><small>can be this short</small>`)}</div>
   <div class="vblocks cue" data-s="3"><p>Your 35 hours</p><div class="row">${[0,1,2,3,4].map(blk).join("")}</div></div>
-  <div class="vres">${vcu(3,3,"vbadge ce2","Card valid in UK + EU","span")}${vc(4,"vbadge uk","Card valid in UK only","span")}</div></div>`}
- case"hours":{let c=[];v.segs.forEach(s=>{for(let k=0;k<s[0];k++)c.push(`<i class="cue" data-s="${s[3]}" style="--c:${s[2]};--k:${k}"></i>`)});
+  <div class="vres">${vcu(3,3,"vbadge ce2","Card valid in UK + EU","span")}${vc(4,"vbadge uk","Card valid in UK only","span")}</div></div>`},
+ hours:(v,hd)=>{let c=[];v.segs.forEach(s=>{for(let k=0;k<s[0];k++)c.push(`<i class="cue" data-s="${s[3]}" style="--c:${s[2]};--k:${k}"></i>`)});
   return `<div class="vhr">${hd}${v.top.map(t=>vc(t[1],"vbigt"+(t[2]?" "+t[2]:""),esc(t[0]),"p")).join("")}<div class="vcells">${c.join("")}</div>
-  <div class="vleg">${v.segs.map(s=>vc(s[3],"",`<i style="background:${s[2]}"></i>${esc(s[1])}`,"span")).join("")}${(v.chips||[]).map(x=>vc(x[1],"",`<i class="ring"></i>${esc(x[0])}`,"span")).join("")}</div>${warn(v.warn)}</div>`}
- case"track":{const P2={"1st":0,45:28,50:41,55:54,60:67,65:80},yr=[[66,84],[67,88],[68,92],[69,96],[70,100]],pts=[["1st","First licence",0],[45,"",1],[50,"",1],[55,"",1],[60,"",1],[65,"",1]];
+  <div class="vleg">${v.segs.map(s=>vc(s[3],"",`<i style="background:${s[2]}"></i>${esc(s[1])}`,"span")).join("")}${(v.chips||[]).map(x=>vc(x[1],"",`<i class="ring"></i>${esc(x[0])}`,"span")).join("")}</div>${vNotes(v)}</div>`},
+ track:(v,hd)=>{const P2={"1st":0,45:28,50:41,55:54,60:67,65:80},yr=[[66,84],[67,88],[68,92],[69,96],[70,100]],pts=[["1st","First licence",0],[45,"",1],[50,"",1],[55,"",1],[60,"",1],[65,"",1]];
   return `<div class="vtrk">${hd}<div class="vax"><span class="gap"></span><div class="tmk" data-mv='{"0":"0%","1":"80%","2":"100%"}' style="left:0%"><span>${ic("truck")}</span></div>
   ${pts.map(x=>vc(x[2],"td",`<i></i><b>${x[0]==="1st"?"Start":x[0]}</b>${x[1]?`<small>${x[1]}</small>`:""}`,"div",` style="left:${P2[x[0]]}%;--dl:${(x[2]?((P2[x[0]]-20)/60*2.4):0).toFixed(2)}s"`)).join("")}
   ${yr.map((a,j)=>vc(2,"ty","<i></i>","div",` style="left:${a[1]}%;--dl:${(0.4+j*0.15).toFixed(2)}s"`)).join("")}</div>
-  ${vc(2,"tyl","Then every year from 65","p")}<p class="vagel">Driver's age</p>${warn(["Late D4 = lorry entitlement lapses",3])}</div>`}
- case"list":return `<div class="vli">${hd}${v.items.map(t=>vc(t[1],"",`<span>${ic("check")}</span>${esc(t[0])}`)).join("")}</div>`;
- case"end":return `<div class="vli vend">${hd}${v.items.map(t=>vc(t[1],"",`<span>${ic("check")}</span>${esc(t[0])}`)).join("")}
-  ${vc(v.btn,"vbtns",`<button class="btn" data-vact="lesson">${ic("play")}Start the lesson</button><button class="btn ghost" data-vact="again">${ic("again")}Watch again</button>`)}</div>`;
- }
- return "";
-}
+  ${vc(2,"tyl","Then every year from 65","p")}<p class="vagel">Driver's age</p>${vNotes({warn:["Late D4 = lorry entitlement lapses",3]})}</div>`},
+ list:(v,hd)=>`<div class="vli">${hd}${v.items.map(t=>vc(t[1],"",`<span>${ic(t[2]||"check")}</span>${esc(t[0])}`)).join("")}${vNotes(v)}</div>`,
+ end:(v,hd)=>`<div class="vli vend">${hd}${v.items.map(t=>vc(t[1],"",`<span>${ic("check")}</span>${esc(t[0])}`)).join("")}
+  ${vc(v.btn,"vbtns",`<button class="btn" data-vact="lesson">${ic("play")}Start the lesson</button><button class="btn ghost" data-vact="again">${ic("again")}Watch again</button>`)}</div>`,
+ // ---- new templates ----
+ stats:(v,hd)=>`<div class="vst">${hd}<div class="vtl2 n${v.tiles.length}${v.cols?" cols":v.tiles.length%2?" rows":""}">${v.tiles.map(t=>vc(t[2],"t "+(t[3]||"blue"),`${t[4]?`<span class="ti">${t[4].startsWith("tg:")?tg(t[4].slice(3)):ic(t[4])}</span>`:""}<b>${esc(t[0])}</b><small>${esc(t[1])}</small>`)).join("")}</div>${vNotes(v)}</div>`,
+ vs:(v,hd)=>{const card=(c,b)=>vc(c[3],"vcard"+(b?" b":""),`<h3>${esc(c[0])}</h3><p>${esc(c[1])}</p>${vc(c[4]??c[3],"vfoot",esc(c[2]),"small")}`);
+  return `<div class="vvs-w">${hd}<div class="vvs">${card(v.a)}${card(v.c,1)}</div>${vNotes(v)}</div>`},
+ icons:(v,hd)=>`<div class="vic">${hd}<div class="vicg">${v.tiles.map(t=>vc(t[3],"it"+(t[4]?" "+t[4]:""),`<span>${tg(t[0])}</span><b>${esc(t[1])}</b>${t[2]?`<small>${esc(t[2])}</small>`:""}`)).join("")}</div>${vNotes(v)}</div>`,
+ day:(v,hd)=>{const span=v.to-v.from,x=h=>((h-v.from)/span*100).toFixed(2),step=v.step||(span>30?24:span>12?2:1),types=[];
+  v.segs.forEach(s=>{if(!types.find(t=>t[0]===s[2]))types.push([s[2],s[4]]);else{const t=types.find(t=>t[0]===s[2]);t[1]=Math.min(t[1],s[4])}});
+  const ticks=[];if(v.ticks)v.ticks.forEach(t=>ticks.push([t[0],t[1]]));else for(let h=Math.ceil(v.from/step)*step;h<=v.to+1e-6;h+=step)ticks.push([h,v.hours?h+" h":hh(h)]);
+  return `<div class="vday">${hd}<div class="vdw${v.zones&&v.braces?" hz":""}">
+  <div class="vbr">${(v.braces||[]).map(b=>vc(b[3],"br",`<span>${esc(b[2])}</span>`,"div",` style="left:${x(b[0])}%;width:${x(b[1]-b[0]+v.from)}%"`)).join("")}</div>
+  <div class="vtr">${(v.zones||[]).map(z=>vc(z[3],"zn",`<span>${esc(z[2])}</span>`,"div",` style="left:${x(z[0])}%;width:${x(z[1]-z[0]+v.from)}%"`)).join("")}
+  ${v.segs.map(s=>(s[5]!=null?vcu:(a,u,...r)=>vc(a,...r))(s[4],s[5],"sg"+(s[1]-s[0]<span*0.13?" sm":"")+(s[6]?" "+s[6]:""),`<span>${esc(s[3]||"")}</span>`,"div",` style="left:${x(s[0])}%;width:${x(s[1]-s[0]+v.from)}%;--c:${SEGC[s[2]]}"`)).join("")}
+  ${(v.marks||[]).map(m=>vc(m[2],"mk"+(+x(m[0])>70?" r":+x(m[0])<30?" l":""),`<span>${esc(m[1])}</span>`,"div",` style="left:${x(m[0])}%"`)).join("")}</div>
+  <div class="vtk">${ticks.map((t,j)=>`<span class="${+x(t[0])<4?"f":+x(t[0])>96?"l":""}" style="left:${x(t[0])}%">${esc(t[1])}</span>`).join("")}</div>${(v.marks||[]).length?'<div class="vmkpad"></div>':""}</div>
+  <div class="vleg">${types.filter(t=>!v.nolegend).map(t=>vc(t[1],"",`<i style="background:${SEGC[t[0]]}"></i>${SEGN[t[0]]}`,"span")).join("")}</div>${vNotes(v)}</div>`},
+ week:(v,hd)=>{const mx=v.max||11;
+  return `<div class="vwk">${hd}<div class="vwb">${v.cap?vc(v.cap[2],"cap",`<span>${esc(v.cap[1])}</span>`,"div",` style="bottom:${v.cap[0]/mx*100}%"`):""}
+  ${v.days.map(d=>`<div class="dc">${vc(d[3],"bar"+(d[2]?" "+d[2]:""),d[1]?`<b>${d[1]}</b>`:"","div",` style="height:${d[1]/mx*100}%"`)}<small>${esc(d[0])}</small></div>`).join("")}</div>
+  ${v.total?vc(v.total[1],"vtot",esc(v.total[0]),"p"):""}${v.brace?vc(v.brace[1],"wbr",`<span>${esc(v.brace[0])}</span>`):""}${vNotes(v)}</div>`},
+ calc:(v,hd)=>`<div class="vcalc">${hd}${v.rows.map(r=>`<div class="cr">${r.map(t=>vc(t[1],"ct"+(t[2]?" "+t[2].split(" ").map(c=>"k"+c).join(" "):""),`<b>${esc(t[0])}</b>${t[3]?`<small>${esc(t[3])}</small>`:""}`,"span")).join("")}</div>`).join("")}${vNotes(v)}</div>`,
+ hbars:(v,hd)=>`<div class="vhb">${hd}${v.rows.map(r=>vc(r[3],"hbr",`<div class="hbl"><b>${esc(r[0])}</b>${r[2]?`<small>${esc(r[2])}</small>`:""}</div><div class="hbt">${r[1].map(sg=>vc(sg[3]??r[3],"hbs"+(sg[1]==="owed"?" ow":""),`<span>${esc(sg[2]||"")}</span>`,"i",` style="width:${sg[0]/v.max*100}%;--c:${SEGC[sg[1]]||sg[1]}"`)).join("")}</div>`)).join("")}${vNotes(v)}</div>`,
+ bridge:(v,hd)=>`<div class="vbrg">${hd}<svg viewBox="0 0 320 180" class="bsvg" aria-hidden="true">
+  <rect x="0" y="168" width="320" height="4" class="rd"/>
+  <g class="cue lorry" data-s="0">${vVeh("r18",1.5).replace('<svg class="veh"','<svg class="veh" x="22" y="96"')}
+   <path d="M14 99v69M10 99h8M10 168h8" class="dim"/><text x="18" y="92" class="dt">${esc(v.lorry)}</text>
+   <rect x="120" y="113" width="34" height="14" rx="3" class="ntc"/><text x="137" y="123" class="ntt">${esc(v.lorry)}</text></g>
+  <g class="cue" data-s="1"><rect x="232" y="80" width="88" height="24" class="dk"/><rect x="232" y="104" width="14" height="64" class="pl"/><rect x="306" y="104" width="14" height="64" class="pl"/>
+   <path d="M224 104v64M220 104h8M220 168h8" class="dim"/></g>
+  <g class="cue" data-s="2"><circle cx="276" cy="56" r="21" class="sgw"/><circle cx="276" cy="56" r="17.5" class="sgr"/><text x="276" y="60.5" class="st">${esc(v.sign)}</text></g>
+  <g class="cue" data-s="3"><path d="M200 168V130" class="post"/><path d="M200 90l23 38h-46z" class="sgt"/><text x="200" y="121" class="st sm">${esc(v.sign)}</text></g>
+  </svg><div class="bkey">${vc(0,"bk",`<i class="h">${esc(v.lorry)}</i>Over 3 m: height shown in the cab`)}${vc(2,"bk",`<i class="c"></i>Red circle: over this height must not pass`)}${vc(3,"bk",`<i class="t"></i>Red triangle: warning of the headroom ahead`)}</div>${vNotes(v)}</div>`,
+ flow:(v,hd)=>`<div class="vflow">${hd}${vc(0,"fq",esc(v.q))}<div class="fb2">${v.br.map(b=>vc(b[2],"fbr "+(b[3]||""),`<span class="fl">${esc(b[0])}</span><b>${esc(b[1])}</b>`)).join("")}</div>${vNotes(v)}</div>`
+};
+function vScene(v){const hd=vc(0,"vhd",esc(v.h),"p");return VT[v.t]?VT[v.t](v,hd):""}
 
 const VS={on:false};
 const vCanSpeak=()=>"speechSynthesis" in window&&typeof SpeechSynthesisUtterance!=="undefined";
@@ -3613,6 +3757,226 @@ function vShowFb(i,speak){
 function vEnd(){vStop();VS.playing=false;VS.done=true;const el=$("#vid");if(!el)return;el.querySelectorAll(".vseg button").forEach(x=>{x.classList.remove("c");x.classList.add("d")});vCue(99);vBtn()}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-vid]");if(b){e.preventDefault();vOpen(b.dataset.vid)}});
 addEventListener("hashchange",()=>{if(VS.on)vClose()});
+
+// ---------- Unit 1 explainers (Managing drivers) ----------
+// Scene fields: see video.js. Beat indices (s) must match the sentence in b that introduces each element.
+Object.assign(P,{phone:"M8 3h8a1.5 1.5 0 0 1 1.5 1.5v15A1.5 1.5 0 0 1 16 21H8a1.5 1.5 0 0 1-1.5-1.5v-15A1.5 1.5 0 0 1 8 3zM11 18h2",
+ moon:"M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z",split:"M12 3v18M5 8h4M15 16h4",bed:"M3 19V7M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-8v6",cal:"M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"});
+Object.assign(VID,{
+drv:{s:[
+ {t:"title",h:"Driver essentials",sub:"Rules every driver lives by",
+  chips:[["phone","Phones",1],["alert","Drink and penalty points",2],["map","Height and low bridges",3],["clock","The tachograph and daily checks",4]],
+  b:["Some rules apply to every lorry driver, every single day.","Phones.","Drink and penalty points.","Vehicle height and low bridges.","And the tachograph and daily checks."]},
+ {t:"stats",h:"Handheld phone",tiles:[["6","penalty points",1,"red","phone"],["£200","fixed penalty",1,"red"],["£2,500","maximum fine in court for a lorry driver",2,"red"]],
+  warn:["Still counts when stopped at lights or in traffic",3],
+  b:["Using a handheld phone while driving is a serious offence.","It means 6 penalty points and a £200 fine.","If it goes to court, a lorry driver can be fined up to £2,500.","And it still counts when you're stopped at lights, or queuing in traffic."]},
+ {t:"quiz",h:"Quick check",q:"A driver reads a text while stopped at red lights. Is that legal?",o:[["No, it still counts as driving",1],["Yes, the lorry isn't moving",0]],
+  b:["Quick check.","A driver reads a text while stopped at red lights. Is that legal?"],
+  f:["No. Stopped in traffic still counts as driving.","The driver must be safely parked before using the phone."]},
+ {t:"stats",h:"Drink and points",tiles:[["35","micrograms per 100 ml of breath: England, Wales and NI",1,"blue"],["22","micrograms in Scotland",2,"amber"],["12","points in 3 years usually means a ban",3,"red"]],
+  warn:["Points from the driver's own car count too",4],
+  b:["Drink-drive limits are lower in Scotland.","In England, Wales and Northern Ireland, the limit is 35 micrograms per 100 millilitres of breath.","In Scotland, it's 22.","And 12 penalty points within 3 years usually means a ban.","Points from the driver's own car count too, because there's only one licence."]},
+ {t:"quiz",h:"Quick check",q:"A driver has 9 points from speeding in their own car. Is their lorry licence at risk?",o:[["No, it's a different vehicle",0],["Yes, it's one licence",1]],
+  b:["Quick check.","A driver has 9 points from speeding in their own car. Is their lorry licence at risk?"],
+  f:["Yes. There's only one licence.","Three more points within the 3 years would usually mean a ban from driving anything."]},
+ {t:"bridge",h:"Height and low bridges",lorry:"4.4 m",clear:"14 ft 0 in",sign:"14'0\"",
+  b:["If a vehicle is over 3 metres tall, its travelling height must be shown in the cab.","Low bridges are normally signed when they're under 16 feet 6 inches, about 5 metres.","A red circle is an order: vehicles taller than the height shown must not go under.","A red triangle is a warning of the headroom ahead."]},
+ {t:"quiz",h:"Quick check",q:"Your curtain-sider is 4.4 m. The bridge sign says 14 ft 0 in, about 4.27 m. Do you go under?",o:[["Yes, it fits",0],["No, find another route",1]],
+  b:["Quick check.","Your curtain-sider is 4.4 metres. The bridge sign says 14 feet 0 inches, about 4.27 metres. Do you go under?"],
+  f:["No. 4.4 metres is taller than 4.27, so find another route.","Know your vehicle's height in both feet and metres, because many signs show both."]},
+ {t:"icons",h:"The tachograph's modes",tiles:[["drive","Driving","",1],["work","Other work","Loading, paperwork",2],["avail","Availability","Waiting, known in advance",3],["rest","Break or rest","Free time to recover",4]],
+  notes:[["Wrong mode? Correct it with a signed manual entry",5,"info"]],
+  b:["The tachograph records what the driver is doing, all day.","Driving.","Other work, like loading and paperwork.","Availability, such as waiting at a delivery point.","And breaks or rest.","If something is recorded wrongly, the driver corrects it with a signed manual entry."]},
+ {t:"stats",h:"London lorry safety permit",tiles:[["12 t","lorries over this need a free permit",1,"blue","truck"],["3★","Direct Vision rating, or safety kit fitted",2,"green","star"],["£550","maximum penalty without one",3,"red"]],
+  b:["London has its own lorry safety permit.","Any lorry over 12 tonnes needs one. The permit is free.","It needs a 3-star Direct Vision rating, or extra safety equipment fitted, like cameras and sensors.","Without a permit, the operator can be charged up to £550."]},
+ {t:"list",h:"The walkaround check",items:[["Every day, before the vehicle is used",1,"cal"],["Lights, tyres, wheel nuts, brakes, mirrors, load",2,"wrench"],["Defects reported in writing",3,"doc"],["Dangerous defects fixed before it goes out",4,"alert"]],
+  b:["Last, the walkaround check.","It's done every day, before the vehicle is used.","Lights, tyres, wheel nuts, brakes, mirrors and the load are all checked.","Any defects are reported in writing.","And dangerous defects must be fixed before the vehicle goes out."]},
+ {t:"end",h:"In brief",items:[["Phone: 6 points + £200, even when stopped",1],["Drink: 35 µg, 22 in Scotland · 12 points = usually a ban",2],["Over 3 m: height in the cab · red circle = must not pass",3]],btn:4,
+  b:["Quick recap.","Handheld phone: 6 points and £200, even when stopped in traffic.","The drink limit is 35, or 22 in Scotland, and 12 points usually means a ban.","Over 3 metres, show the height in the cab, and never go under a red circle lower than your vehicle.","Now try the lesson to lock it in."]}
+]},
+
+hours:{s:[
+ {t:"title",h:"Driving limits",sub:"How long a driver can drive",
+  chips:[["truck","Who the rules cover",1],["clock","The daily limit",2],["chart","Weekly and fortnightly limits",3]],
+  b:["Driving limits stop tired drivers causing crashes.","First, who the rules cover.","Then, the daily limit.","And finally, the weekly and fortnightly limits."]},
+ {t:"stats",h:"Who's covered",tiles:[["3.5 t","goods vehicles over this, trailer included",1,"blue","truck"],["2.5 t","vans on international hire or reward, from July 2026",2,"amber"],["Exempt","for example Armed Forces vehicles on their own tasks",3,"green","shield"]],
+  b:["Most lorries follow the assimilated rules: the EU drivers' hours rules, kept in UK law.","They cover goods vehicles over 3.5 tonnes, including any trailer.","Since July 2026, vans over 2.5 tonnes doing international work for hire or reward are covered too.","Some vehicles are exempt, like Armed Forces vehicles used for their own tasks."]},
+ {t:"week",h:"Daily driving",max:11,cap:[9,"9 h",0],days:[["Mon",9,"",0],["Tue",10,"hi",1],["Wed",9,"",0],["Thu",10,"hi",1],["Fri",9,"",0],["Sat",0,"",0],["Sun",0,"",0]],brace:["Fixed week: Mon 00:00 to Sun 24:00",2],
+  b:["The normal daily limit is 9 hours of driving.","Twice a week, it can go up to 10 hours.","That's twice in each fixed week, which runs from midnight on Monday to the end of Sunday."]},
+ {t:"quiz",h:"Quick check",q:"10 hours on Monday and 10 on Wednesday. Can the driver do 10 hours on Friday?",o:[["No, only 9",1],["Yes",0]],
+  b:["Quick check.","A driver did 10 hours on Monday, and 10 on Wednesday. Can they do 10 hours on Friday?"],
+  f:["No. Only two 10-hour days are allowed in a fixed week.","Friday is limited to 9 hours. The count resets next Monday."]},
+ {t:"day",h:"A driving day isn't a calendar day",from:16,to:32,step:4,
+  segs:[[16,18,"rest","Rest",1],[18,22,"drive","Drive",1],[22,22.75,"brk","",1],[22.75,27,"drive","Drive",1],[27,27.75,"brk","",1],[27.75,29,"drive","",1],[29,32,"rest","Rest",1]],
+  braces:[[18,29,"One driving 'day': 18:00 to 05:00",2]],
+  b:["A driving day isn't midnight to midnight.","It's the time between the end of one daily rest and the start of the next.","So a night shift from 6 in the evening to 5 in the morning counts as one driving day."]},
+ {t:"week",h:"The weekly limit",max:11,days:[["Mon",9,"",1],["Tue",10,"hi",1],["Wed",9,"",1],["Thu",10,"hi",1],["Fri",9,"",1],["Sat",9,"",1],["Sun",0,"",1]],total:["56 hours in one fixed week",1],
+  notes:[["The maximum, not a target to hit every week",2,"info"]],
+  b:["In one fixed week, the most a driver can drive is 56 hours.","That's about six full days of driving.","But a driver can't do 56 hours week after week."]},
+ {t:"calc",h:"The 90-hour fortnight",rows:[[["90 h",0,"a","any 2 weeks in a row"],["−",1,"op"],["56 h",1,"b","last week"],["=",2,"op"],["34 h",2,"res","this week's max"]]],
+  notes:[["Always check last week before planning this one",3,"info"]],
+  b:["Over any two fixed weeks in a row, the limit is 90 hours of driving.","So if a driver did 56 hours last week,","they can only do 34 this week, because 90 minus 56 is 34.","Always check last week before planning this one."]},
+ {t:"quiz",h:"Quick check",q:"Last week the driver drove 30 hours. What's the most they can drive this week?",o:[["60 hours",0],["34 hours",0],["56 hours",1]],
+  b:["Quick check.","Last week, the driver drove 30 hours. What's the most they can drive this week?"],
+  f:["56 hours.","90 minus 30 is 60, but the weekly limit of 56 still applies."]},
+ {t:"vs",h:"Two different weekly limits",a:["Driving","56 h","maximum driving in a week",1],c:["Working time","60 h","maximum work in a week, driving included",2],
+  b:["Don't mix up two different weekly limits.","56 hours is the most driving in a week.","60 hours is the most working time, which includes loading and all other work."]},
+ {t:"end",h:"In brief",items:[["9 h a day · 10 h twice in a fixed week",1],["56 h in a week · 90 h over any 2 weeks",2],["Fixed week: Monday 00:00 to Sunday 24:00",3]],btn:4,
+  b:["Quick recap.","9 hours a day, or 10 hours twice in a fixed week.","56 hours in a week, and 90 over any two weeks in a row.","The fixed week runs from midnight on Monday to the end of Sunday.","Now try the lesson to lock it in."]}
+]},
+
+breaks:{s:[
+ {t:"title",h:"Breaks and daily rest",sub:"Keeping drivers alert",
+  chips:[["clock","The 4½-hour rule",1],["split","Splitting a break",2],["bed","Daily rest",3],["users","Two-driver crews",4]],
+  b:["Breaks and rest keep drivers alert, and keep everyone safe.","The four and a half hour rule.","How a break can be split.","Daily rest.","And crews with two drivers."]},
+ {t:"day",h:"45 minutes after 4½ hours",from:0,to:6,step:1,hours:1,
+  segs:[[0,4.5,"drive","4 h 30 driving",1],[4.5,5.25,"brk","45 min",2],[5.25,6,"drive","",3]],
+  braces:[[0,4.5,"Max 4 h 30",1]],notes:[["After a full break, the count starts again from zero",3,"ok"]],
+  b:["After no more than 4 and a half hours of driving, a driver must take at least a 45-minute break.","That's the 4 and a half hours of driving.","Then the 45-minute break.","After a full break, the driving count starts again from zero."]},
+ {t:"day",h:"Loading isn't a break",from:0,to:6,step:1,hours:1,
+  segs:[[0,2,"drive","2 h",1],[2,3,"work","Load",2],[3,5.5,"drive","2 h 30",3]],marks:[[5.5,"Break due",4]],
+  b:["Loading and paperwork are work, so they don't count as a break.","Here, the driver drives for 2 hours,","does an hour of loading,","then drives another 2 and a half hours.","That's 4 and a half hours of driving, so the break is due now."]},
+ {t:"quiz",h:"Quick check",q:"2 hours driving, 1 hour loading, 2½ hours driving. Did the loading count as a break?",o:[["Yes, the driver wasn't driving",0],["No, loading is work",1]],
+  b:["Quick check.","Two hours of driving, an hour of loading, then two and a half hours of driving. Did the loading count as a break?"],
+  f:["No. Loading is other work, not a break.","A break must be time the driver can use freely to recover."]},
+ {t:"day",h:"Splitting the 45 minutes",from:0,to:5.5,step:1,hours:1,
+  segs:[[0,2,"drive","",0],[2,2.25,"brk","",1],[2.25,4.75,"drive","",2],[4.75,5.25,"brk","30",2]],
+  marks:[[2.12,"15 min first",1]],notes:[["Always 15 first, then 30. Never the other way round",3]],
+  b:["The 45 minutes can be split into two parts.","First, a break of at least 15 minutes.","Then later, a break of at least 30 minutes.","The order matters: 15 first, then 30, never the other way round."]},
+ {t:"quiz",h:"Quick check",q:"Can a driver take 30 minutes first, then 15?",o:[["No, it must be 15 then 30",1],["Yes, it adds up to 45",0]],
+  b:["Quick check.","Can a driver take 30 minutes first, then 15?"],
+  f:["No. It must be 15 minutes first, then 30.","And any stop under 15 minutes doesn't count at all."]},
+ {t:"hbars",h:"Daily rest",max:13,rows:[["Regular",[[11,"var(--rest)","11 h"]],"one block",1],["Reduced",[[9,"var(--purple)","9 h"]],"no more than 3 times between weekly rests",2],["Split",[[3,"var(--rest)","3 h"],[9,"var(--rest)","9 h"]],"3 h first, then 9 h: 12 h in total",3]],
+  b:["After the day's work comes daily rest.","A regular daily rest is at least 11 hours in one block.","It can be reduced to 9 hours, but no more than 3 times between weekly rests.","Or it can be split: 3 hours first, then 9 hours, making 12 in total."]},
+ {t:"day",h:"The 24-hour window",from:6,to:30,step:4,
+  segs:[[6,19,"drive","Working day",1],[19,30,"rest","11 h rest",2]],marks:[[21,"9 h rest could start here",3]],braces:[[6,30,"24 hours from the end of the last rest",0]],nolegend:1,
+  b:["Daily rest must be finished within 24 hours of the end of the last rest.","If the last rest ended at 6 in the morning,","an 11-hour rest must start by 7 in the evening.","With a reduced, 9-hour rest, the driver could work until 9 at night."]},
+ {t:"quiz",h:"Quick check",q:"The last rest ended at 05:00. For a regular 11-hour rest, when must it start?",o:[["By 16:00",0],["By 18:00",1],["By 20:00",0]],
+  b:["Quick check.","The last rest ended at 5 in the morning. For a regular, 11-hour rest, when must it start?"],
+  f:["By 18:00.","5 in the morning plus 24 hours is 5 the next morning. Take away 11 hours, and the rest must start by 6 in the evening."]},
+ {t:"vs",h:"Two drivers on board",a:["One driver","11 h","rest within 24 hours (9 h if reduced)",0],c:["Two drivers","9 h","rest each, within 30 hours",1,2],
+  notes:[["Passenger seat on the move: can be a break, never daily rest",3,"info"]],
+  b:["With two drivers on board, the lorry can keep moving much longer.","Each driver still needs at least 9 hours of daily rest.","But they get 30 hours to fit it in, instead of 24.","Time in the passenger seat can count as a break, but daily rest must be taken with the lorry stopped."]},
+ {t:"end",h:"In brief",items:[["45 min break after 4 h 30 driving · split 15 then 30",1],["Daily rest: 11 h · 9 h reduced, 3 times · or 3 + 9",2],["Finish within 24 h · 30 h with two drivers",3]],btn:4,
+  b:["Quick recap.","A 45-minute break after 4 and a half hours of driving, which can be split 15, then 30.","Daily rest is 11 hours, or 9 reduced up to 3 times, or split 3 plus 9.","It must be finished within 24 hours, or 30 with two drivers.","Now try the lesson to lock it in."]}
+]},
+
+weekly:{s:[
+ {t:"title",h:"Weekly rest",sub:"The long rest every week",
+  chips:[["clock","How long it must be",1],["cal","When it's due",2],["again","Paying back a short one",3],["home","Where it's taken",4]],
+  b:["Every week, drivers need a long rest.","How long it must be.","When it's due.","Paying back a short one.","And where it can be taken."]},
+ {t:"hbars",h:"Regular or reduced",max:46,rows:[["Regular",[[45,"var(--rest)","45 h"]],"at least",0],["Reduced",[[24,"var(--purple)","24 h"],[21,"owed","21 h owed",2]],"at least",1]],
+  b:["A regular weekly rest is at least 45 hours.","A reduced weekly rest is at least 24 hours.","Anything short of 45 has to be paid back later."]},
+ {t:"day",h:"When it's due",from:0,to:150,ticks:[[0,"Mon 06:00"],[48,"Wed"],[96,"Fri"],[144,"Sun 06:00"]],
+  segs:[[0,13,"drive","",1],[24,37,"drive","",1],[48,61,"drive","",1],[72,85,"drive","",1],[96,109,"drive","",1],[120,133,"drive","",1]],
+  braces:[[0,144,"144 hours: six 24-hour periods",1]],marks:[[144,"Weekly rest must start by here",2]],nolegend:1,
+  b:["A weekly rest must start within six 24-hour periods of the end of the last one.","That's 144 hours.","So if the last weekly rest ended at 6 on Monday morning, the next must start by 6 on Sunday morning."]},
+ {t:"quiz",h:"Quick check",q:"The last weekly rest ended at 08:00 on Tuesday. When must the next one start?",o:[["By 08:00 Sunday",0],["By midnight Sunday",0],["By 08:00 Monday",1]],
+  b:["Quick check.","The last weekly rest ended at 8 on Tuesday morning. When must the next one start?"],
+  f:["By 8 on Monday morning.","144 hours is exactly six days after the rest ended, not the end of the calendar week."]},
+ {t:"stats",h:"The two-week rule",cols:1,tiles:[["45 h","Week 1: regular",1,"grey","bed"],["24 h","Week 2: reduced",1,"purple","bed"],["45 h","Week 3: regular",2,"grey","bed"]],
+  notes:[["International drivers: two reduced in a row, under strict conditions",3,"info"]],
+  b:["In any two weeks in a row, a driver needs two regular weekly rests, or one regular and one reduced.","So a short week of rest","must sit next to a full one.","International drivers can take two reduced rests in a row, but only under strict conditions."]},
+ {t:"calc",h:"Paying it back",rows:[[["45 h",1,"a","regular"],["−",1,"op"],["30 h",0,"b","taken"],["=",1,"op"],["15 h",1,"bad","owed"]]],
+  notes:[["Paid back in one block, by the end of the 3rd week after",2,"info"],["Attached to another rest of at least 9 hours",3,"info"]],
+  b:["Say a driver takes a 30-hour weekly rest.","45 minus 30 means 15 hours are owed.","Those 15 hours must be paid back in one block, by the end of the third week after.","And the block is attached to another rest of at least 9 hours."]},
+ {t:"quiz",h:"Quick check",q:"A driver owes 15 hours. Can they pay it back as 5 hours on three different days?",o:[["Yes, within 3 weeks",0],["No, it must be one block",1]],
+  b:["Quick check.","A driver owes 15 hours. Can they pay it back as 5 hours, on three different days?"],
+  f:["No. It must be paid back in one block,","added to another rest of at least 9 hours, by the end of the third week."]},
+ {t:"vs",h:"Where the rest is taken",a:["Reduced weekly rest","In the cab: OK","if parked, with proper sleeping facilities",1],c:["Regular weekly rest","Not in the cab","the operator pays for accommodation",2],
+  notes:[["Plan work so drivers get home or to base every 4 weeks",3,"info"]],
+  b:["Where the rest is taken matters too.","A reduced weekly rest can be taken in the cab, if it's parked with suitable sleeping facilities.","A regular weekly rest can't be taken in the vehicle: the operator pays for accommodation.","And work must be planned so drivers can get home, or back to base, at least every 4 weeks."]},
+ {t:"stats",h:"The reach-home extension",tiles:[["+1 h","to reach home or base for a weekly rest",1,"blue","home"],["+2 h","for a regular weekly rest, after a 30-minute break",2,"amber","home"]],
+  warn:["Genuine surprises only · record the reason · pay the time back",3],
+  b:["If something unexpected happens, like a road closure, there's a safety valve.","A driver can drive up to 1 extra hour to get home, or back to base, for a weekly rest.","Or up to 2 extra hours for a regular weekly rest, if they take a 30-minute break first.","It's only for genuine surprises: the reason is recorded, and the extra time is paid back."]},
+ {t:"end",h:"In brief",items:[["Regular 45 h · reduced 24 h, shortfall paid back in one block",1],["Must start within 144 h of the last one",2],["Regular weekly rest never in the cab",3]],btn:4,
+  b:["Quick recap.","Regular weekly rest is 45 hours. Reduced is 24, and the shortfall is paid back in one block.","It must start within 144 hours of the last one.","And a regular weekly rest is never taken in the cab.","Now try the lesson to lock it in."]}
+]},
+
+wt:{s:[
+ {t:"title",h:"Working time",sub:"Limits on all work, not just driving",
+  chips:[["doc","What counts as work",1],["chart","The 60 and 48-hour limits",2],["clock","Breaks at work",3],["moon","Night work",4]],
+  b:["Working time is a separate set of rules from drivers' hours.","What counts as work.","The weekly limits.","Breaks.","And night work."]},
+ {t:"icons",h:"What counts",tiles:[["drive","Driving","Counts",0,"yes"],["work","Other work","Counts",0,"yes"],["rest","Breaks","Doesn't count",1,"no"],["avail","Availability","Doesn't count",2,"no"]],
+  b:["Working time is driving, plus other work like loading, cleaning and paperwork.","Breaks don't count.","And neither do periods of availability: waiting time that's known about in advance."]},
+ {t:"vs",h:"Two weekly limits",a:["Any single week","60 h","maximum",1],c:["On average","48 h","usually over 17 weeks",2],
+  warn:["Drivers under these rules can't opt out",3],
+  b:["There are two weekly limits.","No more than 60 hours in any single week.","And an average of no more than 48 hours, usually over 17 weeks.","Lorry drivers under these rules can't opt out."]},
+ {t:"calc",h:"Working out the average",rows:[[["760 h",1,"a","worked in 17 weeks"],["+",2,"op"],["24 h",2,"b","3 days' leave × 8 h"]],[["784 h",3,"a sm"],["÷ 17",3,"op sm"],["=",3,"op sm"],["46.1 h",3,"res sm","within 48"]]],
+  b:["Here's how the average works.","A driver works 760 hours over 17 weeks.","They also took 3 separate days of leave, and each day of leave counts as 8 hours.","784 divided by 17 is 46.1 hours a week. That's within 48."]},
+ {t:"quiz",h:"Quick check",q:"45 hours of driving plus 18 hours of loading in one week. Legal?",o:[["No, that's 63 hours of work",1],["Yes, driving is under 56",0]],
+  b:["Quick check.","45 hours of driving, plus 18 hours of loading, in one week. Is that legal?"],
+  f:["No. That's 63 hours of working time.","It breaks the 60-hour weekly maximum, even though the driving was legal."]},
+ {t:"day",h:"6 hours, then a break",from:0,to:7,step:1,hours:1,
+  segs:[[0,2,"work","2 h loading",1],[2,6,"drive","4 h driving",2]],marks:[[6,"6 h worked: break now",3]],
+  b:["Under working time rules, no one works more than 6 hours without a break.","Here, a driver loads for 2 hours,","then drives for 4.","That's 6 hours of work, so a break is due, even though the driving is under 4 and a half hours."]},
+ {t:"stats",h:"How long the breaks",tiles:[["30 min","if working 6 to 9 hours",1,"green","clock"],["45 min","if working over 9 hours",2,"green","clock"],["15 min","minimum for each part",3,"blue","split"]],
+  b:["The total break depends on how long the working day is.","At least 30 minutes, if working between 6 and 9 hours.","At least 45 minutes, if working more than 9.","Breaks can be split, but each part must be at least 15 minutes."]},
+ {t:"day",h:"Night work",from:20,to:32,step:4,
+  zones:[[24,28,"Night: 00:00 to 04:00",0]],segs:[[22,30,"work","Shift with night work",1]],braces:[[22,30,"Max 10 h of work in that 24 hours",2]],nolegend:1,
+  b:["For lorry drivers, night time is midnight to 4 in the morning.","If any work falls in that window,","total working time in that 24 hours can't go over 10 hours, unless an agreement allows more."]},
+ {t:"quiz",h:"Quick check",q:"A shift includes work at 02:00. What's the most working time in that 24 hours?",o:[["8 hours",0],["10 hours",1],["13 hours",0]],
+  b:["Quick check.","A shift includes work at 2 in the morning. What's the most working time allowed in that 24 hours?"],
+  f:["10 hours,","unless a collective or workforce agreement allows more."]},
+ {t:"end",h:"In brief",items:[["60 h max in a week · 48 h average · no opt-out",1],["Break after 6 h: 30 min, or 45 if over 9 h",2],["Night work: 10 h max · records kept 2 years",3]],btn:4,
+  b:["Quick recap.","60 hours in any week, 48 on average, and no opt-out for drivers.","A break after 6 hours: 30 minutes, or 45 if working over 9.","Night work means 10 hours maximum, and records are kept for 2 years.","Now try the lesson to lock it in."]}
+]},
+
+gb:{s:[
+ {t:"title",h:"GB domestic and mixed",sub:"When the assimilated rules don't apply",
+  chips:[["map","When GB rules apply",1],["clock","The two daily limits",2],["chart","Mixed days",3]],
+  b:["Some vehicles don't follow the assimilated rules.","So, when do the GB domestic rules apply?","What are their two daily limits?","And what happens on a mixed day?"]},
+ {t:"flow",h:"Which rules?",q:"Do the assimilated rules apply to this vehicle and journey?",br:[["Yes","Assimilated rules",1,"a"],["No, it's exempt","GB domestic rules",2,"g"]],
+  notes:[["Police, fire and Armed Forces vehicles: exempt from both",3,"info"]],
+  b:["Always start with one question: do the assimilated rules apply?","If yes, use them.","If the vehicle or journey is exempt, the GB domestic rules usually apply instead.","Some vehicles, like police and fire vehicles, are exempt from both."]},
+ {t:"stats",h:"GB daily limits",tiles:[["10 h","driving a day, on or off the road",1,"blue","truck"],["11 h","on duty a day",2,"amber","clock"]],
+  notes:[["4 hours' driving or less every day that week: no duty limit",3,"info"]],
+  b:["The GB domestic rules have two daily limits.","No more than 10 hours of driving, including any driving off the public road.","And no more than 11 hours on duty.","If a driver drives 4 hours or less on every day of a week, the duty limit doesn't apply that week."]},
+ {t:"quiz",h:"Quick check",q:"A skip lorry driver drives 9 hours in an 11-hour duty day, all under GB rules. Legal?",o:[["Yes",1],["No",0]],
+  b:["Quick check.","A skip lorry driver drives 9 hours in an 11-hour duty day, all under GB rules. Is that legal?"],
+  f:["Yes. 9 hours is within the 10-hour driving limit,","and 11 hours is exactly the duty limit."]},
+ {t:"day",h:"A mixed day",from:0,to:7.5,step:1,hours:1,
+  segs:[[0,2,"gb","GB driving",0,0],[0,2,"work","Other work",1],[2,6.5,"drive","4 h 30 driving",3]],marks:[[6.5,"45 min break due",3]],
+  notes:[["GB driving never counts as a break or rest",2]],
+  b:["Now a mixed day: some driving under GB rules, some under the assimilated rules.","Under the assimilated rules, the GB driving counts as other work.","It never counts as a break or rest.","So the rest of the day's driving still needs its 45-minute break after 4 and a half hours."]},
+ {t:"quiz",h:"Quick check",q:"On a mixed day, how does GB driving count under the assimilated rules?",o:[["As a break",0],["As other work",1],["It doesn't count",0]],
+  b:["Quick check.","On a mixed day, how does GB driving count under the assimilated rules?"],
+  f:["As other work.","It never counts as a break or rest."]},
+ {t:"end",h:"In brief",items:[["Check the assimilated rules first",1],["GB: 10 h driving · 11 h duty",2],["Mixed day: GB driving counts as other work",3]],btn:4,
+  b:["Quick recap.","Always check whether the assimilated rules apply first.","Under GB rules: 10 hours of driving, and 11 hours on duty.","And on a mixed day, GB driving counts as other work.","Now try the lesson to lock it in."]}
+]},
+
+tacho:{s:[
+ {t:"title",h:"Tachographs",sub:"The evidence drivers kept to the rules",
+  chips:[["doc","Downloading the data",1],["idc","Driver cards",2],["wrench","Calibration",3]],
+  b:["The tachograph is the evidence that drivers kept to the rules.","Downloading the data.","Driver cards.","And keeping the tachograph accurate."]},
+ {t:"stats",h:"Download and keep",tiles:[["28 days","driver card download, at least",1,"blue","idc"],["90 days","vehicle unit download, at least",2,"amber","truck"],["12 months","keep the data",3,"green","doc"]],
+  b:["The operator must download the data regularly.","Each driver card, at least every 28 days.","Each vehicle unit, at least every 90 days.","And the data must be kept for 12 months."]},
+ {t:"vs",h:"Why download both?",a:["Driver card","One driver","every vehicle they drove",1],c:["Vehicle unit","One vehicle","every driver who drove it",2],
+  notes:[["Compare them to spot gaps, like driving with no card in",3,"info"]],
+  b:["Why download both?","The driver card shows what one driver did, in any vehicle.","The vehicle unit shows what happened in that vehicle, whoever drove it.","Comparing them shows gaps, like driving with no card in."]},
+ {t:"quiz",h:"Quick check",q:"A driver card was last downloaded on 1 March. When's the next download due by?",o:[["29 March",1],["31 March",0],["30 May",0]],
+  b:["Quick check.","A driver card was last downloaded on the 1st of March. When is the next download due by?"],
+  f:["The 29th of March.","Driver cards must be downloaded at least every 28 days. Many operators do it weekly."]},
+ {t:"stats",h:"At the roadside",tiles:[["28 days","today plus the previous 28 days",0,"blue","cal"],["56 days","on international work to and from the EU",1,"amber","map"]],
+  notes:[["Digital records are on the card; paper charts and printouts are carried",2,"info"]],
+  b:["At the roadside, a driver must be able to show today's records, plus the previous 28 days.","On international work to and from the EU, it's 56 days.","Digital records are on the card itself; paper charts and printouts are carried."]},
+ {t:"day",h:"Lost, stolen or faulty card",from:0,to:16,ticks:[[0,"Day 0"],[7,"Day 7"],[15,"Day 15"]],
+  segs:[[0,15,"drive","On printouts",1,null,"ra"]],marks:[[7,"Apply by day 7",0]],nolegend:1,
+  warn:["Forgotten isn't lost: no card, no driving",2],
+  b:["If a card is lost, stolen or faulty, the driver must report it and apply for a new one within 7 days.","They can keep driving for up to 15 days, with signed printouts at the start and end of each day.","But a forgotten card isn't lost: without it, the driver mustn't drive."]},
+ {t:"quiz",h:"Quick check",q:"A driver left their card at home. Can they drive today using printouts?",o:[["Yes, for up to 15 days",0],["No, forgotten isn't lost",1]],
+  b:["Quick check.","A driver left their card at home. Can they drive today using printouts?"],
+  f:["No. The 15-day rule is only for lost, stolen or faulty cards.","A driver who forgets their card mustn't drive until they have it."]},
+ {t:"list",h:"Calibration",items:[["At least every 2 years",0,"cal"],["After repairs to the tachograph",1,"wrench"],["After a new registration number",1,"idc"],["After a change of tyre size",1,"truck"]],
+  notes:[["New tyre size = wrong distance and speed until recalibrated",2,"info"]],
+  b:["Tachographs must be calibrated at least every 2 years.","And again after repairs to the tachograph, a change of registration number, or a change of tyre size.","A different tyre size changes how far the wheel travels each turn, so the recorded distance and speed would be wrong."]},
+ {t:"list",h:"Your job as TM",items:[["Download on time",1,"doc"],["Analyse it for infringements",2,"chart"],["Talk to each driver, and record it",3,"users"],["Fix the causes",4,"wrench"]],
+  b:["Downloading is only half the job.","Download on time.","Analyse the data for infringements.","Talk to each driver about them, and keep a record.","And fix the causes, like unrealistic schedules."]},
+ {t:"end",h:"In brief",items:[["Driver card 28 days · vehicle unit 90 days · keep 12 months",1],["Lost card: apply within 7 days, drive 15 with printouts",2],["Calibrate at least every 2 years",3]],btn:4,
+  b:["Quick recap.","Driver cards every 28 days, vehicle units every 90, and keep the data for 12 months.","A lost card: apply within 7 days, and drive up to 15 with printouts.","And calibrate at least every 2 years.","Now try the lesson to lock it in."]}
+]}
+});
 
 // ---------- Paper 2: full CILT-style case study papers ----------
 // Each paper: a fictional company in the six standard CILT sections, then 3 questions x 20 marks.
