@@ -137,14 +137,18 @@ function gBest(){try{return +localStorage.getItem("tt_boss_best")||0}catch(e){re
 function gNew(){
  G={wk:1,cash:24000,rep:5,ocrs:0,lic:"sn",intl:0,auth:4,var:0,tab:"jobs",nid:10,
   veh:[{id:1,t:"artic",reg:"KX21 BSL",age:4,insp:0,test:9,vu:-4},{id:2,t:"r26",reg:"YD13 TRP",age:13,insp:-4,test:5,vu:-6},{id:3,t:"r18",reg:"WN19 HGX",age:7,insp:-2,test:11,vu:-9}],
-  drv:[{id:1,n:"Dave",cat:"CE",adr:0,cpc:99,cpch:35,pts:9,last:48,card:-2,chk:-10},{id:2,n:"Sam",cat:"CE",adr:1,cpc:99,cpch:35,pts:0,last:30,card:-2,chk:-1},{id:3,n:"Kev",cat:"C",adr:0,cpc:3,cpch:21,pts:0,last:20,card:-2,chk:-1}],
-  jobs:[],inbox:[],seen:[],did:{},train:{},miss:{},weeks:[],fsLow:0,pi:0,over:0,res:null,cand:[]};
- gWeek();G.inbox.unshift("intro");gSave();
+  drv:[{id:1,n:"Dave",full:"David Morgan",seen:"C+E",adr:0,cpc:99,cpch:35,pts:9,last:48,card:-2,chk:-10,tc:40,lic:{photo:300,cats:[["C",8,"03/2008"],["CE",8,"09/2009"]],pts:[["SP30","14/06/2025",3],["CU80","02/02/2026",6]]}},{id:2,n:"Sam",full:"Samuel Okafor",seen:"C+E",adr:1,cpc:99,cpch:35,pts:0,last:30,card:-2,chk:-1,tc:6,lic:{photo:200,cats:[["C",400,"05/2012"],["CE",400,"11/2013"]],pts:[]}},{id:3,n:"Kev",full:"Kevin Doyle",seen:"C",adr:0,cpc:3,cpch:21,pts:3,last:20,card:-2,chk:-1,tc:120,lic:{photo:250,cats:[["C",500,"08/2018"]],pts:[["SP30","20/09/2025",3]]}}],
+  jobs:[],inbox:[],seen:[],did:{},train:{},miss:{},weeks:[],fsLow:0,pi:0,over:0,res:null,cand:[],hid:[],gaps:[],ts:null};
+ gWeek();G.inbox.unshift("intro");
+ G.wk=0;G.tacho=G.drv.map(d=>gTachoGen(d,d.last,9));G.wk=1;
+ G.defs=shuffle(GDEF.map((x,i)=>i)).slice(0,2).map((i,k)=>({i,v:G.veh[k].id,d:G.drv[k].id,day:gri(0,4),c:null}));gSave();
 }
 function gWeek(){
  const pool=shuffle(GJOBS.map((f,i)=>i)).slice(0,6);G.jobs=pool.map(i=>{const j=GJOBS[i]();j.id=G.nid++;j.a=null;j.notified=0;return j});
  const un=shuffle(GD.map((d,i)=>i).filter(i=>!G.seen.includes(i)));G.inbox=un.slice(0,2);G.did={};G.train={};
- G.cand=[0,1].map(()=>({id:G.nid++,n:gpick(GNAMES),cat:Math.random()<.6?"CE":"C",adr:Math.random()<.3?1:0,pts:gpick([0,0,3,6,9]),cpc:99,cpch:35,last:0,card:G.wk,chk:-20}));
+ G.cand=[0,1].map(()=>{const n=gpick(GNAMES),ce=Math.random()<.65,exp=ce&&Math.random()<.3,pts=gpick([0,0,3,6,9]),codes=[];let p=pts;while(p>0){const c=gpick([["SP30",3],["TS10",3],["CU80",6]]);if(c[1]>p)continue;codes.push([c[0],"0"+gri(1,9)+"/0"+gri(1,9)+"/202"+gri(4,6),c[1]]);p-=c[1]}
+  return{id:G.nid++,n,full:n+" "+gpick(["Patel","Jones","Walsh","Hughes","Khan","Reid","Bennett","Clarke"]),seen:"Not checked",adr:Math.random()<.3?1:0,pts,cpc:99,cpch:35,last:0,card:G.wk,chk:-20,tc:G.wk+gri(60,200),lic:{photo:G.wk+gri(80,400),cats:[["C",G.wk+gri(100,400),"06/2015"]].concat(ce?[["CE",exp?G.wk-gri(1,4):G.wk+gri(100,400),"02/2017"]]:[]),pts:codes},cl:ce&&!exp?"C+E":"C",ex:exp}});
+ gWeek2();
 }
 const gBand=()=>G.ocrs<10?["green","Green"]:G.ocrs<25?["amber","Amber"]:["red","Red"];
 const gSpec=()=>G.veh.length;
@@ -156,7 +160,7 @@ function gIssues(){
  const out=[],usedV=new Set(),usedD=new Set();
  G.jobs.filter(j=>j.a).forEach(j=>{const d=gDrv(j.a.d),v=gVeh(j.a.v);if(!d||!v)return;usedV.add(v.id);usedD.add(d.id);
   const add=(s,k,x)=>out.push({s,k,x,j:j.id,v:v.id,d:d.id});
-  if(GV[v.t].cat==="CE"&&d.cat!=="CE")add(3,"lic",`${d.n} only holds category C. An artic needs C+E.`);
+  if(GV[v.t].cat==="CE"&&gCan(d,"C")&&!gCan(d,"CE"))add(3,"lic",`${d.n} has no valid C+E entitlement. An artic needs C+E.`);
   if(d.cpc<G.wk)add(2,"lic",`${d.n} has no valid Driver CPC (35 hours every 5 years).`);
   if(j.kg>GV[v.t].pay)add(3,"wts",`${j.t}: ${j.kg.toLocaleString("en-GB")} kg on a ${GV[v.t].n} with a ${GV[v.t].pay.toLocaleString("en-GB")} kg payload. Overloaded.`);
   if(j.adr&&!d.adr)add(3,"dg",`${j.t}: dangerous goods above the small load threshold need an ADR-trained driver.`);
@@ -176,6 +180,7 @@ function gIssues(){
   if(G.wk>v.test)add(3,"wts",`${v.reg} has no valid annual test.`);
   if(G.wk-v.vu>12)add(1,"tacho",`${v.reg}'s vehicle unit hasn't been downloaded for over 90 days.`);
  });
+ gIssues2(out,usedV,usedD);
  return out;
 }
 const GSEV={1:{f:0,o:2,r:.25,l:"Offence rectification notice"},2:{f:300,o:6,r:.5,l:"Fixed penalty £300"},3:{f:300,o:10,r:1,l:"Prohibition + £300"},4:{f:1500,o:12,r:2,l:"Illegal operation: £1,500 and a report to the traffic commissioner"}};
@@ -187,6 +192,9 @@ function gEndWeek(){
   else{missed.push(i);if(i.s>=3&&(i.k==="hours"||i.k==="wts")&&Math.random()<.12)crash.push(i)}
   G.miss[i.k]=(G.miss[i.k]||0)+1});
  crash.forEach(()=>{fines+=6000;dr-=1.5;doc+=10});
+ G.hid=(G.hid||[]).filter(h=>!caught.some(c=>c.x===h.x));
+ G.tacho=G.drv.map(d=>gTachoGen(d,gHours(d)-(G.train[d.id]||0),Math.max(0,...G.jobs.filter(j=>j.a&&j.a.d===d.id).map(j=>j.d))));G.defs=gDefGen();
+ {const js=G.jobs.filter(j=>j.a);if(js.length&&Math.random()<.3){const j=gpick(js);G.gaps.push({v:j.a.v,d:j.a.d,dt:+gDate(G.wk,gri(0,4)),f:gri(9,14)+.25*gri(0,3),h:gri(1,2)+.25*gri(0,3)})}}
  const jobs=G.jobs.filter(j=>j.a).map(j=>{const ok=!lostJobs.has(j.id);if(ok)inc+=j.pay;cost+=j.h*45;return{t:j.t,pay:ok?j.pay:0,ok}});
  const wages=G.drv.length*GWAGE,stand=G.veh.reduce((a,v)=>a+GV[v.t].cost,0);cost+=wages+stand;
  const before=G.cash;G.cash+=inc-cost-fines;
@@ -250,7 +258,7 @@ function gDesk(){
  <h3 class="gh">Vehicles</h3>${G.veh.map(v=>gTask("insp"+v.id,`Safety inspection: ${v.reg}`,`${GV[v.t].n}, ${v.age} years old. Plan: every ${v.age>=12?"6 weeks (12+ years old)":"8 weeks"}.`,v.insp,180)+gTask("test"+v.id,`Annual test: ${v.reg}`,`Certificate runs out after week ${v.test}.`,null,450,"Book test")).join("")}
  <h3 class="gh">Driver CPC</h3>${G.drv.filter(d=>d.cpch<35).map(d=>gTask("cpc"+d.id,`7-hour course for ${d.n}`,`${d.cpch} of 35 hours done. Card expires after week ${d.cpc}. Takes 7 h of his week.`,null,120,"Book")).join("")||`<p class="muted small">Every driver's Driver CPC is in date.</p>`}`}
 function gFleet(){
- return `<h3 class="gh">Drivers</h3>${G.drv.map(d=>`<div class="gunit"><span class="gav">${esc(d.n[0])}</span><div><b>${esc(d.n)}</b><small>Licence ${d.cat==="CE"?"C+E":"C only"} · ${d.adr?"ADR certificate":"no ADR"} · ${d.pts} points</small><small>This week ${gHours(d)} h · last week ${d.last} h driving${d.cpch<35?` · Driver CPC ${d.cpch}/35 h, expires after week ${d.cpc}`:""}</small></div></div>`).join("")}
+ return `<h3 class="gh">Drivers</h3>${G.drv.map(d=>`<div class="gunit"><span class="gav">${esc(d.n[0])}</span><div><b>${esc(d.n)}</b><small>Licence on file: ${d.seen==="C+E"?"C+E":d.seen==="C"?"C only":d.seen==="none"?"no lorry entitlement":"not checked yet"} · ${d.adr?"ADR certificate":"no ADR"}</small><small>This week ${gHours(d)} h · last week ${d.last} h driving${d.cpch<35?` · Driver CPC ${d.cpch}/35 h, expires after week ${d.cpc}`:""}</small></div></div>`).join("")}
  <h3 class="gh">Lorries</h3>${G.veh.map(v=>`<div class="gunit"><div class="gvi">${vVeh(v.t,.62)}</div><div><b>${esc(GV[v.t].n)} · ${esc(v.reg)}</b><small>Payload ${GV[v.t].pay.toLocaleString("en-GB")} kg · needs ${GV[v.t].cat==="CE"?"C+E":"C"} · ${v.age} years old</small><small>Test valid to week ${v.test} · lease ${gmoney(GV[v.t].cost)}/week</small></div></div>`).join("")}
  <p class="muted small mt8">Wages ${gmoney(GWAGE)} per driver a week. Running cost about £45 per driving hour. (Game figures.)</p>
  <button type="button" class="gmini mt8" data-a="restart">${ic("again")}Start a new firm</button>`}
@@ -259,7 +267,7 @@ function gGrow(){const spec=gSpec(),m=G.auth-spec;
  <h3 class="gh">Licence</h3>${G.lic==="si"||G.intl?`<p class="muted small">${G.lic==="si"?"You can take international jobs.":"Application in progress."}</p>`:`<div class="gtask"><div><b>Upgrade to standard international</b><small>Needed for hire or reward abroad. Takes 3 weeks. Fees £1,000 (game figure).</small></div><button type="button" class="btn line sm" data-a="intlapp">Apply</button></div>`}
  <h3 class="gh">Lease a lorry</h3>${Object.keys(GV).map(t=>`<div class="gtask"><div><b>${esc(GV[t].n)}</b><small>Payload ${GV[t].pay.toLocaleString("en-GB")} kg · ${gmoney(GV[t].cost)}/week · needs ${GV[t].cat==="CE"?"C+E":"C"}</small></div><button type="button" class="btn line sm" data-a="lease" data-v="${t}">Lease</button></div>`).join("")}
  ${m<=0?`<div class="gtask"><div><b>Apply for a variation (+1 vehicle)</b><small>You're at your authorised number. Granted in 3 weeks.</small></div>${G.var?`<span class="gdone">Pending</span>`:`<button type="button" class="btn line sm" data-a="variation">Apply</button>`}</div>`:""}
- <h3 class="gh">Hire a driver</h3>${G.cand.map(c=>`<div class="gtask"><div><b>${esc(c.n)}</b><small>Licence ${c.cat==="CE"?"C+E":"C only"} · ${c.adr?"ADR":"no ADR"} · ${c.pts} points · Driver CPC in date</small></div><button type="button" class="btn line sm" data-a="hire" data-v="${c.id}">Hire</button></div>`).join("")}
+ <h3 class="gh">Hire a driver</h3>${G.cand.map(c=>`<div class="gtask"><div><b>${esc(c.n)}</b><small>Says on the CV: licence ${c.cl}${c.ex?"":""} · ${c.adr?"ADR":"no ADR"} · Driver CPC in date</small></div><button type="button" class="btn line sm" data-a="hire" data-v="${c.id}">Hire</button></div>`).join("")}
  <h3 class="gh">Training</h3>${G.drv.filter(d=>!d.adr).map(d=>`<div class="gtask"><div><b>ADR course for ${esc(d.n)}</b><small>£600 and 24 h of his week. ADR certificate from next week, valid 5 years.</small></div>${G.train["adr"+d.id]?`<span class="gdone">${ic("check")}Booked</span>`:`<button type="button" class="btn line sm" data-a="adr" data-v="${d.id}">Book</button>`}</div>`).join("")||`<p class="muted small">Every driver holds an ADR certificate.</p>`}`}
 function gDebrief(){const r=G.res,lk=k=>`<a href="#lesson/${k}">${esc(T[k]||k)}</a>`;
  const line=(i,c)=>`<li class="${c}"><span>${ic(c==="caught"?"alert":"info")}</span><div>${esc(i.x)}<small>${c==="caught"?esc(GSEV[i.s].l):"Not caught this week"} · ${lk(i.k)}</small></div></li>`;
@@ -290,7 +298,7 @@ function gStart(){const b=gBest(),s=gLoad();
  ${b?`<p class="small muted mt8">Best score: ${b.toLocaleString("en-GB")}</p>`:""}<p class="small muted mt8">Rules are real UK rules. Money figures are for the game.</p></div>`}
 function gSheet(j){const job=G.jobs.find(x=>x.id===j),cur=job.a||{};let sd=cur.d,sv=cur.v;
  const el=document.createElement("div");el.className="gsheet";const draw=()=>{el.innerHTML=`<div class="gsb"><div class="gsh"><b>${esc(job.t)}</b><small>${job.kg.toLocaleString("en-GB")} kg · ${job.h} h driving · longest day ${job.d} h</small></div>
-  <h3 class="gh">Driver</h3><div class="gch">${G.drv.map(d=>`<button type="button" data-d="${d.id}" class="${sd===d.id?"on":""}"><b>${esc(d.n)}</b><small>${d.cat==="CE"?"C+E":"C"}${d.adr?" · ADR":""}</small><small>${gHours(d)-(job.a&&job.a.d===d.id?job.h:0)} h this week · ${d.last} h last</small></button>`).join("")}</div>
+  <h3 class="gh">Driver</h3><div class="gch">${G.drv.map(d=>`<button type="button" data-d="${d.id}" class="${sd===d.id?"on":""}"><b>${esc(d.n)}</b><small>${d.seen==="Not checked"?"Licence not checked":d.seen==="none"?"No entitlement":d.seen}${d.adr?" · ADR":""}</small><small>${gHours(d)-(job.a&&job.a.d===d.id?job.h:0)} h this week · ${d.last} h last</small></button>`).join("")}</div>
   <h3 class="gh">Lorry</h3><div class="gch">${G.veh.map(v=>`<button type="button" data-v="${v.id}" class="${sv===v.id?"on":""}"><b>${esc(GV[v.t].n)}</b><small>${GV[v.t].pay.toLocaleString("en-GB")} kg payload</small><small>${esc(v.reg)}</small></button>`).join("")}</div>
   <div class="grow2"><button type="button" class="btn ghost" data-x="1">Cancel</button><button type="button" class="btn" data-ok="1" ${sd&&sv?"":"disabled"}>Assign</button></div></div>`};
  draw();el.addEventListener("click",e=>{const b=e.target.closest("button");if(e.target===el||(b&&b.dataset.x)){el.remove();return}if(!b)return;
@@ -298,6 +306,7 @@ function gSheet(j){const job=G.jobs.find(x=>x.id===j),cur=job.a||{};let sd=cur.d
  document.body.appendChild(el)}
 function gToast(t){const e=document.createElement("div");e.className="gtoast";e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2600)}
 function gAct(a,v){
+ if(gAct2(a,v))return;
  if(a==="new"){gNew();gRender();return}
  if(a==="restart"){if(confirm("Start a new firm? This game will be lost."))gNew();gRender();return}if(a==="cont"){G=gLoad();gRender();return}
  if(a==="tab"){G.tab=v;gSave();gRender();return}
@@ -318,14 +327,14 @@ function gAct(a,v){
  if(a==="variation"){G.var=G.wk+3;G.cash-=250;gSave();gRender();return}
  if(a==="lease"){if(G.auth-gSpec()<=0){gToast("Over your authorised number: apply for a variation first.");return}const need=GFS(gSpec()+1);if(G.cash<need){gToast(`Financial standing for ${gSpec()+1} lorries is ${gmoney(need)}. Not enough cash.`);return}
   G.veh.push({id:G.nid++,t:v,reg:gpick(["LK","YX","WR","SN","DE"])+"24 "+gpick(["KTR","HBL","NXP","VUG"]),age:2,insp:G.wk,test:G.wk+40,vu:G.wk});gToast(`${GV[v].n} added. Margin now ${G.auth-gSpec()}.`);gSave();gRender();return}
- if(a==="hire"){const c=G.cand.find(c=>c.id===+v);G.cand=G.cand.filter(x=>x!==c);G.drv.push(c);G.cash-=300;gToast(`${c.n} joins. Check the licence before they drive!`);gSave();gRender();return}
+ if(a==="hire"){const c=G.cand.find(c=>c.id===+v);G.cand=G.cand.filter(x=>x!==c);G.drv.push(c);G.cash-=300;gToast(`${c.n} joins. Do a DVLA licence check before they drive.`);gSave();gRender();return}
  if(a==="adr"){G.train[+v]=(G.train[+v]||0)+24;G.train["adr"+v]=1;G.cash-=600;gSave();gRender();return}
  if(a==="end"){if(G.inbox.length){G.tab="inbox";gRender();gToast("Deal with your inbox first.");return}gEndWeek();scrollTo(0,0);return}
  if(a==="next"){gNext();return}
 }
 function gRender(){const el=gEl();if(!el)return;
- let body;if(!G)body=gStart();else if(G.res)body=gDebrief();else if(G.over)body=gResult();
- else body=`${gHud()}${gTabs()}<div class="gpanel">${{jobs:gJobs,inbox:gInbox,desk:gDesk,fleet:gFleet,grow:gGrow}[G.tab]()}</div><div class="gend"><button type="button" class="btn wide" data-a="end">End week ${G.wk}${ic("arrow")}</button></div>`;
+ let body;if(!G)body=gStart();else if(G.res)body=gDebrief();else if(G.over)body=gResult();else if(G.ts)body=gTS();
+ else body=`${gHud()}${gTabs()}<div class="gpanel">${{jobs:gJobs,inbox:gInbox,desk:gDesk2,fleet:gFleet,grow:gGrow}[G.tab]()}</div><div class="gend"><button type="button" class="btn wide" data-a="end">End week ${G.wk}${ic("arrow")}</button></div>`;
  el.innerHTML=`${BACK("practise","Practise")}<div class="game mt8">${body}</div>`;
  const ab=document.querySelector(".appbar");el.style.setProperty("--abh",(ab?ab.offsetHeight:0)+"px");
  el.onclick=e=>{const b=e.target.closest("[data-a]");if(!b||!el.contains(b))return;gAct(b.dataset.a,b.dataset.v)};
