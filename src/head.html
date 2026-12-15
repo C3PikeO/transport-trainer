@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Transport rules trainer</title>
+<title>Transport Boss</title>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon-64.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Trainer">
+<meta name="apple-mobile-web-app-title" content="Transport Boss">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#f5f6f8">
 <meta name="claude:search" content="A friendly daily study app for the UK Transport Manager CPC and transport planner roles. Daily XP goal and streak, a winding learning path through the CILT syllabus, focused question sessions with instant feedback, spaced-repetition reviews, timed Paper 1 mock exams, case study practice, shift scenarios, a shift checker, a fortnight planner, achievements and exam readiness. Covers drivers' hours, tachographs, maintenance, operator licensing, weights, dangerous goods, CMR and international haulage, costing, finance and employment. Clean white app layout with blue, green, amber and purple accents. Like Duolingo or Anki for transport compliance.">
@@ -1130,12 +1130,44 @@ button.gnote.bwarn{border:0;cursor:pointer;text-align:left;background:color-mix(
 @keyframes bring{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--green) 45%,transparent)}50%{box-shadow:0 0 0 10px transparent}}
 .bq .ggrade{width:64px;height:64px;font-size:34px;border-radius:18px;justify-self:center}
 .game .gpanel{animation:none}
+/* the game is the app; training sits behind Staff training */
+body.gm .appbar,body.gm .desk-tabs,body.gm .bottom,body.gm .asof,body.gm .disc{display:none!important}
+body.gm{padding-bottom:0}
+body.gm main.wrap{padding-top:calc(6px + env(safe-area-inset-top))}
+.pill.gback{color:var(--blue);background:color-mix(in srgb,var(--blue) 10%,var(--card));border-color:color-mix(in srgb,var(--blue) 25%,var(--line));font-weight:750;text-decoration:none}
+.pill.gback svg{width:16px;height:16px}
+.brand{margin-right:auto}
+.gtopb{display:flex;align-items:center;gap:10px;padding:4px 0 6px}
+.gtopb .gname{display:flex;align-items:center;gap:8px;font-weight:800;font-size:17px;margin-right:auto;letter-spacing:-.01em}
+.gtopb .gname i{width:32px;height:32px;border-radius:10px;background:var(--blue);color:#fff;display:grid;place-items:center}
+.gtopb .gname i svg{width:19px;height:19px;stroke-width:2.2}
+.gtrain{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:999px;background:var(--ink);color:#fff;font-weight:750;font-size:14px;text-decoration:none;white-space:nowrap}
+.gtrain svg{width:17px;height:17px}
+.gtrcard{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:var(--r);border:1px solid var(--line);background:var(--card);color:inherit;text-decoration:none}
+.gtrcard .nodeico{flex:none}.gtrcard>span:nth-child(2){flex:1}
+.utiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:620px){.utiles{grid-template-columns:1fr 1fr}}
+.utile{display:grid;justify-items:start;gap:3px;padding:14px;border-radius:var(--r);border:1px solid var(--line);background:var(--card);color:inherit;text-decoration:none;text-align:left;font:inherit;cursor:pointer}
+.utile b{font-size:16px}.utile>span:last-child{font-size:13px;color:var(--muted)}
+.utile .ui{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--mc) 14%,var(--card));color:var(--mc);margin-bottom:4px}
+.utile .ui svg{width:20px;height:20px}
+.utile:hover{border-color:var(--mc)}
+.vlist{display:grid;gap:10px}
+.vrow{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:var(--r);border:1px solid var(--line);background:var(--card);font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%}
+.vrow .vth{flex:none;width:52px;height:52px;border-radius:14px;background:var(--mc);color:#fff;display:grid;place-items:center}
+.vrow .vth svg{width:22px;height:22px;fill:#fff}
+.vrow .vtx{flex:1;display:grid;gap:2px}.vrow .vtx b{font-size:16px}
+.vrow .vok{flex:none;width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center}.vrow .vok svg{width:16px;height:16px}
+.vrow.off{cursor:default}.vrow.off .vth{background:var(--soft);color:var(--muted)}.vrow.off .vth svg{fill:none}
+.dailyup{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}.dailyup>span:nth-child(2){flex:1}
+.dailyup .nodeico{background:var(--gold,#f5a524)}
 </style>
 </head>
 <body>
 <header class="appbar">
  <div class="wrap">
-  <a class="brand" href="#today"><span class="logo" id="logo"></span><span class="name">Transport rules trainer</span></a>
+  <a class="pill gback" id="gback" href="#game"></a>
+  <a class="brand" href="#learn"><span class="logo" id="logo"></span><span class="name">Staff training</span></a>
   <div class="pills">
    <a class="pill flame" id="p-streak" href="#progress" title="Day streak"></a>
    <a class="pill xp" id="p-xp" href="#progress" title="XP today against your daily goal"></a>
@@ -1144,7 +1176,8 @@ button.gnote.bwarn{border:0;cursor:pointer;text-align:left;background:color-mix(
 </header>
 <div class="desk-tabs"><div class="wrap"><nav class="tabs" aria-label="Sections" id="tabs1"></nav></div></div>
 <main class="wrap">
- <section id="v-today"></section>
+ <section id="v-game" hidden></section>
+ <section id="v-today" hidden></section>
  <section id="v-learn" hidden></section>
  <section id="v-practise" hidden></section>
  <section id="v-scenarios" hidden><div class="card" id="spanel"></div></section>

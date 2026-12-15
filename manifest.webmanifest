@@ -1,6 +1,6 @@
 {
-  "name": "Transport rules trainer",
-  "short_name": "Trainer",
+  "name": "Transport Boss",
+  "short_name": "Transport Boss",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

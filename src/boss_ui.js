@@ -1,5 +1,6 @@
 // ---------- Transport Boss v2: screens ----------
-const bEl=()=>$("#v-practise");
+const bEl=()=>$("#v-game");
+const bTop=()=>`<div class="gtopb"><span class="gname"><i>${ic("truck")}</i>Transport Boss</span><a class="gtrain" href="#learn">${ic("book")}Staff training</a></div>`;
 let BTIMER=null,BDET=null;
 function bToast(t){const e=document.createElement("div");e.className="gtoast";e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2800)}
 function bHud(){const b=bBand(),clock=G.phase==="run"?ghm(G.t):G.phase==="plan"?"05:45":"";
@@ -141,6 +142,7 @@ function bDue(days,lim){return days>lim?"bad":days>=lim-7?"warn":""}
 function bRow(k,ttl,sub,stat,cls,btn){const done=G.did[k];return `<div class="gtask ${done?"done":""}"><div><b>${esc(ttl)}</b><small>${sub}</small>${stat?`<small class="gl ${cls||""}">${stat}</small>`:""}</div>${done?`<span class="gdone">${ic("check")}Done</span>`:`<button type="button" class="btn line sm" data-a="ts" data-v="${k}">${btn||"Open"}</button>`}</div>`}
 function bOffice(){if(!G.drv.length)return `<p class="muted">No drivers yet.</p>`;const cd=Math.max(...G.drv.map(d=>G.day-d.card)),vu=G.veh.length?Math.max(...G.veh.map(v=>G.day-v.vu)):0,ck=Math.max(...G.drv.map(d=>G.day-d.chk)),R=bLastWeekRecs();
  return `<div class="gnote">${ic("info")}<span>The transport manager's paperwork. None of it happens unless you do it, and DVSA can check any of it.</span></div>
+ <a class="gtrcard" href="#learn"><span class="nodeico" style="--mc:var(--ink);background:var(--ink)">${ic("book")}</span><span><b>Staff training</b><br><span class="small muted">Unsure of a rule? Videos, lessons, flashcards and tests for every unit.</span></span>${ic("arrow")}</a>
  ${bRow("anal","Tachograph analysis",R.length?`Last week's records for ${R.length} driver${R.length>1?"s":""}. Find the infringements, then debrief.`:"No records from last week yet.",R.length&&!G.did.anal?"Due this week":"","warn")}
  ${bRow("cards","Driver card downloads","At least every 28 days.",`Oldest: ${cd} days ago`,bDue(cd,28),"Open")}
  ${bRow("vu","Vehicle unit downloads","At least every 90 days.",`Oldest: ${vu} days ago`,bDue(vu,90),"Open")}
@@ -186,13 +188,13 @@ function bRender(){const el=bEl();if(!el)return;let body;
  else if(G.ts)body=bHud()+bTS();
  else{const P={today:()=>G.phase==="plan"?bPlanScr():G.phase==="run"?bRunScr():G.phase==="report"?bReport():bWeekScr(),phone:bPhoneScr,office:bOffice,fleet:bFleet,money:bMoney,grow:bGrow};
   body=`${bHud()}${bTabs()}<div class="gpanel">${P[G.tab]()}</div>`;if(G.call)body+=bCallScr();else if(G.lastOut)body+=bOutScr()}
- const y=scrollY;el.innerHTML=`${BACK("practise","Practise")}<div class="game mt8">${body}</div>`;
+ const y=scrollY;el.innerHTML=`${bTop()}<div class="game">${body}</div>`;
  const ab=document.querySelector(".appbar");el.style.setProperty("--abh",(ab?ab.offsetHeight:0)+"px");
  if(G&&G.phase==="run"&&G.tab==="today")scrollTo(0,y);
  el.onclick=e=>{const b=e.target.closest("[data-a]");if(!b||!el.contains(b))return;bAct(b.dataset.a,b.dataset.v,b)};
  bLoop()}
 function bLoop(){clearInterval(BTIMER);BTIMER=null;if(!G||G.phase!=="run"||!G.run||G.call||G.lastOut)return;
- BTIMER=setInterval(()=>{if(!bEl()||bEl().hidden||location.hash.indexOf("practise/boss")<0){clearInterval(BTIMER);return}
+ BTIMER=setInterval(()=>{if(!bEl()||bEl().hidden||view()!=="game"){clearInterval(BTIMER);return}
   bTick(.025*G.spd);if(G.phase!=="run"||G.call){bSave();bRender();return}if(G.tab==="today")bLive();else{const c=document.querySelector(".bclk em");if(c)c.lastChild.textContent=ghm(G.t)}},100)}
 function bSheet(j){const job=G.jobs.find(x=>x.id===j),cur=job.a||{};let sd=cur.d,sv=cur.v;
  const el=document.createElement("div");el.className="gsheet";const draw=()=>{el.innerHTML=`<div class="gsb"><div class="gsh"><b>${esc(job.load)}</b><small>${gkg(job.kg)} · ${esc(BPL[job.from][0])} → ${esc(BPL[job.to][0])} · ${Math.round(job.km)} km · ready ${ghm(job.ready)}, due ${ghm(job.due)}</small></div>
@@ -251,4 +253,6 @@ function bAct(a,v,el){
   bMorning();bRender();scrollTo(0,0);return}
  if(a==="ans"){const[id,i]=v.split("|");bMsgAns(+id,+i);return}
 }
-function bossGame(){const s=bLoad();G=s&&!s.over?s:null;if(G&&G.phase==="run")G.run=0;bRender()}
+function bossGame(){if(!G||G.over){const s=bLoad();G=s&&!s.over?s:null}if(G&&G.phase==="run")G.run=0;bRender()}
+// leaving the game for training: pause the clock and save where you are
+function bLeave(){clearInterval(BTIMER);BTIMER=null;if(G&&!G.over){if(G.phase==="run")G.run=0;bSave()}}

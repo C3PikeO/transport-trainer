@@ -62,8 +62,8 @@ function record(id,out){
 const nextTopic=()=>TOP.find(k=>!(st.learn[k]&&st.learn[k].d));
 
 // ---------- top bar ----------
-const TABS=[["today","Home","home"],["learn","Learn","map"],["practise","Practise","target"],["scenarios","Scenarios","clock"],["tools","Tools","wrench"],["progress","Progress","chart"]];
-function tabs(){const due=dueList().length,v=view();const h=TABS.map(([k,l,i])=>`<a href="#${k}" aria-current="${v===k?"page":"false"}">${ic(i)}<span>${l}</span>${k==="today"&&due?`<span class="n">${due}</span>`:""}</a>`).join("");$("#tabs1").innerHTML=h;$("#tabs2").innerHTML=h}
+const TABS=[["learn","Units","map"],["today","Daily","flame"],["practise","Practise","target"],["scenarios","Scenarios","clock"],["tools","Tools","wrench"],["progress","Progress","chart"]];
+function tabs(){const due=dueList().length,v0=view(),v=v0==="lesson"||(v0==="practise"&&/^#practise\/cards/.test(location.hash)&&/^u\d$/.test(cardsTopic))?"learn":v0;const h=TABS.map(([k,l,i])=>`<a href="#${k}" aria-current="${v===k?"page":"false"}">${ic(i)}<span>${l}</span>${k==="today"&&due?`<span class="n">${due}</span>`:""}</a>`).join("");$("#tabs1").innerHTML=h;$("#tabs2").innerHTML=h}
 function refresh(){
  const s=streak(),x=xpDay(today()),g=st.set.goal;
  $("#p-streak").className="pill flame"+(active(today())?"":" off");
@@ -71,7 +71,7 @@ function refresh(){
  $("#p-xp").innerHTML=`${ic("bolt")}${x}<span class="sub">/ ${g} XP</span>`;
  tabs();
 }
-$("#logo").innerHTML=ic("truck");
+$("#logo").innerHTML=ic("book");$("#gback").innerHTML=ic("left")+"<span>Your firm</span>";
 
 // ---------- sync between devices ----------
 let dbRef=null,synced=false,syncing=false,again=false,syncMsg="Saved on this device";
@@ -82,6 +82,7 @@ function merge(r){
  for(const d in (r.hist||{})){const a=st.hist[d]||[0,0,0],b=r.hist[d];if(Array.isArray(b))st.hist[d]=[0,1,2].map(i=>Math.max(a[i]||0,b[i]||0))}
  const seen=new Set(st.ex.map(x=>x.t));(r.ex||[]).forEach(x=>{if(x&&!seen.has(x.t))st.ex.push(x)});st.ex.sort((a,b)=>a.t-b.t);st.ex=st.ex.slice(-40);
  for(const i in (r.cs||{}))st.cs[i]=Math.max(st.cs[i]||0,+r.cs[i]||0);
+ st.ut=st.ut||{};for(const i in (r.ut||{}))st.ut[i]=Math.max(st.ut[i]||0,+r.ut[i]||0);
  st.p2=st.p2||{};for(const i in (r.p2||{}))st.p2[i]=Math.max(st.p2[i]||0,+r.p2[i]||0);
  for(const k in (r.learn||{})){const a=st.learn[k]||{},b=r.learn[k]||{};st.learn[k]={r:Math.max(a.r||0,b.r||0),b:Math.max(a.b||0,b.b||0),d:Math.max(a.d||0,b.d||0)}}
  if(r.set&&(r.set.su||0)>(st.set.su||0))st.set=Object.assign({np:10,goal:50},r.set);
@@ -125,7 +126,7 @@ function session(deck,opt){
  const R={deck:deck.slice(),i:0,right:0,ans:[],phase:"q",opt,seen:{},tick:null,live:true,combo:0,best:0,xp:0,t0:Date.now(),newIds:opt.newIds||new Set(),xsure:false};
  if(opt.mins){R.tEnd=Date.now()+opt.mins*60000;R.tick=setInterval(()=>timer(R),1000)}
  SES=R;document.body.classList.add("focus");
- ["today","learn","practise","scenarios","tools","progress"].forEach(x=>$("#v-"+x).hidden=true);
+ VIEWS.forEach(x=>$("#v-"+x).hidden=true);document.body.classList.remove("gm");
  $("#v-session").hidden=false;scrollTo(0,0);renderR(R);return R;
 }
 function endSession(go){
@@ -225,7 +226,6 @@ function renderToday(){
  <div class="card cta${tot?"":" done"}"><p class="eyebrow">${tot?"Today's session":"All caught up"}</p><h2 class="h2" style="color:#fff;font-size:24px;margin-top:2px">${tot?"Your daily review is ready":"Nothing due right now"}</h2>
  ${tot?`<div class="nums"><div><b>${due.length}</b><span>reviews due</span></div><div><b>${nw.length}</b><span>new questions</span></div><div><b>~${Math.max(1,Math.round(tot*.6))}</b><span>minutes</span></div></div><button class="btn wide" type="button" id="tgo">${ic("play")}Start session</button>`:`<p class="small mt8">${tomorrow} question${tomorrow===1?"":"s"} due tomorrow. Keep going with a lesson or a quick test.</p><div class="row mt"><a class="btn" href="#learn${nk?"/"+nk:""}">${ic("book")}Next lesson</a><a class="btn" href="#practise" style="background:rgb(255 255 255 / .2);color:#fff">${ic("target")}Quick test</a></div>`}</div>
  ${Object.keys(byT).length?`<div class="card"><h3 class="h3">What's due today</h3><div class="chiprow mt8">${Object.entries(byT).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<span class="chipx">${esc(T[k])} <b>${n}</b></span>`).join("")}</div></div>`:""}
- <a class="gpromo" href="#practise/boss"><span class="gpv">${typeof vVeh==="function"?vVeh("artic",1.1):""}</span><span><b>Transport Boss</b><span class="small">Learn by running your own haulage firm.</span></span><span class="gpa">Play</span></a>
  </div><div class="stack">
  ${nk?`<a class="card nextup ${MC(nk)}" href="#${st.learn[nk]&&st.learn[nk].r?"learn":"lesson"}/${nk}"><span class="nodeico">${ic("book")}</span><span><span class="eyebrow">Continue your path · ${esc(MODOF(nk))}</span><br><b style="font-size:18px">${esc(T[nk])}</b><br><span class="small">${st.learn[nk]&&st.learn[nk].r?"Lesson read. Next: pass the check.":"Start with the lesson."}</span></span></a>`:`<div class="card"><h3 class="h3">Path complete</h3><p class="small mt8">Every topic is done. Keep your daily reviews going and sit mock exams.</p></div>`}${typeof examCard==="function"?examCard():""}${typeof planCard==="function"?planCard():""}
  <div class="card"><div class="row" style="justify-content:space-between"><h3 class="h3">Exam readiness</h3><span class="tag ${readyOf(EXQ())>=80?"good":""}">${readyOf(EXQ())}%</span></div><div class="bar mt8"><i style="width:${readyOf(EXQ())}%;background:var(--blue)"></i></div><p class="small mt8">Rises as you recall questions at longer gaps. Aim for 80% before booking the exam.</p>${weak?`<button class="btn line wide mt" type="button" id="tweak">${ic("target")}Practise your weakest: ${esc(T[weak])}</button>`:""}</div>
@@ -250,24 +250,42 @@ function renderLearn(k){
  if(k&&T[k])return learnTopic(k);
  const V=$("#v-learn"),um=/^u(\d)$/.exec(k||"");
  if(um&&PATH[um[1]-1])return learnUnit(+um[1]-1);
+ const vm=/^v(\d)$/.exec(k||"");if(vm&&PATH[vm[1]-1])return learnVids(+vm[1]-1);
  const sm=/^s(\d)$/.exec(k||"");if(sm&&PATH[sm[1]-1])return learnSheet(+sm[1]-1);
- if(k==="about"){V.innerHTML=`${BACK("learn","Learn")}<div class="stack mt8">
+ if(k==="about"){V.innerHTML=`${BACK("learn","Staff training")}<div class="stack mt8">
  <div class="card"><h2 class="h2">How the path works</h2><div class="legend mt8"><span><i style="background:var(--blue)"></i>Done or current</span><span><i style="background:var(--soft);border:1px solid var(--line)"></i>Still to do</span></div><p class="small mt8">Each topic has three steps: read the lesson, pass a check with 80%, then apply it. The ring round each circle is your readiness for that topic. You can open any topic at any time.</p></div>
  <div class="card"><h2 class="h2">About the exam</h2><div class="stack mt8" style="gap:10px"><div class="tile"><b style="font-size:16px">Paper 1 · knowledge test</b><span>Multiple choice, closed book, 2 hours. 40 marks, pass mark 28 (70%).</span></div><div class="tile"><b style="font-size:16px">Paper 2 · case study</b><span>Open book, 2 hours 15 minutes. 3 questions of 20 marks, pass mark 30. Based on case studies published in advance.</span></div><div class="tile"><b style="font-size:16px">Passing</b><span>Pass both papers. Fail one and you resit only that one.</span></div><div class="tile"><b style="font-size:16px">Check your exam body</b><span>This is the CILT(UK) format. Other awarding bodies may use a different number of questions, so check with yours.</span></div></div><p class="small mt8">Source: ${srcLink("cpc")}</p></div></div>`;return}
- if(k==="terms"){V.innerHTML=`${BACK("learn","Learn")}<div class="card mt8"><h2 class="h2">Key terms</h2><input type="search" id="gq" placeholder="Search terms" style="width:100%;margin-top:10px" aria-label="Search key terms"><dl class="gl" id="gl" style="grid-template-columns:1fr"></dl></div>`;
+ if(k==="terms"){V.innerHTML=`${BACK("learn","Staff training")}<div class="card mt8"><h2 class="h2">Key terms</h2><input type="search" id="gq" placeholder="Search terms" style="width:100%;margin-top:10px" aria-label="Search key terms"><dl class="gl" id="gl" style="grid-template-columns:1fr"></dl></div>`;
   const gl=()=>{const s=($("#gq").value||"").toLowerCase();$("#gl").innerHTML=GLOSS.filter(([a,b])=>(a+b).toLowerCase().includes(s)).map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")||'<p class="small">No matching terms.</p>'};
   $("#gq").addEventListener("input",gl);gl();return}
  const nk=nextTopic();
- V.innerHTML=`<div class="stack">${PHEAD("Learn","Pick a unit to see its topics. Each topic has a lesson, a check and practice.")}
+ const due=dueList().length;
+ V.innerHTML=`<div class="stack">${PHEAD("Staff training","Pick a unit. Each one has explainer videos, lessons, flashcards, a unit test and a summary sheet.")}
+ ${due?`<a class="card dailyup" href="#today"><span class="nodeico">${ic("flame")}</span><span><b>${due} review${due===1?"":"s"} due today</b><br><span class="small">Keep what you've learned fresh. About ${Math.max(1,Math.round(due*.6))} min.</span></span>${ic("arrow")}</a>`:""}
  ${nk?`<a class="card nextup ${MC(nk)}" href="#${st.learn[nk]&&st.learn[nk].r?"learn":"lesson"}/${nk}"><span class="nodeico">${ic("book")}</span><span><span class="eyebrow">Continue · ${esc(MODOF(nk))}</span><br><b style="font-size:18px">${esc(T[nk])}</b><br><span class="small">${st.learn[nk]&&st.learn[nk].r?"Lesson read. Next: pass the check.":"Start with the lesson."}</span></span></a>`:""}
  ${HUB(PATH.map((p,mi)=>{const done=p.k.filter(t=>st.learn[t]&&st.learn[t].d).length,rd=Math.round(p.k.reduce((a,t)=>a+ready(t),0)/p.k.length);return {h:"learn/u"+(mi+1),c:UC[mi],i:["users","shield","truck","chart","star"][mi]||"book",t:p.m,d:`Unit ${mi+1} · ${p.k.length} topics`,p:done/p.k.length*100,m:`${done} of ${p.k.length} done · ${rd}% ready`}}).concat([
   {h:"learn/about",c:"var(--rest)",i:"info",t:"How it works and the exam",d:"The three steps, and the Paper 1 and Paper 2 format"},
   {h:"learn/terms",c:"var(--rest)",i:"book",t:"Key terms",d:"Searchable glossary of the words used"}]))}</div>`;
 }
+const UTILES=mi=>{const p=PATH[mi],vk=p.k.filter(k=>typeof VID!=="undefined"&&VID[k]),u=mi+1,w=vk.filter(vWatched).length;
+ return `<div class="utiles m${u}"><a class="utile" href="#learn/v${u}"><span class="ui">${ic("film")}</span><b>Videos</b><span>${vk.length?`${w} of ${vk.length} watched`:"Coming soon"}</span></a>
+ <button type="button" class="utile" data-ucards="${u}"><span class="ui">${ic("cards")}</span><b>Flashcards</b><span>${Q.filter(q=>p.k.includes(q.t)).length} cards</span></button>
+ <button type="button" class="utile" data-utest="${u}"><span class="ui">${ic("target")}</span><b>Unit test</b><span>${st.ut&&st.ut[u]!=null?`Best ${st.ut[u]}%`:"20 questions"}</span></button>
+ <a class="utile" href="#learn/s${u}"><span class="ui">${ic("doc")}</span><b>Summary sheet</b><span>Key rules and figures</span></a></div>`};
+const vWatched=k=>{try{return (JSON.parse(localStorage.getItem("tt_vw")||"[]")).includes(k)}catch(e){return false}};
+function unitTest(u){const p=PATH[u-1];
+ session(shuffle(Q.filter(q=>p.k.includes(q.t))).slice(0,20),{mode:"quiz",label:`Unit ${u} test`,back:"learn/u"+u,title:`Unit ${u} test complete`,again:["Take another",()=>unitTest(u)],done:R=>{st.ut=st.ut||{};st.ut[u]=Math.max(st.ut[u]||0,pct(R.right,R.deck.length));return 0}});
+}
+function learnVids(mi){const p=PATH[mi],u=mi+1;
+ $("#v-learn").innerHTML=`${BACK("learn/u"+u,"Unit "+u)}<div class="stack mt8"><div class="unit m${u}"><div><p class="eyebrow">Unit ${u} · explainer videos</p><h1 class="h2">${esc(p.m)}</h1></div><span class="prog">${p.k.filter(vWatched).length} / ${p.k.filter(k=>VID[k]).length}</span></div>
+ <p class="muted">Short narrated explainers with a quick question in each. Tap one to play.</p>
+ <div class="vlist">${p.k.map((k,n)=>VID[k]?`<button type="button" class="vrow m${u}" data-vid="${k}"><span class="vth">${ic("play")}</span><span class="vtx"><b>${esc(T[k])}</b><span class="small">${n+1} of ${p.k.length} · about ${vidMins(k)} min${vWatched(k)?" · watched":""}</span></span>${vWatched(k)?`<span class="vok">${ic("check")}</span>`:""}</button>`:`<div class="vrow m${u} off"><span class="vth">${ic("film")}</span><span class="vtx"><b>${esc(T[k])}</b><span class="small">Video coming soon · <a href="#lesson/${k}">read the lesson</a></span></span></div>`).join("")}</div>
+ ${mi<PATH.length-1?`<a class="btn line wide" href="#learn/v${u+1}">Next: Unit ${u+1} videos${ic("arrow")}</a>`:""}</div>`;
+}
 function learnUnit(mi){
  const p=PATH[mi],nk=nextTopic(),zz=[0,1,1.5,1,0,-1,-1.5,-1],done=p.k.filter(t=>st.learn[t]&&st.learn[t].d).length;
- $("#v-learn").innerHTML=`${BACK("learn","Learn")}<div class="stack mt8"><div class="unit m${mi+1}"><div><p class="eyebrow">Unit ${mi+1}${mi===PATH.length-1&&typeof XT!=="undefined"&&XT.has(p.k[0])?" · not in the exam":""}</p><h1 class="h2">${esc(p.m)}</h1></div><span class="prog">${done} / ${p.k.length}</span></div>
- <a class="btn ghost wide" href="#learn/s${mi+1}">${ic("doc")}Unit ${mi+1} summary sheet</a>
+ $("#v-learn").innerHTML=`${BACK("learn","Staff training")}<div class="stack mt8"><div class="unit m${mi+1}"><div><p class="eyebrow">Unit ${mi+1}${mi===PATH.length-1&&typeof XT!=="undefined"&&XT.has(p.k[0])?" · not in the exam":""}</p><h1 class="h2">${esc(p.m)}</h1></div><span class="prog">${done} / ${p.k.length}</span></div>
+ ${UTILES(mi)}
  <div class="path">${p.k.map((t,n)=>{const x=zz[n%8],l=st.learn[t]||{},cls=l.d?"done":t===nk?"cur":"",r=ready(t)/100;return `<a class="node m${mi+1} ${cls}" href="#learn/${t}" style="--x:${x}" aria-label="${esc(T[t])}: ${esc(lstate(t))}, ${ready(t)}% ready">${t===nk?`<span class="bubble">${l.r?"Continue":"Start"}</span>`:""}<span class="disc">${ring(r,78,6,"var(--mc)")}<span class="face">${l.d?ic("check"):t===nk?ic("book"):n+1}</span></span><span class="lbl">${esc(T[t])}</span><span class="st">${esc(lstate(t))} · ${ready(t)}%</span></a>`}).join("")}</div>
  <a class="btn ghost wide" href="#learn/s${mi+1}">${ic("doc")}Unit ${mi+1} summary sheet</a>
  ${mi<PATH.length-1?`<a class="btn line wide" href="#learn/u${mi+2}">Next unit: ${esc(PATH[mi+1].m)}${ic("arrow")}</a>`:""}</div>`;
@@ -300,14 +318,13 @@ function startCheck(k){
 let cardsTopic="all";
 const MODES=[["quick","Quick test","20 mixed questions with feedback.","20 questions · ~10 min","trend","m1"],["exam","Paper 1 mock exam","40 questions in 2 hours. No feedback until the end, like the real test.","40 questions · 2 hours","clock","m4"],["weak","Weak spots","Questions you haven't mastered yet, most-missed first.","Up to 20 questions","target","m3"],["hard","Work it out","Harder applied questions: calculations and real situations.","20 questions","bolt","m2"],["cards","Flashcards","Flip through questions and answers for quick revision.","Self-paced","cards","m1"],["p2","Paper 2 mock papers","Full case study papers: 3 questions of 20 marks in 2 h 15 min, with model answers.","3 papers · 60 marks each","doc","m2"],["case","Short case questions","Quick Paper 2 practice on one company: write an answer, then mark it.","4 questions · 20 marks each","doc","m4"]];
 function renderPractise(sub){
- if(sub==="boss")return bossGame();
+ if(sub==="boss"){location.replace("#game");return}
  if(sub==="cards")return cards();
  if(sub==="case")return caseStudy(0);
  if(sub==="p2"){const h=location.hash.slice(1).split("/");return h[2]!=null&&P2[+h[2]]?p2Paper(+h[2]):p2Home()}
  if(sub==="topics"){$("#v-practise").innerHTML=`${BACK("practise","Practise")}<div class="stack mt8">${PHEAD("Practise one topic","Pick a topic to drill up to 20 of its questions. The figure is your readiness.")}${PATH.map((p,mi)=>`<div class="card m${mi+1}"><h2 class="h3">${esc(p.m)}</h2><div class="tlist mt8">${p.k.map(k=>`<button type="button" class="trow" data-t="${k}"><span>${esc(T[k])}</span><span class="tr"><b>${ready(k)}%</b>${ic("arrow")}</span></button>`).join("")}</div></div>`).join("")}</div>`;
   $("#v-practise").querySelectorAll("[data-t]").forEach(b=>b.addEventListener("click",()=>topicQuiz(b.dataset.t,"practise/topics")));return}
  $("#v-practise").innerHTML=`<div class="stack">${PHEAD("Practise","Choose how you want to practise. Every answer also feeds your daily reviews and readiness.")}
- <a class="gpromo" href="#practise/boss"><span class="gpv">${typeof vVeh==="function"?vVeh("artic",1.1):""}</span><span><b>Transport Boss</b><span class="small">Run a haulage firm for 12 weeks. Every decision is a real rule.</span></span><span class="gpa">Play</span></a>
  <div class="modes hubmodes">${MODES.map(([k,t,d,m,i,c])=>`<button type="button" class="mode ${c}" data-p="${k}"><span class="mi">${ic(i)}</span><span><b>${t}</b><span class="small">${d}</span><span class="meta" style="display:block">${m}</span></span></button>`).join("")}</div>
  <a class="mode m5" href="#practise/topics" style="text-decoration:none;color:inherit"><span class="mi">${ic("list")}</span><span><b>One topic</b><span class="small">Pick a topic and drill up to 20 of its questions.</span><span class="meta" style="display:block">${PATH.reduce((a,p)=>a+p.k.length,0)} topics</span></span></a></div></div>`;
  $("#v-practise").querySelectorAll("[data-p]").forEach(b=>b.addEventListener("click",()=>startP(b.dataset.p)));
@@ -328,9 +345,9 @@ function startP(m){
 let cdeck=[],ci=0,flip=false;
 function cards(){
  const el=$("#v-practise");
- const pool=k=>k==="all"?Q.slice():k==="weak"?Q.filter(q=>!isM(q.id)):Q.filter(q=>q.t===k);
+ const um=/^u(\d)$/.exec(cardsTopic),pool=k=>k==="all"?Q.slice():k==="weak"?Q.filter(q=>!isM(q.id)):um?Q.filter(q=>PATH[um[1]-1].k.includes(q.t)):Q.filter(q=>q.t===k);
  cdeck=shuffle(pool(cardsTopic));if(!cdeck.length)cdeck=shuffle(Q);ci=0;flip=false;
- el.innerHTML=`<a class="back" href="#practise">${ic("left")}Practise</a><div class="card mt8" style="max-width:760px"><div class="row" style="justify-content:space-between"><h1 class="h2">Flashcards</h1><span class="small" id="cpos"></span></div><div class="row mt"><select id="ctopic" aria-label="Flashcard topic"><option value="all">All topics</option><option value="weak">Not yet mastered</option>${PATH.map(p=>`<optgroup label="${esc(p.m)}">${p.k.map(k=>`<option value="${k}">${esc(T[k])}</option>`).join("")}</optgroup>`).join("")}</select></div>
+ el.innerHTML=`${um?BACK("learn/u"+um[1],"Unit "+um[1]):T[cardsTopic]?BACK("learn/"+cardsTopic,T[cardsTopic]):BACK("practise","Practise")}<div class="card mt8" style="max-width:760px"><div class="row" style="justify-content:space-between"><h1 class="h2">Flashcards</h1><span class="small" id="cpos"></span></div><div class="row mt"><select id="ctopic" aria-label="Flashcard topic"><option value="all">All topics</option><option value="weak">Not yet mastered</option>${PATH.map((p,mi)=>`<optgroup label="${esc(p.m)}"><option value="u${mi+1}">Whole of unit ${mi+1}</option>${p.k.map(k=>`<option value="${k}">${esc(T[k])}</option>`).join("")}</optgroup>`).join("")}</select></div>
  <div class="flash mt" id="flash" role="button" tabindex="0" aria-label="Flip card"></div><div class="row mt"><button class="btn line" id="cprev" type="button">${ic("left")}Back</button><button class="btn" id="cflip" type="button" style="flex:1">Flip</button><button class="btn line" id="cnext" type="button">Next${ic("arrow")}</button></div><p class="kbd">Keys: space flips, arrows move.</p></div>`;
  $("#ctopic").value=cardsTopic;
  $("#ctopic").addEventListener("change",e=>{cardsTopic=e.target.value;cards()});
@@ -501,13 +518,16 @@ addEventListener("keydown",e=>{
 });
 
 // ---------- routing ----------
-const VIEWS=["today","learn","practise","scenarios","tools","progress"];
-const view=()=>{const v=location.hash.slice(1).split("/")[0];return VIEWS.includes(v)?v:"today"};
+const VIEWS=["game","today","learn","practise","scenarios","tools","progress"];
+const view=()=>{const v=location.hash.slice(1).split("/")[0];return v==="lesson"?"lesson":VIEWS.includes(v)?v:"game"};
 function route(){
  if(SES||document.body.classList.contains("focus")){if(SES){clearInterval(SES.tick);SES.live=false}SES=null;hideSheet();document.body.classList.remove("focus");$("#v-session").hidden=true;document.querySelectorAll(".confetti").forEach(c=>c.remove())}
- const hv=location.hash.slice(1).split("/");if(hv[0]==="lesson"&&typeof LES!=="undefined"&&LES[hv[1]]){VIEWS.forEach(x=>$("#v-"+x).hidden=true);openLesson(hv[1],hv[2]==="all");refresh();scrollTo(0,0);return}
+ const hv=location.hash.slice(1).split("/");if(hv[0]==="lesson"&&typeof LES!=="undefined"&&LES[hv[1]]){VIEWS.forEach(x=>$("#v-"+x).hidden=true);document.body.classList.remove("gm");if(typeof bLeave==="function")bLeave();openLesson(hv[1],hv[2]==="all");refresh();scrollTo(0,0);return}
  const v=view(),sub=location.hash.slice(1).split("/")[1];
  VIEWS.forEach(x=>$("#v-"+x).hidden=x!==v);
+ document.body.classList.toggle("gm",v==="game");
+ if(v!=="game"&&typeof bLeave==="function")bLeave();
+ if(v==="game"){bossGame();scrollTo(0,0);return}
  if(v==="today")renderToday();
  if(v==="learn")renderLearn(sub);
  if(v==="practise")renderPractise(sub);
@@ -518,6 +538,7 @@ function route(){
 }
 function rerender(){const v=view();if(v==="today")renderToday();if(v==="learn")renderLearn(location.hash.slice(1).split("/")[1]);if(v==="progress")renderProgress(location.hash.slice(1).split("/")[1]);fpv=(st.fp&&st.fp.length===2)?st.fp.map(r=>r.slice()):fpv;buildFp();fpCheck(false);if(typeof toolsReload==="function")toolsReload()}
 addEventListener("hashchange",route);
+document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest("[data-ucards],[data-utest]");if(!c)return;if(c.dataset.ucards){cardsTopic="u"+c.dataset.ucards;location.hash="practise/cards"}else unitTest(+c.dataset.utest)});
 
 
 
