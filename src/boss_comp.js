@@ -161,10 +161,10 @@ function bTSpi(t){const p=G.pi;if(!p)return `<p class="muted">No inquiry.</p>`;
   <p class="small muted">The hearing is ${days>0?`in ${days} day${days>1?"s":""}, `:""}on ${bfds(p.date)}. Until then, run the business as normal and put things right.</p>
   ${bWhy(["enf","olic","mgr"],"Read up first")}`}
  if(p.step===1){const k=p.qa.find(k=>p.ans[k]==null);
-  if(k){const Q=BPIQ[k],n=p.qa.indexOf(k)+1;return `<h2>Public inquiry</h2><div class="pihd"><span class="gav">TC</span><div><b>Traffic Commissioner</b><small>${esc(p.venue)} · ${bfds(G.day)} 10:${String(5+n*12).padStart(2,"0")}</small></div></div>
+  if(k){const Q=BPIQ[k],n=p.qa.indexOf(k)+1;return `<h2>Public inquiry</h2><div class="pihd">${bAvH("TC",1)}<div><b>Traffic Commissioner</b><small>${esc(p.venue)} · ${bfds(G.day)} 10:${String(5+n*12).padStart(2,"0")}</small></div></div>
    <p class="small muted">Question ${n} of ${p.qa.length}. Answer as you would in the tribunal room.</p><p class="bbub">${esc(Q[0])}</p>
    <div class="gopts">${bRot(Q[1],k.charCodeAt(0)+p.called).map(([o,i])=>`<button type="button" class="gopt" data-a="pians" data-v="${k}|${i}">${esc(o[0])}</button>`).join("")}</div>`}
-  return `<h2>Public inquiry</h2><div class="pihd"><span class="gav">TC</span><div><b>Traffic Commissioner</b><small>Closing</small></div></div>
+  return `<h2>Public inquiry</h2><div class="pihd">${bAvH("TC",1)}<div><b>Traffic Commissioner</b><small>Closing</small></div></div>
    <p class="bbub">Before I decide: are you offering any undertakings? They'd be recorded on your licence, and breaking one is itself a ground for action.</p>
    <div class="gform">${Object.keys(BUND).map(k=>`<label class="gchk"><input type="checkbox" data-a="piund" data-v="${k}" ${p.und[k]?"checked":""}><span><b>${esc(BUND[k][0])}</b>${k==="audit"&&!p.prep.audit?"<small>£1,200</small>":k==="tmc"&&!p.prep.tmc?"<small>£395</small>":""}</span></label>`).join("")}</div>
    <p class="small muted">Only offer what you will keep: the system checks them every week.</p>
@@ -217,7 +217,7 @@ function bMVRun(){const M=G.mv,fl=bMVFleet(),sec=BMVS.map(()=>"S"),note=BMVS.map
  M.sec=sec;M.note=note;M.ov=ov;M.step=3}
 const BMVX={1:"Repair every defect found at the fleet check and review how they were missed",3:"Book overdue inspections, keep a forward planner, laden roller brake test at every inspection",4:"Retrain drivers on walkaround checks; written defect reports every shift, including nil defects",7:"Weekly tyre checks recorded; replace tyres before the limit; record wheel re-torque",8:"Load security training for all drivers; check straps and equipment",9:"Review every prohibition with the driver and the garage, and record what changed",11:"Put every undertaking into the planner and check them weekly",12:"Weekly compliance review: downloads, analysis, licence checks, inspections",5:"Agree a written maintenance contract and planner with the garage",6:"Repair the emissions system; check every lorry for tampering"};
 function bTSmv(t){const M=G.mv;if(!M)return "";
- if(M.step===0)return `<h2>DVSA maintenance investigation</h2><div class="pihd"><span class="gav">VE</span><div><b>DVSA vehicle examiner</b><small>${esc(G.oc.n)} · ${bfds(G.day)} 08:00</small></div></div>
+ if(M.step===0)return `<h2>DVSA maintenance investigation</h2><div class="pihd">${bAvH("VE",1)}<div><b>DVSA vehicle examiner</b><small>${esc(G.oc.n)} · ${bfds(G.day)} 08:00</small></div></div>
   <p class="bbub">Morning. I'm here to check your maintenance systems. I'll look at the lorries in the yard first, then your records, then ask you some questions. The report covers 14 sections, and each one is marked satisfactory, mostly satisfactory, unsatisfactory, or reported to the traffic commissioner.</p>
   <ol class="small">${BMVS.slice(0,13).map(s=>`<li>${esc(s)}</li>`).join("")}</ol><button type="button" class="btn wide" data-a="mvgo">Start the fleet check</button>`;
  if(M.step===1){const fl=M.fleet||(M.fleet=bMVFleet());
@@ -228,7 +228,7 @@ function bTSmv(t){const M=G.mv;if(!M)return "";
   const v=G.veh.slice().sort((a,b)=>bPmiStats(b).late-bPmiStats(a).late)[0],L=(v.pmis||[]).slice(-6).reverse();
   return `<h2>Records and questions</h2>${M.qs.indexOf(i)===0?`<div class="gform"><div class="gfh"><b>Inspection records: ${esc(v.reg)}</b><small>The examiner picks a lorry and reads its file</small></div>
    <table class="ptab"><tr><th>Date</th><th>Gap</th><th>Brakes</th><th>Defects</th></tr>${L.map(p=>`<tr class="${p.gap>p.lim?"missr":""}"><td>${bfds(p.d)}</td><td>${p.first?"First":Math.round(p.gap/7)+" wk"+(p.gap>p.lim?` (plan ${Math.round(p.lim/7)})`:"")}</td><td>${p.first?"":p.bm==="laden"?"Laden RBT":"Road test"}</td><td>${p.first?"":p.miss?p.miss+" left":"All fixed"}</td></tr>`).join("")||`<tr><td colspan="4">No inspections yet.</td></tr>`}</table></div>`:""}
-   <div class="pihd"><span class="gav">VE</span><div><b>DVSA vehicle examiner</b><small>Question ${M.qs.indexOf(i)+1} of 3</small></div></div><p class="bbub">${esc(BMVQ[i][1])}</p>
+   <div class="pihd">${bAvH("VE",1)}<div><b>DVSA vehicle examiner</b><small>Question ${M.qs.indexOf(i)+1} of 3</small></div></div><p class="bbub">${esc(BMVQ[i][1])}</p>
    <div class="gopts">${bRot(BMVQ[i][2],i+M.date).map(([o,j])=>`<button type="button" class="gopt" data-a="mvans" data-v="${i}|${j}">${esc(o[0])}</button>`).join("")}</div>`}
  const fail=M.sec.map((s,i)=>s==="U"||s==="R"?i:-1).filter(i=>i>=0&&i<13);
  const rep=`<div class="gform mivr"><div class="gfh"><b>Maintenance investigation visit report</b><small>${esc(G.co)} · ${bfd(G.day)}</small></div>

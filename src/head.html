@@ -1652,6 +1652,52 @@ body.fmini .fhud .flv{width:30px;height:30px}body.fmini .fhud .flv b{font-size:1
 body.fmini .fhud .fxt small{display:none}body.fmini .fhud .fmb{display:block}
 body.fmini .fhud .bclk em{font-size:14px;padding:3px 8px}body.fmini .fhud .fstreak{padding:3px 7px}
 body.fmini .fh1{grid-template-columns:auto 1fr auto auto}
+/* ---------- v11 extra */
+.dpb{display:grid;gap:6px;min-width:0;flex:1}.dph{display:flex;justify-content:space-between;align-items:center;gap:8px}.dph b{font-size:16px;font-weight:650}
+.dtag{font-size:12px;font-weight:650;padding:3px 8px;border-radius:99px;background:var(--soft);color:var(--ink);white-space:nowrap}
+.dstat{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid color-mix(in srgb,var(--line) 70%,transparent);border-radius:12px;padding:8px 0;margin:2px 0}
+.dstat>div{display:grid;gap:2px;padding:0 10px;border-left:1px solid color-mix(in srgb,var(--line) 70%,transparent);min-width:0}.dstat>div:first-child{border-left:0}
+.dstat small{font-size:11px;color:var(--mute);line-height:1.25}.dstat b{font-size:15px;font-weight:650;font-variant-numeric:tabular-nums}
+.dfoot{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute)}.dfoot b{color:var(--ink);font-weight:600}
+.game .gunit.dpp{align-items:flex-start;gap:12px}
+.btabs .tbi{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.btabs button.on .tbi .f{fill:currentColor;fill-opacity:.16}
+.bspl{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:var(--bg);transition:opacity .4s}
+.bspl.out{opacity:0;pointer-events:none}
+.bspi{display:grid;justify-items:center;gap:14px}.bspi svg{width:96px;height:96px;filter:drop-shadow(0 10px 24px rgb(18 64 168/.25));animation:bspin .6s cubic-bezier(.2,1.3,.4,1) both}
+.bspi b{font-size:22px;font-weight:700;letter-spacing:-.02em;animation:gfade .5s .15s both}
+.bspi>i{display:block;width:120px;height:3px;border-radius:9px;background:color-mix(in srgb,var(--ink) 8%,transparent);overflow:hidden}.bspi>i>i{display:block;height:100%;width:100%;background:var(--blue);transform-origin:left;animation:bspl 1s ease-out both}
+@keyframes bspin{from{transform:scale(.7);opacity:0}}@keyframes bspl{from{transform:scaleX(0)}}
+/* ---------- v11 art: portraits, lorries, depot ---------- */
+.game .gav.gpt{background:none!important;padding:0;overflow:hidden;box-shadow:inset 0 0 0 1px rgb(0 0 0/.06)}
+.gav.gpt .bface{width:100%;height:100%;display:block;border-radius:50%}
+.game .gav.gorg{background:var(--av)!important;color:#fff!important}.gav.gorg svg{width:52%;height:52%;stroke:currentColor;fill:none;stroke-width:2}
+.gav.big{width:48px;height:48px}
+.bcr .gav.gpt{animation:bring 1s infinite}
+.blorry{display:block;max-width:100%;height:auto}
+.gvi .blorry{width:86px}
+.glor .blorry{width:120px;margin:0 0 6px -2px}
+.game .gstart .ghero .blorry{margin:0 auto;width:min(92%,320px)}
+.bdepot{padding:0;overflow:hidden}
+.dscene{display:block;width:100%;height:auto;font-family:inherit}
+.dscene .dbld,.dscene .dlor{cursor:pointer;transition:opacity .15s}.dscene .dbld:active,.dscene .dlor:active{opacity:.7}
+.dscene .dbld:focus-visible,.dscene .dlor:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.dscene .dbad{animation:dbad 2.4s ease-in-out infinite;transform-box:fill-box}
+@keyframes dbad{0%,86%,100%{scale:1}93%{scale:1.15}}
+.dcap{display:flex;flex-direction:column;gap:1px;padding:10px 14px 12px;border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.dcap b{font-size:15px;font-weight:650}.dcap span{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){.dscene .dbad{animation:none}}
+body.gm .gtopb .gname i.gmk{background:none;width:30px;height:30px;border-radius:8px;overflow:hidden}body.gm .gtopb .gname i.gmk svg{width:30px;height:30px;display:block}
+/* ---------- v11 motion ---------- */
+.bin{animation:bin .32s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--bi,0)*35ms)}
+@keyframes bin{from{opacity:0;transform:translateY(8px)}}
+.tbi.bpop{animation:bpop .35s cubic-bezier(.2,1.6,.4,1)}@keyframes bpop{40%{transform:scale(.82)}}
+.btabs em.bbump{animation:bbump .5s cubic-bezier(.2,1.6,.4,1)}@keyframes bbump{40%{transform:scale(1.35)}}
+.game .btn,.gsheet .btn,.game .gmini,.game .gsubt button,.game .bopt,.game .btrip,.game .gtask,.gsheet .gch button{transition:transform .12s cubic-bezier(.2,.8,.2,1),filter .15s,background-color .15s}
+.game .btn:active,.gsheet .btn:active,.game .gmini:active,.game .gsubt button:active,.game .bopt:active,.game .btrip:active,.gsheet .gch button:active{transform:scale(.97)}
+.gtoast{animation:btoast .3s cubic-bezier(.2,1.2,.4,1)}@keyframes btoast{from{opacity:0;transform:translateY(12px) scale(.96)}}
+.gsb{animation:gup .32s cubic-bezier(.2,.9,.25,1)}
+@media (prefers-reduced-motion:reduce){.bin,.tbi.bpop,.btabs em.bbump,.gtoast,.gsb{animation:none!important}.game .btn:active,.gsheet .btn:active{transform:none}}
 </style>
 </head>
 <body>

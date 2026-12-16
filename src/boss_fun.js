@@ -64,7 +64,7 @@ const _bAch8=bAchCheck;bAchCheck=function(){const n0=Object.keys(G.ach||{}).leng
 // ---------- after each render: avatars, count-up bank, XP bar fill, level-up ----------
 let BCASH=null;
 const _bRen8=bRender;bRender=function(){_bRen8();const el=bEl();if(!el||!G)return;
- el.querySelectorAll(".gav").forEach(a=>{const t=(a.textContent||"?").trim(),h=[...t].reduce((x,c)=>x+c.charCodeAt(0),0);a.style.setProperty("--av",["#2f6fed","#16a34a","#c2410c","#7c3aed","#db2777","#0891b2","#ca8a04"][h%7])});
+ el.querySelectorAll(".gav:not(.gpt):not(.gorg)").forEach(a=>{const t=(a.textContent||"?").trim(),h=[...t].reduce((x,c)=>x+c.charCodeAt(0),0);a.style.setProperty("--av",["#2f6fed","#16a34a","#c2410c","#7c3aed","#db2777","#0891b2","#ca8a04"][h%7])});
  const c=document.getElementById("fcash");if(c){const to=+c.dataset.v;if(BCASH!=null&&BCASH!==to){const fr=BCASH,t0=performance.now();c.classList.add(to>fr?"up":"down");
   const stp=t=>{const k=Math.min(1,(t-t0)/700),v=fr+(to-fr)*(1-Math.pow(1-k,3));c.textContent=gmoney(v);if(k<1)requestAnimationFrame(stp);else{c.textContent=gmoney(to);setTimeout(()=>c.classList.remove("up","down"),400)}};requestAnimationFrame(stp)}BCASH=to}
  el.querySelectorAll(".fbar i[data-to]").forEach(b=>setTimeout(()=>b.style.width=b.dataset.to+"%",350));

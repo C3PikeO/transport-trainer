@@ -31,7 +31,7 @@ const bBusyVeh=(vid,did)=>G.jobs.some(j=>j.date===G.day&&j.a&&j.a.v===vid&&j.a.d
 function bDrvStatus(d){return d.sick?["Sick","r"]:d.onhol?["On holiday","p"]:d.off?["On a course","p"]:d.quit?[`Leaving ${bfds(d.quit)}`,"r"]:null}
 function bMiniBar(p){return p?`<div class="pbar">${bBar(p.segs.map(s=>[s.s,s.e,s.ty]))}<div class="pax"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div></div>`:""}
 function bDrvRow(d){const p=bPlanFor(d,bDayJobs(d)),st=bDrvStatus(d),W=bWarn(d,p),v=p&&bVeh(p.js[0].a.v),bad=W.some(w=>w[0]==="r");
- return `<div class="bdrv2 ${bad?"bad":W.length?"warn":""}"><div class="bdh"><span class="gav">${esc(d.n[0])}</span><div><b>${esc(d.n)}${d.agency?' <em class="chip p">Agency</em>':""}${(d.fat||0)>=70?' <em class="chip a">Tired</em>':""}</b>
+ return `<div class="bdrv2 ${bad?"bad":W.length?"warn":""}"><div class="bdh">${bAvH(d.n)}<div><b>${esc(d.n)}${d.agency?' <em class="chip p">Agency</em>':""}${(d.fat||0)>=70?' <em class="chip a">Tired</em>':""}</b>
   <small>${st?`<span class="${st[1]==="r"?"neg":""}">${st[0]}</span>`:p?`${esc(v?v.reg:"")} · ${p.js.length} job${p.js.length>1?"s":""} · ${gmoney(p.pay)}`:"No work yet"}</small></div>
   ${st&&!d.quit?"":`<button type="button" class="btn line sm" data-a="pdrv" data-v="${d.id}">${p?"Edit":"Plan"}</button>`}</div>
   ${p?`${bMiniBar(p)}<div class="pst"><span>Drive <b>${gdur(p.dr)}</b></span><span>Duty <b>${gdur(p.wo)}</b></span><span>${ghm(p.st)}–<b>${ghm(p.en)}</b></span><span>Empty <b>${Math.round(p.empty)} km</b></span></div>`:""}

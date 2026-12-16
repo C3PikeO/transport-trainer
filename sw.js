@@ -1,7 +1,7 @@
 // Offline support for the Transport rules trainer (GitHub Pages).
 // Pages: network first, so updates arrive when online; the cached copy is used offline.
 // Icons and other files: cache first.
-const V="trainer-v2";
+const V="trainer-v3";
 const CORE=["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png","favicon-64.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
