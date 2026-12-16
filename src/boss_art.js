@@ -48,7 +48,10 @@ function bAvH(name,big){const n=String(name||"?"),first=n.split(/[ ,.]/)[0],drv=
  return `<span class="gav gpt${big?" big":""}" title="${esc(n)}">${bFace(n)}</span>`}
 // ---------- lorries: side view, facing right, firm livery ----------
 const BLIV={cab:"#1d5bd6",cabD:"#164aad",band:"#1d5bd6",curt:"#f2f4f7",curtD:"#dfe3e9"};
-function bLorry(t,o={}){const u=o.u||.5,L=BLIV,wl=(x,r=7.4)=>`<g><circle cx="${x}" cy="52" r="${r}" fill="#22262b"/><circle cx="${x}" cy="52" r="${r*.52}" fill="#c9ced6"/><circle cx="${x}" cy="52" r="${r*.18}" fill="#7c838d"/></g>`,
+function bBody(v){if(!v)return "curtain";if(v.body)return v.body;if(v.tl)return "box";const h=bHash(String(v.reg||v.id))%100,c={artic:[55,75],r26:[50,72],r18:[38,75]}[v.t]||[60,80];return h<c[0]?"curtain":h<c[1]?"box":"fridge"}
+function bLorry(t,o={}){const u=o.u||.5,L=BLIV,CO=(typeof G!=="undefined"&&G&&G.cos)||{},bt=o.body||(o.v?bBody(o.v):"curtain"),tl=!!(o.v&&o.v.tl),
+ wl=(x,r=7.4)=>`<g><circle cx="${x}" cy="52" r="${r}" fill="#22262b"/><circle cx="${x}" cy="52" r="${r*.52}" fill="${CO.chrome?"#eef1f5":"#c9ced6"}"/>${CO.chrome?`<circle cx="${x}" cy="52" r="${r*.4}" fill="none" stroke="#b5bcc6" stroke-width=".6"/>`:""}<circle cx="${x}" cy="52" r="${r*.18}" fill="#7c838d"/></g>`,
+ flap=x=>`<rect x="${x}" y="46.6" width="1.7" height="8" rx=".5" fill="#22262b"/>`,
  guard=(a,b)=>`<rect x="${a}" y="${46}" width="${b-a}" height="2.2" rx="1" fill="#9aa1ab"/>`,
  cab=(x,top)=>{const h=46-top;return `<g><path d="M${x} 46V${top+5}q0-5 5-5h22q5 0 6.4 4.4l2.4 ${h-14}q.6 2.4.6 5V46z" fill="${L.cab}"/>
   <path d="M${x+25} ${top+3.2}h3.2q3 0 4 3l2.2 ${Math.round(h*.36)}h-9.4z" fill="#cfe2f6"/><path d="M${x+25} ${top+3.2}h3.2q3 0 4 3l.8 3h-8z" fill="#e8f1fb"/>
@@ -58,18 +61,25 @@ function bLorry(t,o={}){const u=o.u||.5,L=BLIV,wl=(x,r=7.4)=>`<g><circle cx="${x
   <rect x="${x+33}" y="42.4" width="7" height="3.6" rx="1.2" fill="#2a2f36"/><rect x="${x+36}" y="39.4" width="3.4" height="2" rx=".8" fill="#ffe9a8"/>
   <path d="M${x+37} ${top+4}l3.6-.6v9" stroke="#2a2f36" stroke-width="1" fill="none"/><rect x="${x+39.4}" y="${top+8}" width="2.2" height="6" rx=".8" fill="#2a2f36"/>
   <rect x="${x+1}" y="${top-.6}" width="30" height="1.6" rx=".8" fill="${L.cabD}"/>
-  <rect x="${x+10}" y="44.2" width="7" height="1.6" rx=".6" fill="#2a2f36"/></g>`},
- body=(a,b,top,curtain=true)=>`<g><rect x="${a}" y="${top}" width="${b-a}" height="${44-top}" rx="1.8" fill="${L.curt}"/>
+  <rect x="${x+10}" y="44.2" width="7" height="1.6" rx=".6" fill="#2a2f36"/>
+  <path d="M${x+1} ${top+5}q0-4.4 4.4-4.4h21.6q3.4 0 4.8 3l.6 2.4H${x+1}z" fill="#fff" opacity=".12"/>
+  ${CO.lights?(t==="artic"?`<rect x="${x+3.2}" y="1.3" width="11" height="2.4" rx="1" fill="#c9ced6"/>${[0,1,2].map(i=>`<circle cx="${x+5.4+i*3.4}" cy="2.5" r=".95" fill="#ffd166"/>`).join("")}`:`<rect x="${x+3}" y="${top-3.2}" width="24" height="2.4" rx="1" fill="#c9ced6"/>${[0,1,2,3,4].map(i=>`<circle cx="${x+6+i*4.6}" cy="${top-2}" r=".95" fill="#ffd166"/>`).join("")}`):`<rect x="${x+4}" y="${top-1.8}" width="2.4" height="1.4" rx=".5" fill="#f5a524"/><rect x="${x+24}" y="${top-1.8}" width="2.4" height="1.4" rx=".5" fill="#f5a524"/>`}</g>`},
+ body=(a,b,top,curtain=bt==="curtain")=>`<g><rect x="${a}" y="${top}" width="${b-a}" height="${44-top}" rx="1.8" fill="${bt==="curtain"?L.curt:"#f8f9fb"}"/>
+  ${bt!=="curtain"?`<path d="M${a+3.2} ${top+2.6}V41.4" stroke="#c9cfd7" stroke-width=".7"/><rect x="${a+1.2}" y="${top+(44-top)*.45}" width="1.4" height="5" rx=".6" fill="#9aa1ab"/>${[0.18,0.82].map(f=>`<rect x="${a+.4}" y="${(top+(44-top)*f).toFixed(1)}" width="1.6" height="2.6" rx=".5" fill="#9aa1ab"/>`).join("")}`:""}
+  ${bt==="fridge"?`<rect x="${b-2}" y="${top+3}" width="7" height="${Math.round((44-top)*.42)}" rx="1.4" fill="#d5dae1" stroke="#aab1bb" stroke-width=".6"/>${[0,1,2,3].map(i=>`<path d="M${b-.6} ${(top+6+i*3).toFixed(1)}h4.2" stroke="#9aa1ab" stroke-width=".6"/>`).join("")}`:""}
+  ${tl?`<rect x="${a-2.8}" y="${top+(44-top)*.38}" width="2.8" height="${(44-top)*.62-2}" rx=".6" fill="#6b727c"/>`:""}
   ${curtain?[...Array(Math.max(2,Math.floor((b-a)/11)))].map((_,i,A)=>`<path d="M${(a+(b-a)/(A.length)*(i+.5)).toFixed(1)} ${top+3}V${41}" stroke="${L.curtD}" stroke-width=".6"/>`).join(""):""}
   <rect x="${a}" y="${top}" width="${b-a}" height="2.4" rx="1" fill="#c3c9d2"/><rect x="${a}" y="${36}" width="${b-a}" height="4.2" fill="${L.band}"/><rect x="${a}" y="${41.6}" width="${b-a}" height="2.8" rx=".8" fill="#9aa1ab"/>
-  <rect x="${a+4}" y="${top+5}" width="${Math.min(26,(b-a)*.28)}" height="3.4" rx="1.7" fill="${L.band}" opacity=".9"/></g>`,
+  <rect x="${a+4}" y="${top+5}" width="${Math.min(26,(b-a)*.28)}" height="3.4" rx="1.7" fill="${L.band}" opacity=".9"/>
+  ${CO.stripe?`<rect x="${a}" y="33.6" width="${b-a}" height="1.1" fill="#c9a227"/>`:""}
+  ${[...Array(Math.max(2,Math.floor((b-a)/38)))].map((_,i,A)=>`<circle cx="${(a+8+(b-a-16)/(A.length-1||1)*i).toFixed(1)}" cy="43" r=".9" fill="#f5a524"/>`).join("")}</g>`,
  chassis=(a,b)=>`<rect x="${a}" y="44" width="${b-a}" height="3.6" rx="1" fill="#3a4048"/>`;
  let g="",W;
  // side view facing right: cab at the front (right), axles where a real lorry has them
  const under=x=>`<rect x="${x-3}" y="45.4" width="7" height="4.6" rx="1" fill="#3a4048"/>`,tank=(a,b)=>`<rect x="${a}" y="44.6" width="${b-a}" height="6.4" rx="1.8" fill="#b6bcc5"/><rect x="${a+1.5}" y="45.6" width="${b-a-3}" height="1.2" rx=".6" fill="#d7dbe1"/>`;
- if(t==="artic"){W=214;g=`<ellipse cx="108" cy="60" rx="104" ry="2.6" fill="#000" opacity=".08"/>`+chassis(4,162)+under(5)+wl(24)+wl(38)+wl(52)+guard(62,112)+`<rect x="121" y="46" width="2.4" height="8.6" fill="#6b727c"/><rect x="118.4" y="54" width="7.6" height="1.8" rx=".6" fill="#6b727c"/>`+body(2,164,4)+chassis(150,208)+`<rect x="144" y="40.6" width="22" height="4.4" rx="1.2" fill="#2a2f36"/>`+`<rect x="2" y="37.6" width="2.6" height="4.4" rx=".8" fill="#d7263d"/>`+tank(169,186)+`<path d="M167.4 12V6q0-2 2-2h9l10.6 8z" fill="${L.cabD}"/>`+cab(166,12)+wl(145,7.4)+wl(160,7.6)+wl(197,7.6)}
- else if(t==="r26"){W=170;g=`<ellipse cx="86" cy="60" rx="82" ry="2.6" fill="#000" opacity=".08"/>`+chassis(4,164)+under(5)+wl(36)+wl(51)+guard(61,100)+body(2,120,6)+`<rect x="2" y="37.6" width="2.6" height="4.4" rx=".8" fill="#d7263d"/>`+tank(103,119)+cab(122,12)+wl(152)}
- else if(t==="r18"){W=154;g=`<ellipse cx="78" cy="60" rx="74" ry="2.6" fill="#000" opacity=".08"/>`+chassis(4,148)+under(5)+wl(32)+guard(42,84)+body(2,104,8)+`<rect x="2" y="37.6" width="2.6" height="4.4" rx=".8" fill="#d7263d"/>`+tank(87,103)+cab(106,13)+wl(136)}
+ if(t==="artic"){W=214;g=`<ellipse cx="108" cy="60" rx="104" ry="2.6" fill="#000" opacity=".08"/>`+chassis(4,162)+under(5)+flap(14.6)+wl(24)+wl(38)+wl(52)+guard(62,112)+`<rect x="121" y="46" width="2.4" height="8.6" fill="#6b727c"/><rect x="118.4" y="54" width="7.6" height="1.8" rx=".6" fill="#6b727c"/>`+body(2,164,4)+chassis(150,208)+`<rect x="144" y="40.6" width="22" height="4.4" rx="1.2" fill="#2a2f36"/>`+`<rect x="2" y="37.6" width="2.6" height="4.4" rx=".8" fill="#d7263d"/>`+tank(169,186)+`<path d="M167.4 12V6q0-2 2-2h9l10.6 8z" fill="${L.cabD}"/>`+cab(166,12)+flap(135.8)+wl(145,7.4)+wl(160,7.6)+wl(197,7.6)}
+ else if(t==="r26"){W=170;g=`<ellipse cx="86" cy="60" rx="82" ry="2.6" fill="#000" opacity=".08"/>`+chassis(4,164)+under(5)+flap(26.6)+wl(36)+wl(51)+guard(61,100)+body(2,120,6)+`<rect x="2" y="37.6" width="2.6" height="4.4" rx=".8" fill="#d7263d"/>`+tank(103,119)+cab(122,12)+wl(152)}
+ else if(t==="r18"){W=154;g=`<ellipse cx="78" cy="60" rx="74" ry="2.6" fill="#000" opacity=".08"/>`+chassis(4,148)+under(5)+flap(22.6)+wl(32)+guard(42,84)+body(2,104,8)+`<rect x="2" y="37.6" width="2.6" height="4.4" rx=".8" fill="#d7263d"/>`+tank(87,103)+cab(106,13)+wl(136)}
  else return vVeh(t,u*1.4);
  const vor=o.vor?`<g transform="translate(${W/2-9} 14)"><circle cx="9" cy="9" r="9" fill="#c42b2b"/><path d="M5.6 9h6.8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></g>`:"";
  return `<svg class="blorry" viewBox="0 0 ${W} 64" width="${Math.round(W*u)}" height="${Math.round(64*u)}" aria-hidden="true">${g}${vor}</svg>`}
@@ -93,10 +103,10 @@ function bDepot(){if(!G||!G.oc)return "";const S=bSky(),[un,oc]=bOfficeDue(),fd=
  slots.forEach((s,i)=>{const d=s.sc>.4?26:20,first=i===0||(i===n0&&s.sc<.4);bays+=(first?`<path d="M${s.x} ${s.y+3}l${d*.25} -${d}" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>`:"")+`<path d="M${s.x+s.w+(s.sc>.4?3.5:2)} ${s.y+3}l${d*.25} -${d}" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>`;
   const v=parked[i],cx=(s.x+s.w/2+d*.12).toFixed(1);
   if(v){const lw=LW[v.t]||150,sc=Math.min(s.sc,(s.w-6)/lw),w=lw*sc;
-   lor+=`<g class="dlor ${s.sc>.4?"rf":"rb"}" style="--i:${i}" data-a="dgo" data-v="fleet|Lorries" role="button" tabindex="0" aria-label="${esc(v.reg)}"><title>${esc(v.reg)} · ${esc(BV[v.t].n)}</title><g transform="translate(${(s.x+(s.w-w)/2+d*.12).toFixed(1)} ${(s.y-64*sc+1).toFixed(1)}) scale(${sc.toFixed(3)})">${bLorry(v.t,{u:1}).replace(/^<svg[^>]*>|<\/svg>$/g,"")}</g></g>`}
+   lor+=`<g class="dlor ${s.sc>.4?"rf":"rb"}" style="--i:${i}" data-a="dgo" data-v="fleet|Lorries" role="button" tabindex="0" aria-label="${esc(v.reg)}"><title>${esc(v.reg)} · ${esc(BV[v.t].n)}</title><g transform="translate(${(s.x+(s.w-w)/2+d*.12).toFixed(1)} ${(s.y-64*sc+1).toFixed(1)}) scale(${sc.toFixed(3)})">${bLorry(v.t,{u:1,v}).replace(/^<svg[^>]*>|<\/svg>$/g,"")}</g></g>`}
   else if(i<cap){const g=gone[i-parked.length],my=s.y-(s.sc>.4?13:10);txt+=`<text x="${cx}" y="${my-(g?2:-2)}" text-anchor="middle" font-size="${s.sc>.4?7.4:6.6}" font-weight="600" fill="#9aa0a8">${g?(away(g)?"Away overnight":"On the road"):"Free bay"}</text>${g?`<text x="${cx}" y="${my+7}" text-anchor="middle" font-size="6.4" fill="#aab0b7">${esc(g.reg)}</text>`:""}`}});
  const more=parked.length>slots.length?`<text x="352" y="208" text-anchor="end" font-size="8" font-weight="700" fill="#5b6068">+${parked.length-slots.length} more</text>`:"";
- const wsl=ws[0]?`<g transform="translate(252 95) scale(.27)">${bLorry(ws[0].t,{u:1}).replace(/^<svg[^>]*>|<\/svg>$/g,"")}</g>`:"";
+ const wsl=ws[0]?`<g transform="translate(252 95) scale(.27)">${bLorry(ws[0].t,{u:1,v:ws[0]}).replace(/^<svg[^>]*>|<\/svg>$/g,"")}</g>`:"";
  const wk=new Set(G.jobs.filter(j=>j.date===G.day&&j.a).map(j=>j.a.d)),ppl=free.map((d,i)=>{const x=130+i*12.5,c=["#f3c12e","#f08a2c"][bHash(d.n)%2],sk=BSKIN[(bHash(d.n)>>>1)%997%BSKIN.length];return `<g transform="translate(${x} 112.6)" class="${wk.has(d.id)?"dpw":""}"><g class="pb"><circle cx="0" cy="-17" r="3.2" fill="${sk}"/><path d="M-3.6 -12.4h7.2l.8 8h-8.8z" fill="${c}"/><path d="M-2.6 -4.4v6M2.6 -4.4v6" stroke="#2b3a55" stroke-width="2" stroke-linecap="round"/></g><title>${esc(d.n)}</title></g>`}).join("");
  const lit=G.phase==="report"||(run&&G.t>=17*60)||(!run&&G.phase!=="report");
  const win=(x,y)=>`<rect x="${x}" y="${y}" width="11" height="9" rx="1.2" fill="${lit?"#ffe8a3":"#bcd2ec"}"/>`;
