@@ -16,7 +16,7 @@ Object.assign(SRC,{
  udis:["GOV.UK: unfair dismissal factsheet (Employment Rights Act 2025)","https://www.gov.uk/government/publications/employment-rights-bill-factsheets/unfair-dismissal"],
  redpay:["GOV.UK: statutory redundancy pay","https://www.gov.uk/redundant-your-rights/redundancy-pay"],
  eqa:["GOV.UK: discrimination, your rights","https://www.gov.uk/discrimination-your-rights"],
- hse:["HSE: risk assessment and the law","https://www.hse.gov.uk/simple-health-safety/risk/index.htm"],
+ hsera:["HSE: risk assessment and the law","https://www.hse.gov.uk/simple-health-safety/risk/index.htm"],
  load:["DVSA: securing loads on HGVs and goods vehicles","https://www.gov.uk/guidance/securing-loads-on-hgvs-and-goods-vehicles"],
  load2:["DVSA: load securing, the basics","https://www.gov.uk/guidance/securing-loads-on-hgvs-and-goods-vehicles/2-load-securing-the-basics"],
  hwc:["The Highway Code","https://www.gov.uk/guidance/the-highway-code"],
@@ -68,8 +68,8 @@ const Q6=[
 ["staff","A driver aged 30 with 5 full years' service is made redundant. Statutory redundancy pay is…",["5 weeks' pay (capped weekly pay)","2.5 weeks' pay","7.5 weeks' pay","Nothing: redundancy pay is optional"],"Each full year aged 22 to 40 earns 1 week's pay. Weekly pay is capped (£751 from April 2026). You need 2 years' service to qualify.","redpay",1,["Half a week per year is for years under 22.","1.5 weeks per year is for years aged 41 or older.","It's a legal right after 2 years' service."]],
 ["staff","How many protected characteristics does the Equality Act 2010 list?",["9","5","12","3"],"Age, disability, gender reassignment, marriage and civil partnership, pregnancy and maternity, race, religion or belief, sex and sexual orientation.","eqa",0,["There are 9.","There are 9.","There are 9."]],
 ["staff","You plan to make 25 drivers at one depot redundant within 90 days. What's the minimum collective consultation?",["30 days before the first dismissal","45 days","None, under 100 needs no consultation","7 days"],"20 to 99 redundancies at one establishment: at least 30 days. 100 or more: at least 45 days. Failing to consult can cost a protective award of up to 180 days' pay each.","redpay",1,["45 days is for 100 or more.","Collective consultation starts at 20.","7 days is far too short."]],
-["staff","What can an HSE inspector issue to stop a dangerous activity straight away?",["A prohibition notice","An improvement notice","A fixed penalty","A GV9"],"A prohibition notice stops the activity until it's made safe. An improvement notice gives time to fix a breach.","hse",0,["An improvement notice allows time to put it right.","HSE doesn't use fixed penalties for this.","A GV9 is a DVSA vehicle prohibition."]],
-["staff","When must a risk assessment be written down?",["When you employ 5 or more people","Only after an accident","Never, it can always be verbal","Only for drivers over 18 t"],"Every employer must assess risks. With 5 or more employees, the significant findings must be recorded.","hse",0,["Assess before accidents, not after.","Written records are needed from 5 employees.","It applies to all work, not certain vehicles."]],
+["staff","What can an HSE inspector issue to stop a dangerous activity straight away?",["A prohibition notice","An improvement notice","A fixed penalty","A GV9"],"A prohibition notice stops the activity until it's made safe. An improvement notice gives time to fix a breach.","hsera",0,["An improvement notice allows time to put it right.","HSE doesn't use fixed penalties for this.","A GV9 is a DVSA vehicle prohibition."]],
+["staff","When must a risk assessment be written down?",["When you employ 5 or more people","Only after an accident","Never, it can always be verbal","Only for drivers over 18 t"],"Every employer must assess risks. With 5 or more employees, the significant findings must be recorded.","hsera",0,["Assess before accidents, not after.","Written records are needed from 5 employees.","It applies to all work, not certain vehicles."]],
 ["staff","Which body can order an employer to recognise a trade union?",["The Central Arbitration Committee (CAC)","Acas","The traffic commissioner","HSE"],"The CAC handles statutory union recognition. Acas helps resolve disputes but can't impose recognition.","cilt",0,["Acas advises and conciliates but can't order recognition.","The traffic commissioner regulates operator licences.","HSE deals with health and safety."]],
 ["staff","What does the M in a SMART objective stand for?",["Measurable","Manageable","Motivating","Monthly"],"Specific, Measurable, Achievable, Relevant, Time-bound. For example: cut empty running to 18% by the end of Q2.","cilt",0,["It's Measurable.","It's Measurable.","It's Measurable."]],
 // load
@@ -129,7 +129,7 @@ NOTES.ved={s:["hgvstd","vtg10","gvappr","levy"],b:[
 "Annual test: lorries from 1 year after registration; trailers from 1 year after first supply; then yearly.",
 "HGV VED depends on weight and axles; zero emission HGVs pay the lowest rates. SORN to keep an untaxed vehicle off the road.",
 "Trade licence and trade plates: limited use of untaxed vehicles by motor traders and testers."]};
-NOTES.staff={s:["era25","udis","redpay","eqa","hse"],b:[
+NOTES.staff={s:["era25","udis","redpay","eqa","hsera"],b:[
 "Contracts: permanent, fixed-term, part-time, zero-hours, agency workers and self-employed contractors have different rights.",
 "From 6 April 2026: paternity leave and unpaid parental leave are day-one rights; SSP from day one.",
 "Statutory family pay from April 2026: £194.32 a week (SMP: 90% of pay for 6 weeks first).",
