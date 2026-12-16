@@ -66,7 +66,7 @@ const bK=v=>{const a=Math.abs(v),s=v<0?"−":"";return a>=1e6?`${s}£${(a/1e6).t
 function bTicks(mn,mx,n=4){const span=mx-mn||1,raw=span/n,p=Math.pow(10,Math.floor(Math.log10(raw))),st=[1,2,2.5,5,10].map(x=>x*p).find(x=>x>=raw)||raw;const out=[],a=Math.floor(mn/st+1e-9)*st,b=Math.ceil(mx/st-1e-9)*st;for(let v=a;v<=b+st*.001;v+=st)out.push(Math.round(v));if(out.length<2)out.push(Math.round(a+st));return out}
 let BCID=0;
 function bLineChart(o){const id="bc"+(++BCID),W=340,Hh=168,L=46,R=12,T=12,B=24,D=o.data;if(D.length<2)return `<div class="bce">${esc(o.empty||"Your chart starts after your first day.")}</div>`;
- const vals=D.flatMap(d=>o.series.map(s=>d[s.k]));let lo=Math.min(...vals),hi=Math.max(...vals);if(lo>0&&lo<hi*.35)lo=0;if(hi<0&&hi>lo*.35)hi=0;if(hi-lo<1000){lo-=500;hi+=500}const tk=bTicks(lo,hi),mn=tk[0],mx=tk[tk.length-1];
+ const vals=D.flatMap(d=>o.series.map(s=>d[s.k]));let lo=Math.min(...vals),hi=Math.max(...vals);if(lo>0&&lo<hi*.35)lo=0;if(hi<0&&hi>lo*.35)hi=0;if(hi-lo<4000){const m=(hi+lo)/2;lo=m-2000;hi=m+2000}const tk=bTicks(lo,hi),mn=tk[0],mx=tk[tk.length-1];
  const X=i=>L+i*(W-L-R)/(D.length-1),Y=v=>T+(1-(v-mn)/(mx-mn||1))*(Hh-T-B);
  const grid=tk.map(v=>`<line x1="${L}" x2="${W-R}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" class="cg${v===0?" z":""}"/><text x="${L-6}" y="${(Y(v)+3.5).toFixed(1)}" text-anchor="end" class="ct">${bK(v)}</text>`).join("");
  const xl=[0,Math.floor((D.length-1)/2),D.length-1].map(i=>`<text x="${X(i).toFixed(1)}" y="${Hh-6}" text-anchor="${i===0?"start":i===D.length-1?"end":"middle"}" class="ct">${esc(o.xl(D[i]))}</text>`).join("");
@@ -93,12 +93,12 @@ function bHBars(o){const D=o.data.filter(d=>d.v>0).sort((a,b)=>b.v-a.v);if(!D.le
 // one listener for every chart's crosshair or bar tooltip (pointer and keyboard)
 function bChartTip(ch,x){let T=[];try{T=JSON.parse(ch.dataset.tip)}catch(e){return}if(!T.length)return;const svg=ch.querySelector("svg"),r=svg.getBoundingClientRect(),sx=r.width/340;
  let i=0,b=1e9;T.forEach((t,k)=>{const d=Math.abs(t.x-x);if(d<b){b=d;i=k}});const t=T[i],tip=ch.querySelector(".ctip"),cx=ch.querySelector(".cx");
- if(cx){cx.setAttribute("x1",t.x);cx.setAttribute("x2",t.x)}ch.querySelectorAll(".cbar").forEach(g=>g.classList.toggle("on",+g.dataset.i===i));
+ if(cx){cx.setAttribute("x1",t.x);cx.setAttribute("x2",t.x);cx.style.opacity=1}ch.querySelectorAll(".cbar").forEach(g=>g.classList.toggle("on",+g.dataset.i===i));
  tip.innerHTML=`<small>${t.h}</small>${t.v.map(v=>`<div><i class="lk s${v[0]}"></i><b>${v[2]}</b><span>${v[1]}</span></div>`).join("")}`;tip.hidden=false;
  const px=t.x*sx,w=tip.offsetWidth;tip.style.left=Math.max(0,Math.min(r.width-w,px-w/2))+"px"}
 document.addEventListener("pointermove",e=>{const ch=e.target.closest&&e.target.closest(".bchart");if(!ch)return;const r=ch.querySelector("svg").getBoundingClientRect();bChartTip(ch,(e.clientX-r.left)/r.width*340)});
 document.addEventListener("pointerdown",e=>{const ch=e.target.closest&&e.target.closest(".bchart");if(!ch)return;const r=ch.querySelector("svg").getBoundingClientRect();bChartTip(ch,(e.clientX-r.left)/r.width*340)});
-document.addEventListener("pointerout",e=>{const ch=e.target.closest&&e.target.closest(".bchart");if(!ch||ch.contains(e.relatedTarget))return;const t=ch.querySelector(".ctip");if(t)t.hidden=true;const cx=ch.querySelector(".cx");if(cx){cx.setAttribute("x1",-10);cx.setAttribute("x2",-10)}ch.querySelectorAll(".cbar.on").forEach(g=>g.classList.remove("on"))});
+document.addEventListener("pointerout",e=>{const ch=e.target.closest&&e.target.closest(".bchart");if(!ch||ch.contains(e.relatedTarget))return;const t=ch.querySelector(".ctip");if(t)t.hidden=true;const cx=ch.querySelector(".cx");if(cx)cx.style.opacity=0;ch.querySelectorAll(".cbar.on").forEach(g=>g.classList.remove("on"))});
 document.addEventListener("focusin",e=>{const g=e.target.closest&&e.target.closest(".bchart .cbar");if(!g)return;const ch=g.closest(".bchart");let T=[];try{T=JSON.parse(ch.dataset.tip)}catch(x){}const t=T[+g.dataset.i];if(t)bChartTip(ch,t.x)});
 
 // money: trends on the overview, costs in profit and loss
@@ -118,7 +118,7 @@ const _bWeekMeta=bWeekScr;bWeekScr=function(){let h=_bWeekMeta();const W=G.wres;
  const head=`<div class="gform bpay"><div class="bpgh"><div><small>Week ${W.wk} · payday</small><h2>${g[1]}</h2></div><div class="bgr g${g[0]}" aria-label="Grade ${g[0]}">${g[0]}</div></div>
   <div class="bpst"><div><small>Profit this week</small><b class="${wk.p<0?"neg":""}">${gmoney(wk.p)}</b></div><div><small>Sales</small><b>${gmoney(wk.s)}</b></div><div><small>Paid out today</small><b>${gmoney(paid)}</b></div></div>
   ${D.length>1?bLineChart({title:"Bank balance this week",data:D.map(d=>({d:d.d,c:d.c})),xh:"Day",xl:(d,full)=>full?bfd(d.d):bfds(d.d).split(" ")[0],series:[{k:"c",n:"Bank"}],ref:null}):""}
-  <p class="small muted">Grade from this week's profit margin: A is 15% or more, B 8%, C break-even, D a small loss, E a heavy one.</p></div>`;
+  ${H.w.length<=1?`<p class="small">${ic("info")} Your first week carries the start-up costs: licence fees, first rent and leases. Most new firms lose money in week 1.</p>`:""}<p class="small muted">Grade from this week's profit margin: A is 15% or more, B 8%, C break-even, D a small loss, E a heavy one.</p></div>`;
  h=h.replace('<div class="gdeb"><h2>Week '+W.wk+' closed</h2>','<div class="gdeb">'+head+'<h3 class="gh">Payroll</h3>');
  h=h.replace(/<ul class="glist">([\s\S]*?)<\/ul>\s*<div class="gsum">/,(m,li)=>`<details class="bpdrv"><summary>${W.list.length} driver${W.list.length===1?"":"s"} paid · ${gmoney(W.wages)}</summary><ul class="glist">${li}</ul></details><div class="gsum">`);
  return h};
