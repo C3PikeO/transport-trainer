@@ -355,7 +355,7 @@ function cards(){
  $("#cnext").addEventListener("click",()=>moveC(1));$("#cprev").addEventListener("click",()=>moveC(-1));
  renderC();
 }
-function renderC(){const q=cdeck[ci],f=$("#flash");if(!f)return;f.classList.toggle("back",flip);f.innerHTML=flip?`<div class="lab">Answer</div><div class="ft">${esc(q.o[0])}</div><div class="fe">${esc(q.e)}</div>`:`<div class="lab">${esc(T[q.t])}</div><div class="ft">${esc(q.q)}</div><div class="fe">Tap to see the answer</div>`;$("#cpos").textContent=`${ci+1} of ${cdeck.length}`}
+function renderC(){const q=cdeck[ci],f=$("#flash");if(!f)return;f.classList.toggle("back",flip);f.innerHTML=flip?`<div class="fq">${esc(q.q)}</div><div class="lab ok">Answer</div><div class="ft">${esc(q.o[0])}</div>${(()=>{let e=String(q.e||"");const a=String(q.o[0]).toLowerCase().replace(/[.:]+$/,"");if(e.toLowerCase().startsWith(a)){e=e.slice(a.length).replace(/^[.:,;\s]+/,"")}e=e.charAt(0).toUpperCase()+e.slice(1);return e?`<div class="fe fwhy"><b>Why</b>${esc(e)}</div>`:""})()}`:`<div class="lab">${esc(T[q.t])}</div><div class="ft">${esc(q.q)}</div><div class="fe">Tap to see the answer</div>`;$("#cpos").textContent=`${ci+1} of ${cdeck.length}`}
 const flipC=()=>{flip=!flip;renderC()};
 const moveC=d=>{ci=(ci+d+cdeck.length)%cdeck.length;flip=false;renderC()};
 

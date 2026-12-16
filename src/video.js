@@ -48,7 +48,7 @@ lic:{s:[
  {t:"tow",h:"Towing a trailer",
   rows:[["rt","Trailer up to 750 kg","C","c",0],["artic","Artic","C+E","ce",1],["dbar","Drawbar","C+E","ce",1]],
   b:["With C or C1, any trailer must be 750 kilograms or less.","To drive an artic, or a rigid towing a drawbar trailer, the driver needs C plus E."]},
- {t:"quiz",h:"Quick check",q:"A driver has category C only. Can they drive an artic?",o:[["Yes",0],["No, they need C+E",1]],
+ {t:"quiz",h:"Quick check",q:"A driver has category C only. Can they drive an artic?",o:[["Yes, as long as it's under 44 t",0],["No, they need C+E",1]],
   b:["Quick check.","A driver has category C only. Can they drive an artic?"],
   f:["No. An artic needs C plus E.","Category C alone only allows a trailer up to 750 kilograms."]},
  {t:"age",h:"Minimum age for category C",from:16,to:26,

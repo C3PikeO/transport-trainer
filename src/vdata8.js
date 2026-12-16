@@ -23,8 +23,8 @@ VADD("ins",[
  {t:"list",h:"How insurance works",items:[["Utmost good faith: disclose every material fact",1,"doc"],["Indemnity: back where you were, no better off",2,"shield"],["Excess: the part of each claim you pay",3,"pound"],["Follow the conditions, or claims can fail",4,"alert"]],
   b:["A few principles of insurance.","Utmost good faith: tell the insurer every material fact, even if they don't ask.","Indemnity: insurance puts you back where you were, no better off.","The excess is the part of each claim you pay yourself.","And policy conditions, like secure parking, must be followed, or a claim can fail."]}]);
 VADD("intl",[
- {t:"stats",h:"Drivers abroad",tiles:[["90 days","in any 180 in the Schengen area",1,"blue","cal"],["6 months","left on the passport (GOV.UK advice)",2,"amber","idc"]],
-  b:["Drivers have their own limits abroad.","UK drivers can spend 90 days in any 180 in the Schengen area without a visa, with no exemption for lorry drivers.","And GOV.UK advises at least 6 months left on the passport."]}]);
+ {t:"stats",h:"Drivers abroad",tiles:[["90 days","in any 180 in the Schengen area",1,"blue","cal"],["3 months","left on the passport after you leave",1,"amber","idc"]],
+  b:["Drivers have their own limits abroad.","UK drivers can spend 90 days in any 180 in the Schengen area without a visa, with no exemption for lorry drivers."]}]);
 VADD("border",[
  {t:"vs",h:"T1 and T2",a:["T1","Duty not paid","Non-Union goods, duty suspended",1],c:["T2","Union goods","Keep EU status through a non-EU country",2],
   notes:[["Poor security alone: up to £6,000 per person",3,"alert"]],
