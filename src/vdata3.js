@@ -10,7 +10,7 @@ Object.assign(VT,{
  tline:(v,hd)=>`<div class="vtln">${hd}<div class="tlw"><div class="tll">${vc(v.at||0,"tlf","","i")}</div>${v.marks.map((m,j)=>vc(m[3],"tlm t"+(m[4]||"a")+((m[5]||(j%2?"dn":"up"))==="dn"?" dn":" up")+(m[2]>82?" er":m[2]<18?" el":""),`<i></i><div><b>${esc(m[0])}</b>${m[1]?`<small>${esc(m[1])}</small>`:""}</div>`,"div",` style="left:${m[2]}%"`)).join("")}</div>${vNotes(v)}</div>`,
  merge:(v,hd)=>`<div class="vmrg">${hd}<div class="mi">${v.items.map(x=>vc(x[2],"mc2",`${ic("doc")}<b>${esc(x[0])}</b>${x[1]?`<small>${esc(x[1])}</small>`:""}`)).join("")}</div>
   ${vc(v.to[2],"mj",`<svg viewBox="0 0 300 44" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0C50 26 150 18 150 44M150 0V44M250 0C250 26 150 18 150 44" pathLength="1"/></svg>`)}
-  ${vc(v.to[2],"mt",`<b>${esc(v.to[0])}</b><small>${esc(v.to[1])}</small>`)}${v.then?vc(v.then[1],"mth",`${ic("arrow")}<span>${esc(v.then[0])}</span>`):""}${vNotes(v)}</div>`
+  ${vc(v.to[2],"mgt",`<b>${esc(v.to[0])}</b><small>${esc(v.to[1])}</small>`)}${v.then?vc(v.then[1],"mth",`${ic("arrow")}<span>${esc(v.then[0])}</span>`):""}${vNotes(v)}</div>`
 });
 Object.assign(VID,{
 intl:{s:[
