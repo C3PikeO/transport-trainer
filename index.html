@@ -9113,7 +9113,7 @@ function bFace(name){const n=String(name||"?"),h=bHash(n),r=k=>(h>>>k)%997,first
 <path d="M20 18.4v2.4" stroke="${skd}" stroke-width=".7" stroke-linecap="round"/>
 <path d="M18.1 22.6q1.9 1.3 3.8 0" fill="none" stroke="#9a4c3a" stroke-width=".8" stroke-linecap="round"/>${lines}${top}${glasses}</svg>`}
 // Avatars: people get a face; organisations get a plain icon disc.
-const BORGAV=[[/commissioner|tribunal/i,"shield","#2b3a55"],[/dvsa|examiner/i,"shield","#0a62c9"],[/hmrc|payroll|charges|insolv|bank/i,"pound","#18794e"],[/dealer|workshop|garage/i,"wrench","#5b6068"],
+const BORGAV=[[/commissioner|tribunal/i,"shield","#2b3a55"],[/dvsa|dvla|examiner/i,"shield","#0a62c9"],[/hmrc|payroll|charges|insolv|bank/i,"pound","#18794e"],[/dealer|workshop|garage/i,"wrench","#5b6068"],
  [/reminder|office/i,"cal","#6b4fd8"],[/news/i,"doc","#5b6068"],[/border|eurotunnel|transport for london|tfl|police/i,"map","#b45d00"],[/customer|ltd|plc|logistics|foods|freight|haulage|group|supplies|retail/i,"box","#b45d00"]];
 function bAvH(name,big){const n=String(name||"?"),drv=(typeof G!=="undefined"&&G&&G.drv||[]).some(d=>n===d.n||n.startsWith(d.n+" ")||n.startsWith(d.n+","));
  const org=!drv&&!/driver|foreman|secretary|mechanic/i.test(n)&&BORGAV.find(o=>o[0].test(n));
@@ -9250,7 +9250,15 @@ let BLASTV="";const _bRenArt2=bRender;bRender=function(){_bRenArt2();const el=bE
  const on=el.querySelector(".btabs button.on .tbi");if(on){on.classList.remove("bpop");void on.getBoundingClientRect();on.classList.add("bpop")}};
 // badge numbers bump when they change
 let BBADGE="";const _bRenArt3=bRender;bRender=function(){_bRenArt3();const el=bEl&&bEl();if(!el)return;const now=[...el.querySelectorAll(".btabs em")].map(e=>e.parentElement.dataset.v+e.textContent).join();if(now!==BBADGE&&BBADGE&&!BRM())el.querySelectorAll(".btabs em").forEach(e=>e.classList.add("bbump"));BBADGE=now};
-try{Object.assign(window.__boss,{bHap})}catch(e){}
+try{Object.assign(window.__boss,{bHap,bMsg})}catch(e){}
+
+// ---------- pronouns follow the driver: messages were written "he/his"; swap them for a woman driver ----------
+const BPMAP={he:"she",He:"She",him:"her",his:"her",His:"Her",himself:"herself"};
+function bSwapPro(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(/got in at/.test(n.nodeValue))continue;n.nodeValue=n.nodeValue.replace(/\b(he|He|him|his|His|himself)\b/g,m=>BPMAP[m])}}
+const bFemN=n=>BFEM.has(String(n||"").split(/[ ,.]/)[0]);let BPRN=null;
+const _bRenArt4=bRender;bRender=function(){_bRenArt4();const el=bEl&&bEl();if(!el||!G||!G.drv)return;
+ el.querySelectorAll(".bmsg").forEach(m=>{const t=m.textContent,ds=G.drv.filter(d=>new RegExp("\\b"+d.n+"\\b").test(t));if(ds.length===1&&bFemN(ds[0].n))bSwapPro(m)});
+ if(G.call&&G.call.who)BPRN=G.call.who;const bc=el.querySelector(".bcall");if(bc&&BPRN){const d=G.drv.find(d=>BPRN===d.n||BPRN.startsWith(d.n+" ")||BPRN.startsWith(d.n+","));if(d&&bFemN(d.n))bSwapPro(bc)}};
 
 // ---------- Paper 2: full CILT-style case study papers ----------
 // Each paper: a fictional company in the six standard CILT sections, then 3 questions x 20 marks.
