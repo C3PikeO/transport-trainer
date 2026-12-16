@@ -24,7 +24,7 @@ VADD("ins",[
   b:["A few principles of insurance.","Utmost good faith: tell the insurer every material fact, even if they don't ask.","Indemnity: insurance puts you back where you were, no better off.","The excess is the part of each claim you pay yourself.","And policy conditions, like secure parking, must be followed, or a claim can fail."]}]);
 VADD("intl",[
  {t:"stats",h:"Drivers abroad",tiles:[["90 days","in any 180 in the Schengen area",1,"blue","cal"],["3 months","left on the passport after you leave",1,"amber","idc"]],
-  b:["Drivers have their own limits abroad.","UK drivers can spend 90 days in any 180 in the Schengen area without a visa, with no exemption for lorry drivers."]}]);
+  b:["Drivers have their own limits abroad.","UK drivers can spend 90 days in any 180 in the Schengen area without a visa, with no exemption for lorry drivers.","Their passport must have been issued less than 10 years ago, and still be valid for at least 3 months after they leave."]}]);
 VADD("border",[
  {t:"vs",h:"T1 and T2",a:["T1","Duty not paid","Non-Union goods, duty suspended",1],c:["T2","Union goods","Keep EU status through a non-EU country",2],
   notes:[["Poor security alone: up to £6,000 per person",3,"alert"]],
