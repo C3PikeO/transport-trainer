@@ -110,3 +110,9 @@ const _bCoachTd=bCoachStep;bCoachStep=function(){const s=_bCoachTd();if(s&&G&&G.
 // tapping a "Plan" or "Jobs" action from the Yard checklist lands on that page
 const _bActTd=bActPlus;bActPlus=function(a,v){if(a==="startday"&&G&&G.phase==="plan"&&G.tab==="today"&&bTdSub()!=="Yard"&&!document.querySelector(".bdepot.depart")){G.sub.today="Yard";bRender();scrollTo(0,0)}
  if(a==="tdgo"){G.sub=G.sub||{};G.sub.today=v;bSave();bRender();scrollTo(0,0);return 1}return _bActTd(a,v)};
+
+// ---------- sheets that redraw (price +/-, plan sheets, settings) keep their scroll position and don't replay the slide-in ----------
+if(typeof document!=="undefined"){
+ document.addEventListener("scroll",e=>{const t=e.target;if(t&&t.classList&&t.classList.contains("gsb")){const s=t.closest(".gsheet");if(s)s.__sy=t.scrollTop}},{capture:true,passive:true});
+ new MutationObserver(M=>{M.forEach(m=>{if(!m.target.classList||!m.target.classList.contains("gsheet"))return;m.addedNodes.forEach(n=>{if(!(n.classList&&n.classList.contains("gsb")))return;
+  if(m.removedNodes.length){n.classList.add("gre");if(m.target.__sy){n.scrollTop=m.target.__sy;requestAnimationFrame(()=>{n.scrollTop=m.target.__sy})}}})})}).observe(document.body,{childList:true,subtree:true})}

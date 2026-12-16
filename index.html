@@ -2009,6 +2009,8 @@ h3.ghsub.bsh2{font-size:13px!important;font-weight:600;text-transform:uppercase;
 .bcpcr .bcpi{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--blue) 12%,var(--card));color:var(--blue)}.bcpcr .bcpi svg{width:18px;height:18px}
 .bcpcs .bsi{background:linear-gradient(160deg,#5aa2ff,#0a62c9)!important}
 @media (prefers-color-scheme:dark){.bcpcb{background:#2a2f36;color:#f2f4f7;border-color:rgb(255 255 255/.1)}}
+.gsb.gre{animation:none!important}
+.hcard .ht .hbar{margin-top:auto}.hcard .ht .hd{margin-bottom:12px}
 </style>
 </head>
 <body>
@@ -10016,6 +10018,12 @@ const _bCoachTd=bCoachStep;bCoachStep=function(){const s=_bCoachTd();if(s&&G&&G.
 // tapping a "Plan" or "Jobs" action from the Yard checklist lands on that page
 const _bActTd=bActPlus;bActPlus=function(a,v){if(a==="startday"&&G&&G.phase==="plan"&&G.tab==="today"&&bTdSub()!=="Yard"&&!document.querySelector(".bdepot.depart")){G.sub.today="Yard";bRender();scrollTo(0,0)}
  if(a==="tdgo"){G.sub=G.sub||{};G.sub.today=v;bSave();bRender();scrollTo(0,0);return 1}return _bActTd(a,v)};
+
+// ---------- sheets that redraw (price +/-, plan sheets, settings) keep their scroll position and don't replay the slide-in ----------
+if(typeof document!=="undefined"){
+ document.addEventListener("scroll",e=>{const t=e.target;if(t&&t.classList&&t.classList.contains("gsb")){const s=t.closest(".gsheet");if(s)s.__sy=t.scrollTop}},{capture:true,passive:true});
+ new MutationObserver(M=>{M.forEach(m=>{if(!m.target.classList||!m.target.classList.contains("gsheet"))return;m.addedNodes.forEach(n=>{if(!(n.classList&&n.classList.contains("gsb")))return;
+  if(m.removedNodes.length){n.classList.add("gre");if(m.target.__sy){n.scrollTop=m.target.__sy;requestAnimationFrame(()=>{n.scrollTop=m.target.__sy})}}})})}).observe(document.body,{childList:true,subtree:true})}
 
 // ---------- Transport Boss v16: guide pill, simpler job cards, welcome back, a yard that grows, music, big moments ----------
 // Loaded after boss_ux. Wrappers only.
