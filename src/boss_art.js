@@ -41,12 +41,11 @@ function bFace(name){const n=String(name||"?"),h=bHash(n),r=k=>(h>>>k)%997,first
 // Avatars: people get a face; organisations get a plain icon disc.
 const BORGAV=[[/commissioner|tribunal/i,"shield","#2b3a55"],[/dvsa|dvla|examiner/i,"shield","#0a62c9"],[/hmrc|payroll|charges|insolv|bank/i,"pound","#18794e"],[/dealer|workshop|garage/i,"wrench","#5b6068"],
  [/reminder|office/i,"cal","#6b4fd8"],[/news/i,"doc","#5b6068"],[/border|eurotunnel|transport for london|tfl|police/i,"map","#b45d00"],[/customer|ltd|plc|logistics|foods|freight|haulage|group|supplies|retail/i,"box","#b45d00"]];
-function bAvH(name,big){const n=String(name||"?"),drv=(typeof G!=="undefined"&&G&&G.drv||[]).some(d=>n===d.n||n.startsWith(d.n+" ")||n.startsWith(d.n+","));
- const org=!drv&&!/driver|foreman|secretary|mechanic/i.test(n)&&BORGAV.find(o=>o[0].test(n));
- if(org)return `<span class="gav gorg${big?" big":""}" style="--av:${org[2]}">${ic(org[1])}</span>`;
- if(!drv&&/^(TC|VE)$/.test(n))return `<span class="gav gorg${big?" big":""}" style="--av:${n==="TC"?"#2b3a55":"#0a62c9"}">${ic("shield")}</span>`;
+function bAvH(name,big){const n=String(name||"?"),first=n.split(/[ ,.]/)[0],drv=(typeof G!=="undefined"&&G&&G.drv||[]).some(d=>n===d.n||n.startsWith(d.n+" ")||n.startsWith(d.n+","));
+ const person=drv||/driver|foreman|secretary|mechanic|manager|fitter|planner/i.test(n)||(typeof BFN!=="undefined"&&BFN.includes(first)&&!/ltd|plc|&/i.test(n));
+ if(/^(TC|VE)$/.test(n))return `<span class="gav gorg${big?" big":""}" style="--av:${n==="TC"?"#2b3a55":"#0a62c9"}">${ic("shield")}</span>`;
+ if(!person){const org=BORGAV.find(o=>o[0].test(n))||[0,"box","#b45d00"];return `<span class="gav gorg${big?" big":""}" style="--av:${org[2]}">${ic(org[1])}</span>`}
  return `<span class="gav gpt${big?" big":""}" title="${esc(n)}">${bFace(n)}</span>`}
-
 // ---------- lorries: side view, facing right, firm livery ----------
 const BLIV={cab:"#1d5bd6",cabD:"#164aad",band:"#1d5bd6",curt:"#f2f4f7",curtD:"#dfe3e9"};
 function bLorry(t,o={}){const u=o.u||.5,L=BLIV,wl=(x,r=7.4)=>`<g><circle cx="${x}" cy="52" r="${r}" fill="#22262b"/><circle cx="${x}" cy="52" r="${r*.52}" fill="#c9ced6"/><circle cx="${x}" cy="52" r="${r*.18}" fill="#7c838d"/></g>`,
@@ -92,11 +91,11 @@ function bDepot(){if(!G||!G.oc)return "";const S=bSky(),[un,oc]=bOfficeDue(),fd=
  slots.forEach((s,i)=>{const d=s.sc>.4?26:20;bays+=`<path d="M${s.x} ${s.y+3}l${d*.25} -${d}M${s.x+s.w} ${s.y+3}l${d*.25} -${d}" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>`;
   const v=parked[i],cx=(s.x+s.w/2+d*.12).toFixed(1);
   if(v){const lw=LW[v.t]||150,sc=Math.min(s.sc,(s.w-6)/lw),w=lw*sc;
-   lor+=`<g class="dlor" data-a="dgo" data-v="fleet|Lorries" role="button" tabindex="0" aria-label="${esc(v.reg)}"><g transform="translate(${(s.x+(s.w-w)/2+d*.12).toFixed(1)} ${(s.y-64*sc+1).toFixed(1)}) scale(${sc.toFixed(3)})">${bLorry(v.t,{u:1}).replace(/^<svg[^>]*>|<\/svg>$/g,"")}</g></g><text x="${cx}" y="${s.y+11}" text-anchor="middle" font-size="${s.sc>.4?7.6:6.8}" font-weight="700" fill="#5b6068">${esc(v.reg)}</text>`}
+   lor+=`<g class="dlor" style="--i:${i}" data-a="dgo" data-v="fleet|Lorries" role="button" tabindex="0" aria-label="${esc(v.reg)}"><g transform="translate(${(s.x+(s.w-w)/2+d*.12).toFixed(1)} ${(s.y-64*sc+1).toFixed(1)}) scale(${sc.toFixed(3)})">${bLorry(v.t,{u:1}).replace(/^<svg[^>]*>|<\/svg>$/g,"")}</g></g><text x="${cx}" y="${s.y+11}" text-anchor="middle" font-size="${s.sc>.4?7.6:6.8}" font-weight="700" fill="#5b6068">${esc(v.reg)}</text>`}
   else if(i<cap){const g=gone[i-parked.length];lor+=`<text x="${cx}" y="${s.y-8}" text-anchor="middle" font-size="7.2" font-weight="600" fill="#8a9099">${g?(away(g)?"Away overnight":"On the road"):"Free bay"}</text>${g?`<text x="${cx}" y="${s.y+2}" text-anchor="middle" font-size="6.8" fill="#a3a8b0">${esc(g.reg)}</text>`:""}`}});
  const more=parked.length>slots.length?`<text x="352" y="208" text-anchor="end" font-size="8" font-weight="700" fill="#5b6068">+${parked.length-slots.length} more</text>`:"";
  const wsl=ws[0]?`<g transform="translate(262 92) scale(.27)">${bLorry(ws[0].t,{u:1}).replace(/^<svg[^>]*>|<\/svg>$/g,"")}</g>`:"";
- const ppl=free.map((d,i)=>{const x=150+i*12,c=["#f3c12e","#f08a2c"][bHash(d.n)%2],sk=BSKIN[(bHash(d.n)>>>1)%997%BSKIN.length];return `<g transform="translate(${x} 104)"><circle cx="0" cy="-17" r="3.2" fill="${sk}"/><path d="M-3.6 -12.4h7.2l.8 8h-8.8z" fill="${c}"/><path d="M-2.6 -4.4v6M2.6 -4.4v6" stroke="#2b3a55" stroke-width="2" stroke-linecap="round"/><title>${esc(d.n)}</title></g>`}).join("");
+ const ppl=free.map((d,i)=>{const x=150+i*12,c=["#f3c12e","#f08a2c"][bHash(d.n)%2],sk=BSKIN[(bHash(d.n)>>>1)%997%BSKIN.length];return `<g transform="translate(${x} 104)"><g class="pb"><circle cx="0" cy="-17" r="3.2" fill="${sk}"/><path d="M-3.6 -12.4h7.2l.8 8h-8.8z" fill="${c}"/><path d="M-2.6 -4.4v6M2.6 -4.4v6" stroke="#2b3a55" stroke-width="2" stroke-linecap="round"/></g><title>${esc(d.n)}</title></g>`}).join("");
  const lit=G.phase==="report"||(run&&G.t>=17*60)||(!run&&G.phase!=="report");
  const win=(x,y)=>`<rect x="${x}" y="${y}" width="11" height="9" rx="1.2" fill="${lit?"#ffe8a3":"#bcd2ec"}"/>`;
  return `<div class="gform bdepot"><svg class="dscene" viewBox="0 0 360 214" role="img" aria-label="Your depot at ${esc(G.oc.n)}">
@@ -117,8 +116,8 @@ function bDepot(){if(!G||!G.oc)return "";const S=bSky(),[un,oc]=bOfficeDue(),fd=
  ${[0,1,2,3,4,5,6,7,8,9,10].map(i=>`<path d="M${238+i*10} ${60-Math.max(0,3-Math.abs(i-5))*0}V114" stroke="#d3dae2" stroke-width="1"/>`).join("")}
  <rect x="254" y="70" width="70" height="44" rx="2" fill="${ws.length?"#3b4250":"#cbd3dc"}"/>${ws.length?"":[0,1,2,3,4,5,6,7].map(i=>`<path d="M254 ${74+i*5}h70" stroke="#b5bfca" stroke-width="1"/>`).join("")}${wsl}
  ${sign(258,48,62,"WORKSHOP")}</g>
-<g><rect x="344" y="118" width="4" height="22" rx="1" fill="#5b6068"/><rect x="300" y="121" width="46" height="3.4" rx="1.7" fill="#fff"/>${[0,1,2,3,4].map(i=>`<rect x="${302+i*9}" y="121" width="4.5" height="3.4" fill="#c42b2b"/>`).join("")}</g>
-${bays}${ppl}${lor}${more}
+<g><rect x="344" y="118" width="4" height="22" rx="1" fill="#5b6068"/><circle class="dbeac" cx="346" cy="116" r="2.2" fill="#f5a524"/><g class="dbar"><rect x="300" y="121" width="46" height="3.4" rx="1.7" fill="#fff"/>${[0,1,2,3,4].map(i=>`<rect x="${302+i*9}" y="121" width="4.5" height="3.4" fill="#c42b2b"/>`).join("")}</g></g>
+${bays}<g class="dppl">${ppl}</g>${lor}${more}
 ${badge(108,46,un+oc,"Office")}${badge(344,50,fd,"Workshop")}
 </svg>
 <div class="dcap"><b>${esc(G.oc.n)}</b><span>${V.length} of ${cap} spaces · ${parked.length} in the yard${gone.length?` · ${gone.length} out`:""}${ws.length?` · ${ws.length} off the road`:""}</span></div></div>`}
