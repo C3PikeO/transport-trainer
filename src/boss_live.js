@@ -70,10 +70,10 @@ const _bRenLive=bRender;bRender=function(){_bRenLive();const el=bEl&&bEl();if(!e
 // ---------- the depot comes alive ----------
 // lorries with work today get data-out so they can drive out when the day starts
 const _bDepotLive=bDepot;bDepot=function(o){const h=_bDepotLive();if(!G)return h;const out=new Set(G.jobs.filter(j=>j.date===G.day&&j.a).map(j=>j.a.v));
- return h.replace(/<g class="dlor"([^>]*)aria-label="([^"]*)">/g,(m,a,reg)=>{const v=G.veh.find(x=>x.reg===reg);return `<g class="dlor${v&&out.has(v.id)?" dout":""}"${a}aria-label="${reg}">`}).replace('class="gform bdepot"',`class="gform bdepot${o&&o.arrive?" arrive":""}"`)};
+ return h.replace(/<g class="dlor([^"]*)"([^>]*)aria-label="([^"]*)">/g,(m,c,a,reg)=>{const v=G.veh.find(x=>x.reg===reg);return `<g class="dlor${c}${v&&out.has(v.id)?" dout":""}"${a}aria-label="${reg}">`}).replace('class="gform bdepot"',`class="gform bdepot${o&&o.arrive?" arrive":""}"`)};
 let BDEPART=0;const _bActDep=bActPlus;bActPlus=function(a,v){if(a==="startday"&&BDEPART===2){BDEPART=0;return _bActDep(a,v)}if(a==="startday"&&!BDEPART&&!(G.pi&&G.pi.st!=="done"&&G.pi.date===G.day)&&!(G.mv&&G.mv.st!=="done"&&G.mv.date===G.day)&&G.ins.motor&&!G.phone.some(m=>m.day===G.day&&bNeedsAns(m)&&m.ans==null)){const sc=document.querySelector(".dscene"),outs=sc?[...sc.querySelectorAll(".dout")]:[];
-  if(sc&&outs.length&&!matchMedia("(prefers-reduced-motion:reduce)").matches&&sc.getBoundingClientRect().bottom>0&&sc.getBoundingClientRect().top<innerHeight){BDEPART=1;sc.classList.add("depart");outs.forEach((g,i)=>{g.style.setProperty("--i",i);g.classList.add("go")});try{bSfx("engine")}catch(e){}
-   setTimeout(()=>{BDEPART=2;bAct("startday")},1350+outs.length*140);return 1}}return _bActDep(a,v)};
+  if(sc&&outs.length&&!matchMedia("(prefers-reduced-motion:reduce)").matches&&sc.getBoundingClientRect().bottom>0&&sc.getBoundingClientRect().top<innerHeight){BDEPART=1;sc.classList.add("depart");outs.slice().sort((a,b)=>b.getBoundingClientRect().right-a.getBoundingClientRect().right).forEach((g,i)=>{if(g.classList.contains("rf"))g.parentNode.appendChild(g);g.style.setProperty("--i",i);g.classList.add("go")});try{bSfx("engine")}catch(e){}
+   setTimeout(()=>{BDEPART=2;bAct("startday")},1750+outs.length*260);return 1}}return _bActDep(a,v)};
 // end of the day: the lorries come home
 const _bRepLive=bReport;bReport=function(){return bDepot({arrive:1})+_bRepLive()};
 // calls: a small map of where the lorry is, so you can see the problem on the road

@@ -1723,11 +1723,12 @@ body.gm .gtopb .gname i.gmk{background:none;width:30px;height:30px;border-radius
 .fmp .fmi{position:absolute;top:4px;left:50%;translate:-50% 0;width:46px;height:46px;display:grid;place-items:center;color:var(--mute)}.fmp .fmi svg{width:18px;height:18px;transform:none}.fmp.done .fmi{color:var(--green)}
 .fmp b{font-size:12.5px;font-weight:650;line-height:1.25;margin-top:4px}.fmp small{font-size:11px;color:var(--mute);line-height:1.25}
 /* depot: alive */
-.dscene .dlor.go{transition:transform 1.1s cubic-bezier(.55,0,.75,.4);transition-delay:calc(var(--i,0)*140ms);transform:translateX(430px)}
-.dscene.depart .dbar{transform:rotate(-80deg)}
-.dscene .dbar{transform-box:fill-box;transform-origin:100% 50%;transition:transform .45s ease}
-.bdepot.arrive .dlor{animation:darr 1.2s cubic-bezier(.2,.7,.3,1) both;animation-delay:calc(var(--i,0)*160ms)}
-@keyframes darr{from{transform:translateX(430px)}}
+.dscene .dlor.go{animation:dgoF 1.7s cubic-bezier(.45,0,.75,.6) both;animation-delay:calc(var(--i,0)*260ms)}.dscene .dlor.rb.go{animation-name:dgoB}
+@keyframes dgoF{22%{transform:translate(6px,26px)}80%{opacity:1}to{transform:translate(340px,26px);opacity:0}}
+@keyframes dgoB{22%{transform:translate(6px,-19px)}80%{opacity:1}to{transform:translate(340px,-19px);opacity:0}}
+.dscene.depart .dpw{opacity:0;transition:opacity .6s}
+.bdepot.arrive .dlor{animation:darrF 1.6s cubic-bezier(.25,.6,.35,1) both;animation-delay:calc(var(--i,0)*240ms)}.bdepot.arrive .dlor.rb{animation-name:darrB}
+@keyframes darrF{from{transform:translate(340px,26px);opacity:0}20%{opacity:1}78%{transform:translate(6px,26px)}}@keyframes darrB{from{transform:translate(340px,-19px);opacity:0}20%{opacity:1}78%{transform:translate(6px,-19px)}}
 .dscene .dppl .pb{animation:dbob 3.2s ease-in-out infinite}.dscene .dppl>g:nth-child(2) .pb{animation-delay:.8s}.dscene .dppl>g:nth-child(3) .pb{animation-delay:1.6s}
 @keyframes dbob{50%{transform:translateY(-1px)}}
 .dscene .dbeac{animation:dbeac 1.4s steps(2) infinite}@keyframes dbeac{50%{opacity:.25}}

@@ -10,7 +10,7 @@ const bFirmShort=()=>String(G&&G.co||"Your firm").replace(/\s+(Ltd|Limited|plc|L
 const bCleanName=s=>String(s||"").replace(/[<>"`]/g,"").replace(/\s+/g," ").trim().slice(0,32);
 // the firm's name on the side of every curtain
 const _bLorryMeta=bLorry;bLorry=function(t,o={}){bLivApply();let h=_bLorryMeta(t,o);if(o.plain||!G||!G.co||!["artic","r26","r18"].includes(t))return h;
- const B={artic:[4,150,4],r26:[4,120,6],r18:[4,104,8]}[t],w=B[1]-B[0]-20,nm=bFirmShort().toUpperCase(),fs=Math.min(11,Math.max(7,w/Math.max(6,nm.length)*1.55)),est=nm.length*fs*.62;
+ const B={artic:[4,164,4],r26:[4,120,6],r18:[4,104,8]}[t],w=B[1]-B[0]-20,nm=bFirmShort().toUpperCase(),fs=Math.min(11,Math.max(7,w/Math.max(6,nm.length)*1.55)),est=nm.length*fs*.62;
  return h.replace("</svg>",`<text x="${B[0]+10}" y="${B[2]+(36-B[2])/2+fs*.36+2}" font-size="${fs.toFixed(1)}" font-weight="800" letter-spacing=".4" fill="${BLIV.band}" font-family="Inter,system-ui,sans-serif"${est>w?` textLength="${w}" lengthAdjust="spacingAndGlyphs"`:""}>${esc(nm)}</text></svg>`)};
 // the depot sign carries the firm's name
 const _bDepotMeta=bDepot;bDepot=function(o){bLivApply();const h=_bDepotMeta(o);if(!G||!G.co)return h;const nm=bFirmShort().toUpperCase().slice(0,22),w=Math.max(70,Math.min(104,nm.length*5.2+14));

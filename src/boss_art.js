@@ -65,9 +65,11 @@ function bLorry(t,o={}){const u=o.u||.5,L=BLIV,wl=(x,r=7.4)=>`<g><circle cx="${x
   <rect x="${a+4}" y="${top+5}" width="${Math.min(26,(b-a)*.28)}" height="3.4" rx="1.7" fill="${L.band}" opacity=".9"/></g>`,
  chassis=(a,b)=>`<rect x="${a}" y="44" width="${b-a}" height="3.6" rx="1" fill="#3a4048"/>`;
  let g="",W;
- if(t==="artic"){W=214;g=`<ellipse cx="108" cy="60" rx="104" ry="2.6" fill="#000" opacity=".08"/>`+chassis(6,146)+`<rect x="46" y="46" width="2.2" height="9" fill="#6b727c"/><rect x="43.6" y="54" width="7" height="1.6" rx=".6" fill="#6b727c"/>`+guard(54,104)+body(2,150,4)+wl(112)+wl(126)+wl(140)+chassis(140,208)+`<rect x="150" y="40" width="20" height="5" rx="1.2" fill="#2a2f36"/><rect x="174" y="45" width="12" height="6" rx="1.4" fill="#b6bcc5"/>`+`<path d="M167.4 12V6q0-2 2-2h9l10.6 8z" fill="${L.cabD}"/>`+cab(166,12)+wl(160,7.6)+wl(198,7.6)}
- else if(t==="r26"){W=170;g=`<ellipse cx="86" cy="60" rx="82" ry="2.6" fill="#000" opacity=".08"/>`+chassis(4,164)+guard(44,92)+body(2,120,6)+wl(30)+wl(102)+wl(116)+cab(122,12)+wl(154)}
- else if(t==="r18"){W=154;g=`<ellipse cx="78" cy="60" rx="74" ry="2.6" fill="#000" opacity=".08"/>`+chassis(4,148)+guard(30,82)+body(2,104,8)+wl(94)+cab(106,13)+wl(138)}
+ // side view facing right: cab at the front (right), axles where a real lorry has them
+ const under=x=>`<rect x="${x-3}" y="45.4" width="7" height="4.6" rx="1" fill="#3a4048"/>`,tank=(a,b)=>`<rect x="${a}" y="44.6" width="${b-a}" height="6.4" rx="1.8" fill="#b6bcc5"/><rect x="${a+1.5}" y="45.6" width="${b-a-3}" height="1.2" rx=".6" fill="#d7dbe1"/>`;
+ if(t==="artic"){W=214;g=`<ellipse cx="108" cy="60" rx="104" ry="2.6" fill="#000" opacity=".08"/>`+chassis(4,162)+under(5)+wl(24)+wl(38)+wl(52)+guard(62,112)+`<rect x="121" y="46" width="2.4" height="8.6" fill="#6b727c"/><rect x="118.4" y="54" width="7.6" height="1.8" rx=".6" fill="#6b727c"/>`+body(2,164,4)+chassis(150,208)+`<rect x="144" y="40.6" width="22" height="4.4" rx="1.2" fill="#2a2f36"/>`+`<rect x="2" y="37.6" width="2.6" height="4.4" rx=".8" fill="#d7263d"/>`+tank(169,186)+`<path d="M167.4 12V6q0-2 2-2h9l10.6 8z" fill="${L.cabD}"/>`+cab(166,12)+wl(145,7.4)+wl(160,7.6)+wl(197,7.6)}
+ else if(t==="r26"){W=170;g=`<ellipse cx="86" cy="60" rx="82" ry="2.6" fill="#000" opacity=".08"/>`+chassis(4,164)+under(5)+wl(36)+wl(51)+guard(61,100)+body(2,120,6)+`<rect x="2" y="37.6" width="2.6" height="4.4" rx=".8" fill="#d7263d"/>`+tank(103,119)+cab(122,12)+wl(152)}
+ else if(t==="r18"){W=154;g=`<ellipse cx="78" cy="60" rx="74" ry="2.6" fill="#000" opacity=".08"/>`+chassis(4,148)+under(5)+wl(32)+guard(42,84)+body(2,104,8)+`<rect x="2" y="37.6" width="2.6" height="4.4" rx=".8" fill="#d7263d"/>`+tank(87,103)+cab(106,13)+wl(136)}
  else return vVeh(t,u*1.4);
  const vor=o.vor?`<g transform="translate(${W/2-9} 14)"><circle cx="9" cy="9" r="9" fill="#c42b2b"/><path d="M5.6 9h6.8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></g>`:"";
  return `<svg class="blorry" viewBox="0 0 ${W} 64" width="${Math.round(W*u)}" height="${Math.round(64*u)}" aria-hidden="true">${g}${vor}</svg>`}
@@ -88,21 +90,21 @@ function bDepot(){if(!G||!G.oc)return "";const S=bSky(),[un,oc]=bOfficeDue(),fd=
  for(let i=0;i<n0;i++)slots.push({x:14+i*111,y:202,w:104,sc:.48});
  for(let i=0;i<n1;i++)slots.push({x:26+i*80,y:160,w:76,sc:.37});
  const LW={artic:214,r26:170,r18:154};let bays="",lor="";
- slots.forEach((s,i)=>{const d=s.sc>.4?26:20;bays+=`<path d="M${s.x} ${s.y+3}l${d*.25} -${d}M${s.x+s.w} ${s.y+3}l${d*.25} -${d}" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>`;
+ slots.forEach((s,i)=>{const d=s.sc>.4?26:20,first=i===0||(i===n0&&s.sc<.4);bays+=(first?`<path d="M${s.x} ${s.y+3}l${d*.25} -${d}" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>`:"")+`<path d="M${s.x+s.w+(s.sc>.4?3.5:2)} ${s.y+3}l${d*.25} -${d}" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>`;
   const v=parked[i],cx=(s.x+s.w/2+d*.12).toFixed(1);
   if(v){const lw=LW[v.t]||150,sc=Math.min(s.sc,(s.w-6)/lw),w=lw*sc;
-   lor+=`<g class="dlor" style="--i:${i}" data-a="dgo" data-v="fleet|Lorries" role="button" tabindex="0" aria-label="${esc(v.reg)}"><g transform="translate(${(s.x+(s.w-w)/2+d*.12).toFixed(1)} ${(s.y-64*sc+1).toFixed(1)}) scale(${sc.toFixed(3)})">${bLorry(v.t,{u:1}).replace(/^<svg[^>]*>|<\/svg>$/g,"")}</g></g><text x="${cx}" y="${s.y+11}" text-anchor="middle" font-size="${s.sc>.4?7.6:6.8}" font-weight="700" fill="#5b6068">${esc(v.reg)}</text>`}
+   lor+=`<g class="dlor ${s.sc>.4?"rf":"rb"}" style="--i:${i}" data-a="dgo" data-v="fleet|Lorries" role="button" tabindex="0" aria-label="${esc(v.reg)}"><g transform="translate(${(s.x+(s.w-w)/2+d*.12).toFixed(1)} ${(s.y-64*sc+1).toFixed(1)}) scale(${sc.toFixed(3)})">${bLorry(v.t,{u:1}).replace(/^<svg[^>]*>|<\/svg>$/g,"")}</g></g><text x="${cx}" y="${s.y+11}" text-anchor="middle" font-size="${s.sc>.4?7.6:6.8}" font-weight="700" fill="#5b6068">${esc(v.reg)}</text>`}
   else if(i<cap){const g=gone[i-parked.length];lor+=`<text x="${cx}" y="${s.y-8}" text-anchor="middle" font-size="7.2" font-weight="600" fill="#8a9099">${g?(away(g)?"Away overnight":"On the road"):"Free bay"}</text>${g?`<text x="${cx}" y="${s.y+2}" text-anchor="middle" font-size="6.8" fill="#a3a8b0">${esc(g.reg)}</text>`:""}`}});
  const more=parked.length>slots.length?`<text x="352" y="208" text-anchor="end" font-size="8" font-weight="700" fill="#5b6068">+${parked.length-slots.length} more</text>`:"";
- const wsl=ws[0]?`<g transform="translate(262 92) scale(.27)">${bLorry(ws[0].t,{u:1}).replace(/^<svg[^>]*>|<\/svg>$/g,"")}</g>`:"";
- const ppl=free.map((d,i)=>{const x=150+i*12,c=["#f3c12e","#f08a2c"][bHash(d.n)%2],sk=BSKIN[(bHash(d.n)>>>1)%997%BSKIN.length];return `<g transform="translate(${x} 104)"><g class="pb"><circle cx="0" cy="-17" r="3.2" fill="${sk}"/><path d="M-3.6 -12.4h7.2l.8 8h-8.8z" fill="${c}"/><path d="M-2.6 -4.4v6M2.6 -4.4v6" stroke="#2b3a55" stroke-width="2" stroke-linecap="round"/></g><title>${esc(d.n)}</title></g>`}).join("");
+ const wsl=ws[0]?`<g transform="translate(252 95) scale(.27)">${bLorry(ws[0].t,{u:1}).replace(/^<svg[^>]*>|<\/svg>$/g,"")}</g>`:"";
+ const wk=new Set(G.jobs.filter(j=>j.date===G.day&&j.a).map(j=>j.a.d)),ppl=free.map((d,i)=>{const x=129+i*11.5,c=["#f3c12e","#f08a2c"][bHash(d.n)%2],sk=BSKIN[(bHash(d.n)>>>1)%997%BSKIN.length];return `<g transform="translate(${x} 112.6)" class="${wk.has(d.id)?"dpw":""}"><g class="pb"><circle cx="0" cy="-17" r="3.2" fill="${sk}"/><path d="M-3.6 -12.4h7.2l.8 8h-8.8z" fill="${c}"/><path d="M-2.6 -4.4v6M2.6 -4.4v6" stroke="#2b3a55" stroke-width="2" stroke-linecap="round"/></g><title>${esc(d.n)}</title></g>`}).join("");
  const lit=G.phase==="report"||(run&&G.t>=17*60)||(!run&&G.phase!=="report");
  const win=(x,y)=>`<rect x="${x}" y="${y}" width="11" height="9" rx="1.2" fill="${lit?"#ffe8a3":"#bcd2ec"}"/>`;
- return `<div class="gform bdepot"><svg class="dscene" viewBox="0 0 360 214" role="img" aria-label="Your depot at ${esc(G.oc.n)}">
+ return `<div class="gform bdepot"><svg class="dscene" viewBox="0 0 360 236" role="img" aria-label="Your depot at ${esc(G.oc.n)}">
 <defs><linearGradient id="dsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${S[0]}"/><stop offset="1" stop-color="${S[1]}"/></linearGradient></defs>
 <rect width="360" height="118" fill="url(#dsky)"/>
 <path d="M0 98c40-14 80-18 120-10s70 6 110-4 90-8 130 6v28H0z" fill="#dde5ef"/><path d="M0 108c50-8 110-10 170-4s120 2 190-6v20H0z" fill="#d2dbe6"/>
-<circle cx="118" cy="98" r="9" fill="#b7cfae"/><circle cx="126" cy="102" r="7" fill="#a6c39c"/><rect x="117" y="102" width="2" height="12" fill="#8a7a63"/><circle cx="226" cy="100" r="7.5" fill="#b7cfae"/><rect x="225" y="104" width="2" height="10" fill="#8a7a63"/><rect y="112" width="360" height="102" fill="#e7eaee"/><path d="M190 214l-8-100" stroke="#dde1e6" stroke-width="0"/><rect y="112" width="360" height="3" fill="#d5dae1"/>
+<circle cx="118" cy="98" r="9" fill="#b7cfae"/><circle cx="126" cy="102" r="7" fill="#a6c39c"/><rect x="117" y="102" width="2" height="12" fill="#8a7a63"/><circle cx="219" cy="100" r="7" fill="#b7cfae"/><rect x="218" y="104" width="2" height="10" fill="#8a7a63"/><rect y="112" width="360" height="124" fill="#e7eaee"/><rect y="215" width="360" height="21" fill="#dde1e6"/><path d="M0 225.5H360" stroke="#fff" stroke-width="1.4" stroke-dasharray="9 8"/><path d="M190 214l-8-100" stroke="#dde1e6" stroke-width="0"/><rect y="112" width="360" height="3" fill="#d5dae1"/>
 <g class="dbld" data-a="dgo" data-v="office|" role="button" tabindex="0" aria-label="Office${un+oc?`: ${un+oc} need you`:""}">
  <rect x="12" y="52" width="98" height="62" rx="2" fill="#fbfcfd"/><rect x="10" y="48" width="102" height="6" rx="2" fill="#2b3340"/>
  ${[0,1,2,3,4,5].map(i=>win(20+(i%3)*30,62+Math.floor(i/3)*20)).join("")}<rect x="72" y="92" width="16" height="22" rx="1.5" fill="#4a5567"/><rect x="74" y="94" width="12" height="9" rx="1" fill="#bcd2ec"/>
@@ -112,13 +114,13 @@ function bDepot(){if(!G||!G.oc)return "";const S=bSky(),[un,oc]=bOfficeDue(),fd=
  ${sign(124,64,56,"DRIVERS")}</g>
 <g><rect x="194" y="76" width="28" height="4" rx="1.5" fill="#c42b2b"/><rect x="206" y="80" width="3" height="34" fill="#a3a8b0"/><rect x="200" y="96" width="9" height="18" rx="1.5" fill="#e9ecef"/><rect x="201.6" y="98" width="5.8" height="4" rx=".8" fill="#1f2328"/><text x="208" y="74" text-anchor="middle" font-size="6.6" font-weight="700" fill="#8a9099">FUEL</text></g>
 <g class="dbld" data-a="dgo" data-v="fleet|Due dates" role="button" tabindex="0" aria-label="Workshop${fd?`: ${fd} due or open`:""}">
- <path d="M232 114V58l57-16 57 16v56z" fill="#e3e8ee"/><path d="M230 59l59-17 59 17" fill="none" stroke="#2b3340" stroke-width="5" stroke-linejoin="round"/>
- ${[0,1,2,3,4,5,6,7,8,9,10].map(i=>`<path d="M${238+i*10} ${60-Math.max(0,3-Math.abs(i-5))*0}V114" stroke="#d3dae2" stroke-width="1"/>`).join("")}
- <rect x="254" y="70" width="70" height="44" rx="2" fill="${ws.length?"#3b4250":"#cbd3dc"}"/>${ws.length?"":[0,1,2,3,4,5,6,7].map(i=>`<path d="M254 ${74+i*5}h70" stroke="#b5bfca" stroke-width="1"/>`).join("")}${wsl}
- ${sign(258,48,62,"WORKSHOP")}</g>
-<g><rect x="344" y="118" width="4" height="22" rx="1" fill="#5b6068"/><circle class="dbeac" cx="346" cy="116" r="2.2" fill="#f5a524"/><g class="dbar"><rect x="300" y="121" width="46" height="3.4" rx="1.7" fill="#fff"/>${[0,1,2,3,4].map(i=>`<rect x="${302+i*9}" y="121" width="4.5" height="3.4" fill="#c42b2b"/>`).join("")}</g></g>
+ <path d="M226 114V58l55-16 55 16v56z" fill="#e3e8ee"/><path d="M224 59l57-17 57 17" fill="none" stroke="#2b3340" stroke-width="5" stroke-linejoin="round"/>
+ ${[0,1,2,3,4,5,6,7,8,9,10].map(i=>`<path d="M${231+i*10} 60V114" stroke="#d3dae2" stroke-width="1"/>`).join("")}
+ <rect x="247" y="70" width="68" height="44" rx="2" fill="${ws.length?"#3b4250":"#cbd3dc"}"/>${ws.length?"":[0,1,2,3,4,5,6,7].map(i=>`<path d="M247 ${74+i*5}h68" stroke="#b5bfca" stroke-width="1"/>`).join("")}${wsl}
+ ${sign(250,48,62,"WORKSHOP")}</g>
+<g class="dexit"><rect x="352" y="112" width="8" height="103" fill="#d5dbe2"/><rect x="354" y="106" width="3" height="10" rx="1" fill="#5b6068"/><circle class="dbeac" cx="355.5" cy="95" r="2.4" fill="#f5a524"/><rect x="334" y="98" width="24" height="10" rx="2" fill="#18794e"/><text x="341" y="105.4" text-anchor="middle" font-size="6" font-weight="800" letter-spacing=".5" fill="#fff">EXIT</text><path d="M350 103h5m-2-2.2 2.2 2.2-2.2 2.2" stroke="#fff" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
 ${bays}<g class="dppl">${ppl}</g>${lor}${more}
-${badge(108,46,un+oc,"Office")}${badge(344,50,fd,"Workshop")}
+${badge(108,46,un+oc,"Office")}${badge(334,50,fd,"Workshop")}
 </svg>
 <div class="dcap"><b>${esc(G.oc.n)}</b><span>${V.length} of ${cap} spaces · ${parked.length} in the yard${gone.length?` · ${gone.length} out`:""}${ws.length?` · ${ws.length} off the road`:""}</span></div></div>`}
 // tap a building: open that tab (and section)
