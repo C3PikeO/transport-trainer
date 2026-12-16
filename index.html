@@ -1541,6 +1541,98 @@ body.gm main.wrap{padding-top:0}
 .vrow.off{cursor:default}.vrow.off .vth{background:var(--soft);color:var(--muted)}.vrow.off .vth svg{fill:none}
 .dailyup{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}.dailyup>span:nth-child(2){flex:1}
 .dailyup .nodeico{background:var(--gold,#f5a524)}
+
+/* ---------- Game skin v8: brighter, chunkier, more game-like ---------- */
+body.gm{background:light-dark(linear-gradient(180deg,#eaf2ff 0,#f5f8fd 340px,#f6f7f9 100%),var(--bg));background-attachment:fixed}
+body.gm #v-game .gtopb{background:transparent;backdrop-filter:blur(10px);border-bottom:0}
+body.gm #v-game .gtopb .gname i{background:linear-gradient(135deg,#2f6fed,#7c3aed);box-shadow:0 4px 12px rgb(47 111 237/.35)}
+.game .gcard,.game .gform,.game .gdeb,.game .gres,.game .bchk,.game .gstart,.game .fmis,.game .btrip,.game .bveh{border-color:transparent;box-shadow:0 1px 2px rgb(16 24 40/.04),0 8px 24px rgb(16 24 40/.07)}
+.game .gstart{background:linear-gradient(160deg,light-dark(#ffffff,#17191c) 55%,light-dark(#eef4ff,#1b2230))}
+/* chunky buttons */
+.game .btn{border-radius:16px;font-weight:800;box-shadow:0 4px 0 color-mix(in srgb,var(--blue) 70%,#000);transition:transform .08s,box-shadow .08s}
+.game .btn:active{transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--blue) 70%,#000)}
+.game .btn.ghost,.game .btn.line{box-shadow:0 3px 0 var(--line)}.game .btn.ghost:active,.game .btn.line:active{box-shadow:0 0 0 var(--line)}
+.game .btn[disabled]{box-shadow:none}
+/* HUD */
+.fhud{background:light-dark(rgb(255 255 255/.86),rgb(23 25 28/.9));backdrop-filter:blur(12px);border-bottom:0;box-shadow:0 6px 20px rgb(16 24 40/.06);border-radius:0 0 22px 22px;gap:10px;padding-top:10px;padding-bottom:10px}
+.fh1{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center}
+.flv{position:relative;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;align-content:center;background:conic-gradient(from 200deg,#f59e0b,#fbbf24,#f59e0b);box-shadow:0 0 0 3px light-dark(#fff,#17191c),0 4px 12px rgb(245 158 11/.45);color:#5a3200}
+.flv b{font-size:19px;font-weight:900;line-height:1}.flv small{font-size:8.5px;font-weight:900;letter-spacing:.12em;line-height:1}
+.flv.big{width:96px;height:96px;margin:6px auto}.flv.big b{font-size:42px}.flv.big small{font-size:12px}
+.fxp{display:grid;gap:5px;min-width:0}.fxt{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.fxt b{font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fxt small{font-size:11.5px;font-weight:700;color:var(--mute);white-space:nowrap}
+.fbar{height:8px;border-radius:99px;background:var(--soft);overflow:hidden}.fbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#22c55e,#16a34a);transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.fbar.xp i{background:linear-gradient(90deg,#2f6fed,#7c3aed)}.fbar.big{height:14px}
+.fhud .bclk{gap:8px}.fhud .bclk .fday{display:none}.fhud .bclk em{font-size:18px;padding:4px 10px;border-radius:12px}
+.fst{grid-template-columns:1.3fr 1.2fr 1fr;gap:6px}
+.fst>div{display:flex!important;align-items:center;gap:7px;border:0!important;background:var(--soft)!important;border-radius:14px!important;padding:6px 8px!important;min-width:0}
+.fst>div>div{display:grid;gap:1px;min-width:0}.fst small{font-size:10px!important}.fst b{font-size:16px!important}
+.fic{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;flex:none;background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#5a3200}.fic svg{width:16px;height:16px;stroke-width:2.4}
+.fic.rep{background:linear-gradient(135deg,#60a5fa,#2f6fed);color:#fff}.fic.oc{background:linear-gradient(135deg,#4ade80,#16a34a);color:#fff}.fic.oc.amber{background:linear-gradient(135deg,#fbbf24,#d97706)}.fic.oc.red{background:linear-gradient(135deg,#f87171,#dc2626)}.fic.oc.grey{background:linear-gradient(135deg,#cbd5e1,#94a3b8)}
+.fst .grep i{color:var(--line)}.fst .grep i.on,.fst .grep i.half{color:#f59e0b}.fst .grep i svg{fill:currentColor;width:13px;height:13px}
+.fcash b.up{color:var(--green)!important;transform:scale(1.06)}.fcash b.down{color:var(--red)!important}.fcash b{transition:transform .2s,color .2s;display:inline-block}
+.fstreak{display:flex;align-items:center;gap:3px;background:linear-gradient(135deg,#fb923c,#ea580c);color:#fff;padding:5px 9px;border-radius:12px;font-weight:900}.fstreak svg{width:15px;height:15px}.fstreak b{font-size:15px}
+/* bottom tab bar */
+body.gm .game{padding-bottom:calc(env(safe-area-inset-bottom) + 92px)}
+.game .gtabs.btabs{position:fixed;left:50%;bottom:0;translate:-50% 0;width:min(100%,560px);z-index:20;border-radius:22px 22px 0 0;background:light-dark(rgb(255 255 255/.94),rgb(23 25 28/.94));backdrop-filter:blur(14px);padding:8px 8px calc(env(safe-area-inset-bottom) + 8px);box-shadow:0 -6px 24px rgb(16 24 40/.1);gap:2px;overflow:visible}
+.btabs button{--tc:var(--blue);border-radius:14px!important;padding:6px 2px!important;font-size:11px!important;color:var(--mute)!important;background:none!important;box-shadow:none!important}
+.btabs button .i{width:24px!important;height:24px!important;padding:5px;box-sizing:content-box;border-radius:12px;transition:background .2s,color .2s,transform .2s}
+.btabs button.on{color:var(--tc)!important}.btabs button.on .i{background:var(--tc);color:#fff;transform:translateY(-3px);box-shadow:0 6px 14px color-mix(in srgb,var(--tc) 40%,transparent)}
+.btabs button[data-v=today]{--tc:#f59e0b}.btabs button[data-v=phone]{--tc:#16a34a}.btabs button[data-v=office]{--tc:#7c3aed}.btabs button[data-v=fleet]{--tc:#2f6fed}.btabs button[data-v=money]{--tc:#0d9488}.btabs button[data-v=grow]{--tc:#db2777}
+.btabs em{top:0!important;right:calc(50% - 24px)!important;animation:fbump 1.6s ease-in-out infinite;border:2px solid light-dark(#fff,#17191c)}
+@keyframes fbump{0%,80%,100%{transform:scale(1)}90%{transform:scale(1.25)}}
+body.gm .gend{bottom:calc(env(safe-area-inset-bottom) + 96px)}
+.gtoast{bottom:calc(env(safe-area-inset-bottom) + 110px)!important;border-radius:16px!important}
+/* missions */
+.fmis{background:var(--card);border-radius:22px;padding:14px 16px;display:grid;gap:10px}
+.fmh{display:flex;justify-content:space-between;align-items:center}.fmh b{display:flex;align-items:center;gap:7px;font-size:15px}.fmh b svg{width:18px;height:18px;color:#db2777}
+.fstars{display:flex;gap:2px}.fstars i{color:var(--line)}.fstars i.on{color:#f59e0b}.fstars svg{width:20px;height:20px;fill:currentColor}
+.fmr{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center}
+.fmc{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--soft);color:var(--mute)}.fmc svg{width:18px;height:18px}
+.fmr b{font-size:14px;display:block}.fmr small{font-size:12px;color:var(--mute);font-weight:600}.fmr .fbar{margin:4px 0 2px}
+.fmr em{font-style:normal;font-weight:900;font-size:12px;color:#7c3aed;background:color-mix(in srgb,#7c3aed 12%,var(--card));padding:4px 8px;border-radius:99px}
+.fmr.done .fmc{background:linear-gradient(135deg,#4ade80,#16a34a);color:#fff;animation:fpop .4s}.fmr.done em{background:#16a34a;color:#fff}
+.fmis.in{padding:0;box-shadow:none!important;background:none}
+@keyframes fpop{50%{transform:scale(1.2)}}
+/* day results */
+.fwin{background:linear-gradient(170deg,light-dark(#eef4ff,#1b2230),var(--card) 60%);border-radius:24px;padding:20px 18px;display:grid;gap:12px;text-align:center;box-shadow:0 8px 24px rgb(16 24 40/.08)}
+.fwin h2{margin:0;font-size:24px}
+.fwst{display:flex;justify-content:center;gap:6px;margin-top:4px}.fwst i{color:var(--line)}.fwst i svg{width:54px;height:54px;fill:currentColor}
+.fwst i:nth-child(2) svg{width:68px;height:68px;margin-top:-10px}
+.fwst i.on{color:#f59e0b;animation:fstar .5s cubic-bezier(.2,1.6,.4,1) both;animation-delay:var(--d)}
+@keyframes fstar{from{transform:scale(0) rotate(-40deg);opacity:0}}
+.fxpw{display:grid;gap:6px}.fxpn{font-size:30px;font-weight:900;background:linear-gradient(90deg,#2f6fed,#7c3aed);-webkit-background-clip:text;background-clip:text;color:transparent;animation:fpop .6s .9s}
+.fxpw small{color:var(--mute);font-weight:700;font-size:12.5px}
+.fxpl{list-style:none;margin:0;padding:0;display:grid;gap:4px;text-align:left}.fxpl li{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:6px 10px;border-radius:10px;background:var(--soft)}.fxpl b{color:#7c3aed}
+/* level up */
+.flvup{position:fixed;inset:0;z-index:90;background:rgb(16 24 40/.45);display:grid;place-items:center;padding:20px;animation:gfade .2s;overflow:hidden}
+.flvc{position:relative;background:var(--card);border-radius:28px;padding:26px 22px;text-align:center;max-width:340px;width:100%;display:grid;gap:8px;animation:flvin .5s cubic-bezier(.2,1.5,.4,1)}
+.flvc>small{font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#7c3aed}.flvc h2{margin:0;font-size:26px}.flvc p{margin:0;color:var(--mute)}
+@keyframes flvin{from{transform:scale(.6);opacity:0}}
+.fconf i{position:absolute;top:-20px;left:var(--x);width:9px;height:14px;background:var(--c);border-radius:2px;animation:fconf 2.4s var(--d) ease-in forwards;transform:rotate(var(--r))}
+@keyframes fconf{to{top:110%;transform:rotate(calc(var(--r) + 540deg))}}
+/* guide: a friendly foreman instead of a black box */
+.game .coach.fco{background:light-dark(#fff8e6,#2a2414);color:var(--ink);border:2px solid light-dark(#fde7a8,#5a4a1a);grid-template-columns:auto 1fr;column-gap:12px}
+.game .coach.fco>*:not(.fcoav){grid-column:2}.fcoav{grid-row:1/span 4;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#fbbf24,#f59e0b);display:grid;place-items:center;color:#5a3200;box-shadow:0 4px 10px rgb(245 158 11/.4)}.fcoav svg{width:24px;height:24px}
+.game .coach.fco .coh span{color:#b45309}.game .coach.fco p{color:var(--ink);opacity:.85}.game .coach.fco .gmini{background:rgb(255 255 255/.7);color:var(--ink)}
+/* coloured avatars and section headings */
+.game .gav{background:var(--av,var(--blue))!important;color:#fff!important;box-shadow:0 3px 8px color-mix(in srgb,var(--av,var(--blue)) 35%,transparent)}
+.game .gh{color:light-dark(#475569,#a3a8b0)}
+.game .seg2,.game .gsubt{border-radius:14px}
+
+/* start screen */
+.game .gstart .ghero{background:linear-gradient(180deg,#bfdbfe 0,#dbeafe 74%,#94a3b8 74%,#94a3b8 100%);border-radius:20px;padding:26px 10px 12px;position:relative;overflow:hidden}
+.game .gstart .ghero::after{content:"";position:absolute;left:0;right:0;bottom:9%;height:3px;background:repeating-linear-gradient(90deg,#fff 0 22px,transparent 22px 44px);animation:froad 1.2s linear infinite}
+@keyframes froad{to{background-position:-44px 0}}
+.game .gstart h1{font-size:30px;font-weight:900;letter-spacing:-.02em;background:linear-gradient(90deg,#2f6fed,#7c3aed);-webkit-background-clip:text;background-clip:text;color:transparent}
+.game .gfeat span{background:var(--card);box-shadow:0 2px 8px rgb(16 24 40/.08);border:0}
+.game .gfeat span:nth-child(1) svg{color:#2f6fed}.game .gfeat span:nth-child(2) svg{color:#0d9488}.game .gfeat span:nth-child(3) svg{color:#f59e0b}.game .gfeat span:nth-child(4) svg{color:#16a34a}.game .gfeat span:nth-child(5) svg{color:#7c3aed}.game .gfeat span:nth-child(6) svg{color:#db2777}
+.game .bdiff .bopt{border:2px solid var(--line);border-left-width:8px;border-radius:18px;box-shadow:0 3px 0 var(--line);transition:transform .1s}
+.game .bdiff .bopt:active{transform:translateY(2px)}
+.game .bdiff .bopt:nth-child(1){border-left-color:#16a34a}.game .bdiff .bopt:nth-child(2){border-left-color:#2f6fed}.game .bdiff .bopt:nth-child(3){border-left-color:#dc2626}
+.game .bdiff .bopt b{font-size:18px}
+/* compact guide */
+.game .coach.fco{padding:12px 14px;gap:4px}.game .coach.fco p{font-size:14px;line-height:1.4;margin:2px 0}.game .coach.fco b{font-size:16px}
+.game .coach.fco .btn{justify-self:start}
 </style>
 </head>
 <body>
@@ -8825,6 +8917,86 @@ function bJumpBar(){const el=bEl&&bEl();if(!el||!G||G.ts||G.stage==="setup"||G.o
   b.innerHTML=`${esc(g.n)}${alert&&i!==cur?'<i class="gdot"></i>':""}`;b.addEventListener("click",ev=>{ev.stopPropagation();G.sub[key]=g.n;bSave();bRender();const t=pn.getBoundingClientRect().top+scrollY-((parseFloat(getComputedStyle(el).getPropertyValue("--abh"))||0)+((el.querySelector(".ghud")||{}).offsetHeight||0))-8;if(scrollY>t)scrollTo(0,t)});bar.appendChild(b)});
  const sg=pn.querySelector(":scope > .seg2");if(sg)sg.after(bar);else pn.prepend(bar);const on=bar.querySelector(".on");if(on)bar.scrollLeft=Math.max(0,on.offsetLeft-16)}
 const _bRender9=bRender;bRender=function(){_bRender9();try{bJumpBar()}catch(e){console.error(e)}};
+
+// ---------- Game feel (v8): firm levels and XP, daily missions, day results with stars,
+// a real-life play streak, count-up bank, level-up celebration and a bottom tab bar. Wraps v1-v7 functions.
+const BLV=["Owner-driver","Small fleet","Local haulier","Regional haulier","National carrier","Logistics firm","Transport group","Haulage empire"];
+const bLvAt=x=>{let l=1;while(x>=50*l*(l+1))l++;return l};          // level for total XP
+const bLvBase=l=>50*(l-1)*l;                                           // XP where level l starts
+const bLvName=l=>BLV[Math.min(l,BLV.length)-1]+(l>BLV.length?" "+(l-BLV.length+1):"");
+const bF=()=>G.fun||(G.fun={xp:0,mis:null,last:null,lvup:0});
+function bXP(n){const F=bF(),l0=bLvAt(F.xp);F.xp+=n;const l1=bLvAt(F.xp);if(l1>l0)F.lvup=l1}
+// real-life streak: days you've played (closed at least one game day)
+function bStreak(){try{return JSON.parse(localStorage.getItem("tt_fun_st")||"{}")}catch(e){return {}}}
+function bStreakBump(){const s=bStreak(),d=new Date(),k=d.toISOString().slice(0,10),y=new Date(d-864e5).toISOString().slice(0,10);
+ if(s.last===k)return s;s.n=s.last===y?(s.n||0)+1:1;s.last=k;s.best=Math.max(s.best||0,s.n);try{localStorage.setItem("tt_fun_st",JSON.stringify(s))}catch(e){}return s}
+function bStreakNow(){const s=bStreak(),d=new Date(),k=d.toISOString().slice(0,10),y=new Date(d-864e5).toISOString().slice(0,10);return s.last===k||s.last===y?s.n||0:0}
+
+// ---------- daily missions ----------
+function bMisGen(){const F=bF();if(F.mis&&F.mis.day===G.day)return F.mis;
+ const nd=Math.max(1,G.drv.filter(d=>!d.sick&&!d.off).length);
+ const third=G.day%2?{k:"calls",t:"Answer every phone message"}:{k:"earn",t:`Invoice ${gmoney(Math.max(300,Math.round(nd*420/50)*50))} of work`,n:Math.max(300,Math.round(nd*420/50)*50)};
+ F.mis={day:G.day,l:[{k:"ontime",t:`Deliver ${Math.min(5,nd)} job${nd>1?"s":""} on time`,n:Math.min(5,nd)},{k:"clean",t:"No drivers' hours infringements"},third]};return F.mis}
+function bJobsDone(){// live: jobs delivered so far today [onTime, late, invoiced]
+ let ok=0,late=0,amt=0;(G.trips||[]).forEach(tr=>tr.segs.forEach(s=>{if(!s.end||s.e>G.t)return;const j=G.jobs.find(x=>x.id===s.j);if(!j||j.two&&j.leg!==2)return;const l=s.e>j.due+.25;if(l)late++;else ok++;amt+=j.pay*(l?.85:1)}));return [ok,late,amt]}
+function bMisProg(m){const R=G.phase==="report"&&G.res&&G.res.day===G.day?G.res:null;
+ if(m.k==="ontime"){const c=R?R.jobs.filter(j=>j.ok&&!j.late&&!j.transit).length:bJobsDone()[0];return [Math.min(c,m.n),m.n,c>=m.n]}
+ if(m.k==="earn"){const c=R?R.jobs.reduce((a,j)=>a+(j.amt||0),0):bJobsDone()[2];return [Math.min(c,m.n),m.n,c>=m.n,1]}
+ if(m.k==="clean"){const inf=G.drv.reduce((a,d)=>a+((d.hist.find(h=>h.day===G.day)||{}).inf||[]).length,0);const fin=!!R;return [inf?0:fin?1:0,1,fin&&!inf,0,inf]}
+ if(m.k==="calls"){const open=G.phone.filter(x=>x.day===G.day&&bNeedsAns(x)&&x.ans==null).length;const fin=!!R;return [fin&&!open?1:0,1,fin&&!open,0,open]}
+ return [0,1,0]}
+function bMisRow(m){const p=bMisProg(m),pc=Math.round(p[0]/p[1]*100),done=p[2];
+ const sub=m.k==="clean"?(p[4]?`${p[4]} infringement${p[4]>1?"s":""} so far`:G.phase==="report"?"Clean day":"So far, so good"):m.k==="calls"?(p[4]?`${p[4]} waiting`:"All answered"):p[3]?`${gmoney(p[0])} of ${gmoney(p[1])}`:`${p[0]} of ${p[1]}`;
+ return `<div class="fmr ${done?"done":""}"><i class="fmc">${ic(done?"check":m.k==="ontime"?"truck":m.k==="clean"?"shield":m.k==="earn"?"pound":"phone2")}</i><div><b>${esc(m.t)}</b><div class="fbar"><i style="width:${done?100:pc}%"></i></div><small>${sub}</small></div><em>+40</em></div>`}
+function bMisCard(){if(!G.drv.length)return "";const M=bMisGen();const n=M.l.filter(m=>bMisProg(m)[2]).length;
+ return `<div class="fmis" id="fmis"><div class="fmh"><b>${ic("target")}Today's missions</b><span class="fstars">${[0,1,2].map(i=>`<i class="${i<n?"on":""}">${ic("star")}</i>`).join("")}</span></div>${M.l.map(bMisRow).join("")}</div>`}
+
+// ---------- HUD ----------
+const _bHud8=bHud;bHud=function(){const F=bF(),l=bLvAt(F.xp),a=bLvBase(l),b=bLvBase(l+1),pc=Math.round((F.xp-a)/(b-a)*100),st=bStreakNow(),bd=bBand(),clock=G.phase==="run"?ghm(G.t):G.phase==="plan"?"05:45":"";
+ return `<div class="ghud fhud"><div class="fh1"><div class="flv" title="Firm level"><b>${l}</b><small>LV</small></div><div class="fxp"><div class="fxt"><b>${esc(bLvName(l))}</b><small>${F.xp-a} / ${b-a} XP</small></div><div class="fbar xp"><i style="width:${pc}%"></i></div></div>
+ <div class="bclk"><div class="fday"><b>${bfds(G.day)}</b><span>Week ${bWeek()} · Q${G.q}</span></div>${st?`<span class="fstreak" title="Days in a row you've played">${ic("flame")}<b>${st}</b></span>`:""}${clock?`<em class="${G.phase==="run"?"live":""}">${G.phase==="run"&&G.run?`<i></i>`:""}${clock}</em>`:""}</div></div>
+ <div class="gst fst"><div class="fcash"><i class="fic">${ic("pound")}</i><div><small>Bank</small><b class="${G.cash<0?"neg":""}" id="fcash" data-v="${Math.round(G.cash)}">${gmoney(G.cash)}</b></div></div>
+ <div><i class="fic rep">${ic("shield")}</i><div><small>Repute</small><span class="grep">${[0,1,2,3,4].map(i=>`<i class="${G.rep>=i+1?"on":G.rep>i?"half":""}">${ic("star")}</i>`).join("")}</span></div></div>
+ <div><i class="fic oc ${bd[0]}">${ic("chart")}</i><div><small>OCRS</small><span class="gband ${bd[0]}"><i></i>${bd[1]}</span></div></div></div></div>`};
+
+// ---------- missions on the Today screens ----------
+const _bPlan8=bPlanScr;bPlanScr=function(){return bMisCard()+_bPlan8()};
+const _bRun8=bRunScr;bRunScr=function(){return bMisCard()+_bRun8()};
+const _bLive8=bLive;bLive=function(){_bLive8();const m=document.getElementById("fmis");if(m&&G.tab==="today"){const t=document.createElement("div");t.innerHTML=bMisCard();m.replaceWith(t.firstElementChild)}};
+
+// ---------- end of day: XP, missions, stars ----------
+const _bEnd8=bEndDay;bEndDay=function(){const F=bF(),xp0=F.xp;bMisGen();_bEnd8();const R=G.res;if(!R||R.day==null)return;
+ const it=[];const on=R.jobs.filter(j=>j.ok&&!j.late&&!j.transit).length,lt=R.jobs.filter(j=>j.ok&&j.late).length;
+ if(on)it.push([`${on} on-time deliver${on>1?"ies":"y"}`,on*15]);if(lt)it.push([`${lt} late deliver${lt>1?"ies":"y"}`,lt*5]);
+ it.push(["Day completed",25]);const done=F.mis&&F.mis.day===R.day?F.mis.l.filter(m=>bMisProg(m)[2]):[];
+ done.forEach(m=>it.push([m.t,40]));if(done.length===3)it.push(["All three missions",50]);
+ const tot=it.reduce((a,x)=>a+x[1],0);F.last={day:R.day,xp0,it,tot,stars:done.length};bXP(tot);bStreakBump()};
+function bDayWin(){const F=bF(),L=F.last;if(!L||!G.res||L.day!==G.res.day)return "";const l0=bLvAt(L.xp0),l1=bLvAt(F.xp),a=bLvBase(l1),b=bLvBase(l1+1);
+ const from=l1>l0?0:Math.round((L.xp0-a)/(b-a)*100),to=Math.round((F.xp-a)/(b-a)*100);
+ const msg=["Tomorrow's another day","Good shift","Great day's work","Perfect day!"][L.stars];
+ return `<div class="fwin"><div class="fwst">${[0,1,2].map(i=>`<i class="${i<L.stars?"on":""}" style="--d:${.25+i*.25}s">${ic("star")}</i>`).join("")}</div><h2>${msg}</h2>
+ <div class="fxpw"><span class="fxpn">+${L.tot} XP</span><div class="fbar xp big"><i data-to="${to}" style="width:${from}%"></i></div><small>Level ${l1} · ${esc(bLvName(l1))} · ${F.xp-a} / ${b-a} XP${bStreakNow()>1?` · ${bStreakNow()}-day streak`:""}</small></div>
+ <ul class="fxpl">${L.it.map(x=>`<li><span>${esc(x[0])}</span><b>+${x[1]}</b></li>`).join("")}</ul>${F.mis&&F.mis.day===G.res.day?`<div class="fmis in">${F.mis.l.map(bMisRow).join("")}</div>`:""}</div>`}
+const _bRep8=bReport;bReport=function(){return bDayWin()+_bRep8()};
+// achievements also give XP
+const _bAch8=bAchCheck;bAchCheck=function(){const n0=Object.keys(G.ach||{}).length;_bAch8();const n1=Object.keys(G.ach||{}).length;if(n1>n0)bXP(100*(n1-n0))};
+
+// ---------- after each render: avatars, count-up bank, XP bar fill, level-up ----------
+let BCASH=null;
+const _bRen8=bRender;bRender=function(){_bRen8();const el=bEl();if(!el||!G)return;
+ el.querySelectorAll(".gav").forEach(a=>{const t=(a.textContent||"?").trim(),h=[...t].reduce((x,c)=>x+c.charCodeAt(0),0);a.style.setProperty("--av",["#2f6fed","#16a34a","#c2410c","#7c3aed","#db2777","#0891b2","#ca8a04"][h%7])});
+ const c=document.getElementById("fcash");if(c){const to=+c.dataset.v;if(BCASH!=null&&BCASH!==to){const fr=BCASH,t0=performance.now();c.classList.add(to>fr?"up":"down");
+  const stp=t=>{const k=Math.min(1,(t-t0)/700),v=fr+(to-fr)*(1-Math.pow(1-k,3));c.textContent=gmoney(v);if(k<1)requestAnimationFrame(stp);else{c.textContent=gmoney(to);setTimeout(()=>c.classList.remove("up","down"),400)}};requestAnimationFrame(stp)}BCASH=to}
+ el.querySelectorAll(".fbar i[data-to]").forEach(b=>setTimeout(()=>b.style.width=b.dataset.to+"%",350));
+ const F=bF();if(F.lvup&&!document.querySelector(".flvup")){const l=F.lvup;F.lvup=0;bSave();setTimeout(()=>bLvUp(l),G.phase==="report"?1400:200)}};
+function bLvUp(l){const o=document.createElement("div");o.className="flvup";
+ o.innerHTML=`<div class="fconf">${Array.from({length:36},(_,i)=>`<i style="--x:${Math.random()*100}%;--d:${(Math.random()*.6).toFixed(2)}s;--r:${Math.round(Math.random()*360)}deg;--c:${["#2f6fed","#16a34a","#f59e0b","#db2777","#7c3aed"][i%5]}"></i>`).join("")}</div>
+ <div class="flvc"><small>Level up</small><div class="flv big"><b>${l}</b><small>LV</small></div><h2>${esc(bLvName(l))}</h2><p>Your firm is growing. Keep it legal, keep it moving.</p><button type="button" class="btn" data-ok="1">Keep going</button></div>`;
+ o.addEventListener("click",e=>{if(e.target.closest("[data-ok]")||e.target===o)o.remove()});document.body.appendChild(o);try{bSfx("ach")}catch(e){}}
+
+// ---------- friendlier guide ----------
+const _bCoach8=bCoachCard;bCoachCard=function(){const h=_bCoach8();return h?h.replace('<div class="coach">','<div class="coach fco"><i class="fcoav">'+ic("user")+'</i>'):h};
+try{Object.assign(window.__boss,{bXP,bLvAt,bMisGen,bMisProg,bF})}catch(e){}
 
 // ---------- Paper 2: full CILT-style case study papers ----------
 // Each paper: a fictional company in the six standard CILT sections, then 3 questions x 20 marks.
