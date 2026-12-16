@@ -15,6 +15,7 @@ function bPlanFor(d,jobs){if(!jobs.length)return null;const js=jobs.slice().sort
  const segs=bSched({d:d.id,rushRoll:1},bStartT(d,js),0,tasks);
  return{js,segs,dr:segs.filter(s=>s.ty==="drive").reduce((a,s)=>a+s.e-s.s,0),wo:segs.filter(s=>s.ty!=="brk").reduce((a,s)=>a+s.e-s.s,0),st:segs[0].s,en:segs[segs.length-1].e,
   km:segs.reduce((a,s)=>a+(s.km||0),0),empty:tasks.filter(t=>t.k==="drive"&&!t.j).reduce((a,t)=>a+(t.km||0),0),pay:js.reduce((a,j)=>a+(j.pay||0),0)}}
+function bHrsBlock(d,jobs){try{const p=bPlanFor(d,jobs),r=bWarn(d,p).filter(w=>w[0]==="r");return r.length?r[0][1]:""}catch(e){return ""}}
 function bWarn(d,p){const W=[];if(!p)return W;const ext=d.wk.days.filter(x=>x>9.01).length;
  if(p.dr>10.01)W.push(["r",`${gdur(p.dr)} driving: over the 10 h maximum`]);else if(p.dr>9.01)W.push([ext>=2?"r":"a",ext>=2?"Over 9 h: both 10-hour days already used this week":`Over 9 h: uses a 10-hour day (${2-ext} left this week)`]);
  if(d.wk.dr+p.dr>56.01)W.push(["r",`Week would reach ${gdur(d.wk.dr+p.dr)} driving: over 56 h`]);
@@ -55,12 +56,12 @@ function bDrvSheet(did){const d=bDrv(did);let sv=(bDayJobs(d)[0]||{a:{}}).a.v||(
   <h3 class="gh">${esc(d.n)}'s day</h3>${p?`${bMiniBar(p)}<div class="pst"><span>Drive <b>${gdur(p.dr)}</b></span><span>Duty <b>${gdur(p.wo)}</b></span><span>${ghm(p.st)}–<b>${ghm(p.en)}</b></span><span>Empty <b>${Math.round(p.empty)} km</b></span></div>
    ${W.length?`<ul class="pwn">${W.map(w=>`<li class="${w[0]}">${ic("alert")}${esc(w[1])}</li>`).join("")}</ul>`:`<p class="small pos">${ic("check")} Legal, with room to spare.</p>`}
    <div class="pjl">${cur.map(j=>`<div class="pj"><div><b>${esc(j.load.split(",")[0])}</b><small>${esc(BPL[j.from][0])} → ${esc(BPL[j.to][0])} · ${gmoney(j.pay)}</small></div><button type="button" class="gmini x" data-r="${j.id}" aria-label="Remove">${ic("x")}</button></div>`).join("")}</div>`:`<p class="small muted">Nothing planned yet. Add work below.</p>`}
-  <h3 class="gh">Add work</h3>${free.length?`<div class="pjl">${free.map(f=>{const red=f.w2.filter(w=>w[0]==="r");return `<button type="button" class="pj add ${f.vf?"no":red.length?"bad":""}" data-j="${f.j.id}" ${f.vf?"disabled":""}><div><b>${esc(f.j.load.split(",")[0])}${f.j.bl?' <em class="chip g">Backload</em>':""}</b><small>${esc(BPL[f.j.from][0])} → ${esc(BPL[f.j.to][0])} · ${gkg(f.j.kg)} · ${gmoney(f.j.pay)}</small>
+  <h3 class="gh">Add work</h3>${free.length?`<div class="pjl">${free.map(f=>{const red=f.w2.filter(w=>w[0]==="r");return `<button type="button" class="pj add ${f.vf?"no":red.length?"bad":""}" data-j="${f.j.id}" ${f.vf||red.length?"disabled":""}><div><b>${esc(f.j.load.split(",")[0])}${f.j.bl?' <em class="chip g">Backload</em>':""}</b><small>${esc(BPL[f.j.from][0])} → ${esc(BPL[f.j.to][0])} · ${gkg(f.j.kg)} · ${gmoney(f.j.pay)}</small>
    <small>${f.vf?esc(f.vf):`+${gdur(f.add)} driving · finish ${ghm(f.p2.en)} · empty ${Math.round(f.p2.empty)} km`}</small>${!f.vf&&red.length?`<small class="neg">${esc(red[0][1])}</small>`:""}</div>${f.vf?"":ic("plus")}</button>`}).join("")}</div>`:`<p class="small muted">No won work left for today. Price more enquiries, or let ${esc(d.n)} have a lighter day.</p>`}
   ${bWhy(["dplan","hours"],"Planning rules")}<div class="grow2"><button type="button" class="btn" data-x="1">Done</button></div></div>`};
  draw();el.addEventListener("click",e=>{const b=e.target.closest("button");if(e.target===el||(b&&b.dataset.x)){el.remove();bSave();bRender();return}if(!b)return;
   if(b.dataset.v){if(d.loc){bToast(`${d.n} is away with their lorry.`);return}sv=+b.dataset.v;bDayJobs(d).forEach(j=>j.a.v=sv);draw()}
-  if(b.dataset.j&&sv){const j=G.jobs.find(x=>x.id===+b.dataset.j);j.a={d:d.id,v:sv};j.state="booked";G.coach&&(G.coach.asg=1);draw()}
+  if(b.dataset.j&&sv){const j=G.jobs.find(x=>x.id===+b.dataset.j);{const why=bHrsBlock(d,bDayJobs(d).concat([j]));if(why){bToast(`Can't plan that: ${why}. Work must be planned so drivers can keep to the rules.`);return}}j.a={d:d.id,v:sv};j.state="booked";G.coach&&(G.coach.asg=1);draw()}
   if(b.dataset.r){const j=G.jobs.find(x=>x.id===+b.dataset.r);if(j.leg===2){bToast("Already loaded and parked up: it has to be delivered.");return}j.a=null;j.state="open";draw()}});
  document.body.appendChild(el);setTimeout(()=>el.classList.add("on"),320)}
 function bEnqList(){const E=G.jobs.filter(j=>j.state==="enq"&&j.date===G.day).map(j=>({j,m:(j.offer||j.mkt)-bCostOf(j).tot})).sort((a,b)=>b.m-a.m).map(x=>x.j);

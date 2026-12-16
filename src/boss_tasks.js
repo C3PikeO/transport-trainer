@@ -1,6 +1,11 @@
 // ---------- Transport Boss v2: office and workshop task screens ----------
 const BTY={drive:["Driving","var(--blue)"],work:["Other work","#d98a00"],avail:["Availability","var(--purple)"],brk:["Break","var(--green)"]};
-function bBar(segs,now){return `<div class="tbar">${segs.map(g=>`<i style="left:${g[0]/24*100}%;width:${Math.max(.2,(g[1]-g[0])/24*100)}%;background:${BTY[g[2]][1]}${g[2]==="drive"?"":";height:55%;top:22.5%"}"></i>`).join("")}${now!=null?`<b class="tnow" style="left:${now/24*100}%"></b>`:""}</div>`}
+function bBarTips(segs){let run=0,p15=0;return segs.map((g,i)=>{const len=g[1]-g[0];let ex="";if(i>0){const gp=g[0]-segs[i-1][1];if(gp>=.749||(p15&&gp>=.499)){run=0;p15=0}else if(gp>=.249)p15=1}
+  if(g[2]==="drive"){run+=len;ex=` · ${gdur(run)} since the last full break`}
+  else if(g[2]==="brk"||g[2]==="rest"){if(len>=.749||(p15&&len>=.499)){run=0;p15=0;ex=" · resets the 4 h 30 count"}else if(len>=.249){p15=1;ex=" · first part of a split break"}else ex=" · under 15 min: doesn't count"}
+  return `${BTY[g[2]]?BTY[g[2]][0]:g[2]} ${ghm(g[0])}–${ghm(g[1])} · ${gdur(len)}${ex}`})}
+function bBar(segs,now){const tp=bBarTips(segs),gaps=[];for(let i=1;i<segs.length;i++)if(segs[i][0]-segs[i-1][1]>=.25)gaps.push([segs[i-1][1],segs[i][0]]);
+ return `<div class="tbar" role="group" aria-label="Activity bar: tap a block for its times">${gaps.map(g=>`<i class="trs" data-tip="Rest ${ghm(g[0])}–${ghm(g[1])} · ${gdur(g[1]-g[0])}" style="left:${g[0]/24*100}%;width:${(g[1]-g[0])/24*100}%"></i>`).join("")}${segs.map((g,i)=>`<i data-tip="${esc(tp[i])}" title="${esc(tp[i])}" style="left:${g[0]/24*100}%;width:${Math.max(.2,(g[1]-g[0])/24*100)}%;background:${BTY[g[2]][1]}${g[2]==="drive"?"":";height:55%;top:22.5%"}"></i>`).join("")}${now!=null?`<b class="tnow" style="left:${now/24*100}%"></b>`:""}</div>`}
 const BAX=`<div class="tax"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>`;
 function bLastWeekRecs(){const wk=bWeek()-1;return G.drv.map(d=>({id:d.id,n:d.n,days:d.hist.filter(h=>bWk(h.day)===wk)})).filter(r=>r.days.length)}
 function bTSanal(t){const R=bLastWeekRecs();

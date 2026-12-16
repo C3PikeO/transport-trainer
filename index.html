@@ -2083,7 +2083,7 @@ li.good .cxw svg{color:var(--green)}li.miss .cxw svg{color:var(--red)}
 .cxin input:focus{outline:2px solid var(--mc);outline-offset:1px}.cxu{font-weight:700;color:var(--mute)}
 .cxin .btn{min-height:46px;padding:10px 18px}
 .fhud .fdate{margin-top:5px;font-size:12.5px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fhud .fdate span{font-weight:500;color:var(--mute)}
-@media(max-width:360px){.fhud .fdate span{display:none}}
+@media(max-width:430px){.fhud .fdate span{display:none}}
 .jspec{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin:2px 0 10px;padding:10px 12px;background:var(--soft);border-radius:12px}
 .jspec div{min-width:0}.jspec dt{font-size:12px;font-weight:600;color:var(--mute)}.jspec dd{margin:1px 0 0;font-size:13.5px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
 .jspec .jwarn{color:var(--amber,#b45309)}.jspec .jtrip{grid-column:1/-1}
@@ -2094,6 +2094,51 @@ li.good .cxw svg{color:var(--green)}li.miss .cxw svg{color:var(--red)}
 .qwr b.qok{color:var(--green)}.qwr b.qmid{color:var(--amber,#b45309)}.qwr b.qbad{color:var(--red)}
 .qwbar i.qok{background:var(--green)}.qwbar i.qmid{background:var(--amber,#d97706)}.qwbar i.qbad{background:var(--red)}
 @media(max-width:360px){.qwr{flex-direction:column;gap:1px}.qwr b{text-align:left}}
+.baway{display:grid;gap:10px}.bawr{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}.bawr:first-of-type{border-top:0}
+.bawt{display:grid;gap:3px;min-width:0}.bawt b{font-size:15px}.bawt span{font-size:13.5px;color:var(--mute);line-height:1.4}.bawt .bawn{color:var(--ink);font-weight:600}
+.gbk .gbkd{margin:4px 0 0;font-weight:600}.gbk .gbkx{margin:6px 0 0;padding:10px 12px;background:var(--soft);border-radius:10px;font-size:14px}
+.gcal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.gcd{position:relative;display:grid;justify-items:center;gap:1px;padding:8px 2px 7px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);font-family:inherit;color:var(--ink);cursor:pointer;min-height:64px}
+.gcd small{font-size:11.5px;color:var(--mute);font-weight:600}.gcd b{font-size:13px;white-space:nowrap}.gcd span{font-size:11.5px;font-weight:700;color:var(--green)}
+.gcd:disabled{background:var(--soft);cursor:default}.gcd:disabled span{color:var(--mute)}.gcd.on{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue) inset}
+.gcd.late span{color:var(--amber,#b45309)}.gcd i{position:absolute;top:-7px;right:-3px;font-style:normal;font-size:10.5px;font-weight:800;padding:1px 5px;border-radius:6px;background:var(--amber,#d97706);color:#fff}.gcd i.dd{background:var(--blue)}
+.gbkdr{flex-wrap:wrap}
+.gbkc{display:grid;gap:8px}.gbkr{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line)}.gbkr:first-of-type{border-top:0}
+.gbkday{display:grid;justify-items:center;min-width:48px;padding:5px 4px;border-radius:10px;background:var(--soft)}.gbkday small{font-size:11.5px;color:var(--mute);font-weight:700}.gbkday b{font-size:13px;white-space:nowrap}
+.gbkr.now .gbkday{background:var(--blue);color:#fff}.gbkr.now .gbkday small{color:#fff}
+.gbkt{display:grid;flex:1;min-width:0}.gbkt b{font-size:14.5px}.gbkt small{font-size:13px;color:var(--mute)}
+.gbkc2{width:40px;height:40px;padding:0;display:grid;place-items:center}.gbkc2 svg{width:16px;height:16px}
+.wtt{width:100%;border-collapse:collapse;font-size:14px}.wtt th{text-align:left;font-size:12.5px;color:var(--mute);font-weight:600;padding:4px 6px}.wtt td{padding:7px 6px;border-top:1px solid var(--line);white-space:nowrap}.wtt td:first-child{white-space:normal}
+.inl{display:grid;gap:0}.inr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}.inr:first-child{border-top:0}
+.inr>span:first-child{display:grid;min-width:0}.inr small{font-size:12.5px;color:var(--mute)}.inb{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.inok{font-style:normal;font-size:12.5px;font-weight:700;color:var(--green);text-align:right}
+.lic3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:6px}.lic3 span{display:grid;justify-items:center;padding:10px 4px;background:var(--soft);border-radius:12px}.lic3 b{font-size:20px}.lic3 small{font-size:12px;color:var(--mute)}
+.gtask>.gbtns{display:flex;flex:none;gap:6px;flex-wrap:wrap;justify-content:flex-end}.gbtns .btn{white-space:nowrap}
+.inq{display:grid;gap:3px;width:100%;text-align:left;font-family:inherit;color:var(--ink);cursor:pointer;margin:0 0 8px}.inq span{font-weight:700}.inq small{color:var(--mute);font-size:13px}.inq:hover{border-color:var(--blue)}
+.tbtl{flex-direction:column}.tbtl button{width:100%;text-align:left}
+.wcal .gsb{display:grid;gap:12px}
+.wch{display:flex;align-items:center;gap:8px}.wch b{flex:1;text-align:center;font-size:18px}.wch .wnx svg{transform:rotate(180deg)}
+.wcf{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.wcf::-webkit-scrollbar{display:none}
+.wcf button{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 12px;font-family:inherit;font-size:13.5px;font-weight:700;color:var(--ink);cursor:pointer;min-height:36px}
+.wcf button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}.wcf i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.wgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.wdh{text-align:center;font-size:12px;font-weight:700;color:var(--mute);padding-bottom:2px}
+.wd{position:relative;display:grid;justify-items:center;align-content:start;gap:3px;min-height:52px;padding:6px 2px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-family:inherit;color:var(--ink);cursor:pointer}
+.wd b{font-size:14px}.wd.past{background:var(--soft);color:var(--mute)}.wd.now b{color:#fff;background:var(--blue);border-radius:999px;min-width:24px;padding:0 4px}
+.wd.on{border-color:var(--blue);box-shadow:0 0 0 1.5px var(--blue) inset}
+.wdots{display:flex;gap:2px}.wdots i{width:6px;height:6px;border-radius:50%}.wd small{position:absolute;top:3px;right:4px;font-size:10.5px;color:var(--mute);font-weight:700}
+.wday{display:grid;gap:8px}.wit{display:flex;align-items:flex-start;gap:10px;padding:9px 12px;background:var(--soft);border-radius:12px}
+.wit>i{flex:none;width:10px;height:10px;border-radius:50%;margin-top:5px}.wit>span{display:grid;flex:1;min-width:0}.wit b{font-size:14.5px}.wit small{font-size:12.5px;color:var(--mute)}
+.wl{width:100%;border:0;text-align:left;font-family:inherit;color:var(--ink);cursor:pointer}
+.wdel{width:36px;height:36px;padding:0;display:grid;place-items:center}.wdel svg{width:15px;height:15px}
+.wnext{display:grid;gap:6px}
+.wadd{display:grid;gap:8px}.wadd input{font-family:inherit;font-size:16px;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+.wqk{display:flex;gap:6px;flex-wrap:wrap}
+@media(max-width:430px){.gtopb{gap:6px}.gtopb .ghelp{margin-right:0}.gtopb .gname{font-size:16px;gap:7px;min-width:0;white-space:nowrap}}
+@media(max-width:350px){.gtopb .gname{font-size:0}.gtopb .gname i{font-size:16px}}
+.tbar{height:20px;overflow:visible}.tbar i{cursor:pointer}.tbar i.trs{background:transparent;height:100%;top:0}
+.tbar i.tsel{outline:2px solid var(--ink);outline-offset:1px;z-index:2}
+.tbtip{position:fixed;z-index:120;max-width:min(320px,calc(100vw - 16px));padding:8px 11px;border-radius:10px;background:var(--ink);color:#fff;font-size:13px;font-weight:600;line-height:1.35;box-shadow:0 6px 20px rgb(0 0 0 / .18);pointer-events:none}
 </style>
 </head>
 <body>
@@ -8104,7 +8149,12 @@ function bMsg(from,txt,data,kind){G.phone.unshift({id:G.nid++,day:G.day,t:G.phas
 
 // ---------- Transport Boss v2: office and workshop task screens ----------
 const BTY={drive:["Driving","var(--blue)"],work:["Other work","#d98a00"],avail:["Availability","var(--purple)"],brk:["Break","var(--green)"]};
-function bBar(segs,now){return `<div class="tbar">${segs.map(g=>`<i style="left:${g[0]/24*100}%;width:${Math.max(.2,(g[1]-g[0])/24*100)}%;background:${BTY[g[2]][1]}${g[2]==="drive"?"":";height:55%;top:22.5%"}"></i>`).join("")}${now!=null?`<b class="tnow" style="left:${now/24*100}%"></b>`:""}</div>`}
+function bBarTips(segs){let run=0,p15=0;return segs.map((g,i)=>{const len=g[1]-g[0];let ex="";if(i>0){const gp=g[0]-segs[i-1][1];if(gp>=.749||(p15&&gp>=.499)){run=0;p15=0}else if(gp>=.249)p15=1}
+  if(g[2]==="drive"){run+=len;ex=` · ${gdur(run)} since the last full break`}
+  else if(g[2]==="brk"||g[2]==="rest"){if(len>=.749||(p15&&len>=.499)){run=0;p15=0;ex=" · resets the 4 h 30 count"}else if(len>=.249){p15=1;ex=" · first part of a split break"}else ex=" · under 15 min: doesn't count"}
+  return `${BTY[g[2]]?BTY[g[2]][0]:g[2]} ${ghm(g[0])}–${ghm(g[1])} · ${gdur(len)}${ex}`})}
+function bBar(segs,now){const tp=bBarTips(segs),gaps=[];for(let i=1;i<segs.length;i++)if(segs[i][0]-segs[i-1][1]>=.25)gaps.push([segs[i-1][1],segs[i][0]]);
+ return `<div class="tbar" role="group" aria-label="Activity bar: tap a block for its times">${gaps.map(g=>`<i class="trs" data-tip="Rest ${ghm(g[0])}–${ghm(g[1])} · ${gdur(g[1]-g[0])}" style="left:${g[0]/24*100}%;width:${(g[1]-g[0])/24*100}%"></i>`).join("")}${segs.map((g,i)=>`<i data-tip="${esc(tp[i])}" title="${esc(tp[i])}" style="left:${g[0]/24*100}%;width:${Math.max(.2,(g[1]-g[0])/24*100)}%;background:${BTY[g[2]][1]}${g[2]==="drive"?"":";height:55%;top:22.5%"}"></i>`).join("")}${now!=null?`<b class="tnow" style="left:${now/24*100}%"></b>`:""}</div>`}
 const BAX=`<div class="tax"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>`;
 function bLastWeekRecs(){const wk=bWeek()-1;return G.drv.map(d=>({id:d.id,n:d.n,days:d.hist.filter(h=>bWk(h.day)===wk)})).filter(r=>r.days.length)}
 function bTSanal(t){const R=bLastWeekRecs();
@@ -8623,6 +8673,7 @@ function bPlanFor(d,jobs){if(!jobs.length)return null;const js=jobs.slice().sort
  const segs=bSched({d:d.id,rushRoll:1},bStartT(d,js),0,tasks);
  return{js,segs,dr:segs.filter(s=>s.ty==="drive").reduce((a,s)=>a+s.e-s.s,0),wo:segs.filter(s=>s.ty!=="brk").reduce((a,s)=>a+s.e-s.s,0),st:segs[0].s,en:segs[segs.length-1].e,
   km:segs.reduce((a,s)=>a+(s.km||0),0),empty:tasks.filter(t=>t.k==="drive"&&!t.j).reduce((a,t)=>a+(t.km||0),0),pay:js.reduce((a,j)=>a+(j.pay||0),0)}}
+function bHrsBlock(d,jobs){try{const p=bPlanFor(d,jobs),r=bWarn(d,p).filter(w=>w[0]==="r");return r.length?r[0][1]:""}catch(e){return ""}}
 function bWarn(d,p){const W=[];if(!p)return W;const ext=d.wk.days.filter(x=>x>9.01).length;
  if(p.dr>10.01)W.push(["r",`${gdur(p.dr)} driving: over the 10 h maximum`]);else if(p.dr>9.01)W.push([ext>=2?"r":"a",ext>=2?"Over 9 h: both 10-hour days already used this week":`Over 9 h: uses a 10-hour day (${2-ext} left this week)`]);
  if(d.wk.dr+p.dr>56.01)W.push(["r",`Week would reach ${gdur(d.wk.dr+p.dr)} driving: over 56 h`]);
@@ -8663,12 +8714,12 @@ function bDrvSheet(did){const d=bDrv(did);let sv=(bDayJobs(d)[0]||{a:{}}).a.v||(
   <h3 class="gh">${esc(d.n)}'s day</h3>${p?`${bMiniBar(p)}<div class="pst"><span>Drive <b>${gdur(p.dr)}</b></span><span>Duty <b>${gdur(p.wo)}</b></span><span>${ghm(p.st)}–<b>${ghm(p.en)}</b></span><span>Empty <b>${Math.round(p.empty)} km</b></span></div>
    ${W.length?`<ul class="pwn">${W.map(w=>`<li class="${w[0]}">${ic("alert")}${esc(w[1])}</li>`).join("")}</ul>`:`<p class="small pos">${ic("check")} Legal, with room to spare.</p>`}
    <div class="pjl">${cur.map(j=>`<div class="pj"><div><b>${esc(j.load.split(",")[0])}</b><small>${esc(BPL[j.from][0])} → ${esc(BPL[j.to][0])} · ${gmoney(j.pay)}</small></div><button type="button" class="gmini x" data-r="${j.id}" aria-label="Remove">${ic("x")}</button></div>`).join("")}</div>`:`<p class="small muted">Nothing planned yet. Add work below.</p>`}
-  <h3 class="gh">Add work</h3>${free.length?`<div class="pjl">${free.map(f=>{const red=f.w2.filter(w=>w[0]==="r");return `<button type="button" class="pj add ${f.vf?"no":red.length?"bad":""}" data-j="${f.j.id}" ${f.vf?"disabled":""}><div><b>${esc(f.j.load.split(",")[0])}${f.j.bl?' <em class="chip g">Backload</em>':""}</b><small>${esc(BPL[f.j.from][0])} → ${esc(BPL[f.j.to][0])} · ${gkg(f.j.kg)} · ${gmoney(f.j.pay)}</small>
+  <h3 class="gh">Add work</h3>${free.length?`<div class="pjl">${free.map(f=>{const red=f.w2.filter(w=>w[0]==="r");return `<button type="button" class="pj add ${f.vf?"no":red.length?"bad":""}" data-j="${f.j.id}" ${f.vf||red.length?"disabled":""}><div><b>${esc(f.j.load.split(",")[0])}${f.j.bl?' <em class="chip g">Backload</em>':""}</b><small>${esc(BPL[f.j.from][0])} → ${esc(BPL[f.j.to][0])} · ${gkg(f.j.kg)} · ${gmoney(f.j.pay)}</small>
    <small>${f.vf?esc(f.vf):`+${gdur(f.add)} driving · finish ${ghm(f.p2.en)} · empty ${Math.round(f.p2.empty)} km`}</small>${!f.vf&&red.length?`<small class="neg">${esc(red[0][1])}</small>`:""}</div>${f.vf?"":ic("plus")}</button>`}).join("")}</div>`:`<p class="small muted">No won work left for today. Price more enquiries, or let ${esc(d.n)} have a lighter day.</p>`}
   ${bWhy(["dplan","hours"],"Planning rules")}<div class="grow2"><button type="button" class="btn" data-x="1">Done</button></div></div>`};
  draw();el.addEventListener("click",e=>{const b=e.target.closest("button");if(e.target===el||(b&&b.dataset.x)){el.remove();bSave();bRender();return}if(!b)return;
   if(b.dataset.v){if(d.loc){bToast(`${d.n} is away with their lorry.`);return}sv=+b.dataset.v;bDayJobs(d).forEach(j=>j.a.v=sv);draw()}
-  if(b.dataset.j&&sv){const j=G.jobs.find(x=>x.id===+b.dataset.j);j.a={d:d.id,v:sv};j.state="booked";G.coach&&(G.coach.asg=1);draw()}
+  if(b.dataset.j&&sv){const j=G.jobs.find(x=>x.id===+b.dataset.j);{const why=bHrsBlock(d,bDayJobs(d).concat([j]));if(why){bToast(`Can't plan that: ${why}. Work must be planned so drivers can keep to the rules.`);return}}j.a={d:d.id,v:sv};j.state="booked";G.coach&&(G.coach.asg=1);draw()}
   if(b.dataset.r){const j=G.jobs.find(x=>x.id===+b.dataset.r);if(j.leg===2){bToast("Already loaded and parked up: it has to be delivered.");return}j.a=null;j.state="open";draw()}});
  document.body.appendChild(el);setTimeout(()=>el.classList.add("on"),320)}
 function bEnqList(){const E=G.jobs.filter(j=>j.state==="enq"&&j.date===G.day).map(j=>({j,m:(j.offer||j.mkt)-bCostOf(j).tot})).sort((a,b)=>b.m-a.m).map(x=>x.j);
@@ -8933,7 +8984,7 @@ function bJobCard(j){const d=j.a&&bDrv(j.a.d),v=j.a&&bVeh(j.a.v),fut=j.date>G.da
  fut?(j.state==="booked"?`<span class="gwho">${ic("cal")}Booked for ${bfds(j.date)}</span>`:`<button type="button" class="btn line sm" data-a="book" data-v="${j.id}">${ic("cal")}Accept for ${bfds(j.date)}</button>`):
  j.a?`<span class="gwho">${ic("user")}${esc(d?d.n:"?")} · ${esc(v?v.reg:"?")}</span><button type="button" class="gmini" data-a="assign" data-v="${j.id}">Change</button><button type="button" class="gmini x" data-a="unassign" data-v="${j.id}">${ic("x")}</button>`:`<button type="button" class="btn line sm" data-a="assign" data-v="${j.id}" ${G.lic.sus>=G.day?"disabled":""}>${ic("plus")}Assign</button><button type="button" class="gmini" data-a="sub" data-v="${j.id}">Subcontract</button>`}</div></div>`}
 function bPlanScr(){const today=G.jobs.filter(j=>j.date===G.day&&j.state!=="lost"),lost=G.jobs.filter(j=>j.state==="lost"),fut=G.jobs.filter(j=>j.date>G.day&&j.state!=="lost"),un=G.phone.filter(m=>m.day===G.day&&bNeedsAns(m)&&m.ans==null).length,enq=G.jobs.filter(j=>j.state==="enq").length;
- const drv=G.drv.map(d=>{const p=bDayPlan(d),st=d.sick?"Sick":d.off?"On a course":p?"Working":"Free";return `<div class="bdrv">${bAvH(d.n)}<div><b>${esc(d.n)}</b><small class="${d.sick||d.off?"neg":""}">${st}${p?` · ${ghm(p.st)}–${ghm(p.en)} · driving ${gdur(p.dr)} · duty ${gdur(p.wo)}`:""}</small><small>This week ${gdur(d.wk.dr)} driving · last week ${gdur(d.lw.dr)}</small></div></div>`}).join("");
+ const drv=G.drv.map(d=>{const p=bDayPlan(d),st=d.sick?"Sick":d.off?(d.gar?"Garage run":d.onhol?"On holiday":"On a course"):p?"Working":"Free";return `<div class="bdrv">${bAvH(d.n)}<div><b>${esc(d.n)}</b><small class="${d.sick||d.off?"neg":""}">${st}${p?` · ${ghm(p.st)}–${ghm(p.en)} · driving ${gdur(p.dr)} · duty ${gdur(p.wo)}`:""}</small><small>This week ${gdur(d.wk.dr)} driving · last week ${gdur(d.lw.dr)}</small></div></div>`}).join("");
  const W0=today.filter(j=>(j.state==="open"||j.state==="booked")&&!j.a&&!j.sub).length,fd=G.drv.find(d=>!bDrvStatus(d)&&!bDayJobs(d).length),done=k=>`<span class="bci ok">${ic("check")}</span>`,todo=n=>`<span class="bci">${n}</span>`;
  return `${bCompToday()}<div class="gform bchk"><div class="gfh"><b>Before you start the day</b><small>Work down the list, then tap Start the day</small></div>
   <div class="bcr ${un?"":"dn"}">${un?todo(1):done()}<div><b>${un?`Answer ${un} message${un>1?"s":""}`:"Messages answered"}</b><small>${un?"Defects, time off and more: each answer is a rule":"Nothing waiting on the phone"}</small></div>${un?`<button type="button" class="gmini" data-a="tab" data-v="phone">Phone</button>`:""}</div>
@@ -9106,13 +9157,13 @@ function bConfirm(t,txt,ok,fn){document.querySelectorAll(".gtoast").forEach(x=>x
  el.addEventListener("click",e=>{const b=e.target.closest("button");if(e.target===el||(b&&b.dataset.x)){el.remove();return}if(b&&b.dataset.ok){el.remove();fn()}});document.body.appendChild(el);setTimeout(()=>el.classList.add("on"),320)}
 function bSheet(j){const job=G.jobs.find(x=>x.id===j),cur=job.a||{};let sd=cur.d,sv=cur.v;
  const el=document.createElement("div");el.className="gsheet";const draw=()=>{el.innerHTML=`<div class="gsb"><div class="gsh"><b>${esc(job.load)}</b><small>${gkg(job.kg)} · ${esc(BPL[job.from][0])} → ${esc(BPL[job.to][0])} · ${Math.round(job.km)} km · ready ${ghm(job.ready)}, due ${ghm(job.due)}</small></div>
-  <h3 class="gh">Driver</h3><div class="gch">${G.drv.map(d=>{const p=bDayPlan(d),dis=d.sick||d.off;return `<button type="button" data-d="${d.id}" class="${sd===d.id?"on":""}" ${dis?"disabled":""}><b>${esc(d.n)}</b><small>${dis?(d.sick?"Sick":"On a course"):d.seen==="Not checked"?"Licence not checked":d.seen}${d.adr?" · ADR":""}</small><small>${p?`Today: driving ${gdur(p.dr)}${(()=>{const x=G.jobs.find(y=>y.date===job.date&&y.a&&y.a.d===d.id&&y.id!==job.id);const vv=x&&bVeh(x.a.v);return vv?" · "+esc(vv.reg):""})()}`:"Free today"} · week ${gdur(d.wk.dr)}</small></button>`}).join("")}</div>
+  <h3 class="gh">Driver</h3><div class="gch">${G.drv.map(d=>{const p=bDayPlan(d),dis=d.sick||d.off;return `<button type="button" data-d="${d.id}" class="${sd===d.id?"on":""}" ${dis?"disabled":""}><b>${esc(d.n)}</b><small>${dis?(d.sick?"Sick":d.gar?"Garage run":d.onhol?"On holiday":"On a course"):d.seen==="Not checked"?"Licence not checked":d.seen}${d.adr?" · ADR":""}</small><small>${p?`Today: driving ${gdur(p.dr)}${(()=>{const x=G.jobs.find(y=>y.date===job.date&&y.a&&y.a.d===d.id&&y.id!==job.id);const vv=x&&bVeh(x.a.v);return vv?" · "+esc(vv.reg):""})()}`:"Free today"} · week ${gdur(d.wk.dr)}</small></button>`}).join("")}</div>
   <h3 class="gh">Lorry</h3><div class="gch">${G.veh.map(v=>{const us=G.jobs.filter(x=>x.id!==job.id&&x.date===job.date&&x.a&&x.a.v===v.id&&!x.sub),who=[...new Set(us.map(x=>x.a.d))].map(i=>bDrv(i)).filter(Boolean),other=who.some(d=>d.id!==sd),sdD=sd!=null&&bDrv(sd),why=typeof bVehFits==="function"?bVehFits(v,[job],sdD||null):"";
    const st=who.length?`${other?"Tasked":"Already"}: with ${who.map(d=>d.n).join(", ")} · ${us.length} job${us.length>1?"s":""}`:"Free today";
    return `<button type="button" data-v="${v.id}" class="${sv===v.id?"on":""}" ${v.vor||other?"disabled":""}><b>${esc(BV[v.t].n)}</b><small>${gkg(BV[v.t].pay)} payload · ${esc(v.reg)}</small><small class="${v.vor||other?"neg":who.length?"pos":""}">${v.pn?"Prohibited":G.lic.cur&&G.lic.cur.v===v.id?"Curtailed":v.vor?"Off the road":esc(st)}</small>${why&&!v.vor&&!other?`<small class="neg">${esc(why)}</small>`:""}</button>`}).join("")}</div>
   <div class="grow2"><button type="button" class="btn ghost" data-x="1">Cancel</button><button type="button" class="btn" data-ok="1" ${sd&&sv?"":"disabled"}>Assign</button></div></div>`};
  draw();el.addEventListener("click",e=>{const b=e.target.closest("button");if(e.target===el||(b&&b.dataset.x)){el.remove();return}if(!b)return;
-  if(b.dataset.d){sd=+b.dataset.d;const x=G.jobs.find(y=>y.date===job.date&&y.a&&y.a.d===sd&&y.id!==job.id&&!y.sub);if(x)sv=x.a.v;else if(sv!=null&&G.jobs.some(y=>y.id!==job.id&&y.date===job.date&&y.a&&y.a.v===sv&&y.a.d!==sd&&!y.sub))sv=null;draw()}if(b.dataset.v){sv=+b.dataset.v;draw()}if(b.dataset.ok){job.a={d:sd,v:sv};job.state="booked";el.remove();bSave();bRender()}});document.body.appendChild(el);setTimeout(()=>el.classList.add("on"),320)}
+  if(b.dataset.d){sd=+b.dataset.d;const x=G.jobs.find(y=>y.date===job.date&&y.a&&y.a.d===sd&&y.id!==job.id&&!y.sub);if(x)sv=x.a.v;else if(sv!=null&&G.jobs.some(y=>y.id!==job.id&&y.date===job.date&&y.a&&y.a.v===sv&&y.a.d!==sd&&!y.sub))sv=null;draw()}if(b.dataset.v){sv=+b.dataset.v;draw()}if(b.dataset.ok){if(job.date===G.day&&typeof bHrsBlock==="function"){const dd=bDrv(sd),why=dd?bHrsBlock(dd,G.jobs.filter(y=>y.date===job.date&&y.a&&y.a.d===sd&&y.id!==job.id&&!y.sub).concat([job])):"";if(why){bToast(`Can't plan that: ${why}. Work must be planned so drivers can keep to the rules.`);return}}job.a={d:sd,v:sv};job.state="booked";el.remove();bSave();bRender()}});document.body.appendChild(el);setTimeout(()=>el.classList.add("on"),320)}
 function bAct(a,v,el){
  if(a==="help"){bHelp();return}
  if(bActTask(a,v)||bActComp(a,v)||bActTrade(a,v)||bActPlus(a,v))return;
@@ -10924,6 +10975,289 @@ const _bMomCpc=bMomHTML;bMomHTML=function(m){if(m.k!=="cpc")return _bMomCpc(m);
 try{Object.assign(window.__boss,{bCpcAdd,bCpcDone})}catch(e){}
 // the "Firm pays" course day message now says the hours wait for your training
 const _bQMCpc=bQualMorning;bQualMorning=function(){_bQMCpc();try{(G.phone||[]).forEach(m=>{if(m.day===G.day&&typeof m.txt==="string"&&/^On my Driver CPC course today\./.test(m.txt))m.txt="On my Driver CPC course today. The hours go on my record once you've done 10 minutes of training on it in the app."})}catch(e){}};
+
+// ---------- v20: drivers away overnight (Mitchell: "how to track the overnight driver") ----------
+// bEndDay records where each night-out driver parked, when, and how they're sleeping; a Yard card shows it.
+const _bEndAway=bEndDay;bEndDay=function(){const trips=(G.trips||[]).slice(),day=G.day;const r=_bEndAway.apply(this,arguments);
+ try{trips.forEach(tr=>{if(!tr.away)return;const d=bDrv(tr.d),v=bVeh(tr.v);if(!d||!v||!d.loc)return;
+  const drv=tr.segs.filter(s=>s.ty==="drive").reduce((a,s)=>a+(s.e-s.s),0),j=G.jobs.find(x=>x.leg===2&&x.a&&x.a.d===d.id);
+  d.aw={day,at:d.loc,end:bTripEnd(tr),drv,v:v.id,cab:!!BV[v.t].sleep,j:j?j.id:null}})}catch(e){console.error(e)}
+ return r};
+function bAwayList(){return (G.drv||[]).filter(d=>d.loc&&d.aw&&d.aw.at===d.loc)}
+function bAwayCard(){const L=bAwayList();if(!L.length)return"";const pl=k=>esc(BPL[k][0].split(",")[0]);
+ return `<div class="gform baway"><h3 class="gfh">Away overnight <small>${L.length} driver${L.length>1?"s":""}</small></h3>${L.map(d=>{const a=d.aw,v=bVeh(a.v),j=a.j!=null?G.jobs.find(x=>x.id===a.j):null,end=a.end%24,r11=(a.end+11)%24,r9=(a.end+9)%24;
+  const home=G.oc?bRtH(a.at,G.oc.k):0;
+  return `<div class="bawr">${bAvH(d.n)}<div class="bawt"><b>${esc(d.n)} · ${pl(a.at)}</b>
+  <span>Parked up at ${ghm(end)} with ${v?esc(v.reg):"the lorry"} · ${a.cab?"sleeping in the sleeper cab (allowance and secure parking)":"in a hotel: a day cab has no bunk"}</span>
+  <span>Drove ${gdur(a.drv)} today · rest until ${ghm(r11)} (regular 11 h)${(d.rdr||0)<3?`, or ${ghm(r9)} on a reduced 9 h rest`:""}</span>
+  ${j?`<span class="bawn">Tomorrow: deliver ${esc(j.load.split(",")[0].toLowerCase())} for ${esc(j.c)} by ${ghm(j.due)}, then about ${gdur(home)} back to the yard</span>`:`<span class="bawn">No load booked for tomorrow: find a backload or the lorry comes home empty</span>`}</div></div>`}).join("")}</div>`}
+const _bRenAway=bRender;bRender=function(){_bRenAway();if(typeof document==="undefined"||!G||G.tab!=="today")return;
+ try{const el=bEl&&bEl();if(!el||el.querySelector(".baway"))return;const dep=el.querySelector(".bdepot");const h=bAwayCard();if(dep&&h)dep.insertAdjacentHTML("afterend",h)}catch(e){console.error(e)}};
+
+// ---------- v20: garage booking calendar (Mitchell's idea) ----------
+// Workshop jobs are booked into a garage diary with limited slots that other customers fill as the date gets closer,
+// so booking early matters. A driver is assigned to take the lorry in: on the day both are blocked from work.
+// Bookings: G.gbk [{id,v,k,day,d,done,open}]. Kinds: pmi, mot, svc, cal, loler.
+const BGAR={
+ pmi:{n:"Westway Commercials",cap:2,lead:18,t:"Safety inspection",c:"£180 plus repairs"},
+ svc:{n:"Westway Commercials",cap:2,lead:18,t:"Service",c:"£380"},
+ mot:{n:"Westway ATF test lane",cap:1,lead:28,t:"Annual test",c:"£450 DVSA fee"},
+ cal:{n:"Severn Tachograph Centre",cap:2,lead:12,t:"Tachograph calibration",c:"£120"},
+ loler:{n:"LiftSafe examiners",cap:2,lead:12,t:"Tail lift examination (LOLER)",c:"£95"}};
+const bGH=(a,b,c)=>{let h=2166136261;for(const ch of a+"|"+b+"|"+c){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return (h>>>0)};
+function bGbk(){G.gbk=G.gbk||[];return G.gbk}
+function bGFree(k,day){const g=BGAR[k],away=day-G.day;let n=0;for(let s=0;s<g.cap;s++){const off=bGH(g.n,day,s)%g.lead;if(away>off)n++}
+ n-=bGbk().filter(b=>!b.x&&b.day===day&&BGAR[b.k].n===g.n).length;return Math.max(0,n)}
+function bGDue(v,k){if(k==="pmi")return v.insp+bInt(v)*7;if(k==="mot")return v.test;if(k==="cal")return v.cal;if(k==="loler")return v.tl?v.tl.ex+182:null;return null}
+function bGFor(day){return bGbk().filter(b=>!b.x&&b.day===day)}
+function bGDays(){const out=[];let d=G.day;if(G.phase!=="plan"||bDow(d)>4)d=bWorkAdd(d,1);while(out.length<20){if(bDow(d)<5)out.push(d);d++}return out}
+function bGDrvOk(d,day){if((d.hol||[]).includes(day)||(d.crsL||[]).some(x=>x.d===day))return "Away";if(bGFor(day).some(b=>b.d===d.id))return "Already on a garage run";if(day===G.day&&(d.sick||d.off||d.loc))return d.sick?"Sick":d.loc?"Away overnight":"Off today";return ""}
+function bGSheet(vid,k){const v=bVeh(vid),g=BGAR[k];if(!v||!g)return;const due=bGDue(v,k),days=bGDays();let sel=null,sd=null;
+ const ex=bGbk().find(b=>!b.x&&!b.done&&b.v===vid&&b.k===k);
+ const el=document.createElement("div");el.className="gsheet";
+ const draw=()=>{const left=due!=null?due-G.day:null;
+  el.innerHTML=`<div class="gsb gbk"><div class="gsh"><b>Book ${esc(v.reg)} in</b><small>${esc(g.t)} · ${esc(g.n)} · ${esc(g.c)}</small></div>
+  ${ex?`<p class="gbkx">Already booked for <b>${bfds(ex.day)}</b>, taken in by ${esc((bDrv(ex.d)||{}).n||"a driver")}. Pick a new day to move it.</p>`:""}
+  ${due!=null?`<p class="gbkd ${left<0?"neg":left<=7?"warnc":""}">${left<0?`Overdue since ${bfds(due)}: book the first free day and keep the lorry off the road until then`:`Due by <b>${bfds(due)}</b> (${left} day${left===1?"":"s"})`}</p>`:`<p class="gbkd">Due by mileage: book it in before it's needed.</p>`}
+  <p class="small muted">The diary fills up as the date gets closer. Book two or three weeks ahead to get the day you want.</p>
+  <h3 class="gh">Pick a day</h3><div class="gcal">${days.map(day=>{const f=bGFree(k,day),late=due!=null&&day>due,mine=ex&&ex.day===day;
+   return `<button type="button" class="gcd${sel===day?" on":""}${late?" late":""}" data-day="${day}" ${f<1||mine?"disabled":""}><small>${bfds(day).split(" ")[0]}</small><b>${bfds(day).split(" ").slice(1).join(" ")}</b><span>${mine?"Booked":f<1?"Full":f+" free"}</span>${late?'<i>Late</i>':due===day?'<i class="dd">Due</i>':""}</button>`}).join("")}</div>
+  ${sel!=null?`<h3 class="gh">Who takes it in?</h3><div class="gch gbkdr">${G.drv.map(d=>{const why=bGDrvOk(d,sel),busy=G.jobs.some(j=>j.date===sel&&j.a&&j.a.d===d.id);return `<button type="button" data-d="${d.id}" class="${sd===d.id?"on":""}" ${why?"disabled":""}><b>${esc(d.n)}</b><small>${why||(busy?"Has work that day: it'll be unplanned":"Free")}</small></button>`}).join("")}</div>
+  <p class="small muted">On ${bfds(sel)} ${esc(v.reg)} and the driver can't be given other work.</p>`:""}
+  ${sel!=null&&due!=null&&sel>due?`<p class="small neg">That's after the due date. Using the lorry once it's overdue is a maintenance failure.</p>`:""}
+  <div class="grow2"><button type="button" class="btn ghost" data-x="1">Cancel</button><button type="button" class="btn" data-ok="1" ${sel!=null&&sd!=null?"":"disabled"}>Book it</button></div></div>`};
+ draw();
+ el.addEventListener("click",e=>{const b=e.target.closest("button");if(e.target===el||(b&&b.dataset.x)){el.remove();return}if(!b||b.disabled)return;
+  const sy=el.querySelector(".gsb").scrollTop;
+  if(b.dataset.day){sel=+b.dataset.day;sd=null;draw()}
+  else if(b.dataset.d){sd=+b.dataset.d;draw()}
+  else if(b.dataset.ok){if(ex)ex.x=1;const bk={id:(G.nid++),v:vid,k,day:sel,d:sd};bGbk().push(bk);
+   G.jobs.forEach(j=>{if(j.date===sel&&j.a&&(j.a.d===sd||j.a.v===vid)&&j.leg!==2)j.a=null});
+   if(sel===G.day)bGApplyDay();el.remove();bToast(`Booked: ${v.reg} ${g.t.toLowerCase()} on ${bfds(sel)}, taken in by ${(bDrv(sd)||{}).n}.`);bSave();bRender();return}
+  const s2=el.querySelector(".gsb");if(s2)s2.scrollTop=sy});
+ document.body.appendChild(el);setTimeout(()=>el.classList.add("on"),30)}
+// the day itself: lorry and driver are blocked
+function bGApplyDay(){bGFor(G.day).forEach(b=>{if(b.done)return;const v=bVeh(b.v),d=bDrv(b.d);if(v)v.vor=1;if(d){d.off=1;d.gar=b.id}
+ G.jobs.forEach(j=>{if(j.date===G.day&&j.a&&(j.a.v===b.v||j.a.d===b.d)&&j.leg!==2)j.a=null})})}
+const _bMorGar=bMorning;bMorning=function(){_bMorGar();try{G.drv.forEach(d=>d.gar=0);bGApplyDay();
+ bGbk().filter(b=>!b.x&&!b.done&&b.day>G.day&&b.day-G.day===2).forEach(b=>{const v=bVeh(b.v);if(v&&!b.rem){b.rem=1;bMsg(BGAR[b.k].n,`Reminder: ${v.reg} is booked in for its ${BGAR[b.k].t.toLowerCase()} on ${bfds(b.day)}.`,null,"rem")}});
+ G.gbk=bGbk().filter(b=>b.day>=G.day-30)}catch(e){console.error(e)}};
+// finish a booked job: the player's report if they opened it, otherwise the garage does it properly
+function bGFinish(b,auto){const v=bVeh(b.v);if(!v||b.done)return;b.done=1;
+ if(b.k==="pmi"){if(v.insp===G.day)return;bActTask("ts","pmi"+b.v);const r=G.ts&&G.ts.r;if(r){r.fl=bPmiTruth(r);r.bm="laden";bActTask("pmis")}G.ts=null}
+ else if(b.k==="mot"){if(v.test>G.day+300)return;bActTask("ts","mot"+b.v);if(G.ts){G.ts.o={lad:1};bActTask("motb")}G.ts=null}
+ else if(b.k==="svc"||b.k==="cal")bActTask(b.k,String(b.v));
+ else if(b.k==="loler"&&v.tl){v.tl.ex=G.day;v.tlF=0;bPay(-95,`Tail-lift thorough examination (LOLER), ${v.reg}`,"maint")}
+ if(auto)v.hist.unshift({d:G.day,t:`${BGAR[b.k].t} done at ${BGAR[b.k].n}`})}
+const _bEndGar=bEndDay;bEndDay=function(){try{bGFor(G.day).forEach(b=>{if(!b.done)bGFinish(b,1)})}catch(e){console.error(e)}return _bEndGar.apply(this,arguments)};
+// route workshop buttons through the diary
+const _bActGar=bAct;bAct=function(a,v,el){try{
+ if(a==="ts"&&/^(pmi|mot)\d+$/.test(v||"")){const k=v.slice(0,3),id=+v.slice(3),b=bGFor(G.day).find(x=>x.v===id&&x.k===k&&!x.done);
+  if(b){b.open=1;const r=_bActGar(a,v,el);return r}bGSheet(id,k);return}
+ if((a==="cal"||a==="svc")&&v!=null&&bVeh(+v)){const b=bGFor(G.day).find(x=>x.v===+v&&x.k===a&&!x.done);if(b){b.done=1;bActTask(a,String(v));bSave();bRender();return}bGSheet(+v,a);return}
+ if(a==="loler"&&v!=null&&bVeh(+v)){const b=bGFor(G.day).find(x=>x.v===+v&&x.k==="loler"&&!x.done);if(b){b.done=1;return _bActGar(a,v,el)}bGSheet(+v,"loler");return}
+ if(a==="gbkx"){const b=bGbk().find(x=>x.id===+v);if(b&&!b.done){const short=b.day-G.day<=2;if(!confirm(`Cancel this booking?${short?" Cancelling within 2 days costs £50.":""}`))return;b.x=1;if(short)bPay(-50,`Late cancellation, ${BGAR[b.k].n}`,"maint");if(b.day===G.day){const ve=bVeh(b.v),d=bDrv(b.d);if(d){d.off=0;d.gar=0}if(ve)ve.vor=ve.pn?1:0}bSave();bRender()}return}
+ if(a==="gbko"){const b=bGbk().find(x=>x.id===+v);if(b)bAct(b.k==="pmi"||b.k==="mot"?"ts":b.k,b.k==="pmi"||b.k==="mot"?b.k+b.v:String(b.v));return}
+ }catch(e){console.error(e)}return _bActGar(a,v,el)};
+const _bDSGar=bDrvStatus;bDrvStatus=function(d){if(d&&d.gar&&d.off&&!d.onhol)return["Garage run","p"];return _bDSGar(d)};
+const _bVFGar=bVehFits;bVehFits=function(v,jobs,d){const b=bGFor(G.day).find(x=>x.v===v.id&&!x.done);if(b)return`In the garage today (${BGAR[b.k].t.toLowerCase()})`;return _bVFGar(v,jobs,d)};
+// what's booked: a card on the Yard and at the top of Fleet > Lorries
+function bGCard(where){const L=bGbk().filter(b=>!b.x&&b.day>=G.day&&!(b.done&&b.day<G.day)).sort((a,b)=>a.day-b.day);if(!L.length&&where==="yard")return"";
+ return `<div class="gform gbkc"><h3 class="gfh">Garage bookings <small>${L.length?L.length+" booked":"none yet"}</small></h3>
+ ${L.length?L.slice(0,where==="yard"?4:20).map(b=>{const v=bVeh(b.v),d=bDrv(b.d),today=b.day===G.day;return `<div class="gbkr${today?" now":""}"><span class="gbkday"><small>${bfds(b.day).split(" ")[0]}</small><b>${bfds(b.day).split(" ").slice(1).join(" ")}</b></span><span class="gbkt"><b>${esc(v?v.reg:"Lorry")} · ${esc(BGAR[b.k].t)}</b><small>${esc(BGAR[b.k].n)} · taken in by ${esc(d?d.n:"a driver")}</small></span>${today&&!b.done&&G.phase==="plan"?`<button type="button" class="gmini" data-a="gbko" data-v="${b.id}">${b.k==="pmi"||b.k==="mot"?"Open report":"Done"}</button>`:today&&b.done?`<span class="btag">Done</span>`:`<button type="button" class="gmini gbkc2" data-a="gbkx" data-v="${b.id}" aria-label="Cancel booking">${ic("x")}</button>`}</div>`}).join(""):`<p class="small muted">Use a lorry's Safety inspection, Annual test, Calibrate or Service button to book it in.</p>`}</div>`}
+const _bRenGar=bRender;bRender=function(){_bRenGar();if(typeof document==="undefined"||!G||G.stage!=="run")return;
+ try{const el=bEl&&bEl();if(!el||el.querySelector(".gbkc"))return;
+  if(G.tab==="today"){const h=bGCard("yard");if(!h)return;const a=el.querySelector(".baway")||el.querySelector(".bdepot");if(a)a.insertAdjacentHTML("afterend",h)}
+  else if(G.tab==="fleet"&&(!G.sub||!G.sub.fleet||/^lorr/i.test(G.sub.fleet))){const f=el.querySelector(".bveh");if(f)f.insertAdjacentHTML("beforebegin",bGCard("fleet"))}}catch(e){console.error(e)}};
+
+// ---------- v20: more of a real transport manager's office (Mitchell's list) ----------
+// Fines and notices, working time records, incidents and claims (+ insurance renewal), training records,
+// risk assessments, licence admin (specified vehicles, ICO fee), annual compliance audit.
+// Facts checked Dec 2026: s172 notice must be answered within 28 days (failing = 6 points and a fine); TfL congestion
+// charge PCN £180, £90 within 14 days, £270 charge certificate; council PCNs halve within 14 days.
+function bOffMig(){if(!G||G.offv)return;G.offv=1;G.fines=G.fines||[];G.incl=G.incl||[];G.vlog=G.vlog||{};G.ra=G.ra||{};G.insX=G.insX||500;
+ G.trn=G.trn||{hand:null,ind:{},tbt:[]};(G.drv||[]).forEach(d=>{if(G.trn.ind[d.id]==null)G.trn.ind[d.id]=G.day>1?G.day:false});(G.veh||[]).forEach(v=>{if(v.spec==null)v.spec=1});
+ if(G.icoD==null)G.icoD=G.day+120;if(G.insR==null)G.insR=G.day+200;if(G.audD==null)G.audD=G.day+90}
+const BOFF=()=>{bOffMig();return G};
+const bStaffN=()=>(G.drv||[]).filter(d=>!d.agency).length+1;
+const BRA=[["yard","Yard and workplace transport","Vehicle routes, pedestrians, reversing, speed, lighting"],["load","Loading and unloading","Drive-aways, falls from trailers, forklifts, load security"],["fat","Fatigue and working hours","Shift patterns, early starts, night work, reporting tiredness"],["mh","Manual handling","Roll cages, hand-balling, tail lifts"]];
+const BTBT=[["walk","Walkaround checks and reporting defects","road"],["load","Securing loads","load"],["bridge","Low bridges and vehicle height","bridge"],["phone","Mobile phones at the wheel","drv"],["hours","Breaks and daily rest","breaks"],["fat","Spotting fatigue","fat"],["vru","Cyclists and pedestrians","fors"],["clan","Vehicle security and clandestines","border"]];
+// ---- record who drove what, each day (tachograph data stands in for this) ----
+const _bEndOff=bEndDay;bEndDay=function(){try{BOFF();G.vlog[G.day]=(G.trips||[]).map(tr=>({v:tr.v,d:tr.d}));Object.keys(G.vlog).forEach(k=>{if(+k<G.day-40)delete G.vlog[k]})}catch(e){}return _bEndOff.apply(this,arguments)};
+// ---- incidents and claims: log every incident call ----
+const _bIncAnsOff=bIncAns;bIncAns=function(c,i,tr,d,v){const r=_bIncAnsOff.apply(this,arguments);try{BOFF();if(["crash","bridge","theft","shift","injury"].includes(c.k)){
+ const good=i===0,L={day:G.day,k:c.k,reg:v?v.reg:"",dn:d?d.n:"",id:G.nid++,ins:["crash","theft","bridge","shift"].includes(c.k)?(good?G.day:-1):null,rid:c.k==="injury"?(good?G.day:-1):null};
+ G.incl.unshift(L);G.incl=G.incl.slice(0,40);
+ if(c.k==="injury"&&!(G.ra.load&&G.day-G.ra.load<=365)&&bStaffN()>=5)bMsg("HSE inspector",`After the injury on ${bfds(G.day)}, HSE asked for your loading and unloading risk assessment. You couldn't show one. With 5 or more staff it must be written down: expect an improvement notice.`,{why:["depot"]},"info")}}catch(e){console.error(e)}return r};
+// excess follows the policy you chose at renewal
+const _bPayOff=bPay;bPay=function(amt,txt,cat){if(G&&amt<0&&/^Insurance claim excess/.test(String(txt||"")))amt=-(G.insX||500);return _bPayOff(amt,txt,cat)};
+// ---- the morning: new notices, deadlines ----
+function bFineNew(){const days=Object.keys(G.vlog).map(Number).filter(d=>d<=G.day-2&&d>=G.day-9&&G.vlog[d].length);if(!days.length)return;
+ const day=gpick(days),e=gpick(G.vlog[day]),v=bVeh(e.v),d=bDrv(e.d);if(!v||!d)return;const r=Math.random(),id=G.nid++;
+ if(r<.45){const road=gpick([["A36 near Warminster",50,58],["A46 near Bath",50,61],["A38 near Gloucester",50,57],["M5, roadworks near Bristol",50,59],["A350 near Chippenham",40,48]]);
+  G.fines.unshift({id,k:"nip",day:G.day,off:day,v:v.id,reg:v.reg,d:d.id,st:"open",due:G.day+28,txt:`Notice of intended prosecution: ${v.reg} recorded at ${road[2]} mph in a ${road[1]} mph limit (${road[0]}) on ${bfds(day)}. As the registered keeper you must name the driver within 28 days.`})}
+ else if(r<.8){const good=Math.random()<.5;G.fines.unshift({id,k:"pcn",day:G.day,off:day,v:v.id,reg:v.reg,d:d.id,st:"open",amt:70,disc:35,due14:G.day+14,due:G.day+28,good,
+  txt:`Council penalty charge: ${v.reg} parked on double yellow lines in ${gpick(["Swindon","Bath","Bristol","Gloucester","Reading"])} on ${bfds(day)}. £70, or £35 if paid within 14 days.`,
+  ev:good?`${d.n}: "I was delivering, loading for 18 minutes. The customer signed the delivery note with the time on it."`:`${d.n}: "I nipped into the shop for a sandwich. Ten minutes, tops."`})}
+ else{G.fines.unshift({id,k:"cc",day:G.day,off:day,v:v.id,reg:v.reg,d:d.id,st:"open",amt:180,disc:90,due14:G.day+14,due:G.day+28,good:false,
+  txt:`TfL penalty charge: ${v.reg} drove in the London congestion charge zone on ${bfds(day)} and the charge wasn't paid by midnight on the third day. £180, or £90 within 14 days; £270 if left past 28 days.`,
+  ev:`${d.n}: "Satnav took me through the zone to the drop. I didn't know I had to pay."`})}
+ bMsg("Post",`New ${r<.45?"speeding notice":"penalty charge"} for ${v.reg}. See Office › Fines.`,null,"rem")}
+const _bMorOff=bMorning;bMorning=function(){_bMorOff();try{BOFF();
+ if(G.day>=4&&G.vlog&&Math.random()<Math.min(.1,.025*Math.max(1,G.veh.length)))bFineNew();
+ G.fines.forEach(f=>{if(f.st!=="open"&&f.st!=="appeal")return;if(G.day<=f.due)return;
+  if(f.k==="nip"){f.st="s172";bPay(-1000,`Fine: failing to name the driver (section 172), ${f.reg}`,"fine");G.rep=Math.max(0,G.rep-.4);bMsg("Magistrates' court","You didn't name the driver within 28 days. Failing to give driver details is an offence in itself: a fine for the company.",{why:["drv"]},"info")}
+  else{f.st="paid";f.paid=Math.round(f.amt*1.5);bPay(-f.paid,`Charge certificate (+50%), ${f.reg}`,"fine");bMsg(f.k==="cc"?"TfL":"Council",`Unpaid after 28 days: a charge certificate added 50%. Paid £${f.paid}.`,null,"info")}});
+ G.incl.forEach(L=>{if(L.ins===-1&&G.day-L.day===8){bMsg("Your insurer","An incident we've heard about from the other side wasn't reported to us. Report every incident straight away, claim or not: late reports can lose you cover.",null,"info");G.insLoad=(G.insLoad||0)+.03}
+  if(L.rid===-1&&G.day-L.day===15){G.rep=Math.max(0,G.rep-.3);bMsg("HSE","An over-7-day injury must be reported under RIDDOR within 15 days. Yours is late.",{why:["ins"]},"info")}});
+ G.veh.forEach(v=>{if(v.spec==null)v.spec=1;if(!v.spec&&v.sD==null)v.sD=G.day;if(!v.spec&&G.day-v.sD===30){G.rep=Math.max(0,G.rep-.3);bMsg("Office of the Traffic Commissioner",`${v.reg} is in use but isn't on your operator licence. Add vehicles to the licence when you start using them.`,{why:["olic"]},"info")}});
+ if(G.day===G.icoD+1){G.rep=Math.max(0,G.rep-.1);bMsg("ICO","Your data protection fee is overdue. Organisations that handle personal data must pay it every year, or face a fine.",{why:["data"]},"info")}
+ if(G.day===G.insR){if(!G.insC){G.insLoad=(G.insLoad||0)+.05;bMsg("Insurance broker","Your fleet policy renewed automatically at the insurer's new price. Shopping around before the renewal date usually saves money.",null,"info")}G.insR=G.day+365;G.insC=0}
+}catch(e){console.error(e)}};
+// keep a newly added lorry off the licence until you add it
+const _bAddVehOff=bAddVeh;bAddVeh=function(){const v=_bAddVehOff.apply(this,arguments);try{if(v){if(G.stage==="run"){v.spec=0;v.sD=G.day}else v.spec=1}}catch(e){}return v};
+// ---- Office sections ----
+function bOffSec(){BOFF();const today=G.day,open=G.fines.filter(f=>f.st==="open"||f.st==="appeal"),done=G.fines.filter(f=>!(f.st==="open"||f.st==="appeal")).slice(0,6);
+ const lab=(due,soon)=>due<today?`<small class="gl bad">Late</small>`:`<small class="gl ${due-today<=soon?"warn":""}">Due ${bfds(due)}</small>`;
+ let h=`<h3 class="gh">Fines and notices</h3>`;
+ h+=open.length?open.map(f=>`<div class="gtask"><div><b>${f.k==="nip"?"Speeding notice: name the driver":f.k==="cc"?"Congestion charge penalty":"Parking penalty"} · ${esc(f.reg)}</b><small>${esc(f.txt)}</small>${f.k!=="nip"&&today<=f.due14?`<small class="gl warn">£${f.disc} until ${bfds(f.due14)}</small>`:""}${lab(f.due,7)}</div><button type="button" class="btn line sm" data-a="fin" data-v="${f.id}">Deal with it</button></div>`).join(""):`<p class="small muted">No open notices. Speeding notices go to you as the registered keeper: name the driver within 28 days.</p>`;
+ if(done.length)h+=`<details class="small"><summary>Dealt with (${done.length})</summary>${done.map(f=>`<p class="small">${bfds(f.day)} · ${esc(f.reg)} · ${{named:"Driver named",paid:`Paid £${f.paid||0}`,won:"Challenge won: cancelled",lost:`Challenge lost: paid £${f.paid||0}`,s172:"Not named in time: fined",wrong:"Wrong driver named"}[f.st]||f.st}</p>`).join("")}</details>`;
+ // working time records
+ h+=`<h3 class="gh">Working time records</h3><p class="small muted">Average working time over each 17-week reference period: no more than 48 hours. Records are kept for 2 years.</p><div class="gform"><table class="gtab wtt"><tr><th>Driver</th><th>Weeks</th><th>Average</th><th>Most</th></tr>${G.drv.filter(d=>!d.agency).map(d=>{const a=bWTavg(d),L=((G.wth||{})[d.id]||[]).filter(x=>x.w>=a.start),mx=L.length?Math.max(...L.map(x=>x.h)):0;return `<tr><td>${esc(d.n)}</td><td>${a.n} of 17</td><td class="${a.avg>48?"neg":a.avg>44?"warnc":""}">${a.n?a.avg.toFixed(1)+" h":"–"}</td><td class="${mx>60?"neg":""}">${mx?mx.toFixed(1)+" h":"–"}</td></tr>`}).join("")}</table>
+ <div class="gtask ${G.wtRev===bWeek()?"done":""}"><div><b>Weekly review</b><small>Check the running averages and plan lighter weeks for anyone heading over 48.</small></div>${G.wtRev===bWeek()?`<span class="gdone">${ic("check")}Done this week</span>`:`<button type="button" class="btn line sm" data-a="wtrev">Review · 15 min</button>`}</div></div>`;
+ // training
+ const un=G.drv.filter(d=>!d.agency&&G.trn.ind[d.id]===false),lt=G.trn.tbt[0];
+ h+=`<h3 class="gh">Training records</h3>
+ <div class="gtask ${G.trn.hand!=null?"done":""}"><div><b>Driver handbook</b><small>Your rules in writing: walkaround checks, defects, hours, phones, accidents, drink and drugs. Every driver gets a copy and signs for it.</small></div>${G.trn.hand!=null?`<span class="gdone">${ic("check")}Written ${bfds(G.trn.hand)}</span>`:`<button type="button" class="btn line sm" data-a="trnhb">Write it · 2 h</button>`}</div>
+ ${un.map(d=>`<div class="gtask"><div><b>Induction: ${esc(d.n)}</b><small>Before their first job: the lorry, walkaround, tachograph, your policies and the handbook.</small><small class="gl ${G.day-d.start>3?"bad":"warn"}">${G.day-d.start>3?"Overdue":"Due now"}</small></div><button type="button" class="btn line sm" data-a="trnind" data-v="${d.id}">Induct · 1 h</button></div>`).join("")}
+ <div class="gtask"><div><b>Toolbox talks</b><small>Short briefings on one subject, signed by everyone who attends. ${lt?`Last: "${esc(BTBT.find(t=>t[0]===lt.k)[1])}", ${bfds(lt.day)}.`:"None held yet."}</small>${lt&&G.day-lt.day>35?`<small class="gl warn">Over a month ago</small>`:""}</div><button type="button" class="btn line sm" data-a="tbt" ${lt&&lt.day>=G.day-6?"disabled":""}>${lt&&lt.day>=G.day-6?"One a week":"Hold one"}</button></div>`;
+ // incidents and claims
+ h+=`<h3 class="gh">Incidents and claims</h3>${G.incl.length?`<div class="gform inl">${G.incl.slice(0,12).map(L=>`<div class="inr"><span><b>${bfds(L.day)} · ${esc({crash:"Collision",bridge:"Bridge strike",theft:"Theft from the vehicle",shift:"Load shift",injury:"Injury at work"}[L.k])}</b><small>${esc(L.reg)}${L.dn?" · "+esc(L.dn):""}</small></span><span class="inb">${L.ins!=null?(L.ins>=0?`<em class="inok">Insurer told</em>`:`<button type="button" class="gmini" data-a="incins" data-v="${L.id}">Tell the insurer</button>`):""}${L.rid!=null?(L.rid>=0?`<em class="inok">RIDDOR filed</em>`:`<button type="button" class="gmini" data-a="incrid" data-v="${L.id}">Report to HSE</button>`):""}</span></div>`).join("")}</div>`:`<p class="small muted">No incidents logged. Every collision, bridge strike, theft, load shift and injury goes here, with what you reported and when.</p>`}
+ <div class="gtask ${G.insR-today>30?"done":""}"><div><b>Fleet insurance renewal</b><small>Renews ${bfds(G.insR)}. Claims push the price up. Excess now £${(G.insX||500).toLocaleString("en-GB")} a claim.</small>${G.insR-today<=30?lab(G.insR,14):""}</div>${G.insC?`<span class="gdone">${ic("check")}Arranged</span>`:G.insR-today<=30?`<button type="button" class="btn line sm" data-a="insr">Get quotes</button>`:`<span class="small muted">In ${G.insR-today} days</span>`}</div>`;
+ // risk assessments
+ const need=bStaffN()>=5;
+ h+=`<h3 class="gh">Risk assessments</h3><p class="small muted">${need?`You have ${bStaffN()} staff, so they must be written down.`:"Written records are required from 5 staff, but writing them now is good practice."} Review each one at least once a year.</p>${BRA.map(r=>{const d=G.ra[r[0]],age=d==null?null:today-d;return `<div class="gtask ${age!=null&&age<=365?"done":""}"><div><b>${esc(r[1])}</b><small>${esc(r[2])}</small>${d==null?(need?`<small class="gl bad">Not written</small>`:""):age>365?`<small class="gl bad">Review overdue</small>`:`<small class="gl">Reviewed ${bfds(d)}</small>`}</div>${age!=null&&age<=300?`<span class="gdone">${ic("check")}Current</span>`:`<button type="button" class="btn line sm" data-a="ra" data-v="${r[0]}">${d==null?"Write":"Review"} · 1 h</button>`}</div>`}).join("")}`;
+ // licence admin
+ const spec=G.veh.filter(v=>v.spec).length,auth=G.auth||(G.lic&&G.lic.auth)||G.veh.length;
+ h+=`<h3 class="gh">Your operator licence</h3><div class="gform"><div class="lic3"><span><b>${auth}</b><small>authorised</small></span><span><b>${spec}</b><small>on the licence</small></span><span><b>${Math.max(0,auth-spec)}</b><small>margin</small></span></div>
+ ${G.veh.map(v=>`<div class="inr"><span><b>${esc(v.reg)}</b><small>${esc(BV[v.t].n)}</small></span><span class="inb">${v.spec?`<em class="inok">On the licence · disc in the windscreen</em>`:`<button type="button" class="gmini" data-a="vspec" data-v="${v.id}">Add to licence</button>`}</span></div>`).join("")}
+ <p class="small muted">Every lorry you use must be on the licence and show its disc. Within your margin you add it online; over it, you need a variation first.</p></div>
+ <h3 class="gh">Data protection</h3><div class="gtask ${G.icoD-today>30?"done":""}"><div><b>ICO data protection fee</b><small>You hold drivers' licence details, tachograph and tracking data, so the fee is due every year (£52 for a small firm).</small>${G.icoD-today<=30?lab(G.icoD,14):`<small class="gl">Paid to ${bfds(G.icoD)}</small>`}</div>${G.icoD-today<=30?`<button type="button" class="btn line sm" data-a="ico">Pay £52</button>`:`<span class="gdone">${ic("check")}Paid</span>`}</div>
+ <h3 class="gh">Compliance audit</h3><div class="gtask ${G.aud&&today-G.aud.day<=365?"done":""}"><div><b>Independent compliance audit</b><small>A specialist checks your maintenance, drivers' hours and licence systems and writes a report. Traffic commissioners often ask for one, and it's strong evidence at a public inquiry.</small>${G.aud?`<small class="gl">Last ${bfds(G.aud.day)}: ${G.aud.fx.length} finding${G.aud.fx.length===1?"":"s"}</small>`:`<small class="gl ${today>G.audD?"warn":""}">Not done yet</small>`}</div><div class="gbtns">${G.aud?`<button type="button" class="btn line sm" data-a="audv">Report</button>`:""}${!G.aud||today-G.aud.day>300?`<button type="button" class="btn line sm" data-a="aud">Book · £650</button>`:""}</div></div>`;
+ return h}
+const _bOfficeOff=bOffice;bOffice=function(){const h=_bOfficeOff();if(!G||!G.drv||!G.drv.length)return h;try{return h+bOffSec()}catch(e){console.error(e);return h}};
+Object.assign(BSUBG,{office:{"Fines and notices":"Fines","Working time records":"Records","Training records":"Records","Incidents and claims":"Records","Risk assessments":"Safety","Licence and policies":"Licence","Your operator licence":"Licence","Data protection":"Licence","Compliance audit":"Licence"}});
+// due count on the Office tab and yard
+const _bODOff=bOfficeDue;bOfficeDue=function(){const r=_bODOff();try{if(!G||!G.offv)return r;const t=G.day;let n=G.fines.filter(f=>f.st==="open").length+G.incl.filter(L=>L.ins===-1||L.rid===-1).length+G.drv.filter(d=>!d.agency&&G.trn.ind[d.id]===false).length+G.veh.filter(v=>!v.spec).length+(G.icoD-t<=14?1:0)+(G.insR-t<=14&&!G.insC?1:0)+(bStaffN()>=5&&BRA.some(x=>G.ra[x[0]]==null||t-G.ra[x[0]]>365)?1:0);return [r[0],r[1]+n]}catch(e){return r}};
+// ---- sheets ----
+function bOSheet(html,bind){const el=document.createElement("div");el.className="gsheet";el.innerHTML=`<div class="gsb">${html}</div>`;el.addEventListener("click",e=>{const b=e.target.closest("button");if(e.target===el||(b&&b.dataset.x)){el.remove();return}if(b&&!b.disabled)bind(b,el)});document.body.appendChild(el);setTimeout(()=>el.classList.add("on"),30);return el}
+function bFineSheet(f){const v=bVeh(f.v),logs=G.vlog[f.off]||[];
+ if(f.k==="nip"){bOSheet(`<div class="gsh"><b>Name the driver</b><small>${esc(f.reg)} · ${bfds(f.off)} · reply by ${bfds(f.due)}</small></div><p>${esc(f.txt)}</p>
+  <div class="gform"><b>Your tachograph records for ${bfds(f.off)}</b>${logs.length?logs.map(x=>`<p class="small">${esc((bVeh(x.v)||{}).reg||"")}: ${esc((bDrv(x.d)||{}).n||"a former driver")}'s card in the vehicle unit</p>`).join(""):`<p class="small muted">No records for that day.</p>`}</div>
+  <p class="small muted">Check the records before you answer. Naming the wrong person is a serious offence; not answering within 28 days is an offence too (6 points or a fine).</p>
+  <h3 class="gh">Who was driving?</h3><div class="gch">${G.drv.map(d=>`<button type="button" data-nd="${d.id}"><b>${esc(d.n)}</b></button>`).join("")}</div>
+  <div class="grow2"><button type="button" class="btn ghost" data-x="1">Later</button></div>`,(b,el)=>{if(b.dataset.nd==null)return;const ok=+b.dataset.nd===f.d,d=bDrv(f.d);
+   if(ok){f.st="named";bToast(`Named ${d?d.n:"the driver"}. The police deal with them directly: usually a fixed penalty or a course. Talk to them about it and record it.`)}else{f.st="wrong";G.rep=Math.max(0,G.rep-1.2);bMsg("Police",`The driver you named for ${f.reg} has shown they weren't driving. Giving false driver details is a serious offence. Your records showed who it was.`,{why:["mgr"]},"info")}
+   el.remove();bSave();bRender()});return}
+ bOSheet(`<div class="gsh"><b>${f.k==="cc"?"Congestion charge penalty":"Parking penalty"}</b><small>${esc(f.reg)} · ${bfds(f.off)}</small></div><p>${esc(f.txt)}</p><div class="gform"><b>What the driver says</b><p class="small">${esc(f.ev)}</p></div>
+  <p class="small muted">Pay within 14 days to get the discount, or challenge it. A challenge stops the clock, but if it fails the discount is usually gone. Only challenge with evidence.</p>
+  <div class="grow2"><button type="button" class="btn ghost" data-fp="1">Pay £${G.day<=f.due14?f.disc:f.amt}</button><button type="button" class="btn" data-fa="1">Challenge it</button></div>`,(b,el)=>{
+  if(b.dataset.fp){f.st="paid";f.paid=G.day<=f.due14?f.disc:f.amt;bPay(-f.paid,`Penalty charge, ${f.reg}`,"fine");bToast(`Paid £${f.paid}.`)}
+  else if(b.dataset.fa){if(f.good){f.st="won";bToast("Challenge accepted: loading with a signed delivery note is allowed. Cancelled.")}else{f.st="lost";f.paid=f.amt;bPay(-f.paid,`Penalty charge after a failed challenge, ${f.reg}`,"fine");bToast(`Challenge rejected${f.k==="cc"?": not knowing about the charge isn't a defence":": stopping for a break isn't loading"}. Paid £${f.paid}.`)}}
+  else return;el.remove();bSave();bRender()})}
+function bInsSheet(){const L=G.insLoad||0,base=Math.round((G.veh||[]).reduce((a,v)=>a+BV[v.t].ins*52,0)+((G.ins.el?32:0)+(G.ins.git?24:0))*52);
+ const Q=[["Renew with your insurer",L,G.insX||500,"Same cover and excess. The price follows your claims."],["Broker quote A",Math.max(-.2,(1+L)*.93-1),1000,"Cheaper, but a £1,000 excess on each claim."],["Broker quote B",Math.max(-.25,(1+L)*.87-1),2000,"Cheapest. £2,000 excess, and drivers under 25 aren't covered."]];
+ bOSheet(`<div class="gsh"><b>Fleet insurance renewal</b><small>Renews ${bfds(G.insR)}</small></div><p class="small muted">Prices are for a year. A higher excess means you pay more of each claim yourself.</p>${Q.map((q,i)=>{const no=i===2&&G.drv.some(d=>d.age<25);return `<button type="button" class="gform inq" data-iq="${i}" ${no?"disabled":""}><b>${q[0]}</b><span>About ${gmoney(base*(1+q[1]))} a year · excess £${q[2].toLocaleString("en-GB")}</span><small>${no?"Not possible: one of your drivers is under 25.":q[3]}</small></button>`}).join("")}<div class="grow2"><button type="button" class="btn ghost" data-x="1">Later</button></div>`,(b,el)=>{if(b.dataset.iq==null)return;const q=Q[+b.dataset.iq];G.insLoad=q[1];G.insX=q[2];G.insC=1;el.remove();bToast(`${q[0]}: arranged from ${bfds(G.insR)}.`);bSave();bRender()})}
+function bTbtSheet(){bOSheet(`<div class="gsh"><b>Toolbox talk</b><small>About 30 minutes before the first jobs. Everyone signs the attendance sheet.</small></div><div class="gch tbtl">${BTBT.map(t=>{const last=G.trn.tbt.find(x=>x.k===t[0]);return `<button type="button" data-tk="${t[0]}"><b>${esc(t[1])}</b><small>${last?"Last "+bfds(last.day):"Not covered yet"}</small></button>`}).join("")}</div><div class="grow2"><button type="button" class="btn ghost" data-x="1">Cancel</button></div>`,(b,el)=>{if(!b.dataset.tk)return;const t=BTBT.find(x=>x[0]===b.dataset.tk),att=G.drv.filter(d=>!d.sick&&!d.onhol).map(d=>d.id);
+ G.trn.tbt.unshift({day:G.day,k:t[0],att});G.trn.tbt=G.trn.tbt.slice(0,30);G.drv.forEach(d=>{if(att.includes(d.id))d.morale=Math.min(100,(d.morale||70)+2)});G.tmx=(G.tmx||0)+.5;bPay(-att.length*8,"Toolbox talk: drivers' time","staff");el.remove();bToast(`Toolbox talk held: ${att.length} signed the sheet.`);bSave();bRender()})}
+function bAudRun(){const t=G.day,fx=[];
+ G.veh.forEach(v=>{if(t-v.insp>bInt(v)*7)fx.push(`${v.reg}: safety inspection overdue.`);if(t-v.vu>90)fx.push(`${v.reg}: vehicle unit not downloaded for over 90 days.`);if(!v.spec)fx.push(`${v.reg}: in use but not on the operator licence.`)});
+ G.drv.forEach(d=>{if(d.agency)return;if(t-d.card>28)fx.push(`${d.n}: driver card not downloaded for over 28 days.`);if(t-d.chk>95)fx.push(`${d.n}: licence not checked with DVLA for over 3 months.`);if(G.trn.ind[d.id]===false)fx.push(`${d.n}: no induction record.`);const a=bWTavg(d);if(a.n&&a.avg>48)fx.push(`${d.n}: working time averaging ${a.avg.toFixed(1)} h (48 h limit).`)});
+ if(G.trn.hand==null)fx.push("No driver handbook.");if(!G.trn.tbt.length)fx.push("No toolbox talks recorded.");if(!G.dap)fx.push("No drug and alcohol policy.");
+ if(bStaffN()>=5)BRA.forEach(r=>{if(G.ra[r[0]]==null||t-G.ra[r[0]]>365)fx.push(`Risk assessment missing or out of date: ${r[1].toLowerCase()}.`)});
+ G.incl.forEach(L=>{if(L.ins===-1)fx.push(`Incident on ${bfds(L.day)} not reported to the insurer.`);if(L.rid===-1)fx.push(`Injury on ${bfds(L.day)} not reported under RIDDOR.`)});
+ if(G.fines.some(f=>f.st==="open"&&t>f.due-7))fx.push("Penalty notices close to their deadline.");if(G.tmh!=null&&G.veh.length&&G.tmh<bTMguide(G.veh.length)[1])fx.push("Transport manager time below the traffic commissioner's guide.");
+ G.aud={day:t,fx};bPay(-650,"Independent compliance audit","other");if(!fx.length)G.rep=Math.min(5,G.rep+.1)}
+function bAudSheet(){const A=G.aud;bOSheet(`<div class="gsh"><b>Compliance audit report</b><small>${bfds(A.day)} · ${A.fx.length} finding${A.fx.length===1?"":"s"}</small></div>${A.fx.length?`<div class="gform">${A.fx.map(x=>`<p class="small">• ${esc(x)}</p>`).join("")}</div><p class="small muted">Fix each finding and keep the report. Acting on it shows a traffic commissioner your systems work.</p>`:`<div class="gout ok"><b>${ic("check")}No findings</b><p>Your systems are working. Keep the report on file.</p></div>`}<div class="grow2"><button type="button" class="btn" data-x="1">Close</button></div>`,()=>{})}
+// ---- actions ----
+const _bActOff=bAct;bAct=function(a,v,el){try{BOFF();const id=v!=null?+v:null;
+ if(a==="fin"){const f=G.fines.find(x=>x.id===id);if(f)bFineSheet(f);return}
+ if(a==="wtrev"){G.wtRev=bWeek();G.tmx=(G.tmx||0)+.25;bToast("Working time records reviewed.");bSave();bRender();return}
+ if(a==="trnhb"){G.trn.hand=G.day;G.tmx=(G.tmx||0)+2;bToast("Handbook written and issued to every driver.");bSave();bRender();return}
+ if(a==="trnind"){G.trn.ind[id]=G.day;G.tmx=(G.tmx||0)+1;const d=bDrv(id);if(d)d.morale=Math.min(100,(d.morale||70)+3);bToast(`${d?d.n:"Driver"} inducted and signed for the handbook.`);bSave();bRender();return}
+ if(a==="tbt"){bTbtSheet();return}
+ if(a==="incins"){const L=G.incl.find(x=>x.id===id);if(L){L.ins=G.day;bToast("Reported to the insurer.")}bSave();bRender();return}
+ if(a==="incrid"){const L=G.incl.find(x=>x.id===id);if(L){L.rid=G.day;bToast("Reported to HSE under RIDDOR.")}bSave();bRender();return}
+ if(a==="insr"){bInsSheet();return}
+ if(a==="ra"){G.ra[v]=G.day;G.tmx=(G.tmx||0)+1;bToast("Risk assessment written down and shared with the team.");bSave();bRender();return}
+ if(a==="vspec"){const ve=bVeh(id);if(ve){const auth=G.auth||(G.lic&&G.lic.auth)||99;if(G.veh.filter(x=>x.spec).length>=auth){bToast("That's over your authorisation: apply for a variation first.");return}ve.spec=1;bToast(`${ve.reg} added to the licence. Disc on its way.`)}bSave();bRender();return}
+ if(a==="ico"){G.icoD=Math.max(G.icoD,G.day)+365;bPay(-52,"ICO data protection fee","other");bToast("ICO fee paid for the year.");bSave();bRender();return}
+ if(a==="aud"){if(!confirm("Book an independent compliance audit for £650?"))return;bAudRun();bSave();bRender();bAudSheet();return}
+ if(a==="audv"){if(G.aud)bAudSheet();return}
+}catch(e){console.error(e)}return _bActOff(a,v,el)};
+const _bHireOff=bHire;bHire=function(){const d=_bHireOff.apply(this,arguments);try{if(d&&!d.agency){G.trn=G.trn||{hand:null,ind:{},tbt:[]};G.trn.ind[d.id]=false}}catch(e){}return d};
+
+// ---------- v20: work calendar (Mitchell: "a quick glance where I can see everything") ----------
+// Top-bar calendar button opens a month view: jobs, garage bookings, inspections and due dates, driver expiries,
+// holidays and courses, office deadlines, plus your own reminders (G.wnotes), which ping the phone on the day.
+Object.assign(P,{calw:"M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM4 10h16M8 3v4M16 3v4"});
+const BWC={job:["Jobs","#2563eb"],fleet:["Fleet","#d97706"],drv:["Drivers","#0f9d6b"],off:["Office","#7c3aed"],mine:["Mine","#db2777"]};
+const WCS={m:null,sel:null,f:"all",add:0};
+const bDayOf=dt=>Math.round((new Date(dt.getFullYear(),dt.getMonth(),dt.getDate())-new Date(bDate(0).getFullYear(),bDate(0).getMonth(),bDate(0).getDate()))/864e5);
+function bWItems(){const L=[],add=(d,c,t,s,a,v)=>{if(d!=null&&!isNaN(d))L.push({d:Math.round(d),c,t,s:s||"",a:a||"",v:v==null?"":v})};
+ (G.jobs||[]).forEach(j=>{if(j.state==="lost"||j.state==="enq"||j.state==="failed")return;const dr=j.a?bDrv(j.a.d):null;add(j.date,"job",`${j.load.split(",")[0]}${j.leg===2?" (day 2)":""}`,`${j.c} · ${bTown(j.from)} to ${bTown(j.to)}${dr?" · "+dr.n:" · not planned yet"}${j.state==="done"?" · delivered":""}`,"jobs","")});
+ (G.gbk||[]).filter(b=>!b.x).forEach(b=>{const v=bVeh(b.v),d=bDrv(b.d);add(b.day,"fleet",`Garage: ${v?v.reg:""} ${BGAR[b.k].t.toLowerCase()}`,`${BGAR[b.k].n} · taken in by ${d?d.n:"a driver"}${b.done?" · done":""}`,"","")});
+ (G.veh||[]).forEach(v=>{const iv=bInt(v);add(v.insp+iv*7,"fleet",`Safety inspection due: ${v.reg}`,`Every ${iv} weeks`,"ts",`pmi${v.id}`);add(v.test,"fleet",`Annual test due: ${v.reg}`,"Test certificate expires","ts",`mot${v.id}`);add(v.cal,"fleet",`Tachograph calibration due: ${v.reg}`,"Every 2 years","cal",v.id);add(v.vu+90,"fleet",`Vehicle unit download due: ${v.reg}`,"At least every 90 days","","");if(v.tl)add(v.tl.ex+182,"fleet",`Tail-lift examination due: ${v.reg}`,"LOLER, every 6 months","loler",v.id)});
+ (G.drv||[]).filter(d=>!d.agency).forEach(d=>{add(d.card+28,"drv",`Driver card download due: ${d.n}`,"At least every 28 days","","");add(d.chk+91,"drv",`DVLA licence check: ${d.n}`,"About every 3 months","","");
+  try{bQItems(d).forEach(q=>add(q.exp*7,"drv",`${q.t} expires: ${d.n}`,q.sub,"",""))}catch(e){}
+  (d.hol||[]).forEach(h=>add(h,"drv",`${d.n} on holiday`,"Booked leave","",""));(d.crsL||[]).forEach(c=>add(c.d,"drv",`${d.n} on a course`,"Off the road for the day","",""));if(d.comp&&d.comp.due!=null)add(d.comp.due,"drv",`Rest payback due: ${d.n}`,"Reduced weekly rest compensation","","")});
+ if(G.vatR&&!G.vatR.sub)add(G.vatR.due,"off","VAT return due",`Quarter ${G.vatR.q}`,"","");if(G.note&&!G.note.done)add(G.note.due,"off","Tell the traffic commissioner",G.note.ev,"","");
+ if(G.licDay!=null)add(G.licDay+5*365,"off","Operator licence continuation","£401, every 5 years","","");
+ (G.fines||[]).filter(f=>f.st==="open"||f.st==="appeal").forEach(f=>{add(f.due,"off",`${f.k==="nip"?"Name the driver":"Penalty charge due"}: ${f.reg}`,f.k==="nip"?"28 days from the notice":"After this it goes up 50%","","");if(f.due14)add(f.due14,"off",`Discount ends: ${f.reg} penalty`,`Pay £${f.disc} by today`,"","")});
+ if(G.icoD!=null)add(G.icoD,"off","ICO data protection fee due","Every year","","");if(G.insR!=null)add(G.insR,"off","Fleet insurance renews",G.insC?"New policy arranged":"Get quotes before this date","","");
+ if(G.pi&&G.pi.st!=="done"&&G.pi.date!=null)add(G.pi.date,"off","Public inquiry","Traffic commissioner hearing","","");if(G.mv&&G.mv.st==="booked"&&G.mv.date!=null)add(G.mv.date,"off","DVSA maintenance investigation","08:00 at your operating centre","","");
+ if(G.tender&&G.tender.due!=null)add(G.tender.due,"job","Tender closes",G.tender.c||"Contract bid","","");
+ (G.wnotes||[]).forEach(n=>add(n.day,"mine",n.t,"Your reminder","wnx",n.id));
+ return L.sort((a,b)=>a.d-b.d||(a.c<b.c?-1:1))}
+function bWCal(){if(!G)return;const now=bDate(G.day);if(WCS.m==null)WCS.m=[now.getFullYear(),now.getMonth()];if(WCS.sel==null)WCS.sel=G.day;
+ const el=document.createElement("div");el.className="gsheet wcal";const all=bWItems();
+ const draw=()=>{const [y,m]=WCS.m,first=new Date(y,m,1),lead=(first.getDay()+6)%7,dim=new Date(y,m+1,0).getDate(),d0=bDayOf(first),F=WCS.f,items=all.filter(x=>F==="all"||x.c===F);
+  const by={};items.forEach(x=>(by[x.d]=by[x.d]||[]).push(x));const sel=by[WCS.sel]||[],next=items.filter(x=>x.d>WCS.sel&&x.d<=WCS.sel+14).slice(0,10);
+  el.innerHTML=`<div class="gsb"><div class="wch"><button type="button" class="ghelp" data-wm="-1" aria-label="Previous month">${ic("left")}</button><b>${first.toLocaleDateString("en-GB",{month:"long",year:"numeric"})}</b><button type="button" class="ghelp wnx" data-wm="1" aria-label="Next month">${ic("left")}</button><button type="button" class="gmini" data-wt="1">Today</button></div>
+  <div class="wcf">${[["all","All"],...Object.entries(BWC).map(([k,v])=>[k,v[0]])].map(([k,l])=>`<button type="button" data-wf="${k}" aria-pressed="${F===k}">${k!=="all"?`<i style="background:${BWC[k][1]}"></i>`:""}${l}</button>`).join("")}</div>
+  <div class="wgrid">${["M","T","W","T","F","S","S"].map(x=>`<span class="wdh">${x}</span>`).join("")}${"<span></span>".repeat(lead)}${Array.from({length:dim},(_,i)=>{const day=d0+i,L=by[day]||[],cs=[...new Set(L.map(x=>x.c))];return `<button type="button" class="wd${day===G.day?" now":""}${day===WCS.sel?" on":""}${day<G.day?" past":""}" data-wd="${day}" aria-label="${bfds(day)}: ${L.length} item${L.length===1?"":"s"}"><b>${i+1}</b><span class="wdots">${cs.slice(0,4).map(c=>`<i style="background:${BWC[c][1]}"></i>`).join("")}</span>${L.length>1?`<small>${L.length}</small>`:""}</button>`}).join("")}</div>
+  <div class="wday"><h3 class="gh">${WCS.sel===G.day?"Today, ":""}${bDate(WCS.sel).toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})}</h3>
+  ${sel.length?sel.map(x=>`<div class="wit"><i style="background:${BWC[x.c][1]}"></i><span><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span>${x.a==="wnx"?`<button type="button" class="gmini wdel" data-wx="${x.v}" aria-label="Delete reminder">${ic("x")}</button>`:""}</div>`).join(""):`<p class="small muted">Nothing on this day.</p>`}
+  ${WCS.add?`<form class="wadd" data-wform="1"><input type="text" maxlength="80" placeholder="e.g. Dan's licence runs out" aria-label="Reminder"><div class="wqk">${(G.drv||[]).filter(d=>!d.agency).slice(0,6).map(d=>`<button type="button" class="gmini" data-wq="${esc(d.n)}'s licence runs out">${esc(d.n)}: licence</button>`).join("")}</div><div class="grow2"><button type="button" class="btn ghost" data-wc="1">Cancel</button><button type="submit" class="btn">Add on ${bfds(WCS.sel)}</button></div></form>`:`<button type="button" class="btn line wide" data-wa="1">${ic("plus")}Add a reminder on this day</button>`}</div>
+  ${next.length?`<div class="wnext"><h3 class="gh">Next two weeks</h3>${next.map(x=>`<button type="button" class="wit wl" data-wd="${x.d}"><i style="background:${BWC[x.c][1]}"></i><span><b>${esc(x.t)}</b><small>${bfds(x.d)} · ${esc(x.s)}</small></span></button>`).join("")}</div>`:""}
+  <div class="grow2"><button type="button" class="btn" data-x="1">Close</button></div></div>`;
+  const f=el.querySelector("[data-wform]");if(f){const inp=f.querySelector("input");setTimeout(()=>inp.focus({preventScroll:true}),30);f.addEventListener("submit",e=>{e.preventDefault();const t=inp.value.trim();if(!t){inp.focus();return}G.wnotes=G.wnotes||[];G.wnotes.push({id:G.nid++,day:WCS.sel,t});WCS.add=0;bSave();all.splice(0,all.length,...bWItems());draw();bToast("Added to your calendar.")})}};
+ draw();
+ el.addEventListener("click",e=>{const b=e.target.closest("button");if(e.target===el||(b&&b.dataset.x)){el.remove();return}if(!b||b.type==="submit")return;const sb=el.querySelector(".gsb"),sy=sb?sb.scrollTop:0;
+  if(b.dataset.wm){let [y,m]=WCS.m;m+=+b.dataset.wm;if(m<0){m=11;y--}if(m>11){m=0;y++}WCS.m=[y,m]}
+  else if(b.dataset.wt){const n=bDate(G.day);WCS.m=[n.getFullYear(),n.getMonth()];WCS.sel=G.day}
+  else if(b.dataset.wf)WCS.f=b.dataset.wf;
+  else if(b.dataset.wd!=null){WCS.sel=+b.dataset.wd;const n=bDate(WCS.sel);WCS.m=[n.getFullYear(),n.getMonth()];WCS.add=0}
+  else if(b.dataset.wa)WCS.add=1;else if(b.dataset.wc)WCS.add=0;
+  else if(b.dataset.wq){const i=el.querySelector(".wadd input");if(i){i.value=b.dataset.wq;i.focus()}return}
+  else if(b.dataset.wx){G.wnotes=(G.wnotes||[]).filter(n=>n.id!==+b.dataset.wx);bSave();all.splice(0,all.length,...bWItems())}
+  else return;draw();const s2=el.querySelector(".gsb");if(s2&&!b.dataset.wd)s2.scrollTop=sy});
+ document.body.appendChild(el);setTimeout(()=>el.classList.add("on"),30)}
+// reminders ping the phone on the day
+const _bMorWc=bMorning;bMorning=function(){_bMorWc();try{(G.wnotes||[]).filter(n=>n.day===G.day).forEach(n=>bMsg("Your calendar",`Reminder for today: ${n.t}`,null,"rem"))}catch(e){}};
+// top-bar button
+const _bRenWc=bRender;bRender=function(){_bRenWc();if(typeof document==="undefined"||!G||G.stage==="setup")return;try{const el=bEl&&bEl();const tb=el&&el.querySelector(".gtopb");if(tb&&!tb.querySelector(".gwcal")){const s=tb.querySelector(".gset")||tb.querySelector(".ghelp");const b=document.createElement("button");b.type="button";b.className="ghelp gwcal";b.dataset.a="wcal";b.setAttribute("aria-label","Work calendar");b.innerHTML=ic("calw");if(s)s.before(b)}}catch(e){}};
+const _bActWc=bAct;bAct=function(a,v,el){if(a==="wcal"){bWCal();return}return _bActWc(a,v,el)};
+
+// tap or hover a tachograph bar block for its exact times
+if(typeof document!=="undefined"){let tipEl=null,tipFor=null;const hide=()=>{if(tipEl){tipEl.remove();tipEl=null;tipFor=null}};
+ const show=t=>{if(tipFor===t)return;hide();tipFor=t;tipEl=document.createElement("div");tipEl.className="tbtip";tipEl.textContent=t.dataset.tip;document.body.appendChild(tipEl);
+  const r=t.getBoundingClientRect(),w=tipEl.offsetWidth,h=tipEl.offsetHeight;let x=r.left+r.width/2-w/2;x=Math.max(8,Math.min(innerWidth-w-8,x));let y=r.top-h-8;if(y<8)y=r.bottom+8;tipEl.style.left=x+"px";tipEl.style.top=y+"px";
+  t.classList.add("tsel");tipEl._t=t};
+ const clear=()=>{if(tipEl&&tipEl._t)tipEl._t.classList.remove("tsel");hide()};
+ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest(".tbar i[data-tip]");if(t){e.stopPropagation();if(tipFor===t&&tipEl&&tipEl._src==="click")clear();else{clear();show(t);if(tipEl)tipEl._src="click"}}else clear()},true);
+ document.addEventListener("pointerover",e=>{if(e.pointerType!=="mouse")return;const t=e.target.closest&&e.target.closest(".tbar i[data-tip]");if(t){if(tipFor!==t){clear();show(t);if(tipEl)tipEl._src="hover"}}else if(tipEl&&tipEl._src==="hover"&&!e.target.closest(".tbar"))clear()});
+ addEventListener("scroll",clear,{passive:true});addEventListener("hashchange",clear)}
 
 // ---------- Study extras (Dec 2026): Listen mode, Key figures drill, Calculation practice ----------
 // Routes: #learn/l<N> (listen to unit N), #learn/f<N> (key figures, unit N), #practise/figures (all units), #practise/calc
