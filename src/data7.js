@@ -119,7 +119,7 @@ NOTES.brand={s:["cilt","ipotm"],b:[
 "Advertising is paid for and controlled. Publicity is earned coverage, good or bad. PR is planned work to build goodwill with customers, staff, neighbours, media and regulators.",
 "Crisis PR: one spokesperson, quick honest facts, care for those affected, show action. Register the name and logo as a trade mark (10 years, renewable)."]};
 NOTES.pay.b.push("Bill of exchange: an unconditional written order by the drawer to the drawee to pay a sum certain to the payee, on demand or at a set future date. It can be endorsed on or discounted at a bank. A cheque is a bill drawn on a bank, payable on demand.","Promissory note: an unconditional written promise by the maker to pay the payee.");
-NOTES.pay.s.push("boe","pnote");
+NOTES.pay.s=[].concat(NOTES.pay.s,["boe","pnote"]);
 NOTES.gb.b.push("Off-road driving in agriculture, quarrying, forestry, building or civil engineering counts as duty, not driving.","Light goods vehicles up to 3.5 t used by doctors, vets, nurses, fitters, commercial travellers and some others: exempt from the duty limit, not the driving limit. Emergencies suspend the limits.","Weekly record sheets for licensed vehicles on days with more than 4 hours' driving; the operator checks and signs them.");
 NOTES.wt.b.push("Occasional mobile workers (10 days or fewer in scope in a reference period under 26 weeks, or 15 or fewer in 26 weeks or more) fall under the 1998 rules.","Self-employed drivers have been in scope since May 2012. Workers with two employers must tell each in writing about hours for the other.");
 
