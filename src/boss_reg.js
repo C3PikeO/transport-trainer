@@ -100,7 +100,7 @@ const _bMA7=bMsgAns;bMsgAns=function(id,i){const m=G.phone.find(x=>x.id===id);
   if(i!==0){G.rep=Math.max(0,G.rep-.5);if(d)d.off=0}bWTop(m.out[3]);bSfx(m.out[0]==="ok"?"ok":m.out[0]==="bad"?"bad":"tap");bSave();bRender();return}
  _bMA7(id,i)};
 const _bAct7=bActPlus;bActPlus=function(a,v){
- if(a==="fv"){G.sub=G.sub||{};G.sub.fleet=v==="chk"?"Due dates":"Lorries";bRender();return 1}
+ if(a==="fv"){G.sub=G.sub||{};G.sub.fleet=v==="chk"?"Checks":"Lorries";bRender();return 1}
  if(a==="wcfu"){const[day,vid]=v.split("|");const r=G.wc[day]&&G.wc[day][vid];if(r){r.fu=1;G.ddr=G.ddr||{ok:0,bad:0};G.ddr.ok++;G.tmx=(G.tmx||0)+.25;const d=bDrv(r.did);if(d)d.morale=Math.max(0,d.morale-2);bToast(`Spoken to ${r.d}: debrief recorded.`)}bSave();bRender();return 1}
  if(a==="tpmi"){const T=G.trl.find(x=>x.id===+v);T.insp=G.day;T.odF=0;bPay(-90,`Trailer safety inspection, ${T.no}`,"maint");G.tmx=(G.tmx||0)+.25;bToast("Trailer inspected: report filed.");bSave();bRender();return 1}
  if(a==="ttest"){const T=G.trl.find(x=>x.id===+v);T.test=Math.max(T.test,G.day)+365;bPay(-160,`Trailer annual test, ${T.no}`,"maint");bToast("Trailer passed its annual test.");bSave();bRender();return 1}
@@ -228,12 +228,21 @@ const _bAct9d=bActPlus;bActPlus=function(a,v){if(a==="remset"){G.remOff=v==="0"?
 
 // section bar: long tabs get a sticky row of their sub-headings; tap one to jump straight there
 document.addEventListener("click",e=>{const sm=e.target.closest&&e.target.closest("details.bveh>summary");if(!sm||!G)return;const d=sm.parentElement,k=isNaN(+d.dataset.vx)?d.dataset.vx:+d.dataset.vx;setTimeout(()=>{G.vx=G.vx||{};G.vx[k]=d.open},0)},true);
+// sections that share a chip (fewer, clearer chips); "-" moves a section out (Grow's settings go to the Settings sheet)
+const BSUBG={grow:{"Achievements":"Your firm","The road to ten lorries":"Your firm","Rivals":"Work","Contracts":"Work","Your licence":"Licence","Licence changes":"Licence","Insurance":"Licence","Get a lorry":"Fleet and staff","Recruit":"Fleet and staff","Agency drivers":"Fleet and staff","Game":"-","Reminders":"-"},
+ money:{"Cash-flow forecast":"Cash","Money owed to you":"Cash","Bank statement":"Cash","Profit and loss":"Profit","Your real costs":"Profit","Rate card":"Prices","VAT":"VAT"},
+ fleet:{"Lorries":"Lorries","Trailers and tail lifts":"Lorries","London and clean air zones":"Lorries","Drivers":"Drivers","Coming up: next 8 weeks":"Checks","Daily walkaround checks":"Checks","Open defects":"Checks"}};
 const BSUBL={"Trailers and tail lifts":"Trailers","London and clean air zones":"London and CAZ","Coming up: next 8 weeks":"Due dates","Daily walkaround checks":"Walkarounds","Open defects":"Defects","Licence and policies":"Licence","Cash-flow forecast":"Cash flow","Money owed to you":"Owed to you","Bank statement":"Bank","Undertakings on your licence":"Undertakings","The road to ten lorries":"Goals","Your real costs":"Real costs","Profit and loss":"Profit and loss"};
 function bJumpBar(){const el=bEl&&bEl();if(!el||!G||G.ts||G.stage==="setup"||G.over||!["office","fleet","money","grow"].includes(G.tab))return;const pn=el.querySelector(".gpanel");if(!pn)return;
- const kids=[...pn.children],groups=[];{const f=kids[0];if(f&&!f.matches("h3.gh")){const ov=document.createElement("h3");ov.className="gh";ov.textContent=G.tab==="grow"?"Your firm":"Overview";f.before(ov);kids.unshift(ov)}}
- kids.forEach(k=>{if(k.matches("h3.gh")){const n=(k.childNodes[0]&&k.childNodes[0].textContent||k.textContent).trim();groups.push({h:k,n:BSUBL[n]||n,els:[]})}else if(groups.length)groups[groups.length-1].els.push(k)});
+ const kids=[...pn.children],groups=[];{const f=kids[0];if(f&&!f.matches("h3.gh")){const ov=document.createElement("h3");ov.className="gh";ov.dataset.syn=1;ov.textContent=G.tab==="grow"?"Your firm":"Overview";f.before(ov);kids.unshift(ov)}}
+ kids.forEach(k=>{if(k.matches("h3.gh")){const n=(k.childNodes[0]&&k.childNodes[0].textContent||k.textContent).trim(),gn=(BSUBG[G.tab]||{})[n];
+  if(gn==="-"){k.remove();groups.push({skip:1,els:[]});return}
+  const last=groups[groups.length-1],into=gn&&groups.find(g=>g.n===gn);
+  if(into){into.els.push(k);into.merged=1;groups.push({alias:into,els:into.els});return}
+  groups.push({h:k,n:gn||BSUBL[n]||n,els:[]})}else if(groups.length){const g=groups[groups.length-1];if(g.skip)k.remove();else g.els.push(k)}});
+ for(let i=groups.length-1;i>=0;i--)if(groups[i].skip||groups[i].alias)groups.splice(i,1);
  if(groups.length<2)return;G.sub=G.sub||{};const key=G.tab;let cur=groups.findIndex(g=>g.n===G.sub[key]);if(cur<0)cur=0;
- groups.forEach((g,i)=>{const on=i===cur;g.h.style.display="none";g.els.forEach(e=>e.style.display=on?"":"none")});
+ groups.forEach((g,i)=>{const on=i===cur;g.h.style.display="none";g.els.forEach(e=>e.style.display=on?"":"none")});groups.forEach((g,i)=>{if(!g.merged)return;g.els.forEach(e=>{if(e.matches("h3.gh"))e.classList.add("ghsub")});if(!g.h.dataset.syn){g.h.classList.add("ghsub");g.h.style.display=i===cur?"":"none"}});
  const bar=document.createElement("nav");bar.className="gsubt";bar.setAttribute("aria-label","Sections");
  groups.forEach((g,i)=>{const b=document.createElement("button");b.type="button";b.className=i===cur?"on":"";const alert=g.els.some(e=>e.matches(".bad")||e.querySelector("em.bad,.gl.bad,.crow.bad"));
   b.innerHTML=`${esc(g.n)}${alert&&i!==cur?'<i class="gdot"></i>':""}`;b.addEventListener("click",ev=>{ev.stopPropagation();if(i===cur)return;G.sub[key]=g.n;bSave();BSUBX=bar.scrollLeft;bRender();scrollTo(0,0)});bar.appendChild(b)});

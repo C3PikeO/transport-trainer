@@ -1809,6 +1809,63 @@ details.bveh .gvi{width:auto;min-width:96px}details.bveh .gvi .blorry{width:auto
 .bpst b{white-space:nowrap}@media (max-width:360px){.gsum{grid-template-columns:repeat(3,1fr)}.bpst b{font-size:14.5px}.bpst>div{padding:0 8px}.bvact .gmini b{font-size:12.5px}}
 /* office coming up */
 .bocu{gap:6px}.bocu .crow{padding:8px 0}
+/* ---------- v14: UX round ---------- */
+/* 5. livery is the accent in the game (status colours unchanged) */
+body.gm{--blue:var(--acc,light-dark(#0a62c9,#5aa2ff))}
+body.gm .gtopb .gname i.gmk{box-shadow:none}
+/* 2. docked action bar above the tabs */
+.bdock{position:fixed;left:50%;translate:-50% 0;bottom:calc(env(safe-area-inset-bottom) + 66px);width:min(100%,560px);z-index:19;padding:8px max(12px,3vw);box-sizing:border-box;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:saturate(1.6) blur(16px);-webkit-backdrop-filter:saturate(1.6) blur(16px);border-top:1px solid color-mix(in srgb,var(--line) 80%,transparent)}
+.bdi{display:flex;align-items:center;gap:10px}.bdt{flex:1;min-width:0;font-size:13px;font-weight:600;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bdock .btn{flex:none;min-height:46px;border-radius:12px;padding:0 18px;box-shadow:none}.bdock .btn .i{width:18px;height:18px}
+.bdocked{display:none!important}
+body.gm.hasdock .game{padding-bottom:calc(env(safe-area-inset-bottom) + 150px)}
+@media (min-width:561px){.bdock{border-inline:1px solid color-mix(in srgb,var(--line) 80%,transparent)}}
+/* 3. toasts under the pinned bar, stacked */
+.gtoasts{position:fixed;left:50%;translate:-50% 0;z-index:80;display:grid;gap:6px;width:min(92vw,420px);pointer-events:none}
+.gtoasts .gtoast{position:static!important;translate:none!important;left:auto!important;bottom:auto!important;max-width:none;width:100%;box-sizing:border-box;text-align:center;animation:btoastd .28s cubic-bezier(.2,1.1,.4,1);transition:opacity .25s,transform .25s}
+.gtoasts .gtoast.out{opacity:0;transform:translateY(-6px)}
+@keyframes btoastd{from{opacity:0;transform:translateY(-10px)}}
+.gtopb .gname i{flex:none}@media (max-width:440px){body.gm .gtrain .gtn,body.gm .gtrain .gtw{display:none}body.gm .gtrain{padding:0;width:40px;justify-content:center}}.gtopb .gname{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.gtoasts .gtoast{font-size:13.5px!important;padding:9px 14px!important;border-radius:12px!important;box-shadow:0 6px 18px rgb(16 24 40/.18)!important}
+@media (max-width:360px){body.gm .gtopb .gname{font-size:15px;gap:6px}body.gm .ghelp{width:36px;height:36px;min-width:36px;min-height:36px;margin-right:4px}}
+.fmsx{font-size:12px;font-weight:500;color:var(--mute)}
+/* 4. merged sections: small subheadings inside a chip */
+.game .gh.ghsub{margin-top:10px}
+.ghelp.gset svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.bset .gsb>h3.gh{margin:6px 0 0}
+/* 1. collapsible driver cards */
+details.bdrv3>summary .gvi{min-width:0;width:auto}details.bdrv3 .gav.big{width:46px;height:46px}
+details.bdrv3[open]>summary{margin-bottom:6px}
+.fwin{gap:10px;text-align:left}.fwrow{display:flex;align-items:center;gap:14px}.fwrow .fwst{margin:0;justify-content:flex-start}.fwrow .fwst i svg{width:30px;height:30px}.fwrow .fwst i:nth-child(2) svg{width:36px;height:36px;margin-top:-4px}
+.fwtx{display:grid;gap:0}.fwtx h2{font-size:19px}.fwtx .fxpn{font-size:22px}
+.fxpd summary{cursor:pointer;font-size:13.5px;font-weight:600;color:var(--blue)}.fxpd .fxpl{margin-top:8px}
+/* 6. type scale: nothing under 12 px */
+.gst small,.ggrid small,.gsum small,.bvs small,.chip,.wfu,.qbars b,.qbars small,.bwhy>span,.gpay small,.fst small,.dstat small,.fmp small,.flvu small,.bpst small,.btag,.bvact .gmini small,.boff .btn small,.fxt small,.wkt td small,.pax,.cfc span,.cfc small,.cfl .od em,.tax,.dvb th,.ptab th,.wkt th,.ydg span{font-size:12px!important}
+.btabs button{font-size:11.5px!important}.btabs em,.gtabs em{font-size:11.5px!important;min-width:19px;height:19px}
+.bchart .ct{font-size:11.5px}
+.flv small{display:none}.flv b{font-size:17px}
+/* 7. no boxes inside boxes */
+.game .gform .gform,.game .gdeb>.gform,.game .gdeb .qstory,.game .gform .fval{border:0!important;box-shadow:none!important;background:none!important;border-radius:0!important;padding:14px 0 0!important;border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)!important}
+.game .fval .vrow{border:0;padding:0;background:none}
+/* 8. friendlier empty states */
+.gempty{display:grid;justify-items:center;text-align:center;gap:6px;padding:28px 18px;background:var(--card);border:1px solid color-mix(in srgb,var(--line) 70%,transparent);border-radius:16px}
+.gempty>.i,.gempty>svg{width:56px;height:56px;padding:14px;box-sizing:border-box;border-radius:50%;background:color-mix(in srgb,var(--blue) 10%,var(--card));color:var(--blue)}
+.gempty b{font-size:16px;font-weight:650}.gempty span{font-size:14px;color:var(--mute);max-width:30ch;line-height:1.45}
+/* 10. bigger targets and visible focus */
+.game .gmini,.gsheet .gmini,.game .gsubt button,.game .seg2 button,.gsheet .seg2 button{min-height:44px}
+.game .gsubt{padding-top:6px;padding-bottom:6px}
+.game .btn,.gsheet .btn{min-height:46px}
+.game .ghelp,.game .gtrain{min-height:40px;min-width:40px}
+.game :focus-visible,.gsheet :focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:10px}
+/* 9. tablets and computers: two columns */
+@media (min-width:1000px){
+ body.gm .game{max-width:1040px}
+ body.gm .gtabs.btabs,.bdock{width:min(100%,1040px)}
+ body.gm .gpanel{display:block;columns:2;column-gap:16px}
+ body.gm .gpanel>*{break-inside:avoid;margin-bottom:12px}
+ body.gm .gpanel>h3.gh{column-span:all}
+ body.gm .gpanel>.bmapc,body.gm .gpanel>.fwin,body.gm .gpanel>.gdeb,body.gm .gpanel>.gres{column-span:all}
+}
 </style>
 </head>
 <body>

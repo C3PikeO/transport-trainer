@@ -113,7 +113,7 @@ function bDepot(){if(!G||!G.oc)return "";const S=bSky(),[un,oc]=bOfficeDue(),fd=
  <rect x="122" y="80" width="60" height="34" rx="2" fill="#f4f1e8"/><rect x="120" y="77" width="64" height="5" rx="1.5" fill="#6d6a61"/>${win(130,88)}${win(146,88)}<rect x="164" y="90" width="11" height="24" rx="1" fill="#8b8676"/>
  ${sign(124,64,56,"DRIVERS")}</g>
 <g><rect x="194" y="76" width="28" height="4" rx="1.5" fill="#c42b2b"/><rect x="206" y="80" width="3" height="34" fill="#a3a8b0"/><rect x="200" y="96" width="9" height="18" rx="1.5" fill="#e9ecef"/><rect x="201.6" y="98" width="5.8" height="4" rx=".8" fill="#1f2328"/><text x="208" y="74" text-anchor="middle" font-size="6.6" font-weight="700" fill="#8a9099">FUEL</text></g>
-<g class="dbld" data-a="dgo" data-v="fleet|Due dates" role="button" tabindex="0" aria-label="Workshop${fd?`: ${fd} due or open`:""}">
+<g class="dbld" data-a="dgo" data-v="fleet|Checks" role="button" tabindex="0" aria-label="Workshop${fd?`: ${fd} due or open`:""}">
  <path d="M226 114V58l55-16 55 16v56z" fill="#e3e8ee"/><path d="M224 59l57-17 57 17" fill="none" stroke="#2b3340" stroke-width="5" stroke-linejoin="round"/>
  ${[0,1,2,3,4,5,6,7,8,9,10].map(i=>`<path d="M${231+i*10} 60V114" stroke="#d3dae2" stroke-width="1"/>`).join("")}
  <rect x="247" y="70" width="68" height="44" rx="2" fill="${ws.length?"#3b4250":"#cbd3dc"}"/>${ws.length?"":[0,1,2,3,4,5,6,7].map(i=>`<path d="M247 ${74+i*5}h68" stroke="#b5bfca" stroke-width="1"/>`).join("")}${wsl}

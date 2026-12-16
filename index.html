@@ -1809,6 +1809,63 @@ details.bveh .gvi{width:auto;min-width:96px}details.bveh .gvi .blorry{width:auto
 .bpst b{white-space:nowrap}@media (max-width:360px){.gsum{grid-template-columns:repeat(3,1fr)}.bpst b{font-size:14.5px}.bpst>div{padding:0 8px}.bvact .gmini b{font-size:12.5px}}
 /* office coming up */
 .bocu{gap:6px}.bocu .crow{padding:8px 0}
+/* ---------- v14: UX round ---------- */
+/* 5. livery is the accent in the game (status colours unchanged) */
+body.gm{--blue:var(--acc,light-dark(#0a62c9,#5aa2ff))}
+body.gm .gtopb .gname i.gmk{box-shadow:none}
+/* 2. docked action bar above the tabs */
+.bdock{position:fixed;left:50%;translate:-50% 0;bottom:calc(env(safe-area-inset-bottom) + 66px);width:min(100%,560px);z-index:19;padding:8px max(12px,3vw);box-sizing:border-box;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:saturate(1.6) blur(16px);-webkit-backdrop-filter:saturate(1.6) blur(16px);border-top:1px solid color-mix(in srgb,var(--line) 80%,transparent)}
+.bdi{display:flex;align-items:center;gap:10px}.bdt{flex:1;min-width:0;font-size:13px;font-weight:600;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bdock .btn{flex:none;min-height:46px;border-radius:12px;padding:0 18px;box-shadow:none}.bdock .btn .i{width:18px;height:18px}
+.bdocked{display:none!important}
+body.gm.hasdock .game{padding-bottom:calc(env(safe-area-inset-bottom) + 150px)}
+@media (min-width:561px){.bdock{border-inline:1px solid color-mix(in srgb,var(--line) 80%,transparent)}}
+/* 3. toasts under the pinned bar, stacked */
+.gtoasts{position:fixed;left:50%;translate:-50% 0;z-index:80;display:grid;gap:6px;width:min(92vw,420px);pointer-events:none}
+.gtoasts .gtoast{position:static!important;translate:none!important;left:auto!important;bottom:auto!important;max-width:none;width:100%;box-sizing:border-box;text-align:center;animation:btoastd .28s cubic-bezier(.2,1.1,.4,1);transition:opacity .25s,transform .25s}
+.gtoasts .gtoast.out{opacity:0;transform:translateY(-6px)}
+@keyframes btoastd{from{opacity:0;transform:translateY(-10px)}}
+.gtopb .gname i{flex:none}@media (max-width:440px){body.gm .gtrain .gtn,body.gm .gtrain .gtw{display:none}body.gm .gtrain{padding:0;width:40px;justify-content:center}}.gtopb .gname{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.gtoasts .gtoast{font-size:13.5px!important;padding:9px 14px!important;border-radius:12px!important;box-shadow:0 6px 18px rgb(16 24 40/.18)!important}
+@media (max-width:360px){body.gm .gtopb .gname{font-size:15px;gap:6px}body.gm .ghelp{width:36px;height:36px;min-width:36px;min-height:36px;margin-right:4px}}
+.fmsx{font-size:12px;font-weight:500;color:var(--mute)}
+/* 4. merged sections: small subheadings inside a chip */
+.game .gh.ghsub{margin-top:10px}
+.ghelp.gset svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.bset .gsb>h3.gh{margin:6px 0 0}
+/* 1. collapsible driver cards */
+details.bdrv3>summary .gvi{min-width:0;width:auto}details.bdrv3 .gav.big{width:46px;height:46px}
+details.bdrv3[open]>summary{margin-bottom:6px}
+.fwin{gap:10px;text-align:left}.fwrow{display:flex;align-items:center;gap:14px}.fwrow .fwst{margin:0;justify-content:flex-start}.fwrow .fwst i svg{width:30px;height:30px}.fwrow .fwst i:nth-child(2) svg{width:36px;height:36px;margin-top:-4px}
+.fwtx{display:grid;gap:0}.fwtx h2{font-size:19px}.fwtx .fxpn{font-size:22px}
+.fxpd summary{cursor:pointer;font-size:13.5px;font-weight:600;color:var(--blue)}.fxpd .fxpl{margin-top:8px}
+/* 6. type scale: nothing under 12 px */
+.gst small,.ggrid small,.gsum small,.bvs small,.chip,.wfu,.qbars b,.qbars small,.bwhy>span,.gpay small,.fst small,.dstat small,.fmp small,.flvu small,.bpst small,.btag,.bvact .gmini small,.boff .btn small,.fxt small,.wkt td small,.pax,.cfc span,.cfc small,.cfl .od em,.tax,.dvb th,.ptab th,.wkt th,.ydg span{font-size:12px!important}
+.btabs button{font-size:11.5px!important}.btabs em,.gtabs em{font-size:11.5px!important;min-width:19px;height:19px}
+.bchart .ct{font-size:11.5px}
+.flv small{display:none}.flv b{font-size:17px}
+/* 7. no boxes inside boxes */
+.game .gform .gform,.game .gdeb>.gform,.game .gdeb .qstory,.game .gform .fval{border:0!important;box-shadow:none!important;background:none!important;border-radius:0!important;padding:14px 0 0!important;border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)!important}
+.game .fval .vrow{border:0;padding:0;background:none}
+/* 8. friendlier empty states */
+.gempty{display:grid;justify-items:center;text-align:center;gap:6px;padding:28px 18px;background:var(--card);border:1px solid color-mix(in srgb,var(--line) 70%,transparent);border-radius:16px}
+.gempty>.i,.gempty>svg{width:56px;height:56px;padding:14px;box-sizing:border-box;border-radius:50%;background:color-mix(in srgb,var(--blue) 10%,var(--card));color:var(--blue)}
+.gempty b{font-size:16px;font-weight:650}.gempty span{font-size:14px;color:var(--mute);max-width:30ch;line-height:1.45}
+/* 10. bigger targets and visible focus */
+.game .gmini,.gsheet .gmini,.game .gsubt button,.game .seg2 button,.gsheet .seg2 button{min-height:44px}
+.game .gsubt{padding-top:6px;padding-bottom:6px}
+.game .btn,.gsheet .btn{min-height:46px}
+.game .ghelp,.game .gtrain{min-height:40px;min-width:40px}
+.game :focus-visible,.gsheet :focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:10px}
+/* 9. tablets and computers: two columns */
+@media (min-width:1000px){
+ body.gm .game{max-width:1040px}
+ body.gm .gtabs.btabs,.bdock{width:min(100%,1040px)}
+ body.gm .gpanel{display:block;columns:2;column-gap:16px}
+ body.gm .gpanel>*{break-inside:avoid;margin-bottom:12px}
+ body.gm .gpanel>h3.gh{column-span:all}
+ body.gm .gpanel>.bmapc,body.gm .gpanel>.fwin,body.gm .gpanel>.gdeb,body.gm .gpanel>.gres{column-span:all}
+}
 </style>
 </head>
 <body>
@@ -8433,10 +8490,13 @@ function bFleet(){const plan=G.phase==="plan";
   ${open.length?`<ul class="glist">${open.map((f,i)=>`<li class="caught"><span>${ic("alert")}</span><div>${esc(f.txt)}<small>Reported ${bfds(f.day)}</small></div><button type="button" class="gmini" data-a="fix" data-v="${v.id}:${v.faults.indexOf(f)}">Repair</button></li>`).join("")}</ul>`:""}
   ${plan&&!v.vor?`<div class="bvact"><button type="button" class="gmini" data-a="ts" data-v="pmi${v.id}"><b>Safety inspection</b><small>£180</small></button><button type="button" class="gmini" data-a="ts" data-v="mot${v.id}"><b>Annual test</b><small>DVSA fee</small></button><button type="button" class="gmini" data-a="cal" data-v="${v.id}"><b>Calibrate tacho</b><small>£120</small></button><button type="button" class="gmini" data-a="svc" data-v="${v.id}"><b>Service</b><small>£380</small></button></div>`:plan?"":`<p class="small muted">Book workshop jobs at the start of a day.</p>`}
   ${plan?`<button type="button" class="gmini vrm" data-a="vrem" data-v="${v.id}">${v.how==="lease"?"Hand back early":"Sell"}</button>`:""}${v.hist.length?`<details class="small"><summary>History</summary>${v.hist.slice(0,8).map(h=>`<p class="small">${bfds(h.d)}: ${esc(h.t)}</p>`).join("")}</details>`:""}</details>`}).join("")}
- <h3 class="gh">Drivers</h3>${G.drv.map(d=>{const bk=(d.hol||[]).filter(x=>x>=G.day);return `<div class="gunit dpp">${bAvH(d.n,1)}<div class="dpb"><div class="dph"><b>${esc(d.full)}${d.agency?' <em class="chip p">Agency</em>':""}</b><span class="dtag">${esc(d.seen)}${d.adr?" · ADR":""}</span></div><small>£${d.rate.toFixed(2)}/h · ${d.agency?"agency, today only":"45 h contract"}</small>
+ <h3 class="gh">Drivers</h3>${G.drv.map(d=>{const bk=(d.hol||[]).filter(x=>x>=G.day),f=d.fat||0,cpcD=d.cpcExp*7-G.day,pills=[];
+  if(d.quit)pills.push(["bad","Leaving "+bfds(d.quit)]);if(f>=80)pills.push(["bad","Very tired"]);else if(f>=60)pills.push(["warn","Tired"]);if(d.morale<40)pills.push(["warn","Low morale"]);if(cpcD<0)pills.push(["bad","Driver CPC expired"]);else if(cpcD<60)pills.push(["warn","CPC due soon"]);if(bk.length)pills.push(["","Holiday booked"]);
+  const k="d"+d.id,isOpen=G.vx&&G.vx[k]!=null?G.vx[k]:pills.some(p=>p[0]==="bad");
+  return `<details class="gform bveh bdrv3" data-vx="${k}"${isOpen?" open":""}><summary class="bvh"><div class="gvi">${bAvH(d.n,1)}</div><div><b>${esc(d.full)}${d.agency?' <em class="chip p">Agency</em>':""}</b><small>${esc(d.seen)}${d.adr?" · ADR":""} · £${d.rate.toFixed(2)}/h · driven ${gdur(d.wk.dr)} this week</small><span class="bvst">${pills.length?pills.map(p=>`<em class="${p[0]}">${esc(p[1])}</em>`).join(""):`<em class="ok">${ic("check")}Fit to drive</em>`}</span></div><i class="bvch">${ic("arrow")}</i></summary>
   <div class="dstat"><div><small>Driving</small><b>${gdur(d.wk.dr)}</b></div><div><small>Other work</small><b>${gdur(d.wk.wo)}</b></div><div><small>Last week</small><b>${gdur(d.lw.dr)}</b></div></div>
-  <div class="dmet"><span>Tiredness</span><div class="bmor ft"><i style="width:${d.fat||0}%"></i></div><span>Morale</span><div class="bmor"><i style="width:${d.morale}%"></i></div></div>
-  ${d.agency?"":`<div class="dfoot"><span>Holiday left <b>${Math.max(0,28-(d.leave||0))} of 28 days</b></span><span>Driver CPC <b>to ${bfd(d.cpcExp*7)}</b></span></div>${bk.length?`<small>Holiday booked: ${bk.map(bfds).join(", ")}</small>`:""}${d.disc?`<small>On file: ${BDISC[d.disc].toLowerCase()}</small>`:""}${d.quit?`<small><b class="neg">Leaving ${bfds(d.quit)}</b></small>`:""}`}</div></div>`}).join("")}
+  <div class="dmet"><span>Tiredness</span><div class="bmor ft"><i style="width:${f}%"></i></div><span>Morale</span><div class="bmor"><i style="width:${d.morale}%"></i></div></div>
+  ${d.agency?`<small class="muted">Agency driver, today only.</small>`:`<div class="dfoot"><span>Holiday left <b>${Math.max(0,28-(d.leave||0))} of 28 days</b></span><span>Driver CPC <b>to ${bfd(d.cpcExp*7)}</b></span><span>Contract <b>45 h a week</b></span></div>${bk.length?`<small>Holiday booked: ${bk.map(bfds).join(", ")}</small>`:""}${d.disc?`<small>On file: ${BDISC[d.disc].toLowerCase()}</small>`:""}`}</details>`}).join("")}
  ${bWhy(["fat","emp"],"Looking after drivers")}`}
 function bMoney(){const rec=G.rec.reduce((a,r)=>a+r.amt,0),nx=G.rec.slice().sort((a,b)=>a.due-b.due)[0],wk=G.drv.reduce((a,d)=>a+d.guar*d.rate,0)+G.veh.reduce((a,v)=>a+(v.how==="lease"?BV[v.t].lease[0]:0)+(G.ins.motor?BV[v.t].ins:0),0)+(G.oc?G.oc.rent:0),fs=bFS(G.auth),avg=G.fsd.length?G.fsd.reduce((a,b)=>a+b,0)/G.fsd.length:bAvail();
  return `<div class="ggrid"><div><small>Bank</small><b class="${G.cash<0?"neg":""}">${gmoney(G.cash)}</b><small>Overdraft limit ${gmoney(G.od)}</small></div><div><small>Owed to you</small><b>${gmoney(rec)}</b><small>${nx?`Next ${gmoney(nx.amt)} on ${bfds(nx.due)}`:"Nothing outstanding"}</small></div>
@@ -8955,7 +9015,7 @@ const _bMA7=bMsgAns;bMsgAns=function(id,i){const m=G.phone.find(x=>x.id===id);
   if(i!==0){G.rep=Math.max(0,G.rep-.5);if(d)d.off=0}bWTop(m.out[3]);bSfx(m.out[0]==="ok"?"ok":m.out[0]==="bad"?"bad":"tap");bSave();bRender();return}
  _bMA7(id,i)};
 const _bAct7=bActPlus;bActPlus=function(a,v){
- if(a==="fv"){G.sub=G.sub||{};G.sub.fleet=v==="chk"?"Due dates":"Lorries";bRender();return 1}
+ if(a==="fv"){G.sub=G.sub||{};G.sub.fleet=v==="chk"?"Checks":"Lorries";bRender();return 1}
  if(a==="wcfu"){const[day,vid]=v.split("|");const r=G.wc[day]&&G.wc[day][vid];if(r){r.fu=1;G.ddr=G.ddr||{ok:0,bad:0};G.ddr.ok++;G.tmx=(G.tmx||0)+.25;const d=bDrv(r.did);if(d)d.morale=Math.max(0,d.morale-2);bToast(`Spoken to ${r.d}: debrief recorded.`)}bSave();bRender();return 1}
  if(a==="tpmi"){const T=G.trl.find(x=>x.id===+v);T.insp=G.day;T.odF=0;bPay(-90,`Trailer safety inspection, ${T.no}`,"maint");G.tmx=(G.tmx||0)+.25;bToast("Trailer inspected: report filed.");bSave();bRender();return 1}
  if(a==="ttest"){const T=G.trl.find(x=>x.id===+v);T.test=Math.max(T.test,G.day)+365;bPay(-160,`Trailer annual test, ${T.no}`,"maint");bToast("Trailer passed its annual test.");bSave();bRender();return 1}
@@ -9083,12 +9143,21 @@ const _bAct9d=bActPlus;bActPlus=function(a,v){if(a==="remset"){G.remOff=v==="0"?
 
 // section bar: long tabs get a sticky row of their sub-headings; tap one to jump straight there
 document.addEventListener("click",e=>{const sm=e.target.closest&&e.target.closest("details.bveh>summary");if(!sm||!G)return;const d=sm.parentElement,k=isNaN(+d.dataset.vx)?d.dataset.vx:+d.dataset.vx;setTimeout(()=>{G.vx=G.vx||{};G.vx[k]=d.open},0)},true);
+// sections that share a chip (fewer, clearer chips); "-" moves a section out (Grow's settings go to the Settings sheet)
+const BSUBG={grow:{"Achievements":"Your firm","The road to ten lorries":"Your firm","Rivals":"Work","Contracts":"Work","Your licence":"Licence","Licence changes":"Licence","Insurance":"Licence","Get a lorry":"Fleet and staff","Recruit":"Fleet and staff","Agency drivers":"Fleet and staff","Game":"-","Reminders":"-"},
+ money:{"Cash-flow forecast":"Cash","Money owed to you":"Cash","Bank statement":"Cash","Profit and loss":"Profit","Your real costs":"Profit","Rate card":"Prices","VAT":"VAT"},
+ fleet:{"Lorries":"Lorries","Trailers and tail lifts":"Lorries","London and clean air zones":"Lorries","Drivers":"Drivers","Coming up: next 8 weeks":"Checks","Daily walkaround checks":"Checks","Open defects":"Checks"}};
 const BSUBL={"Trailers and tail lifts":"Trailers","London and clean air zones":"London and CAZ","Coming up: next 8 weeks":"Due dates","Daily walkaround checks":"Walkarounds","Open defects":"Defects","Licence and policies":"Licence","Cash-flow forecast":"Cash flow","Money owed to you":"Owed to you","Bank statement":"Bank","Undertakings on your licence":"Undertakings","The road to ten lorries":"Goals","Your real costs":"Real costs","Profit and loss":"Profit and loss"};
 function bJumpBar(){const el=bEl&&bEl();if(!el||!G||G.ts||G.stage==="setup"||G.over||!["office","fleet","money","grow"].includes(G.tab))return;const pn=el.querySelector(".gpanel");if(!pn)return;
- const kids=[...pn.children],groups=[];{const f=kids[0];if(f&&!f.matches("h3.gh")){const ov=document.createElement("h3");ov.className="gh";ov.textContent=G.tab==="grow"?"Your firm":"Overview";f.before(ov);kids.unshift(ov)}}
- kids.forEach(k=>{if(k.matches("h3.gh")){const n=(k.childNodes[0]&&k.childNodes[0].textContent||k.textContent).trim();groups.push({h:k,n:BSUBL[n]||n,els:[]})}else if(groups.length)groups[groups.length-1].els.push(k)});
+ const kids=[...pn.children],groups=[];{const f=kids[0];if(f&&!f.matches("h3.gh")){const ov=document.createElement("h3");ov.className="gh";ov.dataset.syn=1;ov.textContent=G.tab==="grow"?"Your firm":"Overview";f.before(ov);kids.unshift(ov)}}
+ kids.forEach(k=>{if(k.matches("h3.gh")){const n=(k.childNodes[0]&&k.childNodes[0].textContent||k.textContent).trim(),gn=(BSUBG[G.tab]||{})[n];
+  if(gn==="-"){k.remove();groups.push({skip:1,els:[]});return}
+  const last=groups[groups.length-1],into=gn&&groups.find(g=>g.n===gn);
+  if(into){into.els.push(k);into.merged=1;groups.push({alias:into,els:into.els});return}
+  groups.push({h:k,n:gn||BSUBL[n]||n,els:[]})}else if(groups.length){const g=groups[groups.length-1];if(g.skip)k.remove();else g.els.push(k)}});
+ for(let i=groups.length-1;i>=0;i--)if(groups[i].skip||groups[i].alias)groups.splice(i,1);
  if(groups.length<2)return;G.sub=G.sub||{};const key=G.tab;let cur=groups.findIndex(g=>g.n===G.sub[key]);if(cur<0)cur=0;
- groups.forEach((g,i)=>{const on=i===cur;g.h.style.display="none";g.els.forEach(e=>e.style.display=on?"":"none")});
+ groups.forEach((g,i)=>{const on=i===cur;g.h.style.display="none";g.els.forEach(e=>e.style.display=on?"":"none")});groups.forEach((g,i)=>{if(!g.merged)return;g.els.forEach(e=>{if(e.matches("h3.gh"))e.classList.add("ghsub")});if(!g.h.dataset.syn){g.h.classList.add("ghsub");g.h.style.display=i===cur?"":"none"}});
  const bar=document.createElement("nav");bar.className="gsubt";bar.setAttribute("aria-label","Sections");
  groups.forEach((g,i)=>{const b=document.createElement("button");b.type="button";b.className=i===cur?"on":"";const alert=g.els.some(e=>e.matches(".bad")||e.querySelector("em.bad,.gl.bad,.crow.bad"));
   b.innerHTML=`${esc(g.n)}${alert&&i!==cur?'<i class="gdot"></i>':""}`;b.addEventListener("click",ev=>{ev.stopPropagation();if(i===cur)return;G.sub[key]=g.n;bSave();BSUBX=bar.scrollLeft;bRender();scrollTo(0,0)});bar.appendChild(b)});
@@ -9152,9 +9221,9 @@ const _bEnd8=bEndDay;bEndDay=function(){const F=bF(),xp0=F.xp;bMisGen();_bEnd8()
 function bDayWin(){const F=bF(),L=F.last;if(!L||!G.res||L.day!==G.res.day)return "";const l0=bLvAt(L.xp0),l1=bLvAt(F.xp),a=bLvBase(l1),b=bLvBase(l1+1);
  const from=l1>l0?0:Math.round((L.xp0-a)/(b-a)*100),to=Math.round((F.xp-a)/(b-a)*100);
  const msg=["Tomorrow's another day","Good shift","Great day's work","Perfect day!"][L.stars];
- return `<div class="fwin"><div class="fwst">${[0,1,2].map(i=>`<i class="${i<L.stars?"on":""}" style="--d:${.25+i*.25}s">${ic("star")}</i>`).join("")}</div><h2>${msg}</h2>
- <div class="fxpw"><span class="fxpn">+${L.tot} XP</span><div class="fbar xp big"><i data-to="${to}" style="width:${from}%"></i></div><small>Level ${l1} · ${esc(bLvName(l1))} · ${F.xp-a} / ${b-a} XP${bStreakNow()>1?` · ${bStreakNow()}-day streak`:""}</small></div>
- <ul class="fxpl">${L.it.map(x=>`<li><span>${esc(x[0])}</span><b>+${x[1]}</b></li>`).join("")}</ul>${F.mis&&F.mis.day===G.res.day?`<div class="fmis in">${F.mis.l.map(bMisRow).join("")}</div>`:""}</div>`}
+ return `<div class="fwin"><div class="fwrow"><div class="fwst">${[0,1,2].map(i=>`<i class="${i<L.stars?"on":""}" style="--d:${.25+i*.25}s">${ic("star")}</i>`).join("")}</div><div class="fwtx"><h2>${msg}</h2><span class="fxpn">+${L.tot} XP</span></div></div>
+ <div class="fxpw"><div class="fbar xp big"><i data-to="${to}" style="width:${from}%"></i></div><small>Level ${l1} · ${esc(bLvName(l1))} · ${F.xp-a} / ${b-a} XP${bStreakNow()>1?` · ${bStreakNow()}-day streak`:""}</small></div>
+ <details class="fxpd"><summary>Where the XP came from</summary><ul class="fxpl">${L.it.map(x=>`<li><span>${esc(x[0])}</span><b>+${x[1]}</b></li>`).join("")}</ul></details></div>`}
 const _bRep8=bReport;bReport=function(){return bDayWin()+_bRep8()};
 // achievements also give XP
 const _bAch8=bAchCheck;bAchCheck=function(){const n0=Object.keys(G.ach||{}).length;_bAch8();const n1=Object.keys(G.ach||{}).length;if(n1>n0)bXP(100*(n1-n0))};
@@ -9299,7 +9368,7 @@ function bDepot(){if(!G||!G.oc)return "";const S=bSky(),[un,oc]=bOfficeDue(),fd=
  <rect x="122" y="80" width="60" height="34" rx="2" fill="#f4f1e8"/><rect x="120" y="77" width="64" height="5" rx="1.5" fill="#6d6a61"/>${win(130,88)}${win(146,88)}<rect x="164" y="90" width="11" height="24" rx="1" fill="#8b8676"/>
  ${sign(124,64,56,"DRIVERS")}</g>
 <g><rect x="194" y="76" width="28" height="4" rx="1.5" fill="#c42b2b"/><rect x="206" y="80" width="3" height="34" fill="#a3a8b0"/><rect x="200" y="96" width="9" height="18" rx="1.5" fill="#e9ecef"/><rect x="201.6" y="98" width="5.8" height="4" rx=".8" fill="#1f2328"/><text x="208" y="74" text-anchor="middle" font-size="6.6" font-weight="700" fill="#8a9099">FUEL</text></g>
-<g class="dbld" data-a="dgo" data-v="fleet|Due dates" role="button" tabindex="0" aria-label="Workshop${fd?`: ${fd} due or open`:""}">
+<g class="dbld" data-a="dgo" data-v="fleet|Checks" role="button" tabindex="0" aria-label="Workshop${fd?`: ${fd} due or open`:""}">
  <path d="M226 114V58l55-16 55 16v56z" fill="#e3e8ee"/><path d="M224 59l57-17 57 17" fill="none" stroke="#2b3340" stroke-width="5" stroke-linejoin="round"/>
  ${[0,1,2,3,4,5,6,7,8,9,10].map(i=>`<path d="M${231+i*10} 60V114" stroke="#d3dae2" stroke-width="1"/>`).join("")}
  <rect x="247" y="70" width="68" height="44" rx="2" fill="${ws.length?"#3b4250":"#cbd3dc"}"/>${ws.length?"":[0,1,2,3,4,5,6,7].map(i=>`<path d="M247 ${74+i*5}h68" stroke="#b5bfca" stroke-width="1"/>`).join("")}${wsl}
@@ -9426,9 +9495,9 @@ let BMHOUR=-1;function bMapLive2(){const w=document.getElementById("bmapw");if(!
 // ---------- missions: one compact strip ----------
 const bMisShort=m=>{const p=bMisProg(m);return m.k==="ontime"?`${p[1]} on time`:m.k==="clean"?"No infringements":m.k==="earn"?`Invoice ${gmoney(p[1])}`:"Answer every call"};
 function bMisStrip(){if(!G.drv.length)return "";const M=bMisGen(),n=M.l.filter(m=>bMisProg(m)[2]).length;
- return `<div class="fmstrip" id="fmis"><div class="fmsh"><b>${ic("target")}Missions</b><span class="fstars" aria-label="${n} of 3 done">${[0,1,2].map(i=>`<i class="${i<n?"on":""}">${ic("star")}</i>`).join("")}</span></div><div class="fmsr">${M.l.map(m=>{const p=bMisProg(m),done=p[2],pc=done?1:Math.max(0,Math.min(1,p[1]?p[0]/p[1]:0)),C=2*Math.PI*15;
+ return `<div class="fmstrip" id="fmis"><div class="fmsh"><b>${ic("target")}Missions <span class="fmsx">+40 XP each</span></b><span class="fstars" aria-label="${n} of 3 done">${[0,1,2].map(i=>`<i class="${i<n?"on":""}">${ic("star")}</i>`).join("")}</span></div><div class="fmsr">${M.l.map(m=>{const p=bMisProg(m),done=p[2],pc=done?1:Math.max(0,Math.min(1,p[1]?p[0]/p[1]:0)),C=2*Math.PI*15;
   const sub=m.k==="clean"?(p[4]?`${p[4]} so far`:"So far, so good"):m.k==="calls"?(p[4]?`${p[4]} waiting`:"All answered"):p[3]?`${gmoney(p[0])}`:`${p[0]} of ${p[1]}`;
-  return `<div class="fmp ${done?"done":""}" title="${esc(m.t)}"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" class="tr"/><circle cx="18" cy="18" r="15" class="pg" stroke-dasharray="${(pc*C).toFixed(1)} ${C.toFixed(1)}"/></svg><span class="fmi">${ic(done?"check":m.k==="ontime"?"truck":m.k==="clean"?"shield":m.k==="earn"?"pound":"phone2")}</span><b>${esc(bMisShort(m))}</b><small>${sub} · +40 XP</small></div>`}).join("")}</div></div>`}
+  return `<div class="fmp ${done?"done":""}" title="${esc(m.t)}"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" class="tr"/><circle cx="18" cy="18" r="15" class="pg" stroke-dasharray="${(pc*C).toFixed(1)} ${C.toFixed(1)}"/></svg><span class="fmi">${ic(done?"check":m.k==="ontime"?"truck":m.k==="clean"?"shield":m.k==="earn"?"pound":"phone2")}</span><b>${esc(bMisShort(m))}</b><small>${sub}</small></div>`}).join("")}</div></div>`}
 bMisCard=function(){return bMisStrip()};
 
 // ---------- the run screen: missions strip, controls, map, then each lorry ----------
@@ -9681,6 +9750,46 @@ const _bOfficeMeta=bOffice;bOffice=function(){const h=_bOfficeMeta();if(!G.drv.l
  const card=`<div class="gform bocu"><div class="gfh"><b>${ic("cal")}Coming up</b><small>${C.length?"Due in the next two weeks, or overdue":"Nothing due in the next two weeks"}</small></div>${C.map(x=>{const o=x.d<G.day,s=x.d-G.day<=7;return `<div class="crow ${o?"bad":s?"warn":""}"><div class="cd"><b>${o?"Overdue":bfds(x.d)}</b><small>${o?`was ${bfds(x.d)}`:x.d===G.day?"today":`in ${x.d-G.day} days`}</small></div><div class="ct"><b>${esc(x.t)}</b><small>${esc(x.w)}</small></div>${x.a&&G.phase==="plan"?`<button type="button" class="gmini" data-a="${x.a}" data-v="${x.v}">${o||s?"Do it":"Book"}</button>`:""}</div>`}).join("")}</div>`;
  const i=h.indexOf('<a class="gtrcard"');return i<0?card+h:h.slice(0,i)+card+h.slice(i)};
 try{window.__boss.bDepotL=o=>bDepot(o)}catch(e){}
+
+// ===== Game v14 UX: docked action bar, toasts under the pinned bar, Settings sheet, livery accent, empty states =====
+// Loaded after boss_meta. Wrappers only.
+Object.assign(P,{gear:"M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zM19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-2.6-1.5L14 2.5h-4l-.4 2.5A7.6 7.6 0 0 0 7 6.5l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 3l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.6 7.6 0 0 0 2.6-1.5l2.4 1 2-3.4z"});
+
+// ---------- livery colour becomes the accent (buttons, highlights, active tab); status colours stay as they are ----------
+const BACC={blue:["#0a62c9","#5aa2ff"],red:["#b3122e","#ff7a8a"],green:["#13703f","#4cc98a"],orange:["#b8530b","#ffa25c"],purple:["#5b3cc4","#a693ff"],black:["#2a2f36","#d7dbe0"],gold:["#8a6a0e","#e3bd4f"]};
+function bAccApply(){const a=BACC[(G&&G.liv)||"blue"]||BACC.blue;document.body.style.setProperty("--acc",`light-dark(${a[0]},${a[1]})`)}
+
+// ---------- toasts: under the pinned bar, stacked, never over the action bar ----------
+bToast=function(t){let box=document.querySelector(".gtoasts");if(!box){box=document.createElement("div");box.className="gtoasts";box.setAttribute("role","status");box.setAttribute("aria-live","polite");document.body.appendChild(box)}
+ const h=document.querySelector("#v-game:not([hidden]) .fhud")||document.querySelector("#v-game:not([hidden]) .gtopb"),top=h?Math.max(8,h.getBoundingClientRect().bottom+8):12;box.style.top=top+"px";
+ if([...box.children].some(x=>x.textContent===t&&!x.classList.contains("out")))return;[...box.children].slice(0,-1).forEach(x=>x.remove());const e=document.createElement("div");e.className="gtoast";e.textContent=t;box.appendChild(e);
+ setTimeout(()=>{e.classList.add("out");setTimeout(()=>{e.remove();if(!box.children.length)box.remove()},260)},2800)};
+
+// ---------- docked action bar: the day's main button always sits just above the tabs ----------
+function bDock(el){el.querySelectorAll(".bdock").forEach(x=>x.remove());if(!G||G.stage==="setup"||G.over||G.tab!=="today"||G.ts||G.call||G.lastOut)return document.body.classList.remove("hasdock");
+ let btn=null,info="";const pn=el.querySelector(".gpanel")||el;
+ if(G.phase==="plan"){btn=pn.querySelector(".gend .btn");const n=G.jobs.filter(j=>j.date===G.day&&(j.a||j.sub)).length,ck=el.querySelectorAll(".bchk .bcr").length,dn=el.querySelectorAll(".bchk .bcr.dn").length;info=ck?(dn===ck?"Ready to go":`${dn} of ${ck} ready`):""}
+ else if(G.phase==="report"){btn=pn.querySelector('[data-a="nextday"]');info=G.res?`${gmoney((G.res.jobs||[]).reduce((a,j)=>a+(j.amt||j.pay||0),0))} invoiced today`:""}
+ else if(G.phase==="week"){btn=pn.querySelector('[data-a="monday"]');info=G.wres?`Week ${G.wres.wk} closed`:""}
+ if(!btn)return document.body.classList.remove("hasdock");
+ const d=document.createElement("div");d.className="bdock";d.innerHTML=`<div class="bdi"><span class="bdt">${esc(info)}</span></div>`;const g=btn.closest(".gend");btn.classList.remove("wide","mt16");btn.classList.add("bdb");d.firstChild.appendChild(btn);
+ if(g)g.classList.add("bdocked");el.appendChild(d);document.body.classList.add("hasdock")}
+
+// ---------- Settings: sound, vibration, difficulty, guide, reminders and a new firm, out of Grow ----------
+function bSettingsHTML(){const w=document.createElement("div");w.innerHTML=bGrow();const out=[];let take=false;
+ [...w.children].forEach(k=>{if(k.matches("h3.gh")){const n=(k.childNodes[0]&&k.childNodes[0].textContent||k.textContent).trim();take=n==="Game"||n==="Reminders";if(take)out.push(`<h3 class="gh">${n==="Game"?"Game":"Office reminders"}</h3>`);return}if(take)out.push(k.outerHTML)});
+ return out.join("")}
+function bSettings(){document.querySelectorAll(".gsheet.bset").forEach(x=>x.remove());const el=document.createElement("div");el.className="gsheet bset";
+ const draw=()=>{el.innerHTML=`<div class="gsb"><div class="gsh"><b>Settings</b><small>${esc(G.co||"")}</small></div>${bSettingsHTML()}<button type="button" class="btn ghost wide" data-x="1">Done</button></div>`};draw();
+ el.addEventListener("click",e=>{if(e.target===el||e.target.closest("[data-x]")){el.remove();return}const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;bAct(a,b.dataset.v,b);if(a==="restart"||a==="new"||!document.body.contains(el))return el.remove();setTimeout(()=>{if(document.body.contains(el))draw()},0)});
+ document.body.appendChild(el)}
+
+// ---------- render hook ----------
+const _bRenUx=bRender;bRender=function(){if(G)bAccApply();_bRenUx();const el=bEl&&bEl();if(!el||!G)return;
+ const tb=el.querySelector(".gtopb");if(tb&&!tb.querySelector(".gset")&&G.stage!=="setup"){const h=tb.querySelector(".ghelp");const s=document.createElement("button");s.type="button";s.className="ghelp gset";s.dataset.a="settings";s.setAttribute("aria-label","Settings");s.innerHTML=ic("gear");if(h)h.before(s)}
+ bDock(el)};
+const _bActUx=bActPlus;bActPlus=function(a,v){if(a==="settings"){bSettings();return 1}return _bActUx(a,v)};
+try{Object.assign(window.__boss,{bSettings,bDock,bAccApply})}catch(e){}
 
 // ---------- Paper 2: full CILT-style case study papers ----------
 // Each paper: a fictional company in the six standard CILT sections, then 3 questions x 20 marks.

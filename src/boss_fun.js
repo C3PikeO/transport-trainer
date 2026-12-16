@@ -54,9 +54,9 @@ const _bEnd8=bEndDay;bEndDay=function(){const F=bF(),xp0=F.xp;bMisGen();_bEnd8()
 function bDayWin(){const F=bF(),L=F.last;if(!L||!G.res||L.day!==G.res.day)return "";const l0=bLvAt(L.xp0),l1=bLvAt(F.xp),a=bLvBase(l1),b=bLvBase(l1+1);
  const from=l1>l0?0:Math.round((L.xp0-a)/(b-a)*100),to=Math.round((F.xp-a)/(b-a)*100);
  const msg=["Tomorrow's another day","Good shift","Great day's work","Perfect day!"][L.stars];
- return `<div class="fwin"><div class="fwst">${[0,1,2].map(i=>`<i class="${i<L.stars?"on":""}" style="--d:${.25+i*.25}s">${ic("star")}</i>`).join("")}</div><h2>${msg}</h2>
- <div class="fxpw"><span class="fxpn">+${L.tot} XP</span><div class="fbar xp big"><i data-to="${to}" style="width:${from}%"></i></div><small>Level ${l1} · ${esc(bLvName(l1))} · ${F.xp-a} / ${b-a} XP${bStreakNow()>1?` · ${bStreakNow()}-day streak`:""}</small></div>
- <ul class="fxpl">${L.it.map(x=>`<li><span>${esc(x[0])}</span><b>+${x[1]}</b></li>`).join("")}</ul>${F.mis&&F.mis.day===G.res.day?`<div class="fmis in">${F.mis.l.map(bMisRow).join("")}</div>`:""}</div>`}
+ return `<div class="fwin"><div class="fwrow"><div class="fwst">${[0,1,2].map(i=>`<i class="${i<L.stars?"on":""}" style="--d:${.25+i*.25}s">${ic("star")}</i>`).join("")}</div><div class="fwtx"><h2>${msg}</h2><span class="fxpn">+${L.tot} XP</span></div></div>
+ <div class="fxpw"><div class="fbar xp big"><i data-to="${to}" style="width:${from}%"></i></div><small>Level ${l1} · ${esc(bLvName(l1))} · ${F.xp-a} / ${b-a} XP${bStreakNow()>1?` · ${bStreakNow()}-day streak`:""}</small></div>
+ <details class="fxpd"><summary>Where the XP came from</summary><ul class="fxpl">${L.it.map(x=>`<li><span>${esc(x[0])}</span><b>+${x[1]}</b></li>`).join("")}</ul></details></div>`}
 const _bRep8=bReport;bReport=function(){return bDayWin()+_bRep8()};
 // achievements also give XP
 const _bAch8=bAchCheck;bAchCheck=function(){const n0=Object.keys(G.ach||{}).length;_bAch8();const n1=Object.keys(G.ach||{}).length;if(n1>n0)bXP(100*(n1-n0))};
