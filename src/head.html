@@ -142,7 +142,7 @@ details.more{margin-top:12px}
 details.more summary{cursor:pointer;font-weight:600;min-height:36px;display:flex;align-items:center;gap:6px;color:var(--ink)}
 .ring{display:block}
 .ring .t{stroke:var(--soft)}
-.m1{--mc:var(--blue)}.m2{--mc:var(--green)}.m3{--mc:var(--amber)}.m4{--mc:var(--purple)}.m5{--mc:var(--teal,#0a8f8f)}
+.m1{--mc:var(--blue)}.m2{--mc:var(--green)}.m3{--mc:var(--amber)}.m4{--mc:var(--purple)}.m5{--mc:var(--teal,#0a8f8f)}.m6{--mc:#c0396b}
 
 /* home */
 .hello{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 20px;align-items:end}
@@ -534,7 +534,7 @@ body.focus .asof{display:none!important}
 .lmeta.big{font-size:15px;margin-top:16px}
 .lres{display:grid;gap:6px}
 .lgo{background:var(--mc);font-size:17px;min-height:54px}
-#v-session.m1,#v-session.m2,#v-session.m3,#v-session.m4,#v-session.m5{--x:0}
+#v-session.m1,#v-session.m2,#v-session.m3,#v-session.m4,#v-session.m5,#v-session.m6{--x:0}
 .lbody{padding:8px 0 190px}
 .lscr{animation:lin .28s ease-out}
 .lscr.rev{animation:linr .28s ease-out}
@@ -977,6 +977,20 @@ details.bveh[open]>summary{margin-bottom:10px}
 .dsf{display:flex;gap:6px;align-items:center;font-size:13px;font-weight:800;padding:6px 8px;border-radius:10px;margin:2px 0}
 .dsf .i{width:15px;height:15px;flex:none}
 .dsf.r{background:color-mix(in srgb,var(--red) 10%,transparent);color:var(--red)}.dsf.a{background:color-mix(in srgb,var(--amber) 14%,transparent);color:var(--amber)}
+/* ---- Unit 6 video templates ---- */
+.vfrc{width:100%;max-width:440px;display:grid;justify-items:center;gap:10px}
+.frsvg{width:100%;height:auto;overflow:visible}
+.frsvg .ftr{fill:#e9edf2;stroke:#bcc5d0;stroke-width:1.5}.frsvg .fcb{fill:var(--mc)}.frsvg .fws{fill:#dbeafe}
+.frsvg .fld{fill:color-mix(in srgb,var(--amber) 35%,#fff);stroke:var(--amber);stroke-width:2}
+.frsvg .flt{font-size:13px;font-weight:900;text-anchor:middle;fill:#5a3b00}
+.frsvg .fcap{font-size:11px;font-weight:700;fill:var(--mute);text-anchor:middle}
+.frsvg .far{fill:none;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.frsvg .fa.in .far{stroke-dashoffset:0;transition:stroke-dashoffset .8s ease}
+.frsvg .fa .far{stroke:var(--red)}.frsvg .far.f1{stroke-width:9}.frsvg .far.f2{stroke-width:5}
+.frsvg .fah{fill:var(--red)}
+.frsvg .fsub{font-size:11px;font-weight:800;fill:var(--mute);text-anchor:middle}.frsvg .far.f3{stroke-width:4;stroke-dasharray:3 4;stroke-dashoffset:0;opacity:0}.frsvg .fa.in .far.f3{opacity:.5}
+.frsvg .fat{font-size:15px;font-weight:900;fill:var(--red);text-anchor:middle}.frsvg .fat.l{text-anchor:start}
+.frsvg g.cue{transform:none}
 /* ---- Unit 5 video templates ---- */
 .vbay,.vstr,.vcrv,.vplt,.vcal,.vcyc,.vlvl,.vchn{width:100%;max-width:440px;display:grid;justify-items:center;gap:10px}
 .vbay>.vhd,.vstr>.vhd,.vcrv>.vhd,.vplt>.vhd,.vcal>.vhd,.vcyc>.vhd,.vlvl>.vhd,.vchn>.vhd{margin-bottom:2px}

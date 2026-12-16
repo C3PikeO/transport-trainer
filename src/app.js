@@ -242,7 +242,7 @@ function renderToday(){
 function lstate(k){const l=st.learn[k]||{};return l.d?"done":l.b?`Best check ${l.b}%`:l.r?"Lesson read":"Not started"}
 
 // ---------- hub pages: boxes that open one section at a time ----------
-const UC=["var(--blue)","var(--green)","var(--amber)","var(--purple)","#0a8f8f"];
+const UC=["var(--blue)","var(--green)","var(--amber)","var(--purple)","#0a8f8f","#c0396b"];
 const HUB=items=>`<div class="hub">${items.map(x=>`<a class="hcard" href="#${x.h}" style="--tc:${x.c||"var(--blue)"}"><span class="hi">${ic(x.i)}</span><span class="ht"><b>${esc(x.t)}</b>${x.d?`<span class="hd">${esc(x.d)}</span>`:""}${x.p!=null?`<span class="hbar" aria-hidden="true"><i style="width:${Math.max(0,Math.min(100,x.p))}%"></i></span>`:""}${x.m?`<span class="hm">${esc(x.m)}</span>`:""}</span></a>`).join("")}</div>`;
 const BACK=(h,t)=>`<a class="back" href="#${h}">${ic("left")}${esc(t)}</a>`;
 const PHEAD=(t,d)=>`<div><h1 class="h2" style="font-size:26px">${esc(t)}</h1>${d?`<p class="muted mt8">${d}</p>`:""}</div>`;
@@ -263,7 +263,7 @@ function renderLearn(k){
  V.innerHTML=`<div class="stack">${PHEAD("Staff training","Pick a unit. Each one has explainer videos, lessons, flashcards, a unit test and a summary sheet.")}
  ${due?`<a class="card dailyup" href="#today"><span class="nodeico">${ic("flame")}</span><span><b>${due} review${due===1?"":"s"} due today</b><br><span class="small">Keep what you've learned fresh. About ${Math.max(1,Math.round(due*.6))} min.</span></span>${ic("arrow")}</a>`:""}
  ${nk?`<a class="card nextup ${MC(nk)}" href="#${st.learn[nk]&&st.learn[nk].r?"learn":"lesson"}/${nk}"><span class="nodeico">${ic("book")}</span><span><span class="eyebrow">Continue · ${esc(MODOF(nk))}</span><br><b style="font-size:18px">${esc(T[nk])}</b><br><span class="small">${st.learn[nk]&&st.learn[nk].r?"Lesson read. Next: pass the check.":"Start with the lesson."}</span></span></a>`:""}
- ${HUB(PATH.map((p,mi)=>{const done=p.k.filter(t=>st.learn[t]&&st.learn[t].d).length,rd=Math.round(p.k.reduce((a,t)=>a+ready(t),0)/p.k.length);return {h:"learn/u"+(mi+1),c:UC[mi],i:["users","shield","truck","chart","star"][mi]||"book",t:p.m,d:`Unit ${mi+1} · ${p.k.length} topics`,p:done/p.k.length*100,m:`${done} of ${p.k.length} done · ${rd}% ready`}}).concat([
+ ${HUB(PATH.map((p,mi)=>{const done=p.k.filter(t=>st.learn[t]&&st.learn[t].d).length,rd=Math.round(p.k.reduce((a,t)=>a+ready(t),0)/p.k.length);return {h:"learn/u"+(mi+1),c:UC[mi],i:["users","shield","truck","chart","star","target"][mi]||"book",t:p.m,d:`Unit ${mi+1} · ${p.k.length} topics`,p:done/p.k.length*100,m:`${done} of ${p.k.length} done · ${rd}% ready`}}).concat([
   {h:"learn/about",c:"var(--rest)",i:"info",t:"How it works and the exam",d:"The three steps, and the Paper 1 and Paper 2 format"},
   {h:"learn/terms",c:"var(--rest)",i:"book",t:"Key terms",d:"Searchable glossary of the words used"}]))}</div>`;
 }
