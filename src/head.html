@@ -1644,14 +1644,11 @@ body.gm .gend{bottom:calc(env(safe-area-inset-bottom) + 80px)}
 .game .bdiff .bopt::before{content:"";position:absolute;left:14px;top:19px;width:9px;height:9px;border-radius:50%;background:var(--c,var(--blue))}
 .game .bdiff .bopt:nth-child(1){--c:var(--green)}.game .bdiff .bopt:nth-child(3){--c:var(--red)}
 .game .bdiff .bopt b{font-size:17px;font-weight:650}
-/* pinned header: one-line HUD after scrolling */
-.fmb{display:none;font-size:15px;font-weight:650;white-space:nowrap;font-variant-numeric:tabular-nums}.fmb.neg{color:var(--red)}
-body.fmini .fhud{padding-top:6px;padding-bottom:6px;gap:0}
-body.fmini .fhud .fst{display:none}
-body.fmini .fhud .flv{width:30px;height:30px}body.fmini .fhud .flv b{font-size:13px}body.fmini .fhud .flv small{display:none}
-body.fmini .fhud .fxt small{display:none}body.fmini .fhud .fmb{display:block}
-body.fmini .fhud .bclk em{font-size:14px;padding:3px 8px}body.fmini .fhud .fstreak{padding:3px 7px}
-body.fmini .fh1{grid-template-columns:auto 1fr auto auto}
+/* pinned header: the level row stays; the stats card scrolls with the page */
+.fstw{padding:10px 0 0}
+.fxx{display:grid;justify-items:end}.fxx>span{grid-area:1/1;transition:opacity .2s}
+.fmb{opacity:0;font-size:15px;font-weight:650;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}.fmb.neg{color:var(--red)}
+body.fsoff .fxx .fmb{opacity:1}body.fsoff .fxx .fxpc{opacity:0}
 /* ---------- v11 extra */
 .dpb{display:grid;gap:6px;min-width:0;flex:1}.dph{display:flex;justify-content:space-between;align-items:center;gap:8px}.dph b{font-size:16px;font-weight:650}
 .dtag{font-size:12px;font-weight:650;padding:3px 8px;border-radius:99px;background:var(--soft);color:var(--ink);white-space:nowrap}

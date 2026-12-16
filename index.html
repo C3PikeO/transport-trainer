@@ -1644,14 +1644,11 @@ body.gm .gend{bottom:calc(env(safe-area-inset-bottom) + 80px)}
 .game .bdiff .bopt::before{content:"";position:absolute;left:14px;top:19px;width:9px;height:9px;border-radius:50%;background:var(--c,var(--blue))}
 .game .bdiff .bopt:nth-child(1){--c:var(--green)}.game .bdiff .bopt:nth-child(3){--c:var(--red)}
 .game .bdiff .bopt b{font-size:17px;font-weight:650}
-/* pinned header: one-line HUD after scrolling */
-.fmb{display:none;font-size:15px;font-weight:650;white-space:nowrap;font-variant-numeric:tabular-nums}.fmb.neg{color:var(--red)}
-body.fmini .fhud{padding-top:6px;padding-bottom:6px;gap:0}
-body.fmini .fhud .fst{display:none}
-body.fmini .fhud .flv{width:30px;height:30px}body.fmini .fhud .flv b{font-size:13px}body.fmini .fhud .flv small{display:none}
-body.fmini .fhud .fxt small{display:none}body.fmini .fhud .fmb{display:block}
-body.fmini .fhud .bclk em{font-size:14px;padding:3px 8px}body.fmini .fhud .fstreak{padding:3px 7px}
-body.fmini .fh1{grid-template-columns:auto 1fr auto auto}
+/* pinned header: the level row stays; the stats card scrolls with the page */
+.fstw{padding:10px 0 0}
+.fxx{display:grid;justify-items:end}.fxx>span{grid-area:1/1;transition:opacity .2s}
+.fmb{opacity:0;font-size:15px;font-weight:650;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}.fmb.neg{color:var(--red)}
+body.fsoff .fxx .fmb{opacity:1}body.fsoff .fxx .fxpc{opacity:0}
 /* ---------- v11 extra */
 .dpb{display:grid;gap:6px;min-width:0;flex:1}.dph{display:flex;justify-content:space-between;align-items:center;gap:8px}.dph b{font-size:16px;font-weight:650}
 .dtag{font-size:12px;font-weight:650;padding:3px 8px;border-radius:99px;background:var(--soft);color:var(--ink);white-space:nowrap}
@@ -9134,9 +9131,9 @@ function bMisCard(){if(!G.drv.length)return "";const M=bMisGen();const n=M.l.fil
 
 // ---------- HUD ----------
 const _bHud8=bHud;bHud=function(){const F=bF(),l=bLvAt(F.xp),a=bLvBase(l),b=bLvBase(l+1),pc=Math.round((F.xp-a)/(b-a)*100),st=bStreakNow(),bd=bBand(),clock=G.phase==="run"?ghm(G.t):G.phase==="plan"?"05:45":"";
- return `<div class="ghud fhud"><div class="fh1"><div class="flv" title="Firm level"><b>${l}</b><small>LV</small></div><div class="fxp"><div class="fxt"><b>${esc(bLvName(l))}</b><small>${F.xp-a} / ${b-a} XP</small></div><div class="fbar xp"><i style="width:${pc}%"></i></div></div>
- <b class="fmb ${G.cash<0?"neg":""}">${gmoney(G.cash)}</b><div class="bclk"><div class="fday"><b>${bfds(G.day)}</b><span>Week ${bWeek()} · Q${G.q}</span></div>${st?`<span class="fstreak" title="Days in a row you've played">${ic("flame")}<b>${st}</b></span>`:""}${clock?`<em class="${G.phase==="run"?"live":""}">${G.phase==="run"&&G.run?`<i></i>`:""}${clock}</em>`:""}</div></div>
- <div class="gst fst"><div class="fcash"><i class="fic">${ic("pound")}</i><div><small>Bank</small><b class="${G.cash<0?"neg":""}" id="fcash" data-v="${Math.round(G.cash)}">${gmoney(G.cash)}</b></div></div>
+ return `<div class="ghud fhud"><div class="fh1"><div class="flv" title="Firm level"><b>${l}</b><small>LV</small></div><div class="fxp"><div class="fxt"><b>${esc(bLvName(l))}</b><small class="fxx"><span class="fxpc">${F.xp-a} / ${b-a} XP</span><span class="fmb ${G.cash<0?"neg":""}" aria-hidden="true">${gmoney(G.cash)}</span></small></div><div class="fbar xp"><i style="width:${pc}%"></i></div></div>
+ <div class="bclk"><div class="fday"><b>${bfds(G.day)}</b><span>Week ${bWeek()} · Q${G.q}</span></div>${st?`<span class="fstreak" title="Days in a row you've played">${ic("flame")}<b>${st}</b></span>`:""}${clock?`<em class="${G.phase==="run"?"live":""}">${G.phase==="run"&&G.run?`<i></i>`:""}${clock}</em>`:""}</div></div></div>
+ <div class="fstw"><div class="gst fst"><div class="fcash"><i class="fic">${ic("pound")}</i><div><small>Bank</small><b class="${G.cash<0?"neg":""}" id="fcash" data-v="${Math.round(G.cash)}">${gmoney(G.cash)}</b></div></div>
  <div><i class="fic rep">${ic("shield")}</i><div><small>Repute</small><span class="grep">${[0,1,2,3,4].map(i=>`<i class="${G.rep>=i+1?"on":G.rep>i?"half":""}">${ic("star")}</i>`).join("")}</span></div></div>
  <div><i class="fic oc ${bd[0]}">${ic("chart")}</i><div><small>OCRS</small><span class="gband ${bd[0]}"><i></i>${bd[1]}</span></div></div></div></div>`};
 
@@ -9180,11 +9177,12 @@ const _bCoach8=bCoachCard;bCoachCard=function(){const h=_bCoach8();return h?h.re
 try{Object.assign(window.__boss,{bXP,bLvAt,bMisGen,bMisProg,bF})}catch(e){}
 
 // ---------- pinned header: HUD shrinks to one line once you scroll; section menu sits under it ----------
-let BMINI=0;function bMiniSet(on){if(on===BMINI)return;BMINI=on;document.body.classList.toggle("fmini",!!on);bHudH()}
+// the slim level row stays pinned; the bank/repute/OCRS card scrolls away with the page, and the bank figure fades into the pinned row once it has gone
+let BSOFF=0;function bSoff(){const w=document.querySelector("#v-game .fstw"),h=document.querySelector("#v-game .fhud");const on=!!(w&&h&&document.body.classList.contains("gm")&&w.getBoundingClientRect().bottom<h.getBoundingClientRect().bottom+4);if(on!==!!BSOFF){BSOFF=on;document.body.classList.toggle("fsoff",on)}}
 function bHudH(){const el=bEl&&bEl();if(!el)return;const h=el.querySelector(".ghud");el.style.setProperty("--hudh",(h?h.offsetHeight:0)+"px")}
-addEventListener("scroll",()=>{if(!document.body.classList.contains("gm"))return bMiniSet(0);const y=scrollY;if(!BMINI&&y>140)bMiniSet(1);else if(BMINI&&y<10)bMiniSet(0)},{passive:true});
-addEventListener("resize",()=>bHudH());
-const _bRen8b=bRender;bRender=function(){_bRen8b();if(scrollY<10)bMiniSet(0);bHudH()};
+addEventListener("scroll",bSoff,{passive:true});
+addEventListener("resize",()=>{bHudH();bSoff()});
+const _bRen8b=bRender;bRender=function(){_bRen8b();bHudH();bSoff()};
 
 // ===== Game art (v11): driver portraits, lorry drawings, the depot home screen =====
 // Loaded after boss_fun. Pure SVG, no images, deterministic from names and ids.
