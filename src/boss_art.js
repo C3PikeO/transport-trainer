@@ -42,7 +42,7 @@ function bFace(name){const n=String(name||"?"),h=bHash(n),r=k=>(h>>>k)%997,first
 const BORGAV=[[/commissioner|tribunal/i,"shield","#2b3a55"],[/dvsa|dvla|examiner/i,"shield","#0a62c9"],[/hmrc|payroll|charges|insolv|bank/i,"pound","#18794e"],[/dealer|workshop|garage/i,"wrench","#5b6068"],
  [/reminder|office/i,"cal","#6b4fd8"],[/news/i,"doc","#5b6068"],[/border|eurotunnel|transport for london|tfl|police/i,"map","#b45d00"],[/customer|ltd|plc|logistics|foods|freight|haulage|group|supplies|retail/i,"box","#b45d00"]];
 function bAvH(name,big){const n=String(name||"?"),first=n.split(/[ ,.]/)[0],drv=(typeof G!=="undefined"&&G&&G.drv||[]).some(d=>n===d.n||n.startsWith(d.n+" ")||n.startsWith(d.n+","));
- const person=drv||/driver|foreman|secretary|mechanic|manager|fitter|planner/i.test(n)||(typeof BFN!=="undefined"&&BFN.includes(first)&&!/ltd|plc|&/i.test(n));
+ const person=drv||/driver|director|foreman|secretary|mechanic|manager|fitter|planner|accountant|supervisor/i.test(n)||(typeof BFN!=="undefined"&&BFN.includes(first)&&!/ltd|plc|&/i.test(n));
  if(/^(TC|VE)$/.test(n))return `<span class="gav gorg${big?" big":""}" style="--av:${n==="TC"?"#2b3a55":"#0a62c9"}">${ic("shield")}</span>`;
  if(!person){const org=BORGAV.find(o=>o[0].test(n))||[0,"box","#b45d00"];return `<span class="gav gorg${big?" big":""}" style="--av:${org[2]}">${ic(org[1])}</span>`}
  return `<span class="gav gpt${big?" big":""}" title="${esc(n)}">${bFace(n)}</span>`}
@@ -82,22 +82,22 @@ function bSky(){const m=G.phase==="run"?G.t:G.phase==="report"?18*60:5*60+45,hr=
 function bDepot(){if(!G||!G.oc)return "";const S=bSky(),[un,oc]=bOfficeDue(),fd=bFleetDue(),cap=G.oc.cap,V=G.veh,run=G.phase==="run";
  const out=v=>run&&G.trips&&G.trips.some(tr=>tr.v===v.id&&G.t>=tr.st&&G.t<tr.en),away=v=>!!v.loc,shop=v=>!!v.vor&&!out(v)&&!away(v);
  const parked=V.filter(v=>!out(v)&&!away(v)&&!shop(v)),gone=V.filter(v=>out(v)||away(v)),ws=V.filter(shop);
- const free=G.drv.filter(d=>!d.sick&&!d.onhol&&!d.off&&!d.loc&&!(run&&G.trips&&G.trips.some(tr=>tr.d===d.id&&G.t>=tr.st&&G.t<tr.en))).slice(0,4);
+ const free=G.drv.filter(d=>!d.sick&&!d.onhol&&!d.off&&!d.loc&&!(run&&G.trips&&G.trips.some(tr=>tr.d===d.id&&G.t>=tr.st&&G.t<tr.en))).slice(0,3);
  const badge=(x,y,n,lab)=>n?`<g class="dbad" transform="translate(${x} ${y})"><circle r="9" fill="#c42b2b"/><circle r="9" fill="none" stroke="#fff" stroke-width="2"/><text y="3.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">${n>9?"9+":n}</text><title>${lab}</title></g>`:"";
  const sign=(x,y,w,t)=>`<rect x="${x}" y="${y}" width="${w}" height="11" rx="2.5" fill="#1f2328"/><text x="${x+w/2}" y="${y+8}" text-anchor="middle" font-size="7" font-weight="700" letter-spacing=".8" fill="#fff">${t}</text>`;
  // bays: front row (closer, bigger) fills first, then the back row; up to 7 shown
  const nb=Math.min(7,Math.max(cap,V.length)),n0=Math.min(3,nb),n1=Math.min(4,nb-n0),slots=[];
  for(let i=0;i<n0;i++)slots.push({x:14+i*111,y:202,w:104,sc:.48});
  for(let i=0;i<n1;i++)slots.push({x:26+i*80,y:160,w:76,sc:.37});
- const LW={artic:214,r26:170,r18:154};let bays="",lor="";
+ const LW={artic:214,r26:170,r18:154};let bays="",lor="",txt="";
  slots.forEach((s,i)=>{const d=s.sc>.4?26:20,first=i===0||(i===n0&&s.sc<.4);bays+=(first?`<path d="M${s.x} ${s.y+3}l${d*.25} -${d}" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>`:"")+`<path d="M${s.x+s.w+(s.sc>.4?3.5:2)} ${s.y+3}l${d*.25} -${d}" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>`;
   const v=parked[i],cx=(s.x+s.w/2+d*.12).toFixed(1);
   if(v){const lw=LW[v.t]||150,sc=Math.min(s.sc,(s.w-6)/lw),w=lw*sc;
-   lor+=`<g class="dlor ${s.sc>.4?"rf":"rb"}" style="--i:${i}" data-a="dgo" data-v="fleet|Lorries" role="button" tabindex="0" aria-label="${esc(v.reg)}"><g transform="translate(${(s.x+(s.w-w)/2+d*.12).toFixed(1)} ${(s.y-64*sc+1).toFixed(1)}) scale(${sc.toFixed(3)})">${bLorry(v.t,{u:1}).replace(/^<svg[^>]*>|<\/svg>$/g,"")}</g></g><text x="${cx}" y="${s.y+11}" text-anchor="middle" font-size="${s.sc>.4?7.6:6.8}" font-weight="700" fill="#5b6068">${esc(v.reg)}</text>`}
-  else if(i<cap){const g=gone[i-parked.length];lor+=`<text x="${cx}" y="${s.y-8}" text-anchor="middle" font-size="7.2" font-weight="600" fill="#8a9099">${g?(away(g)?"Away overnight":"On the road"):"Free bay"}</text>${g?`<text x="${cx}" y="${s.y+2}" text-anchor="middle" font-size="6.8" fill="#a3a8b0">${esc(g.reg)}</text>`:""}`}});
+   lor+=`<g class="dlor ${s.sc>.4?"rf":"rb"}" style="--i:${i}" data-a="dgo" data-v="fleet|Lorries" role="button" tabindex="0" aria-label="${esc(v.reg)}"><title>${esc(v.reg)} · ${esc(BV[v.t].n)}</title><g transform="translate(${(s.x+(s.w-w)/2+d*.12).toFixed(1)} ${(s.y-64*sc+1).toFixed(1)}) scale(${sc.toFixed(3)})">${bLorry(v.t,{u:1}).replace(/^<svg[^>]*>|<\/svg>$/g,"")}</g></g>`}
+  else if(i<cap){const g=gone[i-parked.length],my=s.y-(s.sc>.4?13:10);txt+=`<text x="${cx}" y="${my-(g?2:-2)}" text-anchor="middle" font-size="${s.sc>.4?7.4:6.6}" font-weight="600" fill="#9aa0a8">${g?(away(g)?"Away overnight":"On the road"):"Free bay"}</text>${g?`<text x="${cx}" y="${my+7}" text-anchor="middle" font-size="6.4" fill="#aab0b7">${esc(g.reg)}</text>`:""}`}});
  const more=parked.length>slots.length?`<text x="352" y="208" text-anchor="end" font-size="8" font-weight="700" fill="#5b6068">+${parked.length-slots.length} more</text>`:"";
  const wsl=ws[0]?`<g transform="translate(252 95) scale(.27)">${bLorry(ws[0].t,{u:1}).replace(/^<svg[^>]*>|<\/svg>$/g,"")}</g>`:"";
- const wk=new Set(G.jobs.filter(j=>j.date===G.day&&j.a).map(j=>j.a.d)),ppl=free.map((d,i)=>{const x=129+i*11.5,c=["#f3c12e","#f08a2c"][bHash(d.n)%2],sk=BSKIN[(bHash(d.n)>>>1)%997%BSKIN.length];return `<g transform="translate(${x} 112.6)" class="${wk.has(d.id)?"dpw":""}"><g class="pb"><circle cx="0" cy="-17" r="3.2" fill="${sk}"/><path d="M-3.6 -12.4h7.2l.8 8h-8.8z" fill="${c}"/><path d="M-2.6 -4.4v6M2.6 -4.4v6" stroke="#2b3a55" stroke-width="2" stroke-linecap="round"/></g><title>${esc(d.n)}</title></g>`}).join("");
+ const wk=new Set(G.jobs.filter(j=>j.date===G.day&&j.a).map(j=>j.a.d)),ppl=free.map((d,i)=>{const x=130+i*12.5,c=["#f3c12e","#f08a2c"][bHash(d.n)%2],sk=BSKIN[(bHash(d.n)>>>1)%997%BSKIN.length];return `<g transform="translate(${x} 112.6)" class="${wk.has(d.id)?"dpw":""}"><g class="pb"><circle cx="0" cy="-17" r="3.2" fill="${sk}"/><path d="M-3.6 -12.4h7.2l.8 8h-8.8z" fill="${c}"/><path d="M-2.6 -4.4v6M2.6 -4.4v6" stroke="#2b3a55" stroke-width="2" stroke-linecap="round"/></g><title>${esc(d.n)}</title></g>`}).join("");
  const lit=G.phase==="report"||(run&&G.t>=17*60)||(!run&&G.phase!=="report");
  const win=(x,y)=>`<rect x="${x}" y="${y}" width="11" height="9" rx="1.2" fill="${lit?"#ffe8a3":"#bcd2ec"}"/>`;
  return `<div class="gform bdepot"><svg class="dscene" viewBox="0 0 360 236" role="img" aria-label="Your depot at ${esc(G.oc.n)}">
@@ -119,7 +119,7 @@ function bDepot(){if(!G||!G.oc)return "";const S=bSky(),[un,oc]=bOfficeDue(),fd=
  <rect x="247" y="70" width="68" height="44" rx="2" fill="${ws.length?"#3b4250":"#cbd3dc"}"/>${ws.length?"":[0,1,2,3,4,5,6,7].map(i=>`<path d="M247 ${74+i*5}h68" stroke="#b5bfca" stroke-width="1"/>`).join("")}${wsl}
  ${sign(250,48,62,"WORKSHOP")}</g>
 <g class="dexit"><rect x="352" y="112" width="8" height="103" fill="#d5dbe2"/><rect x="354" y="106" width="3" height="10" rx="1" fill="#5b6068"/><circle class="dbeac" cx="355.5" cy="95" r="2.4" fill="#f5a524"/><rect x="334" y="98" width="24" height="10" rx="2" fill="#18794e"/><text x="341" y="105.4" text-anchor="middle" font-size="6" font-weight="800" letter-spacing=".5" fill="#fff">EXIT</text><path d="M350 103h5m-2-2.2 2.2 2.2-2.2 2.2" stroke="#fff" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
-${bays}<g class="dppl">${ppl}</g>${lor}${more}
+${bays}${txt}<g class="dppl">${ppl}</g>${lor}${more}
 ${badge(108,46,un+oc,"Office")}${badge(334,50,fd,"Workshop")}
 </svg>
 <div class="dcap"><b>${esc(G.oc.n)}</b><span>${V.length} of ${cap} spaces · ${parked.length} in the yard${gone.length?` · ${gone.length} out`:""}${ws.length?` · ${ws.length} off the road`:""}</span></div></div>`}

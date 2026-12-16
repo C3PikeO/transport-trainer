@@ -216,3 +216,9 @@ let BSNDO=null,BSNDR=null;const _bRenMeta=bRender;bRender=function(){bLivApply()
 // the engine also starts when the day starts without the depot on screen
 const _bActSnd=bActPlus;bActPlus=function(a,v){const r=_bActSnd(a,v);if(a==="startday"&&!r)setTimeout(()=>{if(G&&G.phase==="run")bSfx("engine")},0);return r};
 try{Object.assign(window.__boss,{bHas,bExportCode,bImportCode,bCardCanvas,bHist,bLivApply})}catch(e){}
+
+// ---------- office overview: what's coming up, so the first screen is useful ----------
+const _bOfficeMeta=bOffice;bOffice=function(){const h=_bOfficeMeta();if(!G.drv.length)return h;let C=[];try{C=bCal().filter(x=>x.d-G.day<=14).slice(0,6)}catch(e){}
+ const card=`<div class="gform bocu"><div class="gfh"><b>${ic("cal")}Coming up</b><small>${C.length?"Due in the next two weeks, or overdue":"Nothing due in the next two weeks"}</small></div>${C.map(x=>{const o=x.d<G.day,s=x.d-G.day<=7;return `<div class="crow ${o?"bad":s?"warn":""}"><div class="cd"><b>${o?"Overdue":bfds(x.d)}</b><small>${o?`was ${bfds(x.d)}`:x.d===G.day?"today":`in ${x.d-G.day} days`}</small></div><div class="ct"><b>${esc(x.t)}</b><small>${esc(x.w)}</small></div>${x.a&&G.phase==="plan"?`<button type="button" class="gmini" data-a="${x.a}" data-v="${x.v}">${o||s?"Do it":"Book"}</button>`:""}</div>`}).join("")}</div>`;
+ const i=h.indexOf('<a class="gtrcard"');return i<0?card+h:h.slice(0,i)+card+h.slice(i)};
+try{window.__boss.bDepotL=o=>bDepot(o)}catch(e){}

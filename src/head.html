@@ -1260,7 +1260,7 @@ details.bveh[open]>summary{margin-bottom:10px}
 .gtoast{pointer-events:none;position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 140px);translate:-50% 0;z-index:70;background:#1f2328;color:#fff;font-weight:700;font-size:14px;padding:11px 16px;border-radius:14px;max-width:88vw;box-shadow:0 10px 30px rgb(0 0 0/.25);animation:gin .25s}
 .gdeb,.gres{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;display:grid;gap:10px}
 .gdeb h2,.gres h2{margin:0;font-size:24px}
-.gsum{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.gsum>div{background:var(--soft);border-radius:12px;padding:8px;display:grid;gap:2px;text-align:center}.gsum small{font-size:11px;color:var(--mute);font-weight:700}.gsum b{font-size:15px;font-variant-numeric:tabular-nums}.gsum .pos{color:var(--green)}.gsum .neg{color:var(--red)}
+.gsum{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.gsum>div{background:var(--soft);border-radius:12px;padding:8px;display:grid;gap:2px;text-align:center}.gsum small{font-size:11px;color:var(--mute);font-weight:700}.gsum b{font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}@media (max-width:420px){.gsum b{font-size:14px}.gsum>div{padding:8px 4px}}.gsum .pos{color:var(--green)}.gsum .neg{color:var(--red)}
 .glist{list-style:none;margin:0;padding:0;display:grid;gap:6px}.glist li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.4;padding:10px;border-radius:12px;background:var(--soft);animation:gin .35s ease backwards}
 .glist li:nth-child(2){animation-delay:.08s}.glist li:nth-child(3){animation-delay:.16s}.glist li:nth-child(4){animation-delay:.24s}.glist li:nth-child(5){animation-delay:.32s}.glist li:nth-child(n+6){animation-delay:.4s}
 .glist li>span{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff}.glist li>span .i{width:14px;height:14px}
@@ -1781,6 +1781,37 @@ body.gm .gtopb .gname i.gmk{background:none;width:30px;height:30px;border-radius
 .bshi{background:var(--soft);border-radius:14px;padding:10px;display:grid;place-items:center;min-height:120px}.bshi img{width:100%;max-width:340px;border-radius:12px;box-shadow:0 6px 20px rgb(16 24 40/.12)}
 .binstc{display:flex;align-items:center;gap:10px;padding:10px 12px}.binstc .bmk svg{width:38px;height:38px;display:block}.binstc>div{flex:1;display:grid;gap:1px;min-width:0}.binstc b{font-size:14.5px;font-weight:650}.binstc small{font-size:12.5px;color:var(--mute)}
 .gx{border:0;background:none;color:var(--mute);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;cursor:pointer}.gx:hover{background:var(--soft)}.gx svg{width:17px;height:17px}
+/* ---------- v13 touch-ups ---------- */
+.gfh b{display:flex;align-items:center;gap:7px}.gfh b>.i{width:17px;height:17px;flex:none;color:var(--blue)}
+.gfh{border-bottom-style:solid;border-bottom-color:color-mix(in srgb,var(--line) 70%,transparent)}
+.btag{display:inline-block;font-style:normal;font-size:11px;font-weight:650;letter-spacing:.02em;padding:2px 7px;border-radius:99px;background:color-mix(in srgb,var(--blue) 10%,var(--card));color:var(--blue);vertical-align:2px;margin-left:4px}
+/* guide highlight: a soft halo, not a hard outline */
+.cohl{outline:0!important;animation:cohl2 2s ease-in-out infinite!important;border-radius:12px}
+@keyframes cohl2{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--blue) 35%,transparent)}50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--blue) 0%,transparent)}}
+.btabs .cohl{animation:none!important;box-shadow:none}
+@media (prefers-reduced-motion:reduce){.cohl{animation:none!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 25%,transparent)}}
+/* start screen features: tidy two-column list */
+.game .gfeat{display:grid;grid-template-columns:1fr 1fr;gap:8px;justify-content:stretch}.game .gfeat span{justify-content:flex-start;border-radius:12px;padding:10px 12px}
+/* livery: one row of swatches */
+.bliv{gap:7px}.bliv button{width:34px;height:34px}.bliv button i{width:26px;height:26px}
+/* driver checks and offers in recruiting */
+.bchks{display:grid;grid-template-columns:1fr 1fr;gap:6px}.bchks button{justify-content:flex-start;text-align:left}
+/* lorry cards */
+details.bveh .gvi{width:auto;min-width:96px}details.bveh .gvi .blorry{width:auto;max-height:36px}
+.glor .blorry{width:auto;max-width:100%;margin:0 0 6px -2px}
+.bvact{display:grid;grid-template-columns:1fr 1fr;gap:6px}.bvact .gmini{display:grid;justify-items:start;gap:1px;text-align:left;padding:9px 11px;border-radius:12px}.bvact .gmini b{font-size:13.5px;font-weight:650}.bvact .gmini small{font-size:11.5px;color:var(--mute);font-weight:500}
+.game .gmini.vrm{background:none;border:0;color:var(--mute);font-weight:600;padding:6px 2px;text-decoration:underline;text-underline-offset:3px;justify-self:start}
+/* office: soft icon on the training card */
+.nodeico.gtri{background:color-mix(in srgb,var(--blue) 12%,var(--card));color:var(--blue);width:44px;height:44px}.nodeico.gtri svg{width:20px;height:20px}
+/* missions strip: compact */
+.fmstrip{gap:8px}.fmp svg{width:38px;height:38px}.fmp .fmi{width:38px;height:38px}.fmp .fmi svg{width:15px;height:15px}.fmp b{font-size:12px;margin-top:2px}.fmp small{font-size:10.5px}
+/* end-of-day result: missions read left to right */
+.fwin .fmr,.fwin .fxpl{text-align:left}
+.boffh{margin:4px 0 0;font-size:12.5px;font-weight:600;color:var(--mute)}.boff{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:6px;align-items:stretch}.boff .btn{min-width:0;padding:8px 4px;font-size:14px;display:grid;gap:0;line-height:1.2}.boff .btn small{font-size:10.5px;color:var(--mute);font-weight:500}.boff .gmini.x{align-self:center}
+.gsum small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bpst b{white-space:nowrap}@media (max-width:360px){.gsum{grid-template-columns:repeat(3,1fr)}.bpst b{font-size:14.5px}.bpst>div{padding:0 8px}.bvact .gmini b{font-size:12.5px}}
+/* office coming up */
+.bocu{gap:6px}.bocu .crow{padding:8px 0}
 </style>
 </head>
 <body>
