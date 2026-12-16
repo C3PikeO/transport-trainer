@@ -928,8 +928,9 @@ body.vopen{overflow:hidden}
 .tlm.cue{transform:scale(.7)}.tlm.cue.in{transform:none}
 /* no double-tap zoom: taps act at once; pinch zoom still works */
 html,body,button,a,input,select,label,[data-a],.vstage{touch-action:manipulation}
-.gsubt{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 2px}
-.gsubt button{position:relative;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:9px 13px;font:inherit;font-size:14px;font-weight:800;color:var(--ink);cursor:pointer}
+.gsubt{position:sticky;top:calc(var(--abh,0px) + var(--hudh,0px));z-index:4;display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*max(16px,4vw)) 4px;padding:10px max(16px,4vw) 10px;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);-webkit-mask:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+.gsubt::-webkit-scrollbar{display:none}
+.gsubt button{flex:none;white-space:nowrap;position:relative;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:9px 13px;font:inherit;font-size:14px;font-weight:800;color:var(--ink);cursor:pointer}
 .gsubt button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .gsubt .gdot{position:absolute;top:-3px;right:-3px;width:10px;height:10px;border-radius:50%;background:var(--red);border:2px solid var(--bg)}
 details.bveh>summary b,details.bveh>summary small{display:block}
@@ -1633,6 +1634,16 @@ body.gm .gend{bottom:calc(env(safe-area-inset-bottom) + 96px)}
 /* compact guide */
 .game .coach.fco{padding:12px 14px;gap:4px}.game .coach.fco p{font-size:14px;line-height:1.4;margin:2px 0}.game .coach.fco b{font-size:16px}
 .game .coach.fco .btn{justify-self:start}
+/* pinned header v9: one-line HUD after scrolling */
+.fmb{display:none;font-size:15px;font-weight:900;white-space:nowrap}.fmb.neg{color:var(--red)}
+body.fmini .fhud{padding-top:6px;padding-bottom:6px;gap:0}
+body.fmini .fhud .fst{display:none}
+body.fmini .fhud .flv{width:32px;height:32px}body.fmini .fhud .flv b{font-size:14px}body.fmini .fhud .flv small{display:none}
+body.fmini .fhud .fxt small{display:none}body.fmini .fhud .fmb{display:block}
+body.fmini .fhud .bclk em{font-size:15px;padding:3px 8px}body.fmini .fhud .fstreak{padding:3px 7px}
+body.fmini .fh1{grid-template-columns:auto 1fr auto auto}
+.game .gsubt{border-radius:0;padding-right:calc(max(16px,4vw) + 26px)}
+body.gm .gsubt{background:color-mix(in srgb,var(--bg) 82%,transparent)}
 </style>
 </head>
 <body>

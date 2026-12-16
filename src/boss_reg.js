@@ -100,7 +100,7 @@ const _bMA7=bMsgAns;bMsgAns=function(id,i){const m=G.phone.find(x=>x.id===id);
   if(i!==0){G.rep=Math.max(0,G.rep-.5);if(d)d.off=0}bWTop(m.out[3]);bSfx(m.out[0]==="ok"?"ok":m.out[0]==="bad"?"bad":"tap");bSave();bRender();return}
  _bMA7(id,i)};
 const _bAct7=bActPlus;bActPlus=function(a,v){
- if(a==="fv"){G.fv=v;bRender();return 1}
+ if(a==="fv"){G.sub=G.sub||{};G.sub.fleet=v==="chk"?"Due dates":"Lorries";bRender();return 1}
  if(a==="wcfu"){const[day,vid]=v.split("|");const r=G.wc[day]&&G.wc[day][vid];if(r){r.fu=1;G.ddr=G.ddr||{ok:0,bad:0};G.ddr.ok++;G.tmx=(G.tmx||0)+.25;const d=bDrv(r.did);if(d)d.morale=Math.max(0,d.morale-2);bToast(`Spoken to ${r.d}: debrief recorded.`)}bSave();bRender();return 1}
  if(a==="tpmi"){const T=G.trl.find(x=>x.id===+v);T.insp=G.day;T.odF=0;bPay(-90,`Trailer safety inspection, ${T.no}`,"maint");G.tmx=(G.tmx||0)+.25;bToast("Trailer inspected: report filed.");bSave();bRender();return 1}
  if(a==="ttest"){const T=G.trl.find(x=>x.id===+v);T.test=Math.max(T.test,G.day)+365;bPay(-160,`Trailer annual test, ${T.no}`,"maint");bToast("Trailer passed its annual test.");bSave();bRender();return 1}
@@ -113,8 +113,7 @@ const _bAct7=bActPlus;bActPlus=function(a,v){
  if(a==="sec"){G.secChk=1;bPay(-120,"Vehicle security checklist training for drivers","staff");bToast("Drivers trained on the security checklist.");bSave();bRender();return 1}
  if(a==="gmr"){const j=G.jobs.find(x=>x.id===+v);if(!j)return 1;if(!j.mrnAsk&&Math.random()<.3){j.mrnAsk=1;bToast("The trader hasn't sent the export declaration reference yet. Chased: try again.");bSave();bRender();return 1}j.gmr="GMR"+gri(100000000,999999999);G.tmx=(G.tmx||0)+.25;bToast(`GMR created: ${j.gmr}. The driver shows it at check-in.`);bSave();bRender();return 1}
  return _bAct7(a,v)};
-const _bFl7=bFleet;bFleet=function(){bRegMig();const t=`<div class="seg2"><button type="button" class="${G.fv!=="chk"?"on":""}" data-a="fv" data-v="veh">Lorries and drivers</button><button type="button" class="${G.fv==="chk"?"on":""}" data-a="fv" data-v="chk">Checks and dates</button></div>`;
- return t+(G.fv==="chk"?bChecks():_bFl7()+bTrlSection()+bCitySection())};
+const _bFl7=bFleet;bFleet=function(){bRegMig();return _bFl7()+bTrlSection()+bCitySection()+bChecks()};
 const _bOf7=bOffice;bOffice=function(){bRegMig();return _bOf7()+bOfficeExtra()};
 const _bJC7=bJobCard;bJobCard=function(j){let h=_bJC7(j);const Z=[j.from,j.to].map(k=>BZONE[k]).filter(Boolean);
  const extra=(Z.length?`<p class="gjn">${Z.map(z=>z[0]).join(", ")}: ${j.to==="LON"||j.from==="LON"?"London HGV Safety Permit needed; ":""}Euro V lorries pay a daily charge.</p>`:"")+(j.sp==="intl"&&j.state!=="enq"&&j.state!=="lost"?(j.gmr?`<p class="gjn pos">${ic("check")}Customs: ${esc(j.gmr)} ready for check-in</p>`:`<div class="bbtns"><button type="button" class="gmini" data-a="gmr" data-v="${j.id}">${ic("doc")}Build the GMR for customs</button></div>`):"");
@@ -222,20 +221,22 @@ function bRemind(){if(G.remOff||!G.drv||!G.drv.length)return;G.remS=G.remS||{};c
  bCal().forEach(x=>{const left=x.d-G.day,key=x.t+"|"+x.w;if(left>7)return;const st=left<0?"o":left<=2?"s":"w";if(G.remS[key]&&G.remS[key][0]===x.d&&G.remS[key][1]<=st)return;
   if(G.remS[key]&&G.remS[key][0]===x.d&&st==="w")return;G.remS[key]=[x.d,st];out.push(`${x.t} · ${x.w}: ${left<0?`overdue since ${bfds(x.d)}`:left===0?"due today":`due ${bfds(x.d)} (${left} day${left>1?"s":""})`}`)});
  try{if(bDow(G.day)===1&&bLastWeekRecs().length&&!G.did.anal&&G.remS.anal!==bWeek()){G.remS.anal=bWeek();out.push("Tachograph analysis: last week's records are in. Check them and debrief drivers this week.")}}catch(e){}
- if(out.length)bMsg("Office reminders",(out.length>1?"Coming up:\n• ":"")+out.slice(0,6).join("\n• ")+(out.length>6?`\n• and ${out.length-6} more in Fleet › Checks and dates`:"")+"\n\nOffice and Fleet tabs. Turn these reminders off in Grow.",null,"rem")}
+ if(out.length)bMsg("Office reminders",(out.length>1?"Coming up:\n• ":"")+out.slice(0,6).join("\n• ")+(out.length>6?`\n• and ${out.length-6} more in Fleet › Due dates`:"")+"\n\nOffice and Fleet tabs. Turn these reminders off in Grow.",null,"rem")}
 const _bMor9=bMorning;bMorning=function(){_bMor9();try{bRemind()}catch(e){console.error(e)}};
 const _bGrow9=bGrow;bGrow=function(){return _bGrow9()+`<h3 class="gh">Reminders</h3><div class="gform"><div class="gfh"><b>Office reminders on the phone</b><small>A message each morning when inspections, downloads, licence checks and other dates are due within 7 days or overdue. Handy while you learn; switch off when you'd rather keep track yourself.</small></div><div class="seg2"><button type="button" class="${G.remOff?"":"on"}" data-a="remset" data-v="1">On</button><button type="button" class="${G.remOff?"on":""}" data-a="remset" data-v="0">Off</button></div></div>`};
 const _bAct9d=bActPlus;bActPlus=function(a,v){if(a==="remset"){G.remOff=v==="0"?1:0;if(!G.remOff){G.remS={};bRemind()}bToast(G.remOff?"Reminders off.":"Reminders on.");bSave();bRender();return 1}return _bAct9d(a,v)};
 
 // section bar: long tabs get a sticky row of their sub-headings; tap one to jump straight there
 document.addEventListener("click",e=>{const sm=e.target.closest&&e.target.closest("details.bveh>summary");if(!sm||!G)return;const d=sm.parentElement,k=isNaN(+d.dataset.vx)?d.dataset.vx:+d.dataset.vx;setTimeout(()=>{G.vx=G.vx||{};G.vx[k]=d.open},0)},true);
+const BSUBL={"Trailers and tail lifts":"Trailers","London and clean air zones":"London and CAZ","Coming up: next 8 weeks":"Due dates","Daily walkaround checks":"Walkarounds","Open defects":"Defects","Licence and policies":"Licence","Cash-flow forecast":"Cash flow","Money owed to you":"Owed to you","Bank statement":"Bank","Undertakings on your licence":"Undertakings","The road to ten lorries":"Goals","Your real costs":"Real costs","Profit and loss":"Profit and loss"};
 function bJumpBar(){const el=bEl&&bEl();if(!el||!G||G.ts||G.stage==="setup"||G.over||!["office","fleet","money","grow"].includes(G.tab))return;const pn=el.querySelector(".gpanel");if(!pn)return;
- const kids=[...pn.children],groups=[];if(G.tab==="money"){const ov=document.createElement("h3");ov.className="gh";ov.textContent="Overview";const f=kids.find(k=>!k.matches(".seg2"));if(f&&!f.matches("h3.gh")){f.before(ov);kids.splice(kids.indexOf(f),0,ov)}}
- kids.forEach(k=>{if(k.matches("h3.gh"))groups.push({h:k,n:(k.childNodes[0]&&k.childNodes[0].textContent||k.textContent).trim(),els:[]});else if(groups.length)groups[groups.length-1].els.push(k)});
- if(groups.length<3)return;G.sub=G.sub||{};const key=G.tab+(G.tab==="fleet"?G.fv||"veh":"");let cur=groups.findIndex(g=>g.n===G.sub[key]);if(cur<0)cur=0;
+ const kids=[...pn.children],groups=[];{const f=kids[0];if(f&&!f.matches("h3.gh")){const ov=document.createElement("h3");ov.className="gh";ov.textContent=G.tab==="grow"?"Your firm":"Overview";f.before(ov);kids.unshift(ov)}}
+ kids.forEach(k=>{if(k.matches("h3.gh")){const n=(k.childNodes[0]&&k.childNodes[0].textContent||k.textContent).trim();groups.push({h:k,n:BSUBL[n]||n,els:[]})}else if(groups.length)groups[groups.length-1].els.push(k)});
+ if(groups.length<2)return;G.sub=G.sub||{};const key=G.tab;let cur=groups.findIndex(g=>g.n===G.sub[key]);if(cur<0)cur=0;
  groups.forEach((g,i)=>{const on=i===cur;g.h.style.display="none";g.els.forEach(e=>e.style.display=on?"":"none")});
  const bar=document.createElement("nav");bar.className="gsubt";bar.setAttribute("aria-label","Sections");
  groups.forEach((g,i)=>{const b=document.createElement("button");b.type="button";b.className=i===cur?"on":"";const alert=g.els.some(e=>e.matches(".bad")||e.querySelector("em.bad,.gl.bad,.crow.bad"));
-  b.innerHTML=`${esc(g.n)}${alert&&i!==cur?'<i class="gdot"></i>':""}`;b.addEventListener("click",ev=>{ev.stopPropagation();G.sub[key]=g.n;bSave();bRender();const t=pn.getBoundingClientRect().top+scrollY-((parseFloat(getComputedStyle(el).getPropertyValue("--abh"))||0)+((el.querySelector(".ghud")||{}).offsetHeight||0))-8;if(scrollY>t)scrollTo(0,t)});bar.appendChild(b)});
- const sg=pn.querySelector(":scope > .seg2");if(sg)sg.after(bar);else pn.prepend(bar);const on=bar.querySelector(".on");if(on)bar.scrollLeft=Math.max(0,on.offsetLeft-16)}
+  b.innerHTML=`${esc(g.n)}${alert&&i!==cur?'<i class="gdot"></i>':""}`;b.addEventListener("click",ev=>{ev.stopPropagation();if(i===cur)return;G.sub[key]=g.n;bSave();BSUBX=bar.scrollLeft;bRender();scrollTo(0,0)});bar.appendChild(b)});
+ {let at=pn;while(at.previousElementSibling&&at.previousElementSibling.matches(".coach,.gtip,.gnote"))at=at.previousElementSibling;at.before(bar)}const on=bar.querySelector(".on");bar.scrollLeft=BSUBX!=null?BSUBX:0;BSUBX=null;if(on){const r=on.offsetLeft+on.offsetWidth-bar.clientWidth+24,l=on.offsetLeft-16;if(bar.scrollLeft<r)bar.scrollLeft=r;if(bar.scrollLeft>l)bar.scrollLeft=Math.max(0,l)}}
+let BSUBX=null;
 const _bRender9=bRender;bRender=function(){_bRender9();try{bJumpBar()}catch(e){console.error(e)}};

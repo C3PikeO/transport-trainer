@@ -34,7 +34,7 @@ function bMisCard(){if(!G.drv.length)return "";const M=bMisGen();const n=M.l.fil
 // ---------- HUD ----------
 const _bHud8=bHud;bHud=function(){const F=bF(),l=bLvAt(F.xp),a=bLvBase(l),b=bLvBase(l+1),pc=Math.round((F.xp-a)/(b-a)*100),st=bStreakNow(),bd=bBand(),clock=G.phase==="run"?ghm(G.t):G.phase==="plan"?"05:45":"";
  return `<div class="ghud fhud"><div class="fh1"><div class="flv" title="Firm level"><b>${l}</b><small>LV</small></div><div class="fxp"><div class="fxt"><b>${esc(bLvName(l))}</b><small>${F.xp-a} / ${b-a} XP</small></div><div class="fbar xp"><i style="width:${pc}%"></i></div></div>
- <div class="bclk"><div class="fday"><b>${bfds(G.day)}</b><span>Week ${bWeek()} · Q${G.q}</span></div>${st?`<span class="fstreak" title="Days in a row you've played">${ic("flame")}<b>${st}</b></span>`:""}${clock?`<em class="${G.phase==="run"?"live":""}">${G.phase==="run"&&G.run?`<i></i>`:""}${clock}</em>`:""}</div></div>
+ <b class="fmb ${G.cash<0?"neg":""}">${gmoney(G.cash)}</b><div class="bclk"><div class="fday"><b>${bfds(G.day)}</b><span>Week ${bWeek()} · Q${G.q}</span></div>${st?`<span class="fstreak" title="Days in a row you've played">${ic("flame")}<b>${st}</b></span>`:""}${clock?`<em class="${G.phase==="run"?"live":""}">${G.phase==="run"&&G.run?`<i></i>`:""}${clock}</em>`:""}</div></div>
  <div class="gst fst"><div class="fcash"><i class="fic">${ic("pound")}</i><div><small>Bank</small><b class="${G.cash<0?"neg":""}" id="fcash" data-v="${Math.round(G.cash)}">${gmoney(G.cash)}</b></div></div>
  <div><i class="fic rep">${ic("shield")}</i><div><small>Repute</small><span class="grep">${[0,1,2,3,4].map(i=>`<i class="${G.rep>=i+1?"on":G.rep>i?"half":""}">${ic("star")}</i>`).join("")}</span></div></div>
  <div><i class="fic oc ${bd[0]}">${ic("chart")}</i><div><small>OCRS</small><span class="gband ${bd[0]}"><i></i>${bd[1]}</span></div></div></div></div>`};
@@ -77,3 +77,10 @@ function bLvUp(l){const o=document.createElement("div");o.className="flvup";
 // ---------- friendlier guide ----------
 const _bCoach8=bCoachCard;bCoachCard=function(){const h=_bCoach8();return h?h.replace('<div class="coach">','<div class="coach fco"><i class="fcoav">'+ic("user")+'</i>'):h};
 try{Object.assign(window.__boss,{bXP,bLvAt,bMisGen,bMisProg,bF})}catch(e){}
+
+// ---------- pinned header: HUD shrinks to one line once you scroll; section menu sits under it ----------
+let BMINI=0;function bMiniSet(on){if(on===BMINI)return;BMINI=on;document.body.classList.toggle("fmini",!!on);bHudH()}
+function bHudH(){const el=bEl&&bEl();if(!el)return;const h=el.querySelector(".ghud");el.style.setProperty("--hudh",(h?h.offsetHeight:0)+"px")}
+addEventListener("scroll",()=>{if(!document.body.classList.contains("gm"))return bMiniSet(0);const y=scrollY;if(!BMINI&&y>140)bMiniSet(1);else if(BMINI&&y<10)bMiniSet(0)},{passive:true});
+addEventListener("resize",()=>bHudH());
+const _bRen8b=bRender;bRender=function(){_bRen8b();if(scrollY<10)bMiniSet(0);bHudH()};
