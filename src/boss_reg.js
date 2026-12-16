@@ -229,13 +229,13 @@ const _bAct9d=bActPlus;bActPlus=function(a,v){if(a==="remset"){G.remOff=v==="0"?
 
 // section bar: long tabs get a sticky row of their sub-headings; tap one to jump straight there
 document.addEventListener("click",e=>{const sm=e.target.closest&&e.target.closest("details.bveh>summary");if(!sm||!G)return;const d=sm.parentElement,k=isNaN(+d.dataset.vx)?d.dataset.vx:+d.dataset.vx;setTimeout(()=>{G.vx=G.vx||{};G.vx[k]=d.open},0)},true);
-function bJumpBar(){const el=bEl&&bEl();if(!el||!G||G.ts||G.stage==="setup"||G.over)return;const pn=el.querySelector(".gpanel");if(!pn)return;
- const hs=[...pn.querySelectorAll(":scope > h3.gh, :scope > div > h3.gh")].filter(h=>h.offsetParent!==null);if(hs.length<3)return;
- const hud=el.querySelector(".ghud");document.documentElement.style.setProperty("--hudh",(hud?hud.offsetHeight:0)+"px");
- const bar=document.createElement("nav");bar.className="gjump";bar.setAttribute("aria-label","Sections");
- hs.forEach((h,i)=>{h.id="gsec"+i;const b=document.createElement("button");b.type="button";b.textContent=(h.childNodes[0]&&h.childNodes[0].textContent||h.textContent).trim();
-  b.addEventListener("click",ev=>{ev.stopPropagation();const off=(parseFloat(getComputedStyle(el).getPropertyValue("--abh"))||0)+(hud?hud.offsetHeight:0)+bar.offsetHeight+8;scrollTo({top:h.getBoundingClientRect().top+scrollY-off,behavior:"smooth"})});bar.appendChild(b)});
- const first=pn.querySelector(":scope > .seg2");if(first)first.after(bar);else pn.prepend(bar);
- const upd=()=>{const off=(hud?hud.getBoundingClientRect().bottom:0)+bar.offsetHeight+16;let cur=0;hs.forEach((h,i)=>{if(h.getBoundingClientRect().top<=off)cur=i});bar.querySelectorAll("button").forEach((b,i)=>b.classList.toggle("on",i===cur))};upd();
- if(window.__gjs)removeEventListener("scroll",window.__gjs);window.__gjs=upd;addEventListener("scroll",upd,{passive:true})}
+function bJumpBar(){const el=bEl&&bEl();if(!el||!G||G.ts||G.stage==="setup"||G.over||!["office","fleet","money","grow"].includes(G.tab))return;const pn=el.querySelector(".gpanel");if(!pn)return;
+ const kids=[...pn.children],groups=[];if(G.tab==="money"){const ov=document.createElement("h3");ov.className="gh";ov.textContent="Overview";const f=kids.find(k=>!k.matches(".seg2"));if(f&&!f.matches("h3.gh")){f.before(ov);kids.splice(kids.indexOf(f),0,ov)}}
+ kids.forEach(k=>{if(k.matches("h3.gh"))groups.push({h:k,n:(k.childNodes[0]&&k.childNodes[0].textContent||k.textContent).trim(),els:[]});else if(groups.length)groups[groups.length-1].els.push(k)});
+ if(groups.length<3)return;G.sub=G.sub||{};const key=G.tab+(G.tab==="fleet"?G.fv||"veh":"");let cur=groups.findIndex(g=>g.n===G.sub[key]);if(cur<0)cur=0;
+ groups.forEach((g,i)=>{const on=i===cur;g.h.style.display="none";g.els.forEach(e=>e.style.display=on?"":"none")});
+ const bar=document.createElement("nav");bar.className="gsubt";bar.setAttribute("aria-label","Sections");
+ groups.forEach((g,i)=>{const b=document.createElement("button");b.type="button";b.className=i===cur?"on":"";const alert=g.els.some(e=>e.matches(".bad")||e.querySelector("em.bad,.gl.bad,.crow.bad"));
+  b.innerHTML=`${esc(g.n)}${alert&&i!==cur?'<i class="gdot"></i>':""}`;b.addEventListener("click",ev=>{ev.stopPropagation();G.sub[key]=g.n;bSave();bRender();const t=pn.getBoundingClientRect().top+scrollY-((parseFloat(getComputedStyle(el).getPropertyValue("--abh"))||0)+((el.querySelector(".ghud")||{}).offsetHeight||0))-8;if(scrollY>t)scrollTo(0,t)});bar.appendChild(b)});
+ const sg=pn.querySelector(":scope > .seg2");if(sg)sg.after(bar);else pn.prepend(bar);const on=bar.querySelector(".on");if(on)bar.scrollLeft=Math.max(0,on.offsetLeft-16)}
 const _bRender9=bRender;bRender=function(){_bRender9();try{bJumpBar()}catch(e){console.error(e)}};

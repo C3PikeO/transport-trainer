@@ -928,6 +928,11 @@ body.vopen{overflow:hidden}
 .tlm.cue{transform:scale(.7)}.tlm.cue.in{transform:none}
 /* no double-tap zoom: taps act at once; pinch zoom still works */
 html,body,button,a,input,select,label,[data-a],.vstage{touch-action:manipulation}
+.gsubt{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 2px}
+.gsubt button{position:relative;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:9px 13px;font:inherit;font-size:14px;font-weight:800;color:var(--ink);cursor:pointer}
+.gsubt button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.gsubt .gdot{position:absolute;top:-3px;right:-3px;width:10px;height:10px;border-radius:50%;background:var(--red);border:2px solid var(--bg)}
+details.bveh>summary b,details.bveh>summary small{display:block}
 .gjump{position:sticky;top:calc(var(--abh,0px) + var(--hudh,0px));z-index:4;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*max(16px,4vw));padding:8px max(16px,4vw);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .gjump::-webkit-scrollbar{display:none}
 .gjump button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 13px;font:inherit;font-size:13.5px;font-weight:800;color:var(--ink);cursor:pointer;white-space:nowrap}
