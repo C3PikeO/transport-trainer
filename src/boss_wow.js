@@ -8,7 +8,7 @@ const _bCoWow=bCoachCard;bCoachCard=function(){const h=_bCoWow();if(!h||!G||!G.c
  const n=BCO.indexOf(s)+1;return `<button type="button" class="coach fco cmini" data-a="coex" data-v="${s.id}" aria-label="Guide step ${n} of ${BCO.length}: ${esc(s.t)}. Tap to read"><i class="fcoav">${ic("user")}</i><span><small>Guide ${n}/${BCO.length}</small><b>${esc(s.t)}</b></span><em>Read</em></button>`};
 
 // ===== 2. Job cards: cargo icon, a route line, weight and price up front; costs and notes behind a tap =====
-const BCARGO=[[/roll cage|supermarket|grocer|retail/i,"cage"],[/chill|fridge|frozen|dairy|milk|food|produce|fresh/i,"cold"],[/steel|coil|metal|beam|rebar/i,"steel"],[/timber|wood|plank|joist/i,"wood"],[/bulk bag|granule|aggregate|sand|gravel|fertili|seed/i,"bag"],[/drum|chemical|fuel|gas|paint|ibc|solvent/i,"drum"],[/container/i,"box"],[/pallet|carton|boxes/i,"pallet"]];
+const BCARGO=[[/long-life|uht|ambient/i,"pallet"],[/roll cage|supermarket|grocer|retail/i,"cage"],[/chill|fridge|frozen|dairy|milk|food|produce|fresh/i,"cold"],[/steel|coil|metal|beam|rebar/i,"steel"],[/timber|wood|plank|joist/i,"wood"],[/bulk bag|granule|aggregate|sand|gravel|fertili|seed/i,"bag"],[/drum|chemical|fuel|gas|paint|ibc|solvent/i,"drum"],[/container/i,"box"],[/pallet|carton|boxes/i,"pallet"]];
 const BCI={pallet:'<path d="M4 18h16M6 18v2.5M12 18v2.5M18 18v2.5"/><rect x="5" y="9" width="6.5" height="9" rx=".8"/><rect x="12.5" y="12" width="6.5" height="6" rx=".8"/>',
  cage:'<rect x="6" y="4" width="12" height="15" rx="1"/><path d="M6 9h12M6 14h12M10 4v15M14 4v15"/><circle cx="8" cy="21" r="1"/><circle cx="16" cy="21" r="1"/>',
  cold:'<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5 12 6.5l2.5-2M9.5 19.5 12 17.5l2.5 2"/>',
@@ -17,6 +17,34 @@ const BCI={pallet:'<path d="M4 18h16M6 18v2.5M12 18v2.5M18 18v2.5"/><rect x="5" 
  bag:'<path d="M7 8h10l1.2 11.5a1 1 0 0 1-1 1.1H6.8a1 1 0 0 1-1-1.1z"/><path d="M9 8V5.5M15 8V5.5M8 13h8"/>',
  drum:'<rect x="7" y="4" width="10" height="16" rx="2"/><path d="M7 9h10M7 15h10"/>',
  box:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>'};
+// What a real enquiry tells you: load, vehicle, loading and access, goods value. [load name regex, load, vehicle, loading, value £/kg]
+const BJSP=[
+[/^Ambient groceries/,"{p} pallets, not stackable","Curtainsider or box","Forklift at a dock; booked delivery slot",2.5],
+[/^Steel coils/,"Coils on cradles","Curtainsider with a coil well","Overhead crane; chains and chocks",0.8],
+[/^Bagged aggregate/,"1-tonne bags on pallets","Curtainsider or flatbed","Forklift, side loading; builders' yard",0.12],
+[/^Supermarket trunk/,"Roll cages","Box or curtainsider, load bars","Rear loading at a dock; timed slot",3],
+[/^Paint drums/,"Drums on pallets, ADR class 3","ADR driver, orange plates, 2 extinguishers","Forklift; DG transport document",3],
+[/^Aerosols/,"Cartons on pallets, LQ marked","Curtainsider (no orange plates)","Forklift, side loading",2.5],
+[/^Mixed fuels/,"Drums and cans: ADR small load","Any rigid; 2 kg extinguisher","Hand-ball or tail lift",2],
+[/^Portable cabin/,"One cabin, 3.4 m wide","Low-loader or flatbed","Crane off-load; police notice",4],
+[/^Machinery to Calais/,"Crated machinery","Curtainsider; international licence","Forklift; CMR note, GMR, export entry by agent",10],
+[/^Urgent parts/,"Cartons on pallets","Rigid or artic","Forklift; timed delivery",12],
+[/^Cement/,"{p} pallets, 1 t each","Curtainsider or flatbed with crane","Forklift or lorry crane; building site",0.15],
+[/^Sawn timber/,"Strapped packs","Curtainsider or flatbed","Forklift, side loading",0.6],
+[/^Container/,"One 40 ft container","Skeletal trailer","Port crane; book a port slot",5],
+[/^Parcels trunk/,"Cages and loose parcels","Box trailer","Rear loading at a hub; night slot",8],
+[/^Paper reels/,"Reels, loaded on their ends","Curtainsider with reel kit","Clamp truck, side loading",0.9],
+[/^Plastic granules/,"{p} bulk bags on pallets","Curtainsider","Forklift, side loading",1.2],
+[/^Malting barley/,"Bulk bags","Curtainsider","Forklift, side loading",0.25],
+[/^Long-life milk/,"{p} pallets of UHT cartons, ambient","Curtainsider (no fridge needed)","Forklift at a dock; booked slot",1],
+[/^Empty pallets/,"Empty pallets and cages","Curtainsider","Forklift, side loading",0.3],
+[/^Bagged compost/,"{p} pallets","Curtainsider","Forklift, side loading",0.3],
+[/^Flat-pack/,"{p} pallets, light but bulky","Curtainsider or box (space, not weight, limits it)","Forklift at a dock",4],
+[/^Baled cardboard/,"Bales","Curtainsider","Forklift with bale clamps",0.1]];
+function bJobSpec(j){const r=BJSP.find(x=>x[0].test(j.load||""));if(!r)return"";
+ const pm=/(\d+) (pallets|bulk bags)/.exec(j.load||""),ld=r[1].replace("{p}",pm?pm[1]:"").trim(),val=Math.max(500,Math.round(j.kg*r[4]/500)*500);
+ const intl=j.sp==="intl",cover=Math.round(j.kg/1000*1300),over=!intl&&val>cover;
+ return `<dl class="jspec"><div><dt>Load</dt><dd>${esc(ld)} · ${(j.kg/1000).toFixed(1)} t</dd></div><div><dt>Vehicle</dt><dd>${esc(r[2])}</dd></div><div><dt>Loading</dt><dd>${esc(r[3])}</dd></div><div><dt>Goods value</dt><dd${over?' class="jwarn"':""}>About ${gmoney(val)}${intl?" · CMR limit applies":over?` · over the ${gmoney(cover)} RHA limit: agree cover`:""}</dd></div><div class="jtrip"><dt>Trip</dt><dd>${Math.round(j.km)} km from your yard and back</dd></div></dl>`}
 function bCargo(j){const t=(j.load||"")+" "+(j.adr?"chemical":"");const m=BCARGO.find(x=>x[0].test(t));return m?m[1]:"box"}
 const bTown=k=>esc(String((BPL[k]||[""])[0]).split(",")[0]);
 const _bJCw=bJobCard;bJobCard=function(j){const h=_bJCw(j);if(typeof document==="undefined"||!h||j.state==="lost")return h;
@@ -25,8 +53,11 @@ const _bJCw=bJobCard;bJobCard=function(j){const h=_bJCw(j);if(typeof document===
  const fut=j.date>G.day;if(sm)sm.innerHTML=esc(j.c)+(fut?` · <b>${bfds(j.date)}</b>`:"");
  const ico=document.createElement("span");ico.className="jico";ico.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${BCI[bCargo(j)]}</svg>`;gjt.prepend(ico);
  const rt=document.createElement("div");rt.className="jrt";
- rt.innerHTML=`<span class="jpt"><b>${bTown(j.from)}</b><small>Ready ${ghm(j.ready)}</small></span><span class="jln" aria-hidden="true"><i></i></span><span class="jmid">${Math.round(j.km)} km · ${(j.kg/1000).toFixed(1)} t</span><span class="jpt r"><b>${bTown(j.to)}</b><small>Due ${ghm(j.due)}</small></span>`;
- rt.setAttribute("aria-label",`${bTown(j.from)} to ${bTown(j.to)}, ${Math.round(j.km)} km, ${gkg(j.kg)}, ready ${ghm(j.ready)}, due ${ghm(j.due)}`);gjt.after(rt);
+ let lk=Math.round(j.km);try{if(BPL[j.to])lk=Math.round(bKm(j.from,j.to))}catch(e){}
+ const dueD=j.two?bfds(j.date+1).split(" ")[0]+" ":"";
+ rt.innerHTML=`<span class="jpt"><b>${bTown(j.from)}</b><small>Ready ${ghm(j.ready)}</small></span><span class="jln" aria-hidden="true"><i></i></span><span class="jmid">${lk} km loaded</span><span class="jpt r"><b>${bTown(j.to)}</b><small>Due ${dueD}${ghm(j.due)}</small></span>`;
+ rt.setAttribute("aria-label",`${bTown(j.from)} to ${bTown(j.to)}, ${lk} km loaded, ${Math.round(j.km)} km round trip from your yard, ready ${ghm(j.ready)}, due ${dueD}${ghm(j.due)}`);gjt.after(rt);
+ rt.insertAdjacentHTML("afterend",bJobSpec(j));
  const tags=c.querySelector(".gtags");if(tags){[...tags.children].forEach(t=>{const tx=t.textContent;if(!t.className.replace("gtag","").trim()&&(/ kg$| km$|^Ready /.test(tx)))t.remove()});if(!tags.children.length)tags.remove()}
  const more=[];const note=c.querySelector(".gjn");if(note){more.push(note.outerHTML);note.remove()}
  try{const co=bCostOf(j),tot=Math.round(co.tot),pr=j.state==="enq"?(j.offer||0):j.pay;

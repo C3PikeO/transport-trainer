@@ -2034,6 +2034,66 @@ dl dt{overflow-wrap:anywhere;min-width:0}
 .hcard .ht .hd{flex-grow:1}
 @media (max-width:430px){.fhud:has(.fstreak) .fxx .fxpc{display:none}}
 .hubmodes .mode{display:flex;flex-direction:column;align-items:stretch}.hubmodes .mode>span:last-child{display:flex;flex-direction:column;flex:1}.hubmodes .mode .small{flex-grow:1}.hubmodes .mode .meta{margin-top:10px}
+
+/* Study extras (Dec 2026): listen, key figures, calculations */
+.utiles{grid-template-columns:repeat(3,1fr)}
+@media(max-width:620px){.utiles{grid-template-columns:1fr 1fr}}
+@media(min-width:760px){.hubmodes>:last-child:nth-child(3n+1){grid-column:1/-1}}
+.kfhd{display:flex;justify-content:space-between;align-items:center}
+.kfst{display:inline-flex;align-items:center;gap:4px;font-weight:800;color:var(--mc)}.kfst svg{width:18px;height:18px}
+.kfbar i,.kftm i{display:block;height:100%;background:var(--mc);border-radius:9px;transition:width .3s}
+.kfq{display:grid;gap:10px;justify-items:start}.kfp{font-size:22px;line-height:1.3;margin:0}
+.kftm{width:100%;height:6px;background:var(--soft);border-radius:9px;overflow:hidden}.kftm i{width:100%;transition:width .1s linear}
+.kfa{margin:0;font-size:15px}.kfo .opt{font-size:17px;font-weight:700}
+.kftg{display:flex;gap:8px;align-items:center;justify-self:start}
+.kfend{display:grid;gap:10px}.kfmh{font-size:16px;margin:6px 0 0}
+.kfml{display:grid;gap:6px;margin:0}.kfml div{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;background:var(--soft);border-radius:10px}
+.kfml dt{min-width:0;overflow-wrap:anywhere}.kfml dd{margin:0;font-weight:800;text-align:right;flex:none;max-width:48%}
+.kfbtn{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}.kfbtn .btn{flex:1 1 200px}
+.lsplayer{display:grid;gap:12px}.lsh{font-size:21px;margin:2px 0 8px}
+.lsseg{display:flex;gap:3px}.lsseg i{flex:1;height:5px;border-radius:3px;background:var(--soft)}.lsseg i.d{background:color-mix(in srgb,var(--mc) 45%,var(--card))}.lsseg i.c{background:var(--mc)}.lsseg i.q{outline:1px solid color-mix(in srgb,var(--mc) 50%,transparent);outline-offset:-1px}
+.lscap{margin:0;min-height:4.6em;font-size:17px;line-height:1.5;color:var(--mute)}.lscap .on{color:var(--ink);font-weight:600}.lscap .was{color:var(--mute)}
+.lsthink{display:block;font-weight:700;color:var(--ink)}.lsopts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.lsopts span{background:var(--soft);border-radius:8px;padding:5px 10px;font-size:15px;color:var(--ink)}
+.lsctl{display:flex;justify-content:center;align-items:center;gap:18px}
+.lsctl button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+.lsctl button svg{width:22px;height:22px}.lsctl .lspp{width:64px;height:64px;background:var(--mc);border:0;color:#fff}.lsctl .lspp svg{width:28px;height:28px}
+.lsopt{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.lsopt label{display:flex;gap:8px;align-items:center}
+.seg.sm button{padding:7px 12px;border:0;background:none;font:inherit;font-weight:700;cursor:pointer;color:var(--ink);min-height:36px}.seg.sm button[aria-pressed=true]{background:var(--mc);color:#fff}
+.lslist{display:grid;gap:8px}
+.lsrow{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);text-align:left;font-family:inherit;font-size:inherit;color:inherit;cursor:pointer;min-height:56px}
+.lsrow.cur{border-color:var(--mc);box-shadow:0 0 0 1px var(--mc) inset}
+.lsrow>svg{width:18px;height:18px;color:var(--mc);flex:none}
+.lsn{width:30px;height:30px;border-radius:50%;background:color-mix(in srgb,var(--mc) 14%,var(--card));color:var(--mc);display:grid;place-items:center;font-weight:800;font-size:14px;flex:none}.lsn svg{width:16px;height:16px}
+.lst{display:grid;flex:1;min-width:0}.lst small{color:var(--mute);font-size:13px}
+.cxch{display:flex;gap:8px;flex-wrap:wrap}
+.cxc{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;color:var(--ink);min-height:40px}
+.cxc[aria-pressed=true]{background:var(--mc);border-color:var(--mc);color:#fff}
+.cxq{display:grid;gap:12px}.cxhd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.cxs{margin:0;font-size:17px;line-height:1.5}
+.cxf summary{cursor:pointer;font-weight:700;color:var(--mc);font-size:14px}.cxf p{margin:6px 0 0;padding:10px 12px;background:var(--soft);border-radius:10px;font-size:15px}
+.cxst{list-style:none;counter-reset:cx;margin:0;padding:0;display:grid;gap:10px}
+.cxst li{counter-increment:cx;display:grid;gap:8px;padding:12px 14px 12px 48px;border-radius:14px;background:var(--soft);position:relative}
+.cxst li::before{content:counter(cx);position:absolute;left:12px;top:11px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;background:var(--card);color:var(--mute)}
+.cxst li.now::before{background:var(--mc);color:#fff}.cxst li.good::before{background:var(--green);color:#fff}.cxst li.miss::before{background:var(--red);color:#fff}
+.cxst li.later{opacity:.55}.cxl{font-weight:700}
+.cxw{display:flex;gap:6px;align-items:flex-start;font-size:15px}.cxw svg{width:18px;height:18px;flex:none;margin-top:2px}
+li.good .cxw svg{color:var(--green)}li.miss .cxw svg{color:var(--red)}
+.cxin{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cxin input{flex:1 1 120px;min-width:0;font-family:inherit;font-size:17px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:46px}
+.cxin input:focus{outline:2px solid var(--mc);outline-offset:1px}.cxu{font-weight:700;color:var(--mute)}
+.cxin .btn{min-height:46px;padding:10px 18px}
+.fhud .fdate{margin-top:5px;font-size:12.5px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fhud .fdate span{font-weight:500;color:var(--mute)}
+@media(max-width:360px){.fhud .fdate span{display:none}}
+.jspec{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin:2px 0 10px;padding:10px 12px;background:var(--soft);border-radius:12px}
+.jspec div{min-width:0}.jspec dt{font-size:12px;font-weight:600;color:var(--mute)}.jspec dd{margin:1px 0 0;font-size:13.5px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.jspec .jwarn{color:var(--amber,#b45309)}.jspec .jtrip{grid-column:1/-1}
+@media(max-width:340px){.jspec{grid-template-columns:1fr}}
+.qwin{display:grid;gap:7px;padding:12px 14px;border-radius:12px;background:var(--soft);margin:6px 0}
+.qwr{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:14px}.qwr span{color:var(--mute);min-width:0}.qwr b{white-space:nowrap;text-align:right}
+.qwbar{height:6px;border-radius:6px;background:color-mix(in srgb,var(--ink) 8%,transparent);overflow:hidden}.qwbar i{display:block;height:100%;border-radius:6px}
+.qwr b.qok{color:var(--green)}.qwr b.qmid{color:var(--amber,#b45309)}.qwr b.qbad{color:var(--red)}
+.qwbar i.qok{background:var(--green)}.qwbar i.qmid{background:var(--amber,#d97706)}.qwbar i.qbad{background:var(--red)}
+@media(max-width:360px){.qwr{flex-direction:column;gap:1px}.qwr b{text-align:left}}
 </style>
 </head>
 <body>
@@ -2093,7 +2153,7 @@ dl dt{overflow-wrap:anywhere;min-width:0}
  <section id="v-progress" hidden></section>
  <section id="v-session" hidden></section>
  <footer class="asof card">
-  <div class="asof-h"><span class="asof-badge">Accurate as of 13 Dec 2026</span><span class="small">Checked against GOV.UK, DVSA, DVLA, Traffic Commissioners, HSE, HMRC, TfL, UK legislation, UNECE (ADR) and CILT. Costing, contract and accounting basics use marked industry references.</span></div>
+  <div class="asof-h"><span class="asof-badge">Accurate as of 16 Dec 2026</span><span class="small">Checked against GOV.UK, DVSA, DVLA, Traffic Commissioners, HSE, HMRC, TfL, UK legislation, UNECE (ADR) and CILT. Costing, contract and accounting basics use marked industry references.</span></div>
   <details class="mt8"><summary>Due for review</summary>
    <ul class="small">
     <li><b>From 1 Jan 2027:</b> ADR 2027 replaces ADR 2025 (ADR 2025 can still be used until 30 Jun 2027). Recheck the dangerous goods topic.</li>

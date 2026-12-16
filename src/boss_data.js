@@ -213,3 +213,139 @@ const GDEF=[
  ["Offside indicator flashing fast (bulb out)","fix",15,"A failed indicator is a defect. Replace the bulb before use."],
  ["Rear number plate cracked and hard to read","fix",40,"Plates must be readable. Replace it before use."]
 ];
+// ---------- Dec 2026: more driver and office questions (Mitchell: "more of these would be good") ----------
+GD.push(
+{k:"breaks",w:"Dave, driver",t:"I took a 30-minute break after 2 hours. I've now driven another 2 h 20. Can I take 15 minutes and carry on?",o:[
+ ["Yes, 30 then 15 makes 45","b",{r:-.5,o:4},"The second part of a split break must be at least 30 minutes. A 15 now doesn't complete it."],
+ ["Take at least 30 minutes now","g",{},"Right. The earlier 30 counts as the first part (it's over 15), and the second part must be at least 30."],
+ ["Take a full 45 to be safe","o",{c:-60},"Legal, but more than needed: 30 now completes the split."]]},
+{k:"breaks",w:"Mo, driver",t:"I'm stuck in the queue at the docks, moving forward every few minutes. Can this count as my 45-minute break?",o:[
+ ["No: moving the lorry is driving, so it's not a break","g",{c:-80},"Right. A break must be uninterrupted. Creeping forward in a queue is recorded as driving."],
+ ["Yes, it's mostly sitting still","b",{r:-.5,o:4},"Every move forward is driving, which breaks the break. Plan the break somewhere else."]]},
+{k:"breaks",w:"Planner",t:"Kev finished at 22:00. Can I start him at 04:00 tomorrow for the early run?",o:[
+ ["Yes, he's keen","b",{r:-.5,o:5},"22:00 to 04:00 is only 6 hours. Daily rest is at least 9 hours (reduced) or 11 (regular)."],
+ ["Not before 07:00, and only if he has a reduced rest left","g",{c:-150},"Right. 9 hours is the minimum, and only 3 reduced rests are allowed between weekly rests."]]},
+{k:"weekly",w:"Lee, driver",t:"I took a reduced 26-hour weekly rest last week. Can I take another reduced one this week?",o:[
+ ["Yes, reduced rests are fine","b",{r:-.5,o:4},"In any two weeks in a row there must be at least one regular 45-hour rest. On UK work he needs a regular one this week."],
+ ["No: this week's must be a regular 45 hours","g",{c:-120},"Right. And last week's 19-hour shortfall must be paid back in one block by the end of the third week after."]]},
+{k:"wt",w:"Agency",t:"Our driver has done 52 hours for another firm this week. He can do 12 more hours for you.",o:[
+ ["Book him for all 12","b",{r:-.5,o:3},"Working time counts all his work, for every employer: 52 + 12 = 64, over the 60-hour maximum."],
+ ["Book him for 8 at most","g",{},"Right. 60 − 52 = 8 hours, whoever he worked for."]]},
+{k:"tacho",w:"Office",t:"Sam's driver card was last downloaded 35 days ago.",o:[
+ ["It's fine until 90 days","b",{r:-.5,o:3},"90 days is for vehicle units. Driver cards must be downloaded at least every 28 days."],
+ ["Download it today and fix the schedule","g",{},"Right. Driver cards every 28 days at most, vehicle units every 90."]]},
+{k:"tacho",w:"Mo, driver",t:"I'm going to France tomorrow. How many days of records do I need with me?",o:[
+ ["Today and the previous 28 days","b",{o:3},"That's for UK work. On international journeys drivers carry today and the previous 56 days."],
+ ["Today and the previous 56 days","g",{},"Right: 56 days on international work, 28 on UK work."]]},
+{k:"tch2",w:"Sam, driver",t:"The clock on my tacho is an hour behind. Shall I get it changed?",o:[
+ ["No: tachographs run on UTC, an hour behind UK summer time","g",{},"Right. Tachographs always show UTC. Only a difference of more than 20 minutes from UTC needs calibrating."],
+ ["Yes, book it in today","b",{c:-120},"It isn't wrong: tachographs use UTC, which is an hour behind UK summer time."]]},
+{k:"hrx",w:"Dave, driver",t:"I've got a cabin on the 8-hour ferry. I drive 30 minutes to the port and 20 minutes off the boat. Can this be my daily rest?",o:[
+ ["No, rest can't be on a ferry","o",{c:-200},"It can. Daily rest on a ferry or train can be interrupted up to twice, for no more than 1 hour in all, with a bunk or cabin."],
+ ["Yes, with a cabin and under 1 hour of interruptions","g",{},"Right. Up to two interruptions, totalling 1 hour or less, and he must have a bed or couchette."],
+ ["Only if the crossing is over 11 hours","b",{c:-150},"There's no such rule: the rest can be interrupted for the boarding and disembarking."]]},
+{k:"hrx",w:"Lee, driver",t:"A crash has shut the motorway. I'm out of driving time, and the nearest safe parking is 20 minutes away.",o:[
+ ["Stop on the hard shoulder","b",{r:-.5},"That's unsafe and not allowed for rest. The unforeseen events rule (Article 12) covers driving on to a safe place."],
+ ["Drive to the safe parking and write down why","g",{},"Right. He can go over to reach a suitable stopping place, recording the reason by the time he gets there."]]},
+{k:"road",w:"Kev, driver",t:"A brake warning light has just come on. I'm 30 minutes from the drop.",o:[
+ ["Finish the drop, then get it looked at","b",{r:-1,o:8},"A brake warning means a possible dangerous defect. Stop safely and get it checked before going on."],
+ ["Stop safely and call for a check","g",{c:-250},"Right. Brakes are never 'finish the job first'."]]},
+{k:"road",w:"Garage",t:"The artic's safety inspection is due Friday. We can't fit it in until next Wednesday.",o:[
+ ["Keep running it, it's only a few days","b",{r:-.5,o:5},"Inspections must happen within the interval on your licence. A late inspection is a maintenance failure."],
+ ["Find another garage, or park it until inspected","g",{c:-200},"Right. Keep to the notified interval, even if it costs a few days' work."]]},
+{k:"road",w:"Office",t:"The rigid's annual test ran out yesterday.",o:[
+ ["Use it until the test next week","b",{r:-1,o:8},"Without a valid test certificate it can only be driven to a pre-booked test."],
+ ["Off the road, except to a booked test","g",{c:-300},"Right. And put annual tests on the planner at least 6 months ahead."]]},
+{k:"wts",w:"Weighbridge",t:"The 18 t rigid weighs 17.2 t gross, but the front axle is 7.4 t. The plate says 7,100 kg.",o:[
+ ["Re-load it to take weight off the front","g",{c:-80},"Right. Each axle has its own plated limit: 7.4 t on a 7.1 t axle is an overload."],
+ ["It's under 18 t, so go","b",{r:-.5,o:6},"Gross weight is fine, but the front axle is over its plate. That's a separate offence."]]},
+{k:"dg",w:"Mo, driver",t:"Can I have a smoke while they load the paint drums? I'll stand by the cab.",o:[
+ ["Yes, by the cab is fine","b",{r:-.5},"Smoking is banned during handling of dangerous goods, near the vehicle and inside it."],
+ ["No smoking near the vehicle while it's loaded","g",{},"Right. That includes e-cigarettes, near the vehicle and in the cab."]]},
+{k:"dg",w:"Planner",t:"Kev's ADR certificate ran out last week. He's down for the full load of class 3 paint.",o:[
+ ["Send another ADR driver","g",{c:-100},"Right. Without a valid certificate he can't carry dangerous goods above the small-load limits."],
+ ["Send Kev and book his refresher","b",{r:-1,o:8},"An expired ADR certificate means he isn't qualified for this load today."]]},
+{k:"load",w:"Sam, driver",t:"It's a curtainsider. The curtains will hold these pallets, so I don't need straps.",o:[
+ ["Fine, the curtains will hold it","b",{r:-.5,o:5},"Standard curtains aren't load restraint. The load must be secured to the vehicle itself."],
+ ["Strap it: curtains aren't restraint","g",{c:-30},"Right. Unless the curtains are a tested load-restraint system, the load needs securing."]]},
+{k:"load",w:"Dave, driver",t:"Half the drops are done. The rest of the pallets are at the back of the trailer.",o:[
+ ["Check the axle weights and move them forward","g",{c:-40},"Right. As a load gets smaller, the weight can shift onto one axle and overload it."],
+ ["Carry on: it's lighter now","b",{r:-.5,o:4},"Lighter overall doesn't mean every axle is legal. Diminishing loads can overload an axle."]]},
+{k:"fat",w:"Lee, driver",t:"I've had no sleep, the baby was up all night. I'm OK to drive, honest.",o:[
+ ["Thanks Lee, crack on","b",{r:-.5},"The employer must manage fatigue. A driver who hasn't slept shouldn't drive, however keen."],
+ ["Find cover or move the work, and give him yard duties","g",{c:-200},"Right. Fatigue is the employer's risk to manage, with no blame on the driver."]]},
+{k:"bridge",w:"Mo, driver",t:"The sat nav's sending me under a bridge signed 13 ft 9 in. My trailer is 4.2 m, about 13 ft 9 in.",o:[
+ ["Go through slowly","b",{c:-3000,r:-1},"With no margin at all, any bounce or wrong height can mean a strike. Find another route."],
+ ["Find another route","g",{c:-40},"Right. Never go under a bridge with no clearance. Check the sat nav has the real height."]]},
+{k:"bridge",w:"Kev, driver",t:"I've just clipped a railway bridge. It looks fine. Can I carry on?",o:[
+ ["Call the number on the bridge plate and wait","g",{c:-200},"Right. The bridge may be weakened. Network Rail must check it, and the strike is reported."],
+ ["If it looks fine, carry on","b",{r:-2},"Trains may be running over a damaged bridge. Call the number on the bridge first, every time."]]},
+{k:"depot",w:"Yard",t:"A visiting driver wants to stay in his cab while our forklift loads his trailer.",o:[
+ ["That's fine","b",{r:-.5},"Drivers should wait in a safe area away from the vehicle while it's loaded by lift truck."],
+ ["Send him to the drivers' waiting area","g",{},"Right. Keep people clear of loading."]]},
+{k:"depot",w:"Agency",t:"Our forklift driver has a licence card from his last job. Can he start straight away?",o:[
+ ["Yes, he's licensed","b",{r:-.5},"There's no such thing as a forklift licence. The employer must check training and authorise in writing."],
+ ["Check his training, familiarise him, then authorise in writing","g",{c:-60},"Right. Basic, specific job and familiarisation training, then written authorisation."]]},
+{k:"emp",w:"Office",t:"The new driver starts Monday. We haven't done his right to work check yet.",o:[
+ ["Do it before he starts","g",{},"Right. Checks done before work starts give a defence against penalties of up to £60,000 per worker."],
+ ["Do it in his first week","b",{r:-.5},"The check must come before he starts work."]]},
+{k:"emp",w:"Sam, driver",t:"I've been off sick for 5 days. Do I need a fit note?",o:[
+ ["No: up to 7 days you can self-certify","g",{},"Right. 7 calendar days, then a fit note. Statutory Sick Pay starts from the first day off since April 2026."],
+ ["Yes, from day 3","b",{},"Up to 7 days can be self-certified."]]},
+{k:"data",w:"Dave, driver",t:"I want copies of all the camera footage and tracking data you've got on me.",o:[
+ ["Treat it as a subject access request: reply within a month","g",{},"Right. Usually free, within one month."],
+ ["Refuse: it's company data","b",{r:-.5},"Footage and tracking that identify him are his personal data. He has a right to it."]]},
+{k:"data",w:"Office",t:"A laptop with copies of drivers' licences was stolen from a car last night.",o:[
+ ["Assess the risk and report it to the ICO within 72 hours","g",{},"Right. Tell the ICO within 72 hours if people's rights are at risk, and tell the drivers."],
+ ["Just get a new laptop","b",{r:-1},"It's a personal data breach. It must be assessed and, if risky, reported within 72 hours."]]},
+{k:"border",w:"Lee, at Dover",t:"I'm at check-in and there's no GMR on my phone.",o:[
+ ["Try your luck at check-in","b",{c:-400},"No GMR, no boarding on a GVMS route."],
+ ["Create the GMR in GVMS and send it to him","g",{c:-50},"Right. The haulier makes the GMR, linking the customs declarations, before the crossing."]]},
+{k:"env",w:"Planner",t:"We've got a Euro V artic booked into Greater London tomorrow.",o:[
+ ["Send a Euro VI lorry, or pay the £100 LEZ charge","g",{c:-100},"Right. Lorries in the LEZ must meet Euro VI or pay £100 a day."],
+ ["It'll be fine, it's UK-registered","b",{c:-500},"UK lorries pay too. Unpaid charges become a penalty."]]},
+{k:"carr",w:"Sam, at collection",t:"The shipper won't let me count the sealed cartons before I sign.",o:[
+ ["Sign it clean, they know what's in there","b",{c:-1200},"A clean signature accepts the count. If cartons are short later, you may pay."],
+ ["Sign with a reservation: 'not checked, said to contain'","g",{},"Right. Reservations protect the carrier when it can't check the load."]]},
+{k:"comm",w:"Accounts",t:"A customer is 45 days late on an £8,000 invoice. No interest rate was agreed.",o:[
+ ["Claim statutory interest (8% + base) and £70","g",{c:120},"Right. Under the late payment rules, plus fixed compensation of £70 for debts of £1,000 to £9,999.99."],
+ ["Wait: chasing upsets customers","o",{c:-60},"Your right, but waiting costs cash flow. You can claim interest and compensation."]]},
+{k:"staff",w:"Kev, driver",t:"I'm being left off the good runs because of my age. It's not fair.",o:[
+ ["Tell him to stop moaning","b",{r:-1},"Age is a protected characteristic. A complaint like this needs a proper grievance process."],
+ ["Handle it as a formal grievance, under the Acas Code","g",{},"Right. Investigate, meet, decide in writing, and offer an appeal."]]},
+{k:"well",w:"Mo, driver",t:"The customer won't let me use their toilet while I wait to unload.",o:[
+ ["Raise it with the customer: they must give access","g",{},"Right. Sites must give visiting drivers reasonable access to toilets and washing facilities."],
+ ["Tell him to find a services","b",{r:-.5},"Visiting drivers must be given access to welfare facilities."]]},
+{k:"mgr",w:"Dave, driver",t:"DVSA stopped me and gave me a fixed penalty for a light that wasn't working.",o:[
+ ["Pay it and move on","o",{r:-.2},"Paying isn't enough on its own. Find out why the walkaround missed it, retrain and record it: it counts on your OCRS."],
+ ["Find out why the walkaround missed it, retrain and record it","g",{},"Right. Roadside encounters feed your OCRS, so fix the cause."]]},
+{k:"lic",w:"Recruitment",t:"A 19-year-old applicant has a C licence and a full Driver CPC. Can he drive our 18 t rigid?",o:[
+ ["No, he must be 21","o",{c:-200},"With a full Driver CPC (initial qualification), category C can be driven from 18."],
+ ["Yes, with his Driver CPC he can from 18","g",{},"Right. Without a Driver CPC, the minimum age is 21."]]},
+{k:"drv",w:"Lee, driver",t:"My GP has put me on insulin for diabetes. I feel fine.",o:[
+ ["Tell DVLA, and stop driving lorries until they say","g",{c:-300},"Right. Lorry drivers must tell DVLA about insulin-treated diabetes. Not telling them can mean a fine of up to £1,000."],
+ ["If you feel fine, carry on","b",{r:-1},"It must be reported to DVLA, who decide whether he can keep driving lorries."]]},
+{k:"spec",w:"Yard",t:"The steel beams overhang the back of the trailer by 2.5 m.",o:[
+ ["Make it visible with a rag","b",{o:4},"Over 1 m must be made visible, but over 2 m needs end marker boards."],
+ ["Fit end marker boards","g",{c:-30},"Right. Over 3.05 m also needs police notice and an attendant."]]},
+{k:"eur",w:"Sam, in Germany",t:"It's Sunday 10:00 and I'm an hour from the drop. Shall I crack on?",o:[
+ ["Yes, early is good","b",{c:-400},"Germany bans lorries over 7.5 t on Sundays from 00:00 to 22:00, with few exceptions."],
+ ["Park up: the Sunday ban runs until 22:00","g",{c:-80},"Right. Plan international runs around weekend driving bans."]]}
+);
+GDEF.push(
+ ["Driver's seat belt won't latch","fix",120,"Seat belts must work. Repair it before use."],
+ ["Windscreen washers not working","fix",30,"Washers must work so the driver can see. Fix them before use."],
+ ["Wiper blade split and smearing","fix",25,"Wipers must clear the screen properly. Replace the blade before use."],
+ ["Small stone chip, low on the passenger side, outside the wiper area","ok",0,"Small damage outside the driver's view isn't a roadworthiness defect. Record it and keep an eye on it."],
+ ["Fuel filler cap missing","fix",20,"A missing cap can leak fuel onto the road. Fit one before use."],
+ ["AdBlue low warning on the dash","fix",30,"Top it up before use. The emissions system must work, and the engine may lose power without it."],
+ ["Two load straps frayed","fix",40,"Damaged straps can fail. Replace them before they're used to secure a load."],
+ ["Gap showing at the fifth wheel jaws after coupling","fix",80,"The trailer may not be locked on. Re-couple and check it before moving."],
+ ["Red trailer air line coupling leaking","fix",90,"An air leak affects the trailer brakes. Repair it before use."],
+ ["Rear offside reflector missing","fix",15,"Rear reflectors are required. Fit one before use."],
+ ["Radio clock showing the wrong time","ok",0,"Nothing to do with roadworthiness. Carry on."],
+ ["Small dent in the fuel tank, no leak","ok",0,"Record it. With no leak and the tank secure, it's not a reason to stop."],
+ ["Heavy black smoke from the exhaust","fix",250,"Excessive smoke points to an engine or emissions fault. Get it checked before use."],
+ ["Cab step loose","fix",40,"Steps must be secure so the driver doesn't fall. Fix it before use."],
+ ["Sun visor broken","ok",0,"Not a roadworthiness item. Record it and fix it later."]
+);

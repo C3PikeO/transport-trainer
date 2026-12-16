@@ -270,11 +270,20 @@ function renderLearn(k){
 const UTILES=mi=>{const p=PATH[mi],vk=p.k.filter(k=>typeof VID!=="undefined"&&VID[k]),u=mi+1,w=vk.filter(vWatched).length;
  return `<div class="utiles m${u}"><a class="utile" href="#learn/v${u}"><span class="ui">${ic("film")}</span><b>Videos</b><span>${vk.length?`${w} of ${vk.length} watched`:"Coming soon"}</span></a>
  <button type="button" class="utile" data-ucards="${u}"><span class="ui">${ic("cards")}</span><b>Flashcards</b><span>${Q.filter(q=>p.k.includes(q.t)).length} cards</span></button>
+ <a class="utile" href="#learn/l${u}"><span class="ui">${ic("ear")}</span><b>Listen</b><span>${vk.length?"Audio only":"Coming soon"}</span></a>
+ <a class="utile" href="#learn/f${u}"><span class="ui">${ic("hash")}</span><b>Key figures</b><span>${(()=>{const b=(SLS("tt_kfb")||{})["u"+u];return b!=null?"Best "+b+"%":"Fast-fire drill"})()}</span></a>
  <button type="button" class="utile" data-utest="${u}"><span class="ui">${ic("target")}</span><b>Unit test</b><span>${st.ut&&st.ut[u]!=null?`Best ${st.ut[u]}%`:"20 questions"}</span></button>
  <a class="utile" href="#learn/s${u}"><span class="ui">${ic("doc")}</span><b>Summary sheet</b><span>Key rules and figures</span></a></div>`};
 const vWatched=k=>{try{return (JSON.parse(localStorage.getItem("tt_vw")||"[]")).includes(k)}catch(e){return false}};
+// Fair unit test: every topic gets a share of the 20, and questions from the last few tests are held back.
+function utPick(u,n){const p=PATH[u-1],pool=Q.filter(q=>p.k.includes(q.t));let H={};try{H=JSON.parse(localStorage.getItem("tt_uth")||"{}")}catch(e){}
+ const seen=new Set(H[u]||[]),by={};p.k.forEach(k=>by[k]=[]);
+ shuffle(pool).forEach(q=>by[q.t].push(q));p.k.forEach(k=>by[k].sort((a,b)=>seen.has(a.id)-seen.has(b.id)));
+ const out=[],ks=shuffle(p.k);let g=0;while(out.length<Math.min(n,pool.length)&&g++<500)for(const k of ks){if(out.length>=n)break;const q=by[k].shift();if(q)out.push(q)}
+ const keep=Math.max(0,pool.length-n);H[u]=[...out.map(q=>q.id),...(H[u]||[]).filter(id=>!out.some(q=>q.id===id))].slice(0,keep);
+ try{localStorage.setItem("tt_uth",JSON.stringify(H))}catch(e){}return shuffle(out)}
 function unitTest(u){const p=PATH[u-1];
- session(shuffle(Q.filter(q=>p.k.includes(q.t))).slice(0,20),{mode:"quiz",label:`Unit ${u} test`,back:"learn/u"+u,title:`Unit ${u} test complete`,again:["Take another",()=>unitTest(u)],done:R=>{st.ut=st.ut||{};st.ut[u]=Math.max(st.ut[u]||0,pct(R.right,R.deck.length));return 0}});
+ session(utPick(u,20),{mode:"quiz",label:`Unit ${u} test`,back:"learn/u"+u,title:`Unit ${u} test complete`,again:["Take another",()=>unitTest(u)],done:R=>{st.ut=st.ut||{};st.ut[u]=Math.max(st.ut[u]||0,pct(R.right,R.deck.length));return 0}});
 }
 function learnVids(mi){const p=PATH[mi],u=mi+1;
  $("#v-learn").innerHTML=`${BACK("learn/u"+u,"Unit "+u)}<div class="stack mt8"><div class="unit m${u}"><div><p class="eyebrow">Unit ${u} · explainer videos</p><h1 class="h2">${esc(p.m)}</h1></div><span class="prog">${p.k.filter(vWatched).length} / ${p.k.filter(k=>VID[k]).length}</span></div>
