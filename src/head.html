@@ -2466,6 +2466,101 @@ ul.pwn li.r,ul.pwn li.a{cursor:pointer;position:relative;padding-right:46px!impo
 .bwwn{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--hv,#ffcc00) 18%,var(--card));font-size:14px;line-height:1.45}
 @media (prefers-color-scheme:dark){.pj small.nxo,.bnxi{color:#ffcc00}}
 .bwws.info .bwwi{background:color-mix(in srgb,var(--nv,#0d1b38) 10%,var(--card));color:var(--nv,#0d1b38)}.bwws.info .bwwq{background:color-mix(in srgb,var(--hv,#ffcc00) 16%,var(--card));box-shadow:inset 3px 0 0 var(--hv,#ffcc00)}
+
+/* ---------- Training skin v31: hi-vis yard, matching the game (Mitchell: revamp the training UI) ---------- */
+body{--nv:#0d1b38;--nv2:#172a52;--hv:#ffcc00;--hvd:#cfa200;--nvt:light-dark(#0d1b38,#e6ebf5);--nvm:#9fb0cf;--pg:light-dark(#eef1f6,#0a0f1c);--sh:0 1px 2px rgb(13 27 56/.06),0 6px 16px rgb(13 27 56/.06)}
+body:not(.gm){--bg:var(--pg);background:var(--pg)}
+/* header band */
+body:not(.gm) .appbar{background:var(--nv);border:0;color:#fff;box-shadow:0 1px 0 rgb(255 255 255/.04)}
+body:not(.gm) .appbar .wrap{gap:10px;min-height:64px}
+body:not(.gm) .pill.gback{background:var(--hv);color:var(--nv);border:0;box-shadow:0 2px 0 var(--hvd);font-weight:800;font-size:15px;padding:0 16px 0 12px;min-height:40px;gap:6px;white-space:nowrap;flex:none;letter-spacing:-.01em}
+body:not(.gm) .pill.gback svg{width:17px;height:17px;stroke-width:2.6}
+body:not(.gm) .pill.gback:active{box-shadow:0 0 0 var(--hvd);transform:translateY(2px)}
+body:not(.gm) .brand{color:#fff;gap:10px;min-width:0}
+body:not(.gm) .brand .logo{width:40px;height:40px;border-radius:12px;background:rgb(255 255 255/.1);color:#fff;flex:none}
+body:not(.gm) .brand .name{color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body:not(.gm) .appbar .pill:not(.gback){background:rgb(255 255 255/.1);border:0;color:#fff;box-shadow:none;min-height:40px;padding:0 13px}
+body:not(.gm) .appbar .pill.flame.off svg{fill:rgb(255 255 255/.3)}
+body:not(.gm) .appbar .pill .sub{color:var(--nvm)}
+@media (max-width:380px){body:not(.gm) .appbar .pill:not(.gback){padding:0 10px;gap:4px}body:not(.gm) .brand .logo{width:36px;height:36px}}
+/* tabs: navy bar, hi-vis active; no stuck hover on phones */
+body:not(.gm) .bottom{background:var(--nv);border-top:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+body:not(.gm) .bottom .tabs a{color:var(--nvm);font-weight:650;font-size:11.5px}
+body:not(.gm) .bottom .tabs a[aria-current=page]{color:var(--hv);background:none}
+body:not(.gm) .bottom .tabs a[aria-current=page] svg{stroke-width:2.3}
+body:not(.gm) .bottom .tabs a:hover{background:none;color:var(--nvm)}body:not(.gm) .bottom .tabs a[aria-current=page]:hover{color:var(--hv)}
+@media (hover:hover){body:not(.gm) .bottom .tabs a:not([aria-current=page]):hover{color:#fff}}
+body:not(.gm) .desk-tabs{background:var(--nv);border:0}
+body:not(.gm) .desk-tabs .tabs a{color:var(--nvm)}body:not(.gm) .desk-tabs .tabs a:hover{background:rgb(255 255 255/.06);color:#fff}
+body:not(.gm) .desk-tabs .tabs a[aria-current=page]{background:rgb(255 255 255/.1);color:var(--hv)}
+@media (hover:none){.tabs a:hover{background:none}}
+/* page titles and headings */
+body:not(.gm) main h1.h2:not(:is(.unit,.card,.hcard,.topichead,.hello,.lvl,.tool,.cta) *){font-size:28px;font-weight:800;letter-spacing:-.03em;color:var(--nvt);display:flex;align-items:center;gap:10px;line-height:1.15}
+body:not(.gm) main h1.h2:not(:is(.unit,.card,.hcard,.topichead,.hello,.lvl,.tool,.cta) *)::before{content:"";flex:none;width:5px;height:24px;border-radius:3px;background:var(--hv)}
+body:not(.gm) main h2.h2,body:not(.gm) main h3.h3{color:var(--nvt);letter-spacing:-.02em}
+body:not(.gm) .back{color:var(--nvt);font-weight:750}
+/* cards: borderless, soft navy shadow */
+body:not(.gm) main .card,body:not(.gm) .hcard,body:not(.gm) .mode,body:not(.gm) .utile,body:not(.gm) .vrow,body:not(.gm) #v-session .card{border-color:transparent;box-shadow:var(--sh);border-radius:18px}
+body:not(.gm) .hcard:hover{border-color:transparent;box-shadow:var(--sh),0 0 0 1.5px color-mix(in srgb,var(--tc) 40%,transparent)}
+body:not(.gm) .tile{background:light-dark(#f2f5fa,#151d30)}
+body:not(.gm) .opt{border-color:light-dark(#dfe5ef,#26304a);box-shadow:0 1px 2px rgb(13 27 56/.05)}
+/* hero cards: navy, unit colour as an edge */
+body:not(.gm) .unit{background:var(--nv);box-shadow:inset 0 -4px 0 var(--mc);border-radius:18px}
+body:not(.gm) .unit .eyebrow{color:var(--nvm)}
+body:not(.gm) .unit .prog{background:var(--hv);color:var(--nv)}
+body:not(.gm) .cta{background:var(--nv);position:relative;overflow:hidden;border-radius:18px}
+body:not(.gm) .cta::after{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:rgb(255 255 255/.05);pointer-events:none}
+body:not(.gm) .cta .muted,body:not(.gm) .cta .small,body:not(.gm) .cta .eyebrow{color:var(--nvm)}
+body:not(.gm) .nextup .nodeico{background:var(--nv);color:var(--hv)}
+/* buttons */
+body:not(.gm) .btn{background:var(--hv);color:var(--nv);font-weight:800;border:0;box-shadow:0 3px 0 var(--hvd)}
+body:not(.gm) .btn:hover{filter:brightness(1.03)}
+body:not(.gm) .btn:active{box-shadow:0 1px 0 var(--hvd);transform:translateY(2px)}
+body:not(.gm) .btn.ghost{background:light-dark(#e4e9f2,#1f2a40);color:var(--nvt);box-shadow:none;font-weight:700}
+body:not(.gm) .btn.line{background:var(--card);color:var(--nvt);border:1.5px solid light-dark(#d3dae6,#2b3650);box-shadow:none;font-weight:700}
+body:not(.gm) .btn.ok{background:#16a34a;color:#fff;box-shadow:0 3px 0 #11803a}body:not(.gm) .btn.bad{background:#dc2626;color:#fff;box-shadow:0 3px 0 #a91d1d}
+body:not(.gm) .btn[disabled]{box-shadow:none;filter:grayscale(.6);opacity:.5}
+body:not(.gm) .cta .btn{background:var(--hv);color:var(--nv);box-shadow:0 3px 0 var(--hvd)}
+/* lesson / session screens */
+body:not(.gm) .sbar{background:light-dark(#dde3ee,#1a2338)}body:not(.gm) .sbar i{background:var(--hv);box-shadow:inset 0 -4px 0 rgb(0 0 0/.08)}
+body:not(.gm) .lfoot{border-top:0;box-shadow:0 -6px 20px rgb(13 27 56/.08)}
+body:not(.gm) .lh1{color:var(--nvt);letter-spacing:-.03em}
+
+body:not(.gm) main :is(.card,.hcard,.topichead,.hello,.lvl,.tool) h1.h2{color:var(--nvt);letter-spacing:-.025em}
+/* lesson Next / Start and the video player in hi-vis */
+body:not(.gm) .lbtns #lnext{background:var(--hv);color:var(--nv);box-shadow:0 3px 0 var(--hvd)}
+body:not(.gm) .lbtns #lnext.ok{background:#16a34a;color:#fff;box-shadow:0 3px 0 #11803a}body:not(.gm) .lbtns #lnext.bad{background:#dc2626;color:#fff;box-shadow:0 3px 0 #a91d1d}
+body:not(.gm) .lbtns #lnext[disabled]{background:light-dark(#e4e9f2,#1f2a40);color:var(--mute);box-shadow:none}
+body:not(.gm) .vctl .vplay{background:var(--hv);color:var(--nv);box-shadow:0 3px 0 var(--hvd)}
+body:not(.gm) .vctl button:not(.vplay){background:light-dark(#e4e9f2,#1f2a40);color:var(--nvt)}
+body:not(.gm) .vrow .vth{background:var(--nv);color:var(--hv);box-shadow:inset 0 -3px 0 var(--mc)}body:not(.gm) .vrow .vth svg{fill:var(--hv)}
+body:not(.gm) .vstage{border-color:transparent;box-shadow:var(--sh)}
+/* video number rows: one shared grid so every label starts at the same place */
+.vtl2.rows{grid-template-columns:auto auto minmax(0,1fr);column-gap:0}
+.vtl2.rows .t{display:grid!important;grid-template-columns:subgrid;grid-column:1/-1;align-items:center;justify-items:start;column-gap:0;text-align:left}
+.vtl2.rows .t .ti{grid-column:1;margin:0 14px 0 0}
+.vtl2.rows .t b{grid-column:2;min-width:0;margin-right:18px;white-space:nowrap}
+.vtl2.rows .t small{grid-column:3;text-align:left;justify-self:stretch}
+
+/* video end screen: no "now" ring around the buttons; hi-vis buttons */
+.vli>.cue.now.vbtns,.vli>.vbtns{box-shadow:none!important;outline:0}
+.vbtns{gap:10px!important;padding-top:10px!important}
+.vbtns .btn{min-height:52px;font-size:16.5px;border-radius:14px}
+.vbtns .btn:not(.ghost){background:var(--hv);color:var(--nv);font-weight:800;box-shadow:0 3px 0 var(--hvd)}
+.vbtns .btn.ghost{background:light-dark(#e4e9f2,#1f2a40);color:var(--nvt);box-shadow:none}
+.vend>.cue:has(>span){background:light-dark(#f2f5fa,#151d30)}
+
+/* listen player, chip groups and speed switches in hi-vis */
+body:not(.gm) .lsctl .lspp{background:var(--hv);color:var(--nv);box-shadow:0 3px 0 var(--hvd)}
+body:not(.gm) .lsctl button:not(.lspp){border:0;background:light-dark(#e4e9f2,#1f2a40);color:var(--nvt)}
+body:not(.gm) .seg.sm{border-color:transparent;background:light-dark(#e4e9f2,#1f2a40);border-radius:12px;overflow:hidden}
+body:not(.gm) .seg.sm button[aria-pressed=true]{background:var(--nv);color:var(--hv);border-radius:10px}
+body:not(.gm) .cxc[aria-pressed=true]{background:var(--nv)!important;color:var(--hv)!important;border-color:var(--nv)!important}
+body:not(.gm) .lsrow{border-color:transparent;box-shadow:var(--sh)}body:not(.gm) .lsrow.cur{box-shadow:var(--sh),inset 0 0 0 2px var(--mc)}
+
+/* night-work window: a clean strip just above the shift bar instead of a dashed box behind it */
+.zn:not(rect,path,polygon){top:-11px!important;bottom:auto!important;height:6px!important;border:0!important;border-radius:3px!important;background:color-mix(in srgb,var(--purple) 75%,transparent)!important}
+.zn:not(rect,path,polygon) span{bottom:calc(100% + 4px)}
 </style>
 </head>
 <body>
