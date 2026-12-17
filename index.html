@@ -2563,6 +2563,14 @@ body:not(.gm) .lsrow{border-color:transparent;box-shadow:var(--sh)}body:not(.gm)
 .zn:not(rect,path,polygon) span{bottom:calc(100% + 4px)}
 
 .mexp{margin-top:12px;border-radius:12px;background:light-dark(#f2f5fa,#151d30);padding:10px 14px}.mexp summary{cursor:pointer;font-weight:750;font-size:14.5px;color:var(--nvt);list-style:none;display:flex;align-items:center;gap:8px}.mexp summary::-webkit-details-marker{display:none}.mexp summary::before{content:"?";flex:none;width:20px;height:20px;border-radius:50%;background:var(--nv);color:var(--hv);display:grid;place-items:center;font-size:12px;font-weight:800}.mexp[open] summary{margin-bottom:6px}.mexp a{font-weight:700}
+
+/* v32b booked state on lorry / tail-lift cards */
+body.gm .bvs>div.bkd{background:color-mix(in srgb,#16a34a 9%,var(--card));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,#16a34a 35%,transparent)}
+body.gm .bvs>div.bkd b{color:light-dark(#15803d,#4ade80);display:flex;align-items:center;gap:5px}body.gm .bvs>div.bkd b .i{width:16px;height:16px;flex:none}
+body.gm .gmini.bkd{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,#16a34a 45%,transparent)!important}
+body.gm .gmini.bkd small{color:light-dark(#15803d,#4ade80)!important;font-weight:750;display:flex;align-items:center;gap:4px}body.gm .gmini.bkd small .i{width:13px;height:13px;flex:none}
+body.gm .btn.bkd{color:light-dark(#15803d,#4ade80)!important;border-color:color-mix(in srgb,#16a34a 45%,transparent)!important;white-space:normal;text-align:center}body.gm .btn.bkd .i{width:16px;height:16px;flex:none}
+body.gm .bvst em.bkp{background:color-mix(in srgb,#16a34a 12%,var(--card));color:light-dark(#15803d,#4ade80)}body.gm .bvst em.bkp .i{width:13px;height:13px}
 </style>
 </head>
 <body>
@@ -13268,6 +13276,28 @@ const _bEndGuard=bEndDay;bEndDay=function(){const r=_bEndGuard.apply(this,argume
    bMsg("Your bank",`You're ${gmoney(Math.max(0,room))} from your ${gmoney(G.od)} overdraft limit: about ${bDaysTx(days)} at your current spending. Customers owe you ${gmoney(due)} due this week. If you go past the limit we'll stop your payments. Chase late payers, hold off big spending, and check your cash-flow forecast.`,{why:["fin"]},"info");
    if(typeof bSfx==="function")bSfx("alert")}}}catch(e){console.error(e)}return r};
 try{Object.assign(window.__boss,{bBurn,bRoomTxt})}catch(e){}
+
+// ---------- v32b: show what's booked (Mitchell: "once it's booked it should say booked, with the date") ----------
+// After every render, any open garage booking (G.gbk: pmi, mot, cal, svc, loler, rep) marks its date box and its button
+// on the lorry card / tail-lift card / defects list: "Booked Mon 1 Mar", who takes it in, and the button reads "Booked ... · change".
+const BBKL={pmi:["Safety inspection",'[data-a="ts"][data-v="pmi#"]'],mot:["Annual test",'[data-a="ts"][data-v="mot#"]'],cal:["Tacho calibration",'[data-a="cal"][data-v="#"]'],svc:["Service",'[data-a="svc"][data-v="#"]'],loler:["Thorough examination",'[data-a="loler"][data-v="#"]'],rep:[null,'[data-a="dfgar"][data-v="#"]']};
+function bBkWhen(b){return b.day===G.day?"today":bfds(b.day)}
+function bBkMark(root){if(!root||!G||!G.gbk)return;const L=G.gbk.filter(b=>!b.done&&!b.x&&b.day>=G.day&&BBKL[b.k]);
+ L.forEach(b=>{const [lab,sel]=BBKL[b.k],dn=(bDrv(b.d)||{}).n,when=bBkWhen(b);
+  root.querySelectorAll(sel.replace("#",b.v)).forEach(btn=>{if(btn.dataset.bkd)return;btn.dataset.bkd=1;btn.classList.add("bkd");
+   if(btn.classList.contains("gmini")){const s=btn.querySelector("small");if(s)s.innerHTML=`${ic("check")}Booked ${esc(when)}`;btn.title="Booked: tap to move or cancel"}
+   else btn.innerHTML=`${ic("check")}Booked ${esc(when)} · change`;
+   // the matching date box: on lorry cards it is in the same <details>, on tail-lift cards in the same .gform
+   if(!lab)return;const card=btn.closest("details.bveh,.gform");if(!card)return;
+   [...card.querySelectorAll(".bvs>div")].filter(x=>{const s=x.querySelector("small");return s&&s.textContent.trim()===lab}).forEach(box=>{if(box.dataset.bkd)return;box.dataset.bkd=1;
+    const bb=box.querySelector("b"),was=bb?bb.textContent:"";box.classList.remove("warn","bad");box.classList.add("bkd");
+    if(bb)bb.innerHTML=`${ic("check")}Booked ${esc(when)}`;const sm=box.querySelectorAll("small");const tail=`${esc(was)}${dn?` · ${esc(dn)} takes it in`:""}`;
+    if(sm[1])sm[1].innerHTML=tail;else box.insertAdjacentHTML("beforeend",`<small>${tail}</small>`)})});
+  // status pill on the lorry card header
+  const det=root.querySelector(`details.bveh[data-vx="${b.v}"] .bvst`);if(det&&!det.querySelector(`[data-bk="${b.id}"]`)&&lab){det.insertAdjacentHTML("beforeend",`<em class="bkp" data-bk="${b.id}">${ic("cal")}${esc({pmi:"Inspection",mot:"Test",cal:"Calibration",svc:"Service",loler:"Tail lift"}[b.k])} ${esc(when)}</em>`)}});
+}
+const _bRenBkd=bRender;bRender=function(){const r=_bRenBkd.apply(this,arguments);try{if(typeof document!=="undefined")bBkMark(document.getElementById("v-game"))}catch(e){console.error(e)}return r};
+try{Object.assign(window.__boss,{bBkMark})}catch(e){}
 
 // ---------- Study extras (Dec 2026): Listen mode, Key figures drill, Calculation practice ----------
 // Routes: #learn/l<N> (listen to unit N), #learn/f<N> (key figures, unit N), #practise/figures (all units), #practise/calc
