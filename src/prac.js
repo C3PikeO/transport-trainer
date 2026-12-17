@@ -140,19 +140,21 @@ function prCosting(){
 }
 
 // ===================== list, routes and unit tiles =====================
+const PRX=[];// extra practicals pushed by prac2.js: {k,t,u,d,i,run}
 const PRALL=()=>[...PRPLAN.map(p=>({k:p.k,t:p.t,u:p.u,d:"Plan a driver's day: start time and breaks, checked against the hours and working time rules.",i:"clock",go:"#practise/pr/"+p.k})),
  {k:PRTW.k,t:PRTW.t,u:PRTW.u,d:"Read a week of driver card records and find every infringement.",i:"chart",go:"#practise/pr/"+PRTW.k},
- {k:PRCO.k,t:PRCO.t,u:PRCO.u,d:"Cost three enquiries, price them for your margin and decide which to take.",i:"trend",go:"#practise/pr/"+PRCO.k}];
+ {k:PRCO.k,t:PRCO.t,u:PRCO.u,d:"Cost three enquiries, price them for your margin and decide which to take.",i:"trend",go:"#practise/pr/"+PRCO.k},
+ ...PRX.map(p=>({k:p.k,t:p.t,u:p.u,d:p.d,i:p.i,go:"#practise/pr/"+p.k}))];
 const prCard=p=>{const b=(st.pr||{})[p.k];return {h:p.go.slice(1),c:UC[p.u-1],i:p.i,t:p.t,d:p.d,p:b,m:b!=null?`Best ${b}%`:"Not tried"}};
 function prHome(){
- $("#v-practise").innerHTML=`${BACK("practise","Practise")}<div class="stack mt8">${PHEAD("Practicals","Do the job, not just the quiz: short tasks built on the game's own rules and tachograph records. Each one is marked and explained.")}
- ${[1,3].map(u=>`<h2 class="h3 mt">${esc(ULAB(u-1))}: ${esc(PATH[u-1].m)}</h2>${HUB(PRALL().filter(p=>p.u===u).map(prCard))}`).join("")}
+ $("#v-practise").innerHTML=`${BACK("practise","Practise")}<div class="stack mt8">${PHEAD("Practicals","Do the job, not just the quiz: realistic tasks built on the game's own rules and records. Each one is marked and explained.")}
+ ${[...new Set(PRALL().map(p=>p.u))].sort((a,b)=>a-b).map(u=>`<h2 class="h3 mt">${esc(ULAB(u-1))}: ${esc(PATH[u-1].m)}</h2>${HUB(PRALL().filter(p=>p.u===u).map(prCard))}`).join("")}
  <div class="card"><p class="small">Want the whole job? The full Transport Boss game is still there: tap <b>Your firm</b> at the top.</p></div></div>`}
 {const _rP=renderPractise;renderPractise=function(sub){
- if(sub==="pr"){const k=location.hash.slice(1).split("/")[2];const pl=PRPLAN.find(p=>p.k===k);if(pl)return prPlan(pl);if(k===PRTW.k)return prTacho();if(k===PRCO.k)return prCosting();return prHome()}
+ if(sub==="pr"){const k=location.hash.slice(1).split("/")[2];const pl=PRPLAN.find(p=>p.k===k);if(pl)return prPlan(pl);if(k===PRTW.k)return prTacho();if(k===PRCO.k)return prCosting();const x=PRX.find(p=>p.k===k);if(x)return x.run();return prHome()}
  _rP(sub);
  const hm=$("#v-practise .hubmodes");if(hm&&!hm.querySelector("[data-prm]"))hm.insertAdjacentHTML("afterbegin",
- `<a class="mode m2" data-prm href="#practise/pr" style="text-decoration:none;color:inherit"><span class="mi">${ic("wrench")}</span><span><b>Practicals</b><span class="small">Plan a legal day, analyse tachograph records and price jobs, using the game's rules.</span><span class="meta" style="display:block">${PRALL().length} tasks</span></span></a>`)}}
+ `<a class="mode m2" data-prm href="#practise/pr" style="text-decoration:none;color:inherit"><span class="mi">${ic("wrench")}</span><span><b>Practicals</b><span class="small">Do the job: plan a legal day, check tachographs, walk round a lorry, face a public inquiry, hunt hazards and more.</span><span class="meta" style="display:block">${PRALL().length} tasks</span></span></a>`)}}
 {const _rL=renderLearn;renderLearn=function(k){_rL(k);
  const um=/^u(\d+)$/.exec(k||"");if(!um)return;const u=+um[1],L=PRALL().filter(p=>p.u===u);if(!L.length)return;
  const t=$("#v-learn .utiles");if(t&&!$("#v-learn [data-prx]"))t.insertAdjacentHTML("afterend",`<div data-prx class="prux"><h2 class="h3">Practicals</h2><p class="small mt8">Do the job: short tasks using the game's rules.</p><div class="mt8">${HUB(L.map(prCard))}</div></div>`)}}
