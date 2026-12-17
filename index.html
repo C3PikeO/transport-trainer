@@ -2456,6 +2456,16 @@ ul.pwn li.r,ul.pwn li.a{cursor:pointer;position:relative;padding-right:46px!impo
 .bwwi{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,#dc2626 13%,var(--card));color:#c81e1e}.bwwi .i{width:22px;height:22px}
 .bwwq{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#dc2626 8%,var(--card));box-shadow:inset 3px 0 0 #dc2626;font-size:14px;font-weight:600;line-height:1.4}
 .bwwp{margin:0;font-size:14.5px;line-height:1.5}.bwwl{margin:0;padding-left:20px;display:grid;gap:6px;font-size:14.5px;line-height:1.45}
+
+/* ---------- v30 night out ---------- */
+.bnxi{background:color-mix(in srgb,var(--nv,#0d1b38) 10%,var(--card));color:var(--nv,#0d1b38)}
+.bnxg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.bnxg>div{display:grid;gap:2px;align-content:start;padding:10px;border-radius:12px;background:color-mix(in srgb,var(--nv,#0d1b38) 5%,var(--card));min-width:0}
+.bnxg small{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}.bnxg b{font-size:15px;font-weight:800}.bnxg span{font-size:12.5px;color:var(--mute);line-height:1.3}
+.bnxl{font-size:13.5px}.bnox .grow2{display:grid;grid-template-columns:1fr 1.4fr;gap:8px}
+.pj.add.nxo{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--nv,#0d1b38) 35%,transparent)}.pj small.nxo{display:flex;align-items:center;gap:5px;color:var(--nv,#0d1b38);font-weight:700}.pj small.nxo .i{width:14px;height:14px;flex:none}
+.bwwn{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--hv,#ffcc00) 18%,var(--card));font-size:14px;line-height:1.45}
+@media (prefers-color-scheme:dark){.pj small.nxo,.bnxi{color:#ffcc00}}
+.bwws.info .bwwi{background:color-mix(in srgb,var(--nv,#0d1b38) 10%,var(--card));color:var(--nv,#0d1b38)}.bwws.info .bwwq{background:color-mix(in srgb,var(--hv,#ffcc00) 16%,var(--card));box-shadow:inset 3px 0 0 var(--hv,#ffcc00)}
 </style>
 </head>
 <body>
@@ -9025,19 +9035,19 @@ function bDrvSheet(did){const d=bDrv(did);let sv=(bDayJobs(d)[0]||{a:{}}).a.v||(
  if(!sv){const f=G.veh.find(v=>!v.vor&&!bBusyVeh(v.id,d.id)&&!bVehFits(v,[],d));sv=f?f.id:null}
  const el=document.createElement("div");el.className="gsheet";
  const draw=()=>{const cur=bDayJobs(d),p=bPlanFor(d,cur),W=bWarn(d,p),v=sv&&bVeh(sv);
-  const free=G.jobs.filter(j=>j.date===G.day&&(j.state==="open"||j.state==="booked")&&!j.a&&!j.sub).map(j=>{const p2=bPlanFor(d,cur.concat([j])),w2=bWarn(d,p2),vf=v?bVehFits(v,cur.concat([j]),d):"Pick a lorry";return{j,p2,w2,vf,add:p2.dr-(p?p.dr:0)}}).sort((a,b)=>(a.vf?1:0)-(b.vf?1:0)||(a.w2.filter(w=>w[0]==="r").length-b.w2.filter(w=>w[0]==="r").length)||(a.p2.empty-b.p2.empty));
+  const free=G.jobs.filter(j=>j.date===G.day&&(j.state==="open"||j.state==="booked")&&!j.a&&!j.sub).map(j=>{const p2=bPlanFor(d,cur.concat([j])),w2=bWarn(d,p2),vf=v?bVehFits(v,cur.concat([j]),d):"Pick a lorry";const nx=!vf&&w2.some(w=>w[0]==="r")&&typeof bNoxOk==="function"&&bNoxOk(d,cur.concat([j]),v?v.id:null).ok;return{j,p2,w2,vf,nx,add:p2.dr-(p?p.dr:0)}}).sort((a,b)=>(a.vf?1:0)-(b.vf?1:0)||(a.w2.filter(w=>w[0]==="r").length-b.w2.filter(w=>w[0]==="r").length)||(a.p2.empty-b.p2.empty));
   el.innerHTML=`<div class="gsb psh"><div class="gsh"><b>Plan ${esc(d.n)}'s day</b><small>This week ${gdur(d.wk.dr)} driving · last week ${gdur(d.lw.dr)} · ${d.seen==="Not checked"?"licence not checked":d.seen}${d.adr?" · ADR":""}</small></div>
   <h3 class="gh">Lorry</h3><div class="gch">${G.veh.map(x=>{const busy=bBusyVeh(x.id,d.id),why=x.vor?(x.pn?"prohibited":"off the road"):busy?"with another driver":bVehFits(x,cur,d);return `<button type="button" data-v="${x.id}" class="${sv===x.id?"on":""}" ${x.vor||busy?"disabled":""}><b>${esc(x.reg)}</b><small>${esc(BV[x.t].n)}</small>${why?`<small class="neg">${esc(why)}</small>`:""}</button>`}).join("")}</div>
   <h3 class="gh">${esc(d.n)}'s day</h3>${p?`${bMiniBar(p)}<div class="pst"><span>Drive <b>${gdur(p.dr)}</b></span><span>Duty <b>${gdur(p.wo)}</b></span><span>${ghm(p.st)}–<b>${ghm(p.en)}</b></span><span>Empty <b>${Math.round(p.empty)} km</b></span></div>
    ${W.length?`<ul class="pwn">${W.map(w=>`<li class="${w[0]}">${ic("alert")}${esc(w[1])}</li>`).join("")}</ul>`:`<p class="small pos">${ic("check")} Legal, with room to spare.</p>`}
    <div class="pjl">${cur.map(j=>`<div class="pj"><div><b>${esc(j.load.split(",")[0])}</b><small>${esc(BPL[j.from][0])} → ${esc(BPL[j.to][0])} · ${gmoney(j.pay)}</small></div><button type="button" class="gmini x" data-r="${j.id}" aria-label="Remove">${ic("x")}</button></div>`).join("")}</div>`:`<p class="small muted">Nothing planned yet. Add work below.</p>`}
-  <h3 class="gh">Add work</h3>${free.length?`<div class="pjl">${free.map(f=>{const red=f.w2.filter(w=>w[0]==="r");return `<button type="button" class="pj add ${f.vf?"no":red.length?"bad":""}" data-j="${f.j.id}" ${f.vf||red.length?"disabled":""}><div><b>${esc(f.j.load.split(",")[0])}${f.j.bl?' <em class="chip g">Backload</em>':""}</b><small>${esc(BPL[f.j.from][0])} → ${esc(BPL[f.j.to][0])} · ${gkg(f.j.kg)} · ${gmoney(f.j.pay)}</small>
-   <small>${f.vf?esc(f.vf):`+${gdur(f.add)} driving · finish ${ghm(f.p2.en)} · empty ${Math.round(f.p2.empty)} km`}</small>${!f.vf&&red.length?`<small class="neg">${esc(red[0][1])}</small>`:""}</div>${f.vf?"":ic("plus")}</button>`}).join("")}</div>`:`<p class="small muted">No won work left for today. Price more enquiries, or let ${esc(d.n)} have a lighter day.</p>`}
+  <h3 class="gh">Add work</h3>${free.length?`<div class="pjl">${free.map(f=>{const red=f.w2.filter(w=>w[0]==="r");return `<button type="button" class="pj add ${f.vf?"no":f.nx?"nxo":red.length?"bad":""}" data-j="${f.j.id}" ${f.vf||red.length&&!f.nx?"disabled":""}><div><b>${esc(f.j.load.split(",")[0])}${f.j.bl?' <em class="chip g">Backload</em>':""}</b><small>${esc(BPL[f.j.from][0])} → ${esc(BPL[f.j.to][0])} · ${gkg(f.j.kg)} · ${gmoney(f.j.pay)}</small>
+   <small>${f.vf?esc(f.vf):`+${gdur(f.add)} driving · finish ${ghm(f.p2.en)} · empty ${Math.round(f.p2.empty)} km`}</small>${!f.vf&&red.length?f.nx?`<small class="nxo">${ic("moon")}Too long as a day trip: tap to plan a night out at ${esc(BPL[f.j.to][0].split(",")[0])}</small>`:`<small class="neg">${esc(red[0][1])}</small>`:""}</div>${f.vf?"":ic("plus")}</button>`}).join("")}</div>`:`<p class="small muted">No won work left for today. Price more enquiries, or let ${esc(d.n)} have a lighter day.</p>`}
   ${bWhy(["dplan","hours"],"Planning rules")}<div class="grow2"><button type="button" class="btn" data-x="1">Done</button></div></div>`};
  draw();el.addEventListener("click",e=>{const b=e.target.closest("button");if(e.target===el||(b&&b.dataset.x)){el.remove();bSave();bRender();return}if(!b)return;
   if(b.dataset.v){if(d.loc){bToast(`${d.n} is away with their lorry.`);return}sv=+b.dataset.v;bDayJobs(d).forEach(j=>j.a.v=sv);draw()}
-  if(b.dataset.j&&sv){const j=G.jobs.find(x=>x.id===+b.dataset.j);{const why=bHrsBlock(d,bDayJobs(d).concat([j]));if(why){bToast(`Can't plan that: ${why}. Work must be planned so drivers can keep to the rules.`);return}}j.a={d:d.id,v:sv};j.state="booked";G.coach&&(G.coach.asg=1);draw()}
-  if(b.dataset.r){const j=G.jobs.find(x=>x.id===+b.dataset.r);if(j.leg===2){bToast("Already loaded and parked up: it has to be delivered.");return}j.a=null;j.state="open";draw()}});
+  if(b.dataset.j&&sv){const j=G.jobs.find(x=>x.id===+b.dataset.j);{const why=bHrsBlock(d,bDayJobs(d).concat([j]));if(why&&typeof bNoxTry==="function"&&bNoxTry(d,bDayJobs(d).concat([j]),sv,()=>{j.a={d:d.id,v:sv};j.state="booked";G.coach&&(G.coach.asg=1);draw()}))return;if(why){bToast(`Can't plan that: ${why}. Work must be planned so drivers can keep to the rules.`);return}}j.a={d:d.id,v:sv};j.state="booked";G.coach&&(G.coach.asg=1);draw()}
+  if(b.dataset.r){const j=G.jobs.find(x=>x.id===+b.dataset.r);if(j.leg===2){bToast("Already loaded and parked up: it has to be delivered.");return}j.a=null;j.nox=null;j.state="open";draw()}});
  document.body.appendChild(el);setTimeout(()=>el.classList.add("on"),320)}
 function bEnqList(){const E=G.jobs.filter(j=>j.state==="enq"&&j.date===G.day).map(j=>({j,m:(j.offer||j.mkt)-bCostOf(j).tot})).sort((a,b)=>b.m-a.m).map(x=>x.j);
  const top=E.slice(0,6),rest=E.slice(6);
@@ -9481,7 +9491,7 @@ function bSheet(j){const job=G.jobs.find(x=>x.id===j),cur=job.a||{};let sd=cur.d
    return `<button type="button" data-v="${v.id}" class="${sv===v.id?"on":""}" ${v.vor||other?"disabled":""}><b>${esc(BV[v.t].n)}</b><small>${gkg(BV[v.t].pay)} payload · ${esc(v.reg)}</small><small class="${v.vor||other?"neg":who.length?"pos":""}">${v.pn?"Prohibited":G.lic.cur&&G.lic.cur.v===v.id?"Curtailed":v.vor?"Off the road":esc(st)}</small>${why&&!v.vor&&!other?`<small class="neg">${esc(why)}</small>`:""}</button>`}).join("")}</div>
   <div class="grow2"><button type="button" class="btn ghost" data-x="1">Cancel</button><button type="button" class="btn" data-ok="1" ${sd&&sv?"":"disabled"}>Assign</button></div></div>`};
  draw();el.addEventListener("click",e=>{const b=e.target.closest("button");if(e.target===el||(b&&b.dataset.x)){el.remove();return}if(!b)return;
-  if(b.dataset.d){sd=+b.dataset.d;const x=G.jobs.find(y=>y.date===job.date&&y.a&&y.a.d===sd&&y.id!==job.id&&!y.sub);if(x)sv=x.a.v;else if(sv!=null&&G.jobs.some(y=>y.id!==job.id&&y.date===job.date&&y.a&&y.a.v===sv&&y.a.d!==sd&&!y.sub))sv=null;draw()}if(b.dataset.v){sv=+b.dataset.v;draw()}if(b.dataset.ok){if(job.date===G.day&&typeof bHrsBlock==="function"){const dd=bDrv(sd),why=dd?bHrsBlock(dd,G.jobs.filter(y=>y.date===job.date&&y.a&&y.a.d===sd&&y.id!==job.id&&!y.sub).concat([job])):"";if(why){bToast(`Can't plan that: ${why}. Work must be planned so drivers can keep to the rules.`);return}}job.a={d:sd,v:sv};job.state="booked";el.remove();bSave();bRender()}});document.body.appendChild(el);setTimeout(()=>el.classList.add("on"),320)}
+  if(b.dataset.d){sd=+b.dataset.d;const x=G.jobs.find(y=>y.date===job.date&&y.a&&y.a.d===sd&&y.id!==job.id&&!y.sub);if(x)sv=x.a.v;else if(sv!=null&&G.jobs.some(y=>y.id!==job.id&&y.date===job.date&&y.a&&y.a.v===sv&&y.a.d!==sd&&!y.sub))sv=null;draw()}if(b.dataset.v){sv=+b.dataset.v;draw()}if(b.dataset.ok){if(job.date===G.day&&typeof bHrsBlock==="function"){const dd=bDrv(sd),jx=G.jobs.filter(y=>y.date===job.date&&y.a&&y.a.d===sd&&y.id!==job.id&&!y.sub).concat([job]),why=dd?bHrsBlock(dd,jx):"";if(why&&typeof bNoxTry==="function"&&bNoxTry(dd,jx,sv,()=>{job.a={d:sd,v:sv};job.state="booked";el.remove();bSave();bRender()}))return;if(why){bToast(`Can't plan that: ${why}. Work must be planned so drivers can keep to the rules.`);return}}job.a={d:sd,v:sv};job.state="booked";el.remove();bSave();bRender()}});document.body.appendChild(el);setTimeout(()=>el.classList.add("on"),320)}
 function bAct(a,v,el){
  if(a==="help"){bHelp();return}
  if(bActTask(a,v)||bActComp(a,v)||bActTrade(a,v)||bActPlus(a,v))return;
@@ -9926,7 +9936,7 @@ const _bSD7=bStartDay;bStartDay=function(){bRegMig();bGMRcheck();_bSD7();try{bWa
 const _bED7=bEndDay;bEndDay=function(){try{bZoneDay()}catch(e){console.error(e)}return _bED7()};
 const _bWC7=bWeekClose;bWeekClose=function(){try{bRegMig();bTMweek();bWTpush();if(G.dap===2){const n=G.drv.filter(d=>!d.agency).length;if(n&&Math.random()<.35)bPay(-35,"Random drug and alcohol test","staff")}}catch(e){console.error(e)}_bWC7()};
 const _bMor7=bMorning;bMorning=function(){_bMor7();try{bRegMig();
-  G.drv.forEach(d=>{if(d.loc&&!G.jobs.some(j=>j.leg===2&&j.a&&j.a.d===d.id&&j.date===G.day)){const v=G.veh.find(x=>x.loc===d.loc);const km=bKm(d.loc,G.oc.k);bPay(-Math.round(km*.6),`${d.n} brought ${v?v.reg:"the lorry"} back empty from ${BPL[d.loc][0]}`,"fuel");bMsg(d.n,`No load booked out of ${BPL[d.loc][0]}, so I've brought the lorry back empty.`,null,"info");if(v)v.loc=null;d.loc=null;d.off=1}});bNoteRoll();bNoteCheck();bWalkFollow();
+  G.drv.forEach(d=>{if(d.loc&&!d.nox&&!G.jobs.some(j=>j.leg===2&&j.a&&j.a.d===d.id&&j.date===G.day)){const v=G.veh.find(x=>x.loc===d.loc);const km=bKm(d.loc,G.oc.k);bPay(-Math.round(km*.6),`${d.n} brought ${v?v.reg:"the lorry"} back empty from ${BPL[d.loc][0]}`,"fuel");bMsg(d.n,`No load booked out of ${BPL[d.loc][0]}, so I've brought the lorry back empty.`,null,"info");if(v)v.loc=null;d.loc=null;d.off=1}});bNoteRoll();bNoteCheck();bWalkFollow();
   G.veh.forEach(v=>{if(v.tl&&G.day>bTLdue(v)&&!v.tlF){v.tlF=1;bLapse("loler",`${v.reg}: tail-lift thorough examination overdue`)}const T=bTrlOf(v);if(T&&G.day-T.insp>bInt(v)*7&&!T.odF){T.odF=1;bLapse("pmi",`Trailer ${T.no} safety inspection overdue`)}});
   const ds=G.drv.filter(d=>!d.agency&&!d.loc);if(ds.length&&Math.random()<(G.dap===2?.006:.014)&&!(G.alcD>G.day-40)){G.alcD=G.day;const d=gpick(ds);bMsg("Yard foreman",`${d.n} has turned up for the early shift and I can smell alcohol on them. They say they're fine to drive.`,{d:d.id},"alco")}}catch(e){console.error(e)}bSave()};
 const _bMO7=bMsgOpts;bMsgOpts=function(m){if(m.kind==="alco")return["Stop them driving, and test under your policy","Let them sleep it off in the cab, then drive","They say they're fine: let them go"];return _bMO7(m)};
@@ -13050,7 +13060,7 @@ try{Object.assign(window.__boss,{bDoc})}catch(e){}
 // Hooked into: refusal toasts (bToast wrapper adds "Why?" and opens the card on tap) and the red/amber warning lines in
 // the planner (ul.pwn li, delegated click). Unknown "Can't ..." messages still get a generic card.
 const BWW=[
- [/over the 10 h maximum|both 10-hour days|uses a 10-hour day/,"Daily driving limit","A driver can drive for 9 hours a day. Twice a week this can be extended to 10 hours.",["Give one of the jobs to another driver.","Pick jobs closer to the yard, or with less empty running.","Move a job to tomorrow if the customer allows it."],null,["hours"]],
+ [/over the 10 h maximum|both 10-hour days|uses a 10-hour day/,"Daily driving limit","A driver can drive for 9 hours a day. Twice a week this can be extended to 10 hours.",["If only the drive back is too long, plan a night out: the planner offers it when it fits.","Give one of the jobs to another driver.","Move a job to tomorrow if the customer allows it."],null,["hours"]],
  [/over 56 h/,"Weekly driving limit","No more than 56 hours' driving in a week (Monday to Sunday).",["Give the work to a driver with fewer hours this week.","Use an agency driver for the day.","Plan a lighter day for this driver."],["dgo","people|Team","See everyone's hours"],["hours","weekly"]],
  [/over 90 h/,"Two-week driving limit","No more than 90 hours' driving in any two weeks in a row.",["Spread the work across the team.","Plan this driver lighter until their total drops."],["dgo","people|Team","See everyone's hours"],["hours","weekly"]],
  [/rest since yesterday|reduced daily rest|reduced rest/,"Daily rest","Drivers need 11 hours' rest every day. It can be cut to 9 hours, but no more than 3 times between weekly rests.",["Start this driver later so they get their rest.","Give the early job to a driver who finished earlier yesterday."],null,["breaks","hours"]],
@@ -13071,16 +13081,16 @@ const BWW=[
  [/^Check their|No right to work|right to work/,"Pre-employment checks","Before someone drives for you: right to work, DVLA licence check, Driver CPC, tachograph card and references.",["Do each check on the candidate's card before offering the job."],["dgo","people|Find drivers","Open recruiting"],["emp"]],
  [/No motor|insurance/i,"Insurance","Lorries can't be used without motor insurance, and you must have employers' liability insurance before anyone works for you.",["Arrange the insurance first."],null,["ins"]]];
 function bWWFind(t){t=String(t||"");return BWW.find(w=>w[0].test(t))||(/^(Can't|You can't|You need|No |Not )/.test(t)?[null,"Why you can't do that","The game blocks anything that would break a rule or can't be done yet.",["Read the message: it says what's in the way.","Fix that first, then try again."],null,null]:null)}
-function bWWOpen(text){const w=bWWFind(text);if(!w)return;document.querySelectorAll(".gsheet.bwws").forEach(x=>x.remove());const el=document.createElement("div");el.className="gsheet bwws";
+function bWWOpen(text){const w0=bWWFind(text);if(!w0)return;const w=w0.slice();if(typeof w[4]==="function")w[4]=w[4](text);const nxr=typeof BNOXR!=="undefined"&&Date.now()-BNOXR.t<20000&&/driving|rest|over 56|over 90|Working time/.test(text)?BNOXR.r:"";document.querySelectorAll(".gsheet.bwws").forEach(x=>x.remove());const el=document.createElement("div");el.className="gsheet bwws"+(w[6]==="info"?" info":"");
  const msg=String(text).replace(/^Can't plan that:\s*/,"").replace(/\.\s*Work must be planned so drivers can keep to the rules\.?$/,"");
- el.innerHTML=`<div class="gsb"><div class="bwwh"><span class="bwwi">${ic("alert")}</span><div><small>Warning explained</small><b>${esc(w[1])}</b></div><button type="button" class="ghelp" data-x="1" aria-label="Close">${ic("x")}</button></div>
+ el.innerHTML=`<div class="gsb"><div class="bwwh"><span class="bwwi">${ic(w[6]==="info"?"moon":"alert")}</span><div><small>${w[6]==="info"?"Planned":"Warning explained"}</small><b>${esc(w[1])}</b></div><button type="button" class="ghelp" data-x="1" aria-label="Close">${ic("x")}</button></div>
  <div class="bwwq">${esc(msg.charAt(0).toUpperCase()+msg.slice(1))}</div>
  <h3 class="gh">What it means</h3><p class="bwwp">${esc(w[2])}</p>
- <h3 class="gh">How to fix it</h3><ol class="bwwl">${w[3].map(s=>`<li>${esc(s)}</li>`).join("")}</ol>
- ${w[4]?`<button type="button" class="btn wide" data-wwgo="1">${esc(w[4][2])}</button>`:""}
+ <h3 class="gh">${w[6]==="info"?"What happens next":"How to fix it"}</h3><ol class="bwwl">${w[3].map(s=>`<li>${esc(s)}</li>`).join("")}</ol>
+ ${nxr?`<div class="bwwn"><b>Why not a night out?</b> ${esc(nxr)}</div>`:""}${w[4]?`<button type="button" class="btn wide" data-wwgo="1">${esc(w[4][2])}</button>`:""}
  ${w[5]&&typeof bWhy==="function"?bWhy(w[5],w[1]):""}
  <button type="button" class="btn ghost wide" data-x="1">Got it</button></div>`;
- el.addEventListener("click",e=>{const b=e.target.closest("button");if(e.target===el||(b&&b.dataset.x)){el.remove();return}if(b&&b.dataset.wwgo){el.remove();document.querySelectorAll(".gsheet").forEach(x=>x.remove());const [a,v]=w[4];if(a==="tdgo"){G.tab="today";G.subD=G.day;G.sub=G.sub||{}}bAct(a,v)}});
+ el.addEventListener("click",e=>{const b=e.target.closest("button");if(e.target===el||(b&&b.dataset.x)){el.remove();return}if(b&&b.dataset.wwgo){el.remove();document.querySelectorAll(".gsheet").forEach(x=>x.remove());const [a,v]=w[4];if(a==="noxoff"){bAct(a,v);return}if(a==="tdgo"){G.tab="today";G.subD=G.day;G.sub=G.sub||{}}bAct(a,v)}});
  document.body.appendChild(el);setTimeout(()=>el.classList.add("on"),30)}
 // toasts: add "Why?" and open the card on tap
 const _bToastWW=bToast;bToast=function(t){const r=_bToastWW.apply(this,arguments);try{const s=String(t);if(!bWWFind(s))return r;
@@ -13090,6 +13100,57 @@ const _bToastWW=bToast;bToast=function(t){const r=_bToastWW.apply(this,arguments
 // planner warning lines
 if(typeof document!=="undefined")document.addEventListener("click",e=>{const li=e.target.closest&&e.target.closest("ul.pwn li");if(!li||!bWWFind(li.textContent))return;e.stopPropagation();bWWOpen(li.textContent.trim())},true);
 try{Object.assign(window.__boss,{bWWOpen,bWWFind,bToast})}catch(e){}
+
+// ---------- v30: plan a night out on purpose (Mitchell: "if I get one like this can I make it an overnight trip") ----------
+// When a day is too long only because of the drive back, the planner offers a night out after the last drop: deliver today,
+// daily rest away (sleeper cab if it has a bunk, else a hotel), drive back tomorrow (or take work from there).
+// j.nox={d} on the day's LAST job; bTasks wrapper swaps "Back to the yard" for a park-up; trip.nox = town; bEndDay parks
+// driver + lorry there (d.loc, v.loc, d.nox); next morning they aren't auto-returned (boss_reg skips d.nox) and, if not
+// planned, bStartDay sends them home on an empty run that counts on the tachograph.
+if(!P.moon)P.moon="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z";
+let BNOXR={t:0,r:""};
+function bNoxLast(js){return js.slice().sort((a,b)=>a.ready-b.ready).pop()}
+function bNoxOk(d,jobs,vid){if(!d||!jobs||!jobs.length)return{ok:0,r:""};const last=bNoxLast(jobs);
+ if(d.agency)return{ok:0,r:"Agency drivers are booked for the day and go home at the end of it."};
+ if(bDow(G.day)===4)return{ok:0,r:"It's Friday: the driver would be stuck away for the weekend, and a regular weekly rest can't be taken in the cab."};
+ if(jobs.some(j=>j.two||j.leg===2))return{ok:0,r:"There's already a two-day trunk in this plan."};
+ if(last.sp==="intl")return{ok:0,r:"The international run ends back at Folkestone, not at a drop."};
+ const old=last.nox,oa=last.a;last.nox={d:d.id};if(!last.a&&vid!=null)last.a={d:d.id,v:vid,tmp:1};let why="",p=null;
+ try{why=bHrsBlock(d,jobs);p=bPlanFor(d,jobs)}catch(e){why="x"}last.nox=old;if(last.a&&last.a.tmp)last.a=oa;
+ if(why)return{ok:0,r:`Even without the drive back the day breaks a rule (${why.replace(/:.*$/,"")}). Ask the customer for a next-day delivery, or give some of the work to another driver.`};
+ return{ok:1,last,p,home:bRtH(last.to,G.oc.k)}}
+function bNoxTry(d,jobs,vid,done){const r=bNoxOk(d,jobs,vid);if(!r.ok){BNOXR={t:Date.now(),r:r.r};return false}
+ const v=bVeh(vid!=null?vid:((jobs.find(j=>j.a)||{a:{}}).a.v)),cab=v&&BV[v.t].sleep,town=BPL[r.last.to][0].split(",")[0],P=r.p;
+ const el=document.createElement("div");el.className="gsheet bnox";
+ el.innerHTML=`<div class="gsb"><div class="bwwh"><span class="bwwi bnxi">${ic("moon")}</span><div><small>Too long as a day trip</small><b>Make it a night out?</b></div><button type="button" class="ghelp" data-x="1" aria-label="Close">${ic("x")}</button></div>
+ <p class="bwwp">${esc(d.n)} can't get back to the yard inside the driving limit. Instead: deliver today, park up at <b>${esc(town)}</b> for the daily rest, and drive back tomorrow.</p>
+ <div class="bnxg"><div><small>Today</small><b>${gdur(P.dr)} driving</b><span>Parks up ${ghm(P.en)}</span></div><div><small>Tonight</small><b>${cab?"Sleeper cab":"Hotel"}</b><span>${cab?"£55 allowance + parking":"£115: a day cab has no bunk"}</span></div><div><small>Tomorrow</small><b>${gdur(r.home)} home</b><span>Or take work from there</span></div></div>
+ <h3 class="gh">The rules</h3><ul class="bwwl bnxl"><li>Daily rest away from base is allowed in the cab only if the lorry is parked and has a proper bunk.</li><li>At least 11 hours' rest (9 hours up to 3 times between weekly rests) before ${esc(d.n)} drives again.</li><li>Tomorrow's drive home counts towards tomorrow's driving and this week's 56 hours.</li></ul>
+ <div class="grow2"><button type="button" class="btn ghost" data-x="1">Cancel</button><button type="button" class="btn" data-nx="1">Plan the night out</button></div></div>`;
+ el.addEventListener("click",e=>{const b=e.target.closest("button");if(e.target===el||(b&&b.dataset.x)){el.remove();return}
+  if(b&&b.dataset.nx){r.last.nox={d:d.id};el.remove();done();bToast(`Night out planned: ${d.n} parks up at ${town} tonight.`)}});
+ document.body.appendChild(el);setTimeout(()=>el.classList.add("on"),30);return true}
+// plan: swap the drive back for a park-up
+const _bTasksNx=bTasks;bTasks=function(d,jobs){const T=_bTasksNx(d,jobs);try{if(!d||!jobs||!jobs.length)return T;const last=jobs[jobs.length-1];
+ if(!last.nox||last.nox.d!==d.id||last.two||last.leg===2||last.sp==="intl")return T;const i=T.map((k,n)=>k.end&&k.j===last.id?n:-1).filter(n=>n>=0).pop();if(i==null||i<0)return T;
+ const v=last.a&&bVeh(last.a.v),cab=v&&BV[v.t].sleep;T.splice(i+1);T.push({k:"work",h:.25,txt:`Park up at ${BPL[last.to][0].split(",")[0]}: night out ${v?cab?"in the sleeper cab":"in a hotel":""}`.trim(),nox:1})}catch(e){console.error(e)}return T};
+const _bBuildNx=bBuildTrip;bBuildTrip=function(d,jobs){const tr=_bBuildNx(d,jobs);try{const last=jobs[jobs.length-1];if(tr.tasks.some(k=>k.nox))tr.nox=last.to}catch(e){}return tr};
+const _bWarnNx=bWarn;bWarn=function(d,p){const W=_bWarnNx(d,p);try{if(p&&p.js&&p.js.length){const last=p.js[p.js.length-1];if(last.nox&&last.nox.d===d.id&&!last.two)W.push(["a",`Night out at ${BPL[last.to][0].split(",")[0]} after the last drop: about ${gdur(bRtH(last.to,G.oc.k))} back to the yard tomorrow`])}}catch(e){}return W};
+// end of day: park them where the last drop was
+const _bEndNx=bEndDay;bEndDay=function(){try{(G.trips||[]).forEach(tr=>{if(!tr.nox||tr.oohLoc)return;const d=bDrv(tr.d),v=bVeh(tr.v);if(!d||!v)return;
+  const pk=tr.segs.find(s=>/^Park up at /.test(s.txt||""));if(!pk||pk.e>bTripEnd(tr)+1e-6||tr.stopped)return;
+  tr.away=1;d.loc=tr.nox;v.loc=tr.nox;d.nox=1;const hotel=!BV[v.t].sleep;bPay(-(hotel?115:55),`Night out, ${d.n} at ${BPL[tr.nox][0]}: ${hotel?"hotel (day cab)":"allowance and secure parking"}`,"staff")})}catch(e){console.error(e)}
+ const r=_bEndNx.apply(this,arguments);try{G.drv.forEach(d=>{if(!d.loc)d.nox=0})}catch(e){}return r};
+// next day: not planned? drive home empty (counts as driving)
+const _bStartNx=bStartDay;bStartDay=function(){const r=_bStartNx.apply(this,arguments);try{G.drv.forEach(d=>{if(!d.loc||!d.nox||G.trips.some(t=>t.d===d.id))return;const v=G.veh.find(x=>x.loc===d.loc);if(!v)return;
+  const st=Math.max(6,Math.min(12,((d.aw&&d.aw.end)||19)+11-24));const tr={id:G.nid++,d:d.id,v:v.id,sl:d.loc,jobs:[],tasks:bTasks(d,[]),start:st,rushRoll:Math.random(),ev:[],fails:[],log:[],stopped:0,home:1};
+  tr.tasks.forEach(k=>{if(k.txt==="Back to the yard")k.txt="Back to the yard, empty"});tr.segs=bSched(tr,st,0,tr.tasks);G.trips.push(tr)});bSave()}catch(e){console.error(e)}return r};
+const _bActNx=bAct;bAct=function(a,v,el){if(a==="noxoff"){const j=G.jobs.find(x=>x.id===+v);if(!j||!j.nox)return;const d=bDrv(j.nox.d),js=d?G.jobs.filter(x=>x.date===j.date&&x.a&&x.a.d===d.id&&!x.sub):[];
+  const keep=j.nox;j.nox=null;const why=d&&js.length?bHrsBlock(d,js):"";if(why){j.nox=keep;bToast(`Can't cancel the night out: without it ${why}. Take a job off first.`);return}bToast("Night out cancelled: back to the yard tonight.");bSave();bRender();return}
+ return _bActNx.apply(this,arguments)};
+// explanations: the planned night out, and why a night out couldn't fix an over-limit day
+BWW.unshift([/after the last drop/,"Night out after the last drop","You chose to have this driver take the daily rest away from base, so the day ends at the last drop instead of driving back over the limit.",["It's legal and planned: nothing to fix.","Tomorrow, give them work from near there, or they drive back empty first thing."],t=>{const m=String(t).match(/^Night out at (.+?) after/),j=m&&G.jobs.find(x=>x.nox&&x.date===G.day&&BPL[x.to][0].split(",")[0]===m[1]);return j?["noxoff",j.id,"Cancel the night out"]:null},["breaks","weekly"],"info"]);
+try{Object.assign(window.__boss,{bNoxOk,bNoxTry,BPL,bRtH,bMakeJob,bTick,bNextDay,bStartDay,bHrsBlock,bPlanFor,bDow,bAnswer})}catch(e){}
 
 // ---------- Study extras (Dec 2026): Listen mode, Key figures drill, Calculation practice ----------
 // Routes: #learn/l<N> (listen to unit N), #learn/f<N> (key figures, unit N), #practise/figures (all units), #practise/calc
