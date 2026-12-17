@@ -157,4 +157,4 @@ function prHome(){
  `<a class="mode m2" data-prm href="#practise/pr" style="text-decoration:none;color:inherit"><span class="mi">${ic("wrench")}</span><span><b>Practicals</b><span class="small">Do the job: plan a legal day, check tachographs, walk round a lorry, face a public inquiry, hunt hazards and more.</span><span class="meta" style="display:block">${PRALL().length} tasks</span></span></a>`)}}
 {const _rL=renderLearn;renderLearn=function(k){_rL(k);
  const um=/^u(\d+)$/.exec(k||"");if(!um)return;const u=+um[1],L=PRALL().filter(p=>p.u===u);if(!L.length)return;
- const t=$("#v-learn .utiles");if(t&&!$("#v-learn [data-prx]"))t.insertAdjacentHTML("afterend",`<div data-prx class="prux"><h2 class="h3">Practicals</h2><p class="small mt8">Do the job: short tasks using the game's rules.</p><div class="mt8">${HUB(L.map(prCard))}</div></div>`)}}
+ const t=$("#v-learn .utiles");if(t&&!$("#v-learn [data-prx]"))t.insertAdjacentHTML("afterend",`<div data-prx class="prux"><h2 class="h3">Practicals</h2><p class="small mt8">Do the job: realistic tasks, marked and explained.</p><div class="mt8">${HUB(L.map(prCard))}</div></div>`)}}
