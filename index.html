@@ -2794,6 +2794,7 @@ details.nbr>summary::after{content:"Edit";font-size:13px;font-weight:700;color:v
 .stn{display:flex;align-items:center;gap:10px;margin-top:8px}.stn .prc{width:44px;height:44px;padding:0;text-align:center;font-size:20px}.stn b{min-width:28px;text-align:center;font-size:20px;font-variant-numeric:tabular-nums}
 .ivl{display:grid;gap:10px}@media(min-width:900px){.ivl{grid-template-columns:1fr 1fr}}.ivc{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}.ivc p{line-height:1.45}
 .prc[aria-pressed="true"] .small{color:rgba(255,255,255,.8)}
+.prc.sqb{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:center}.sqn{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:13px;border:1.5px dashed var(--line)}.prc.sqb[aria-pressed="true"] .sqn{background:var(--hv,#ffcc00);color:var(--nv,#0d1b38);border:0}
 .stsv{width:100%;height:auto;display:block;border-radius:12px;max-width:520px;margin:0 auto}
 .tlsw{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px}.tlsw>div{min-width:560px}@media(min-width:760px){.tlsw>div{min-width:0}}
 .ive{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}.ive summary{font-weight:800;cursor:pointer}.ive summary svg{width:16px;height:16px;vertical-align:-3px}
@@ -15288,7 +15289,7 @@ function nbraPrint(v,ex){let d=$("#nbraPrint");if(!d){d=document.createElement("
   {h:"practise/ra",c:"#b45309",i:"check",t:"GNC2 risk assessment practice",d:"Build a practice risk assessment of your own workplace, part by part",m:(()=>{const v=nbraGet(),n=v.rows.filter(nbraRowDone).length;return n?`${n} hazards done`:"Not started"})()}])}</div>`)}}}}
 
 // ---------- Practicals (Dec 2026, Mitchell: "a practical section where I have to do an aspect of the game") ----------
-// Short, fixed scenarios using the game's mechanics (tachograph bars, hours rules, job costing), marked with explanations.
+// Scenarios are generated each attempt (prPlanGen, prTwGen, prCoGen) using the game's mechanics (tachograph bars, hours rules, job costing), marked with explanations.
 // Routes: #practise/pr (list) and #practise/pr/<key>. Best scores in st.pr[key] (0-100). Unit tiles: Unit 1 (plan, tacho), Unit 3 (cost).
 // Rules (GOV.UK drivers' hours, Dec 2026): 4 h 30 driving then a 45-min break (or 15 then 30); daily driving 9 h, 10 h twice a week;
 // weekly 56 h; two weeks 90 h; daily rest 11 h (9 h reduced, max 3 times between weekly rests). Working time (RTWR 2005): no more
@@ -15311,35 +15312,57 @@ const PRKEY=`<div class="prkey"><span><i style="background:${"var(--blue)"}"></i
 const prSave=(k,s)=>{st.pr=st.pr||{};const prev=st.pr[k];if(prev==null||s>prev){if(s>(prev||0))addXP(Math.round((s-(prev||0))/10));st.pr[k]=s;save();refresh()}};
 const prRes=(ok,t,why)=>`<li class="${ok?"ok":"no"}">${ic(ok?"check":"x")}<span><b>${esc(t)}</b>${why?`<br><span class="small">${why}</span>`:""}</span></li>`;
 
-// ===================== 1. Plan a legal day =====================
-// Items: [type, label, minutes, note]; d = deadline {i:item index, by:minutes, what}; finish = latest finish for the next start
-const PRPLAN=[
- {k:"plan1",t:"Dan's Leeds and Hull day",u:1,lim:540,
-  s:"Dan drives an artic from your Stoke depot. He has already used both of this week's 10-hour driving days, so today's limit is 9 hours. Plan his start time and his breaks so the day is legal and both customers are happy.",
-  items:[["work","Walkaround check",15],["drive","Drive Stoke depot → Leeds DC",165],["work","Unload at Leeds DC",60],["drive","Drive Leeds → Hull",110],["work","Load at Hull",75],["drive","Drive Hull → Stoke depot",200],["work","Drop the trailer and paperwork",30]],
-  dl:[[1,8*60+30,"arrive at Leeds by 08:30 (booked slot)"],[3,13*60,"arrive at Hull by 13:00 (loading closes)"]],fin:18*60,finTxt:"finish by 18:00, because he starts at 05:00 tomorrow and needs 11 hours' daily rest (he's used his reduced rests)",
-  starts:[240,270,300,330,360]},
- {k:"plan2",t:"Kerry's four-drop day",u:1,lim:540,
-  s:"Kerry does multi-drop deliveries in a rigid. Her daily driving limit today is 9 hours. Fit her breaks in so the day is legal and the timed drops are on time, without wasting time on more breaks than she needs.",
-  items:[["work","Walkaround check and load check",20],["drive","Drive depot → Crewe",90],["work","Drop 1: Crewe",30],["drive","Drive Crewe → Chester",80],["work","Drop 2: Chester",30],["drive","Drive Chester → Wrexham",70],["work","Drop 3: Wrexham",50],["drive","Drive Wrexham → Shrewsbury",105],["work","Drop 4: Shrewsbury",30],["drive","Drive Shrewsbury → depot",145],["work","Wash the lorry and hand in paperwork",20]],
-  dl:[[5,11*60+30,"arrive at Wrexham by 11:30"],[7,14*60+45,"arrive at Shrewsbury by 14:45"]],fin:18*60+30,finTxt:"finish by 18:30, so she gets 11 hours' rest before a 05:30 start tomorrow",
-  starts:[345,360,375,390]}];
-const PRPS={};// per scenario state {start, brk:[minutes after item i]}
+// ===================== random helpers (scenarios change every attempt) =====================
+const prRi=(a,b,s=1)=>a+Math.floor(Math.random()*(Math.floor((b-a)/s)+1))*s;
+const prPk=a=>a[Math.floor(Math.random()*a.length)];
+const prShuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const PRNM=["Dan","Kerry","Sam","Priya","Lee","Jo","Marek","Aisha","Tom","Gemma","Rob","Nina","Callum","Sofia"];
+const PRFEM=new Set(["Kerry","Priya","Jo","Aisha","Gemma","Nina","Sofia"]);
+const prThey=n=>PRFEM.has(n)?["she","her","her"]:["he","him","his"];
+window.__pra=window.__pra||{};// test hook: current scenario's answers by practical key
+const prNewBtn=(id)=>`<button class="btn ghost wide mt" type="button" id="${id}">${ic("arrow")}Try a new scenario</button>`;
+
+// ===================== 1. Plan a legal day (generated) =====================
+const PRPLAN=[{k:"plan1",t:"Plan a trunk day",u:1,ty:"trunk"},{k:"plan2",t:"Plan a multi-drop day",u:1,ty:"multi"}];
+const PRTRUNK=[["Stoke","Leeds DC","Hull"],["Bristol","Birmingham DC","Coventry"],["Warrington","Newcastle DC","Teesport"],["Northampton","Felixstowe","Ipswich"],["Doncaster","Glasgow DC","Carlisle"],["Avonmouth","Cardiff DC","Swansea"]];
+const PRMULTI=[["Crewe","Chester","Wrexham","Shrewsbury"],["Derby","Nottingham","Leicester","Loughborough"],["Preston","Blackburn","Burnley","Bolton"],["Swindon","Oxford","Reading","Newbury"],["York","Harrogate","Ripon","Thirsk"],["Exeter","Taunton","Bridgwater","Yeovil"]];
+function prPlanGen(ty){
+ for(let n=0;n<400;n++){const nm=prPk(PRNM),T=prThey(nm),lim=prPk([540,540,600]),items=[];
+  if(ty==="trunk"){const [dep,a,b]=prPk(PRTRUNK);items.push(["work","Walkaround check",15],["drive",`Drive ${dep} depot → ${a}`,prRi(120,185,5)],["work",`Unload at ${a}`,prRi(45,75,5)],["drive",`Drive ${a} → ${b}`,prRi(80,135,5)],["work",`Load at ${b}`,prRi(45,90,5)],["drive",`Drive ${b} → ${dep} depot`,prRi(140,215,5)],["work","Drop the trailer and paperwork",prRi(20,30,5)])}
+  else{const tw=prPk(PRMULTI),k=prPk([3,4]);items.push(["work","Walkaround check and load check",20]);for(let i=0;i<k;i++)items.push(["drive",`Drive ${i?tw[i-1]:"depot"} → ${tw[i]}`,prRi(45,115,5)],["work",`Drop ${i+1}: ${tw[i]}`,prRi(20,55,5)]);items.push(["drive",`Drive ${tw[k-1]} → depot`,prRi(90,160,5)],["work","Wash the lorry and hand in paperwork",20])}
+  const drv=items.filter(x=>x[0]==="drive").reduce((a,x)=>a+x[2],0);if(drv>lim||drv<lim-75||drv<300)continue;
+  // build a legal plan: take a 45-minute break at the latest gap before a rule would break
+  const brk={};let run=0,cons=0;items.forEach((it,i)=>{if(i){const l=it[2];if((it[0]==="drive"&&run+l>270)||cons+l>360){brk[i-1]=45;run=0;cons=0}}if(it[0]==="drive")run+=it[2];cons+=it[2]});
+  const start=prRi(270,390,15),sol={start,brk};let P=prPlanSegs({items},sol),A=prDay(P.segs);
+  if(A.brks<A.needBrk){const g=items.findIndex((it,i)=>i>0&&it[0]==="work"&&brk[i]==null&&i<items.length-1);if(g<0)continue;brk[g]=A.needBrk-A.brks>=30?30:15;P=prPlanSegs({items},sol);A=prDay(P.segs)}
+  if(A.breakBad!=null||A.consBad!=null||A.brks<A.needBrk||A.drv>lim)continue;
+  if(Object.keys(brk).length<1)continue;
+  const drives=items.map((x,i)=>x[0]==="drive"?i:-1).filter(i=>i>0&&i<items.length-2),pick=prShuf(drives).slice(0,2).sort((a,b)=>a-b);
+  const dl=pick.map(i=>{const at=P.arr[i]+items[i][2],by=Math.ceil((at+prRi(0,10,5))/5)*5,place=items[i][1].split(" → ")[1];return [i,by,`arrive at ${place} by ${PRM(by)}${ty==="trunk"?" (booked slot)":""}`]});
+  const fin=Math.ceil((P.end+prRi(0,15,5))/5)*5,tom=fin+660-1440;
+  // a plan with no breaks at all must fail, so the task needs thought
+  return {k:ty==="trunk"?"plan1":"plan2",ty,nm,lim,items,dl,fin,sol,
+   s:`${nm} ${ty==="trunk"?"drives an artic":"does multi-drop deliveries in a rigid"}. ${lim===540?`${T[0][0].toUpperCase()+T[0].slice(1)} has already used both of this week's 10-hour driving days, so today's limit is 9 hours.`:`${T[0][0].toUpperCase()+T[0].slice(1)} can use one of this week's 10-hour driving days today.`} Plan the start time and the breaks so the day is legal and the customers' times are met, without more breaks than needed.`,
+   finTxt:`finish by ${PRM(fin)}, because ${T[0]} starts at ${PRM(tom)} tomorrow and needs 11 hours' daily rest`,
+   starts:[start-30,start-15,start,start+15,start+30]}}
+ return null}
+const PRPS={};// per practical: {sc scenario, start, brk:{gap:minutes}}
 function prPlanSegs(sc,S){const segs=[],arr=[];let t=S.start;
  sc.items.forEach((it,i)=>{arr[i]=t;segs.push([t,t+it[2],it[0]]);t+=it[2];const b=S.brk[i]||0;if(b&&i<sc.items.length-1){segs.push([t,t+b,"brk"]);t+=b}});return {segs,arr,end:t}}
-function prPlan(sc){
- const S=PRPS[sc.k]||(PRPS[sc.k]={start:sc.starts[1],brk:{}});const P=prPlanSegs(sc,S),A=prDay(P.segs);
- const el=$("#v-practise");
- el.innerHTML=`${BACK("practise/pr","Practicals")}<div class="stack mt8">${PHEAD(sc.t,"Practical · drivers' hours planning")}
+function prPlan(cfg){
+ let S=PRPS[cfg.k];if(!S||!S.sc){const sc=prPlanGen(cfg.ty);S=PRPS[cfg.k]={sc,start:sc.starts[2],brk:{}}}
+ const sc=S.sc,P=prPlanSegs(sc,S),A=prDay(P.segs),el=$("#v-practise");window.__pra[cfg.k]=()=>sc.sol;
+ el.innerHTML=`${BACK("practise/pr","Practicals")}<div class="stack mt8">${PHEAD(cfg.t,`Practical · drivers' hours planning · ${esc(sc.nm)}'s day`)}
  <div class="card"><p class="small" style="font-size:15px;line-height:1.6">${esc(sc.s)}</p><ul class="small mt8" style="padding-left:18px;line-height:1.6">${sc.dl.map(d=>`<li>${esc(d[2])}</li>`).join("")}<li>${esc(sc.finTxt)}</li></ul></div>
  <div class="card"><div class="row" style="justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2 class="h3">Plan the day</h2><label class="prst">Start <select id="prstart">${sc.starts.map(m=>`<option value="${m}"${m===S.start?" selected":""}>${PRM(m)}</option>`).join("")}</select></label></div><p class="small mt8">Pick a start time, then choose a break between any two steps. Loading and unloading are other work, not breaks.</p>
   <ol class="prtl">${sc.items.map((it,i)=>`<li class="prit ${it[0]}"><span class="prtm">${PRM(P.arr[i])}</span><span class="prlb"><b>${esc(it[1])}</b><span class="small">${PRT[it[0]]} · ${PRD(it[2])}</span></span></li>${i<sc.items.length-1?`<li class="prbk"><label>Break <select data-bk="${i}">${[0,15,30,45,60].map(m=>`<option value="${m}"${(S.brk[i]||0)===m?" selected":""}>${m?m+" min":"None"}</option>`).join("")}</select></label></li>`:""}`).join("")}</ol></div>
  <div class="card"><div class="row" style="justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2 class="h3">The day as planned</h2></div>
   <div class="mt8">${prBar(P.segs)}</div>${PRKEY}
   <div class="prsum"><div><b>${PRD(A.drv)}</b><span>driving</span></div><div><b>${PRD(A.work)}</b><span>work</span></div><div><b>${PRD(A.brks)}</b><span>breaks</span></div><div><b>${PRM(P.end)}</b><span>finish</span></div></div></div>
- <div class="card"><button class="btn wide" type="button" id="prgo">${ic("check")}Check my plan</button><div id="prout"></div></div></div>`;
- $("#prstart").onchange=e=>{S.start=+e.target.value;prPlan(sc)};
- el.querySelectorAll("[data-bk]").forEach(s=>s.onchange=()=>{const y=scrollY;S.brk[+s.dataset.bk]=+s.value;prPlan(sc);scrollTo(0,y)});
+ <div class="card"><button class="btn wide" type="button" id="prgo">${ic("check")}Check my plan</button><div id="prout"></div>${prNewBtn("prnew")}</div></div>`;
+ $("#prstart").onchange=e=>{S.start=+e.target.value;prPlan(cfg)};
+ $("#prnew").onclick=()=>{delete PRPS[cfg.k];prPlan(cfg);scrollTo(0,0)};
+ el.querySelectorAll("[data-bk]").forEach(s=>s.onchange=()=>{const y=scrollY;S.brk[+s.dataset.bk]=+s.value;prPlan(cfg);scrollTo(0,y)});
  $("#prgo").onclick=()=>{
   const R=[];
   R.push([A.breakBad==null,"4 h 30 driving rule",A.breakBad==null?`Longest driving without a full break: ${PRD(A.maxRun)}.`:`By ${PRM(A.breakBad)} the driver has driven 4 h 30 without a 45-minute break (or 15 then 30). Longest stretch: ${PRD(A.maxRun)}. A break must be real time off: loading and unloading don't count.`]);
@@ -15348,41 +15371,59 @@ function prPlan(sc){
   R.push([A.brks>=A.needBrk,"Working time: enough break in total",`${PRD(A.work)} of work needs ${A.needBrk} minutes of breaks (30 if 6 to 9 hours, 45 if over 9). Planned: ${A.brks} minutes.`]);
   sc.dl.forEach(d=>{const at=P.arr[d[0]]+sc.items[d[0]][2];R.push([at<=d[1],esc(d[2].replace(/^./,c=>c.toUpperCase())),`Arrives ${PRM(at)}.`])});
   R.push([P.end<=sc.fin,"Finish time and daily rest",`Finishes ${PRM(P.end)}. Needed: ${esc(sc.finTxt)}.`]);
-  const ok=R.filter(r=>r[0]).length,sc100=Math.round(ok/R.length*100);prSave(sc.k,sc100);
-  $("#prout").innerHTML=`<p class="mt"><span class="big">${ok}/${R.length}</span> <span class="small">${ok===R.length?"A legal plan that keeps both customers happy.":"Change the start time or breaks and check again."}</span></p><ul class="nbck mt8">${R.map(r=>prRes(r[0],r[1],r[2])).join("")}</ul>${ok===R.length?"":`<p class="small mt8">Hint: work out where the 4 h 30 falls first, then check the customers' times still work.</p>`}<p class="small mt8"><a href="#learn/breaks">Breaks lesson</a> · <a href="#learn/wt">Working time lesson</a></p>`;
-  $("#prout").scrollIntoView({block:"nearest"})};
+  const ok=R.filter(r=>r[0]).length,sc100=Math.round(ok/R.length*100);prSave(cfg.k,sc100);
+  const ex=prPlanSegs(sc,sc.sol),exb=Object.entries(sc.sol.brk).map(([g,m])=>`${m} min after “${esc(sc.items[+g][1])}”`).join(", ");
+  $("#prout").innerHTML=`<p class="mt"><span class="big">${ok}/${R.length}</span> <span class="small">${ok===R.length?"A legal plan that keeps the customers happy.":"Change the start time or breaks and check again."}</span></p><ul class="nbck mt8">${R.map(r=>prRes(r[0],r[1],r[2])).join("")}</ul>${ok===R.length?"":`<p class="small mt8">Hint: work out where the 4 h 30 falls first, then check the customers' times still work.</p>`}${ok===R.length||$("#prout").dataset.n?`<details class="mt8"><summary class="small" style="cursor:pointer;font-weight:700">One plan that works</summary><p class="small mt8">Start ${PRM(sc.sol.start)}; breaks: ${exb}. Finish ${PRM(ex.end)}.</p></details>`:""}<p class="small mt8"><a href="#learn/breaks">Breaks lesson</a> · <a href="#learn/wt">Working time lesson</a></p>`;
+  $("#prout").dataset.n="1";$("#prout").scrollIntoView({block:"nearest"})};
 }
 
-// ===================== 2. Analyse a week of tachograph records =====================
-const PRTW={k:"tacho1",t:"Analyse Sam's week",u:1,prev:47*60,
- s:"These are Sam's driver card records for last week, Monday to Friday. Sam drove 47 hours the week before. Tap a block on a bar to see its times, or open the full record. For each day, pick every infringement you find; then answer the two weekly questions.",
- days:[["Monday",[[360,375,"work"],[375,630,"drive"],[630,660,"work"],[660,705,"brk"],[705,900,"drive"],[900,945,"brk"],[945,1065,"drive"],[1065,1080,"work"]]],
-  ["Tuesday",[[330,345,"work"],[345,495,"drive"],[495,505,"brk"],[505,645,"drive"],[645,690,"work"],[690,735,"brk"],[735,925,"drive"],[925,945,"work"]]],
-  ["Wednesday",[[240,255,"work"],[255,495,"drive"],[495,510,"brk"],[510,555,"work"],[555,585,"drive"],[585,615,"brk"],[615,885,"drive"],[885,930,"brk"],[930,990,"drive"],[990,1005,"work"]]],
-  ["Thursday",[[540,555,"work"],[555,780,"drive"],[780,840,"work"],[840,885,"brk"],[885,1080,"drive"],[1080,1125,"brk"],[1125,1215,"drive"],[1215,1260,"work"]]],
-  ["Friday",[[330,345,"work"],[345,600,"drive"],[600,645,"brk"],[645,840,"drive"],[840,885,"brk"],[885,995,"drive"],[995,1020,"work"]]]],
- next:5*60+30};// Monday's start next week
+// ===================== 2. Analyse a week of tachograph records (generated) =====================
+const PRTW={k:"tacho1",t:"Analyse a week of records",u:1};
+function prTwDay(st,D,fault){// st start minute, D total driving, fault "brk" | "brkw" | null
+ for(let n=0;n<200;n++){const d1=prRi(150,255,5),rest=D-d1;let d2=prRi(100,250,5),d3=rest-d2;if(d3<60||d3>255)continue;if(fault&&d1+d2<=275)continue;
+  const w1=prRi(20,50,5),s=[];let t=st;const add=(l,ty)=>{s.push([t,t+l,ty]);t+=l};
+  add(15,"work");add(d1,"drive");add(w1,"work");
+  if(fault==="brk")add(prPk([10,15,20,25]),"brk");else if(fault==="brkw"){}else add(prPk([45,45,60]),"brk");
+  add(d2,"drive");add(prPk([45,45,60]),"brk");add(d3,"drive");add(prRi(15,30,5),"work");return s}
+ return null}
+function prTwGen(){const DN=["Monday","Tuesday","Wednesday","Thursday","Friday"];
+ for(let n=0;n<300;n++){const nm=prPk(PRNM);const F=prShuf(["brk","brkw","daily","ext","rest","none","none","brk"]).slice(0,prPk([2,3,3]));
+  const fd=[[],[],[],[],[]],days5=prShuf([0,1,2,3,4]);let di=0;
+  F.forEach(f=>{if(f==="none")return;if(f==="ext"){const e=prShuf([0,1,2,3,4]).slice(0,3);e.forEach(i=>fd[i].push("x"));return}if(f==="rest"){fd[prPk([0,1,2,3])].push("rest");return}fd[days5[di++%5]].push(f)});
+  const days=[];let st=prRi(300,420,15),ok=true,extN=0;
+  for(let i=0;i<5;i++){const f=fd[i],D=f.includes("daily")?prRi(605,650,5):f.includes("x")?prRi(545,595,5):prRi(420,535,5);
+   const s=prTwDay(st,D,f.includes("brk")?"brk":f.includes("brkw")?"brkw":null);if(!s||s[s.length-1][1]>1430){ok=false;break}
+   days.push([DN[i],s]);const end=s[s.length-1][1];const rest=f.includes("rest")?prRi(480,535,5):prRi(660,780,15);st=end+rest-1440;if(st<60||st>660){if(i<4){ok=false;break}}}
+  if(!ok)continue;
+  const W={nm,days,prev:prRi(38*60,52*60,10),next:prRi(300,420,15)},T=prTachoTruth(W),bad=T.days.filter(d=>d.f.size).length;
+  if(bad<2||bad>4)continue;W.T=T;
+  W.s=`These are ${nm}'s driver card records for last week, Monday to Friday. ${nm} drove ${PRD(W.prev)} the week before. Tap a block on a bar to see its times, or open the full record. For each day, pick every infringement you find; then answer the two weekly questions.`;
+  return W}
+ return null}
 const PRTI=[["brk","Drove 4 h 30 without a proper break"],["daily","Daily driving over the limit"],["ext","More than two 10-hour days this week"],["rest","Daily rest too short after this shift"]];
-function prTachoTruth(){const W=PRTW,out=[];let ext=0,wk=0;
+function prTachoTruth(W){const out=[];let ext=0,wk=0;
  W.days.forEach(([n,s],i)=>{const A=prDay(s),f=new Set();if(A.breakBad!=null)f.add("brk");
   if(A.drv>600)f.add("daily");else if(A.drv>540){ext++;if(ext>2)f.add("ext")}
   const nextStart=i<W.days.length-1?W.days[i+1][1][0][0]+1440:W.next+1440*3,rest=nextStart-A.end;if(rest<540)f.add("rest");
   wk+=A.drv;out.push({f,A,rest})});
  return {days:out,wk,two:wk+W.prev}}
-const PRTS={sel:{},wk:null,two:null};
+let PRTS={sel:{},wk:null,two:null,W:null};
 function prTacho(){
- const W=PRTW,T=prTachoTruth(),el=$("#v-practise");
- el.innerHTML=`${BACK("practise/pr","Practicals")}<div class="stack mt8">${PHEAD(W.t,"Practical · tachograph analysis")}
+ if(!PRTS.W)PRTS.W=prTwGen();const W=PRTS.W,T=W.T,el=$("#v-practise");
+ window.__pra.tacho1=()=>({days:T.days.map(d=>[...d.f]),wkh:Math.floor(T.wk/60),wkm:T.wk%60,two:T.two>5400?"Yes":"No"});
+ el.innerHTML=`${BACK("practise/pr","Practicals")}<div class="stack mt8">${PHEAD(PRTW.t,`Practical · tachograph analysis · ${esc(W.nm)}'s week`)}
  <div class="card"><p class="small" style="font-size:15px;line-height:1.6">${esc(W.s)}</p>${PRKEY}</div>
  ${W.days.map(([n,s],i)=>`<div class="card prday"><div class="row" style="justify-content:space-between;gap:8px;flex-wrap:wrap"><h2 class="h3">${n}</h2><span class="small">${PRM(s[0][0])} to ${PRM(s[s.length-1][1])}</span></div><div class="mt8">${prBar(s)}</div>
   <details class="mt8"><summary class="small" style="cursor:pointer;font-weight:700">Full record</summary><table class="prrec mt8"><tbody>${s.map(g=>`<tr><td>${PRM(g[0])}–${PRM(g[1])}</td><td>${PRT[g[2]]}</td><td>${PRD(g[1]-g[0])}</td></tr>`).join("")}</tbody></table></details>
   <div class="prch mt8" role="group" aria-label="${n} infringements">${PRTI.map(([k,t])=>`<button type="button" class="prc" data-d="${i}" data-k="${k}" aria-pressed="${!!(PRTS.sel[i]&&PRTS.sel[i][k])}">${t}</button>`).join("")}<button type="button" class="prc" data-d="${i}" data-k="none" aria-pressed="${!!(PRTS.sel[i]&&PRTS.sel[i].none)}">No infringement</button></div><div class="prfb" id="prfb${i}"></div></div>`).join("")}
  <div class="card"><h2 class="h3">The whole week</h2>
-  <p class="mt8"><b>Is Sam over the 56-hour weekly driving limit?</b></p><div class="prch mt8">${["Yes","No"].map(x=>`<button type="button" class="prc" data-w="wk" data-v="${x}" aria-pressed="${PRTS.wk===x}">${x}</button>`).join("")}</div><div class="prfb" id="prfbwk"></div>
-  <p class="mt"><b>Is Sam over the 90-hour limit for the two weeks?</b></p><div class="prch mt8">${["Yes","No"].map(x=>`<button type="button" class="prc" data-w="two" data-v="${x}" aria-pressed="${PRTS.two===x}">${x}</button>`).join("")}</div><div class="prfb" id="prfbtwo"></div></div>
- <div class="card"><button class="btn wide" type="button" id="prgo">${ic("check")}Check my analysis</button><div id="prout"></div></div></div>`;
+  <p class="mt8"><b>How much did ${esc(W.nm)} drive this week?</b> <span class="small">(the weekly limit is 56 hours)</span></p><div class="prf mt8"><label>Hours<input type="number" inputmode="numeric" data-wt="wkh" value="${PRTS.wkh??""}"></label><label>Minutes<input type="number" inputmode="numeric" data-wt="wkm" value="${PRTS.wkm??""}"></label></div><div class="prfb" id="prfbwk"></div>
+  <p class="mt"><b>Is ${esc(W.nm)} over the 90-hour limit for the two weeks?</b></p><div class="prch mt8">${["Yes","No"].map(x=>`<button type="button" class="prc" data-w="two" data-v="${x}" aria-pressed="${PRTS.two===x}">${x}</button>`).join("")}</div><div class="prfb" id="prfbtwo"></div></div>
+ <div class="card"><button class="btn wide" type="button" id="prgo">${ic("check")}Check my analysis</button><div id="prout"></div>${prNewBtn("prnew")}</div></div>`;
+ $("#prnew").onclick=()=>{PRTS={sel:{},two:null,W:null};prTacho();scrollTo(0,0)};
  el.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{const i=+b.dataset.d,k=b.dataset.k,s=PRTS.sel[i]||(PRTS.sel[i]={});if(k==="none"){PRTS.sel[i]=s.none?{}:{none:1}}else{delete s.none;s[k]=!s[k]}
   b.closest(".prch").querySelectorAll(".prc").forEach(x=>x.setAttribute("aria-pressed",!!PRTS.sel[i][x.dataset.k]))});
+ el.querySelectorAll("[data-wt]").forEach(f=>f.oninput=()=>{PRTS[f.dataset.wt]=f.value});
  el.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{PRTS[b.dataset.w]=b.dataset.v;b.closest(".prch").querySelectorAll(".prc").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===b.dataset.v))});
  $("#prgo").onclick=()=>{let ok=0;const tot=W.days.length+2;
   T.days.forEach((d,i)=>{const s=PRTS.sel[i]||{},pick=new Set(Object.keys(s).filter(k=>s[k]&&k!=="none")),right=pick.size===d.f.size&&[...pick].every(k=>d.f.has(k))&&(pick.size||s.none);if(right)ok++;
@@ -15391,48 +15432,56 @@ function prTacho(){
    why.push(d.f.has("daily")?`Daily driving ${PRD(A.drv)}: over 10 hours is never allowed.`:d.f.has("ext")?`Daily driving ${PRD(A.drv)}: this is the third day over 9 hours this week, and only two 10-hour days are allowed.`:`Daily driving ${PRD(A.drv)}${A.drv>540?": over 9 hours, using one of the two 10-hour days":""}.`);
    why.push(d.f.has("rest")?`Rest after this shift: ${PRD(d.rest)}. Even a reduced daily rest must be at least 9 hours.`:`Rest after this shift: ${PRD(d.rest)}.`);
    $("#prfb"+i).innerHTML=`<div class="prv ${right?"ok":"no"}">${ic(right?"check":"x")}<span><b>${right?"Correct":"Not quite"}</b>: ${d.f.size?[...d.f].map(k=>PRTI.find(x=>x[0]===k)[1].toLowerCase()).join("; "):"no infringement"}.<br><span class="small">${why.join(" ")}</span></span></div>`});
-  const wkY=T.wk>3360?"Yes":"No",twoY=T.two>5400?"Yes":"No";
-  if(PRTS.wk===wkY)ok++;if(PRTS.two===twoY)ok++;
-  $("#prfbwk").innerHTML=`<div class="prv ${PRTS.wk===wkY?"ok":"no"}">${ic(PRTS.wk===wkY?"check":"x")}<span><b>${wkY}</b>: ${PRD(T.wk)} driven this week, against 56 hours.</span></div>`;
+  const twoY=T.two>5400?"Yes":"No",wkOk=PRTS.wkh!=null&&PRTS.wkh!==""&&(+PRTS.wkh)*60+(+(PRTS.wkm||0))===T.wk;
+  if(wkOk)ok++;if(PRTS.two===twoY)ok++;
+  $("#prfbwk").innerHTML=`<div class="prv ${wkOk?"ok":"no"}">${ic(wkOk?"check":"x")}<span><b>${PRD(T.wk)}</b>: ${W.days.map((d,i)=>PRD(T.days[i].A.drv)).join(" + ")}. ${T.wk>3360?"That's over the 56-hour weekly limit.":"Under the 56-hour weekly limit."}</span></div>`;
   $("#prfbtwo").innerHTML=`<div class="prv ${PRTS.two===twoY?"ok":"no"}">${ic(PRTS.two===twoY?"check":"x")}<span><b>${twoY}</b>: ${PRD(T.wk)} this week plus ${PRD(W.prev)} last week makes ${PRD(T.two)}, against 90 hours.</span></div>`;
-  const s=Math.round(ok/tot*100);prSave(W.k,s);
-  $("#prout").innerHTML=`<p class="mt"><span class="big">${ok}/${tot}</span> <span class="small">${ok===tot?"Every infringement found.":"Read the notes under each day, then try again."}</span></p><p class="small mt8">Next step as transport manager: debrief Sam on each infringement, record the debrief, and look at whether the planning caused them (Thursday's late finish before an early Friday start).</p><p class="small mt8"><a href="#learn/tacho">Tachographs lesson</a> · <a href="#learn/weekly">Weekly limits lesson</a></p>`;
+  const s=Math.round(ok/tot*100);prSave(PRTW.k,s);
+  $("#prout").innerHTML=`<p class="mt"><span class="big">${ok}/${tot}</span> <span class="small">${ok===tot?"Every infringement found.":"Read the notes under each day, then try again."}</span></p><p class="small mt8">Next step as transport manager: debrief ${esc(W.nm)} on each infringement, record the debrief, and check whether your planning caused any of them.</p><p class="small mt8"><a href="#learn/tacho">Tachographs lesson</a> · <a href="#learn/weekly">Weekly limits lesson</a></p>`;
   $("#prout").scrollIntoView({block:"nearest"})};
 }
 
-// ===================== 3. Cost and price three enquiries =====================
-const PRCO={k:"cost1",t:"Price three enquiries",u:3,sd:320,rm:.95,mg:12,
- s:"Your firm's figures for an artic: standing cost £320 a day, running cost 95p a mile. You price for a 12% profit margin on the selling price. House rule: accept if the offer meets your price, counter with your price if the offer covers the cost but not the margin, and decline if the offer doesn't cover the cost.",
- jobs:[{n:"Stoke → Glasgow, back empty",d:1,mi:560,x:0,xt:"",off:1050},{n:"Local multi-drop, 9 drops",d:1,mi:140,x:0,xt:"",off:480},{n:"Two-day trunk to Aberdeen",d:2,mi:780,x:65,xt:"Night out: £35 allowance + £30 secure parking = £65 extra",off:1400}]};
-const prCost=j=>PRCO.sd*j.d+PRCO.rm*j.mi+j.x;
-const prPrice=j=>prCost(j)/(1-PRCO.mg/100);
-const prDec=j=>j.off>=Math.round(prPrice(j))?"Accept":j.off>=prCost(j)?"Counter":"Decline";
-const PRCS={};
+// ===================== 3. Cost and price three enquiries (generated) =====================
+const PRCO={k:"cost1",t:"Price three enquiries",u:3};
+const PRCOD=["Stoke","Warrington","Northampton","Doncaster","Bristol","Leeds"],PRCOT=["Glasgow","Aberdeen","Exeter","Southampton","Inverness","Plymouth","Carlisle","Dover"];
+function prCoGen(){for(let n=0;n<200;n++){const C={sd:prRi(280,360,10),rm:prRi(85,115,5)/100,mg:prPk([10,12,15,20]),dep:prPk(PRCOD)},T=prShuf(PRCOT);
+ const J=[{n:`${C.dep} → ${T[0]}, back empty`,d:1,mi:prRi(300,560,10),x:0,xt:""},{n:`Local multi-drop, ${prRi(6,12)} drops`,d:1,mi:prRi(80,160,5),x:0,xt:""},{n:`Two-day trunk to ${T[1]}`,d:2,mi:prRi(600,860,10),x:prPk([55,65,75]),xt:""}];
+ J[2].xt=`Night out: £${J[2].x-30} allowance + £30 secure parking = £${J[2].x} extra`;
+ const want=prShuf(["Accept","Counter","Decline",prPk(["Accept","Counter","Decline"])]).slice(0,3);
+ J.forEach((j,i)=>{const c=C.sd*j.d+C.rm*j.mi+j.x,p=Math.round(c/(1-C.mg/100));j.off=want[i]==="Accept"?Math.ceil((p+prRi(0,60))/10)*10:want[i]==="Counter"?Math.round((c+(p-c)*(prRi(25,75)/100))/10)*10:Math.floor((c-prRi(20,120))/10)*10});
+ Object.assign(C,{k:"cost1",jobs:J,s:`Your firm's figures for an artic: standing cost £${C.sd} a day, running cost ${Math.round(C.rm*100)}p a mile. You price for a ${C.mg}% profit margin on the selling price. House rule: accept if the offer meets your price, counter with your price if the offer covers the cost but not the margin, and decline if the offer doesn't cover the cost.`});
+ if(new Set(J.map(j=>prDec(C,j))).size<2)continue;return C}}
+const prCost=(C,j)=>C.sd*j.d+C.rm*j.mi+j.x;
+const prPrice=(C,j)=>prCost(C,j)/(1-C.mg/100);
+const prDec=(C,j)=>j.off>=Math.round(prPrice(C,j))?"Accept":j.off>=prCost(C,j)?"Counter":"Decline";
+let PRCS={};
 function prCosting(){
- const C=PRCO,el=$("#v-practise");
- el.innerHTML=`${BACK("practise/pr","Practicals")}<div class="stack mt8">${PHEAD(C.t,"Practical · job costing")}
+ if(!PRCS.C)PRCS.C=prCoGen();const C=PRCS.C,el=$("#v-practise");
+ window.__pra.cost1=()=>C.jobs.map(j=>({c:+prCost(C,j).toFixed(2),p:Math.round(prPrice(C,j)),d:prDec(C,j)}));
+ el.innerHTML=`${BACK("practise/pr","Practicals")}<div class="stack mt8">${PHEAD(PRCO.t,"Practical · job costing")}
  <div class="card"><p class="small" style="font-size:15px;line-height:1.6">${esc(C.s)}</p><p class="small mt8">Job cost = standing cost × days + running cost × miles + extras. Price for a margin = cost ÷ (1 − margin). Round to the nearest pound.</p></div>
  ${C.jobs.map((j,i)=>{const s=PRCS[i]||{};return `<div class="card"><p class="eyebrow">Enquiry ${i+1}</p><h2 class="h3 mt8">${esc(j.n)}</h2>
   <div class="prjs mt8"><span><b>${j.d}</b> day${j.d>1?"s":""}</span><span><b>${j.mi}</b> miles</span><span>Customer offers <b>£${j.off.toLocaleString()}</b></span></div>${j.xt?`<p class="small mt8">${esc(j.xt)}</p>`:""}
   <div class="prf mt"><label>Total cost (£)<input type="number" inputmode="decimal" data-c="${i}" data-f="c" value="${s.c??""}"></label><label>Your price (£)<input type="number" inputmode="decimal" data-c="${i}" data-f="p" value="${s.p??""}"></label></div>
   <div class="prch mt8">${["Accept","Counter","Decline"].map(x=>`<button type="button" class="prc" data-c="${i}" data-dec="${x}" aria-pressed="${s.d===x}">${x}</button>`).join("")}</div><div class="prfb" id="prcf${i}"></div></div>`}).join("")}
- <div class="card"><button class="btn wide" type="button" id="prgo">${ic("check")}Check my prices</button><div id="prout"></div></div></div>`;
+ <div class="card"><button class="btn wide" type="button" id="prgo">${ic("check")}Check my prices</button><div id="prout"></div>${prNewBtn("prnew")}</div></div>`;
+ $("#prnew").onclick=()=>{PRCS={};prCosting();scrollTo(0,0)};
  el.querySelectorAll("input[data-c]").forEach(f=>f.oninput=()=>{const s=PRCS[f.dataset.c]||(PRCS[f.dataset.c]={});s[f.dataset.f]=f.value});
  el.querySelectorAll("[data-dec]").forEach(b=>b.onclick=()=>{const s=PRCS[b.dataset.c]||(PRCS[b.dataset.c]={});s.d=b.dataset.dec;b.closest(".prch").querySelectorAll(".prc").forEach(x=>x.setAttribute("aria-pressed",x.dataset.dec===s.d))});
  $("#prgo").onclick=()=>{let ok=0,tot=0;const g=v=>"£"+(+v).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
-  C.jobs.forEach((j,i)=>{const s=PRCS[i]||{},c=prCost(j),p=Math.round(prPrice(j)),dec=prDec(j);
+  C.jobs.forEach((j,i)=>{const s=PRCS[i]||{},c=prCost(C,j),p=Math.round(prPrice(C,j)),dec=prDec(C,j);
    const cOk=s.c!=null&&s.c!==""&&Math.abs(+s.c-c)<=2,pOk=s.p!=null&&s.p!==""&&Math.abs(+s.p-p)<=2,dOk=s.d===dec;tot+=3;ok+=cOk+pOk+dOk;
-   $("#prcf"+i).innerHTML=`<ul class="nbck mt8">${prRes(cOk,`Cost ${g(c)}`,`${g(C.sd)} × ${j.d} + ${j.mi} × ${C.rm*100}p${j.x?` + £${j.x} extras`:""} = ${g(C.sd*j.d)} + ${g(C.rm*j.mi)}${j.x?` + ${g(j.x)}`:""}`)}${prRes(pOk,`Price £${p.toLocaleString()}`,`${g(c)} ÷ ${(1-C.mg/100).toFixed(2)} = ${g(c/(1-C.mg/100))}. Check: profit ${g(c/(1-C.mg/100)-c)} is ${C.mg}% of the price.`)}${prRes(dOk,dec,dec==="Accept"?`The offer (£${j.off.toLocaleString()}) meets your price.`:dec==="Counter"?`The offer covers the cost (${g(c)}) but not your margin: counter at £${p.toLocaleString()}.`:`The offer is below your cost (${g(c)}): you'd lose money on every one.`)}</ul>`});
-  const s=Math.round(ok/tot*100);prSave(C.k,s);
-  $("#prout").innerHTML=`<p class="mt"><span class="big">${ok}/${tot}</span> <span class="small">${ok===tot?"All three priced correctly.":"See the working under each enquiry."}</span></p><p class="small mt8">A margin is a share of the price; a markup is added to the cost. A 12% markup would give a lower price than a 12% margin.</p><p class="small mt8"><a href="#learn/cost">Costing lesson</a> · <a href="#practise/calc">More calculations</a></p>`;
+   $("#prcf"+i).innerHTML=`<ul class="nbck mt8">${prRes(cOk,`Cost ${g(c)}`,`${g(C.sd)} × ${j.d} + ${j.mi} × ${Math.round(C.rm*100)}p${j.x?` + £${j.x} extras`:""} = ${g(C.sd*j.d)} + ${g(C.rm*j.mi)}${j.x?` + ${g(j.x)}`:""}`)}${prRes(pOk,`Price £${p.toLocaleString()}`,`${g(c)} ÷ ${(1-C.mg/100).toFixed(2)} = ${g(c/(1-C.mg/100))}. Check: profit ${g(c/(1-C.mg/100)-c)} is ${C.mg}% of the price.`)}${prRes(dOk,dec,dec==="Accept"?`The offer (£${j.off.toLocaleString()}) meets your price.`:dec==="Counter"?`The offer covers the cost (${g(c)}) but not your margin: counter at £${p.toLocaleString()}.`:`The offer is below your cost (${g(c)}): you'd lose money on every one.`)}</ul>`});
+  const s=Math.round(ok/tot*100);prSave(PRCO.k,s);
+  $("#prout").innerHTML=`<p class="mt"><span class="big">${ok}/${tot}</span> <span class="small">${ok===tot?"All three priced correctly.":"See the working under each enquiry."}</span></p><p class="small mt8">A margin is a share of the price; a markup is added to the cost. A ${C.mg}% markup would give a lower price than a ${C.mg}% margin.</p><p class="small mt8"><a href="#learn/cost">Costing lesson</a> · <a href="#practise/calc">More calculations</a></p>`;
   $("#prout").scrollIntoView({block:"nearest"})};
 }
 
 // ===================== list, routes and unit tiles =====================
 const PRX=[];// extra practicals pushed by prac2.js: {k,t,u,d,i,run}
-const PRALL=()=>[...PRPLAN.map(p=>({k:p.k,t:p.t,u:p.u,d:"Plan a driver's day: start time and breaks, checked against the hours and working time rules.",i:"clock",go:"#practise/pr/"+p.k})),
- {k:PRTW.k,t:PRTW.t,u:PRTW.u,d:"Read a week of driver card records and find every infringement.",i:"chart",go:"#practise/pr/"+PRTW.k},
- {k:PRCO.k,t:PRCO.t,u:PRCO.u,d:"Cost three enquiries, price them for your margin and decide which to take.",i:"trend",go:"#practise/pr/"+PRCO.k},
+const PRALL=()=>[...PRPLAN.map(p=>({k:p.k,t:p.t,u:p.u,d:p.ty==="trunk"?"Plan an artic's trunk day: start time and breaks against the hours and working time rules. New day every time.":"Plan a multi-drop day: fit the breaks round timed drops. New day every time.",i:"clock",go:"#practise/pr/"+p.k})),
+ {k:PRTW.k,t:PRTW.t,u:PRTW.u,d:"Read a week of driver card records and find every infringement. A different week every time.",i:"chart",go:"#practise/pr/"+PRTW.k},
+ {k:PRCO.k,t:PRCO.t,u:PRCO.u,d:"Cost three enquiries, price them for your margin and decide which to take. New figures every time.",i:"trend",go:"#practise/pr/"+PRCO.k},
  ...PRX.map(p=>({k:p.k,t:p.t,u:p.u,d:p.d,i:p.i,go:"#practise/pr/"+p.k}))];
 const prCard=p=>{const b=(st.pr||{})[p.k];return {h:p.go.slice(1),c:UC[p.u-1],i:p.i,t:p.t,d:p.d,p:b,m:b!=null?`Best ${b}%`:"Not tried"}};
 function prHome(){
@@ -15531,89 +15580,121 @@ function prWalk(){
 }
 PRX.push({k:"walk1",t:"Walkaround check",u:2,i:"truck",d:"Walk round a lorry, tap each check point and decide: fine, advisory or off the road. A different lorry every time.",run:prWalk});
 
-// ===================== B. Safety inspection (PMI) with a roller brake test =====================
-const PRPM={reg:"MX21 KTD",kg:26000,
- sv:[[26.0,24.2],[23.5,22.1],[25.0,16.0]],sec:68.4,pk:38.0,
- ty:[["Axle 1 nearside","5.8 mm","4122","","pass","Made week 41 of 2022 and 5.8 mm: fine."],["Axle 1 offside","6.2 mm","0916","","fail","Made week 9 of 2016: over 10 years old on a front steered axle. Illegal and dangerous."],
-  ["Axle 2 nearside outer","0.9 mm","1023","Worn evenly across most of the width","fail","Under 1 mm across most of the tread: below the legal minimum."],["Axle 2 offside inner","6.0 mm","3315","","adv","Over 10 years old, but on a twin rear axle the ban doesn't apply. Replace at the earliest opportunity."],
-  ["Axle 3 nearside outer","4.5 mm","1824","Cut 12 mm long in the sidewall, not deep enough to reach the cords","adv","A small cut that doesn't reach the cords isn't a failure, but record it and watch it."],["Axle 3 offside outer","1.4 mm","2622","","adv","Legal (over 1 mm) but close to the limit: plan a replacement."]],
- it:[["Steering: slight play at a track rod end, within the maker's limit","pass","Within the manufacturer's limit, so it's serviceable. Note it to check again next time."],["Brake linings: axle 2 offside 4 mm; maker's minimum 3 mm","pass","Above the minimum. It'll need doing soon, so plan it, but it passes today."],
-  ["Exhaust blowing at a joint under the cab","fail","An exhaust leak fails: fumes can get into the cab. Repair it."],["Speed limiter plate missing from the cab","fail","The plate showing the set speed must be fitted. Fit a new plate."]]};
+// ===================== B. Safety inspection (PMI) with a roller brake test (generated) =====================
+const PRPMT={pass:[()=>[`${prRi(50,85)/10} mm`,`${String(prRi(1,52)).padStart(2,"0")}${prRi(21,24)}`,"","Plenty of tread and well under 10 years old: fine."]],
+ fail:[(steer)=>steer?[`${prRi(50,75)/10} mm`,`${String(prRi(1,52)).padStart(2,"0")}${prPk([13,14,15])}`,"","Over 10 years old on a front steered axle: banned and dangerous."]:null,
+  ()=>[`${prPk([0.6,0.8,0.9])} mm`,`${String(prRi(1,52)).padStart(2,"0")}${prRi(21,23)}`,"Worn evenly across most of the width","Under 1 mm across most of the tread: below the legal minimum."],
+  ()=>[`${prRi(40,70)/10} mm`,`${String(prRi(1,52)).padStart(2,"0")}${prRi(21,24)}`,"Deep cut in the sidewall, with the cords showing","A cut deep enough to reach the cords fails: the tyre could fail suddenly."]],
+ adv:[(steer)=>steer?null:[`${prRi(50,70)/10} mm`,`${String(prRi(1,52)).padStart(2,"0")}${prPk([13,14,15])}`,"","Over 10 years old, but the ban only covers front steered axles. Replace at the earliest opportunity."],
+  ()=>[`${prPk([1.2,1.4,1.6])} mm`,`${String(prRi(1,52)).padStart(2,"0")}${prRi(21,24)}`,"","Legal (over 1 mm) but close to the limit: plan a replacement."],
+  ()=>[`${prRi(40,60)/10} mm`,`${String(prRi(1,52)).padStart(2,"0")}${prRi(21,24)}`,"Short cut in the sidewall, not deep enough to reach the cords","A small cut that doesn't reach the cords isn't a failure, but record it and watch it."]]};
+const PRPMO=[["Steering: slight play at a track rod end, within the maker's limit","pass","Within the manufacturer's limit, so it's serviceable. Note it to check again next time."],
+ ["Brake linings at 4 mm; maker's minimum 3 mm","pass","Above the minimum. It'll need doing soon, so plan it, but it passes today."],
+ ["Light oil misting at the axle 2 hub seal, no drips","pass","Misting isn't a leak: note it and check it at the next inspection."],
+ ["Fire extinguisher in date and secure in its bracket","pass","Fine."],
+ ["Exhaust blowing at a joint under the cab","fail","An exhaust leak fails: fumes can get into the cab. Repair it."],
+ ["Speed limiter plate missing from the cab","fail","The plate showing the set speed must be fitted. Fit a new plate."],
+ ["Audible air leak from a rear brake chamber","fail","An air leak can make the brakes fail. Repair it before use."],
+ ["Nearside mirror glass cracked across the middle","fail","A cracked mirror that affects the driver's view must be replaced."],
+ ["Headlamp aim set too high on the offside","fail","Wrong headlamp aim dazzles other drivers: adjust it."]];
+let PRPM=null;
+function prPmGen(){const reg=`${prPk(["MX","YK","LN","DE","BX","SN"])}${prRi(19,24)} ${prPk(["KTD","HBX","RVP","FLM","JZW","CPN"])}`,ax=prPk([2,3,3]),kg=ax===2?18000:26000,W=kg*9.81/1000;
+ const tgt=(lo,hi)=>prRi(lo*10,hi*10)/10;
+ const svE=prPk([tgt(52,68),tgt(52,68),tgt(55,70),tgt(42,48)]),imbs=Array.from({length:ax},()=>prPk([tgt(2,18),tgt(2,18),tgt(2,18),tgt(26,29.5),tgt(32,45)]));
+ const tot=W*svE/100,share=Array.from({length:ax},()=>1+Math.random()*.25),ss=share.reduce((a,b)=>a+b,0);
+ const sv=imbs.map((m,i)=>{const pair=tot*share[i]/ss,h=pair/(2-m/100),l=h*(1-m/100);const a=+h.toFixed(1),b=+l.toFixed(1);return Math.random()<.5?[a,b]:[b,a]});
+ const sec=+(W*prPk([tgt(27,40),tgt(27,40),tgt(20,24)])/100).toFixed(1),pk=+(W*prPk([tgt(17,24),tgt(17,24),tgt(11,15)])/100).toFixed(1);
+ const pos=ax===2?["Axle 1 nearside","Axle 1 offside","Axle 2 nearside outer","Axle 2 nearside inner","Axle 2 offside outer","Axle 2 offside inner"]:["Axle 1 nearside","Axle 1 offside","Axle 2 nearside outer","Axle 2 offside inner","Axle 3 nearside outer","Axle 3 offside outer"];
+ const kinds=prShuf(["fail","adv","adv","pass","pass",prPk(["fail","pass","adv"])]);
+ const ty=pos.map((p,i)=>{const steer=i<2;let r=null;for(let n=0;n<20&&!r;n++){r=prPk(PRPMT[kinds[i]])(steer)}return [p,r[0],r[1],r[2],kinds[i],r[3]]});
+ const it=prShuf(PRPMO).slice(0,4);
+ return {reg,ax,kg,sv,sec,pk,ty,it,ki:prRi(0,ax-1)}}
 const prPmiCalc=()=>{const P=PRPM,W=P.kg*9.81/1000,svT=P.sv.reduce((a,x)=>a+x[0]+x[1],0),imb=P.sv.map(([a,b])=>Math.ceil((Math.max(a,b)-Math.min(a,b))/Math.max(a,b)*100-1e-9));
- return {W,svT,svE:Math.floor(svT/W*100),secE:Math.floor(P.sec/W*100),pkE:Math.floor(P.pk/W*100),imb}};
-const PRPS2={};
+ return {W,svT,svE:Math.floor(svT/W*100+1e-9),secE:Math.floor(P.sec/W*100+1e-9),pkE:Math.floor(P.pk/W*100+1e-9),imb}};
+const prPmJ=C=>{const j={b_sv:C.svE>=50?"pass":"fail",b_sec:C.secE>=25?"pass":"fail",b_pk:C.pkE>=16?"pass":"fail"};C.imb.forEach((m,i)=>j["b_i"+i]=m>30?"fail":m>25?"adv":"pass");return j};
+const prPmFails=()=>{const C=prPmiCalc(),J=prPmJ(C);return Object.values(J).some(v=>v==="fail")||PRPM.ty.some(t=>t[4]==="fail")||PRPM.it.some(t=>t[1]==="fail")};
+let PRPS2={};
 function prPmi(){
- const P=PRPM,C=prPmiCalc(),el=$("#v-practise"),S=PRPS2;
+ if(!PRPM)PRPM=prPmGen();const P=PRPM,C=prPmiCalc(),el=$("#v-practise"),S=PRPS2,J=prPmJ(C),ki=P.ki;
+ window.__pra.pmi1=()=>Object.assign({svE:C.svE,ik:C.imb[ki],secE:C.secE,pkE:C.pkE,so:prPmFails()?"b":"a"},J,Object.fromEntries(P.ty.map((t,i)=>["t"+i,t[4]])),Object.fromEntries(P.it.map((t,i)=>["o"+i,t[1]])));
  const chip=(k,opts)=>`<div class="prch mt8">${opts.map(([v,t])=>`<button type="button" class="prc" data-pm="${k}" data-v="${v}" aria-pressed="${S[k]===v}">${t}</button>`).join("")}</div><div class="prfb" id="pf_${k}"></div>`;
  const num=(k,l)=>`<label>${l}<input type="number" inputmode="decimal" data-pn="${k}" value="${S[k]??""}"></label>`;
  el.innerHTML=`${BACK("practise/pr","Practicals")}<div class="stack mt8">${PHEAD("Safety inspection","Practical · six-weekly safety inspection and brake test")}
- <div class="card"><p class="small" style="font-size:15px;line-height:1.6"><b>${P.reg}</b> is a 3-axle, 26-tonne rigid, first used in 2021, in for its six-weekly safety inspection on 14 December 2026. You're checking the inspection sheet before it's signed off. Work out the brake results, judge every item, then decide whether it can go back on the road.</p></div>
+ <div class="card"><p class="small" style="font-size:15px;line-height:1.6"><b>${P.reg}</b> is a ${P.ax}-axle, ${P.kg/1000}-tonne rigid in for its six-weekly safety inspection on 14 December 2026. You're checking the inspection sheet before it's signed off. Work out the brake results, judge every item, then decide whether it can go back on the road.</p></div>
  <div class="card"><h2 class="h3">1 · Roller brake test</h2><p class="small mt8">Design gross weight ${P.kg.toLocaleString()} kg, which is ${C.W.toFixed(2)} kN (kg × 9.81 ÷ 1,000). Efficiency = total brake force ÷ ${C.W.toFixed(2)} kN × 100, rounded <b>down</b>. Imbalance on an axle = (higher − lower) ÷ higher × 100, rounded <b>up</b>.</p>
   <table class="prrec pmt mt8"><thead><tr><th>Service brake</th><th>Nearside</th><th>Offside</th></tr></thead><tbody>${P.sv.map((x,i)=>`<tr><td>Axle ${i+1}</td><td>${x[0].toFixed(1)} kN</td><td>${x[1].toFixed(1)} kN</td></tr>`).join("")}<tr><td>Secondary brake (total)</td><td colspan="2">${P.sec.toFixed(1)} kN</td></tr><tr><td>Parking brake (total)</td><td colspan="2">${P.pk.toFixed(1)} kN</td></tr></tbody></table>
-  <div class="prf pmf mt">${num("svE","Service brake efficiency (%)")}${num("i3","Axle 3 imbalance (%)")}${num("secE","Secondary brake efficiency (%)")}${num("pkE","Parking brake efficiency (%)")}</div>
-  ${[["b_sv","Service brake efficiency"],["b_i1","Axle 1 imbalance"],["b_i3","Axle 3 imbalance"],["b_sec","Secondary brake efficiency"],["b_pk","Parking brake efficiency"]].map(([k,t])=>`<p class="mt"><b>${t}</b></p>${chip(k,[["pass","Pass"],["adv","Pass, but investigate"],["fail","Fail"]])}`).join("")}</div>
+  <div class="prf pmf mt">${num("svE","Service brake efficiency (%)")}${num("ik",`Axle ${ki+1} imbalance (%)`)}${num("secE","Secondary brake efficiency (%)")}${num("pkE","Parking brake efficiency (%)")}</div>
+  ${[["b_sv","Service brake efficiency"],...P.sv.map((_,i)=>["b_i"+i,`Axle ${i+1} imbalance`]),["b_sec","Secondary brake efficiency"],["b_pk","Parking brake efficiency"]].map(([k,t])=>`<p class="mt"><b>${t}</b></p>${chip(k,[["pass","Pass"],["adv","Pass, but investigate"],["fail","Fail"]])}`).join("")}</div>
  <div class="card"><h2 class="h3">2 · Tyres</h2><p class="small mt8">Inspection date: 14 December 2026. Date codes are week then year: 0916 means week 9 of 2016.</p>
   ${P.ty.map((t,i)=>`<div class="pmty mt"><p><b>${t[0]}</b> · tread ${t[1]} · date code ${t[2]}${t[3]?` · ${esc(t[3])}`:""}</p>${chip("t"+i,[["pass","Pass"],["adv","Advisory"],["fail","Fail"]])}</div>`).join("")}</div>
  <div class="card"><h2 class="h3">3 · Other findings</h2>${P.it.map((t,i)=>`<div class="pmty mt"><p><b>${esc(t[0])}</b></p>${chip("o"+i,[["pass","Serviceable"],["fail","Defect: repair"]])}</div>`).join("")}</div>
- <div class="card"><h2 class="h3">4 · Sign-off</h2><p class="small mt8">What happens to ${P.reg} now?</p>${chip("so",[["a","Sign it off as roadworthy and note the defects for next time"],["b","Not roadworthy yet: repair the defects, re-test the brakes, record the work, then sign it off"],["c","Let it do today's run, then book the repairs"]])}
-  <button class="btn wide mt" type="button" id="prgo">${ic("check")}Check my inspection</button><div id="prout"></div></div></div>`;
+ <div class="card"><h2 class="h3">4 · Sign-off</h2><p class="small mt8">What happens to ${P.reg} now?</p>${chip("so",[["a","Sign it off as roadworthy and note any advisories for next time"],["b","Not roadworthy yet: repair the defects, re-test the brakes, record the work, then sign it off"],["c","Let it do today's run, then book the repairs for tomorrow"]])}
+  <button class="btn wide mt" type="button" id="prgo">${ic("check")}Check my inspection</button><div id="prout"></div>${prNewBtn("prnew")}</div></div>`;
+ $("#prnew").onclick=()=>{PRPM=null;PRPS2={};prPmi();scrollTo(0,0)};
  el.querySelectorAll("[data-pm]").forEach(b=>b.onclick=()=>{S[b.dataset.pm]=b.dataset.v;b.closest(".prch").querySelectorAll(".prc").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===S[b.dataset.pm]))});
  el.querySelectorAll("[data-pn]").forEach(f=>f.oninput=()=>{S[f.dataset.pn]=f.value});
  $("#prgo").onclick=()=>{let ok=0,tot=0;const fb=(k,r,t)=>{tot++;if(r)ok++;const e=$("#pf_"+k);if(e)e.innerHTML=`<div class="prv ${r?"ok":"no"}">${ic(r?"check":"x")}<span>${t}</span></div>`};
-  const ex={svE:C.svE,i3:C.imb[2],secE:C.secE,pkE:C.pkE},nOk={};Object.keys(ex).forEach(k=>{nOk[k]=S[k]!=null&&S[k]!==""&&Math.abs(+S[k]-ex[k])<=1;tot++;if(nOk[k])ok++});
-  const bj={b_sv:C.svE>=50?"pass":"fail",b_i1:C.imb[0]>30?"fail":C.imb[0]>25?"adv":"pass",b_i3:C.imb[2]>30?"fail":C.imb[2]>25?"adv":"pass",b_sec:C.secE>=25?"pass":"fail",b_pk:C.pkE>=16?"pass":"fail"};
+  const ex={svE:C.svE,ik:C.imb[ki],secE:C.secE,pkE:C.pkE},nOk={};Object.keys(ex).forEach(k=>{nOk[k]=S[k]!=null&&S[k]!==""&&Math.abs(+S[k]-ex[k])<=1;tot++;if(nOk[k])ok++});
   const bt={b_sv:`${C.svT.toFixed(1)} kN ÷ ${C.W.toFixed(2)} kN = ${(C.svT/C.W*100).toFixed(2)}%, so <b>${C.svE}%</b>. The minimum is 50%.${nOk.svE?"":" (Your figure was off.)"}`,
-   b_i1:`(${PRPM.sv[0][0]} − ${PRPM.sv[0][1]}) ÷ ${PRPM.sv[0][0]} = ${C.imb[0]}% (rounded up). Under 25%: fine.`,
-   b_i3:`(${PRPM.sv[2][0]} − ${PRPM.sv[2][1]}) ÷ ${PRPM.sv[2][0]} = <b>${C.imb[2]}%</b>. Over 30% fails: the lorry would pull to one side under hard braking.${nOk.i3?"":" (Your figure was off.)"}`,
-   b_sec:`${PRPM.sec} ÷ ${C.W.toFixed(2)} = ${(PRPM.sec/C.W*100).toFixed(2)}%, so <b>${C.secE}%</b>. The minimum is 25%.${nOk.secE?"":" (Your figure was off.)"}`,
-   b_pk:`${PRPM.pk} ÷ ${C.W.toFixed(2)} = ${(PRPM.pk/C.W*100).toFixed(2)}%, so <b>${C.pkE}%</b>. The minimum is 16%: it fails.${nOk.pkE?"":" (Your figure was off.)"}`};
-  Object.keys(bj).forEach(k=>fb(k,S[k]===bj[k],`<b>${bj[k]==="pass"?"Pass":bj[k]==="adv"?"Pass, investigate":"Fail"}</b>: ${bt[k]}`));
-  PRPM.ty.forEach((t,i)=>fb("t"+i,S["t"+i]===t[4],`<b>${t[4]==="pass"?"Pass":t[4]==="adv"?"Advisory":"Fail"}</b>: ${esc(t[5])}`));
-  PRPM.it.forEach((t,i)=>fb("o"+i,S["o"+i]===t[1],`<b>${t[1]==="pass"?"Serviceable":"Defect"}</b>: ${esc(t[2])}`));
-  fb("so",S.so==="b","<b>Not roadworthy yet.</b> It fails on axle 3 imbalance, the parking brake, two tyres, the exhaust and the speed limiter plate. Repair them, re-test the brakes to prove the fix, record what was done and by whom, and only then sign the roadworthiness declaration. Sending it out first would put a known dangerous vehicle on the road.");
+   b_sec:`${P.sec} ÷ ${C.W.toFixed(2)} = ${(P.sec/C.W*100).toFixed(2)}%, so <b>${C.secE}%</b>. The minimum is 25%.${nOk.secE?"":" (Your figure was off.)"}`,
+   b_pk:`${P.pk} ÷ ${C.W.toFixed(2)} = ${(P.pk/C.W*100).toFixed(2)}%, so <b>${C.pkE}%</b>. The minimum is 16%.${nOk.pkE?"":" (Your figure was off.)"}`};
+  P.sv.forEach((x,i)=>{const h=Math.max(...x),l=Math.min(...x),m=C.imb[i];bt["b_i"+i]=`(${h} − ${l}) ÷ ${h} = <b>${m}%</b> (rounded up). ${m>30?"Over 30% fails: the lorry would pull to one side under hard braking.":m>25?"Over 25% passes, but should be investigated.":"Under 25%: fine."}${i===ki&&!nOk.ik?" (Your figure was off.)":""}`});
+  Object.keys(J).forEach(k=>fb(k,S[k]===J[k],`<b>${J[k]==="pass"?"Pass":J[k]==="adv"?"Pass, investigate":"Fail"}</b>: ${bt[k]}`));
+  P.ty.forEach((t,i)=>fb("t"+i,S["t"+i]===t[4],`<b>${t[4]==="pass"?"Pass":t[4]==="adv"?"Advisory":"Fail"}</b>: ${esc(t[5])}`));
+  P.it.forEach((t,i)=>fb("o"+i,S["o"+i]===t[1],`<b>${t[1]==="pass"?"Serviceable":"Defect"}</b>: ${esc(t[2])}`));
+  const fails=prPmFails();
+  fb("so",S.so===(fails?"b":"a"),fails?"<b>Not roadworthy yet.</b> There are defects that fail. Repair them, re-test the brakes to prove the fix, record what was done and by whom, and only then sign the roadworthiness declaration. Sending it out first would put a known dangerous vehicle on the road.":"<b>Roadworthy.</b> Nothing fails, so it can be signed off. Record the advisories and plan the work, so they don't become failures.");
   const sc=Math.round(ok/tot*100);prSave("pmi1",sc);
   $("#prout").innerHTML=`<p class="mt"><span class="big">${ok}/${tot}</span> <span class="small">${ok===tot?"Inspection sheet spot on.":"Notes are under each item."}</span></p><p class="small mt8">DVSA advises a roller brake test at least 4 times a year, including the annual test. An imbalance over 25% that still passes should be investigated.</p><p class="small mt8"><a href="#learn/road">Roadworthiness lesson</a></p>`;$("#prout").scrollIntoView({block:"nearest"})};
 }
-PRX.push({k:"pmi1",t:"Safety inspection",u:2,i:"wrench",d:"Work out a roller brake test, judge every tyre and finding on a six-weekly inspection, then decide on the sign-off.",run:prPmi});
+PRX.push({k:"pmi1",t:"Safety inspection",u:2,i:"wrench",d:"Work out a roller brake test, judge every tyre and finding, then decide on the sign-off. A different lorry every time.",run:prPmi});
 
 // ===================== C. Financial standing: can we grow? =====================
-const PRFS={bal:[["14 Dec",12600],["4 Dec",21400],["24 Nov",15700],["14 Nov",3100],["4 Nov",9300],["25 Oct",18500],["15 Oct",11900],["5 Oct",-2400],["25 Sep",6800],["14 Sep",14200]],
- low:["18 Oct",-6950],now:6,want:10,
- items:[["od","Overdraft of £15,000, confirmed in a signed facility letter from the bank",15000,1,"A formal written overdraft facility counts: the unused part is money you can use."],
-  ["off","Letter from the bank offering to raise the overdraft to £25,000 'if needed'",10000,0,"An offer of a facility doesn't count. Only a formal written commitment does."],
-  ["cc","Company credit card: £5,000 unused limit, statements in the company's name for the same 3 months",5000,1,"An unused credit card limit in the licence holder's name, with matching statements, can count."],
-  ["sav","Director's personal savings account: £20,000",20000,0,"It must be in the licence holder's name. The company holds the licence, not the director, so it doesn't count unless it's paid into the company."],
-  ["lor","The 6 lorries on the licence, valued at £310,000",310000,0,"Vehicles used on the licence can't count: that would be a double benefit, and you'd need them to trade."],
-  ["inv","Invoice finance: signed agreement and schedule, average undrawn £6,000 over 3 months",6000,1,"Invoice finance counts with the signed agreement and a completed schedule, averaged over the period."]]};
-const PRFSS={c:{}};
+const PRFSCO=["Ridgeway Freight Ltd","Pennine Logistics Ltd","Marsh Lane Haulage Ltd","Kestrel Distribution Ltd","Valley Transport Ltd","Northgate Carriers Ltd"];
+function prFsGen(){const g=v=>"£"+Math.round(v).toLocaleString();
+ for(let n=0;n<500;n++){const now=prRi(4,9),want=now+prRi(3,5),ds=["14 Dec","4 Dec","24 Nov","14 Nov","4 Nov","25 Oct","15 Oct","5 Oct","25 Sep","15 Sep"];
+  const bal=ds.map(d=>[d,Math.round(prRi(-4000,26000)/100)*100]);const lo=Math.min(...bal.map(x=>x[1]))-prRi(1500,5000,50);
+  const od=prRi(8,25)*1000,off=prRi(10,30)*1000,cc=prRi(3,8)*1000,sav=prRi(10,40)*1000,inv=prRi(3,9)*1000,lor=now*prRi(40,60)*1000;
+  const items=[["od",`Overdraft of ${g(od)}, confirmed in a signed facility letter from the bank`,od,1,"A formal written overdraft facility counts: the unused part is money you can use."],
+   ["off",`Letter from the bank offering to raise the overdraft by ${g(off)} 'if needed'`,off,0,"An offer of a facility doesn't count. Only a formal written commitment does."],
+   ["cc",`Company credit card: ${g(cc)} unused limit, statements in the company's name for the same 3 months`,cc,1,"An unused credit card limit in the licence holder's name, with matching statements, can count."],
+   ["sav",`Director's personal savings account: ${g(sav)}`,sav,0,"It must be in the licence holder's name. The company holds the licence, not the director, so it doesn't count unless it's paid into the company."],
+   ["lor",`The ${now} lorries on the licence, valued at ${g(lor)}`,lor,0,"Vehicles used on the licence can't count: that would be a double benefit, and you'd need them to trade."],
+   ["inv",`Invoice finance: signed agreement and schedule, average undrawn ${g(inv)} over 3 months`,inv,1,"Invoice finance counts with the signed agreement and a completed schedule, averaged over the period."]].filter(x=>!["cc","inv","off"].includes(x[0])||Math.random()<.8);
+  const avg=bal.reduce((a,x)=>a+x[1],0)/10,cnt=items.filter(x=>x[3]).reduce((a,x)=>a+x[2],0),av=avg+cnt,maxN=Math.floor((av-8000)/4500)+1;
+  if(avg<2000||maxN<now||maxN>=want)continue;
+  return {co:prPk(PRFSCO),bal,low:[prPk(["18 Oct","9 Nov","29 Nov","1 Oct"]),lo],now,want,items:prShuf(items)}}}
+let PRFS=null,PRFSS={c:{}};
 function prFs(){
- const F=PRFS,S=PRFSS,el=$("#v-practise"),g=v=>"£"+Math.round(v).toLocaleString();
+ if(!PRFS)PRFS=prFsGen();const F=PRFS,S=PRFSS,el=$("#v-practise"),g=v=>"£"+Math.round(v).toLocaleString();
  const avg=F.bal.reduce((a,x)=>a+x[1],0)/10,cnt=F.items.filter(x=>x[3]).reduce((a,x)=>a+x[2],0),av=avg+cnt,need=n=>8000+4500*(n-1),maxN=Math.floor((av-8000)/4500)+1;
  el.innerHTML=`${BACK("practise/pr","Practicals")}<div class="stack mt8">${PHEAD("Can we grow?","Practical · financial standing")}
- <div class="card"><p class="small" style="font-size:15px;line-height:1.6"><b>Ridgeway Freight Ltd</b> holds a standard national licence for <b>6 lorries</b>, all in use. The directors want to vary the licence to <b>10</b>. As transport manager, you're asked to work out whether the firm can show the financial standing, and what to apply for.</p>
+ <div class="card"><p class="small" style="font-size:15px;line-height:1.6"><b>${F.co}</b> holds a standard national licence for <b>${F.now} lorries</b>, all in use. The directors want to vary the licence to <b>${F.want}</b>. As transport manager, you're asked to work out whether the firm can show the financial standing, and what to apply for.</p>
   <p class="small mt8">Rates: £8,000 for the first lorry and £4,500 for each extra one. For an existing licence the traffic commissioner averages <b>10 balances</b> taken at 10-day steps over the last 3 months, then adds other money the firm can show it has at its disposal.</p></div>
  <div class="card"><h2 class="h3">Business current account: balances at 10-day steps</h2><table class="prrec mt8"><tbody>${F.bal.map(([d,b])=>`<tr><td>${d}</td><td style="text-align:right;${b<0?"color:var(--red)":""}">${b<0?"−":""}£${Math.abs(b).toLocaleString()}</td></tr>`).join("")}</tbody></table><p class="small mt8">Lowest balance in the period: −£${Math.abs(F.low[1]).toLocaleString()} on ${F.low[0]}.</p></div>
  <div class="card"><h2 class="h3">What else can count?</h2><p class="small mt8">Tick each one the traffic commissioner will accept.</p><div class="fsl mt8">${F.items.map(([k,t,v])=>`<button type="button" class="prc fsi" data-fs="${k}" aria-pressed="${!!S.c[k]}">${esc(t)}</button>`).join("")}</div><div class="prfb" id="fsfb"></div></div>
- <div class="card"><h2 class="h3">Your figures</h2><div class="prf mt8">${[["avg","Average balance (£)"],["av","Total available (£)"],["n6","Needed for 6 lorries (£)"],["n10","Needed for 10 lorries (£)"],["mx","Most lorries it supports"]].map(([k,l])=>`<label>${l}<input type="number" inputmode="decimal" data-fn="${k}" value="${S[k]??""}"></label>`).join("")}</div><div class="prfb" id="fsnum"></div></div>
- <div class="card"><h2 class="h3">What do you advise?</h2><div class="prch mt8">${[["a","Apply for 10 now, using the bank's offer letter and the director's savings"],["b","Apply for the number the finance supports now, and put more money into the company before asking for the rest"],["c","Apply for 10 and run the extra lorries while the application is decided"]].map(([v,t])=>`<button type="button" class="prc" data-fd="${v}" aria-pressed="${S.d===v}">${t}</button>`).join("")}</div><div class="prfb" id="fsdec"></div>
-  <button class="btn wide mt" type="button" id="prgo">${ic("check")}Check my advice</button><div id="prout"></div></div></div>`;
+ <div class="card"><h2 class="h3">Your figures</h2><div class="prf mt8">${[["avg","Average balance (£)"],["av","Total available (£)"],["n6",`Needed for ${F.now} lorries (£)`],["n10",`Needed for ${F.want} lorries (£)`],["mx","Most lorries it supports"]].map(([k,l])=>`<label>${l}<input type="number" inputmode="decimal" data-fn="${k}" value="${S[k]??""}"></label>`).join("")}</div><div class="prfb" id="fsnum"></div></div>
+ <div class="card"><h2 class="h3">What do you advise?</h2><div class="prch mt8">${[["a",`Apply for ${F.want} now, using the bank's offer letter and the director's savings`],["b","Apply for the number the finance supports now, and put more money into the company before asking for the rest"],["c",`Apply for ${F.want} and run the extra lorries while the application is decided`]].map(([v,t])=>`<button type="button" class="prc" data-fd="${v}" aria-pressed="${S.d===v}">${t}</button>`).join("")}</div><div class="prfb" id="fsdec"></div>
+  <button class="btn wide mt" type="button" id="prgo">${ic("check")}Check my advice</button><div id="prout"></div>${prNewBtn("prnew")}</div></div>`;
+ $("#prnew").onclick=()=>{PRFS=null;PRFSS={c:{}};prFs();scrollTo(0,0)};
+ window.__pra.fs1=()=>({c:F.items.filter(x=>x[3]).map(x=>x[0]),avg,av,n6:need(F.now),n10:need(F.want),mx:maxN,d:"b"});
  el.querySelectorAll("[data-fs]").forEach(b=>b.onclick=()=>{S.c[b.dataset.fs]=!S.c[b.dataset.fs];b.setAttribute("aria-pressed",!!S.c[b.dataset.fs])});
  el.querySelectorAll("[data-fn]").forEach(f=>f.oninput=()=>{S[f.dataset.fn]=f.value});
  el.querySelectorAll("[data-fd]").forEach(b=>b.onclick=()=>{S.d=b.dataset.fd;b.closest(".prch").querySelectorAll(".prc").forEach(x=>x.setAttribute("aria-pressed",x.dataset.fd===S.d))});
  $("#prgo").onclick=()=>{let ok=0,tot=0;
   const iok=F.items.map(x=>{const r=!!S.c[x[0]]===!!x[3];tot++;if(r)ok++;return prRes(r,`${x[3]?"Counts":"Doesn't count"}: ${x[1]}`,esc(x[4]))});
   $("#fsfb").innerHTML=`<ul class="nbck mt">${iok.join("")}</ul>`;
-  const ex={avg,av,n6:need(6),n10:need(10),mx:maxN},tol={avg:2,av:2,n6:1,n10:1,mx:0};
+  const ex={avg,av,n6:need(F.now),n10:need(F.want),mx:maxN},tol={avg:2,av:2,n6:1,n10:1,mx:0};
   const nm={avg:[`Average balance ${g(avg)}`,`${F.bal.map(x=>x[1]<0?`(−${Math.abs(x[1]).toLocaleString()})`:x[1].toLocaleString()).join(" + ")} = ${g(avg*10)}; ÷ 10 = ${g(avg)}. The single lowest balance doesn't matter: it's the average.`],
    av:[`Total available ${g(av)}`,`${g(avg)} average + ${F.items.filter(x=>x[3]).map(x=>g(x[2])).join(" + ")} = ${g(av)}.`],
-   n6:[`6 lorries need ${g(need(6))}`,`£8,000 + 5 × £4,500.`],n10:[`10 lorries need ${g(need(10))}`,`£8,000 + 9 × £4,500.`],
-   mx:[`It supports ${maxN} lorries`,`(${g(av)} − £8,000) ÷ £4,500 = ${((av-8000)/4500).toFixed(2)}, so ${maxN-1} extra lorries on top of the first: ${maxN} in total. ${maxN<F.want?`It's ${g(need(F.want)-av)} short of 10.`:""}`]};
+   n6:[`${F.now} lorries need ${g(need(F.now))}`,`£8,000 + ${F.now-1} × £4,500.`],n10:[`${F.want} lorries need ${g(need(F.want))}`,`£8,000 + ${F.want-1} × £4,500.`],
+   mx:[`It supports ${maxN} lorries`,`(${g(av)} − £8,000) ÷ £4,500 = ${((av-8000)/4500).toFixed(2)}, so ${maxN-1} extra lorries on top of the first: ${maxN} in total. ${maxN<F.want?`It's ${g(need(F.want)-av)} short of ${F.want}.`:""}`]};
   $("#fsnum").innerHTML=`<ul class="nbck mt">${Object.keys(ex).map(k=>{const r=S[k]!=null&&S[k]!==""&&Math.abs(+S[k]-ex[k])<=tol[k];tot++;if(r)ok++;return prRes(r,nm[k][0],nm[k][1])}).join("")}</ul>`;
   const dr=S.d==="b";tot++;if(dr)ok++;
-  $("#fsdec").innerHTML=`<div class="prv ${dr?"ok":"no"}">${ic(dr?"check":"x")}<span><b>Apply for ${maxN} now, and build the finance for the rest.</b> The offer letter and personal savings don't count, so an application for 10 would fail. The directors could pay money into the company (or get the overdraft increase confirmed in writing) and then apply again once the average shows it. Running more lorries than you're authorised for is an offence, and the traffic commissioner can act against the licence.</span></div>`;
+  $("#fsdec").innerHTML=`<div class="prv ${dr?"ok":"no"}">${ic(dr?"check":"x")}<span><b>Apply for ${maxN} now, and build the finance for the rest.</b> The offer letter and personal savings don't count, so an application for ${F.want} would fail. The directors could pay money into the company (or get the overdraft increase confirmed in writing) and then apply again once the average shows it. Running more lorries than you're authorised for is an offence, and the traffic commissioner can act against the licence.</span></div>`;
   const sc=Math.round(ok/tot*100);prSave("fs1",sc);$("#prout").innerHTML=`<p class="mt"><span class="big">${ok}/${tot}</span> <span class="small">${ok===tot?"Spot on: that's the advice a good TM gives.":"Notes are under each section."}</span></p><p class="small mt8">Financial standing is a continuing requirement: the traffic commissioner can ask for it at any time, not just when you apply. <a href="#learn/olic">Operator licensing lesson</a></p>`;$("#prout").scrollIntoView({block:"nearest"})};
 }
-PRX.push({k:"fs1",t:"Can we grow?",u:2,i:"chart",d:"Work out a firm's financial standing from its bank records and facilities, then advise how many lorries to apply for.",run:prFs});
+PRX.push({k:"fs1",t:"Can we grow?",u:2,i:"chart",d:"Work out a firm's financial standing from its bank records and facilities, then advise how many lorries to apply for. New firm every time.",run:prFs});
 
 // ===================== D. Public inquiry =====================
 const PRPI={docs:[["pmi","PMI sheets for every lorry and trailer, last 15 months, including the late ones",1,"The commissioner asked for them. Leaving out the late ones would look like hiding the problem, which is far worse than the problem itself."],
@@ -15806,9 +15887,9 @@ PRX.push({k:"hz1",t:"Hazard hunt",u:11,i:"alert",d:"Inspect a transport depot: f
 
 // ===================== Practicals part 3 (Units 4 and 5) =====================
 // Shared helpers for prac3.js / prac4.js. State per practical in P3[k]: {st step, a single answers, m multi answers, n numbers, ord shuffles}
-const P3={};
-const p3New=()=>({st:0,a:{},m:{},n:{},ord:{},tries:0});
-const p3S=k=>P3[k]||(P3[k]=p3New());
+const P3={},P3G={};// P3G[k]: scenario generator, called for every new attempt
+const p3New=k=>{const S={st:0,a:{},m:{},n:{},ord:{},tries:0};if(k&&P3G[k])S.sc=P3G[k]();return S};
+const p3S=k=>P3[k]||(P3[k]=p3New(k));
 const p3G=v=>(v<0?"−":"")+"£"+Math.abs(Math.round(v)).toLocaleString();
 const p3Top=(t,s,steps,st)=>`${BACK("practise/pr","Practicals")}<div class="stack mt8">${PHEAD(t,s)}${steps?`<div class="pisteps">${steps.map((x,i)=>`<span class="${i<st?"dn":i===st?"on":""}">${i+1}. ${x}</span>`).join("")}</div>`:""}`;
 const p3Ord=(S,id,o)=>{if(!S.ord[id])S.ord[id]=PR2S(o.map((_,i)=>i));return S.ord[id].map(i=>o[i])};
@@ -15823,7 +15904,7 @@ function p3Wire(el,S,re){
  el.querySelectorAll("[data-p3m]").forEach(b=>b.onclick=()=>{const m=S.m[b.dataset.p3m]=S.m[b.dataset.p3m]||{};m[b.dataset.v]=!m[b.dataset.v];b.setAttribute("aria-pressed",!!m[b.dataset.v])});
  el.querySelectorAll("[data-p3n]").forEach(f=>f.oninput=()=>{S.n[f.dataset.p3n]=f.value});
  el.querySelectorAll("[data-p3st]").forEach(b=>b.onclick=()=>{S.st=+b.dataset.p3st;re();scrollTo(0,0)});
- el.querySelectorAll("[data-p3re]").forEach(b=>b.onclick=()=>{P3[b.dataset.p3re]=p3New();re();scrollTo(0,0)});
+ el.querySelectorAll("[data-p3re]").forEach(b=>b.onclick=()=>{P3[b.dataset.p3re]=p3New(b.dataset.p3re);re();scrollTo(0,0)});
 }
 // marking helpers: one = [[v,text,pts(0-3),why]]; returns [got,max,html]
 function p3MarkOne(S,id,q,o){const a=S.a[id],best=o.reduce((m,x)=>Math.max(m,x[2]),0),pick=o.find(x=>x[0]===a),b=o.find(x=>x[2]===best),got=pick?pick[2]:0;
@@ -15833,50 +15914,66 @@ function p3MarkMany(S,id,o){const m=S.m[id]||{};let got=0;const h=o.map(x=>{cons
 const p3Score=(k,parts)=>{const g=parts.reduce((a,p)=>a+p[0],0),t=parts.reduce((a,p)=>a+p[1],0),sc=t?Math.round(g/t*100):0;prSave(k,sc);return sc};
 const p3Big=(sc,msg)=>`<p class="mt"><span class="big">${sc}%</span> <span class="small">${msg}</span></p>`;
 
-// ===================== A. Read the accounts (Unit 4) =====================
-const PRAC={co:"Kestrel Haulage Ltd",n:12,
- pl:[["Sales (turnover)",2190,1980],["Cost of sales: drivers, fuel, tyres, maintenance",-1752,-1544],["Gross profit",438,436,1],["Overheads: office, insurance, depreciation",-284,-262],["Operating profit",154,174,1],["Interest",-22,-12],["Profit before tax",132,162,1],["Corporation tax",-33,-41],["Profit after tax",99,121,1],["Dividends paid to the directors",105,60,2]],
- bs:[["Lorries and trailers (net book value)",960,880],["Stock: fuel, tyres, parts",24,20,0,"ca"],["Trade debtors (customers who owe you)",420,290,0,"ca"],["Cash at bank",6,58,0,"ca"],["Current assets",450,368,1],["Trade creditors",-190,-150,0,"cl"],["Bank overdraft",-140,-30,0,"cl"],["VAT and PAYE owed to HMRC",-68,-52,0,"cl"],["Lorry finance due within a year",-82,-70,0,"cl"],["Current liabilities",-480,-302,1],["Lorry finance due after a year",-410,-420],["Net assets",520,526,1],["Share capital",50,50],["Retained profit",470,476],["Equity (shareholders' funds)",520,526,1]],
- odLim:150};
-const prAccR=y=>{const v=(n)=>{const r=PRAC.bs.find(x=>x[0].startsWith(n));return Math.abs(r[y])},p=(n)=>{const r=PRAC.pl.find(x=>x[0].startsWith(n));return Math.abs(r[y])};
- const ca=v("Current assets"),cl=v("Current liabilities"),st=v("Stock"),deb=v("Trade debtors"),sal=p("Sales"),pbt=p("Profit before tax"),op=p("Operating profit"),eq=v("Equity"),borrow=v("Bank overdraft")+v("Lorry finance due within")+v("Lorry finance due after"),ce=v("Lorries")+ca-cl;
- return {cur:ca/cl,quick:(ca-st)/cl,npm:pbt/sal*100,dd:deb/sal*365,gear:borrow/(borrow+eq)*100,roce:op/ce*100,ce,borrow}};
+// ===================== A. Read the accounts (Unit 4, generated) =====================
+const PRACCO=["Kestrel Haulage Ltd","Moorside Transport Ltd","Harbour Road Logistics Ltd","Elland Freight Ltd","Three Counties Haulage Ltd","Fenwick Distribution Ltd"];
+function prAccGen(){
+ for(let t=0;t<400;t++){const n=prRi(8,16),k=v=>Math.round(v);
+  const s0=k(n*prRi(150,175)),s1=k(s0*prRi(105,115)/100),c0=k(s0*prRi(77,79)/100),c1=k(s1*prRi(79,81)/100),o0=k(s0*prRi(12,14)/100),o1=k(s1*prRi(12,14)/100),i0=k(s0*.006),i1=k(s1*prRi(9,11)/1000);
+  const pbt0=s0-c0-o0-i0,pbt1=s1-c1-o1-i1;if(pbt0<40||pbt1<30||pbt1>=pbt0)continue;
+  const tx0=k(pbt0*.25),tx1=k(pbt1*.25),pat0=pbt0-tx0,pat1=pbt1-tx1,dv0=k(pat0*prRi(40,60)/100),dv1=k(pat1*prRi(103,115)/100);
+  const dd0=prRi(50,56),dd1=prRi(64,78),f0=n*prRi(65,80),f1=f0+n*prRi(5,8),st0=k(s0*.01),st1=st0+prRi(2,6),d0=k(s0*dd0/365),d1=k(s1*dd1/365),ca0c=prRi(40,70);
+  const cr0=k(s0*.075),cr1=k(s1*.087),od0=prRi(20,40),hm0=k(s0*.026),hm1=k(s1*.031),hs0=k(f0*.08),hl0=k(f0*.48),hs1=hs0+prRi(6,14),hl1=hl0-prRi(4,14);
+  const eq0=f0+st0+d0+ca0c-(cr0+od0+hm0+hs0)-hl0,eq1=eq0+pat1-dv1;if(eq0<150)continue;
+  const X=eq1-f1-st1-d1+cr1+hm1+hs1+hl1,cash1=prRi(3,12),od1=cash1-X,head=prRi(5,15),odL=od1+head;if(od1<60)continue;
+  const ca0=st0+d0+ca0c,cl0=cr0+od0+hm0+hs0,ca1=st1+d1+cash1,cl1=cr1+od1+hm1+hs1;if(ca1>=cl1||ca1-st1>=cl1)continue;
+  const need=8000+4500*(n-1),have=(cash1+head)*1000;if(have>=need)continue;
+  const A={co:prPk(PRACCO),n,odLim:odL,dd0,need,have,cash1,head,od1,
+   pl:[["Sales (turnover)",s1,s0],["Cost of sales: drivers, fuel, tyres, maintenance",-c1,-c0],["Gross profit",s1-c1,s0-c0,1],["Overheads: office, insurance, depreciation",-o1,-o0],["Operating profit",s1-c1-o1,s0-c0-o0,1],["Interest",-i1,-i0],["Profit before tax",pbt1,pbt0,1],["Corporation tax",-tx1,-tx0],["Profit after tax",pat1,pat0,1],["Dividends paid to the directors",dv1,dv0,2]],
+   bs:[["Lorries and trailers (net book value)",f1,f0],["Stock: fuel, tyres, parts",st1,st0],["Trade debtors (customers who owe you)",d1,d0],["Cash at bank",cash1,ca0c],["Current assets",ca1,ca0,1],["Trade creditors",-cr1,-cr0],["Bank overdraft",-od1,-od0],["VAT and PAYE owed to HMRC",-hm1,-hm0],["Lorry finance due within a year",-hs1,-hs0],["Current liabilities",-cl1,-cl0,1],["Lorry finance due after a year",-hl1,-hl0],["Net assets",eq1,eq0,1],["Share capital",50,50],["Retained profit",eq1-50,eq0-50],["Equity (shareholders' funds)",eq1,eq0,1]]};
+  const fin1=hs1+hl1,fin0=hs0+hl0,rel=k(d1-s1*dd0/365);
+  A.d2=[["deb",`Customers are paying more slowly: debtors up £${d1-d0}k`,1,`Debtor days went from about ${dd0} to ${dd1}. That's cash sitting in customers' bank accounts instead of yours.`],["div",`Dividends of £${dv1}k, more than the year's profit after tax (£${pat1}k)`,1,"The directors took out more than the business earned."],["lor","New lorries paid for mostly from cash",1,`Fixed assets rose £${f1-f0}k but total lorry finance only rose £${fin1-fin0}k, so the rest came from cash.`],["stk","A big build-up of stock",0,`Stock only went up £${st1-st0}k.`],["sal","Lower sales",0,"Sales went up, not down."],["hm","Paying HMRC early",0,"It owes HMRC more than last year, not less. That's a warning sign, not a drain."]];
+  A.fx=[["cc","Tighter credit control: invoice the day of delivery with the signed POD, chase at 30 days, stop work for accounts over 60 days",1,`Bringing debtor days back to ${dd0} would release about £${rel}k.`],["if","Invoice finance on the debtor book, with a signed agreement",1,"Releases cash tied up in invoices, and with a signed agreement and schedule it can count towards financial standing."],["dv","Hold dividends until cash and financial standing are back on track",1,"Stops cash leaving the business."],["ls","Lease the next replacement lorries instead of paying cash",1,"Spreads the cost over the lorry's life."],["more","Buy two more lorries to win more work and grow out of trouble",0,"More cash out, more finance to pay, and £9,000 more financial standing needed."],["vat","Pay VAT and PAYE late to keep cash in the bank",0,"HMRC adds penalties and interest. Unpaid tax is a debt the traffic commissioner looks at, and can count against repute."],["pmi","Stretch safety inspections from 6 to 10 weeks to cut garage bills",0,"Breaks the licence undertaking on inspection intervals: a road safety risk and a fast route to a public inquiry."],["wage","Pay the drivers a week late",0,"Paying wages late breaks their contracts and can be an unlawful deduction."]];
+  A.fs=[["no",`No: it has about £${(have/1000).toFixed(0)}k available against £${need.toLocaleString()} needed`,3,`Cash £${cash1}k + unused overdraft £${head}k (£${odL}k limit − £${od1}k used) = £${cash1+head}k.`],["yes",`Yes: the lorries are worth far more than the £${need.toLocaleString()} needed`,0,"Lorries used on the licence don't count towards financial standing."],["ok",`Yes: it made £${pbt1}k profit, far more than the amount it needs`,0,"Financial standing is about money available, not profit."]];
+  return A}}
+const prAccR=(A,y)=>{const v=(n)=>{const r=A.bs.find(x=>x[0].startsWith(n));return Math.abs(r[y])},p=(n)=>{const r=A.pl.find(x=>x[0].startsWith(n));return Math.abs(r[y])};
+ const ca=v("Current assets"),cl=v("Current liabilities"),st=v("Stock"),deb=v("Trade debtors"),sal=p("Sales"),pbt=p("Profit before tax"),op=p("Operating profit"),eq=v("Equity"),od=v("Bank overdraft"),hs=v("Lorry finance due within"),hl=v("Lorry finance due after"),fa=v("Lorries"),borrow=od+hs+hl,ce=fa+ca-cl;
+ return {cur:ca/cl,quick:(ca-st)/cl,npm:pbt/sal*100,dd:deb/sal*365,gear:borrow/(borrow+eq)*100,roce:op/ce*100,ce,borrow,ca,cl,st,deb,sal,pbt,op,eq,od,hs,hl,fa}};
 const PRACQ=[["cur","Current ratio","2 dp",.02],["quick","Quick (acid test) ratio","2 dp",.02],["npm","Net profit margin %","1 dp",.15],["dd","Debtor days","whole days",1],["gear","Gearing %","1 dp",.3],["roce","Return on capital employed %","1 dp",.3]];
 const PRACF=[["Current ratio","Current assets ÷ current liabilities"],["Quick ratio","(Current assets − stock) ÷ current liabilities"],["Net profit margin","Profit before tax ÷ sales × 100"],["Debtor days","Trade debtors ÷ sales × 365"],["Gearing","Borrowing ÷ (borrowing + equity) × 100. Borrowing = overdraft + all lorry finance"],["ROCE","Operating profit ÷ capital employed × 100. Capital employed = total assets − current liabilities"]];
-const PRACD1=[["cash","Running out of cash: it owes more in the next year than it can turn into cash",3,"Current ratio under 1 and almost no cash. A profitable firm can still fail if it can't pay its bills when they're due."],["loss","It's becoming unprofitable: profit fell by almost a fifth in a year",0,"It made £132k before tax. Profit is down, but it's still profitable."],["sales","Sales are falling away, so the lorries aren't earning enough to cover costs",0,"Sales rose by about 11%."],["fleet","It has too many lorries for its work, so part of the fleet stands idle",0,"Nothing in the figures shows that."]];
-const PRACD2=[["deb","Customers are paying more slowly: debtors up £130k",1,"Debtor days went from about 53 to 70. That's £130k of cash sitting in customers' bank accounts instead of yours."],["div","Dividends of £105k, more than the year's profit after tax (£99k)",1,"The directors took out more than the business earned."],["lor","New lorries paid for mostly from cash",1,"Fixed assets rose £80k but total lorry finance only rose £2k, so the rest came from cash."],["stk","A big build-up of stock",0,"Stock only went up £4k."],["sal","Lower sales",0,"Sales went up, not down."],["hm","Paying HMRC early",0,"It owes HMRC more than last year, not less. That's a warning sign, not a drain."]];
-const PRACFX=[["cc","Tighter credit control: invoice the day of delivery with the signed POD, chase at 30 days, stop work for accounts over 60 days",1,"Bringing debtor days back to 53 would release about £100k."],["if","Invoice finance on the debtor book, with a signed agreement",1,"Releases cash tied up in invoices, and with a signed agreement and schedule it can count towards financial standing."],["dv","Hold dividends until cash and financial standing are back on track",1,"Stops cash leaving the business."],["ls","Lease the next replacement lorries instead of paying cash",1,"Spreads the cost over the lorry's life."],["more","Buy two more lorries to win more work and grow out of trouble",0,"More cash out, more finance to pay, and £9,000 more financial standing needed."],["vat","Pay VAT and PAYE late to keep cash in the bank",0,"HMRC adds penalties and interest. Unpaid tax is a debt the traffic commissioner looks at, and can count against repute."],["pmi","Stretch safety inspections from 6 to 10 weeks to cut garage bills",0,"Breaks the licence undertaking on inspection intervals: a road safety risk and a fast route to a public inquiry."],["wage","Pay the drivers a week late",0,"Paying wages late breaks their contracts and can be an unlawful deduction."]];
-const PRACFS=[["no","No: it has about £16k available against £57,500 needed",3,"Cash £6k + unused overdraft £10k (£150k limit − £140k used) = £16k."],["yes","Yes: the lorries are worth far more than the £57,500 needed",0,"Lorries used on the licence don't count towards financial standing."],["ok","Yes: it made £132k profit, far more than the amount it needs",0,"Financial standing is about money available, not profit."]];
+const PRACD1=[["cash","Running out of cash: it owes more in the next year than it can turn into cash",3,"Current ratio under 1 and almost no cash. A profitable firm can still fail if it can't pay its bills when they're due."],["loss","It's becoming unprofitable: profit fell sharply in a year",0,"It's still profitable. Profit is down, but that isn't the urgent danger."],["sales","Sales are falling away, so the lorries aren't earning enough to cover costs",0,"Sales rose."],["fleet","It has too many lorries for its work, so part of the fleet stands idle",0,"Nothing in the figures shows that."]];
+P3G.acc1=prAccGen;
 function prAcc(){
- const S=p3S("acc1"),el=$("#v-practise"),R=prAccR(1),R0=prAccR(2),re=prAcc;
- const row=(r)=>{const [n,a,b,tot,ex]=r,f=x=>(x<0?"(":"")+Math.abs(x).toLocaleString()+(x<0?")":"");return `<tr class="${tot===1?"tot":tot===2?"note":""}"><td>${n}</td><td>${f(a)}</td><td>${f(b)}</td></tr>`};
+ const S=p3S("acc1"),A=S.sc,el=$("#v-practise"),R=prAccR(A,1),R0=prAccR(A,2),re=prAcc;
+ window.__pra.acc1=()=>({n:{cur:R.cur.toFixed(2),quick:R.quick.toFixed(2),npm:R.npm.toFixed(1),dd:Math.round(R.dd),gear:R.gear.toFixed(1),roce:R.roce.toFixed(1),fsn:A.need},one:{d1:"cash",fs:"no"},many:{d2:["deb","div","lor"],fx:["cc","if","dv","ls"]}});
+ const row=(r)=>{const [n,a,b,tot]=r,f=x=>(x<0?"(":"")+Math.abs(x).toLocaleString()+(x<0?")":"");return `<tr class="${tot===1?"tot":tot===2?"note":""}"><td>${n}</td><td>${f(a)}</td><td>${f(b)}</td></tr>`};
  const steps=["The accounts","Diagnose","Fix it","Results"];let body="";
- if(S.st===0)body=`<div class="card"><p class="small" style="font-size:15px;line-height:1.6"><b>${PRAC.co}</b> runs <b>${PRAC.n} lorries</b> on a standard national licence. The bank has asked for a meeting and the directors want your view as transport manager. Here are the last two years' accounts (£000s; brackets are minus).</p></div>
-  <div class="card"><h2 class="h3">Profit and loss</h2><div class="p3tw"><table class="p3t"><thead><tr><th></th><th>This year</th><th>Last year</th></tr></thead><tbody>${PRAC.pl.map(row).join("")}</tbody></table></div></div>
-  <div class="card"><h2 class="h3">Balance sheet at the year end</h2><div class="p3tw"><table class="p3t"><thead><tr><th></th><th>This year</th><th>Last year</th></tr></thead><tbody>${PRAC.bs.map(row).join("")}</tbody></table></div><p class="small mt8">Overdraft limit: £${PRAC.odLim}k.</p></div>
+ if(S.st===0)body=`<div class="card"><p class="small" style="font-size:15px;line-height:1.6"><b>${A.co}</b> runs <b>${A.n} lorries</b> on a standard national licence. The bank has asked for a meeting and the directors want your view as transport manager. Here are the last two years' accounts (£000s; brackets are minus).</p></div>
+  <div class="card"><h2 class="h3">Profit and loss</h2><div class="p3tw"><table class="p3t"><thead><tr><th></th><th>This year</th><th>Last year</th></tr></thead><tbody>${A.pl.map(row).join("")}</tbody></table></div></div>
+  <div class="card"><h2 class="h3">Balance sheet at the year end</h2><div class="p3tw"><table class="p3t"><thead><tr><th></th><th>This year</th><th>Last year</th></tr></thead><tbody>${A.bs.map(row).join("")}</tbody></table></div><p class="small mt8">Overdraft limit: £${A.odLim}k.</p></div>
   <div class="card"><h2 class="h3">Work out this year's ratios</h2><details class="p3fx mt8"><summary>Formula sheet</summary><dl>${PRACF.map(f=>`<dt>${f[0]}</dt><dd>${f[1]}</dd>`).join("")}</dl></details>
   <div class="prf mt">${PRACQ.map(q=>p3In(S,q[0],`${q[1]} <span class="small">(${q[2]})</span>`)).join("")}</div>
   <button class="btn wide mt" type="button" data-p3st="1">Next: what's going on?${ic("arrow")}</button></div>`;
  else if(S.st===1)body=`${p3Q("What's the biggest danger to this firm?",p3One(S,"d1",PRACD1))}
-  ${p3Q("Where has the cash gone?",`<p class="small mt8">Compare the two years. Pick everything that has drained cash.</p>${p3Many(S,"d2",PRACD2)}`)}
-  ${p3Q("Financial standing",`<p class="small mt8">The traffic commissioner could ask for proof of financial standing at any time. For ${PRAC.n} lorries on a standard licence it's £8,000 for the first and £4,500 for each extra one.</p><div class="prf mt8">${p3In(S,"fsn","Needed for 12 lorries (£)")}</div><p class="small mt">Taking cash and unused overdraft at the year end as a rough guide, can Kestrel show it?</p>${p3One(S,"fs",PRACFS)}`)}
+  ${p3Q("Where has the cash gone?",`<p class="small mt8">Compare the two years. Pick everything that has drained cash.</p>${p3Many(S,"d2",A.d2)}`)}
+  ${p3Q("Financial standing",`<p class="small mt8">The traffic commissioner could ask for proof of financial standing at any time. For ${A.n} lorries on a standard licence it's £8,000 for the first and £4,500 for each extra one.</p><div class="prf mt8">${p3In(S,"fsn",`Needed for ${A.n} lorries (£)`)}</div><p class="small mt">Taking cash and unused overdraft at the year end as a rough guide, can ${esc(A.co.replace(/ Ltd$/,""))} show it?</p>${p3One(S,"fs",A.fs)}`)}
   <div class="card"><button class="btn wide" type="button" data-p3st="2">Next: fix it${ic("arrow")}</button></div>`;
- else if(S.st===2)body=`${p3Q("What do you recommend?",`<p class="small mt8">Pick every action that helps the cash position without breaking the rules or the licence.</p>${p3Many(S,"fx",PRACFX)}`)}<div class="card"><button class="btn wide" type="button" data-p3st="3">Mark my report${ic("check")}</button></div>`;
- else{const parts=[],nm={cur:R.cur.toFixed(2),quick:R.quick.toFixed(2),npm:R.npm.toFixed(1)+"%",dd:Math.round(R.dd)+" days",gear:R.gear.toFixed(1)+"%",roce:R.roce.toFixed(1)+"%"},nm0={cur:R0.cur.toFixed(2),quick:R0.quick.toFixed(2),npm:R0.npm.toFixed(1)+"%",dd:Math.round(R0.dd)+" days",gear:R0.gear.toFixed(1)+"%",roce:R0.roce.toFixed(1)+"%"};
-  const how={cur:"450 ÷ 480",quick:"(450 − 24) ÷ 480",npm:"132 ÷ 2,190 × 100",dd:"420 ÷ 2,190 × 365",gear:`borrowing ${R.borrow} (140 + 82 + 410) ÷ (${R.borrow} + 520) × 100`,roce:`154 ÷ ${R.ce} (960 + 450 − 480) × 100`};
-  const mean={cur:"Under 1: current liabilities are bigger than current assets.",quick:"Under 1 even before stock is taken out.",npm:"Down from "+nm0.npm+": costs grew faster than sales.",dd:"Customers take 10 weeks to pay. Up from "+nm0.dd+".",gear:"Over half the money in the business is borrowed. Up from "+nm0.gear+".",roce:"Still a decent return, down from "+nm0.roce+"."};
+ else if(S.st===2)body=`${p3Q("What do you recommend?",`<p class="small mt8">Pick every action that helps the cash position without breaking the rules or the licence.</p>${p3Many(S,"fx",A.fx)}`)}<div class="card"><button class="btn wide" type="button" data-p3st="3">Mark my report${ic("check")}</button></div>`;
+ else{const parts=[],f2=x=>x.toFixed(2),f1=x=>x.toFixed(1)+"%",L=x=>x.toLocaleString();
+  const nm={cur:f2(R.cur),quick:f2(R.quick),npm:f1(R.npm),dd:Math.round(R.dd)+" days",gear:f1(R.gear),roce:f1(R.roce)},nm0={cur:f2(R0.cur),quick:f2(R0.quick),npm:f1(R0.npm),dd:Math.round(R0.dd)+" days",gear:f1(R0.gear),roce:f1(R0.roce)};
+  const how={cur:`${L(R.ca)} ÷ ${L(R.cl)}`,quick:`(${L(R.ca)} − ${L(R.st)}) ÷ ${L(R.cl)}`,npm:`${L(R.pbt)} ÷ ${L(R.sal)} × 100`,dd:`${L(R.deb)} ÷ ${L(R.sal)} × 365`,gear:`borrowing ${L(R.borrow)} (${R.od} + ${R.hs} + ${R.hl}) ÷ (${L(R.borrow)} + ${L(R.eq)}) × 100`,roce:`${L(R.op)} ÷ ${L(R.ce)} (${L(R.fa)} + ${L(R.ca)} − ${L(R.cl)}) × 100`};
+  const mean={cur:"Under 1: current liabilities are bigger than current assets.",quick:"Under 1 even before stock is taken out.",npm:"Down from "+nm0.npm+": costs grew faster than sales.",dd:"Up from "+nm0.dd+": customers are taking longer to pay.",gear:R.gear>R0.gear?"Up from "+nm0.gear+".":"Down slightly from "+nm0.gear+".",roce:"Down from "+nm0.roce+"."};
   let g=0;const rh=PRACQ.map(q=>{const ok=p3Near(S.n[q[0]],q[0]==="dd"?Math.round(R[q[0]]):R[q[0]],q[3]);if(ok)g++;return prRes(ok,`${q[1].replace(" %","")}: ${nm[q[0]]} (last year ${nm0[q[0]]})`,`${how[q[0]]}. ${mean[q[0]]}${!ok&&S.n[q[0]]?` You put ${esc(S.n[q[0]])}.`:""}`)}).join("");parts.push([g,6]);
-  const d1=p3MarkOne(S,"d1","The biggest danger is cash",PRACD1),d2=p3MarkMany(S,"d2",PRACD2),fs=p3MarkOne(S,"fs","Financial standing isn't met",PRACFS),fsn=p3Near(S.n.fsn,57500,1),fx=p3MarkMany(S,"fx",PRACFX);
+  const d1=p3MarkOne(S,"d1","The biggest danger is cash",PRACD1),d2=p3MarkMany(S,"d2",A.d2),fs=p3MarkOne(S,"fs","Financial standing isn't met",A.fs),fsn=p3Near(S.n.fsn,A.need,1),fx=p3MarkMany(S,"fx",A.fx);
   parts.push([d1[0]/3,1],[d2[0],d2[1]],[fs[0]/3,1],[fsn?1:0,1],[fx[0],fx[1]]);
   const sc=p3Score("acc1",parts);
-  body=`<div class="card pilet"><p class="eyebrow">Your report</p>${p3Big(sc,sc>=85?"A report the bank and the directors can act on.":"Check the notes below.")}<p class="small mt8">Kestrel is profitable but short of cash: slow-paying customers, dividends bigger than profit, and lorries bought from cash. It can't currently show financial standing for its 12 lorries, which puts the licence at risk.</p></div>
+  body=`<div class="card pilet"><p class="eyebrow">Your report</p>${p3Big(sc,sc>=85?"A report the bank and the directors can act on.":"Check the notes below.")}<p class="small mt8">${esc(A.co)} is profitable but short of cash: slow-paying customers, dividends bigger than profit, and lorries bought from cash. It can't currently show financial standing for its ${A.n} lorries, which puts the licence at risk.</p></div>
   <div class="card"><h2 class="h3">Ratios</h2><ul class="nbck mt8">${rh}</ul></div>
-  <div class="card"><h2 class="h3">Diagnosis</h2><ul class="nbck mt8">${d1[2]}${d2[2]}${prRes(fsn,"£57,500 needed for 12 lorries","£8,000 + 11 × £4,500.")}${fs[2]}</ul></div>
+  <div class="card"><h2 class="h3">Diagnosis</h2><ul class="nbck mt8">${d1[2]}${d2[2]}${prRes(fsn,`£${A.need.toLocaleString()} needed for ${A.n} lorries`,`£8,000 + ${A.n-1} × £4,500.`)}${fs[2]}</ul></div>
   <div class="card"><h2 class="h3">Your recommendations</h2><ul class="nbck mt8">${fx[2]}</ul></div>
-  <div class="card"><p class="small">If a licence holder stops meeting financial standing, the traffic commissioner can give it time to put things right, or act against the licence. <a href="#learn/fin">Finance lesson</a></p><button class="btn ghost wide mt" type="button" data-p3re="acc1">Start again</button></div>`}
+  <div class="card"><p class="small">If a licence holder stops meeting financial standing, the traffic commissioner can give it time to put things right, or act against the licence. <a href="#learn/fin">Finance lesson</a></p><button class="btn ghost wide mt" type="button" data-p3re="acc1">${ic("arrow")}Try a new firm</button></div>`}
  el.innerHTML=p3Top("Read the accounts","Practical · business finance",steps,S.st)+body+"</div>";p3Wire(el,S,re);
 }
-PRX.push({k:"acc1",t:"Read the accounts",u:4,i:"chart",d:"A haulier's profit and loss and balance sheet: work out the ratios, find where the cash went, check financial standing and recommend a fix.",run:prAcc});
+PRX.push({k:"acc1",t:"Read the accounts",u:4,i:"chart",d:"A haulier's profit and loss and balance sheet: work out the ratios, find where the cash went, check financial standing and recommend a fix. A different firm every time.",run:prAcc});
 
 // ===================== B. Disciplinary (Unit 4) =====================
 const PRDC={
@@ -15924,8 +16021,21 @@ function prDisc(){
 PRX.push({k:"disc1",t:"Disciplinary",u:4,i:"doc",d:"A driver is caught on a phone at the wheel. Run a fair process from first reaction to appeal, following the Acas Code.",run:prDisc});
 
 // ===================== C. Load plan and axle weights (Unit 5) =====================
-const PRLD={L:5.0,UF:4300,UR:3200,PF:7100,PR:11500,GV:18000,X:[1.1,2.3,3.5,4.7,5.9,7.1],
- C:[["A","Halifax builders' merchant","Bagged cement",800,4,"#94a3b8"],["B","Huddersfield tile warehouse","Floor tiles",1200,4,"#f59e0b"],["C","Dewsbury garden centre","Paving slabs",1000,2,"#22c55e"]]};
+const PRLD={L:5.0,UF:4300,UR:3200,PF:7100,PR:11500,GV:18000,X:[1.1,2.3,3.5,4.7,5.9,7.1],C:[]};
+const PRLDC=[["Builders' merchant","Bagged cement","#94a3b8"],["Tile warehouse","Floor tiles","#f59e0b"],["Garden centre","Paving slabs","#22c55e"],["Cash and carry","Bottled drinks","#60a5fa"],["Paint wholesaler","Tins of paint","#f472b6"],["Farm shop","Animal feed","#a78bfa"]];
+const PRLDT=["Halifax","Huddersfield","Dewsbury","Wakefield","Bradford","Keighley","Barnsley","Rotherham"];
+function prLdGen(){
+ for(let t=0;t<3000;t++){const P={L:prPk([4.8,5.0,5.2]),UF:prRi(4100,4600,100),UR:prRi(2900,3500,100),PF:prPk([7100,7100,7500]),PR:11500,GV:18000};
+  const cnt=prPk([[4,4,2],[4,3,3],[3,4,3],[3,3,4],[2,4,4]]),cs=prShuf(PRLDC).slice(0,3),tw=prShuf(PRLDT);
+  P.C=cnt.map((n,i)=>[String.fromCharCode(65+i),`${tw[i]} ${cs[i][0].toLowerCase()}`,cs[i][1],prRi(500,1300,100),n,cs[i][2]]);
+  if(P.C.reduce((a,c)=>a+c[3]*c[4],0)+P.UF+P.UR>P.GV)continue;
+  Object.assign(PRLD,P);const perm=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];
+  const res=perm.map(o=>{const r=prLdRun(o,"rear");return {o,dep:r[0].ok,all:r.every(a=>a.ok)}});
+  const good=res.filter(x=>x.all),dim=res.filter(x=>x.dep&&!x.all);
+  if(good.length!==1||dim.length<1)continue;
+  const w=prRi(8,15)*100,L2=prPk([4.5,5.0,5.5]),r=prPk([0.5,1.0,1.5,2.0]);
+  return {P:JSON.parse(JSON.stringify(P)),best:good[0].o,dim:dim.length,mq:{w,L:L2,x:+(L2-r).toFixed(1),r,ans:Math.round(w*r/L2)}}}}
+P3G.load1=prLdGen;
 const prLdSlots=(o,gap)=>{const seq=[];o.slice().reverse().forEach(c=>{for(let i=0;i<PRLD.C[c][4];i++)seq.push(c)});const s=Array(12).fill(-1),st=gap==="front"?12-seq.length:0;seq.forEach((c,i)=>s[st+i]=c);return s};
 const prLdAx=(slots,rem)=>{const P=PRLD;let f=P.UF,r=P.UR;slots.forEach((c,j)=>{if(c>=0&&rem.includes(c)){const w=P.C[c][3],x=P.X[j>>1];f+=w*(P.L-x)/P.L;r+=w*x/P.L}});f=Math.round(f);r=Math.round(r);
  const g=f+r,bad=[];if(f>P.PF)bad.push(`front axle over its ${P.PF.toLocaleString()} kg plate`);if(r>P.PR)bad.push(`rear axle over its ${P.PR.toLocaleString()} kg plate`);if(g>P.GV)bad.push("over the gross weight");if(f<.25*g)bad.push("front axle under 25% of the weight: poor steering and braking");return {f,r,g,ok:!bad.length,bad}};
@@ -15944,11 +16054,12 @@ const PRLDQ={
  who:[["both","The driver and the operator can both be prosecuted",3,"Both are responsible for using an overloaded vehicle on the road."],["drv","Only the driver, because they're in charge of the lorry",0,""],["cust","Only the customer who loaded it, if they did the loading",0,"Whoever loaded it, the driver and operator are still responsible."]],
  gap:[["sec","Stop the rest of the load sliding back, with load bars or straps, before driving on",3,"The load must stay restrained to the rear (half its weight) as well as forwards."],["fine","Nothing: the load is still against the headboard, so it can't move forwards",0,"Forwards is fine, but nothing now holds it back under acceleration or on hills."],["spread","Spread the pallets out evenly to fill the space and balance the axles",0,"That moves the load off the headboard and changes the axle weights again."]]};
 function prLoad(){
- const S=p3S("load1"),el=$("#v-practise"),P=PRLD,re=prLoad;S.o=S.o||[];S.gap=S.gap||"rear";
+ const S=p3S("load1"),el=$("#v-practise"),re=prLoad;Object.assign(PRLD,S.sc.P);const P=PRLD,Q=S.sc.mq,f=v=>v.toLocaleString();
+ window.__pra.load1=()=>({o:S.sc.best,mom:Q.ans,one:Object.fromEntries(Object.entries(PRLDQ).map(([k,o])=>[k,o.find(x=>x[2]===3)[0]]))});S.o=S.o||[];S.gap=S.gap||"rear";
  const steps=["Plan the load","Questions","Results"];let body="";
  if(S.st===0){const full=S.o.length===3,slots=full?prLdSlots(S.o,S.gap):null,dep=full?prLdAx(slots,S.o):null;
   body=`<div class="card"><p class="small" style="font-size:15px;line-height:1.6">You're loading <b>YJ22 HBX</b>, an 18-tonne box lorry with a tail lift. It can only be unloaded <b>from the back</b>, so the last drop goes in first, against the headboard. Choose the order of the three drops: the customers don't mind which comes first today.</p>
-   <table class="prrec mt8"><tbody><tr><td>Plated weights</td><td>front axle 7,100 kg · rear axle 11,500 kg · gross 18,000 kg</td></tr><tr><td>Empty lorry</td><td>front 4,300 kg · rear 3,200 kg</td></tr><tr><td>Wheelbase</td><td>5.0 m</td></tr><tr><td>Maker's rule</td><td>front axle must carry at least 25% of the weight</td></tr></tbody></table></div>
+   <table class="prrec mt8"><tbody><tr><td>Plated weights</td><td>front axle ${f(P.PF)} kg · rear axle ${f(P.PR)} kg · gross ${f(P.GV)} kg</td></tr><tr><td>Empty lorry</td><td>front ${f(P.UF)} kg · rear ${f(P.UR)} kg</td></tr><tr><td>Wheelbase</td><td>${P.L.toFixed(1)} m</td></tr><tr><td>Maker's rule</td><td>front axle must carry at least 25% of the weight</td></tr></tbody></table></div>
   <div class="card"><h2 class="h3">The drops</h2><div class="fsl mt8">${P.C.map((c,i)=>{const at=S.o.indexOf(i);return `<button type="button" class="prc fsi ldc" data-ldc="${i}" aria-pressed="${at>=0}"><i style="background:${c[5]}"></i><span><b>${c[0]} · ${c[1]}</b><br><span class="small">${c[4]} pallets of ${c[2].toLowerCase()}, ${c[3].toLocaleString()} kg each</span></span><em>${at>=0?"Drop "+(at+1):"Tap to add"}</em></button>`}).join("")}</div>
    <div class="prch mt"><span class="small" style="align-self:center;font-weight:700">Spare space:</span>${[["rear","At the back (load against the headboard)"],["front","At the front"]].map(([v,t])=>`<button type="button" class="prc" data-ldg="${v}" aria-pressed="${S.gap===v}">${t}</button>`).join("")}</div>
    ${S.o.length?`<button class="btn ghost wide mt" type="button" id="ldclr">Clear the order</button>`:""}</div>
@@ -15957,85 +16068,91 @@ function prLoad(){
   ${S.res?`<div class="card" id="ldres"><h2 class="h3">${S.res.ok?"Legal all the way":"Stopped by DVSA"}</h2><div class="p3tw"><table class="p3t mt8"><thead><tr><th></th><th>Front</th><th>Rear</th><th>Gross</th></tr></thead><tbody>${S.res.rows.map((a,k)=>`<tr class="${a.ok?"":"bad"}"><td>${k?`After drop ${k} (${P.C[S.res.o[k-1]][0]})`:"Leaving the depot"}</td><td>${a.f.toLocaleString()}</td><td>${a.r.toLocaleString()}</td><td>${a.g.toLocaleString()}</td></tr>`).join("")}</tbody></table></div>
    ${S.res.ok?`<div class="prv ok">${ic("check")}<span><b>Every stage is legal${S.res.hb?"":", but the load isn't against the headboard"}.</b> ${S.res.hb?"Well planned.":"Load against the headboard wherever possible."}</span></div><button class="btn wide mt" type="button" data-p3st="1">Next: questions${ic("arrow")}</button>`:
    `<div class="prv no">${ic("x")}<span><b>${S.res.rows.map((a,k)=>a.ok?"":`${k?"After drop "+k:"At the depot"}: ${a.bad.join(", ")}.`).join(" ")}</b> ${S.res.rows[0].ok?"It passed the weighbridge at the depot, but the weights changed as the drops came off.":""}</span></div>${(()=>{const k=S.res.rows.findIndex(a=>!a.ok);return k>0?`<p class="small mt"><b>The lorry after drop ${k}</b></p><div class="mt8">${prLdSvg(prLdSlots(S.res.o,S.gap),S.res.o.slice(k))}</div>`:""})()}<p class="small mt8">Change the order or the spare space and run it again${S.tries>=3?", or move on to the questions":""}.</p>${S.tries>=3?`<button class="btn ghost wide mt" type="button" data-p3st="1">Move on to the questions</button>`:""}`}</div>`:""}`}
- else if(S.st===1)body=`${p3Q("Work it out",`<p class="small mt8">A 1,000 kg pallet sits 4.0 m behind the front axle on a lorry with a 5.0 m wheelbase. How much of its weight goes on the front axle?</p><div class="prf mt8">${p3In(S,"mom","Front axle share (kg)")}</div>`)}
-  ${p3Q("At the weighbridge the front axle reads 7,300 kg against a 7,100 kg plate. The gross is 15,900 kg. Can you go?",p3One(S,"wb",PRLDQ.wb))}
+ else if(S.st===1)body=`${p3Q("Work it out",`<p class="small mt8">A ${f(Q.w)} kg pallet sits ${Q.x.toFixed(1)} m behind the front axle on a lorry with a ${Q.L.toFixed(1)} m wheelbase. How much of its weight goes on the front axle?</p><div class="prf mt8">${p3In(S,"mom","Front axle share (kg)")}</div>`)}
+  ${p3Q("At the weighbridge the front axle reads ${f(P.PF+200)} kg against a ${f(P.PF)} kg plate. The gross is 15,900 kg. Can you go?",p3One(S,"wb",PRLDQ.wb))}
   ${p3Q("Why can the front axle get heavier after a drop at the back?",p3One(S,"dim",PRLDQ.dim))}
   ${p3Q("Who's liable for an overloaded axle?",p3One(S,"who",PRLDQ.who))}
   ${p3Q("After the first drop there's an empty space at the back. What now?",p3One(S,"gap",PRLDQ.gap))}
   <div class="card"><button class="btn wide" type="button" data-p3st="2">Mark it${ic("check")}</button></div>`;
- else{const ones=[["wb","The weighbridge reading"],["dim","The diminishing load effect"],["who","Who's liable"],["gap","The space after a drop"]].map(([id,q])=>p3MarkOne(S,id,q,PRLDQ[id]));const mom=p3Near(S.n.mom,200,1);
+ else{const ones=[["wb","The weighbridge reading"],["dim","The diminishing load effect"],["who","Who's liable"],["gap","The space after a drop"]].map(([id,q])=>p3MarkOne(S,id,q,PRLDQ[id]));const mom=p3Near(S.n.mom,Q.ans,2);
   const okRun=S.res&&S.res.ok&&S.res.hb,plan=okRun?Math.max(1,5-S.tries):0;
   const sc=p3Score("load1",[[plan,4],[mom?1:0,1],...ones.map(o=>[o[0]/o[1],1])]);
-  const best=[1,2,0],R=prLdRun(best,"rear");
+  const best=S.sc.best,R=prLdRun(best,"rear"),nmD=i=>`<b>${P.C[i][0]}</b> (${P.C[i][2].toLowerCase()})`;
   body=`<div class="card pilet"><p class="eyebrow">Load plan</p>${p3Big(sc,okRun?`Legal plan in ${S.tries} run${S.tries>1?"s":""}.`:"No legal plan found.")}</div>
-  <div class="card"><h2 class="h3">The plan that works</h2><p class="small mt8">Drop 1 <b>B</b> (tiles), drop 2 <b>C</b> (paving), drop 3 <b>A</b> (cement), spare space at the back. The heavy tiles sit near the rear axle, so they help the front at the start but don't lever much weight off it when they come off.</p><div class="mt8">${prLdSvg(prLdSlots(best,"rear"),best)}</div>
+  <div class="card"><h2 class="h3">The plan that works</h2><p class="small mt8">Drop 1 ${nmD(best[0])}, drop 2 ${nmD(best[1])}, drop 3 ${nmD(best[2])}, spare space at the back. Loaded in that order, the weight that comes off first doesn't lever weight off the front axle and leave it overloaded.</p><div class="mt8">${prLdSvg(prLdSlots(best,"rear"),best)}</div>
    <div class="p3tw"><table class="p3t mt8"><thead><tr><th></th><th>Front</th><th>Rear</th><th>Gross</th></tr></thead><tbody>${R.map((a,k)=>`<tr><td>${k?"After drop "+k:"Leaving"}</td><td>${a.f.toLocaleString()}</td><td>${a.r.toLocaleString()}</td><td>${a.g.toLocaleString()}</td></tr>`).join("")}</tbody></table></div>
-   <p class="small mt8">Two other orders pass the weighbridge at the depot but overload the front axle after the first drop. Plan the whole route, not just the departure.</p></div>
-  <div class="card"><h2 class="h3">Questions</h2><ul class="nbck mt8">${prRes(mom,"Front axle share: 200 kg","Weight × distance from the load to the rear axle ÷ wheelbase: 1,000 × (5.0 − 4.0) ÷ 5.0 = 200 kg. The rear axle takes the other 800 kg.")}${ones.map(o=>o[2]).join("")}</ul></div>
-  <div class="card"><p class="small"><a href="#learn/wts">Weights lesson</a></p><button class="btn ghost wide mt" type="button" data-p3re="load1">Start again</button></div>`}
+   <p class="small mt8">${S.sc.dim===1?"Another order passes":`${S.sc.dim} other orders pass`} the weighbridge at the depot but break a limit after a drop. Plan the whole route, not just the departure.</p></div>
+  <div class="card"><h2 class="h3">Questions</h2><ul class="nbck mt8">${prRes(mom,`Front axle share: ${f(Q.ans)} kg`,`Weight × distance from the load to the rear axle ÷ wheelbase: ${f(Q.w)} × (${Q.L.toFixed(1)} − ${Q.x.toFixed(1)}) ÷ ${Q.L.toFixed(1)} = ${f(Q.ans)} kg. The rear axle takes the other ${f(Q.w-Q.ans)} kg.`)}${ones.map(o=>o[2]).join("")}</ul></div>
+  <div class="card"><p class="small"><a href="#learn/wts">Weights lesson</a></p><button class="btn ghost wide mt" type="button" data-p3re="load1">${ic("arrow")}Try a new load</button></div>`}
  el.innerHTML=p3Top("Load plan","Practical · axle weights and the diminishing load effect",steps,S.st)+body+"</div>";p3Wire(el,S,re);
  el.querySelectorAll("[data-ldc]").forEach(b=>b.onclick=()=>{const i=+b.dataset.ldc,at=S.o.indexOf(i);if(at>=0)S.o.splice(at,1);else S.o.push(i);S.res=null;const y=scrollY;re();scrollTo(0,y)});
  el.querySelectorAll("[data-ldg]").forEach(b=>b.onclick=()=>{S.gap=b.dataset.ldg;S.res=null;const y=scrollY;re();scrollTo(0,y)});
  const c=$("#ldclr");if(c)c.onclick=()=>{S.o=[];S.res=null;const y=scrollY;re();scrollTo(0,y)};
  const r=$("#ldrun");if(r)r.onclick=()=>{S.tries++;const rows=prLdRun(S.o,S.gap);S.res={rows,o:S.o.slice(),ok:rows.every(a=>a.ok),hb:S.gap==="rear"};re();const x=$("#ldres");if(x)x.scrollIntoView({block:"start"})};
 }
-PRX.push({k:"load1",t:"Load plan",u:5,i:"truck",d:"Plan a three-drop load on an 18-tonner. It has to pass the weighbridge, and stay legal as each drop comes off.",run:prLoad});
+PRX.push({k:"load1",t:"Load plan",u:5,i:"truck",d:"Plan a three-drop load on an 18-tonner. It has to pass the weighbridge, and stay legal as each drop comes off. A new load every time.",run:prLoad});
 
-// ===================== D. Low bridges (Unit 5) =====================
-const PRBR={
- br:{b1:{x:188.4,y:125,ft:"14'0\"",m:"4.2 m",n:"Station Road railway bridge",fit:0,why:"14'0\" is 4.27 m. Your lorry is 4.65 m (15'3\"): it won't fit."},
-  b2:{x:180.9,y:35,ft:"15'6\"",m:"4.7 m",n:"Mill Lane railway bridge",fit:1,why:"15'6\" is 4.72 m, above your 15'3\" (4.65 m)."},
-  b3:{x:195.1,y:205,ft:"14'9\"",m:"4.5 m",n:"Canal Street railway bridge",fit:0,why:"14'9\" is 4.50 m: 15 cm too low for a 4.65 m lorry. Close ones catch people out."},
-  b4:{x:179,y:12,ft:"",m:"",n:"Ring road railway bridge",fit:1,why:"No height sign. Bridges with less than 16'3\" (4.95 m) headroom are signed, so an unsigned one is at least that."}},
- rt:[["r1","Route 1 · 18 km · through the town centre (the car sat-nav's route)","M22 128L90 128L150 122L188.4 125L240 130L300 128L338 128",["b1"],0,"Station Road bridge is 14'0\": far too low."],
-  ["r2","Route 2 · 22 km · via Mill Lane","M22 128L50 80L110 48L150 40L180.9 35L240 40L300 70L338 128",["b2"],0,"The bridge fits, but Mill Lane has a 7.5 t weight limit “except for loading”. Your delivery isn't in that zone, so you can't use it as a through route."],
-  ["r3","Route 3 · 27 km · via Canal Street","M22 128L60 180L120 205L195.1 205L260 205L310 175L338 128",["b3"],0,"Canal Street bridge is 14'9\" (4.50 m): too low."],
-  ["r4","Route 4 · 34 km · ring road and the A-road","M22 128L14 70L40 18L120 12L179 12L260 10L330 30L352 80L338 128",["b4"],1,"The longest, but no low bridges and no restrictions."]],
- note:[["n1","13'3\" (4.04 m): leave the notice for your usual trailer",0,"The notice must show the height as it is today, with this trailer."],["n2","4.65 m",0,"The notice must give the height in feet and inches (metres can be shown as well)."],["n3","15'3\" (4.65 m)",3,"Feet and inches, with metres too, and not less than the real height."],["n4","15'0\" (4.57 m)",0,"Lower than the real height: dangerous and an offence."]],
+// ===================== D. Low bridges (Unit 5, generated) =====================
+const PRBRQ={
  div:[["stop","Stop safely, check the heights, and ring the office for a clear route",3,"Diversions are often signed for cars. If in doubt, stop and check."],["slow","Follow the diversion signs slowly: the police put them up for all traffic",0,"By the time you can judge it, you may not be able to stop or turn."],["nav","Let the sat-nav find a way round the closure, then rejoin the planned route",0,"A car sat-nav doesn't know bridge heights; even a lorry one must be set to today's height."]],
  hit:[["plate","Phone the number on the bridge's identification plate",3,"It reaches the railway's control centre so trains can be stopped before crossing a damaged bridge. No plate or not a railway bridge: call 999."],["boss","Phone your transport office",0,"Tell them, but only after the railway knows."],["drive","Check the lorry still drives and carry on to the drop",0,"Never leave: the bridge could be unsafe for trains, and failing to report it is an offence."]],
  sat:[["chk","Yes, if it's set to today's height and checked against the planned route",3,""],["yes","Yes: a truck sat-nav knows every low bridge, so it's safer than a map",0,"Sat-navs can be out of date or set to the wrong height."],["no","No: sat-navs cause bridge strikes, so drivers must use a printed route",1,"A truck sat-nav set up properly is a useful aid. It just doesn't replace planning and signs."]]};
+const prFt=i=>`${Math.floor(i/12)}'${i%12}"`,prMt=i=>(i*.0254).toFixed(2),prSgM=i=>(Math.floor(i*.0254*10+1e-9)/10).toFixed(1);
+const PRBRG={pts:{b1:[188.4,125],b2:[180.9,35],b3:[195.1,205],b4:[179,12]},zone:{r1:[132,110],r2:[118,50],r3:[152,192],r4:[100,28]},
+ path:{r1:"M22 128L90 128L150 122L188.4 125L240 130L300 128L338 128",r2:"M22 128L50 80L110 48L150 40L180.9 35L240 40L300 70L338 128",r3:"M22 128L60 180L120 205L195.1 205L260 205L310 175L338 128",r4:"M22 128L14 70L40 18L120 12L179 12L260 10L330 30L352 80L338 128"},
+ nm:["Station Road","Mill Lane","Canal Street","Ring road","Victoria Road","Bank Street","Old Mill Way","Wharf Lane"],via:["through the town centre","via Mill Lane","via Canal Street","by the ring road and the A-road"]};
+function prBrGen(){const H=prPk([174,177,180,183,186,189]),old=H-prPk([18,21,24,30]),roles=prShuf(["low","wl","close","clear"]),nms=prShuf(PRBRG.nm),kms=prShuf([18,22,26,31,35]);
+ const br={},rt=[];["r1","r2","r3","r4"].forEach((r,i)=>{const b="b"+(i+1),role=roles[i],pt=PRBRG.pts[b];let bi=null;
+  if(role==="low")bi=H-prPk([9,12,15,18]);else if(role==="close")bi=H-prPk([3,6]);else if(role==="wl")bi=H+prPk([6,9,12]);
+  br[b]={x:pt[0],y:pt[1],hi:bi,ft:bi?prFt(bi):"",m:bi?prSgM(bi)+" m":"",n:`${nms[i]} railway bridge`,fit:role==="low"||role==="close"?0:1,
+   why:bi==null?"No height sign. Bridges with less than 16'3\" (4.95 m) headroom are signed, so an unsigned one is at least that.":bi>=H?`${prFt(bi)} is ${prMt(bi)} m, above your ${prFt(H)} (${prMt(H)} m).`:`${prFt(bi)} is ${prMt(bi)} m: ${Math.round((H-bi)*2.54)} cm too low for a ${prMt(H)} m lorry.${role==="close"?" Close ones catch people out.":""}`};
+  rt.push([r,`Route ${i+1} · ${kms[i]} km · ${i===0?"through the town centre (the car sat-nav's route)":PRBRG.via[i]}`,PRBRG.path[r],[b],role==="clear"||role==="wl"?(role==="clear"?1:0):0,
+   role==="clear"?"No low bridges and no restrictions.":role==="wl"?`The bridge fits, but this route has a 7.5 t weight limit “except for loading”. Your delivery isn't in that zone, so you can't use it as a through route.`:`${br[b].n.replace(" railway bridge","")} bridge is ${prFt(bi)} (${prSgM(bi)} m): too low.`,role]);});
+ const dv=H-prPk([3,6,9]),note=[["n1",`${prFt(old)} (${prMt(old)} m): leave the notice for your usual trailer`,0,"The notice must show the height as it is today, with this trailer."],["n2",`${prMt(H)} m`,0,"The notice must give the height in feet and inches (metres can be shown as well)."],["n3",`${prFt(H)} (${prMt(H)} m)`,3,"Feet and inches, with metres too, and not less than the real height."],["n4",`${prFt(H-3)} (${prMt(H-3)} m)`,0,"Lower than the real height: dangerous and an offence."]];
+ return {H,old,br,rt,note,dv,wl:rt.find(r=>r[6]==="wl")[0]}}
+P3G.brg1=prBrGen;
 const prBrSign=(b,big)=>b.ft?`<svg class="brsg${big?" big":""}" viewBox="0 0 60 64" aria-hidden="true"><path d="M30 3L57 49H3Z" fill="#fff" stroke="#dc2626" stroke-width="5" stroke-linejoin="round"/><text x="30" y="40" text-anchor="middle" font-size="12" font-weight="900" fill="#111">${b.ft.replace(/"/g,"&quot;")}</text><rect x="12" y="52" width="36" height="11" rx="1.5" fill="#fff" stroke="#111" stroke-width="1.2"/><text x="30" y="60.5" text-anchor="middle" font-size="8" font-weight="800" fill="#111">${b.m}</text></svg>`:`<svg class="brsg${big?" big":""}" viewBox="0 0 60 64" aria-hidden="true"><rect x="8" y="14" width="44" height="34" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3 2"/><text x="30" y="30" text-anchor="middle" font-size="8" font-weight="800" fill="#475569">NO</text><text x="30" y="40" text-anchor="middle" font-size="8" font-weight="800" fill="#475569">SIGN</text></svg>`;
-function prBrMap(S){const P=PRBR;let s=`<rect width="360" height="240" fill="#eef5ec"/>`;
+function prBrMap(S,P){let s=`<rect width="360" height="240" fill="#eef5ec"/>`;
  [[120,100,50,40],[150,140,30,30],[210,110,40,45],[250,140,30,22],[100,140,28,22]].forEach(([x,y,w,h])=>s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="#d7dde5"/>`);
  s+=`<text x="212" y="100" font-size="10" font-weight="800" fill="#64748b">TOWN CENTRE</text>`;
  P.rt.forEach(r=>{const on=S.a.rt===r[0];s+=`<path d="${r[2]}" fill="none" stroke="${on?"#0d1b38":"#fff"}" stroke-width="${on?7:6}" stroke-linejoin="round" stroke-linecap="round"/><path d="${r[2]}" fill="none" stroke="${on?"#ffcc00":"#94a3b8"}" stroke-width="${on?3.5:2.2}" stroke-linejoin="round" stroke-linecap="round" data-brr="${r[0]}" style="cursor:pointer"/>`});
  s+=`<path d="M178 0L198 240" stroke="#475569" stroke-width="4"/><path d="M178 0L198 240" stroke="#fff" stroke-width="1.6" stroke-dasharray="4 4"/><text x="203" y="232" font-size="10" font-weight="800" fill="#475569">RAILWAY</text>`;
- s+=`<g transform="translate(118 50)"><circle r="9" fill="#fff" stroke="#dc2626" stroke-width="2.4"/><text y="3" text-anchor="middle" font-size="6.5" font-weight="900" fill="#111">7.5T</text></g><text x="96" y="70" font-size="9" font-weight="800" fill="#64748b">except for loading</text>`;
+ const z=PRBRG.zone[P.wl];s+=`<g transform="translate(${z[0]} ${z[1]})"><circle r="9" fill="#fff" stroke="#dc2626" stroke-width="2.4"/><text y="3" text-anchor="middle" font-size="6.5" font-weight="900" fill="#111">7.5T</text><text y="19" text-anchor="middle" font-size="8.5" font-weight="800" fill="#64748b" paint-order="stroke" stroke="#eef5ec" stroke-width="3">except for loading</text></g>`;
  [["1",90,121],["2",80,58],["3",88,198],["4",52,16]].forEach(([n,x,y])=>s+=`<g transform="translate(${x} ${y})"><rect x="-7" y="-7" width="14" height="14" rx="4" fill="#0d1b38"/><text y="3.5" text-anchor="middle" font-size="9" font-weight="900" fill="#ffcc00">${n}</text></g>`);
  Object.entries(P.br).forEach(([k,b])=>s+=`<g data-brb="${k}" style="cursor:pointer"><circle cx="${b.x}" cy="${b.y}" r="9" fill="${S.a.sel===k?"#0d1b38":"#fff"}" stroke="#dc2626" stroke-width="2.4"/><text x="${b.x}" y="${b.y+3.2}" text-anchor="middle" font-size="8" font-weight="900" fill="${S.a.sel===k?"#ffcc00":"#dc2626"}">${k.slice(1)}</text></g>`);
  s+=`<rect x="6" y="118" width="20" height="20" rx="4" fill="#0d1b38"/><text x="16" y="131" text-anchor="middle" font-size="7" font-weight="900" fill="#ffcc00">YOU</text><rect x="330" y="118" width="24" height="20" rx="4" fill="#16a34a"/><text x="342" y="131" text-anchor="middle" font-size="7" font-weight="900" fill="#fff">DROP</text>`;
  return `<svg class="brmap" viewBox="0 0 360 240" role="img" aria-label="Route map with four routes and four railway bridges">${s}</svg>`}
 function prBr(){
- const S=p3S("brg1"),el=$("#v-practise"),P=PRBR,re=prBr;const steps=["Your lorry","Plan the route","On the road","Results"];let body="";
- if(S.st===0)body=`<div class="card"><p class="small" style="font-size:15px;line-height:1.6">Today your driver is on an artic with a <b>high-cube curtain trailer</b> instead of the usual one. You've measured it loaded: <b>4.65 m</b> from the road to the highest point. The notice in the cab still says <b>13'3" (4.04 m)</b> from the usual trailer.</p></div>
+ const S=p3S("brg1"),P=S.sc,Q=PRBRQ,el=$("#v-practise"),re=prBr,H=P.H,hs=`${prFt(H)} (${prMt(H)} m)`;const steps=["Your lorry","Plan the route","On the road","Results"];let body="";
+ window.__pra.brg1=()=>({note:"n3",fit:Object.fromEntries(Object.entries(P.br).map(([k,b])=>[k,String(b.fit)])),rt:P.rt.find(r=>r[4])[0],one:{div:"stop",sat:"chk",hit:"plate"}});
+ if(S.st===0)body=`<div class="card"><p class="small" style="font-size:15px;line-height:1.6">Today your driver is on an artic with a <b>high-cube curtain trailer</b> instead of the usual one. You've measured it loaded: <b>${hs}</b> from the road to the highest point. The notice in the cab still says <b>${prFt(P.old)} (${prMt(P.old)} m)</b> from the usual trailer.</p></div>
   ${p3Q("What should the height notice in the cab say today?",p3One(S,"note",P.note))}<div class="card"><button class="btn wide" type="button" data-p3st="1">Plan the route${ic("arrow")}</button></div>`;
  else if(S.st===1){const sel=S.a.sel&&P.br[S.a.sel];
-  body=`<div class="card"><h2 class="h3">Four ways to the drop</h2><p class="small mt8">Tap a bridge to see its sign. Judge every bridge, then choose the route.</p><div class="mt8">${prBrMap(S)}</div>
+  body=`<div class="card"><h2 class="h3">Four ways to the drop</h2><p class="small mt8">Tap a bridge to see its sign. Judge every bridge, then choose the route.</p><div class="mt8">${prBrMap(S,P)}</div>
    ${sel?`<div class="brsel mt8">${prBrSign(sel,1)}<div><b>${sel.n}</b><p class="small">${sel.ft?`Sign: ${esc(sel.ft)} · ${sel.m}`:"No height sign"}</p></div></div>`:""}</div>
-  <div class="card"><h2 class="h3">Will a 15'3" (4.65 m) lorry fit?</h2><div class="brl mt8">${Object.entries(P.br).map(([k,b])=>`<div class="brr"><button type="button" class="brn" data-brb="${k}">${prBrSign(b)}</button><div class="brt"><b>${k.slice(1)}. ${b.n}</b><div class="prch mt8">${[["1","Fits"],["0","Too low"]].map(([v,t])=>`<button type="button" class="prc" data-brf="${k}" data-v="${v}" aria-pressed="${S.a["f"+k]===v}">${t}</button>`).join("")}</div></div></div>`).join("")}</div></div>
+  <div class="card"><h2 class="h3">Will a ${esc(hs)} lorry fit?</h2><div class="brl mt8">${Object.entries(P.br).map(([k,b])=>`<div class="brr"><button type="button" class="brn" data-brb="${k}">${prBrSign(b)}</button><div class="brt"><b>${k.slice(1)}. ${b.n}</b><div class="prch mt8">${[["1","Fits"],["0","Too low"]].map(([v,t])=>`<button type="button" class="prc" data-brf="${k}" data-v="${v}" aria-pressed="${S.a["f"+k]===v}">${t}</button>`).join("")}</div></div></div>`).join("")}</div></div>
   <div class="card"><h2 class="h3">Which route?</h2><div class="fsl mt8">${P.rt.map(r=>`<button type="button" class="prc fsi" data-brr="${r[0]}" aria-pressed="${S.a.rt===r[0]}">${r[1]}</button>`).join("")}</div><button class="btn wide mt" type="button" data-p3st="2">Set off${ic("arrow")}</button></div>`}
- else if(S.st===2)body=`<div class="card p3ev"><p class="eyebrow">On the road · 10:40</p><p class="small mt8" style="font-size:15px;line-height:1.6">The police have closed the A-road after a crash. Yellow diversion signs point down a side road. A sign ahead says the bridge on the diversion is <b>15'0" (4.5 m)</b>.</p></div>
-  ${p3Q("What does your driver do?",p3One(S,"div",P.div))}${p3Q("Your driver asks if they can just follow the truck sat-nav from now on.",p3One(S,"sat",P.sat))}
-  ${p3Q("Another of your lorries hits a railway bridge. Nobody's hurt. What's the first call?",p3One(S,"hit",P.hit))}<div class="card"><button class="btn wide" type="button" data-p3st="3">Mark it${ic("check")}</button></div>`;
+ else if(S.st===2)body=`<div class="card p3ev"><p class="eyebrow">On the road · 10:40</p><p class="small mt8" style="font-size:15px;line-height:1.6">The police have closed the road ahead after a crash. Yellow diversion signs point down a side road. A sign ahead says the bridge on the diversion is <b>${prFt(P.dv)} (${prSgM(P.dv)} m)</b>.</p></div>
+  ${p3Q("What does your driver do?",p3One(S,"div",Q.div))}${p3Q("Your driver asks if they can just follow the truck sat-nav from now on.",p3One(S,"sat",Q.sat))}
+  ${p3Q("Another of your lorries hits a railway bridge. Nobody's hurt. What's the first call?",p3One(S,"hit",Q.hit))}<div class="card"><button class="btn wide" type="button" data-p3st="3">Mark it${ic("check")}</button></div>`;
  else{const parts=[],note=p3MarkOne(S,"note","The cab notice",P.note);parts.push([note[0]/3*2,2]);
   const bh=Object.entries(P.br).map(([k,b])=>{const r=S.a["f"+k]===String(b.fit);parts.push([r?1:0,1]);return prRes(r,`${k.slice(1)}. ${b.n}: ${b.fit?"fits":"too low"}`,b.why)}).join("");
   const rt=P.rt.find(r=>r[0]===S.a.rt),rok=!!(rt&&rt[4]);parts.push([rok?3:0,3]);
-  const qs=[["div","The diversion"],["sat","The sat-nav"],["hit","After a bridge strike"]].map(([id,q])=>p3MarkOne(S,id,q,P[id]));qs.forEach(o=>parts.push([o[0]/o[1],1]));
+  const qs=[["div","The diversion"],["sat","The sat-nav"],["hit","After a bridge strike"]].map(([id,q])=>p3MarkOne(S,id,q,Q[id]));qs.forEach(o=>parts.push([o[0]/o[1],1]));
   const sc=p3Score("brg1",parts);
   body=`<div class="card pilet"><p class="eyebrow">Route check</p>${p3Big(sc,rok?"Your lorry got there without touching a bridge.":"That route would have ended badly.")}</div>
   <div class="card"><h2 class="h3">Your lorry</h2><ul class="nbck mt8">${note[2]}</ul><p class="small mt8">The law: a vehicle over 3 m high must show its height in the cab, in feet and inches (metres optional), and not less than the real height.</p></div>
   <div class="card"><h2 class="h3">The bridges</h2><ul class="nbck mt8">${bh}</ul></div>
   <div class="card"><h2 class="h3">The routes</h2><ul class="nbck mt8">${P.rt.map(r=>prRes(!!r[4],r[1]+(S.a.rt===r[0]?" (your choice)":""),r[5])).join("")}</ul></div>
   <div class="card"><h2 class="h3">On the road</h2><ul class="nbck mt8">${qs.map(o=>o[2]).join("")}</ul></div>
-  <div class="card"><p class="small"><a href="#learn/bridge">Bridge strikes lesson</a></p><button class="btn ghost wide mt" type="button" data-p3re="brg1">Start again</button></div>`}
+  <div class="card"><p class="small"><a href="#learn/bridge">Bridge strikes lesson</a></p><button class="btn ghost wide mt" type="button" data-p3re="brg1">${ic("arrow")}Try a new route</button></div>`}
  el.innerHTML=p3Top("Low bridges","Practical · route planning",steps,S.st)+body+"</div>";p3Wire(el,S,re);
  const keep=f=>()=>{const y=scrollY;f();re();scrollTo(0,y)};
  el.querySelectorAll("[data-brb]").forEach(b=>b.onclick=keep(()=>{S.a.sel=b.dataset.brb}));
  el.querySelectorAll("[data-brr]").forEach(b=>b.onclick=keep(()=>{S.a.rt=b.dataset.brr}));
  el.querySelectorAll("[data-brf]").forEach(b=>b.onclick=keep(()=>{S.a["f"+b.dataset.brf]=b.dataset.v}));
 }
-PRX.push({k:"brg1",t:"Low bridges",u:5,i:"map",d:"A taller trailer than usual: set the cab height notice, read the bridge signs, pick a safe route and handle a diversion.",run:prBr});
+PRX.push({k:"brg1",t:"Low bridges",u:5,i:"map",d:"A taller trailer than usual: set the cab height notice, read the bridge signs, pick a safe route and handle a diversion. A new map every time.",run:prBr});
 
 // ===================== Practicals part 4 (Units 3, 6 and NEBOSH) =====================
 // Uses the helpers in prac3.js (p3S, p3One, p3Many, p3In, p3Wire, p3MarkOne, p3MarkMany, p3Score ...)
@@ -16064,17 +16181,40 @@ const PRCM={box:[
  del:[["21","21 days from the goods being put at the consignee's disposal",3,""],["7","7 days from delivery, not counting Sundays and public holidays",0,""],["none","There's no claim for delay: CMR only covers loss and damage",0,"There is, up to the carriage charges."]],
  lim:[["1y","1 year (3 years for wilful misconduct)",3,""],["6y","6 years, as for any contract claim in England",0,"CMR sets its own, much shorter limit."],["90","90 days from the date the goods were delivered",0,""]],
  sdr:1.05,kg:760,val:14200};
+// generated CMR: each run picks which boxes the clerk got wrong
+const PRCMB=[[1,"Sender",()=>"Kelby Cleaning Supplies Ltd, Unit 4 Tyburn Road, Birmingham B24 8HJ, United Kingdom",[["Kelby Cleaning Supplies Ltd","The sender's name and address are both required."]]],
+ [2,"Consignee",()=>"Dupont Hygiène SA, 12 rue de l'Industrie, 69007 Lyon, France",[["Dupont Hygiène SA","Name and address of the consignee are both required. Without an address there's no proof of who should receive it."]]],
+ [3,"Place of delivery",()=>"Dupont Hygiène SA, 12 rue de l'Industrie, 69007 Lyon, France",[["","The place designated for delivery must be stated."]]],
+ [4,"Place and date of taking over the goods",N=>`Birmingham, ${N.d}`,[["Birmingham","Both the place and the date are required: the date starts the clock on delivery times and claims."],[N=>N.d,"Both the place and the date are required."]]],
+ [6,"Marks and numbers",N=>`KLY 1–${N.p}`,[]],
+ [7,"Number of packages",N=>String(N.p),[["","The number of packages is required: it's what the driver counts and signs for."]]],
+ [8,"Method of packing",()=>"Pallets, shrink-wrapped",[]],
+ [9,"Nature of the goods",()=>"UN 1824 Sodium hydroxide solution, 8, II, (E)",[["Chemicals","For dangerous goods the CMR needs their generally recognised description: here UN 1824, sodium hydroxide solution, class 8, with the ADR details."],["Cleaning products","Too vague for dangerous goods: it needs the UN number and proper description, with the ADR details."]]],
+ [11,"Gross weight (kg)",N=>`${N.kg.toLocaleString()} kg`,[[N=>`${N.p} pallets`,"The gross weight in kg is required. It's also what the carrier's liability is worked out on."],["","The gross weight in kg is required. It's also what the carrier's liability is worked out on."]]],
+ [13,"Sender's instructions",()=>"Keep upright. Delivery 08:00 to 12:00 only.",[]],
+ [16,"Carrier",()=>"Northgate Haulage Ltd, Bolton BL3 2RT, United Kingdom",[["","The carrier's name and address are required."]]],
+ [18,"Carrier's reservations and observations",()=>"",[]],
+ [21,"Established in … on …",N=>`Birmingham, ${N.d0}`,[["","The place and date where the note is made out are required."]]],
+ [22,"Signature and stamp of the sender",()=>"P. Kelby, Kelby Cleaning Supplies",[["","The CMR is made out in three originals signed by the sender and the carrier."]]],
+ [23,"Signature and stamp of the carrier",()=>"J. Hartley, Northgate Haulage",[["","The carrier must sign too: three originals, signed by the sender and the carrier."]]]];
+function prCmGen(){const N={p:prRi(18,26),d:"15/12/2026",d0:"14/12/2026"},per=prRi(300,420,10);N.kg=N.p*per;
+ const can=PRCMB.filter(b=>b[3].length),bad=new Set(prShuf(can).slice(0,prRi(4,6)).map(b=>b[0]));
+ const box=PRCMB.map(b=>{const v=x=>typeof x==="function"?x(N):x;if(bad.has(b[0])){const e=prPk(b[3]);return [b[0],b[1],v(e[0]),1,e[1]]}return [b[0],b[1],v(b[2]),0,b[0]===18?"Blank is fine if there's nothing to note.":""]});
+ const dmg=prRi(2,4),kg=dmg*per,val=Math.round(prRi(30,240)*100*dmg/2/100)*100;
+ return {N,box,kg,val,sdr:prRi(100,110)/100,dmg}}
+P3G.cmr1=prCmGen;
 function prCmr(){
- const S=p3S("cmr1"),el=$("#v-practise"),P=PRCM,re=prCmr;S.m.box=S.m.box||{};const steps=["Check the note","Collection","Delivery","The claim","Results"];let body="";
+ const S=p3S("cmr1"),G=S.sc,P=Object.assign({},PRCM,{box:G.box,kg:G.kg,val:G.val,sdr:G.sdr}),el=$("#v-practise"),re=prCmr;S.m.box=S.m.box||{};const steps=["Check the note","Collection","Delivery","The claim","Results"];let body="";
  const lim=P.kg*8.33,limG=lim*P.sdr,pay=Math.min(limG,P.val);
- if(S.st===0)body=`<div class="card"><p class="small" style="font-size:15px;line-height:1.6">A new clerk has filled in the CMR for tomorrow's load to Lyon: 24 pallets of drain cleaner (sodium hydroxide solution, UN 1824, class 8). Tap every box that's wrong or missing something.</p></div>
+ window.__pra.cmr1=()=>({box:P.box.filter(b=>b[3]).map(b=>String(b[0])),one:Object.fromEntries(["cop","cnt","dmg","hid","del","lim"].map(k=>[k,PRCM[k].find(x=>x[2]===3)[0]])),n:{sdr:lim.toFixed(1),gbp:limG.toFixed(0),pay:pay.toFixed(0)}});
+ if(S.st===0)body=`<div class="card"><p class="small" style="font-size:15px;line-height:1.6">A new clerk has filled in the CMR for tomorrow's load to Lyon: ${G.N.p} pallets of drain cleaner (sodium hydroxide solution, UN 1824, class 8). Tap every box that's wrong or missing something.</p></div>
   <div class="card"><div class="cmrf">${P.box.map(b=>`<button type="button" class="cmrb${b[0]===2||b[0]===3||b[0]===4||b[0]===16?" w":""}" data-cmb="${b[0]}" aria-pressed="${!!S.m.box[b[0]]}"><span class="cmn">${b[0]}</span><span class="cmt">${b[1]}</span><span class="cmv">${b[2]?esc(b[2]):"<i>blank</i>"}</span></button>`).join("")}</div>
   <p class="small mt8">The note also carries the printed statement that the carriage is subject to the CMR Convention.</p></div>
   ${p3Q("How many originals of the CMR should be made out?",p3One(S,"cop",P.cop))}<div class="card"><button class="btn wide" type="button" data-p3st="1">Next: collection${ic("arrow")}</button></div>`;
- else if(S.st===1)body=`<div class="card p3ev"><p class="eyebrow">Birmingham · 07:10</p><p class="small mt8" style="font-size:15px;line-height:1.6">Your driver can count 24 pallets, but they're shrink-wrapped and he can't see or count the drums inside.</p></div>${p3Q("What should he do?",p3One(S,"cnt",P.cnt))}<div class="card"><button class="btn wide" type="button" data-p3st="2">Next: delivery${ic("arrow")}</button></div>`;
- else if(S.st===2)body=`<div class="card p3ev"><p class="eyebrow">Lyon · 09:30, two days later</p><p class="small mt8" style="font-size:15px;line-height:1.6">When the curtains open, two pallets are crushed and leaking. The consignee wants to accept the rest.</p></div>${p3Q("What happens?",p3One(S,"dmg",P.dmg))}
+ else if(S.st===1)body=`<div class="card p3ev"><p class="eyebrow">Birmingham · 07:10</p><p class="small mt8" style="font-size:15px;line-height:1.6">Your driver can count ${G.N.p} pallets, but they're shrink-wrapped and he can't see or count the drums inside.</p></div>${p3Q("What should he do?",p3One(S,"cnt",P.cnt))}<div class="card"><button class="btn wide" type="button" data-p3st="2">Next: delivery${ic("arrow")}</button></div>`;
+ else if(S.st===2)body=`<div class="card p3ev"><p class="eyebrow">Lyon · 09:30, two days later</p><p class="small mt8" style="font-size:15px;line-height:1.6">When the curtains open, ${G.dmg} pallets are crushed and leaking. The consignee wants to accept the rest.</p></div>${p3Q("What happens?",p3One(S,"dmg",P.dmg))}
   ${p3Q("If damage isn't visible at delivery, how long has the consignee got to tell the carrier in writing?",p3One(S,"hid",P.hid))}${p3Q("And for a claim for late delivery?",p3One(S,"del",P.del))}<div class="card"><button class="btn wide" type="button" data-p3st="3">Next: the claim${ic("arrow")}</button></div>`;
- else if(S.st===3)body=`<div class="card"><p class="small" style="font-size:15px;line-height:1.6">The consignee claims for the two crushed pallets: invoice value <b>£${P.val.toLocaleString()}</b>, gross weight <b>${P.kg} kg</b>. Under CMR the carrier's liability is limited to <b>8.33 SDR per kg</b> of gross weight lost or damaged. Take 1 SDR = £${P.sdr.toFixed(2)} (the rate changes daily).</p><div class="prf mt">${p3In(S,"sdr","Limit in SDR")}${p3In(S,"gbp","Limit in £")}${p3In(S,"pay","Carrier pays (£)")}</div></div>
+ else if(S.st===3)body=`<div class="card"><p class="small" style="font-size:15px;line-height:1.6">The consignee claims for the ${G.dmg} crushed pallets: invoice value <b>£${P.val.toLocaleString()}</b>, gross weight <b>${P.kg} kg</b>. Under CMR the carrier's liability is limited to <b>8.33 SDR per kg</b> of gross weight lost or damaged. Take 1 SDR = £${P.sdr.toFixed(2)} (the rate changes daily).</p><div class="prf mt">${p3In(S,"sdr","Limit in SDR")}${p3In(S,"gbp","Limit in £")}${p3In(S,"pay","Carrier pays (£)")}</div></div>
   ${p3Q("How long has the consignee got to take the carrier to court?",p3One(S,"lim",P.lim))}<div class="card"><button class="btn wide" type="button" data-p3st="4">Mark it${ic("check")}</button></div>`;
  else{const bx=P.box.map(b=>{const r=!!S.m.box[b[0]]===!!b[3];return [r,prRes(r,`Box ${b[0]} · ${b[1]}: ${b[3]?"wrong":"fine"}`,b[3]?b[4]:(S.m.box[b[0]]?"This one was fine.":""))]});
   const ones=[["cop","Three originals"],["cnt","Can't check the contents"],["dmg","Visible damage at delivery"],["hid","Damage you can't see"],["del","Delay claims"],["lim","Time limit for court action"]].map(([id,q])=>p3MarkOne(S,id,q,P[id]));
@@ -16082,13 +16222,13 @@ function prCmr(){
   const sc=p3Score("cmr1",[[bx.filter(x=>x[0]).length,bx.length],...ones.map(o=>[o[0]/o[1]*1.5,1.5]),[n1+n2+n3,3]]);
   body=`<div class="card pilet"><p class="eyebrow">CMR check</p>${p3Big(sc,sc>=85?"The paperwork would stand up to a claim.":"A few gaps: see below.")}</div>
   <div class="card"><h2 class="h3">The note</h2><ul class="nbck mt8">${bx.map(x=>x[1]).join("")}</ul></div>
-  <div class="card"><h2 class="h3">The claim</h2><ul class="nbck mt8">${prRes(n1,`Limit: ${lim.toLocaleString(undefined,{maximumFractionDigits:1})} SDR`,`${P.kg} kg × 8.33.`)}${prRes(n2,`In pounds: £${limG.toLocaleString(undefined,{maximumFractionDigits:0})}`,`${lim.toFixed(1)} × £${P.sdr.toFixed(2)}.`)}${prRes(n3,`Carrier pays £${Math.round(pay).toLocaleString()}`,`The lower of the value (£${P.val.toLocaleString()}) and the limit. The sender should insure the goods for their full value, or declare a higher value on the CMR for an extra charge.`)}</ul></div>
+  <div class="card"><h2 class="h3">The claim</h2><ul class="nbck mt8">${prRes(n1,`Limit: ${lim.toLocaleString(undefined,{maximumFractionDigits:1})} SDR`,`${P.kg} kg × 8.33.`)}${prRes(n2,`In pounds: £${limG.toLocaleString(undefined,{maximumFractionDigits:0})}`,`${lim.toFixed(1)} × £${P.sdr.toFixed(2)}.`)}${prRes(n3,`Carrier pays £${Math.round(pay).toLocaleString()}`,`The lower of the value (£${P.val.toLocaleString()}) and the limit${pay<limG?": here the value is lower, so it's paid in full":""}. The sender should insure the goods for their full value, or declare a higher value on the CMR for an extra charge.`)}</ul></div>
   <div class="card"><h2 class="h3">At collection and delivery</h2><ul class="nbck mt8">${ones.map(o=>o[2]).join("")}</ul></div>
-  <div class="card"><p class="small"><a href="#learn/carr">Carriage of goods lesson</a></p><button class="btn ghost wide mt" type="button" data-p3re="cmr1">Start again</button></div>`}
+  <div class="card"><p class="small"><a href="#learn/carr">Carriage of goods lesson</a></p><button class="btn ghost wide mt" type="button" data-p3re="cmr1">${ic("arrow")}Try a new note</button></div>`}
  el.innerHTML=p3Top("CMR note","Practical · international carriage",steps,S.st)+body+"</div>";p3Wire(el,S,re);
  el.querySelectorAll("[data-cmb]").forEach(b=>b.onclick=()=>{const k=b.dataset.cmb;S.m.box[k]=!S.m.box[k];b.setAttribute("aria-pressed",!!S.m.box[k])});
 }
-PRX.push({k:"cmr1",t:"CMR note",u:3,i:"doc",d:"Spot the mistakes on a CMR for dangerous goods to France, deal with damage at delivery and work out the carrier's liability.",run:prCmr});
+PRX.push({k:"cmr1",t:"CMR note",u:3,i:"doc",d:"Spot the mistakes on a CMR for dangerous goods to France, deal with damage at delivery and work out the carrier's liability. Different mistakes every time.",run:prCmr});
 
 // ===================== F. Cabotage run (Unit 3) =====================
 const PRCB={ct:{ly:["Lyon","FR",236,244,8,4],pa:["Paris","FR",140,186,-34,-6],li:["Lille","FR",150,122,-30,14],ca:["Calais","FR",112,96,-14,20],br:["Brussels","BE",214,112,8,12],an:["Antwerp","BE",204,70,8,-4],ro:["Rotterdam","NL",226,30,8,-4],co:["Cologne","DE",312,124,-14,16],UK:["UK","UK",70,70]},
@@ -16119,8 +16259,17 @@ function prCbMap(seq){const P=PRCB,C=P.ct;let s=`<rect width="360" height="270" 
   const a=pt(j[1]),b=pt(j[2]);s+=`<path d="M${a[0]} ${a[1]}L${b[0]} ${b[1]}" stroke="#0d1b38" stroke-width="3.4" marker-end="url(#cbar)"/>`;loc=j[2]==="UK"?"ca":j[2]});
  Object.entries(C).forEach(([k,c])=>{if(k==="UK")return;s+=`<circle cx="${c[2]}" cy="${c[3]}" r="5" fill="${k==="ly"?"#ffcc00":"#fff"}" stroke="#0d1b38" stroke-width="1.8"/><text x="${c[2]+c[4]}" y="${c[3]+c[5]}" font-size="11" font-weight="800" fill="#0d1b38" paint-order="stroke" stroke="#f1f5ea" stroke-width="3">${c[0]}</text>`});
  return `<svg class="cbmap" viewBox="0 0 360 270" role="img" aria-label="Map of the jobs"><defs><marker id="cbar" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#0d1b38"/></marker></defs>${s}</svg>`}
+const PRCBP=PRCB.j.map(j=>j[5]);// base pays
+const prCbAll=()=>{const ids=PRCB.j.map(j=>j[0]),out=[];(function rec(q){if(q.length){const E=prCbEval(q);if(E.bad.length)return;out.push([q.slice(),E])}if(q.length>=4)return;ids.forEach(id=>{if(!q.includes(id))rec([...q,id])})})([]);return out};
+const prCbTxt=q=>q.map(x=>x.toUpperCase()).join(" → ");
+function prCbGen(){for(let t=0;t<200;t++){PRCB.j.forEach((j,i)=>j[5]=Math.round(PRCBP[i]*prRi(85,115)/100/10)*10);
+ const all=prCbAll(),leg=all.filter(x=>!x[1].ill.length).sort((a,b)=>b[1].p-a[1].p),ill=all.filter(x=>x[1].ill.length).sort((a,b)=>b[1].p-a[1].p);
+ if(!leg.length||leg.length>1&&leg[0][1].p===leg[1][1].p)continue;if(!ill.length||ill[0][1].p<=leg[0][1].p)continue;
+ return {pay:PRCB.j.map(j=>j[5]),best:leg[0],second:leg[1],tempt:ill[0]}}}
+P3G.cab1=prCbGen;
 function prCab(){
- const S=p3S("cab1"),el=$("#v-practise"),P=PRCB,re=prCab;S.seq=S.seq||[];const steps=["Plan the week","Paperwork","Results"];let body="";
+ const S=p3S("cab1"),el=$("#v-practise"),P=PRCB,re=prCab;S.sc.pay.forEach((v,i)=>P.j[i][5]=v);const B=S.sc.best,B2=S.sc.second,TM=S.sc.tempt;
+ window.__pra.cab1=()=>({seq:B[0],many:{docs:P.docs.filter(d=>d[2]).map(d=>d[0])},one:{cab:"7",bel:"no"}});S.seq=S.seq||[];const steps=["Plan the week","Paperwork","Results"];let body="";
  const E=prCbEval(S.seq);
  if(S.st===0)body=`<div class="card"><p class="small" style="font-size:15px;line-height:1.6">Your driver Lee delivered a load from Birmingham to <b>Lyon</b> on <b>Monday morning</b>. He must be back in the UK by <b>Friday</b> for his weekend rest. Pick up to four jobs from the board, in order, to earn the most on the way home. Empty running costs £1.10 a km.</p></div>
   <div class="card"><div class="mt8">${prCbMap(S.seq)}</div></div>
@@ -16130,60 +16279,65 @@ function prCab(){
    <button class="btn ghost wide mt" type="button" id="cbclr">Clear</button>`:`<p class="small mt8">Tap jobs on the board to add them in order.</p>`}
    <button class="btn wide mt" type="button" data-p3st="1"${!S.seq.length||E.bad.length?" disabled":""}>Book these jobs${ic("arrow")}</button></div>`;
  else if(S.st===1)body=`${p3Q("What does Lee need for the EU jobs?",`<p class="small mt8">Pick everything he needs.</p>${p3Many(S,"docs",P.docs)}`)}${p3Q("By when must a cabotage job in France be finished?",p3One(S,"cab",P.cab))}${p3Q("Could Lee do a job inside Belgium instead of one inside France?",p3One(S,"bel",P.bel))}<div class="card"><button class="btn wide" type="button" data-p3st="2">Mark it${ic("check")}</button></div>`;
- else{const legal=!E.ill.length&&!E.bad.length,pp=legal?Math.max(0,Math.min(1,E.p/P.best)):0;
+ else{const legal=!E.ill.length&&!E.bad.length,pp=legal?Math.max(0,Math.min(1,E.p/B[1].p)):0;
   const docs=p3MarkMany(S,"docs",P.docs),ones=[["cab","The 7-day rule"],["bel","Cabotage in another country"]].map(([id,q])=>p3MarkOne(S,id,q,P[id]));
   const sc=p3Score("cab1",[[legal?4:0,4],[pp*3,3],[docs[0]/docs[1]*2,2],...ones.map(o=>[o[0]/o[1],1])]);
-  body=`<div class="card pilet"><p class="eyebrow">Lee's week</p>${p3Big(sc,legal?`Legal, earning £${E.p.toLocaleString()} (best possible £${P.best.toLocaleString()}).`:"This plan breaks the rules.")}</div>
+  body=`<div class="card pilet"><p class="eyebrow">Lee's week</p>${p3Big(sc,legal?`Legal, earning £${E.p.toLocaleString()} (best possible £${B[1].p.toLocaleString()}).`:"This plan breaks the rules.")}</div>
   <div class="card"><h2 class="h3">The rules after a UK drop</h2><ul class="nbck mt8">${prRes(E.eu<=2,`Jobs inside the EU: ${E.eu} of 2 allowed`,"Up to 2 jobs (cabotage or cross-trade) after dropping UK goods.")}${prRes(E.cab<=1&&!E.ill.some(x=>x[0]==="cabc"),`Cabotage jobs: ${E.cab}, max 1, and only in France`,"Only one can be cabotage, in the country of the UK drop, within 7 days.")}${prRes(!E.ill.some(x=>x[0]==="late"),"Home by Friday","")}</ul>${E.ill.length?`<div class="prv no">${ic("x")}<span>${E.ill.map(x=>x[1]).join(" ")}</span></div>`:""}</div>
-  <div class="card"><h2 class="h3">The best legal weeks</h2><p class="small mt8"><b>J10 → J11 → J7: £3,500.</b> Two cross-trades (France to Germany, Germany to Belgium) and the beer home. No cabotage needed.<br><b>J1 → J3 → J7: £3,430.</b> One cabotage in France, one cross-trade, then home.</p><p class="small mt8">The tempting ones: adding J5 or J6 makes three EU jobs, and J5 is cabotage in Belgium. J9 pays well but gets home on Saturday.</p></div>
+  <div class="card"><h2 class="h3">The best legal weeks</h2><p class="small mt8"><b>${prCbTxt(B[0])}: £${B[1].p.toLocaleString()}.</b> ${B[1].cab?"One cabotage job in France":"No cabotage"}${B[1].eu-B[1].cab?`, ${B[1].eu-B[1].cab} cross-trade${B[1].eu-B[1].cab>1?"s":""}`:""}, then home.${B2?`<br><b>${prCbTxt(B2[0])}: £${B2[1].p.toLocaleString()}.</b>`:""}</p><p class="small mt8">The tempting one: <b>${prCbTxt(TM[0])}</b> would earn £${TM[1].p.toLocaleString()}, but it breaks the rules. ${TM[1].ill.map(x=>x[1]).join(" ")}</p></div>
   <div class="card"><h2 class="h3">Paperwork</h2><ul class="nbck mt8">${docs[2]}${ones.map(o=>o[2]).join("")}</ul></div>
-  <div class="card"><p class="small">Breaking the rules can mean fines abroad, the lorry being held, and action against the licence at home. <a href="#learn/intl">International lesson</a></p><button class="btn ghost wide mt" type="button" data-p3re="cab1">Start again</button></div>`}
+  <div class="card"><p class="small">Breaking the rules can mean fines abroad, the lorry being held, and action against the licence at home. <a href="#learn/intl">International lesson</a></p><button class="btn ghost wide mt" type="button" data-p3re="cab1">${ic("arrow")}Try a new job board</button></div>`}
  el.innerHTML=p3Top("Cabotage run","Practical · international haulage",steps,S.st)+body+"</div>";p3Wire(el,S,re);
  el.querySelectorAll("[data-cbj]").forEach(b=>b.onclick=()=>{const k=b.dataset.cbj,at=S.seq.indexOf(k);if(at>=0)S.seq.splice(at,1);else if(S.seq.length<4)S.seq.push(k);const y=scrollY;re();scrollTo(0,y)});
  const c=$("#cbclr");if(c)c.onclick=()=>{S.seq=[];const y=scrollY;re();scrollTo(0,y)};
 }
-PRX.push({k:"cab1",t:"Cabotage run",u:3,i:"map",d:"Your driver has dropped in Lyon. Plan the most profitable legal week home: cabotage, cross-trade and the paperwork.",run:prCab});
+PRX.push({k:"cab1",t:"Cabotage run",u:3,i:"map",d:"Your driver has dropped in Lyon. Plan the most profitable legal week home: cabotage, cross-trade and the paperwork. New rates every time.",run:prCab});
 
 // ===================== G. Secure the load (Unit 6) =====================
 const PRST={stf:400,
  req:[["dvsa","All of its weight forwards, half sideways and half backwards",3,""],["eu","Half of its weight forwards, sideways and backwards alike",0,""],["fwd","Its whole weight forwards, and nothing in the other directions",0,"Loads also slide sideways on bends and backwards on hills."]],
  cur:[["no","No: standard curtains are weather protection, not a restraint",3,""],["yes","Yes: the curtains hold it in, as long as they're tensioned properly",0,"Only bodies built and marked to EN 12642 XL can count, and only within DVSA's conditions."],["part","Yes, as long as each pallet is shrink-wrapped and the rows are tight",0,"Wrapping holds the pallet together, not the pallet on the lorry."]],
  xl:[["yes","Yes, if it's a positive fit: XL curtains can then hold it sideways",3,""],["no","No: an XL body is stronger, but every load still needs straps over it",0,"DVSA accepts XL bodies in the right conditions."],["any","Yes: an XL body holds any load, however it's loaded, without straps",0,"Only with a positive fit and within the body's rating."]],
- mach:[["chain","Direct lashing: chains from its lifting eyes to the lashing points",3,"Chains pull straight against the load and are rated for it."],["top","Top-over straps, with anti-slip mats underneath to add friction",0,"The machine has no flat top, so straps can't hold tension. On paper it would need lots of them."],["none","Nothing extra: at 8 tonnes, its own weight will hold it in place",0,"Heavy loads move too: a sudden stop throws it forward with a force equal to its whole weight."]]};
-const prStCase1=(S)=>{const m=1200,mu=S.a.c1m==="y"?.6:.3,n=+(S.n.c1n||0),hb=S.a.c1p==="h",per=2*mu*PRST.stf,fr=mu*m,F=hb?Infinity:fr+n*per,Sd=fr+n*per;
- const need=(r)=>Math.max(0,Math.ceil((r-fr)/per-1e-9));const minN=Math.max(1,hb?need(m/2):need(m));return {mu,n,hb,per,fr,F,Sd,ok:F>=m&&Sd>=m/2&&n>=1,minN,m}};
-const prStRes=(c,lbl)=>`${prRes(c.ok,lbl,`Friction ${c.mu} × ${c.m.toLocaleString()} = ${Math.round(c.fr)} daN. Each strap adds 2 × ${c.mu} × ${PRST.stf} = ${Math.round(c.per)} daN. ${c.hb?"Against the headboard, so forwards is blocked.":`Forwards needs ${c.m.toLocaleString()} daN: ${Math.round(c.fr)} + ${c.n} × ${Math.round(c.per)} = ${Math.round(c.F)}.`} Sideways and backwards need ${c.m/2} daN: ${Math.round(c.Sd)}.${c.n<1?" At least one strap: friction alone isn't enough, because bumps lift the load and cut the friction.":""}`)}`;
+ mach:[["chain","Direct lashing: chains from its lifting eyes to the lashing points",3,"Chains pull straight against the load and are rated for it."],["top","Top-over straps, with anti-slip mats underneath to add friction",0,"The machine has no flat top, so straps can't hold tension. On paper it would need lots of them."],["none","Nothing extra: at that weight, its own mass will hold it in place",0,"Heavy loads move too: a sudden stop throws it forward with a force equal to its whole weight."]]};
+function prStGen(){const stf=prPk([300,400,500]),m=prRi(800,2000,100),mu=prPk([.2,.25,.3,.35]),mw=prRi(6000,12000,500),ms=.2,cap=Math.ceil(mw*(1-ms)/2/500)*500+prPk([0,500]),pw=prRi(400,700,50),rows=prRi(8,13),pmu=prPk([.25,.3,.35]);
+ const rowN=Math.max(1,Math.ceil((pw*2*.5-pmu*pw*2)/(2*pmu*stf)-1e-9));return {stf,m,mu,mm:.6,mw,ms,cap,pw,rows,pmu,rowN,tot:rowN*rows}}
+P3G.strap1=prStGen;
+const prStCase1=(S)=>{const G=S.sc,m=G.m,mu=S.a.c1m==="y"?G.mm:G.mu,n=+(S.n.c1n||0),hb=S.a.c1p==="h",per=2*mu*G.stf,fr=mu*m,F=hb?Infinity:fr+n*per,Sd=fr+n*per;
+ const need=(r)=>Math.max(0,Math.ceil((r-fr)/per-1e-9));const minN=Math.max(1,hb?need(m/2):need(m));return {mu,n,hb,per,fr,F,Sd,ok:F>=m&&Sd>=m/2&&n>=1,minN,m,stf:G.stf}};
+const prStMin=(G,hb,mats)=>{const mu=mats?G.mm:G.mu,per=2*mu*G.stf,fr=mu*G.m,need=r=>Math.max(0,Math.ceil((r-fr)/per-1e-9));return Math.max(1,hb?need(G.m/2):need(G.m))};
+const prStRes=(c,lbl)=>`${prRes(c.ok,lbl,`Friction ${c.mu} × ${c.m.toLocaleString()} = ${Math.round(c.fr)} daN. Each strap adds 2 × ${c.mu} × ${c.stf} = ${Math.round(c.per)} daN. ${c.hb?"Against the headboard, so forwards is blocked.":`Forwards needs ${c.m.toLocaleString()} daN: ${Math.round(c.fr)} + ${c.n} × ${Math.round(c.per)} = ${Math.round(c.F)}.`} Sideways and backwards need ${c.m/2} daN: ${Math.round(c.Sd)}.${c.n<1?" At least one strap: friction alone isn't enough, because bumps lift the load and cut the friction.":""}`)}`;
 function prStSv(S){const hb=S.a.c1p!=="m",mats=S.a.c1m==="y",n=+(S.n.c1n||0),x0=hb?60:150,w=90;let st="";for(let i=0;i<n;i++){const x=x0+8+i*(w-16)/Math.max(1,n-1)*(n>1?1:0)+(n===1?(w-16)/2:0);st+=`<path d="M${x} 112V58h0" stroke="#f59e0b" stroke-width="4"/><rect x="${x-4}" y="96" width="8" height="8" rx="1.5" fill="#475569"/>`}
- return `<svg class="stsv" viewBox="0 0 360 140" role="img" aria-label="Crate on a flatbed"><rect width="360" height="140" fill="#f1f5f9"/><rect x="8" y="40" width="44" height="72" rx="8" fill="#cbd5e1" stroke="#0d1b38" stroke-width="1.5"/><rect x="52" y="30" width="6" height="84" fill="#0d1b38"/><rect x="52" y="112" width="300" height="8" fill="#475569"/><circle cx="34" cy="126" r="11" fill="#1f2937"/><circle cx="270" cy="126" r="11" fill="#1f2937"/><circle cx="300" cy="126" r="11" fill="#1f2937"/>${mats?`<rect x="${x0}" y="108" width="${w}" height="4" fill="#111"/>`:""}<rect x="${x0}" y="58" width="${w}" height="${mats?50:54}" rx="2" fill="#d6b57a" stroke="#a47c48" stroke-width="1.5"/><path d="M${x0} 58l${w} ${mats?50:54}M${x0+w} 58l-${w} ${mats?50:54}" stroke="#a47c48" stroke-width="1"/><text x="${x0+w/2}" y="88" text-anchor="middle" font-size="12" font-weight="900" fill="#0d1b38">1,200 kg</text>${st}<text x="62" y="24" font-size="10" font-weight="700" fill="#475569">◀ headboard</text>${mats?`<text x="${x0+w+6}" y="110" font-size="10" font-weight="700" fill="#111">mats</text>`:""}</svg>`}
+ return `<svg class="stsv" viewBox="0 0 360 140" role="img" aria-label="Crate on a flatbed"><rect width="360" height="140" fill="#f1f5f9"/><rect x="8" y="40" width="44" height="72" rx="8" fill="#cbd5e1" stroke="#0d1b38" stroke-width="1.5"/><rect x="52" y="30" width="6" height="84" fill="#0d1b38"/><rect x="52" y="112" width="300" height="8" fill="#475569"/><circle cx="34" cy="126" r="11" fill="#1f2937"/><circle cx="270" cy="126" r="11" fill="#1f2937"/><circle cx="300" cy="126" r="11" fill="#1f2937"/>${mats?`<rect x="${x0}" y="108" width="${w}" height="4" fill="#111"/>`:""}<rect x="${x0}" y="58" width="${w}" height="${mats?50:54}" rx="2" fill="#d6b57a" stroke="#a47c48" stroke-width="1.5"/><path d="M${x0} 58l${w} ${mats?50:54}M${x0+w} 58l-${w} ${mats?50:54}" stroke="#a47c48" stroke-width="1"/><text x="${x0+w/2}" y="88" text-anchor="middle" font-size="12" font-weight="900" fill="#0d1b38">${S.sc.m.toLocaleString()} kg</text>${st}<text x="62" y="24" font-size="10" font-weight="700" fill="#475569">◀ headboard</text>${mats?`<text x="${x0+w+6}" y="110" font-size="10" font-weight="700" fill="#111">mats</text>`:""}</svg>`}
 function prStrap(){
- const S=p3S("strap1"),el=$("#v-practise"),P=PRST,re=prStrap;const steps=["The rule","A crate","A machine","A full load","Results"];let body="";
+ const S=p3S("strap1"),G=S.sc,el=$("#v-practise"),P=PRST,re=prStrap,f=v=>v.toLocaleString();
+ window.__pra.strap1=()=>({one:{req:"dvsa",mach:"chain",cur:"no",xl:"yes"},n:{rowN:G.rowN,totN:G.tot},c1:{p:"h",m:"n",n:prStMin(G,1,0)}});const steps=["The rule","A crate","A machine","A full load","Results"];let body="";
  const sl=(id,max)=>`<div class="stn"><button type="button" class="prc" data-stn="${id}" data-d="-1" aria-label="One fewer">−</button><b>${+(S.n[id]||0)}</b><button type="button" class="prc" data-stn="${id}" data-d="1" aria-label="One more">+</button><span class="small">straps</span></div>`;
  const tg=(id,o)=>`<div class="prch mt8">${o.map(([v,t])=>`<button type="button" class="prc" data-p3o="${id}" data-v="${v}" aria-pressed="${S.a[id]===v}">${t}</button>`).join("")}</div>`;
- const strapInfo=`<p class="small mt8">Each ratchet strap's label: <b>LC 2,000 daN · STF ${P.stf} daN</b>. Over the top of a load, one strap adds friction of about <b>2 × μ × STF</b>. Take 1 kg ≈ 1 daN.</p>`;
+ const strapInfo=`<p class="small mt8">Each ratchet strap's label: <b>LC 2,000 daN · STF ${G.stf} daN</b>. Over the top of a load, one strap adds friction of about <b>2 × μ × STF</b>. Take 1 kg ≈ 1 daN.</p>`;
  if(S.st===0)body=`${p3Q("How strong does a load-securing system need to be?",`<p class="small mt8">DVSA's guidance for UK roads: the load must be held against a force of…</p>${p3One(S,"req",P.req)}`)}<div class="card"><button class="btn wide" type="button" data-p3st="1">Next: a crate${ic("arrow")}</button></div>`;
- else if(S.st===1)body=`<div class="card"><p class="small" style="font-size:15px;line-height:1.6">A <b>1,200 kg</b> wooden crate goes on a flatbed with a strong headboard. On the bare deck the friction (μ) is <b>0.3</b>; with anti-slip mats under it, <b>0.6</b>. Set it up with as few straps as you safely can.</p>${strapInfo}</div>
+ else if(S.st===1)body=`<div class="card"><p class="small" style="font-size:15px;line-height:1.6">A <b>${f(G.m)} kg</b> wooden crate goes on a flatbed with a strong headboard. On the bare deck the friction (μ) is <b>${G.mu}</b>; with anti-slip mats under it, <b>${G.mm}</b>. Set it up with as few straps as you safely can.</p>${strapInfo}</div>
   <div class="card"><div class="stw">${prStSv(S)}</div><h2 class="h3 mt">Where does it go?</h2>${tg("c1p",[["h","Against the headboard"],["m","In the middle of the bed"]])}<h2 class="h3 mt">Anti-slip mats?</h2>${tg("c1m",[["y","Yes"],["n","No"]])}<h2 class="h3 mt">Top-over straps</h2>${sl("c1n")}</div>
   <div class="card"><button class="btn wide" type="button" data-p3st="2"${!S.a.c1p||!S.a.c1m?" disabled":""}>Load it${ic("arrow")}</button></div>`;
- else if(S.st===2)body=`<div class="card"><p class="small" style="font-size:15px;line-height:1.6">An <b>8,000 kg</b> machine on steel feet. It has to sit over the rear axle, so it can't go against the headboard. Steel on the bare deck: μ = <b>0.2</b>. It has four lifting eyes and no flat top.</p></div>${p3Q("How do you secure it?",p3One(S,"mach",P.mach))}
-  <div class="card"><p class="small">With four chains in a cross pattern, each holding 3,500 daN in the direction it pulls (two forwards, two back), the machine is held forwards with 7,000 daN plus 1,600 daN of friction: more than its 8,000 kg. Top-over straps would need ${Math.ceil((8000-.2*8000)/(2*.2*400))} of them on the bare deck.</p></div>
+ else if(S.st===2)body=`<div class="card"><p class="small" style="font-size:15px;line-height:1.6">An <b>${f(G.mw)} kg</b> machine on steel feet. It has to sit over the rear axle, so it can't go against the headboard. Steel on the bare deck: μ = <b>0.2</b>. It has four lifting eyes and no flat top.</p></div>${p3Q("How do you secure it?",p3One(S,"mach",P.mach))}
+  <div class="card"><p class="small">With four chains in a cross pattern, each holding ${f(G.cap)} daN in the direction it pulls (two forwards, two back), the machine is held forwards with ${f(2*G.cap)} daN plus ${f(G.ms*G.mw)} daN of friction: at least its ${f(G.mw)} kg. Top-over straps would need ${Math.ceil((G.mw-G.ms*G.mw)/(2*G.ms*G.stf))} of them on the bare deck.</p></div>
   <div class="card"><button class="btn wide" type="button" data-p3st="3">Next: a full load${ic("arrow")}</button></div>`;
- else if(S.st===3)body=`<div class="card"><p class="small" style="font-size:15px;line-height:1.6">A standard curtainsider is loaded with <b>22 pallets of bottled drinks</b>, 500 kg each, two side by side in <b>11 rows</b>, tight from the headboard. No mats: μ = 0.3.</p>${strapInfo}</div>
+ else if(S.st===3)body=`<div class="card"><p class="small" style="font-size:15px;line-height:1.6">A standard curtainsider is loaded with <b>${G.rows*2} pallets of bottled drinks</b>, ${f(G.pw)} kg each, two side by side in <b>${G.rows} rows</b>, tight from the headboard. No mats: μ = ${G.pmu}.</p>${strapInfo}</div>
   ${p3Q("Will the curtains hold the load sideways?",p3One(S,"cur",P.cur))}
-  ${p3Q("Straps over each row",`<p class="small mt8">Each row weighs 1,000 kg. How many straps does each row need to hold half its weight sideways, and how many for the whole load?</p><div class="prf mt8">${p3In(S,"rowN","Straps per row")}${p3In(S,"totN","Straps in total")}</div>`)}
+  ${p3Q("Straps over each row",`<p class="small mt8">Each row weighs ${f(G.pw*2)} kg. How many straps does each row need to hold half its weight sideways, and how many for the whole load?</p><div class="prf mt8">${p3In(S,"rowN","Straps per row")}${p3In(S,"totN","Straps in total")}</div>`)}
   ${p3Q("Would a body built and marked to EN 12642 XL change that?",p3One(S,"xl",P.xl))}<div class="card"><button class="btn wide" type="button" data-p3st="4">Mark it${ic("check")}</button></div>`;
  else{const c1=prStCase1(S),eff=c1.ok&&c1.n<=c1.minN+1&&c1.hb;const ones=[["req","The rule"],["mach","The machine"],["cur","Curtains"],["xl","XL bodies"]].map(([id,q])=>p3MarkOne(S,id,q,P[id]));
-  const rN=p3Near(S.n.rowN,1,0),tN=p3Near(S.n.totN,11,0);
+  const rN=p3Near(S.n.rowN,G.rowN,0),tN=p3Near(S.n.totN,G.tot,0),mH=prStMin(G,1,0),mHm=prStMin(G,1,1),mM=prStMin(G,0,0),mMm=prStMin(G,0,1);
   const sc=p3Score("strap1",[[c1.ok?2:0,2],[eff?1:0,1],...ones.map(o=>[o[0]/o[1],1]),[rN+tN,2]]);
   body=`<div class="card pilet"><p class="eyebrow">Load check</p>${p3Big(sc,sc>=85?"Every load would arrive where it started.":"Some of these loads would move.")}</div>
-  <div class="card"><h2 class="h3">The crate</h2><ul class="nbck mt8">${prStRes(c1,`Your set-up: ${c1.hb?"against the headboard":"in the middle"}, ${c1.mu===.6?"mats":"no mats"}, ${c1.n} strap${c1.n===1?"":"s"}: ${c1.ok?"secure":"not secure"}`)}${prRes(eff,"Best: against the headboard, with one strap (mats or not)","Blocking does the hard work. In the middle of the bed it needs 4 straps without mats, or 1 with them: mats make a big difference.")}</ul></div>
+  <div class="card"><h2 class="h3">The crate</h2><ul class="nbck mt8">${prStRes(c1,`Your set-up: ${c1.hb?"against the headboard":"in the middle"}, ${c1.mu===.6?"mats":"no mats"}, ${c1.n} strap${c1.n===1?"":"s"}: ${c1.ok?"secure":"not secure"}`)}${prRes(eff,`Best: against the headboard, with ${mH===mHm?`${mH} strap${mH>1?"s":""} (mats or not)`:`${mHm} strap${mHm>1?"s":""} with mats or ${mH} without`}`,`Blocking does the hard work. In the middle of the bed it needs ${mM} strap${mM>1?"s":""} without mats, or ${mMm} with them.`)}</ul></div>
   <div class="card"><h2 class="h3">The rule, the machine and the curtains</h2><ul class="nbck mt8">${ones.map(o=>o[2]).join("")}</ul></div>
-  <div class="card"><h2 class="h3">The full load</h2><ul class="nbck mt8">${prRes(rN,"1 strap per row",`Friction 0.3 × 1,000 = 300 daN. Sideways needs 500, so 200 more: one strap adds 2 × 0.3 × 400 = 240.`)}${prRes(tN,"11 straps in total","One for each row. Forwards, the rows are blocked by the headboard and each other.")}</ul></div>
-  <div class="card"><p class="small">These are simplified working figures. Real securing follows DVSA's guidance and the equipment's ratings. <a href="#learn/load">Load securing lesson</a></p><button class="btn ghost wide mt" type="button" data-p3re="strap1">Start again</button></div>`}
+  <div class="card"><h2 class="h3">The full load</h2><ul class="nbck mt8">${prRes(rN,`${G.rowN} strap${G.rowN>1?"s":""} per row`,`Friction ${G.pmu} × ${f(G.pw*2)} = ${f(Math.round(G.pmu*G.pw*2))} daN. Sideways needs ${f(G.pw)}${G.pmu*G.pw*2>=G.pw?", so friction covers it on paper, but at least one strap is still needed":`, so ${f(Math.round(G.pw-G.pmu*G.pw*2))} more: one strap adds 2 × ${G.pmu} × ${G.stf} = ${f(Math.round(2*G.pmu*G.stf))}`}.`)}${prRes(tN,`${G.tot} straps in total`,`${G.rowN} for each of the ${G.rows} rows. Forwards, the rows are blocked by the headboard and each other.`)}</ul></div>
+  <div class="card"><p class="small">These are simplified working figures. Real securing follows DVSA's guidance and the equipment's ratings. <a href="#learn/load">Load securing lesson</a></p><button class="btn ghost wide mt" type="button" data-p3re="strap1">${ic("arrow")}Try new loads</button></div>`}
  el.innerHTML=p3Top("Secure the load","Practical · load securing",steps,S.st)+body+"</div>";p3Wire(el,S,re);
  el.querySelectorAll("[data-stn]").forEach(b=>b.onclick=()=>{const k=b.dataset.stn;S.n[k]=Math.max(0,Math.min(12,+(S.n[k]||0)+(+b.dataset.d)));const y=scrollY;re();scrollTo(0,y)});
  el.querySelectorAll(".prch [data-p3o]").forEach(b=>{const o=b.onclick;b.onclick=()=>{o();const y=scrollY;re();scrollTo(0,y)}});
 }
-PRX.push({k:"strap1",t:"Secure the load",u:6,i:"truck",d:"Secure a crate, an 8-tonne machine and a full curtainsider: blocking, friction, straps and chains, worked out properly.",run:prStrap});
+PRX.push({k:"strap1",t:"Secure the load",u:6,i:"truck",d:"Secure a crate, a heavy machine and a full curtainsider: blocking, friction, straps and chains. New loads every time.",run:prStrap});
 
 // ===================== H. Accident investigation (NEBOSH unit 3) =====================
 const PRIV={
@@ -16247,29 +16401,174 @@ function prTlSv(){return `<svg class="tlsv" viewBox="0 0 360 170" role="img" ari
  <rect x="262" y="70" width="92" height="80" fill="#e5e7eb" stroke="#64748b" stroke-width="1.5"/><path d="M256 72L308 46L360 72" fill="#94a3b8"/>
  ${[0,1,2,3,4].map(r=>[0,1,2].map(c=>`<rect x="${300+c*16}" y="${136-r*11}" width="15" height="12" rx="4" fill="#d6b57a" stroke="#a47c48"/>`).join("")).join("")}
  ${HZP(286,150,{p:"reach",hair:"#1f2937"})}<text x="300" y="66" font-size="8.5" font-weight="800" fill="#0d1b38">STORE</text><text x="168" y="104" font-size="8.5" font-weight="800" fill="#64748b">30 m, gravel</text></svg>`}
+const PRTLZ=[["Above shoulder",10,5,7,3,"above shoulder height"],["Elbow to shoulder",20,10,13,7,"between elbow and shoulder height"],["Knuckle to elbow",25,15,16,10,"between knuckle and elbow height"],["Mid lower leg to knuckle",20,10,13,7,"between mid lower leg and knuckle height"],["Floor to mid lower leg",10,5,7,3,"near the floor, below mid lower leg"]];
+function prTlGen(){for(let t=0;t<100;t++){const z=prRi(0,4),man=Math.random()<.6,close=Math.random()<.6,tw=prPk([0,10,20]),w=prPk([20,25]),who=man?prPk(["Dave","Rob","Callum"]):prPk(["Sarah","Nina","Jo"]);
+ const fv=PRTLZ[z][man?(close?1:2):(close?3:4)],fa=+(fv*(1-tw/100)).toFixed(1),x=+(w/fa).toFixed(1);if(x<1.3)continue;
+ return {z,man,close,tw,w,who,fv,fa,x,deg:tw===0?"without twisting":tw===10?"twisting about 60°":"twisting right round, about 100°"}}}
+P3G.tile1=prTlGen;
 function prTile(){
- const S=p3S("tile1"),el=$("#v-practise"),P=PRTL,re=prTile;S.c=S.c||{};const steps=["Spot the risks","The filter","Reduce the risk","Results"];let body="";
+ const S=p3S("tile1"),G=S.sc,el=$("#v-practise"),P=PRTL,re=prTile;
+ window.__pra.tile1=()=>({c:Object.fromEntries(P.obs.map(o=>[o[0],o[2]])),n:{fv:G.fv,fa:G.fa,x:G.x},one:{det:"yes",law:"ord",gem:"ra"},many:{fix:P.fix.filter(f=>f[2]).map(f=>f[0])}});S.c=S.c||{};const steps=["Spot the risks","The filter","Reduce the risk","Results"];let body="";
  if(S.st===0)body=`<div class="card"><p class="small" style="font-size:15px;line-height:1.6">Your drivers deliver <b>25 kg sacks of animal feed</b> to farm stores from 7.5-tonne box vans with no tail lift. Each drop is about 40 sacks. You're doing the manual handling assessment, using <b>TILE</b>: Task, Individual, Load, Environment.</p><div class="mt8 tlsw"><div>${prTlSv()}</div></div><p class="small mt8 hzsw">Swipe sideways to see the whole scene.</p></div>
   <div class="card"><h2 class="h3">Sort what you see</h2><p class="small mt8">Put each observation under T, I, L or E, or mark it as not a risk.</p><div class="ivl mt8">${p3Ord(S,"obs",P.obs).map(o=>`<div class="ivc"><p><b>${o[1]}</b></p><div class="prch mt8">${Object.entries(P.cat).map(([v,t])=>`<button type="button" class="prc" data-tlc="${o[0]}" data-v="${v}" aria-pressed="${S.c[o[0]]===v}">${t}</button>`).join("")}</div></div>`).join("")}</div></div>
   <div class="card"><button class="btn wide" type="button" data-p3st="1">Next: the filter${ic("arrow")}</button></div>`;
  else if(S.st===1)body=`<div class="card"><h2 class="h3">HSE's lifting and lowering filter</h2><p class="small mt8">The filter gives a guideline weight for each zone the hands are in, for men and women. Inside the values, a task is likely to be low risk; outside, look harder.</p>
   <div class="p3tw mt8"><table class="p3t tlf"><thead><tr><th>Hands at</th><th>Men<br>close</th><th>Men<br>arms out</th><th>Women<br>close</th><th>Women<br>arms out</th></tr></thead><tbody>${[["Above shoulder",10,5,7,3],["Elbow to shoulder",20,10,13,7],["Knuckle to elbow",25,15,16,10],["Mid lower leg to knuckle",20,10,13,7],["Floor to mid lower leg",10,5,7,3]].map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(v=>`<td>${v}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
   <p class="small mt8">Figures in kg. Reduce by about 10% if the handler twists more than 45°, and 20% beyond 90°. The values are for lifts no more often than about once every two minutes.</p></div>
-  ${p3Q("Dave lifts a sack from the van floor, close to his body, twisting about 60°.",`<div class="prf mt8">${p3In(S,"fv","Filter value before twisting (kg)")}${p3In(S,"fa","After the twist (kg)")}${p3In(S,"x","How many times over is a 25 kg sack? (1 dp)")}</div>`)}
+  ${p3Q(`${G.who} lifts a ${G.w} kg sack with ${PRFEM.has(G.who)?"her":"his"} hands ${PRTLZ[G.z][5]}, ${G.close?"close to the body":"with arms out"}, ${G.deg}.`,`<div class="prf mt8">${p3In(S,"fv","Filter value before twisting (kg)")}${p3In(S,"fa","After the twist (kg)")}${p3In(S,"x",`How many times over is a ${G.w} kg sack? (1 dp)`)}</div>`)}
   ${p3Q("Is a more detailed assessment needed?",p3One(S,"det",P.det))}<div class="card"><button class="btn wide" type="button" data-p3st="2">Next: reduce the risk${ic("arrow")}</button></div>`;
  else if(S.st===2)body=`${p3Q("What does the law require, in order?",p3One(S,"law",P.law))}${p3Q("What will you put in place?",`<p class="small mt8">Pick every measure that genuinely reduces the risk.</p>${p3Many(S,"fix",P.fix)}`)}${p3Q("And for Gemma?",p3One(S,"gem",P.gem))}<div class="card"><button class="btn wide" type="button" data-p3st="3">Mark my assessment${ic("check")}</button></div>`;
  else{let tg=0;const th=P.obs.map(o=>{const r=S.c[o[0]]===o[2];if(r)tg++;return prRes(r,`${P.cat[o[2]]}: ${o[1]}`,!r&&S.c[o[0]]?`You said ${P.cat[S.c[o[0]]].toLowerCase()}.`:"")}).join("");
-  const f1=p3Near(S.n.fv,10,0),f2=p3Near(S.n.fa,9,.05),f3=p3Near(S.n.x,25/9,.06),det=p3MarkOne(S,"det","Detailed assessment",P.det),law=p3MarkOne(S,"law","The law",P.law),fx=p3MarkMany(S,"fix",P.fix),gem=p3MarkOne(S,"gem","Gemma",P.gem);
+  const f1=p3Near(S.n.fv,G.fv,0),f2=p3Near(S.n.fa,G.fa,.05),f3=p3Near(S.n.x,G.w/G.fa,.06),det=p3MarkOne(S,"det","Detailed assessment",P.det),law=p3MarkOne(S,"law","The law",P.law),fx=p3MarkMany(S,"fix",P.fix),gem=p3MarkOne(S,"gem","Gemma",P.gem);
   const sc=p3Score("tile1",[[tg/P.obs.length*3,3],[f1+f2+f3,3],[det[0]/3,1],[law[0]/3,1],[fx[0]/fx[1]*3,3],[gem[0]/3,1]]);
   body=`<div class="card pilet"><p class="eyebrow">Manual handling assessment</p>${p3Big(sc,sc>=85?"A thorough assessment with real fixes.":"See the notes below.")}</div>
   <div class="card"><h2 class="h3">TILE</h2><ul class="nbck mt8">${th}</ul></div>
-  <div class="card"><h2 class="h3">The filter</h2><ul class="nbck mt8">${prRes(f1,"10 kg","Men, hands between the floor and mid lower leg, close to the body.")}${prRes(f2,"9 kg","10 kg less about 10% for a twist beyond 45°.")}${prRes(f3,"About 2.8 times over","25 ÷ 9 = 2.8. Far outside the filter.")}${det[2]}</ul></div>
+  <div class="card"><h2 class="h3">The filter</h2><ul class="nbck mt8">${prRes(f1,`${G.fv} kg`,`${G.man?"Men":"Women"}, hands ${PRTLZ[G.z][5]}, ${G.close?"close to the body":"arms out"}.`)}${prRes(f2,`${G.fa} kg`,G.tw?`${G.fv} kg less about ${G.tw}% for a twist beyond ${G.tw===10?45:90}°.`:"No twisting, so no reduction.")}${prRes(f3,`About ${G.x} times over`,`${G.w} ÷ ${G.fa} = ${(G.w/G.fa).toFixed(2)}. Outside the filter.`)}${det[2]}</ul></div>
   <div class="card"><h2 class="h3">Reducing the risk</h2><ul class="nbck mt8">${law[2]}${fx[2]}${gem[2]}</ul></div>
-  <div class="card"><p class="small">The law is the Manual Handling Operations Regulations 1992. HSE's MAC tool helps with the detailed assessment. <a href="#learn/nblift">Manual handling lesson</a></p><button class="btn ghost wide mt" type="button" data-p3re="tile1">Start again</button></div>`}
+  <div class="card"><p class="small">The law is the Manual Handling Operations Regulations 1992. HSE's MAC tool helps with the detailed assessment. <a href="#learn/nblift">Manual handling lesson</a></p><button class="btn ghost wide mt" type="button" data-p3re="tile1">${ic("arrow")}Try again with new figures</button></div>`}
  el.innerHTML=p3Top("Manual handling","Practical · NEBOSH manual handling assessment",steps,S.st)+body+"</div>";p3Wire(el,S,re);
  el.querySelectorAll("[data-tlc]").forEach(b=>b.onclick=()=>{S.c[b.dataset.tlc]=b.dataset.v;b.parentNode.querySelectorAll(".prc").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===b.dataset.v))});
 }
 PRX.push({k:"tile1",t:"Manual handling",u:10,i:"wrench",d:"Assess a driver's feed-sack deliveries with TILE and HSE's lifting filter, then choose controls that really reduce the risk.",run:prTile});
+
+// ===================== Practicals part 5 (Unit 6 + NEBOSH units 1 and 2) =====================
+// Generated each attempt (P3G). Uses helpers from prac.js (prRi, prPk, prShuf) and prac3.js (p3*).
+
+// ===================== J. VAT and payroll (Unit 6) =====================
+// Facts (GOV.UK, Dec 2026): VAT 20%; input tax blocked on business entertainment and on cars available for private use;
+// staff entertainment can be reclaimed; insurance is exempt (no VAT, IPT instead); VED and wages are outside the scope of VAT;
+// freight transport to or from a place outside the UK is zero-rated. Return and payment due 1 month + 7 days after the period.
+// Employer NI 2026/27: 15% above £96 a week. Auto-enrolment: employer at least 3% of qualifying earnings, £120 to £967 a week.
+const PRVTI=[["dsl","Diesel from the fuel card supplier",()=>prRi(28,55)*1000,1,"Fuel used for the business: VAT can be reclaimed."],
+ ["tyr","Tyres and fitting",()=>prRi(3,9)*1000,1,"A normal business cost with VAT."],
+ ["trk","New tractor unit",()=>prRi(85,110)*1000,1,"A lorry is a commercial vehicle, so the VAT can be reclaimed. The block only applies to cars."],
+ ["prt","Workshop parts",()=>prRi(2,6)*1000,1,"A normal business cost with VAT."],
+ ["xms","Staff Christmas party for all the drivers and office",()=>prRi(15,30)*100,1,"Entertaining your own staff isn't business entertainment, so the VAT can be reclaimed."],
+ ["car","Car for the managing director, available for private use",()=>prRi(28,40)*1000,0,"VAT on a car available for private use is blocked: it can't be reclaimed."],
+ ["ent","Hospitality box at the football for two big UK customers",()=>prRi(15,35)*100,0,"Business entertainment of UK customers: the VAT is blocked."],
+ ["ins","Fleet insurance renewal",()=>prRi(9,16)*1000,0,"Insurance is exempt from VAT (it carries Insurance Premium Tax instead), so there's no VAT to reclaim."],
+ ["ved","Vehicle tax (VED) and HGV levy",()=>prRi(4,9)*1000,0,"VED is outside the scope of VAT: no VAT is charged."],
+ ["wag","Drivers' wages",()=>prRi(60,95)*1000,0,"Wages are outside the scope of VAT."]];
+function prVtGen(){const q=prPk([["1 October to 31 December","7 February"],["1 January to 31 March","7 May"],["1 April to 30 June","7 August"],["1 July to 30 September","7 November"]]);
+ const items=prShuf(PRVTI).slice(0,8).map(x=>{const net=x[2]();return {k:x[0],t:x[1],net,vat:x[3]?Math.round(net*.2):0,rec:x[3],why:x[4],noVat:["ins","ved","wag"].includes(x[0])}});
+ const uk=prRi(150,260)*1000,intl=prRi(20,60)*1000,out=Math.round(uk*.2),inp=items.filter(i=>i.rec).reduce((a,i)=>a+i.vat,0);
+ const rate=prPk([16.5,17,17.25,17.75,18]),hrs=prPk([45,48,50,52]),ot=prPk([1,1.25,1.5]),base=Math.min(hrs,45),g=+(base*rate+Math.max(0,hrs-45)*rate*ot).toFixed(2);
+ const ni=+(Math.max(0,g-96)*.15).toFixed(2),pen=+(Math.max(0,Math.min(g,967)-120)*.03).toFixed(2);
+ return {q,items,uk,intl,out,inp,net:out-inp,rate,hrs,ot,g,ni,pen,cost:+(g+ni+pen).toFixed(2),nm:prPk(PRNM)}}
+P3G.vat1=prVtGen;
+const PRVTQ={due:null,
+ reg:[["90","When taxable turnover over the last 12 months goes over £90,000",3,"Or if you expect to go over it in the next 30 days alone."],["85","When turnover in a single tax year reaches £85,000",0,"The threshold is £90,000, measured over any rolling 12 months."],["any","As soon as the firm employs its first driver",0,"Employing people has nothing to do with VAT registration."]],
+ ea:[["ea","It can cut the year's employer NI bill by up to £10,500, if the firm is eligible",3,""],["pay","It pays the drivers' pension contributions for the first year",0,""],["vat","It reduces the VAT the firm owes each quarter",0,""]]};
+function prVat(){
+ const S=p3S("vat1"),G=S.sc,el=$("#v-practise"),re=prVat,f=v=>"£"+v.toLocaleString(undefined,{minimumFractionDigits:0,maximumFractionDigits:2}),f2=v=>"£"+v.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+ const dueO=[["ok",`${G.q[1]}: one month and seven days after the quarter ends`,3,"That's the deadline for both the return (through Making Tax Digital software) and the payment."],["end",`The day the quarter ends`,0,""],["3m","Three months after the quarter ends",0,""]];
+ window.__pra.vat1=()=>({many:{rec:G.items.filter(i=>i.rec).map(i=>i.k)},n:{out:G.out,inp:G.inp,net:G.net,g:G.g,ni:G.ni,pen:G.pen,cost:G.cost},one:{due:"ok",reg:"90",ea:"ea"}});
+ const steps=["VAT return","Payroll","Results"];let body="";
+ if(S.st===0)body=`<div class="card"><p class="small" style="font-size:15px;line-height:1.6">You're preparing the VAT return for the quarter <b>${G.q[0]}</b>. Standard rate is 20%.</p>
+  <table class="prrec mt8"><tbody><tr><td>UK haulage invoiced (net)</td><td style="text-align:right">${f(G.uk)}</td></tr><tr><td>International haulage, UK to France and back (net)</td><td style="text-align:right">${f(G.intl)}</td></tr></tbody></table><p class="small mt8">Carriage of goods to or from a place outside the UK is zero-rated: VAT at 0%.</p></div>
+  ${p3Q("Which purchases can you reclaim VAT on?",`<p class="small mt8">Net amounts this quarter. Pick every one with VAT you can reclaim as input tax.</p>${p3Many(S,"rec",G.items.map(i=>[i.k,`${i.t} · ${f(i.net)}${i.noVat?"":` + VAT ${f(Math.round(i.net*.2))}`}`,i.rec,i.why]))}`)}
+  ${p3Q("The return",`<div class="prf mt8">${p3In(S,"out","Output VAT on sales (£)")}${p3In(S,"inp","Input VAT you can reclaim (£)")}${p3In(S,"net","VAT to pay HMRC (£)")}</div>`)}
+  ${p3Q("When are the return and payment due?",p3One(S,"due",dueO))}<div class="card"><button class="btn wide" type="button" data-p3st="1">Next: payroll${ic("arrow")}</button></div>`;
+ else if(S.st===1)body=`<div class="card"><p class="small" style="font-size:15px;line-height:1.6">${esc(G.nm)} worked <b>${G.hrs} hours</b> last week at <b>${f2(G.rate)} an hour</b>. The first 45 hours are paid at the basic rate; any more are overtime at ${G.ot===1?"the basic rate":G.ot===1.25?"time and a quarter":"time and a half"}.</p>
+  <table class="prrec mt8"><tbody><tr><td>Employer NI</td><td>15% of weekly pay above £96</td></tr><tr><td>Workplace pension (employer)</td><td>3% of qualifying earnings: weekly pay between £120 and £967</td></tr></tbody></table></div>
+  ${p3Q("What does this week cost the firm?",`<div class="prf mt8">${p3In(S,"g","Gross pay (£)")}${p3In(S,"ni","Employer NI (£)")}${p3In(S,"pen","Employer pension (£)")}${p3In(S,"cost","Total cost to the firm (£)")}</div>`)}
+  ${p3Q("What does the Employment Allowance do?",p3One(S,"ea",PRVTQ.ea))}${p3Q("When must a firm register for VAT?",p3One(S,"reg",PRVTQ.reg))}<div class="card"><button class="btn wide" type="button" data-p3st="2">Mark it${ic("check")}</button></div>`;
+ else{const rec=p3MarkMany(S,"rec",G.items.map(i=>[i.k,`${i.t}`,i.rec,i.why])),N=k=>S.n[k],o1=p3Near(N("out"),G.out,1),o2=p3Near(N("inp"),G.inp,1),o3=p3Near(N("net"),G.net,1),
+  p1=p3Near(N("g"),G.g,.02),p2=p3Near(N("ni"),G.ni,.02),p3=p3Near(N("pen"),G.pen,.02),p4=p3Near(N("cost"),G.cost,.05),due=p3MarkOne(S,"due","The deadline",dueO),ea=p3MarkOne(S,"ea","Employment Allowance",PRVTQ.ea),rg=p3MarkOne(S,"reg","VAT registration",PRVTQ.reg);
+  const sc=p3Score("vat1",[[rec[0]/rec[1]*3,3],[o1+o2+o3,3],[due[0]/3,1],[p1+p2+p3+p4,4],[ea[0]/3,1],[rg[0]/3,1]]);
+  const reclaim=G.items.filter(i=>i.rec);
+  body=`<div class="card pilet"><p class="eyebrow">VAT and payroll</p>${p3Big(sc,sc>=85?"Your return and payroll would both be right first time.":"See the working below.")}</div>
+  <div class="card"><h2 class="h3">Input tax</h2><ul class="nbck mt8">${rec[2]}</ul></div>
+  <div class="card"><h2 class="h3">The return</h2><ul class="nbck mt8">${prRes(o1,`Output VAT ${f(G.out)}`,`20% of UK haulage ${f(G.uk)}. The international work is zero-rated: it goes on the return, but with no VAT.`)}${prRes(o2,`Input VAT ${f(G.inp)}`,reclaim.map(i=>f(i.vat)).join(" + "))}${prRes(o3,`To pay HMRC ${f(G.net)}`,`${f(G.out)} − ${f(G.inp)}.${G.net<0?" A negative figure means HMRC repays you.":""}`)}${due[2]}</ul></div>
+  <div class="card"><h2 class="h3">Payroll</h2><ul class="nbck mt8">${prRes(p1,`Gross pay ${f2(G.g)}`,G.hrs>45?`45 × ${f2(G.rate)} + ${G.hrs-45} × ${f2(G.rate)} × ${G.ot}`:`${G.hrs} × ${f2(G.rate)}`)}${prRes(p2,`Employer NI ${f2(G.ni)}`,`(${f2(G.g)} − £96) × 15%`)}${prRes(p3,`Employer pension ${f2(G.pen)}`,`(${f2(Math.min(G.g,967))} − £120) × 3%`)}${prRes(p4,`Total cost ${f2(G.cost)}`,`About ${Math.round((G.cost/G.g-1)*100)}% on top of gross pay, before holiday pay. That's why the cost of a driver is more than the hourly rate.`)}${ea[2]}${rg[2]}</ul></div>
+  <div class="card"><p class="small">Figures are for 2026/27. <a href="#learn/tax">Tax lesson</a> · <a href="#learn/pay">Payroll lesson</a></p><button class="btn ghost wide mt" type="button" data-p3re="vat1">${ic("arrow")}Try a new quarter</button></div>`}
+ el.innerHTML=p3Top("VAT and payroll","Practical · tax and the cost of employing drivers",steps,S.st)+body+"</div>";p3Wire(el,S,re);
+}
+PRX.push({k:"vat1",t:"VAT and payroll",u:6,i:"chart",d:"Do a quarter's VAT return (what you can reclaim and what you can't) and work out what a driver's week really costs. New figures every time.",run:prVat});
+
+// ===================== K. The inspector calls (NEBOSH unit 1) =====================
+// Facts (HSE, legislation.gov.uk, Dec 2026): improvement notice gives at least 21 days and an appeal suspends it; a prohibition notice
+// can take effect at once and an appeal doesn't suspend it; appeals go to an employment tribunal within 21 days; fee for intervention
+// £188 an hour when there's a material breach. Fines can't be insured against.
+const PRINC=[["emp","Compensation to the injured driver, paid by the employer's liability insurer",1],["veh","Repairs to the damaged lorry, under the motor policy",1],["exc","Insurance excess on the motor claim",0],["sick","Sick pay while the driver was off",0],["ot","Overtime to cover the work",0],["inv","Managers' time on the investigation",0],["ffi","HSE's fee for intervention",0],["fine","Court fine after the prosecution",0],["prem","Higher insurance premium at renewal",0],["lost","A contract lost because deliveries were missed",0]];
+function prInsGen(){const costs=PRINC.map(c=>[c[0],c[1],c[2],c[0]==="emp"?prRi(18,45)*1000:c[0]==="veh"?prRi(6,14)*1000:c[0]==="ffi"?188*prRi(8,20):c[0]==="fine"?prRi(8,40)*1000:prRi(5,60)*100]);
+ const sh=prShuf(costs).slice(0,8);if(!sh.some(c=>c[2]))sh[0]=costs[0];const un=sh.filter(c=>!c[2]).reduce((a,c)=>a+c[3],0),ins=sh.filter(c=>c[2]).reduce((a,c)=>a+c[3],0);
+ return {costs:sh,un,ins,ffiH:(sh.find(c=>c[0]==="ffi")||[0,0,0,0])[3]/188}}
+P3G.ins1=prInsGen;
+const PRINQ={
+ guard:[["pro","A prohibition notice: stop using it until it's made safe",3,"There's a risk of serious personal injury, so the inspector can stop the activity straight away."],["imp","An improvement notice with 21 days to fit a guard",0,"Too slow for a risk of serious injury: the machine would stay in use meanwhile."],["adv","Verbal advice: it's only one machine",0,""]],
+ ra:[["imp","An improvement notice, giving at least 21 days to do it",3,"A breach that needs putting right, without an immediate risk of serious injury."],["pro","A prohibition notice stopping all loading",0,""],["pros","Straight to prosecution",0,"Possible for serious breaches, but a notice is the usual first step here."]],
+ app:[["imp","The improvement notice is suspended until the appeal is decided; the prohibition notice stays in force",3,""],["both","Both are suspended until the appeal is heard",0,"A prohibition notice stays in force: the danger can't wait for the hearing."],["none","Neither is suspended",0,"An appeal does suspend an improvement notice."]],
+ where:[["et","An employment tribunal, within 21 days",3,""],["mag","The magistrates' court, within 28 days",0,""],["hse","HSE's own complaints team, within 3 months",0,""]],
+ duty:[["s2","The firm's duty to its own drivers and staff",0,"s2"],["s3","The firm's duty to visiting drivers and the public",0,"s3"],["s7","An employee's duty to take care and cooperate",0,"s7"],["s37","A director personally, for neglect or consent",0,"s37"]],
+ proof:[["brd","Criminal: beyond reasonable doubt. Civil: on the balance of probabilities.",3,""],["same","Both on the balance of probabilities",0,""],["rev","Civil: beyond reasonable doubt. Criminal: on the balance of probabilities.",0,""]]};
+const PRINDQ=[["A visiting driver is hit by your forklift in your yard","s3"],["Your yard manager ignores the one-way system and reverses without a banksman","s7"],["You don't train your own drivers on the tail lift","s2"],["The managing director knew the forklift brakes were faulty and told staff to carry on","s37"]];
+function prIns(){
+ const S=p3S("ins1"),G=S.sc,el=$("#v-practise"),re=prIns,f=v=>"£"+v.toLocaleString(),Q=PRINQ;S.ord.dq=S.ord.dq||prShuf(PRINDQ.map((_,i)=>i));
+ window.__pra.ins1=()=>({many:{uni:G.costs.filter(c=>!c[2]).map(c=>c[0])},n:{un:G.un},one:{guard:"pro",ra:"imp",app:"imp",where:"et",proof:"brd",...Object.fromEntries(PRINDQ.map((d,i)=>["d"+i,d[1]]))}});
+ const steps=["The cost","The visit","The law","Results"];let body="";
+ if(S.st===0)body=`<div class="card"><p class="small" style="font-size:15px;line-height:1.6">Last year one of your drivers was crushed between a lorry and a loading bay while reversing. The board wants to know what it really cost. These are the costs:</p>
+  <table class="prrec mt8"><tbody>${G.costs.map(c=>`<tr><td>${c[1]}</td><td style="text-align:right">${f(c[3])}</td></tr>`).join("")}</tbody></table></div>
+  ${p3Q("Which of these were uninsured?",`<p class="small mt8">Pick every cost the firm had to pay itself.</p>${p3Many(S,"uni",G.costs.map(c=>[c[0],c[1],!c[2],""]))}`)}
+  ${p3Q("Uninsured total",`<div class="prf mt8">${p3In(S,"un","Total uninsured cost (£)")}</div>`)}<div class="card"><button class="btn wide" type="button" data-p3st="1">Next: the inspector calls${ic("arrow")}</button></div>`;
+ else if(S.st===1)body=`<div class="card p3ev"><p class="eyebrow">HSE visit · Tuesday</p><p class="small mt8" style="font-size:15px;line-height:1.6">An HSE inspector visits after a complaint. In the workshop, the tyre-changing machine's guard has been removed and a fitter is using it. In the warehouse there's no manual handling risk assessment for the 12 people who unload by hand.</p></div>
+  ${p3Q("The tyre machine: what's the inspector likely to do?",p3One(S,"guard",Q.guard))}${p3Q("The missing risk assessment?",p3One(S,"ra",Q.ra))}
+  ${p3Q("You appeal both notices. What happens meanwhile?",p3One(S,"app",Q.app))}${p3Q("Where do you appeal, and by when?",p3One(S,"where",Q.where))}
+  <div class="card"><p class="small">The inspector found material breaches, so HSE will charge its fee for intervention: £188 an hour for the time spent.</p></div><div class="card"><button class="btn wide" type="button" data-p3st="2">Next: the law${ic("arrow")}</button></div>`;
+ else if(S.st===2)body=`<div class="card"><h2 class="h3">Whose duty is it?</h2><p class="small mt8">Health and Safety at Work etc. Act 1974. Match each situation to the duty it falls under.</p>
+  <div class="ivl mt8">${S.ord.dq.map(i=>{const d=PRINDQ[i];return `<div class="ivc"><p><b>${d[0]}</b></p><div class="prch mt8">${Q.duty.map(o=>`<button type="button" class="prc" data-p3o="d${i}" data-v="${o[0]}" aria-pressed="${S.a["d"+i]===o[0]}">${o[0].replace("s","Section ")}</button>`).join("")}</div></div>`}).join("")}</div>
+  <dl class="p3fx2 mt">${Q.duty.map(o=>`<dt>${o[0].replace("s","Section ")}</dt><dd>${o[1]}</dd>`).join("")}</dl></div>
+  ${p3Q("The injured driver sues for compensation and HSE also prosecutes. What standard of proof applies?",p3One(S,"proof",Q.proof))}<div class="card"><button class="btn wide" type="button" data-p3st="3">Mark it${ic("check")}</button></div>`;
+ else{const uni=p3MarkMany(S,"uni",G.costs.map(c=>[c[0],c[1],!c[2],c[2]?"Covered by insurance.":c[0]==="fine"?"You can't insure against a fine.":c[0]==="ffi"?"HSE's fee is billed to the firm, which pays it itself.":"Not covered by insurance."])),un=p3Near(S.n.un,G.un,1);
+  const ones=[["guard","The missing guard"],["ra","The missing risk assessment"],["app","Appeals"],["where","Where to appeal"],["proof","Standard of proof"]].map(([id,q])=>p3MarkOne(S,id,q,Q[id]));
+  const dq=PRINDQ.map((d,i)=>{const r=S.a["d"+i]===d[1];return [r,prRes(r,`${d[0]}: ${d[1].replace("s","section ")}`,Q.duty.find(o=>o[0]===d[1])[1]+".")]});
+  const sc=p3Score("ins1",[[uni[0]/uni[1]*3,3],[un?2:0,2],...ones.map(o=>[o[0]/o[1],1]),[dq.filter(x=>x[0]).length,dq.length]]);
+  body=`<div class="card pilet"><p class="eyebrow">After the visit</p>${p3Big(sc,sc>=85?"You'd handle the inspector and the board well.":"See the notes below.")}<p class="small mt8">Insured costs were ${f(G.ins)}; uninsured ${f(G.un)}. The hidden, uninsured costs are usually the bigger part, and the business pays them itself: a strong financial reason to manage safety.</p></div>
+  <div class="card"><h2 class="h3">The cost</h2><ul class="nbck mt8">${uni[2]}${prRes(un,`Uninsured total ${f(G.un)}`,G.costs.filter(c=>!c[2]).map(c=>f(c[3])).join(" + "))}</ul></div>
+  <div class="card"><h2 class="h3">The visit and the law</h2><ul class="nbck mt8">${ones.map(o=>o[2]).join("")}${dq.map(x=>x[1]).join("")}</ul></div>
+  <div class="card"><p class="small"><a href="#learn/nbwhy">Why manage safety lesson</a> · <a href="#learn/nblaw">The law lesson</a></p><button class="btn ghost wide mt" type="button" data-p3re="ins1">${ic("arrow")}Try new figures</button></div>`}
+ el.innerHTML=p3Top("The inspector calls","Practical · NEBOSH why and how we manage safety",steps,S.st)+body+"</div>";p3Wire(el,S,re);
+}
+PRX.push({k:"ins1",t:"The inspector calls",u:7,i:"alert",d:"Work out what an accident really cost, handle an HSE visit and its notices, and match duties to the law.",run:prIns});
+
+// ===================== L. Safe system of work (NEBOSH unit 2) =====================
+// Risk = likelihood × severity on a 5 × 5 matrix: 1-4 low, 5-12 medium, 15-25 high (a common scheme, stated in the task).
+const PRSSH=["Reversing lorries in the workshop yard","Working under a lorry on axle stands","Tyre inflation without a cage","Brake cleaner used in a closed pit","Climbing onto trailer roofs to check them","Lifting batteries by hand","Slippery oil on the workshop floor","Using the pressure washer near electrics"];
+function prSsGen(){const hz=prShuf(PRSSH).slice(0,6).map(t=>{const L=prRi(1,5),Sv=prRi(1,5);return [t,L,Sv,L*Sv]});return {hz}}
+P3G.ssw1=prSsGen;
+const PRSSL=[["tell","Tell everyone affected and agree the job plan"],["off","Switch off the engine and take the key"],["iso","Turn off the battery isolator and lock it with your own padlock and tag"],["stor","Release stored energy: chock the wheels, drain the air tanks or cage the spring brakes"],["try","Try to start it, to prove it's safe"],["work","Do the work"]];
+const PRSSP=[["tank","Going inside an empty diesel tank to clean it",1,"A confined space: permit, gas testing, rescue plan."],["hot","Welding near the fuel island",1,"Hot work where there's fuel: a permit controls fire risk."],["hv","Working on a live electrical panel",1,"Live electrical work needs a permit, if it's allowed at all."],["roof","Fixing the workshop roof lights",1,"Fragile roof work at height: a permit is usual."],["wip","Changing a wiper blade",0,"Low risk and routine: a normal safe working method is enough."],["tyre","Checking tyre pressures",0,"Routine work: no permit needed."]];
+const PRSSC=[["nm","Near misses are reported every week and people hear what was done about them",1],["walk","Managers walk past people not wearing hi-vis",0],["help","Fitters helped write the new procedures",1],["acc","Training only happens after an accident",0],["tgt","When targets are tight, safety checks get skipped and nobody minds",0],["rep","The safety rep is asked before changes are made",1],["blame","After incidents, the first question is whose fault it was",0],["stop","Anyone can stop a job they think is unsafe, without trouble",1]];
+const prSsBand=r=>r>=15?"High":r>=5?"Medium":"Low";
+function prSsw(){
+ const S=p3S("ssw1"),G=S.sc,el=$("#v-practise"),re=prSsw;S.seq=S.seq||[];S.ord.lo=S.ord.lo||prShuf(PRSSL.map((_,i)=>i));S.ord.cu=S.ord.cu||prShuf(PRSSC.map((_,i)=>i));
+ const top=G.hz.map((h,i)=>[i,h[3]]).sort((a,b)=>b[1]-a[1]||a[0]-b[0]);
+ window.__pra.ssw1=()=>({n:Object.fromEntries(G.hz.map((h,i)=>["r"+i,h[3]])),band:Object.fromEntries(G.hz.map((h,i)=>["b"+i,prSsBand(h[3])])),top:top[0][0],seq:PRSSL.map(x=>x[0]),many:{ptw:PRSSP.filter(x=>x[2]).map(x=>x[0])},cu:Object.fromEntries(PRSSC.map(c=>[c[0],c[2]?"pos":"neg"]))});
+ const steps=["Rate the risks","Isolate it","Permits and culture","Results"];let body="";
+ if(S.st===0)body=`<div class="card"><p class="small" style="font-size:15px;line-height:1.6">You're reviewing the workshop risk assessment. Score each hazard: risk = likelihood × severity (each 1 to 5). Bands: <b>1–4 low</b>, <b>5–12 medium</b>, <b>15–25 high</b>.</p></div>
+  <div class="card"><div class="ivl">${G.hz.map((h,i)=>`<div class="ivc"><p><b>${h[0]}</b></p><p class="small mt8">Likelihood ${h[1]} · Severity ${h[2]}</p><div class="prf mt8">${p3In(S,"r"+i,"Risk score")}</div><div class="prch mt8">${["Low","Medium","High"].map(b=>`<button type="button" class="prc" data-p3o="b${i}" data-v="${b}" aria-pressed="${S.a["b"+i]===b}">${b}</button>`).join("")}</div></div>`).join("")}</div></div>
+  ${p3Q("Which do you deal with first?",p3One(S,"top",G.hz.map((h,i)=>[String(i),h[0]]),0))}<div class="card"><button class="btn wide" type="button" data-p3st="1">Next: isolate a lorry${ic("arrow")}</button></div>`;
+ else if(S.st===1)body=`<div class="card"><p class="small" style="font-size:15px;line-height:1.6">A fitter is about to replace a brake chamber. Put the safe system of work in order: tap the steps in the order they should happen.</p>
+  <div class="fsl mt8">${S.ord.lo.map(i=>{const s=PRSSL[i],at=S.seq.indexOf(s[0]);return `<button type="button" class="prc fsi sqb" data-sq="${s[0]}" aria-pressed="${at>=0}"><span class="sqn">${at>=0?at+1:""}</span>${s[1]}</button>`}).join("")}</div>
+  ${S.seq.length?`<button class="btn ghost wide mt" type="button" id="sqclr">Clear the order</button>`:""}</div><div class="card"><button class="btn wide" type="button" data-p3st="2">Next: permits and culture${ic("arrow")}</button></div>`;
+ else if(S.st===2)body=`${p3Q("Which jobs need a permit to work?",p3Many(S,"ptw",PRSSP))}
+  <div class="card"><h2 class="h3">Safety culture</h2><p class="small mt8">Is each a sign of a positive or a negative safety culture?</p><div class="ivl mt8">${S.ord.cu.map(i=>{const c=PRSSC[i];return `<div class="ivc"><p><b>${c[1]}</b></p><div class="prch mt8">${[["pos","Positive"],["neg","Negative"]].map(([v,t])=>`<button type="button" class="prc" data-p3o="c_${c[0]}" data-v="${v}" aria-pressed="${S.a["c_"+c[0]]===v}">${t}</button>`).join("")}</div></div>`}).join("")}</div></div>
+  <div class="card"><button class="btn wide" type="button" data-p3st="3">Mark it${ic("check")}</button></div>`;
+ else{let rg=0;const rh=G.hz.map((h,i)=>{const n=p3Near(S.n["r"+i],h[3],0),b=S.a["b"+i]===prSsBand(h[3]);rg+=(n?.5:0)+(b?.5:0);return prRes(n&&b,`${h[0]}: ${h[3]} (${prSsBand(h[3]).toLowerCase()})`,`${h[1]} × ${h[2]} = ${h[3]}.`)}).join("");
+  const tp=S.a.top===String(top[0][0])||G.hz[+S.a.top]&&G.hz[+S.a.top][3]===top[0][1],sqOk=S.seq.join()===PRSSL.map(x=>x[0]).join(),ptw=p3MarkMany(S,"ptw",PRSSP);
+  let cg=0;const ch=PRSSC.map(c=>{const r=S.a["c_"+c[0]]===(c[2]?"pos":"neg");if(r)cg++;return prRes(r,`${c[2]?"Positive":"Negative"}: ${c[1]}`,"")}).join("");
+  const sc=p3Score("ssw1",[[rg,G.hz.length],[tp?1:0,1],[sqOk?3:0,3],[ptw[0]/ptw[1]*2,2],[cg/PRSSC.length*3,3]]);
+  body=`<div class="card pilet"><p class="eyebrow">Workshop review</p>${p3Big(sc,sc>=85?"A safe system and a culture that keeps it working.":"See the notes below.")}</div>
+  <div class="card"><h2 class="h3">Risk scores</h2><ul class="nbck mt8">${rh}${prRes(tp,`First priority: ${G.hz[top[0][0]][0]} (${top[0][1]})`,"Deal with the highest risk first; high risks need action before the work carries on.")}</ul></div>
+  <div class="card"><h2 class="h3">Isolation</h2><ul class="nbck mt8">${prRes(sqOk,"Plan, switch off, isolate and lock off, release stored energy, prove it, then work",`${PRSSL.map((x,i)=>`${i+1}. ${x[1]}`).join(" ")}. Your order: ${S.seq.length?S.seq.map(k=>PRSSL.findIndex(x=>x[0]===k)+1).join(", "):"none"}. Proving it's dead comes after isolating and releasing stored energy, and before anyone starts work.`)}</ul></div>
+  <div class="card"><h2 class="h3">Permits to work</h2><ul class="nbck mt8">${ptw[2]}</ul></div>
+  <div class="card"><h2 class="h3">Safety culture</h2><ul class="nbck mt8">${ch}</ul></div>
+  <div class="card"><p class="small"><a href="#learn/nbssw">Safe systems lesson</a> · <a href="#learn/nbcul">Culture lesson</a></p><button class="btn ghost wide mt" type="button" data-p3re="ssw1">${ic("arrow")}Try new risks</button></div>`}
+ el.innerHTML=p3Top("Safe system of work","Practical · NEBOSH risk, safe systems and culture",steps,S.st)+body+"</div>";p3Wire(el,S,re);
+ el.querySelectorAll("[data-sq]").forEach(b=>b.onclick=()=>{const k=b.dataset.sq,at=S.seq.indexOf(k);if(at>=0)S.seq.splice(at,1);else S.seq.push(k);const y=scrollY;re();scrollTo(0,y)});
+ const c=$("#sqclr");if(c)c.onclick=()=>{S.seq=[];const y=scrollY;re();scrollTo(0,y)};
+}
+PRX.push({k:"ssw1",t:"Safe system of work",u:8,i:"wrench",d:"Score workshop risks, put a lock-off in the right order, decide which jobs need a permit and read the safety culture. New risks every time.",run:prSsw});
 
 // ---------- Paper 2: full CILT-style case study papers ----------
 // Each paper: a fictional company in the six standard CILT sections, then 3 questions x 20 marks.

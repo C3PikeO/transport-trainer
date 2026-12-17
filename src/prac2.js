@@ -81,89 +81,121 @@ function prWalk(){
 }
 PRX.push({k:"walk1",t:"Walkaround check",u:2,i:"truck",d:"Walk round a lorry, tap each check point and decide: fine, advisory or off the road. A different lorry every time.",run:prWalk});
 
-// ===================== B. Safety inspection (PMI) with a roller brake test =====================
-const PRPM={reg:"MX21 KTD",kg:26000,
- sv:[[26.0,24.2],[23.5,22.1],[25.0,16.0]],sec:68.4,pk:38.0,
- ty:[["Axle 1 nearside","5.8 mm","4122","","pass","Made week 41 of 2022 and 5.8 mm: fine."],["Axle 1 offside","6.2 mm","0916","","fail","Made week 9 of 2016: over 10 years old on a front steered axle. Illegal and dangerous."],
-  ["Axle 2 nearside outer","0.9 mm","1023","Worn evenly across most of the width","fail","Under 1 mm across most of the tread: below the legal minimum."],["Axle 2 offside inner","6.0 mm","3315","","adv","Over 10 years old, but on a twin rear axle the ban doesn't apply. Replace at the earliest opportunity."],
-  ["Axle 3 nearside outer","4.5 mm","1824","Cut 12 mm long in the sidewall, not deep enough to reach the cords","adv","A small cut that doesn't reach the cords isn't a failure, but record it and watch it."],["Axle 3 offside outer","1.4 mm","2622","","adv","Legal (over 1 mm) but close to the limit: plan a replacement."]],
- it:[["Steering: slight play at a track rod end, within the maker's limit","pass","Within the manufacturer's limit, so it's serviceable. Note it to check again next time."],["Brake linings: axle 2 offside 4 mm; maker's minimum 3 mm","pass","Above the minimum. It'll need doing soon, so plan it, but it passes today."],
-  ["Exhaust blowing at a joint under the cab","fail","An exhaust leak fails: fumes can get into the cab. Repair it."],["Speed limiter plate missing from the cab","fail","The plate showing the set speed must be fitted. Fit a new plate."]]};
+// ===================== B. Safety inspection (PMI) with a roller brake test (generated) =====================
+const PRPMT={pass:[()=>[`${prRi(50,85)/10} mm`,`${String(prRi(1,52)).padStart(2,"0")}${prRi(21,24)}`,"","Plenty of tread and well under 10 years old: fine."]],
+ fail:[(steer)=>steer?[`${prRi(50,75)/10} mm`,`${String(prRi(1,52)).padStart(2,"0")}${prPk([13,14,15])}`,"","Over 10 years old on a front steered axle: banned and dangerous."]:null,
+  ()=>[`${prPk([0.6,0.8,0.9])} mm`,`${String(prRi(1,52)).padStart(2,"0")}${prRi(21,23)}`,"Worn evenly across most of the width","Under 1 mm across most of the tread: below the legal minimum."],
+  ()=>[`${prRi(40,70)/10} mm`,`${String(prRi(1,52)).padStart(2,"0")}${prRi(21,24)}`,"Deep cut in the sidewall, with the cords showing","A cut deep enough to reach the cords fails: the tyre could fail suddenly."]],
+ adv:[(steer)=>steer?null:[`${prRi(50,70)/10} mm`,`${String(prRi(1,52)).padStart(2,"0")}${prPk([13,14,15])}`,"","Over 10 years old, but the ban only covers front steered axles. Replace at the earliest opportunity."],
+  ()=>[`${prPk([1.2,1.4,1.6])} mm`,`${String(prRi(1,52)).padStart(2,"0")}${prRi(21,24)}`,"","Legal (over 1 mm) but close to the limit: plan a replacement."],
+  ()=>[`${prRi(40,60)/10} mm`,`${String(prRi(1,52)).padStart(2,"0")}${prRi(21,24)}`,"Short cut in the sidewall, not deep enough to reach the cords","A small cut that doesn't reach the cords isn't a failure, but record it and watch it."]]};
+const PRPMO=[["Steering: slight play at a track rod end, within the maker's limit","pass","Within the manufacturer's limit, so it's serviceable. Note it to check again next time."],
+ ["Brake linings at 4 mm; maker's minimum 3 mm","pass","Above the minimum. It'll need doing soon, so plan it, but it passes today."],
+ ["Light oil misting at the axle 2 hub seal, no drips","pass","Misting isn't a leak: note it and check it at the next inspection."],
+ ["Fire extinguisher in date and secure in its bracket","pass","Fine."],
+ ["Exhaust blowing at a joint under the cab","fail","An exhaust leak fails: fumes can get into the cab. Repair it."],
+ ["Speed limiter plate missing from the cab","fail","The plate showing the set speed must be fitted. Fit a new plate."],
+ ["Audible air leak from a rear brake chamber","fail","An air leak can make the brakes fail. Repair it before use."],
+ ["Nearside mirror glass cracked across the middle","fail","A cracked mirror that affects the driver's view must be replaced."],
+ ["Headlamp aim set too high on the offside","fail","Wrong headlamp aim dazzles other drivers: adjust it."]];
+let PRPM=null;
+function prPmGen(){const reg=`${prPk(["MX","YK","LN","DE","BX","SN"])}${prRi(19,24)} ${prPk(["KTD","HBX","RVP","FLM","JZW","CPN"])}`,ax=prPk([2,3,3]),kg=ax===2?18000:26000,W=kg*9.81/1000;
+ const tgt=(lo,hi)=>prRi(lo*10,hi*10)/10;
+ const svE=prPk([tgt(52,68),tgt(52,68),tgt(55,70),tgt(42,48)]),imbs=Array.from({length:ax},()=>prPk([tgt(2,18),tgt(2,18),tgt(2,18),tgt(26,29.5),tgt(32,45)]));
+ const tot=W*svE/100,share=Array.from({length:ax},()=>1+Math.random()*.25),ss=share.reduce((a,b)=>a+b,0);
+ const sv=imbs.map((m,i)=>{const pair=tot*share[i]/ss,h=pair/(2-m/100),l=h*(1-m/100);const a=+h.toFixed(1),b=+l.toFixed(1);return Math.random()<.5?[a,b]:[b,a]});
+ const sec=+(W*prPk([tgt(27,40),tgt(27,40),tgt(20,24)])/100).toFixed(1),pk=+(W*prPk([tgt(17,24),tgt(17,24),tgt(11,15)])/100).toFixed(1);
+ const pos=ax===2?["Axle 1 nearside","Axle 1 offside","Axle 2 nearside outer","Axle 2 nearside inner","Axle 2 offside outer","Axle 2 offside inner"]:["Axle 1 nearside","Axle 1 offside","Axle 2 nearside outer","Axle 2 offside inner","Axle 3 nearside outer","Axle 3 offside outer"];
+ const kinds=prShuf(["fail","adv","adv","pass","pass",prPk(["fail","pass","adv"])]);
+ const ty=pos.map((p,i)=>{const steer=i<2;let r=null;for(let n=0;n<20&&!r;n++){r=prPk(PRPMT[kinds[i]])(steer)}return [p,r[0],r[1],r[2],kinds[i],r[3]]});
+ const it=prShuf(PRPMO).slice(0,4);
+ return {reg,ax,kg,sv,sec,pk,ty,it,ki:prRi(0,ax-1)}}
 const prPmiCalc=()=>{const P=PRPM,W=P.kg*9.81/1000,svT=P.sv.reduce((a,x)=>a+x[0]+x[1],0),imb=P.sv.map(([a,b])=>Math.ceil((Math.max(a,b)-Math.min(a,b))/Math.max(a,b)*100-1e-9));
- return {W,svT,svE:Math.floor(svT/W*100),secE:Math.floor(P.sec/W*100),pkE:Math.floor(P.pk/W*100),imb}};
-const PRPS2={};
+ return {W,svT,svE:Math.floor(svT/W*100+1e-9),secE:Math.floor(P.sec/W*100+1e-9),pkE:Math.floor(P.pk/W*100+1e-9),imb}};
+const prPmJ=C=>{const j={b_sv:C.svE>=50?"pass":"fail",b_sec:C.secE>=25?"pass":"fail",b_pk:C.pkE>=16?"pass":"fail"};C.imb.forEach((m,i)=>j["b_i"+i]=m>30?"fail":m>25?"adv":"pass");return j};
+const prPmFails=()=>{const C=prPmiCalc(),J=prPmJ(C);return Object.values(J).some(v=>v==="fail")||PRPM.ty.some(t=>t[4]==="fail")||PRPM.it.some(t=>t[1]==="fail")};
+let PRPS2={};
 function prPmi(){
- const P=PRPM,C=prPmiCalc(),el=$("#v-practise"),S=PRPS2;
+ if(!PRPM)PRPM=prPmGen();const P=PRPM,C=prPmiCalc(),el=$("#v-practise"),S=PRPS2,J=prPmJ(C),ki=P.ki;
+ window.__pra.pmi1=()=>Object.assign({svE:C.svE,ik:C.imb[ki],secE:C.secE,pkE:C.pkE,so:prPmFails()?"b":"a"},J,Object.fromEntries(P.ty.map((t,i)=>["t"+i,t[4]])),Object.fromEntries(P.it.map((t,i)=>["o"+i,t[1]])));
  const chip=(k,opts)=>`<div class="prch mt8">${opts.map(([v,t])=>`<button type="button" class="prc" data-pm="${k}" data-v="${v}" aria-pressed="${S[k]===v}">${t}</button>`).join("")}</div><div class="prfb" id="pf_${k}"></div>`;
  const num=(k,l)=>`<label>${l}<input type="number" inputmode="decimal" data-pn="${k}" value="${S[k]??""}"></label>`;
  el.innerHTML=`${BACK("practise/pr","Practicals")}<div class="stack mt8">${PHEAD("Safety inspection","Practical · six-weekly safety inspection and brake test")}
- <div class="card"><p class="small" style="font-size:15px;line-height:1.6"><b>${P.reg}</b> is a 3-axle, 26-tonne rigid, first used in 2021, in for its six-weekly safety inspection on 14 December 2026. You're checking the inspection sheet before it's signed off. Work out the brake results, judge every item, then decide whether it can go back on the road.</p></div>
+ <div class="card"><p class="small" style="font-size:15px;line-height:1.6"><b>${P.reg}</b> is a ${P.ax}-axle, ${P.kg/1000}-tonne rigid in for its six-weekly safety inspection on 14 December 2026. You're checking the inspection sheet before it's signed off. Work out the brake results, judge every item, then decide whether it can go back on the road.</p></div>
  <div class="card"><h2 class="h3">1 · Roller brake test</h2><p class="small mt8">Design gross weight ${P.kg.toLocaleString()} kg, which is ${C.W.toFixed(2)} kN (kg × 9.81 ÷ 1,000). Efficiency = total brake force ÷ ${C.W.toFixed(2)} kN × 100, rounded <b>down</b>. Imbalance on an axle = (higher − lower) ÷ higher × 100, rounded <b>up</b>.</p>
   <table class="prrec pmt mt8"><thead><tr><th>Service brake</th><th>Nearside</th><th>Offside</th></tr></thead><tbody>${P.sv.map((x,i)=>`<tr><td>Axle ${i+1}</td><td>${x[0].toFixed(1)} kN</td><td>${x[1].toFixed(1)} kN</td></tr>`).join("")}<tr><td>Secondary brake (total)</td><td colspan="2">${P.sec.toFixed(1)} kN</td></tr><tr><td>Parking brake (total)</td><td colspan="2">${P.pk.toFixed(1)} kN</td></tr></tbody></table>
-  <div class="prf pmf mt">${num("svE","Service brake efficiency (%)")}${num("i3","Axle 3 imbalance (%)")}${num("secE","Secondary brake efficiency (%)")}${num("pkE","Parking brake efficiency (%)")}</div>
-  ${[["b_sv","Service brake efficiency"],["b_i1","Axle 1 imbalance"],["b_i3","Axle 3 imbalance"],["b_sec","Secondary brake efficiency"],["b_pk","Parking brake efficiency"]].map(([k,t])=>`<p class="mt"><b>${t}</b></p>${chip(k,[["pass","Pass"],["adv","Pass, but investigate"],["fail","Fail"]])}`).join("")}</div>
+  <div class="prf pmf mt">${num("svE","Service brake efficiency (%)")}${num("ik",`Axle ${ki+1} imbalance (%)`)}${num("secE","Secondary brake efficiency (%)")}${num("pkE","Parking brake efficiency (%)")}</div>
+  ${[["b_sv","Service brake efficiency"],...P.sv.map((_,i)=>["b_i"+i,`Axle ${i+1} imbalance`]),["b_sec","Secondary brake efficiency"],["b_pk","Parking brake efficiency"]].map(([k,t])=>`<p class="mt"><b>${t}</b></p>${chip(k,[["pass","Pass"],["adv","Pass, but investigate"],["fail","Fail"]])}`).join("")}</div>
  <div class="card"><h2 class="h3">2 · Tyres</h2><p class="small mt8">Inspection date: 14 December 2026. Date codes are week then year: 0916 means week 9 of 2016.</p>
   ${P.ty.map((t,i)=>`<div class="pmty mt"><p><b>${t[0]}</b> · tread ${t[1]} · date code ${t[2]}${t[3]?` · ${esc(t[3])}`:""}</p>${chip("t"+i,[["pass","Pass"],["adv","Advisory"],["fail","Fail"]])}</div>`).join("")}</div>
  <div class="card"><h2 class="h3">3 · Other findings</h2>${P.it.map((t,i)=>`<div class="pmty mt"><p><b>${esc(t[0])}</b></p>${chip("o"+i,[["pass","Serviceable"],["fail","Defect: repair"]])}</div>`).join("")}</div>
- <div class="card"><h2 class="h3">4 · Sign-off</h2><p class="small mt8">What happens to ${P.reg} now?</p>${chip("so",[["a","Sign it off as roadworthy and note the defects for next time"],["b","Not roadworthy yet: repair the defects, re-test the brakes, record the work, then sign it off"],["c","Let it do today's run, then book the repairs"]])}
-  <button class="btn wide mt" type="button" id="prgo">${ic("check")}Check my inspection</button><div id="prout"></div></div></div>`;
+ <div class="card"><h2 class="h3">4 · Sign-off</h2><p class="small mt8">What happens to ${P.reg} now?</p>${chip("so",[["a","Sign it off as roadworthy and note any advisories for next time"],["b","Not roadworthy yet: repair the defects, re-test the brakes, record the work, then sign it off"],["c","Let it do today's run, then book the repairs for tomorrow"]])}
+  <button class="btn wide mt" type="button" id="prgo">${ic("check")}Check my inspection</button><div id="prout"></div>${prNewBtn("prnew")}</div></div>`;
+ $("#prnew").onclick=()=>{PRPM=null;PRPS2={};prPmi();scrollTo(0,0)};
  el.querySelectorAll("[data-pm]").forEach(b=>b.onclick=()=>{S[b.dataset.pm]=b.dataset.v;b.closest(".prch").querySelectorAll(".prc").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===S[b.dataset.pm]))});
  el.querySelectorAll("[data-pn]").forEach(f=>f.oninput=()=>{S[f.dataset.pn]=f.value});
  $("#prgo").onclick=()=>{let ok=0,tot=0;const fb=(k,r,t)=>{tot++;if(r)ok++;const e=$("#pf_"+k);if(e)e.innerHTML=`<div class="prv ${r?"ok":"no"}">${ic(r?"check":"x")}<span>${t}</span></div>`};
-  const ex={svE:C.svE,i3:C.imb[2],secE:C.secE,pkE:C.pkE},nOk={};Object.keys(ex).forEach(k=>{nOk[k]=S[k]!=null&&S[k]!==""&&Math.abs(+S[k]-ex[k])<=1;tot++;if(nOk[k])ok++});
-  const bj={b_sv:C.svE>=50?"pass":"fail",b_i1:C.imb[0]>30?"fail":C.imb[0]>25?"adv":"pass",b_i3:C.imb[2]>30?"fail":C.imb[2]>25?"adv":"pass",b_sec:C.secE>=25?"pass":"fail",b_pk:C.pkE>=16?"pass":"fail"};
+  const ex={svE:C.svE,ik:C.imb[ki],secE:C.secE,pkE:C.pkE},nOk={};Object.keys(ex).forEach(k=>{nOk[k]=S[k]!=null&&S[k]!==""&&Math.abs(+S[k]-ex[k])<=1;tot++;if(nOk[k])ok++});
   const bt={b_sv:`${C.svT.toFixed(1)} kN ÷ ${C.W.toFixed(2)} kN = ${(C.svT/C.W*100).toFixed(2)}%, so <b>${C.svE}%</b>. The minimum is 50%.${nOk.svE?"":" (Your figure was off.)"}`,
-   b_i1:`(${PRPM.sv[0][0]} − ${PRPM.sv[0][1]}) ÷ ${PRPM.sv[0][0]} = ${C.imb[0]}% (rounded up). Under 25%: fine.`,
-   b_i3:`(${PRPM.sv[2][0]} − ${PRPM.sv[2][1]}) ÷ ${PRPM.sv[2][0]} = <b>${C.imb[2]}%</b>. Over 30% fails: the lorry would pull to one side under hard braking.${nOk.i3?"":" (Your figure was off.)"}`,
-   b_sec:`${PRPM.sec} ÷ ${C.W.toFixed(2)} = ${(PRPM.sec/C.W*100).toFixed(2)}%, so <b>${C.secE}%</b>. The minimum is 25%.${nOk.secE?"":" (Your figure was off.)"}`,
-   b_pk:`${PRPM.pk} ÷ ${C.W.toFixed(2)} = ${(PRPM.pk/C.W*100).toFixed(2)}%, so <b>${C.pkE}%</b>. The minimum is 16%: it fails.${nOk.pkE?"":" (Your figure was off.)"}`};
-  Object.keys(bj).forEach(k=>fb(k,S[k]===bj[k],`<b>${bj[k]==="pass"?"Pass":bj[k]==="adv"?"Pass, investigate":"Fail"}</b>: ${bt[k]}`));
-  PRPM.ty.forEach((t,i)=>fb("t"+i,S["t"+i]===t[4],`<b>${t[4]==="pass"?"Pass":t[4]==="adv"?"Advisory":"Fail"}</b>: ${esc(t[5])}`));
-  PRPM.it.forEach((t,i)=>fb("o"+i,S["o"+i]===t[1],`<b>${t[1]==="pass"?"Serviceable":"Defect"}</b>: ${esc(t[2])}`));
-  fb("so",S.so==="b","<b>Not roadworthy yet.</b> It fails on axle 3 imbalance, the parking brake, two tyres, the exhaust and the speed limiter plate. Repair them, re-test the brakes to prove the fix, record what was done and by whom, and only then sign the roadworthiness declaration. Sending it out first would put a known dangerous vehicle on the road.");
+   b_sec:`${P.sec} ÷ ${C.W.toFixed(2)} = ${(P.sec/C.W*100).toFixed(2)}%, so <b>${C.secE}%</b>. The minimum is 25%.${nOk.secE?"":" (Your figure was off.)"}`,
+   b_pk:`${P.pk} ÷ ${C.W.toFixed(2)} = ${(P.pk/C.W*100).toFixed(2)}%, so <b>${C.pkE}%</b>. The minimum is 16%.${nOk.pkE?"":" (Your figure was off.)"}`};
+  P.sv.forEach((x,i)=>{const h=Math.max(...x),l=Math.min(...x),m=C.imb[i];bt["b_i"+i]=`(${h} − ${l}) ÷ ${h} = <b>${m}%</b> (rounded up). ${m>30?"Over 30% fails: the lorry would pull to one side under hard braking.":m>25?"Over 25% passes, but should be investigated.":"Under 25%: fine."}${i===ki&&!nOk.ik?" (Your figure was off.)":""}`});
+  Object.keys(J).forEach(k=>fb(k,S[k]===J[k],`<b>${J[k]==="pass"?"Pass":J[k]==="adv"?"Pass, investigate":"Fail"}</b>: ${bt[k]}`));
+  P.ty.forEach((t,i)=>fb("t"+i,S["t"+i]===t[4],`<b>${t[4]==="pass"?"Pass":t[4]==="adv"?"Advisory":"Fail"}</b>: ${esc(t[5])}`));
+  P.it.forEach((t,i)=>fb("o"+i,S["o"+i]===t[1],`<b>${t[1]==="pass"?"Serviceable":"Defect"}</b>: ${esc(t[2])}`));
+  const fails=prPmFails();
+  fb("so",S.so===(fails?"b":"a"),fails?"<b>Not roadworthy yet.</b> There are defects that fail. Repair them, re-test the brakes to prove the fix, record what was done and by whom, and only then sign the roadworthiness declaration. Sending it out first would put a known dangerous vehicle on the road.":"<b>Roadworthy.</b> Nothing fails, so it can be signed off. Record the advisories and plan the work, so they don't become failures.");
   const sc=Math.round(ok/tot*100);prSave("pmi1",sc);
   $("#prout").innerHTML=`<p class="mt"><span class="big">${ok}/${tot}</span> <span class="small">${ok===tot?"Inspection sheet spot on.":"Notes are under each item."}</span></p><p class="small mt8">DVSA advises a roller brake test at least 4 times a year, including the annual test. An imbalance over 25% that still passes should be investigated.</p><p class="small mt8"><a href="#learn/road">Roadworthiness lesson</a></p>`;$("#prout").scrollIntoView({block:"nearest"})};
 }
-PRX.push({k:"pmi1",t:"Safety inspection",u:2,i:"wrench",d:"Work out a roller brake test, judge every tyre and finding on a six-weekly inspection, then decide on the sign-off.",run:prPmi});
+PRX.push({k:"pmi1",t:"Safety inspection",u:2,i:"wrench",d:"Work out a roller brake test, judge every tyre and finding, then decide on the sign-off. A different lorry every time.",run:prPmi});
 
 // ===================== C. Financial standing: can we grow? =====================
-const PRFS={bal:[["14 Dec",12600],["4 Dec",21400],["24 Nov",15700],["14 Nov",3100],["4 Nov",9300],["25 Oct",18500],["15 Oct",11900],["5 Oct",-2400],["25 Sep",6800],["14 Sep",14200]],
- low:["18 Oct",-6950],now:6,want:10,
- items:[["od","Overdraft of £15,000, confirmed in a signed facility letter from the bank",15000,1,"A formal written overdraft facility counts: the unused part is money you can use."],
-  ["off","Letter from the bank offering to raise the overdraft to £25,000 'if needed'",10000,0,"An offer of a facility doesn't count. Only a formal written commitment does."],
-  ["cc","Company credit card: £5,000 unused limit, statements in the company's name for the same 3 months",5000,1,"An unused credit card limit in the licence holder's name, with matching statements, can count."],
-  ["sav","Director's personal savings account: £20,000",20000,0,"It must be in the licence holder's name. The company holds the licence, not the director, so it doesn't count unless it's paid into the company."],
-  ["lor","The 6 lorries on the licence, valued at £310,000",310000,0,"Vehicles used on the licence can't count: that would be a double benefit, and you'd need them to trade."],
-  ["inv","Invoice finance: signed agreement and schedule, average undrawn £6,000 over 3 months",6000,1,"Invoice finance counts with the signed agreement and a completed schedule, averaged over the period."]]};
-const PRFSS={c:{}};
+const PRFSCO=["Ridgeway Freight Ltd","Pennine Logistics Ltd","Marsh Lane Haulage Ltd","Kestrel Distribution Ltd","Valley Transport Ltd","Northgate Carriers Ltd"];
+function prFsGen(){const g=v=>"£"+Math.round(v).toLocaleString();
+ for(let n=0;n<500;n++){const now=prRi(4,9),want=now+prRi(3,5),ds=["14 Dec","4 Dec","24 Nov","14 Nov","4 Nov","25 Oct","15 Oct","5 Oct","25 Sep","15 Sep"];
+  const bal=ds.map(d=>[d,Math.round(prRi(-4000,26000)/100)*100]);const lo=Math.min(...bal.map(x=>x[1]))-prRi(1500,5000,50);
+  const od=prRi(8,25)*1000,off=prRi(10,30)*1000,cc=prRi(3,8)*1000,sav=prRi(10,40)*1000,inv=prRi(3,9)*1000,lor=now*prRi(40,60)*1000;
+  const items=[["od",`Overdraft of ${g(od)}, confirmed in a signed facility letter from the bank`,od,1,"A formal written overdraft facility counts: the unused part is money you can use."],
+   ["off",`Letter from the bank offering to raise the overdraft by ${g(off)} 'if needed'`,off,0,"An offer of a facility doesn't count. Only a formal written commitment does."],
+   ["cc",`Company credit card: ${g(cc)} unused limit, statements in the company's name for the same 3 months`,cc,1,"An unused credit card limit in the licence holder's name, with matching statements, can count."],
+   ["sav",`Director's personal savings account: ${g(sav)}`,sav,0,"It must be in the licence holder's name. The company holds the licence, not the director, so it doesn't count unless it's paid into the company."],
+   ["lor",`The ${now} lorries on the licence, valued at ${g(lor)}`,lor,0,"Vehicles used on the licence can't count: that would be a double benefit, and you'd need them to trade."],
+   ["inv",`Invoice finance: signed agreement and schedule, average undrawn ${g(inv)} over 3 months`,inv,1,"Invoice finance counts with the signed agreement and a completed schedule, averaged over the period."]].filter(x=>!["cc","inv","off"].includes(x[0])||Math.random()<.8);
+  const avg=bal.reduce((a,x)=>a+x[1],0)/10,cnt=items.filter(x=>x[3]).reduce((a,x)=>a+x[2],0),av=avg+cnt,maxN=Math.floor((av-8000)/4500)+1;
+  if(avg<2000||maxN<now||maxN>=want)continue;
+  return {co:prPk(PRFSCO),bal,low:[prPk(["18 Oct","9 Nov","29 Nov","1 Oct"]),lo],now,want,items:prShuf(items)}}}
+let PRFS=null,PRFSS={c:{}};
 function prFs(){
- const F=PRFS,S=PRFSS,el=$("#v-practise"),g=v=>"£"+Math.round(v).toLocaleString();
+ if(!PRFS)PRFS=prFsGen();const F=PRFS,S=PRFSS,el=$("#v-practise"),g=v=>"£"+Math.round(v).toLocaleString();
  const avg=F.bal.reduce((a,x)=>a+x[1],0)/10,cnt=F.items.filter(x=>x[3]).reduce((a,x)=>a+x[2],0),av=avg+cnt,need=n=>8000+4500*(n-1),maxN=Math.floor((av-8000)/4500)+1;
  el.innerHTML=`${BACK("practise/pr","Practicals")}<div class="stack mt8">${PHEAD("Can we grow?","Practical · financial standing")}
- <div class="card"><p class="small" style="font-size:15px;line-height:1.6"><b>Ridgeway Freight Ltd</b> holds a standard national licence for <b>6 lorries</b>, all in use. The directors want to vary the licence to <b>10</b>. As transport manager, you're asked to work out whether the firm can show the financial standing, and what to apply for.</p>
+ <div class="card"><p class="small" style="font-size:15px;line-height:1.6"><b>${F.co}</b> holds a standard national licence for <b>${F.now} lorries</b>, all in use. The directors want to vary the licence to <b>${F.want}</b>. As transport manager, you're asked to work out whether the firm can show the financial standing, and what to apply for.</p>
   <p class="small mt8">Rates: £8,000 for the first lorry and £4,500 for each extra one. For an existing licence the traffic commissioner averages <b>10 balances</b> taken at 10-day steps over the last 3 months, then adds other money the firm can show it has at its disposal.</p></div>
  <div class="card"><h2 class="h3">Business current account: balances at 10-day steps</h2><table class="prrec mt8"><tbody>${F.bal.map(([d,b])=>`<tr><td>${d}</td><td style="text-align:right;${b<0?"color:var(--red)":""}">${b<0?"−":""}£${Math.abs(b).toLocaleString()}</td></tr>`).join("")}</tbody></table><p class="small mt8">Lowest balance in the period: −£${Math.abs(F.low[1]).toLocaleString()} on ${F.low[0]}.</p></div>
  <div class="card"><h2 class="h3">What else can count?</h2><p class="small mt8">Tick each one the traffic commissioner will accept.</p><div class="fsl mt8">${F.items.map(([k,t,v])=>`<button type="button" class="prc fsi" data-fs="${k}" aria-pressed="${!!S.c[k]}">${esc(t)}</button>`).join("")}</div><div class="prfb" id="fsfb"></div></div>
- <div class="card"><h2 class="h3">Your figures</h2><div class="prf mt8">${[["avg","Average balance (£)"],["av","Total available (£)"],["n6","Needed for 6 lorries (£)"],["n10","Needed for 10 lorries (£)"],["mx","Most lorries it supports"]].map(([k,l])=>`<label>${l}<input type="number" inputmode="decimal" data-fn="${k}" value="${S[k]??""}"></label>`).join("")}</div><div class="prfb" id="fsnum"></div></div>
- <div class="card"><h2 class="h3">What do you advise?</h2><div class="prch mt8">${[["a","Apply for 10 now, using the bank's offer letter and the director's savings"],["b","Apply for the number the finance supports now, and put more money into the company before asking for the rest"],["c","Apply for 10 and run the extra lorries while the application is decided"]].map(([v,t])=>`<button type="button" class="prc" data-fd="${v}" aria-pressed="${S.d===v}">${t}</button>`).join("")}</div><div class="prfb" id="fsdec"></div>
-  <button class="btn wide mt" type="button" id="prgo">${ic("check")}Check my advice</button><div id="prout"></div></div></div>`;
+ <div class="card"><h2 class="h3">Your figures</h2><div class="prf mt8">${[["avg","Average balance (£)"],["av","Total available (£)"],["n6",`Needed for ${F.now} lorries (£)`],["n10",`Needed for ${F.want} lorries (£)`],["mx","Most lorries it supports"]].map(([k,l])=>`<label>${l}<input type="number" inputmode="decimal" data-fn="${k}" value="${S[k]??""}"></label>`).join("")}</div><div class="prfb" id="fsnum"></div></div>
+ <div class="card"><h2 class="h3">What do you advise?</h2><div class="prch mt8">${[["a",`Apply for ${F.want} now, using the bank's offer letter and the director's savings`],["b","Apply for the number the finance supports now, and put more money into the company before asking for the rest"],["c",`Apply for ${F.want} and run the extra lorries while the application is decided`]].map(([v,t])=>`<button type="button" class="prc" data-fd="${v}" aria-pressed="${S.d===v}">${t}</button>`).join("")}</div><div class="prfb" id="fsdec"></div>
+  <button class="btn wide mt" type="button" id="prgo">${ic("check")}Check my advice</button><div id="prout"></div>${prNewBtn("prnew")}</div></div>`;
+ $("#prnew").onclick=()=>{PRFS=null;PRFSS={c:{}};prFs();scrollTo(0,0)};
+ window.__pra.fs1=()=>({c:F.items.filter(x=>x[3]).map(x=>x[0]),avg,av,n6:need(F.now),n10:need(F.want),mx:maxN,d:"b"});
  el.querySelectorAll("[data-fs]").forEach(b=>b.onclick=()=>{S.c[b.dataset.fs]=!S.c[b.dataset.fs];b.setAttribute("aria-pressed",!!S.c[b.dataset.fs])});
  el.querySelectorAll("[data-fn]").forEach(f=>f.oninput=()=>{S[f.dataset.fn]=f.value});
  el.querySelectorAll("[data-fd]").forEach(b=>b.onclick=()=>{S.d=b.dataset.fd;b.closest(".prch").querySelectorAll(".prc").forEach(x=>x.setAttribute("aria-pressed",x.dataset.fd===S.d))});
  $("#prgo").onclick=()=>{let ok=0,tot=0;
   const iok=F.items.map(x=>{const r=!!S.c[x[0]]===!!x[3];tot++;if(r)ok++;return prRes(r,`${x[3]?"Counts":"Doesn't count"}: ${x[1]}`,esc(x[4]))});
   $("#fsfb").innerHTML=`<ul class="nbck mt">${iok.join("")}</ul>`;
-  const ex={avg,av,n6:need(6),n10:need(10),mx:maxN},tol={avg:2,av:2,n6:1,n10:1,mx:0};
+  const ex={avg,av,n6:need(F.now),n10:need(F.want),mx:maxN},tol={avg:2,av:2,n6:1,n10:1,mx:0};
   const nm={avg:[`Average balance ${g(avg)}`,`${F.bal.map(x=>x[1]<0?`(−${Math.abs(x[1]).toLocaleString()})`:x[1].toLocaleString()).join(" + ")} = ${g(avg*10)}; ÷ 10 = ${g(avg)}. The single lowest balance doesn't matter: it's the average.`],
    av:[`Total available ${g(av)}`,`${g(avg)} average + ${F.items.filter(x=>x[3]).map(x=>g(x[2])).join(" + ")} = ${g(av)}.`],
-   n6:[`6 lorries need ${g(need(6))}`,`£8,000 + 5 × £4,500.`],n10:[`10 lorries need ${g(need(10))}`,`£8,000 + 9 × £4,500.`],
-   mx:[`It supports ${maxN} lorries`,`(${g(av)} − £8,000) ÷ £4,500 = ${((av-8000)/4500).toFixed(2)}, so ${maxN-1} extra lorries on top of the first: ${maxN} in total. ${maxN<F.want?`It's ${g(need(F.want)-av)} short of 10.`:""}`]};
+   n6:[`${F.now} lorries need ${g(need(F.now))}`,`£8,000 + ${F.now-1} × £4,500.`],n10:[`${F.want} lorries need ${g(need(F.want))}`,`£8,000 + ${F.want-1} × £4,500.`],
+   mx:[`It supports ${maxN} lorries`,`(${g(av)} − £8,000) ÷ £4,500 = ${((av-8000)/4500).toFixed(2)}, so ${maxN-1} extra lorries on top of the first: ${maxN} in total. ${maxN<F.want?`It's ${g(need(F.want)-av)} short of ${F.want}.`:""}`]};
   $("#fsnum").innerHTML=`<ul class="nbck mt">${Object.keys(ex).map(k=>{const r=S[k]!=null&&S[k]!==""&&Math.abs(+S[k]-ex[k])<=tol[k];tot++;if(r)ok++;return prRes(r,nm[k][0],nm[k][1])}).join("")}</ul>`;
   const dr=S.d==="b";tot++;if(dr)ok++;
-  $("#fsdec").innerHTML=`<div class="prv ${dr?"ok":"no"}">${ic(dr?"check":"x")}<span><b>Apply for ${maxN} now, and build the finance for the rest.</b> The offer letter and personal savings don't count, so an application for 10 would fail. The directors could pay money into the company (or get the overdraft increase confirmed in writing) and then apply again once the average shows it. Running more lorries than you're authorised for is an offence, and the traffic commissioner can act against the licence.</span></div>`;
+  $("#fsdec").innerHTML=`<div class="prv ${dr?"ok":"no"}">${ic(dr?"check":"x")}<span><b>Apply for ${maxN} now, and build the finance for the rest.</b> The offer letter and personal savings don't count, so an application for ${F.want} would fail. The directors could pay money into the company (or get the overdraft increase confirmed in writing) and then apply again once the average shows it. Running more lorries than you're authorised for is an offence, and the traffic commissioner can act against the licence.</span></div>`;
   const sc=Math.round(ok/tot*100);prSave("fs1",sc);$("#prout").innerHTML=`<p class="mt"><span class="big">${ok}/${tot}</span> <span class="small">${ok===tot?"Spot on: that's the advice a good TM gives.":"Notes are under each section."}</span></p><p class="small mt8">Financial standing is a continuing requirement: the traffic commissioner can ask for it at any time, not just when you apply. <a href="#learn/olic">Operator licensing lesson</a></p>`;$("#prout").scrollIntoView({block:"nearest"})};
 }
-PRX.push({k:"fs1",t:"Can we grow?",u:2,i:"chart",d:"Work out a firm's financial standing from its bank records and facilities, then advise how many lorries to apply for.",run:prFs});
+PRX.push({k:"fs1",t:"Can we grow?",u:2,i:"chart",d:"Work out a firm's financial standing from its bank records and facilities, then advise how many lorries to apply for. New firm every time.",run:prFs});
 
 // ===================== D. Public inquiry =====================
 const PRPI={docs:[["pmi","PMI sheets for every lorry and trailer, last 15 months, including the late ones",1,"The commissioner asked for them. Leaving out the late ones would look like hiding the problem, which is far worse than the problem itself."],
