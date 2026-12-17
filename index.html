@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#f5f6f8">
 <meta name="claude:search" content="A friendly daily study app for the UK Transport Manager CPC and transport planner roles. Daily XP goal and streak, a winding learning path through the CILT syllabus, focused question sessions with instant feedback, spaced-repetition reviews, timed Paper 1 mock exams, case study practice, shift scenarios, a shift checker, a fortnight planner, achievements and exam readiness. Covers drivers' hours, tachographs, maintenance, operator licensing, weights, dangerous goods, CMR and international haulage, costing, finance and employment. Clean white app layout with blue, green, amber and purple accents. Like Duolingo or Anki for transport compliance.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#f6f7f9,#0f1012);--card:light-dark(#ffffff,#17191c);--ink:light-dark(#111214,#f1f2f4);--mute:light-dark(#5b6068,#a3a8b0);--soft:light-dark(#f0f1f4,#1f2226);--line:light-dark(#e3e5e9,#2b2e33);
@@ -2219,6 +2219,85 @@ li.good .cxw svg{color:var(--green)}li.miss .cxw svg{color:var(--red)}
 @media(max-width:360px){.ntile{min-height:96px;padding:12px 10px}.nseg button{font-size:12px}}
 .bcd>summary{list-style:none;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;cursor:pointer;padding:2px 0}.bcd>summary::-webkit-details-marker{display:none}
 .bcd>summary b{grid-column:1;font-size:16px}.bcd>summary small{grid-column:1;color:var(--mute);font-size:13px}.bcd .bcdc{grid-column:2;grid-row:1/span 2;color:var(--mute);display:flex;transition:transform .2s}.bcd[open] .bcdc{transform:rotate(90deg)}.bcd .bcdb{display:grid;gap:10px;margin-top:10px}
+
+/* ---------- Game skin v25: hi-vis yard (navy + hi-vis yellow; Mitchell picked option A) ---------- */
+body.gm{--nv:#0d1b38;--nv2:#172a52;--hv:#ffcc00;--hvd:#cfa200;--nvt:light-dark(#0d1b38,#e6ebf5);--nvm:#9fb0cf;--pg:light-dark(#eef1f6,#0a0f1c);--sh:0 1px 2px rgb(13 27 56/.06),0 6px 16px rgb(13 27 56/.06);--bg:var(--pg);background:var(--pg);font-optical-sizing:auto}
+body.gm .game h1,body.gm .game h2,body.gm .game h3,body.gm .gsb h2,body.gm .gsb h3,body.gm .gsh b{letter-spacing:-.02em}
+/* header band */
+body.gm #v-game .gtopb{background:var(--nv)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:0!important;color:#fff}
+body.gm .gtopb .gname{color:#fff;font-weight:800;letter-spacing:-.025em}
+body.gm .gtopb .ghelp,body.gm .gtopb .gtrain{color:#fff!important;background:rgb(255 255 255/.1)!important;border-color:transparent!important;box-shadow:none!important}
+body.gm .gtopb .gtrain{background:var(--hv)!important;color:var(--nv)!important}
+body.gm .fhud{background:var(--nv)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:0!important;color:#fff;box-shadow:none!important}
+body.gm .fhud .fxt b{color:#fff;font-weight:750}body.gm .fhud .fxpc{color:var(--nvm)}body.gm .fhud .fmb{color:var(--hv)}
+body.gm .fhud .fdate{color:#fff}body.gm .fhud .fdate span{color:var(--nvm)}
+body.gm .flv{background:var(--hv)!important;box-shadow:0 2px 0 var(--hvd)!important;color:var(--nv)!important}
+body.gm .fbar.xp{background:rgb(255 255 255/.14)}body.gm .fbar.xp i{background:var(--hv)}
+body.gm .fhud .bclk em{background:rgb(255 255 255/.1)!important;border:0!important;color:var(--hv)}body.gm .fhud .bclk em.live{color:var(--hv)}
+body.gm .fstw{background:var(--nv);margin:0 calc(-1*max(16px,4vw));padding:0 max(16px,4vw) 16px!important;border-radius:0 0 24px 24px;position:relative}
+body.gm .fstw::after{content:"";position:absolute;left:50%;bottom:6px;translate:-50% 0;width:36px;height:4px;border-radius:2px;background:repeating-linear-gradient(135deg,var(--hv) 0 5px,transparent 5px 10px);opacity:.9}
+body.gm .fst{background:rgb(255 255 255/.08)!important;border:0!important;box-shadow:none!important}
+body.gm .fst>div{border-left-color:rgb(255 255 255/.12)!important}body.gm .fst small{color:var(--nvm)!important}body.gm .fst b{color:#fff!important}
+body.gm .fst .grep i{color:rgb(255 255 255/.2)}body.gm .fst .grep i.on,body.gm .fst .grep i.half{color:var(--hv)}
+body.gm .fst .gband.green{color:#4ade80}body.gm .fst .gband.amber{color:#fbbf24}body.gm .fst .gband.red{color:#f87171}
+/* cards */
+body.gm .game .gcard,body.gm .game .gform,body.gm .game .gdeb,body.gm .game .gres,body.gm .game .bchk,body.gm .game .gstart,body.gm .game .fmis,body.gm .game .btrip,body.gm .game .bveh,body.gm .game .gmsg,body.gm .game .coach.fco,body.gm .game .fwin{border:0;box-shadow:var(--sh);border-radius:18px}
+body.gm .game .gmsg.bad,body.gm .game .gmsg.urg{box-shadow:var(--sh),inset 0 0 0 1.5px color-mix(in srgb,var(--red) 55%,transparent)}
+/* section headings: navy with a hi-vis tab */
+body.gm .game h3.gh,body.gm .gsb h3.gh{color:var(--nvt);font-size:13px;letter-spacing:.06em;display:flex;align-items:center;gap:8px}
+body.gm .game h3.gh::before,body.gm .gsb h3.gh::before{content:"";flex:none;width:4px;height:14px;border-radius:2px;background:var(--hv)}
+body.gm .game h3.gh.ghsub::before{background:var(--nvm)}
+/* buttons */
+body.gm .game .btn,body.gm .gsheet .btn,body.gm .bdock .btn,body.gm .bmom .btn,body.gm .flvup .btn,body.gm .bwb .btn{background:var(--hv);color:var(--nv);font-weight:800;border:0;box-shadow:0 3px 0 var(--hvd)}
+body.gm .game .btn:active,body.gm .gsheet .btn:active,body.gm .bdock .btn:active{box-shadow:0 1px 0 var(--hvd);transform:translateY(2px)}
+body.gm .game .btn.ghost,body.gm .gsheet .btn.ghost,body.gm .bmom .btn.ghost,body.gm .bwb .btn.ghost{background:light-dark(#e4e9f2,#1f2a40);color:var(--nvt);box-shadow:none;font-weight:700}
+body.gm .game .btn.line,body.gm .gsheet .btn.line{background:var(--card);color:var(--nvt);border:1.5px solid light-dark(#d3dae6,#2b3650);box-shadow:none;font-weight:700}
+body.gm .game .btn.ok,body.gm .gsheet .btn.ok{background:#16a34a;color:#fff;box-shadow:0 3px 0 #11803a}
+body.gm .game .btn.bad,body.gm .gsheet .btn.bad{background:#dc2626;color:#fff;box-shadow:0 3px 0 #a91d1d}
+body.gm .game .btn[disabled],body.gm .gsheet .btn[disabled]{box-shadow:none;filter:grayscale(.6);opacity:.5}
+body.gm .game .gmini,body.gm .gsheet .gmini{background:light-dark(#e8edf5,#1f2a40);color:var(--nvt)}
+body.gm .gmini.on,body.gm .gmini[aria-pressed="true"]{background:var(--nv)!important;color:var(--hv)!important;border-color:var(--nv)!important}
+/* segmented switches: Yard/Jobs/Plan, section pages */
+body.gm .gsubt.btdsub{background:color-mix(in srgb,var(--pg) 92%,transparent);gap:0;padding-top:12px;padding-bottom:8px}
+body.gm .btdsub{--trk:light-dark(#dde3ee,#1a2338)}
+body.gm .btdsub button{border:0!important;background:var(--trk)!important;color:light-dark(#4a5670,#a9b5cc)!important;border-radius:0!important;box-shadow:none!important;font-weight:750;padding:10px 6px}
+body.gm .btdsub button:first-child{border-radius:13px 0 0 13px!important;padding-left:4px}body.gm .btdsub button:last-child{border-radius:0 13px 13px 0!important;padding-right:4px}
+body.gm .btdsub button.on{background:var(--nv)!important;color:var(--hv)!important;border-radius:11px!important;box-shadow:0 0 0 4px var(--trk)!important;position:relative;z-index:1}
+body.gm .btdsub button.on .btdn{background:var(--hv);color:var(--nv)}
+body.gm .nseg{background:light-dark(#dde3ee,#1a2338)}body.gm .nseg button{color:light-dark(#4a5670,#a9b5cc)}body.gm .nseg button.on{background:var(--nv);color:var(--hv);box-shadow:none}
+/* hubs */
+body.gm .nhd{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:4px 2px 2px}
+body.gm .nhd h2{margin:0;font-size:26px;font-weight:800;color:var(--nvt);letter-spacing:-.03em;line-height:1.1}
+body.gm .nhd h2::after{content:"";display:block;width:44px;height:5px;margin-top:6px;border-radius:3px;background:repeating-linear-gradient(135deg,var(--hv) 0 6px,var(--nv) 6px 12px)}
+body.gm .nhd small{font-size:13px;font-weight:700;color:var(--mute);padding-bottom:12px}body.gm .nhd small.al{color:#c81e1e}
+body.gm .ntile{border:0;box-shadow:var(--sh);border-radius:18px;min-height:104px;padding:13px}
+body.gm .ntile .nti{background:var(--nv);color:var(--hv);width:40px;height:40px;border-radius:12px}
+body.gm .ntile.al .nti{background:#dc2626;color:#fff}
+body.gm .ntile .ntt b{font-size:15.5px;font-weight:800;color:var(--nvt);letter-spacing:-.015em}
+body.gm .ntile .gdot{left:44px;top:8px}
+body.gm .nbar .nback{color:var(--nvt);font-weight:750}body.gm .nbar .nback+b{color:var(--nvt);font-weight:800;font-size:16px}
+/* guide */
+body.gm .fcoav{background:var(--nv)!important;color:var(--hv)!important}
+body.gm .game .coach.fco .coh span,body.gm .coach.cmini small{color:light-dark(#4a5670,#a9b5cc)!important}
+body.gm .coach.cmini em{color:var(--nvt);font-weight:800}
+/* dock and tab bar */
+body.gm .bdock{background:light-dark(rgb(255 255 255/.96),rgb(16 22 36/.96));border:0;box-shadow:0 -6px 18px rgb(13 27 56/.08)}
+body.gm .bdock .bdt{color:var(--nvt);font-weight:700}
+body.gm .game .gtabs.btabs{background:var(--nv)!important;border:0!important;box-shadow:0 -4px 18px rgb(13 27 56/.18)!important;backdrop-filter:none!important}
+body.gm .btabs button{color:#8fa0c0!important}
+body.gm .btabs button.on{color:var(--hv)!important}
+body.gm .btabs button.on .tbi .f{fill:color-mix(in srgb,var(--hv) 25%,transparent)!important}
+body.gm .btabs em{box-shadow:0 0 0 2px var(--nv)}
+body.gm .btabs .cohl::after{background:var(--hv)!important}
+/* toasts, sheets, moments */
+body.gm .gtoasts .gtoast{background:var(--nv)!important;color:#fff!important;border:0!important}
+body.gm .gtoasts .gtoast i{background:var(--hv)}
+body.gm .gsb{border-radius:24px 24px 0 0}
+body.gm .gsh b{font-weight:800}
+body.gm .flvc>small,body.gm .bmom small.bmk{color:#a37f00}
+body.gm .flv.big{box-shadow:0 4px 0 var(--hvd)!important}
+body.gm .game .coach.fco .btn,body.gm .game .coach .btn{background:var(--hv)!important;color:var(--nv)!important;box-shadow:0 3px 0 var(--hvd)!important;font-weight:800}
+body.gm .ntile .nti,body.gm .btdsub button.on,body.gm .nseg button.on,body.gm .fcoav{background:light-dark(#0d1b38,#26406f)!important}
 </style>
 </head>
 <body>
@@ -12296,7 +12375,7 @@ function bNavStat(tab,k){try{const D=G.drv.filter(d=>!d.agency),gk=n=>n>=1000?"Â
   policy:()=>{const P=G.pol||{};return ({budget:"Budget",std:"Standard",premium:"Premium"}[P.svc]||"Standard")+" service"},data:()=>"Profit by lorry, driver, customer",
   firm:()=>`Level ${typeof bLvAt==="function"?bLvAt(G.fun?G.fun.xp:0):1}${typeof bCarScore==="function"?` Â· score ${bCarScore()}`:""}`};return S[k]?S[k]():""}catch(e){return ""}}
 function bNavTab(tab){if(typeof document==="undefined")return"";G.nav=G.nav||{};G.navp=G.navp||{};const C=bNavChunks().filter(c=>c.to&&c.to[0]===tab),k=G.nav[tab],sec=k&&bNavSec(tab,k);
- if(!sec){return `<div class="nhub">${BNAV[tab].secs.map(([sk,t,icn])=>{const cs=C.filter(c=>c.to[1]===sk);if(!cs.length)return"";const al=cs.some(c=>c.alert);
+ if(!sec){const nal=BNAV[tab].secs.filter(([sk])=>C.some(c=>c.to[1]===sk&&c.alert)).length;return `<div class="nhd"><h2>${BNAV[tab].t}</h2><small class="${nal?"al":""}">${nal?nal+(nal>1?" areas need":" area needs")+" you":"All in order"}</small></div><div class="nhub">${BNAV[tab].secs.map(([sk,t,icn])=>{const cs=C.filter(c=>c.to[1]===sk);if(!cs.length)return"";const al=cs.some(c=>c.alert);
    return `<button type="button" class="ntile${al?" al":""}" data-a="navs" data-v="${sk}"><span class="nti">${ic(icn)}</span><span class="ntt"><b>${t}</b><small>${esc(bNavStat(tab,sk))}</small></span>${al?'<i class="gdot" aria-label="Needs attention"></i>':""}<span class="nchev">${ic("chev")}</span></button>`}).join("")}</div>`}
  const cs=C.filter(c=>c.to[1]===k),pages=sec[3].filter(p=>cs.some(c=>c.to[2]===p));let pg=G.navp[tab+"."+k];if(!pages.includes(pg))pg=pages[0];
  const BNO={"grow|Your licence":0,"office|Your operator licence":1,"office|Licence and policies":2},show=cs.filter(c=>c.to[2]===pg).sort((a,b)=>(BNO[a.src+"|"+a.title]??5)-(BNO[b.src+"|"+b.title]??5));const body=show.map((c,i)=>{const hd=c.head&&!(show.length===1||i===0&&c.title===pg)?`<h3 class="gh ghsub">${esc(c.title)}</h3>`:"";return hd+c.html}).join("");
