@@ -2201,6 +2201,24 @@ li.good .cxw svg{color:var(--green)}li.miss .cxw svg{color:var(--red)}
 .carnm{display:flex;gap:8px}.carnm input{flex:1;min-width:0;padding:10px 12px;border-radius:12px;border:1px solid var(--line);font-family:inherit;font-size:15px;background:var(--card);color:var(--ink)}
 .carh{display:grid;justify-items:center;text-align:center;gap:4px}.carh span{font-size:44px}.carh b{font-size:22px}.carh small{color:var(--mute)}
 @media(max-width:380px){.dhtab .dhr{font-size:12px}.rtr{font-size:12px}}
+/* v24 navigation hubs */
+.nhub{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ntile{position:relative;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;gap:8px 10px;align-content:start;text-align:left;padding:12px 12px 11px;min-height:96px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ntile:active{transform:scale(.98)}.ntile .nti{grid-column:1;grid-row:1;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--blue) 11%,transparent);color:var(--blue)}.ntile .nti .i{width:20px;height:20px}
+.ntile .ntt{grid-column:1/-1;grid-row:2;display:grid;gap:2px;min-width:0}.ntile .ntt small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.ntile .ntt b{font-size:14.5px;line-height:1.2}.ntile .ntt small{font-size:12.5px;color:var(--mute);line-height:1.3}
+.ntile .nchev{position:absolute;top:14px;right:10px;color:var(--mute);display:flex}.ntile .nchev .i{width:16px;height:16px}.ntile .gdot{position:absolute;top:8px;left:42px}
+.ntile.al .nti{background:color-mix(in srgb,#dc2626 12%,transparent);color:#dc2626}
+.nsec{display:grid;gap:12px}.nbar{display:flex;align-items:center;gap:8px;min-height:44px}.nbar>b{font-size:19px;flex:1;min-width:0}
+.nback{display:inline-flex;align-items:center;gap:2px;padding:8px 10px 8px 4px;border:0;background:none;color:var(--blue);font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;min-height:44px}.nback .i{width:20px;height:20px}
+.nbar .nback+b{text-align:right;font-size:15px;color:var(--mute);font-weight:600}
+.nseg{display:flex;gap:4px;padding:4px;border-radius:13px;background:var(--soft);position:sticky;top:calc(var(--hudh,56px) + 4px);z-index:5}
+.nseg button{flex:1 1 0;min-width:0;padding:9px 4px;border:0;border-radius:10px;background:none;color:var(--mute);font-family:inherit;font-size:13px;font-weight:700;line-height:1.2;cursor:pointer;position:relative;min-height:40px}
+.nseg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}.nseg .gdot{position:absolute;top:6px;right:6px}
+.nbody{display:grid;gap:12px}.nbody>h3.gh:first-child{margin-top:0}
+@media(min-width:700px){.nhub{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:360px){.ntile{min-height:96px;padding:12px 10px}.nseg button{font-size:12px}}
+.bcd>summary{list-style:none;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;cursor:pointer;padding:2px 0}.bcd>summary::-webkit-details-marker{display:none}
+.bcd>summary b{grid-column:1;font-size:16px}.bcd>summary small{grid-column:1;color:var(--mute);font-size:13px}.bcd .bcdc{grid-column:2;grid-row:1/span 2;color:var(--mute);display:flex;transition:transform .2s}.bcd[open] .bcdc{transform:rotate(90deg)}.bcd .bcdb{display:grid;gap:10px;margin-top:10px}
 </style>
 </head>
 <body>
@@ -8800,7 +8818,7 @@ function bWkPlan(){const ws=G.day-bDow(G.day),days=[0,1,2,3,4].map(i=>ws+i);
 // ---------- people ----------
 function bPeopleMorning(){
  G.drv=G.drv.filter(d=>{if(d.agency&&d.aday<G.day){G.jobs.forEach(j=>{if(j.a&&j.a.d===d.id)j.a=null});return false}
-  if(d.quit&&G.day>=d.quit){G.jobs.forEach(j=>{if(j.a&&j.a.d===d.id)j.a=null});bMsg("Office",`${d.n} has left the company. Recruit in Grow, or use an agency driver.`,{why:["emp"]},"info");return false}return true});
+  if(d.quit&&G.day>=d.quit){G.jobs.forEach(j=>{if(j.a&&j.a.d===d.id)j.a=null});bMsg("Office",`${d.n} has left the company. Recruit in People, or use an agency driver.`,{why:["emp"]},"info");return false}return true});
  G.drv.forEach(d=>{d.onhol=0;if((d.hol||[]).includes(G.day)){d.off=1;d.onhol=1}if(d.inj&&G.day<d.inj)d.sick=1});
  G.drv.filter(d=>!d.agency&&!d.quit).forEach(d=>{if(Math.random()<.03&&(d.leave||0)<28){const date=bWorkAdd(G.day,gri(3,12));if(!(d.hol||[]).includes(date))bMsg(d.n,`Can I have ${bfdl(date)} off? It's for my ${gpick(["daughter's sports day","brother's wedding","house move","hospital appointment","anniversary"])}.`,{d:d.id,date},"hol")}})}
 function bFatigue(d,segs){if(!segs){d.fat=Math.max(0,(d.fat||0)-15);return}const duty=segs.filter(s=>s[2]!=="brk").reduce((a,s)=>a+s[1]-s[0],0),st=segs[0][0],en=segs[segs.length-1][1];
@@ -8967,7 +8985,8 @@ function bHud(){const b=bBand(),clock=G.phase==="run"?ghm(G.t):G.phase==="plan"?
  <div><small>Repute</small><span class="grep">${[0,1,2,3,4].map(i=>`<i class="${G.rep>=i+1?"on":G.rep>i?"half":""}">${ic("shield")}</i>`).join("")}</span></div>
  <div><small>OCRS</small><span class="gband ${b[0]}"><i></i>${b[1]}</span></div></div></div>`}
 function bTabs(){const un=G.phone.filter(m=>!m.read||m.ans==null&&bNeedsAns(m)).length,oc=(G.pi&&G.pi.st!=="done"?1:0)+(G.mv&&G.mv.st==="booked"?1:0)+(G.vatR&&!G.vatR.sub?1:0)+(typeof bQDue==="function"&&bQDue()[1]?1:0);
- return `<div class="gtabs btabs">${[["today","Today",ic("sun")],["phone","Phone",ic("phone2"),un],["office","Office",ic("office"),oc],["fleet","Fleet",ic("truck")],["money","Money",ic("bank")],["grow","Grow",ic("plus")]].map(t=>`<button type="button" data-a="tab" data-v="${t[0]}" class="${G.tab===t[0]?"on":""}">${t[2]}<span>${t[1]}</span>${t[3]?`<em class="r">${t[3]}</em>`:""}</button>`).join("")}</div>`}
+ const pq=typeof bQDue==="function"?bQDue()[1]:0,bz=(G.vatR&&!G.vatR.sub?1:0)+(G.brd&&G.brd.conf<35?1:0),oc2=(G.pi&&G.pi.st!=="done"?1:0)+(G.mv&&G.mv.st==="booked"?1:0)+((G.fines||[]).filter(f=>!f.done&&f.due!=null&&f.due-G.day<=7).length);
+ return `<div class="gtabs btabs">${[["today","Today",ic("sun")],["phone","Phone",ic("phone2"),un],["people","People",ic("user"),pq],["fleet","Fleet",ic("truck")],["office","Office",ic("office"),oc2],["biz","Business",ic("bank"),bz]].map(t=>`<button type="button" data-a="tab" data-v="${t[0]}" class="${G.tab===t[0]?"on":""}">${t[2]}<span>${t[1]}</span>${t[3]?`<em class="r">${t[3]}</em>`:""}</button>`).join("")}</div>`}
 const bNeedsAns=m=>m.kind==="def"||m.kind==="gd"||m.kind==="staff"||m.kind==="hol"||m.kind==="quit"||String(m.kind||"").startsWith("fm:");
 // ---------- start, setup ----------
 function bStartScr(){const s=bLoad();
@@ -9057,7 +9076,7 @@ function bPlanScr(){const today=G.jobs.filter(j=>j.date===G.day&&j.state!=="lost
  ${G.lic.cur?`<div class="gnote">${ic("info")}<span>Curtailed until ${bfds(G.lic.cur.until)}: ${esc((bVeh(G.lic.cur.v)||{}).reg||"")} can't be used.</span></div>`:""}
   <div class="seg2"><button type="button" class="${G.pv!=="week"?"on":""}" data-a="pv" data-v="day">Today</button><button type="button" class="${G.pv==="week"?"on":""}" data-a="pv" data-v="week">This week</button></div>
  ${G.pv==="week"?bWkPlan():`${(()=>{const S=bSuggest();return S.length?`<div class="sugs">${S.map(x=>`<div class="sug">${ic("bolt")}<span>${esc(x[0])}</span><button type="button" class="gmini" data-a="${x[2]}" data-v="${x[3]}">${esc(x[1])}</button></div>`).join("")}</div>`:""})()}
- <h3 class="gh">Your drivers</h3>${G.drv.length?G.drv.map(bDrvRow).join(""):`<p class="muted small">No drivers. Recruit in Grow, or book an agency driver.</p>`}
+ <h3 class="gh">Your drivers</h3>${G.drv.length?G.drv.map(bDrvRow).join(""):`<p class="muted small">No drivers. Recruit in People, or book an agency driver.</p>`}
  ${(()=>{const W=today.filter(j=>(j.state==="open"||j.state==="booked")&&!j.a&&!j.sub);return W.length?`<h3 class="gh">Won, not planned yet</h3>${W.map(bJobCard).join("")}`:""})()}
  ${bEnqList()}
  ${(()=>{const A=today.filter(j=>j.a||j.sub);return A.length?`<details class="glost"><summary>${A.length} planned job${A.length>1?"s":""}</summary>${A.map(bJobCard).join("")}</details>`:""})()}
@@ -9203,7 +9222,7 @@ function bResult(){const weak=Object.entries(G.miss).sort((a,b)=>b[1]-a[1]).slic
 function bRender(){const el=bEl();if(!el)return;let body;
  if(!G)body=bStartScr();else if(G.over)body=bResult();else if(G.stage==="setup")body=bSetup();
  else if(G.ts)body=bHud()+bTS();
- else{const P={today:()=>G.phase==="plan"?bPlanScr():G.phase==="run"?bRunScr():G.phase==="report"?bReport():bWeekScr(),phone:bPhoneScr,office:bOffice,fleet:bFleet,money:bMoney,grow:bGrow};
+ else{const P={today:()=>G.phase==="plan"?bPlanScr():G.phase==="run"?bRunScr():G.phase==="report"?bReport():bWeekScr(),phone:bPhoneScr,office:()=>bNavTab("office"),fleet:()=>bNavTab("fleet"),money:()=>bNavTab("biz"),grow:()=>bNavTab("biz"),people:()=>bNavTab("people"),biz:()=>bNavTab("biz")};
   body=`${bHud()}${bTabs()}${bCoachCard()}<div class="gpanel">${P[G.tab]()}</div>`;if(G.call)body+=bCallScr();else if(G.lastOut)body+=bOutScr()}
  const y=scrollY;el.innerHTML=`${bTop()}<div class="game">${body}</div>`;
  const ab=el.querySelector(".gtopb");el.style.setProperty("--abh",(ab?ab.offsetHeight:0)+"px");
@@ -9802,7 +9821,7 @@ function bRemind(){if(G.remOff||!G.drv||!G.drv.length)return;G.remS=G.remS||{};c
  bCal().forEach(x=>{const left=x.d-G.day,key=x.t+"|"+x.w;if(left>7)return;const st=left<0?"o":left<=2?"s":"w";if(G.remS[key]&&G.remS[key][0]===x.d&&G.remS[key][1]<=st)return;
   if(G.remS[key]&&G.remS[key][0]===x.d&&st==="w")return;G.remS[key]=[x.d,st];out.push(`${x.t} · ${x.w}: ${left<0?`overdue since ${bfds(x.d)}`:left===0?"due today":`due ${bfds(x.d)} (${left} day${left>1?"s":""})`}`)});
  try{if(bDow(G.day)===1&&bLastWeekRecs().length&&!G.did.anal&&G.remS.anal!==bWeek()){G.remS.anal=bWeek();out.push("Tachograph analysis: last week's records are in. Check them and debrief drivers this week.")}}catch(e){}
- if(out.length)bMsg("Office reminders",(out.length>1?"Coming up:\n• ":"")+out.slice(0,6).join("\n• ")+(out.length>6?`\n• and ${out.length-6} more in Fleet › Due dates`:"")+"\n\nOffice and Fleet tabs. Turn these reminders off in Grow.",null,"rem")}
+ if(out.length)bMsg("Office reminders",(out.length>1?"Coming up:\n• ":"")+out.slice(0,6).join("\n• ")+(out.length>6?`\n• and ${out.length-6} more in Fleet › Checks and dates`:"")+"\n\nSee the Office and Fleet tabs. Turn these reminders off in Settings.",null,"rem")}
 const _bMor9=bMorning;bMorning=function(){_bMor9();try{bRemind()}catch(e){console.error(e)}};
 const _bGrow9=bGrow;bGrow=function(){return _bGrow9()+`<h3 class="gh">Reminders</h3><div class="gform"><div class="gfh"><b>Office reminders on the phone</b><small>A message each morning when inspections, downloads, licence checks and other dates are due within 7 days or overdue. Handy while you learn; switch off when you'd rather keep track yourself.</small></div><div class="seg2"><button type="button" class="${G.remOff?"":"on"}" data-a="remset" data-v="1">On</button><button type="button" class="${G.remOff?"on":""}" data-a="remset" data-v="0">Off</button></div></div>`};
 const _bAct9d=bActPlus;bActPlus=function(a,v){if(a==="remset"){G.remOff=v==="0"?1:0;if(!G.remOff){G.remS={};bRemind()}bToast(G.remOff?"Reminders off.":"Reminders on.");bSave();bRender();return 1}return _bAct9d(a,v)};
@@ -9814,7 +9833,7 @@ const BSUBG={grow:{"Achievements":"Your firm","The road to ten lorries":"Your fi
  money:{"Cash-flow forecast":"Cash","Money owed to you":"Cash","Bank statement":"Cash","Profit and loss":"Profit","Your real costs":"Profit","Rate card":"Prices","VAT":"VAT"},
  fleet:{"Lorries":"Lorries","Trailers and tail lifts":"Lorries","London and clean air zones":"Lorries","Drivers":"Drivers","Coming up: next 8 weeks":"Checks","Daily walkaround checks":"Checks","Open defects":"Checks"}};
 const BSUBL={"Trailers and tail lifts":"Trailers","London and clean air zones":"London and CAZ","Coming up: next 8 weeks":"Due dates","Daily walkaround checks":"Walkarounds","Open defects":"Defects","Licence and policies":"Licence","Cash-flow forecast":"Cash flow","Money owed to you":"Owed to you","Bank statement":"Bank","Undertakings on your licence":"Undertakings","The road to ten lorries":"Goals","Your real costs":"Real costs","Profit and loss":"Profit and loss"};
-function bJumpBar(){const el=bEl&&bEl();if(!el||!G||G.ts||G.stage==="setup"||G.over||!["office","fleet","money","grow"].includes(G.tab))return;const pn=el.querySelector(".gpanel");if(!pn)return;
+function bJumpBar(){if(typeof BNAVT!=="undefined")return;const el=bEl&&bEl();if(!el||!G||G.ts||G.stage==="setup"||G.over||!["office","fleet","money","grow"].includes(G.tab))return;const pn=el.querySelector(".gpanel");if(!pn)return;
  const kids=[...pn.children],groups=[];{const f=kids[0];if(f&&!f.matches("h3.gh")){const ov=document.createElement("h3");ov.className="gh";ov.dataset.syn=1;ov.textContent=G.tab==="grow"?"Your firm":"Overview";f.before(ov);kids.unshift(ov)}}
  kids.forEach(k=>{if(k.matches("h3.gh")){const n=(k.childNodes[0]&&k.childNodes[0].textContent||k.textContent).trim(),gn=(BSUBG[G.tab]||{})[n];
   if(gn==="-"){k.remove();groups.push({skip:1,els:[]});return}
@@ -10078,6 +10097,8 @@ const BTI={today:'<circle class="f" cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.
  office:'<path class="f" d="M4.5 20.5V5.8c0-.8.6-1.4 1.4-1.4h7.7c.8 0 1.4.6 1.4 1.4v14.7z"/><path class="f" d="M15 9.5h3.1c.8 0 1.4.6 1.4 1.4v9.6H15"/><path d="M3 20.5h18M8 8h3.5M8 11.5h3.5M8 15h3.5"/>',
  fleet:'<path class="f" d="M2.8 6.2h10.7v10H2.8z"/><path class="f" d="M13.5 9.2h3.8l2.9 3.4v3.6h-6.7z"/><circle cx="6.6" cy="17.6" r="1.9"/><circle cx="16.8" cy="17.6" r="1.9"/>',
  money:'<circle class="f" cx="12" cy="12" r="9"/><path d="M14.6 8.4c-.6-1-1.5-1.5-2.6-1.5-1.6 0-2.6 1.1-2.6 2.6v6.6M8.2 12.2h4.8M8.2 16.1h7"/>',
+ people:'<circle class="f" cx="9" cy="8" r="3.6"/><path class="f" d="M2.8 20c0-3.6 2.8-6 6.2-6s6.2 2.4 6.2 6z"/><path d="M15.5 4.6a3.4 3.4 0 0 1 0 6.6M17.5 14.4c2.2.7 3.7 2.8 3.7 5.6"/>',
+ biz:'<rect class="f" x="3" y="7.5" width="18" height="12.5" rx="2"/><path d="M9 7.5V5.2c0-.6.5-1 1-1h4c.6 0 1 .4 1 1v2.3M3 13h18"/>',
  grow:'<rect class="f" x="3.8" y="13.4" width="4" height="6.8" rx="1"/><rect class="f" x="10" y="9.4" width="4" height="10.8" rx="1"/><rect class="f" x="16.2" y="4.6" width="4" height="15.6" rx="1"/>'};
 const _bTabsArt=bTabs;bTabs=function(){return _bTabsArt().replace(/(<button type="button" data-a="tab" data-v="(\w+)"[^>]*>)<svg[^>]*>[\s\S]*?<\/svg>/g,(m,b,k)=>BTI[k]?`${b}<svg class="i tbi" viewBox="0 0 24 24" aria-hidden="true">${BTI[k]}</svg>`:m)};
 
@@ -10724,7 +10745,7 @@ function bMomShow(){if(!bInGame()||!G.mq||!G.mq.length||(G.phase==="run"&&G.run)
  const el=document.createElement("div");el.className="bmom "+c.tone;el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-labelledby","bmomt");
  el.innerHTML=`${good?`<div class="fconf">${Array.from({length:26},(_,i)=>`<i style="--x:${Math.random()*100}%;--d:${(Math.random()*.6).toFixed(2)}s;--r:${Math.round(Math.random()*360)}deg;--c:${["var(--acc,#0a62c9)","#18794e","#d99a00","#8fb3f0"][i%4]}"></i>`).join("")}</div>`:""}
  <div class="bmc"><div class="bmart">${c.art}</div><small class="bmk">${esc(c.kick)}</small><h2 id="bmomt">${esc(c.h)}</h2><p>${esc(c.p)}</p>${c.b}</div>`;
- const close=go=>{el.classList.add("out");setTimeout(()=>{el.remove();if(go){if(go==="grow|Your firm"){G.sub=G.sub||{};G.sub.grow="Your firm";G.tab="grow";bSave();bRender()}else bAct("dgo",go)}else setTimeout(bMomShow,300)},240)};
+ const close=go=>{el.classList.add("out");setTimeout(()=>{el.remove();if(go){bAct("dgo",go)}else setTimeout(bMomShow,300)},240)};
  el.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g)return close(g.dataset.go);if(e.target.closest("[data-ok]"))close()});
  document.body.appendChild(el);bSfx(good?"fanfare":"alert");const b=el.querySelector(".bmb .btn");if(b)b.focus({preventScroll:true})}
 // hooks
@@ -11130,7 +11151,7 @@ function bGCard(where){const L=bGbk().filter(b=>!b.x&&b.day>=G.day&&!(b.done&&b.
 const _bRenGar=bRender;bRender=function(){_bRenGar();if(typeof document==="undefined"||!G||G.stage!=="run")return;
  try{const el=bEl&&bEl();if(!el||el.querySelector(".gbkc"))return;
   if(G.tab==="today"){const h=bGCard("yard");if(!h)return;const a=el.querySelector(".baway")||el.querySelector(".bdepot");if(a)a.insertAdjacentHTML("afterend",h)}
-  else if(G.tab==="fleet"&&(!G.sub||!G.sub.fleet||/^lorr/i.test(G.sub.fleet))){const f=el.querySelector(".bveh");if(f)f.insertAdjacentHTML("beforebegin",bGCard("fleet"))}}catch(e){console.error(e)}};
+  else if(G.tab==="fleet"&&G.nav&&G.nav.fleet==="lorries"&&(!G.navp||!G.navp["fleet.lorries"]||G.navp["fleet.lorries"]==="Lorries")){const f=el.querySelector(".bveh");if(f)f.insertAdjacentHTML("beforebegin",bGCard("fleet"))}}catch(e){console.error(e)}};
 
 // ---------- v20: more of a real transport manager's office (Mitchell's list) ----------
 // Fines and notices, working time records, incidents and claims (+ insurance renewal), training records,
@@ -11489,7 +11510,7 @@ function bAttFixC(c){if(c.at)return;const g=bAttGen(c,"c"+c.id);c.at=g.at;c.tr=g
 const _bHireM=bHire;bHire=function(c,rate){const d=_bHireM(c,rate);try{if(c.at){d.at=Object.assign({},c.at);d.tr=c.tr}bAttFix(d);if(G.ctr&&G.ctr.ded&&G.stage!=="setup"){d.ded=1;d.morale=Math.max(0,(d.morale||70)-5)}d.st={jobs:0,ot:0,late:0,km:0,lit:0,sick:0}}catch(e){}return d};
 // ---- inject buttons and the team card ----
 const _bRenM=bRender;bRender=function(){_bRenM();if(typeof document==="undefined"||!G||G.stage!=="run")return;try{bMgrMig();const el=bEl&&bEl();if(!el)return;
- if(G.tab==="fleet"){el.querySelectorAll("details.bdrv3[data-vx^=d]").forEach(x=>{const id=+x.dataset.vx.slice(1);if(x.querySelector(".dpbtn"))return;const f=x.querySelector(".dfoot")||x.querySelector(".dmet");if(f)f.insertAdjacentHTML("afterend",`<button type="button" class="btn line sm dpbtn" data-a="dprof" data-v="${id}">Full profile</button>`)});
+ if(G.tab==="fleet"||G.tab==="people"){el.querySelectorAll("details.bdrv3[data-vx^=d]").forEach(x=>{const id=+x.dataset.vx.slice(1);if(x.querySelector(".dpbtn"))return;const f=x.querySelector(".dfoot")||x.querySelector(".dmet");if(f)f.insertAdjacentHTML("afterend",`<button type="button" class="btn line sm dpbtn" data-a="dprof" data-v="${id}">Full profile</button>`)});
   const first=el.querySelector("details.bdrv3");if(first&&!el.querySelector(".squad")&&first.offsetParent!==null)first.insertAdjacentHTML("beforebegin",bSquad());
   el.querySelectorAll("details.bveh:not(.bdrv3)").forEach(x=>{if(x.querySelector(".vpbtn"))return;const b=x.querySelector("[data-a=ts][data-v^=pmi],[data-a=vrem]");const id=b?+(b.dataset.v.replace(/\D/g,"")):null;if(id==null||!bVeh(id))return;const at=x.querySelector(".bvact")||x.querySelector(".vrm");if(at)at.insertAdjacentHTML("beforebegin",`<button type="button" class="btn line sm vpbtn" data-a="vprof" data-v="${id}">Full spec</button>`)})}}catch(e){console.error(e)}};
 const _bActM=bAct;bAct=function(a,v,el){try{
@@ -11602,7 +11623,7 @@ const FMA={
   else if(i===1){c.rel=Math.min(1.15,c.rel+.06);c.gr=G.day+91;c.cut=.03;m.out=["mid","Volume for price","3% off their rates in return for more work. More jobs, thinner margins: check your costing."]}
   else{c.rel=Math.max(.4,c.rel-.06);if(G.brd)G.brd.conf=Math.max(0,G.brd.conf-2);m.out=["bad","Skipped","Missing a key account's review tells them they're not important. Rivals will be happy to turn up."]}},
  amb:(m,i)=>{const B=G.brd;if(!B){m.out=["mid","Noted",""];return}m.k="mkt";const k=["steady","grow","expand"][i];bBrdSet(k);
-  m.out=["ok",`Agreed: ${BAMB[k][0]}`,`Helen will judge the quarter on these targets: see Grow > Board.${k==="expand"?" She's put £12,000 into the firm to help you add a lorry.":""}`]},
+  m.out=["ok",`Agreed: ${BAMB[k][0]}`,`Helen will judge the quarter on these targets: see Business > Board.${k==="expand"?" She's put £12,000 into the firm to help you add a lorry.":""}`]},
  invest:(m,i)=>{m.k="fin";if(i===0){bPay(10000,`Investment from ${BINV.n} (new shares)`,"bank");m.out=["ok","£10,000 invested","Shares, not income: it's not in your profit and loss, but it's cash in the bank and counts toward financial standing."]}
   else{G.drv.forEach(d=>{if(!d.agency)bMor(d,8)});m.out=["ok","Team bonus","Helen funds a thank-you bonus for the drivers. Morale up across the yard."]}},
  bplan:(m,i)=>{const B=G.brd;m.k="mkt";if(!B){m.out=["mid","Noted",""];return}B.focus=["profit","ontime","ocrs","people"][i];m.out=["mid","Improvement plan agreed",`Helen will weigh ${["profit","on-time delivery","compliance (OCRS)","your people"][i]} double next quarter.`]},
@@ -11624,7 +11645,7 @@ function bBrdT(k){const a=BAMB[k],v=Math.max(1,G.veh.length),T=[{k:"profit",t:"P
  if(a[5])T.push({k:"growth",t:"Add a lorry this quarter",need:G.veh.length+1,u:""});return T}
 function bBrdSet(k){const B=G.brd;B.amb=k;B.tg=bBrdT(k);if(k==="expand"&&B.inv!==G.q){B.inv=G.q;bPay(12000,`Investment from ${BINV.n} to fund growth (new shares)`,"bank")}}
 function bBrdNewQ(){const B=G.brd;B.q=G.q;B.c={jobs:0,ot:0};B.left=0;B.v0=G.veh.length;B.amb=B.amb||"grow";B.tg=bBrdT(B.amb);
- bFMsg(BINV.n,`New quarter, new targets. How ambitious are we? I'll judge you on what we agree, and the targets will be in Grow > Board.`,"amb",{},["Steady: protect the licence and make a profit","Grow: stretch targets, normal backing","Expand: big targets, and I'll back a new lorry"]);
+ bFMsg(BINV.n,`New quarter, new targets. How ambitious are we? I'll judge you on what we agree, and the targets will be in Business > Board.`,"amb",{},["Steady: protect the licence and make a profit","Grow: stretch targets, normal backing","Expand: big targets, and I'll back a new lorry"]);
  bKeyQbr()}
 function bBrdProg(t){const P=G.pl.cur||{},B=G.brd;if(t.k==="profit"){const v=(P.sales||0)-bPlCost(P);return[v,v>=t.need,`£${Math.round(v).toLocaleString("en-GB")} of £${t.need.toLocaleString("en-GB")}`,Math.max(0,Math.min(1,v/t.need))]}
  if(t.k==="ontime"){const r=B.c.jobs?B.c.ot/B.c.jobs*100:100;return[r,r>=t.need,B.c.jobs?`${Math.round(r)}% of ${B.c.jobs} jobs (need ${t.need}%)`:`No deliveries yet (need ${t.need}%)`,Math.min(1,r/100)]}
@@ -11954,7 +11975,7 @@ const _bProfXP2=bProfX;bProfX=function(d){let h=_bProfXP2(d);try{const x=bP2Prof
 const _bProfXActP2=bProfXAct;bProfXAct=function(d,a,v,U){if(a==="neg"){U.el.remove();bNegOpen("review",d);return}return _bProfXActP2(d,a,v,U)};
 // 1-to-1s reveal personality
 const _bCaP2=bCaMorning;bCaMorning=function(){const today=(G.cact||[]).filter(a=>a.day===G.day&&a.k==="121");_bCaP2();try{today.forEach(a=>{const d=bDrv(a.d);if(!d)return;const k=bHpReveal(d);if(k)bMsg(d.n,`(From the 1-to-1) You've got a better feel for ${d.n}: ${bHpTxt(k,d.hp[k])}.`,null,"info")})}catch(e){}};
-function bAppHTML(){const L=G.appc||[];return `<div class="gform appc"><div class="gfh"><b>Apprentices</b><small>LGV driver C+E, level 2: about 13 months</small></div>
+function bAppHTML(){const L=G.appc||[];return `<h3 class="gh">Apprentices</h3><div class="gform appc"><div class="gfh"><b>Apprentices</b><small>LGV driver C+E, level 2: about 13 months</small></div>
  <p class="small muted">Training is fully funded for apprentices under 25 at firms that don't pay the levy, there's a £2,000 hiring payment (half at 90 days, half at a year), and no employer's NI under 25. They start on a car licence: they can't drive a lorry until they pass. Minimum £8.00 an hour in year one.</p>
  ${L.length?L.map((c,i)=>`<div class="stfk"><div><b>${esc(c.full)}, ${c.age}</b><small>${esc(bTrait(c.tr)[1])} · potential ${c.punc?`${Math.max(1,c.pot-c.punc)}–${Math.min(20,c.pot+c.punc)}`:c.pot}</small></div><div class="stfb">${c.punc?`<button type="button" class="gmini" data-a="appint" data-v="${i}">Interview</button>`:""}<button type="button" class="gmini" data-a="apphire" data-v="${i}">Take on</button></div></div>`).join("")
   :`<button type="button" class="btn line sm" data-a="appad">Advertise on Find an apprenticeship · free</button>`}</div>`}
@@ -12023,7 +12044,7 @@ function bLmMake(src,who){const t=gpick(["r18","r26","artic","artic"]),age=src==
 function bLmWeek(){G.lm=(G.lm||[]).filter(l=>l.ends>G.day&&!l.sold);while(G.lm.length<5)G.lm.push(bLmMake(gpick(["dealer","dealer","auction","auction"])));
  (G.sell||[]).forEach(s=>{const v=bVeh(s.v);if(!v)return;const amt=Math.round(s.val*(.7+Math.random()*.4)/100)*100;bLmRemove(v);bPay(amt,`Sold at auction: ${BV[v.t].n} ${v.reg}`,"capex");bMsg("Commercial vehicle auction",`Your ${v.reg} sold for £${amt.toLocaleString("en-GB")} (guide £${s.val.toLocaleString("en-GB")}).`,null,"info")});G.sell=[]}
 function bLmRemove(v){G.jobs.forEach(j=>{if(j.a&&j.a.v===v.id)j.a=null});G.veh=G.veh.filter(x=>x!==v);G.gbk=(G.gbk||[]).filter(b=>b.v!==v.id);G.trl=(G.trl||[]).filter(t=>t.v!==v.id)}
-function bLmBuy(L){if(G.veh.length>=G.lic.auth)return"You're at your licence authority: apply for a variation (Grow > Licence) first.";if(G.cash-L.price<-(G.od||0))return"Not enough money (including your overdraft).";
+function bLmBuy(L){if(G.veh.length>=G.lic.auth)return"You're at your licence authority: apply for a variation (Office > Licence > Changes) first.";if(G.cash-L.price<-(G.od||0))return"Not enough money (including your overdraft).";
  const s=G.mq?G.mq.length:0,v=bAddVeh(L.t,"lease");if(G.mq&&!L.moment)G.mq.length=s;v.how="buy";v.age=L.age;v.km=L.km;v.reg=bReg(L.age);v.euro=L.euro;v.bought=L.price;
  const w=(100-L.cond)/100;v.ty=v.ty.map(()=>+Math.max(2,(12-w*9+Math.random()*2)).toFixed(1));v.brk={svc:Math.round(64-w*16),sec:Math.round(40-w*12),park:Math.round(26-w*9)};
  for(let i=0;i<L.hid;i++)v.faults.push({txt:gpick(["Air leak at a brake chamber","Worn kingpin bushes","Cracked exhaust bracket","Oil leak from the gearbox","Corroded brake pipe","Worn anti-roll bar links"]),sev:2,day:G.day,fixed:0,hidden:1});
@@ -12152,9 +12173,9 @@ function bDhHTML(){bRnMig();const gk=n=>Math.abs(n)>=1000?(n<0?"−":"")+"£"+(M
  return `<h3 class="gh">Data</h3><div class="gform dhub"><div class="gfh"><b>Lorries: last 4 weeks</b><small>Revenue from the jobs each lorry did, against fuel, repairs and its lease or depreciation</small></div>
  ${bBarChart({title:"Profit by lorry, last 4 weeks",data:rows.map(r=>({v:Math.round(r.pr),l:r.v.reg,h:`${r.v.reg}: revenue £${Math.round(r.rev).toLocaleString("en-GB")}, costs £${Math.round(r.cost).toLocaleString("en-GB")}`})),xh:"Lorry",vn:"Profit",empty:"Run a few days to see your lorries' figures."})}
  ${tbl(["Lorry","Km","Sales","Per km","Profit"],rows.map(r=>`<div class="dhr"><span><b>${esc(r.v.reg)}</b><small>${BV[r.v.t].n} · ${r.jobs} job${r.jobs===1?"":"s"}${r.v.dep2?" · depot 2":""}</small></span><span>${Math.round(r.km).toLocaleString("en-GB")}</span><span>${gk(r.rev)}</span><span>${r.km?(r.ppk*100).toFixed(0)+"p":"–"}</span><span class="${r.pr>=0?"atg":"atb"}">${gk(r.pr)}</span></div>`))}</div>
- <div class="gform dhub"><div class="gfh"><b>Drivers: last 4 weeks</b><small>Like a league table: tap a name in Fleet > Drivers for the full profile</small></div>
+ <h3 class="gh">Driver data</h3><div class="gform dhub"><div class="gfh"><b>Drivers: last 4 weeks</b><small>Like a league table: tap a name in People > Drivers for the full profile</small></div>
  ${tbl(["Driver","Jobs","On time","Sales","Form"],G.drv.filter(d=>!d.agency).map(d=>{const a=Dd[d.id]||[0,0,0],fl=d.st&&d.st.km?(d.st.lit/d.st.km*100).toFixed(1):"–";return `<div class="dhr"><span><b>${esc(d.n)}</b><small>${d.app?"Apprentice":esc(bTrait(d.tr||"steady")[1])}${fl!=="–"?" · "+fl+" l/100 km":""}</small></span><span>${a[0]}</span><span>${a[0]?Math.round(a[1]/a[0]*100)+"%":"–"}</span><span>${gk(a[2])}</span><span class="${BFORM(bForm(d))[1]}">${["Bad","Poor","Steady","Good","Great"][Math.max(0,Math.min(4,bForm(d)+2))]}</span></div>`}))}</div>
- <div class="gform dhub"><div class="gfh"><b>Customers: last 8 weeks</b><small>Who pays the bills, how reliably you serve them and how they pay</small></div>
+ <h3 class="gh">Customer data</h3><div class="gform dhub"><div class="gfh"><b>Customers: last 8 weeks</b><small>Who pays the bills, how reliably you serve them and how they pay</small></div>
  ${tbl(["Customer","Jobs","On time","Sales","Pays"],Object.values(G.cust||{}).filter(c=>(c.h||[]).some(x=>x[0]>G.day-56)).sort((a,b)=>bCRev(b,56)-bCRev(a,56)).map(c=>{const L=c.h.filter(x=>x[0]>G.day-56);return `<div class="dhr"><span><b>${esc(c.n)}</b><small>${c.st==="lost"?"Lost":bKeyAcc().includes(c)?"Key account":""}</small></span><span>${L.length}</span><span>${Math.round(bCOt(c,56)*100)}%</span><span>${gk(bCRev(c,56))}</span><span class="${c.r==="good"?"atg":c.r==="slow"?"atw":"atb"}">${c.r==="good"?"Prompt":c.r==="slow"?"Slow":"Risky"}</span></div>`}))}</div>`}
 const _bMoneyRn=bMoney;bMoney=function(){const h=_bMoneyRn();try{if(!G||G.stage!=="run")return h;return h+bDhHTML()}catch(e){console.error(e);return h}};
 // ---------- career ----------
@@ -12183,7 +12204,7 @@ function bCareerSheet(){const E=G.car&&G.car.end;if(!E)return;const el=document.
 function bPolHTML(){bRnMig();return `<h3 class="gh">Policies</h3><div class="gform pols"><div class="gfh"><b>How you run the firm</b><small>Your tactics: each choice moves costs, morale, customers and compliance at once</small></div>
  ${BPOL.map(([k,n,opts])=>{const cur=opts.find(o=>o[0]===G.pol[k])||opts[1];return `<div class="polr"><b>${n}</b><div class="ngs">${opts.map(o=>`<button type="button" class="gmini${o[0]===G.pol[k]?" on":""}" data-a="pol" data-v="${k}|${o[0]}" aria-pressed="${o[0]===G.pol[k]}">${o[1]}</button>`).join("")}</div><small>${cur[2]}</small></div>`}).join("")}
  <p class="small muted">Drivers dislike constant change: switching a policy again within a week costs morale.</p></div>`}
-function bDlgHTML(){bRnMig();return `<div class="gform dlgc"><div class="gfh"><b>Delegation</b><small>Hand routine decisions to your staff. Better staff decide better; you're still responsible.</small></div>
+function bDlgHTML(){bRnMig();return `<h3 class="gh">Delegation</h3><div class="gform dlgc"><div class="gfh"><b>Delegation</b><small>Hand routine decisions to your staff. Better staff decide better; you're still responsible.</small></div>
  ${BDLG.map(([k,n,w,roles])=>{const s=bDlgWho(k);return `<label class="gchk${s?"":" dis"}"><input type="checkbox" data-a="dlg" data-v="${k}" ${G.dlg[k]&&s?"checked":""} ${s?"":"disabled"}><span><b>${n}</b><small>${s?`${esc(s.n)} (${BSTF[s.r][1].toLowerCase()} ${s.sk}): ${w.toLowerCase()}`:`Needs a ${roles.map(r=>BSTF[r][0].toLowerCase()).join(" or ")}`}</small></span></label>`}).join("")}
  ${G.dlog.length?`<details class="small"><summary>What they've handled (${G.dlog.length})</summary>${G.dlog.slice(0,12).map(x=>`<p class="small">${bfds(x.day)}: ${esc(x.t)}</p>`).join("")}</details>`:""}</div>`}
 function bD2HTML(){bRnMig();const D=G.dep2,S=bD2Sites();let body="";
@@ -12216,6 +12237,101 @@ const _bMorRn=bMorning;bMorning=function(){_bMorRn();try{bRnMig();bD2Daily();if(
 const _bEndRn=bEndDay;bEndDay=function(){let pre=[];try{bRnMig();pre=(G.trips||[]).map(t=>({d:t.d,v:t.v,km:t.segs.reduce((a,s)=>a+(s.km||0),0)}))}catch(e){}const r=_bEndRn.apply(this,arguments);try{bDhDay(pre,G.res);bPolDaily(G.res);bDlgRun()}catch(e){console.error(e)}return r};
 const _bWkRn=bWeekClose;bWeekClose=function(){bRnMig();const pre={};G.drv.forEach(d=>pre[d.id]=d.wk.dr+d.wk.wo);try{bD2Pre()}catch(e){}const r=_bWkRn.apply(this,arguments);try{bPolWeek(pre);bD2Week();bCarWeek();if((G.mv&&G.mv.st==="booked")||(G.pi&&G.pi.st!=="done"))bPolFlag()}catch(e){console.error(e)}return r};
 try{Object.assign(window.__boss,{bMorning:()=>bMorning(),bEndDay:()=>bEndDay(),bNextDay:()=>bNextDay(),bAct:(a,v)=>bAct(a,v),bDlgRun,bD2Week,bCarScore,bCareerEnd,bDhHTML})}catch(e){}
+
+// ---------- v24 navigation: People / Fleet / Office / Business hubs (Mitchell: "scrolling should be minimal, grouped better, logical") ----------
+// Every section the old Office, Fleet, Money and Grow tabs drew is collected (split at its <h3 class="gh"> heading) and filed into a
+// section on one of four hub tabs. A hub is a grid of tiles with live status; a section opens with a back button and, when it has
+// more than one page, a segmented control (never more than four, never scrolling sideways).
+const BNAV={
+ people:{t:"People",secs:[
+  ["team","Drivers","users",["Team"]],["recruit","Recruit","plus",["Find drivers","Apprentices","Agency"]],["staff","Office staff","office",["Staff","Delegation"]],
+  ["quals","Licences and training","doc",["Qualifications","Training records"]],["hours","Working time","clock",["Working time"]]]},
+ fleet:{t:"Fleet",secs:[
+  ["lorries","Lorries","truck",["Lorries","Trailers"]],["checks","Checks and dates","check",["Due dates","Walkarounds","Defects"]],
+  ["buy","Buy and sell","coin",["New","Used"]],["caz","London and CAZ","shield",["London and CAZ"]]]},
+ office:{t:"Office",secs:[
+  ["todo","To do","check",["To do"]],["tacho","Tachographs","clock",["Tachographs"]],["licence","Licence","shield",["Licence","Changes","Undertakings","Second depot"]],
+  ["fines","Fines and notices","doc",["Fines"]],["safety","Safety and insurance","alert",["Incidents","Risk","Insurance"]],["audit","Audit and data","book",["Audit","Data protection"]]]},
+ biz:{t:"Business",secs:[
+  ["overview","Overview and data","trend",["Overview","Lorries","Drivers","Customers"]],["cash","Cash","bank",["Cash flow","Owed","Bank","VAT"]],["profit","Profit and prices","coin",["Profit and loss","Real costs","Rate card"]],
+  ["cust","Customers","users",["Accounts","Contracts"]],["market","Market and rivals","map",["Market"]],["board","Board","star",["Board"]],
+  ["policy","Policies","book",["Policies"]],["firm","Your firm","trophy",["Firm","Goals","Season","Career"]]]}};
+// source tab + heading -> [tab, section, page]; "-" drops it (it lives in Settings)
+const BNAVM={
+ "fleet|Overview":["fleet","lorries","Lorries"],"fleet|Lorries":["fleet","lorries","Lorries"],"fleet|Drivers":["people","team","Team"],"fleet|Trailers and tail lifts":["fleet","lorries","Trailers"],
+ "fleet|London and clean air zones":["fleet","caz","London and CAZ"],"fleet|Coming up: next 8 weeks":["fleet","checks","Due dates"],"fleet|Daily walkaround checks":["fleet","checks","Walkarounds"],"fleet|Open defects":["fleet","checks","Defects"],
+ "office|Overview":["office","todo","To do"],"office|Tachographs":["office","tacho","Tachographs"],"office|Drivers":["people","quals","Qualifications"],"office|Licence and policies":["office","licence","Licence"],
+ "office|Fines and notices":["office","fines","Fines"],"office|Working time records":["people","hours","Working time"],"office|Training records":["people","quals","Training records"],
+ "office|Incidents and claims":["office","safety","Incidents"],"office|Risk assessments":["office","safety","Risk"],"office|Your operator licence":["office","licence","Licence"],
+ "office|Data protection":["office","audit","Data protection"],"office|Compliance audit":["office","audit","Audit"],"office|Accounts":["biz","cash","VAT"],"office|Debriefs and discipline":["people","team","Team"],
+ "money|Overview":["biz","overview","Overview"],"money|Cash-flow forecast":["biz","cash","Cash flow"],"money|Profit and loss":["biz","profit","Profit and loss"],"money|VAT":["biz","cash","VAT"],
+ "money|Your real costs":["biz","profit","Real costs"],"money|Rate card":["biz","profit","Rate card"],"money|Money owed to you":["biz","cash","Owed"],"money|Bank statement":["biz","cash","Bank"],"money|Data":["biz","overview","Lorries"],"money|Driver data":["biz","overview","Drivers"],"money|Customer data":["biz","overview","Customers"],"grow|Apprentices":["people","recruit","Apprentices"],"grow|Delegation":["people","staff","Delegation"],
+ "grow|Overview":["biz","firm","Firm"],"grow|Board":["biz","board","Board"],"grow|Customers":["biz","cust","Accounts"],"grow|Contracts":["biz","cust","Contracts"],"grow|Policies":["biz","policy","Policies"],
+ "grow|Season":["biz","firm","Season"],"grow|Rivals":["biz","market","Market"],"grow|Your licence":["office","licence","Licence"],"grow|Licence changes":["office","licence","Changes"],
+ "grow|Undertakings on your licence":["office","licence","Undertakings"],"grow|Get a lorry":["fleet","buy","New"],"grow|Used lorries":["fleet","buy","Used"],"grow|Office and workshop staff":["people","staff","Staff"],
+ "grow|Recruit":["people","recruit","Find drivers"],"grow|Agency drivers":["people","recruit","Agency"],"grow|Insurance":["office","safety","Insurance"],"grow|Achievements":["biz","firm","Goals"],
+ "grow|The road to ten lorries":["biz","firm","Goals"],"grow|Second depot":["office","licence","Second depot"],"grow|Career":["biz","firm","Career"],"grow|Trophy cabinet":["biz","firm","Career"],"grow|Quarters":["biz","firm","Career"],
+ "grow|Game":"-","grow|Reminders":"-"};
+const BNAVDEF={fleet:["fleet","lorries","Lorries"],office:["office","todo","To do"],money:["biz","cash","Cash flow"],grow:["biz","firm","Firm"]};
+const BNAVT=["people","fleet","office","biz"];
+Object.assign(P,{user:"M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20c0-3.3 3.6-6 8-6s8 2.7 8 6",users:"M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c0-3 2.9-5.4 6.5-5.4s6.5 2.4 6.5 5.4M16 4.3a3.5 3.5 0 0 1 0 6.6M17.5 14.8c2.4.6 4 2.6 4 5.2",bank:"M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18",office:"M5 21V4h10v17M15 9h4v12M3 21h18M8 8h4M8 12h4M8 16h4",chev:"M9 6l6 6-6 6",chevl:"M15 6l-6 6 6 6",coin:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM14.6 8.4c-.6-1-1.5-1.5-2.6-1.5-1.6 0-2.6 1.1-2.6 2.6v6.6M8.2 12.2h4.8M8.2 16.1h7"});
+let BNC=null;// chunks cache for one render
+function bNavChunks(){if(BNC)return BNC;const out=[],src={fleet:bFleet,office:bOffice,money:bMoney,grow:bGrow};
+ Object.entries(src).forEach(([s,fn])=>{let html="";try{html=fn()}catch(e){console.error(e);return}const t=document.createElement("template");t.innerHTML=html;let cur={src:s,title:"Overview",nodes:[],head:null};
+  [...t.content.childNodes].forEach(n=>{if(n.nodeType===1&&n.matches("h3.gh")){if(cur.nodes.length||cur.head)out.push(cur);const ti=(n.childNodes[0]&&n.childNodes[0].textContent||n.textContent).trim();cur={src:s,title:ti,nodes:[],head:n}}else if(n.nodeType===1||(n.nodeType===3&&n.textContent.trim()))cur.nodes.push(n)});
+  if(cur.nodes.length||cur.head)out.push(cur)});
+ out.forEach(c=>{const m=BNAVM[c.src+"|"+c.title];c.to=m==="-"?null:m||BNAVDEF[c.src];const box=document.createElement("div");c.nodes.forEach(n=>box.appendChild(n.cloneNode(true)));c.html=box.innerHTML;c.alert=!!box.querySelector("em.bad,.gl.bad,.crow.bad,.bad")});
+ BNC=out;setTimeout(()=>{BNC=null},0);return out}
+const bNavSec=(tab,k)=>BNAV[tab].secs.find(s=>s[0]===k);
+function bNavStat(tab,k){try{const D=G.drv.filter(d=>!d.agency),gk=n=>n>=1000?"£"+(n/1000).toFixed(n>=10000?0:1)+"k":"£"+Math.round(n);
+ const S={team:()=>`${D.length} driver${D.length===1?"":"s"}${D.length?" · morale "+bAvgM():""}`,recruit:()=>(G.cand||[]).length?`${G.cand.length} candidate${G.cand.length>1?"s":""} waiting`:"Advertise to find drivers",
+  staff:()=>{const n=(G.stf||[]).filter(s=>!s.gone).length;return n?`${n} on the payroll`:"Planner, fitter, clerk and more"},quals:()=>{const q=typeof bQDue==="function"?bQDue():[0,0];return q[0]?`${q[0]} due soon${q[1]?`, ${q[1]} overdue`:""}`:"All in date"},
+  hours:()=>`48-hour average over 17 weeks`,lorries:()=>{const v=G.veh.filter(x=>x.vor).length;return `${G.veh.length} lorr${G.veh.length===1?"y":"ies"}${v?` · ${v} off the road`:""}`},
+  checks:()=>{const L=typeof bCal==="function"?bCal().filter(x=>x.d<=G.day+14):[];return L.length?`${L.length} due in 2 weeks`:"Nothing due in 2 weeks"},buy:()=>`${(G.lm||[]).length} used for sale`,caz:()=>"Permits and zone charges",
+  todo:()=>"Coming up and overdue",tacho:()=>"Downloads and analysis",licence:()=>`${G.veh.length} of ${G.lic.auth} vehicles authorised`,fines:()=>{const n=(G.fines||[]).filter(f=>!f.done).length;return n?`${n} open`:"Nothing open"},
+  safety:()=>{const n=(G.incl||[]).filter(x=>x.ins==null||x.ins<0).length;return n?`${n} incident${n>1?"s":""} to deal with`:"Incidents, risk, insurance"},audit:()=>"Audit and data protection",
+  overview:()=>`Bank ${gk(G.cash)} · profit by lorry, driver, customer`,cash:()=>{const o=(G.rec||[]).reduce((a,r)=>a+(r.amt||r.a||0),0);return `${gk(o)} owed to you`},profit:()=>{const P=G.pl&&G.pl.cur||{};const v=(P.sales||0)-bPlCost(P);return `Quarter so far ${v<0?"−":""}${gk(Math.abs(v))}`},
+  cust:()=>{const L=Object.values(G.cust||{}).filter(c=>(c.h||[]).length),w=L.filter(c=>c.watch>=G.day).length;return `${L.length} account${L.length===1?"":"s"}${w?` · ${w} on watch`:""}`},
+  market:()=>`${typeof bEco==="function"?BECO[bEco().ph][0]:"Steady"} economy · ${G.riv.filter(r=>r.alive).length} rivals`,board:()=>G.brd?`Confidence ${G.brd.conf}`:"Targets from day 1",
+  policy:()=>{const P=G.pol||{};return ({budget:"Budget",std:"Standard",premium:"Premium"}[P.svc]||"Standard")+" service"},data:()=>"Profit by lorry, driver, customer",
+  firm:()=>`Level ${typeof bLvAt==="function"?bLvAt(G.fun?G.fun.xp:0):1}${typeof bCarScore==="function"?` · score ${bCarScore()}`:""}`};return S[k]?S[k]():""}catch(e){return ""}}
+function bNavTab(tab){if(typeof document==="undefined")return"";G.nav=G.nav||{};G.navp=G.navp||{};const C=bNavChunks().filter(c=>c.to&&c.to[0]===tab),k=G.nav[tab],sec=k&&bNavSec(tab,k);
+ if(!sec){return `<div class="nhub">${BNAV[tab].secs.map(([sk,t,icn])=>{const cs=C.filter(c=>c.to[1]===sk);if(!cs.length)return"";const al=cs.some(c=>c.alert);
+   return `<button type="button" class="ntile${al?" al":""}" data-a="navs" data-v="${sk}"><span class="nti">${ic(icn)}</span><span class="ntt"><b>${t}</b><small>${esc(bNavStat(tab,sk))}</small></span>${al?'<i class="gdot" aria-label="Needs attention"></i>':""}<span class="nchev">${ic("chev")}</span></button>`}).join("")}</div>`}
+ const cs=C.filter(c=>c.to[1]===k),pages=sec[3].filter(p=>cs.some(c=>c.to[2]===p));let pg=G.navp[tab+"."+k];if(!pages.includes(pg))pg=pages[0];
+ const BNO={"grow|Your licence":0,"office|Your operator licence":1,"office|Licence and policies":2},show=cs.filter(c=>c.to[2]===pg).sort((a,b)=>(BNO[a.src+"|"+a.title]??5)-(BNO[b.src+"|"+b.title]??5));const body=show.map((c,i)=>{const hd=c.head&&!(show.length===1||i===0&&c.title===pg)?`<h3 class="gh ghsub">${esc(c.title)}</h3>`:"";return hd+c.html}).join("");
+ return `<div class="nsec"><div class="nbar"><button type="button" class="nback" data-a="navb" aria-label="Back to ${BNAV[tab].t}">${ic("chevl")}<span>${BNAV[tab].t}</span></button><b>${sec[1]}</b></div>
+ ${pages.length>1?`<div class="nseg" role="tablist">${pages.map(p=>{const al=cs.some(c=>c.to[2]===p&&c.alert);return `<button type="button" role="tab" class="${p===pg?"on":""}" aria-selected="${p===pg}" data-a="navp" data-v="${esc(p)}">${esc(p)}${al&&p!==pg?'<i class="gdot"></i>':""}</button>`}).join("")}</div>`:""}
+ <div class="nbody">${body||`<div class="gempty">${ic("check")}<b>Nothing here yet</b></div>`}</div></div>`}
+// resolve old links ("grow|Season", "fleet|Checks", "office|") and old tab names to the new places
+function bNavGo(tab,name){G.nav=G.nav||{};G.navp=G.navp||{};const n=(name||"").trim();
+ if(!n){G.tab=tab==="money"||tab==="grow"?"biz":tab;G.nav[G.tab]=null;return}
+ const chip={Checks:"Coming up: next 8 weeks","Due dates":"Coming up: next 8 weeks",Walkarounds:"Daily walkaround checks",Defects:"Open defects",Trailers:"Trailers and tail lifts",Work:"Rivals",Licence:"Your licence","Your firm":"Overview","Fleet and staff":"Get a lorry",Goals:"The road to ten lorries",Prices:"Rate card",Cash:"Cash-flow forecast",Profit:"Profit and loss"}[n]||n;
+ let m=BNAVM[tab+"|"+chip];if(!m||m==="-"){for(const t of ["fleet","office","money","grow"]){const x=BNAVM[t+"|"+chip];if(x&&x!=="-"){m=x;break}}}
+ if(!m||m==="-"){for(const t of BNAVT){const s=BNAV[t].secs.find(s=>s[1]===n||s[0]===n||s[3].includes(n));if(s){m=[t,s[0],s[3].includes(n)?n:s[3][0]];break}}}
+ if(!m)m=BNAVDEF[tab]||["biz","overview","Overview"];G.tab=m[0];G.nav[m[0]]=m[1];G.navp[m[0]+"."+m[1]]=m[2]}
+const _bActNav=bAct;bAct=function(a,v,el){try{
+ if(a==="tab"&&G){const t=v==="money"||v==="grow"?"biz":v;if(BNAVT.includes(t)){G.nav=G.nav||{};const again=G.tab===t;if(v==="grow"&&G.tender&&!G.tender.bid){bNavGo("grow","Contracts");bSave();bRender();scrollTo(0,0);return}
+   G.nav[t]=null;G.coach=G.coach||{};G.coach.tabs=G.coach.tabs||{};G.coach.tabs[t]=1;if(t==="biz")G.coach.tabs.money=1;if(t!==G.tab)return _bActNav("tab",t,el);bRender();scrollTo(0,0);return}}
+ if(a==="navs"){G.nav=G.nav||{};G.nav[G.tab]=v;bSave();bRender();scrollTo(0,0);return}
+ if(a==="navb"){G.nav[G.tab]=null;bSave();bRender();scrollTo(0,0);return}
+ if(a==="navp"){G.navp=G.navp||{};G.navp[G.tab+"."+G.nav[G.tab]]=v;bSave();bRender();scrollTo(0,0);return}
+ if(a==="fv"&&G){bNavGo("fleet",v==="chk"?"Checks":"Lorries");bSave();bRender();scrollTo(0,0);return}
+ if(a==="dgo"&&G){const [t,s]=String(v).split("|");bNavGo(t,s);bSave();bRender();scrollTo(0,0);return}
+}catch(e){console.error(e)}return _bActNav(a,v,el)};
+// old saves and old code paths that set G.tab to money/grow directly
+const _bRenNav=bRender;bRender=function(){if(G&&(G.tab==="money"||G.tab==="grow")){const s=G.sub&&G.sub[G.tab];bNavGo(G.tab,s&&s!=="Overview"?s:"");}_bRenNav()};
+try{BCOTAB.money=["today","biz"];BCOTAB.office=["today","office"];BCOTAB.fleet=["today","fleet"];const st=BCO.find(s=>s.id==="money");if(st){st.t="Watch the business";st.x="Business shows your bank, who owes you, cash flow, profit and loss, your rate card, customers and the market. VAT you collect isn't yours: it goes to HMRC every quarter.";st.tgt='[data-a="tab"][data-v="biz"]';const d0=st.done;st.done=()=>!!(G.coach.tabs&&(G.coach.tabs.biz||G.coach.tabs.money))||d0()}
+ const sf=BCO.find(s=>s.id==="fleet");if(sf)sf.x="Fleet shows each lorry's inspection, test and calibration dates, its tyres and faults, and where to buy or sell lorries. Your drivers are under People. Book inspections before they fall due."}catch(e){}
+try{Object.assign(window.__boss,{bNavGo,bNavTab})}catch(e){}
+// candidate cards fold up so a long shortlist doesn't mean a long scroll; the one you're working on stays open
+let BCOPEN=new Set();
+const _bRecNav=bRecruit;bRecruit=function(){let h=_bRecNav();try{if(typeof document==="undefined"||!G||G.stage==="setup")return h;const t=document.createElement("template");t.innerHTML=h;
+ t.content.querySelectorAll(".gform.bcand").forEach(el=>{const b=el.querySelector("[data-a=cchk]");const id=b?b.dataset.v.split("|")[0]:"";const head=el.querySelector(".gfh");if(!head)return;
+  const d=document.createElement("details");d.className="gform bcand bcd";d.dataset.cid=id;if(BCOPEN.has(id))d.open=true;const sm=document.createElement("summary");sm.innerHTML=head.innerHTML+`<span class="bcdc">${ic("chev")}</span>`;head.remove();
+  d.appendChild(sm);const box=document.createElement("div");box.className="bcdb";while(el.firstChild)box.appendChild(el.firstChild);d.appendChild(box);el.replaceWith(d)});return t.innerHTML}catch(e){console.error(e);return h}};
+document.addEventListener("toggle",e=>{const d=e.target;if(d&&d.classList&&d.classList.contains("bcd")){if(d.open)BCOPEN.add(d.dataset.cid);else BCOPEN.delete(d.dataset.cid)}},true);
+const _bActNav2=bAct;bAct=function(a,v,el){if(a==="cchk"||a==="cint"||a==="ctrial"||a==="negc")BCOPEN.add(String(v).split("|")[0]);return _bActNav2(a,v,el)};
 
 // ---------- Study extras (Dec 2026): Listen mode, Key figures drill, Calculation practice ----------
 // Routes: #learn/l<N> (listen to unit N), #learn/f<N> (key figures, unit N), #practise/figures (all units), #practise/calc

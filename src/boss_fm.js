@@ -96,7 +96,7 @@ const FMA={
   else if(i===1){c.rel=Math.min(1.15,c.rel+.06);c.gr=G.day+91;c.cut=.03;m.out=["mid","Volume for price","3% off their rates in return for more work. More jobs, thinner margins: check your costing."]}
   else{c.rel=Math.max(.4,c.rel-.06);if(G.brd)G.brd.conf=Math.max(0,G.brd.conf-2);m.out=["bad","Skipped","Missing a key account's review tells them they're not important. Rivals will be happy to turn up."]}},
  amb:(m,i)=>{const B=G.brd;if(!B){m.out=["mid","Noted",""];return}m.k="mkt";const k=["steady","grow","expand"][i];bBrdSet(k);
-  m.out=["ok",`Agreed: ${BAMB[k][0]}`,`Helen will judge the quarter on these targets: see Grow > Board.${k==="expand"?" She's put £12,000 into the firm to help you add a lorry.":""}`]},
+  m.out=["ok",`Agreed: ${BAMB[k][0]}`,`Helen will judge the quarter on these targets: see Business > Board.${k==="expand"?" She's put £12,000 into the firm to help you add a lorry.":""}`]},
  invest:(m,i)=>{m.k="fin";if(i===0){bPay(10000,`Investment from ${BINV.n} (new shares)`,"bank");m.out=["ok","£10,000 invested","Shares, not income: it's not in your profit and loss, but it's cash in the bank and counts toward financial standing."]}
   else{G.drv.forEach(d=>{if(!d.agency)bMor(d,8)});m.out=["ok","Team bonus","Helen funds a thank-you bonus for the drivers. Morale up across the yard."]}},
  bplan:(m,i)=>{const B=G.brd;m.k="mkt";if(!B){m.out=["mid","Noted",""];return}B.focus=["profit","ontime","ocrs","people"][i];m.out=["mid","Improvement plan agreed",`Helen will weigh ${["profit","on-time delivery","compliance (OCRS)","your people"][i]} double next quarter.`]},
@@ -118,7 +118,7 @@ function bBrdT(k){const a=BAMB[k],v=Math.max(1,G.veh.length),T=[{k:"profit",t:"P
  if(a[5])T.push({k:"growth",t:"Add a lorry this quarter",need:G.veh.length+1,u:""});return T}
 function bBrdSet(k){const B=G.brd;B.amb=k;B.tg=bBrdT(k);if(k==="expand"&&B.inv!==G.q){B.inv=G.q;bPay(12000,`Investment from ${BINV.n} to fund growth (new shares)`,"bank")}}
 function bBrdNewQ(){const B=G.brd;B.q=G.q;B.c={jobs:0,ot:0};B.left=0;B.v0=G.veh.length;B.amb=B.amb||"grow";B.tg=bBrdT(B.amb);
- bFMsg(BINV.n,`New quarter, new targets. How ambitious are we? I'll judge you on what we agree, and the targets will be in Grow > Board.`,"amb",{},["Steady: protect the licence and make a profit","Grow: stretch targets, normal backing","Expand: big targets, and I'll back a new lorry"]);
+ bFMsg(BINV.n,`New quarter, new targets. How ambitious are we? I'll judge you on what we agree, and the targets will be in Business > Board.`,"amb",{},["Steady: protect the licence and make a profit","Grow: stretch targets, normal backing","Expand: big targets, and I'll back a new lorry"]);
  bKeyQbr()}
 function bBrdProg(t){const P=G.pl.cur||{},B=G.brd;if(t.k==="profit"){const v=(P.sales||0)-bPlCost(P);return[v,v>=t.need,`£${Math.round(v).toLocaleString("en-GB")} of £${t.need.toLocaleString("en-GB")}`,Math.max(0,Math.min(1,v/t.need))]}
  if(t.k==="ontime"){const r=B.c.jobs?B.c.ot/B.c.jobs*100:100;return[r,r>=t.need,B.c.jobs?`${Math.round(r)}% of ${B.c.jobs} jobs (need ${t.need}%)`:`No deliveries yet (need ${t.need}%)`,Math.min(1,r/100)]}

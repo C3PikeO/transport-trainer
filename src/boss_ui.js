@@ -9,7 +9,8 @@ function bHud(){const b=bBand(),clock=G.phase==="run"?ghm(G.t):G.phase==="plan"?
  <div><small>Repute</small><span class="grep">${[0,1,2,3,4].map(i=>`<i class="${G.rep>=i+1?"on":G.rep>i?"half":""}">${ic("shield")}</i>`).join("")}</span></div>
  <div><small>OCRS</small><span class="gband ${b[0]}"><i></i>${b[1]}</span></div></div></div>`}
 function bTabs(){const un=G.phone.filter(m=>!m.read||m.ans==null&&bNeedsAns(m)).length,oc=(G.pi&&G.pi.st!=="done"?1:0)+(G.mv&&G.mv.st==="booked"?1:0)+(G.vatR&&!G.vatR.sub?1:0)+(typeof bQDue==="function"&&bQDue()[1]?1:0);
- return `<div class="gtabs btabs">${[["today","Today",ic("sun")],["phone","Phone",ic("phone2"),un],["office","Office",ic("office"),oc],["fleet","Fleet",ic("truck")],["money","Money",ic("bank")],["grow","Grow",ic("plus")]].map(t=>`<button type="button" data-a="tab" data-v="${t[0]}" class="${G.tab===t[0]?"on":""}">${t[2]}<span>${t[1]}</span>${t[3]?`<em class="r">${t[3]}</em>`:""}</button>`).join("")}</div>`}
+ const pq=typeof bQDue==="function"?bQDue()[1]:0,bz=(G.vatR&&!G.vatR.sub?1:0)+(G.brd&&G.brd.conf<35?1:0),oc2=(G.pi&&G.pi.st!=="done"?1:0)+(G.mv&&G.mv.st==="booked"?1:0)+((G.fines||[]).filter(f=>!f.done&&f.due!=null&&f.due-G.day<=7).length);
+ return `<div class="gtabs btabs">${[["today","Today",ic("sun")],["phone","Phone",ic("phone2"),un],["people","People",ic("user"),pq],["fleet","Fleet",ic("truck")],["office","Office",ic("office"),oc2],["biz","Business",ic("bank"),bz]].map(t=>`<button type="button" data-a="tab" data-v="${t[0]}" class="${G.tab===t[0]?"on":""}">${t[2]}<span>${t[1]}</span>${t[3]?`<em class="r">${t[3]}</em>`:""}</button>`).join("")}</div>`}
 const bNeedsAns=m=>m.kind==="def"||m.kind==="gd"||m.kind==="staff"||m.kind==="hol"||m.kind==="quit"||String(m.kind||"").startsWith("fm:");
 // ---------- start, setup ----------
 function bStartScr(){const s=bLoad();
@@ -99,7 +100,7 @@ function bPlanScr(){const today=G.jobs.filter(j=>j.date===G.day&&j.state!=="lost
  ${G.lic.cur?`<div class="gnote">${ic("info")}<span>Curtailed until ${bfds(G.lic.cur.until)}: ${esc((bVeh(G.lic.cur.v)||{}).reg||"")} can't be used.</span></div>`:""}
   <div class="seg2"><button type="button" class="${G.pv!=="week"?"on":""}" data-a="pv" data-v="day">Today</button><button type="button" class="${G.pv==="week"?"on":""}" data-a="pv" data-v="week">This week</button></div>
  ${G.pv==="week"?bWkPlan():`${(()=>{const S=bSuggest();return S.length?`<div class="sugs">${S.map(x=>`<div class="sug">${ic("bolt")}<span>${esc(x[0])}</span><button type="button" class="gmini" data-a="${x[2]}" data-v="${x[3]}">${esc(x[1])}</button></div>`).join("")}</div>`:""})()}
- <h3 class="gh">Your drivers</h3>${G.drv.length?G.drv.map(bDrvRow).join(""):`<p class="muted small">No drivers. Recruit in Grow, or book an agency driver.</p>`}
+ <h3 class="gh">Your drivers</h3>${G.drv.length?G.drv.map(bDrvRow).join(""):`<p class="muted small">No drivers. Recruit in People, or book an agency driver.</p>`}
  ${(()=>{const W=today.filter(j=>(j.state==="open"||j.state==="booked")&&!j.a&&!j.sub);return W.length?`<h3 class="gh">Won, not planned yet</h3>${W.map(bJobCard).join("")}`:""})()}
  ${bEnqList()}
  ${(()=>{const A=today.filter(j=>j.a||j.sub);return A.length?`<details class="glost"><summary>${A.length} planned job${A.length>1?"s":""}</summary>${A.map(bJobCard).join("")}</details>`:""})()}
@@ -245,7 +246,7 @@ function bResult(){const weak=Object.entries(G.miss).sort((a,b)=>b[1]-a[1]).slic
 function bRender(){const el=bEl();if(!el)return;let body;
  if(!G)body=bStartScr();else if(G.over)body=bResult();else if(G.stage==="setup")body=bSetup();
  else if(G.ts)body=bHud()+bTS();
- else{const P={today:()=>G.phase==="plan"?bPlanScr():G.phase==="run"?bRunScr():G.phase==="report"?bReport():bWeekScr(),phone:bPhoneScr,office:bOffice,fleet:bFleet,money:bMoney,grow:bGrow};
+ else{const P={today:()=>G.phase==="plan"?bPlanScr():G.phase==="run"?bRunScr():G.phase==="report"?bReport():bWeekScr(),phone:bPhoneScr,office:()=>bNavTab("office"),fleet:()=>bNavTab("fleet"),money:()=>bNavTab("biz"),grow:()=>bNavTab("biz"),people:()=>bNavTab("people"),biz:()=>bNavTab("biz")};
   body=`${bHud()}${bTabs()}${bCoachCard()}<div class="gpanel">${P[G.tab]()}</div>`;if(G.call)body+=bCallScr();else if(G.lastOut)body+=bOutScr()}
  const y=scrollY;el.innerHTML=`${bTop()}<div class="game">${body}</div>`;
  const ab=el.querySelector(".gtopb");el.style.setProperty("--abh",(ab?ab.offsetHeight:0)+"px");

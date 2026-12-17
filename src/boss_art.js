@@ -157,6 +157,8 @@ const BTI={today:'<circle class="f" cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.
  office:'<path class="f" d="M4.5 20.5V5.8c0-.8.6-1.4 1.4-1.4h7.7c.8 0 1.4.6 1.4 1.4v14.7z"/><path class="f" d="M15 9.5h3.1c.8 0 1.4.6 1.4 1.4v9.6H15"/><path d="M3 20.5h18M8 8h3.5M8 11.5h3.5M8 15h3.5"/>',
  fleet:'<path class="f" d="M2.8 6.2h10.7v10H2.8z"/><path class="f" d="M13.5 9.2h3.8l2.9 3.4v3.6h-6.7z"/><circle cx="6.6" cy="17.6" r="1.9"/><circle cx="16.8" cy="17.6" r="1.9"/>',
  money:'<circle class="f" cx="12" cy="12" r="9"/><path d="M14.6 8.4c-.6-1-1.5-1.5-2.6-1.5-1.6 0-2.6 1.1-2.6 2.6v6.6M8.2 12.2h4.8M8.2 16.1h7"/>',
+ people:'<circle class="f" cx="9" cy="8" r="3.6"/><path class="f" d="M2.8 20c0-3.6 2.8-6 6.2-6s6.2 2.4 6.2 6z"/><path d="M15.5 4.6a3.4 3.4 0 0 1 0 6.6M17.5 14.4c2.2.7 3.7 2.8 3.7 5.6"/>',
+ biz:'<rect class="f" x="3" y="7.5" width="18" height="12.5" rx="2"/><path d="M9 7.5V5.2c0-.6.5-1 1-1h4c.6 0 1 .4 1 1v2.3M3 13h18"/>',
  grow:'<rect class="f" x="3.8" y="13.4" width="4" height="6.8" rx="1"/><rect class="f" x="10" y="9.4" width="4" height="10.8" rx="1"/><rect class="f" x="16.2" y="4.6" width="4" height="15.6" rx="1"/>'};
 const _bTabsArt=bTabs;bTabs=function(){return _bTabsArt().replace(/(<button type="button" data-a="tab" data-v="(\w+)"[^>]*>)<svg[^>]*>[\s\S]*?<\/svg>/g,(m,b,k)=>BTI[k]?`${b}<svg class="i tbi" viewBox="0 0 24 24" aria-hidden="true">${BTI[k]}</svg>`:m)};
 

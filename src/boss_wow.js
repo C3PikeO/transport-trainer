@@ -176,7 +176,7 @@ function bMomShow(){if(!bInGame()||!G.mq||!G.mq.length||(G.phase==="run"&&G.run)
  const el=document.createElement("div");el.className="bmom "+c.tone;el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-labelledby","bmomt");
  el.innerHTML=`${good?`<div class="fconf">${Array.from({length:26},(_,i)=>`<i style="--x:${Math.random()*100}%;--d:${(Math.random()*.6).toFixed(2)}s;--r:${Math.round(Math.random()*360)}deg;--c:${["var(--acc,#0a62c9)","#18794e","#d99a00","#8fb3f0"][i%4]}"></i>`).join("")}</div>`:""}
  <div class="bmc"><div class="bmart">${c.art}</div><small class="bmk">${esc(c.kick)}</small><h2 id="bmomt">${esc(c.h)}</h2><p>${esc(c.p)}</p>${c.b}</div>`;
- const close=go=>{el.classList.add("out");setTimeout(()=>{el.remove();if(go){if(go==="grow|Your firm"){G.sub=G.sub||{};G.sub.grow="Your firm";G.tab="grow";bSave();bRender()}else bAct("dgo",go)}else setTimeout(bMomShow,300)},240)};
+ const close=go=>{el.classList.add("out");setTimeout(()=>{el.remove();if(go){bAct("dgo",go)}else setTimeout(bMomShow,300)},240)};
  el.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g)return close(g.dataset.go);if(e.target.closest("[data-ok]"))close()});
  document.body.appendChild(el);bSfx(good?"fanfare":"alert");const b=el.querySelector(".bmb .btn");if(b)b.focus({preventScroll:true})}
 // hooks

@@ -72,4 +72,4 @@ function bGCard(where){const L=bGbk().filter(b=>!b.x&&b.day>=G.day&&!(b.done&&b.
 const _bRenGar=bRender;bRender=function(){_bRenGar();if(typeof document==="undefined"||!G||G.stage!=="run")return;
  try{const el=bEl&&bEl();if(!el||el.querySelector(".gbkc"))return;
   if(G.tab==="today"){const h=bGCard("yard");if(!h)return;const a=el.querySelector(".baway")||el.querySelector(".bdepot");if(a)a.insertAdjacentHTML("afterend",h)}
-  else if(G.tab==="fleet"&&(!G.sub||!G.sub.fleet||/^lorr/i.test(G.sub.fleet))){const f=el.querySelector(".bveh");if(f)f.insertAdjacentHTML("beforebegin",bGCard("fleet"))}}catch(e){console.error(e)}};
+  else if(G.tab==="fleet"&&G.nav&&G.nav.fleet==="lorries"&&(!G.navp||!G.navp["fleet.lorries"]||G.navp["fleet.lorries"]==="Lorries")){const f=el.querySelector(".bveh");if(f)f.insertAdjacentHTML("beforebegin",bGCard("fleet"))}}catch(e){console.error(e)}};

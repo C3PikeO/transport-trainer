@@ -80,7 +80,7 @@ function bWkPlan(){const ws=G.day-bDow(G.day),days=[0,1,2,3,4].map(i=>ws+i);
 // ---------- people ----------
 function bPeopleMorning(){
  G.drv=G.drv.filter(d=>{if(d.agency&&d.aday<G.day){G.jobs.forEach(j=>{if(j.a&&j.a.d===d.id)j.a=null});return false}
-  if(d.quit&&G.day>=d.quit){G.jobs.forEach(j=>{if(j.a&&j.a.d===d.id)j.a=null});bMsg("Office",`${d.n} has left the company. Recruit in Grow, or use an agency driver.`,{why:["emp"]},"info");return false}return true});
+  if(d.quit&&G.day>=d.quit){G.jobs.forEach(j=>{if(j.a&&j.a.d===d.id)j.a=null});bMsg("Office",`${d.n} has left the company. Recruit in People, or use an agency driver.`,{why:["emp"]},"info");return false}return true});
  G.drv.forEach(d=>{d.onhol=0;if((d.hol||[]).includes(G.day)){d.off=1;d.onhol=1}if(d.inj&&G.day<d.inj)d.sick=1});
  G.drv.filter(d=>!d.agency&&!d.quit).forEach(d=>{if(Math.random()<.03&&(d.leave||0)<28){const date=bWorkAdd(G.day,gri(3,12));if(!(d.hol||[]).includes(date))bMsg(d.n,`Can I have ${bfdl(date)} off? It's for my ${gpick(["daughter's sports day","brother's wedding","house move","hospital appointment","anniversary"])}.`,{d:d.id,date},"hol")}})}
 function bFatigue(d,segs){if(!segs){d.fat=Math.max(0,(d.fat||0)-15);return}const duty=segs.filter(s=>s[2]!=="brk").reduce((a,s)=>a+s[1]-s[0],0),st=segs[0][0],en=segs[segs.length-1][1];
