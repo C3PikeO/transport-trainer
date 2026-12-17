@@ -263,21 +263,19 @@ function renderLearn(k){
  if(um&&PATH[um[1]-1])return learnUnit(+um[1]-1);
  const vm=/^v(\d+)$/.exec(k||"");if(vm&&PATH[vm[1]-1])return learnVids(+vm[1]-1);
  const sm=/^s(\d+)$/.exec(k||"");if(sm&&PATH[sm[1]-1])return learnSheet(+sm[1]-1);
- if(k==="about"){V.innerHTML=`${BACK("learn","Staff training")}<div class="stack mt8">
+ if(k==="about"){V.innerHTML=`${BACK("learn","Learn")}<div class="stack mt8">
  <div class="card"><h2 class="h2">How the path works</h2><div class="legend mt8"><span><i style="background:var(--blue)"></i>Done or current</span><span><i style="background:var(--soft);border:1px solid var(--line)"></i>Still to do</span></div><p class="small mt8">Each topic has three steps: read the lesson, pass a check with 80%, then apply it. The ring round each circle is your readiness for that topic. You can open any topic at any time.</p></div>
  <div class="card"><h2 class="h2">About the exam</h2><div class="stack mt8" style="gap:10px"><div class="tile"><b style="font-size:16px">Paper 1 · knowledge test</b><span>Multiple choice, closed book, 2 hours. 40 marks, pass mark 28 (70%).</span></div><div class="tile"><b style="font-size:16px">Paper 2 · case study</b><span>Open book, 2 hours 15 minutes. 3 questions of 20 marks, pass mark 30. Based on case studies published in advance.</span></div><div class="tile"><b style="font-size:16px">Passing</b><span>Pass both papers. Fail one and you resit only that one.</span></div><div class="tile"><b style="font-size:16px">Check your exam body</b><span>This is the CILT(UK) format. Other awarding bodies may use a different number of questions, so check with yours.</span></div></div><p class="small mt8">Source: ${srcLink("cpc")}</p></div></div>`;return}
- if(k==="terms"){V.innerHTML=`${BACK("learn","Staff training")}<div class="card mt8"><h2 class="h2">Key terms</h2><input type="search" id="gq" placeholder="Search terms" style="width:100%;margin-top:10px" aria-label="Search key terms"><dl class="gl" id="gl" style="grid-template-columns:1fr"></dl></div>`;
+ if(k==="terms"){V.innerHTML=`${BACK("learn","Learn")}<div class="card mt8"><h2 class="h2">Key terms</h2><input type="search" id="gq" placeholder="Search terms" style="width:100%;margin-top:10px" aria-label="Search key terms"><dl class="gl" id="gl" style="grid-template-columns:1fr"></dl></div>`;
   const gl=()=>{const s=($("#gq").value||"").toLowerCase();$("#gl").innerHTML=GLOSS.filter(([a,b])=>(a+b).toLowerCase().includes(s)).map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")||'<p class="small">No matching terms.</p>'};
   $("#gq").addEventListener("input",gl);gl();return}
  const nk=nextTopic();
  const due=dueList().length;
- V.innerHTML=`<div class="stack">${PHEAD("Staff training","Pick a unit. Each one has explainer videos, lessons, flashcards, a unit test and a summary sheet.")}
- ${due?`<a class="card dailyup" href="#today"><span class="nodeico">${ic("flame")}</span><span><b>${due} review${due===1?"":"s"} due today</b><br><span class="small">Keep what you've learned fresh. About ${Math.max(1,Math.round(due*.6))} min.</span></span>${ic("arrow")}</a>`:""}
- ${nk?`<a class="card nextup ${MC(nk)}" href="${tHref(nk)}"><span class="nodeico">${ic("book")}</span><span><span class="eyebrow">Continue · ${esc(MODOF(nk))}</span><br><b style="font-size:18px">${esc(T[nk])}</b><br><span class="small">${esc(tNext(nk))}</span></span></a>`:""}
+ V.innerHTML=`<div class="stack">${PHEAD("Learn","Work through each unit in order. Every topic has 3 steps: read the lesson, watch the video, pass the check.")}
+ <h2 class="h3 crsh0">Transport Manager CPC</h2>
  ${HUB(PATH.map((p,mi)=>[p,mi]).filter(([p])=>p.c!=="neb").map(([p,mi])=>UHUB(p,mi)).concat([
   {h:"learn/about",c:"var(--rest)",i:"info",t:"How it works and the exam",d:"The three steps, and the Paper 1 and Paper 2 format"},
   {h:"learn/terms",c:"var(--rest)",i:"book",t:"Key terms",d:"Searchable glossary of the words used"}]))}
- <a class="card cta gplay" href="#game"><span class="gpi">${ic("truck")}</span><span class="gpt"><span class="eyebrow">Put it into practice</span><b>Transport Boss</b><span class="small">Run your own haulage firm: plan drivers' hours, price jobs, pass DVSA checks and keep your licence.</span></span><span class="btn">Play${ic("arrow")}</span></a>
  ${NEBU.length?`<div class="crsh"><h2 class="h2">NEBOSH General Certificate</h2><p class="muted mt8">Health and safety, built on the NEBOSH National General Certificate syllabus: 11 elements in ${NEBU.length} units. Separate from your TM CPC, so it doesn't count towards your exam readiness or mock exams.</p></div>
  ${HUB(NEBU.map(mi=>UHUB(PATH[mi],mi)).concat([{h:"learn/nbexam",c:"var(--rest)",i:"info",t:"How NEBOSH is assessed",d:"The GNC1 open-book exam and the GNC2 risk assessment"}]))}`:""}</div>`;
 }
@@ -318,7 +316,7 @@ function learnVids(mi){const p=PATH[mi],u=mi+1;
 }
 function learnUnit(mi){
  const p=PATH[mi],nk=isNebU(mi)?NEBU.flatMap(i=>PATH[i].k).find(k=>tInfo(k).base<100):nextTopic(),zz=[0,1,1.5,1,0,-1,-1.5,-1],done=uProg(mi);
- $("#v-learn").innerHTML=`${BACK("learn","Staff training")}<div class="stack mt8"><div class="unit m${mi+1}"><div><p class="eyebrow">${ULAB(mi)}${typeof XT!=="undefined"&&p.k.every(k=>XT.has(k))?" · not in the exam":""}</p><h1 class="h2">${esc(p.m)}</h1></div><span class="prog">${done}%</span></div>
+ $("#v-learn").innerHTML=`${BACK("learn","Learn")}<div class="stack mt8"><div class="unit m${mi+1}"><div><p class="eyebrow">${ULAB(mi)}${typeof XT!=="undefined"&&p.k.every(k=>XT.has(k))?" · not in the exam":""}</p><h1 class="h2">${esc(p.m)}</h1></div><span class="prog">${done}%</span></div>
  ${UTILES(mi)}
  <div class="path">${p.k.map((t,n)=>{const x=zz[n%8],l=st.learn[t]||{},ti=tInfo(t),cls=ti.base===100?"done":t===nk?"cur":"",r=ti.p/100;return `<a class="node m${mi+1} ${cls}" href="#learn/${t}" style="--x:${x}" aria-label="${esc(T[t])}: ${esc(lstate(t))}, ${ti.p}% complete">${t===nk?`<span class="bubble">${l.r?"Continue":"Start"}</span>`:""}<span class="disc">${ring(r,78,6,"var(--mc)")}<span class="face">${ti.base===100?ic("check"):t===nk?ic("book"):n+1}</span></span><span class="lbl">${esc(T[t])}</span><span class="st">${esc(lstate(t))} · ${ti.p}%</span></a>`}).join("")}</div>
  <a class="btn ghost wide" href="#learn/s${mi+1}">${ic("doc")}${ULAB(mi)} summary sheet</a>
@@ -564,10 +562,10 @@ addEventListener("keydown",e=>{
 
 // ---------- routing ----------
 const VIEWS=["game","today","learn","practise","scenarios","tools","progress"];
-const view=()=>{const v=location.hash.slice(1).split("/")[0];return v==="lesson"?"lesson":VIEWS.includes(v)?v:"learn"};
+const view=()=>{const v=location.hash.slice(1).split("/")[0];return v==="lesson"?"lesson":VIEWS.includes(v)?v:"today"};
 let RLAST="",LFROM=null;
 function route(){
- const prev=RLAST;RLAST=location.hash.slice(1).split("/")[0]||"learn";
+ const prev=RLAST;RLAST=location.hash.slice(1).split("/")[0]||"today";
  if(RLAST!=="game")document.querySelectorAll(".gsheet,.gtoast").forEach(x=>x.remove());
  if(SES||document.body.classList.contains("focus")){if(SES){clearInterval(SES.tick);SES.live=false}SES=null;hideSheet();document.body.classList.remove("focus");$("#v-session").hidden=true;document.querySelectorAll(".confetti").forEach(c=>c.remove())}
  const hv=location.hash.slice(1).split("/");if(hv[0]==="lesson"&&typeof LES!=="undefined"&&LES[hv[1]]){if(prev==="game")LFROM="game";else if(prev!=="lesson")LFROM=null;VIEWS.forEach(x=>$("#v-"+x).hidden=true);document.body.classList.remove("gm");if(typeof bLeave==="function")bLeave();openLesson(hv[1],hv[2]==="all");refresh();scrollTo(0,0);return}

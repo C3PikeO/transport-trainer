@@ -197,7 +197,7 @@ const prCard=p=>{const b=(st.pr||{})[p.k];return {h:p.go.slice(1),c:UC[p.u-1],i:
 function prHome(){
  $("#v-practise").innerHTML=`${BACK("practise","Practise")}<div class="stack mt8">${PHEAD("Practicals","Do the job, not just the quiz: realistic tasks built on the game's own rules and records. Each one is marked and explained.")}
  ${[...new Set(PRALL().map(p=>p.u))].sort((a,b)=>a-b).map(u=>`<h2 class="h3 mt">${esc(ULAB(u-1))}: ${esc(PATH[u-1].m)}</h2>${HUB(PRALL().filter(p=>p.u===u).map(prCard))}`).join("")}
- <div class="card"><p class="small">Want the whole job? The full Transport Boss game is still there: tap <b>Play the game</b> at the top.</p></div></div>`}
+ <div class="card"><p class="small">Want the whole job? The full Transport Boss game is at the bottom of the Practise page.</p></div></div>`}
 {const _rP=renderPractise;renderPractise=function(sub){
  if(sub==="pr"){const k=location.hash.slice(1).split("/")[2];const pl=PRPLAN.find(p=>p.k===k);if(pl)return prPlan(pl);if(k===PRTW.k)return prTacho();if(k===PRCO.k)return prCosting();const x=PRX.find(p=>p.k===k);if(x)return x.run();return prHome()}
  _rP(sub);

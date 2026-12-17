@@ -2809,13 +2809,94 @@ button.stp{font-family:inherit;font-size:14px;line-height:inherit;color:inherit;
 .stepper.s2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .rcap{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--hv,#ffcc00) 18%,var(--card))}
 .rcap>div{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}.rcap .btn{flex:none;white-space:nowrap}
+/* ---------- Training skin v38: TX8 olive, light (Mitchell picked option E). Overrides the v31 navy training skin; the game (body.gm) is unchanged ---------- */
+body:not(.gm){--ol:light-dark(#68704e,#a3ad7f);--old:light-dark(#4e553a,#c9d1a6);--ols:light-dark(#eceee4,#23261d);--olt:light-dark(#1e211a,#eceee4);--olm:light-dark(#5f6457,#a7ab9f);--olln:light-dark(#e2e3dc,#2c2f27);
+ --pg:light-dark(#f3f3f0,#111310);--bg:var(--pg);--blue:var(--ol);--nvt:var(--olt);--ink:var(--olt);--mute:var(--olm);--line:var(--olln);--soft:light-dark(#efefea,#1b1d18);--sh:0 1px 2px rgb(30 33 26/.06),0 2px 10px rgb(30 33 26/.04);background:var(--pg)}
+body:not(.gm) .appbar{background:light-dark(rgb(243 243 240/.92),rgb(17 19 16/.92));-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);color:var(--olt);box-shadow:none;border-bottom:1px solid var(--olln)}
+body:not(.gm) .pill.gback{display:none}
+body:not(.gm) .brand,body:not(.gm) .brand .name{color:var(--olt)}
+body:not(.gm) .brand .logo{background:var(--ol);color:#fff;width:36px;height:36px;border-radius:10px}
+body:not(.gm) .appbar .pill:not(.gback){background:var(--card);color:var(--olt);border:1px solid var(--olln);min-height:36px;padding:0 12px}
+body:not(.gm) .appbar .pill .sub{color:var(--olm)}
+body:not(.gm) .appbar .pill.flame.off svg{fill:light-dark(#cfd0c8,#3a3d34)}
+body:not(.gm) .bottom{background:light-dark(rgb(255 255 255/.94),rgb(23 25 21/.94));border-top:1px solid var(--olln);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px)}
+body:not(.gm) .bottom .tabs a{color:light-dark(#7e8277,#9ea395);font-size:12px}
+body:not(.gm) .bottom .tabs a[aria-current=page],body:not(.gm) .bottom .tabs a[aria-current=page]:hover{color:var(--ol)}
+@media (hover:hover){body:not(.gm) .bottom .tabs a:not([aria-current=page]):hover{color:var(--olt)}}
+body:not(.gm) .desk-tabs{background:var(--pg);border-bottom:1px solid var(--olln)}
+body:not(.gm) .desk-tabs .tabs a{color:var(--olm)}body:not(.gm) .desk-tabs .tabs a:hover{background:var(--ols);color:var(--olt)}
+body:not(.gm) .desk-tabs .tabs a[aria-current=page]{background:var(--ols);color:var(--old)}
+body:not(.gm) main h1.h2:not(:is(.unit,.card,.hcard,.topichead,.hello,.lvl,.tool,.cta) *)::before{background:var(--ol)}
+body:not(.gm) .tile{background:light-dark(#f5f5f1,#1a1c17)}
+body:not(.gm) .opt{border-color:var(--olln);box-shadow:0 1px 2px rgb(30 33 26/.04)}
+body:not(.gm) .unit{background:var(--ol);box-shadow:none}
+body:not(.gm) .unit .eyebrow{color:rgb(255 255 255/.78)}
+body:not(.gm) .unit .prog{background:#fff;color:#4e553a}
+body:not(.gm) .cta{background:var(--ol)}body:not(.gm) .cta::after{display:none}
+body:not(.gm) .cta .muted,body:not(.gm) .cta .small,body:not(.gm) .cta .eyebrow{color:rgb(255 255 255/.8)}
+body:not(.gm) .nextup .nodeico{background:var(--ol);color:#fff}
+body:not(.gm) .btn{background:var(--ol);color:#fff;font-weight:700;box-shadow:none}
+body:not(.gm) .btn:active{box-shadow:none;transform:scale(.98)}
+body:not(.gm) .btn.ghost{background:var(--ols);color:var(--old)}
+body:not(.gm) .btn.line{background:var(--card);color:var(--olt);border:1.5px solid var(--olln)}
+body:not(.gm) .btn.ok{box-shadow:none}body:not(.gm) .btn.bad{box-shadow:none}
+body:not(.gm) .cta .btn{background:#fff;color:#4e553a;box-shadow:none}
+body:not(.gm) .sbar{background:var(--olln)}body:not(.gm) .sbar i{background:var(--ol);box-shadow:none}
+body:not(.gm) .lbtns #lnext{background:var(--ol);color:#fff;box-shadow:none}
+body:not(.gm) .lbtns #lnext.ok,body:not(.gm) .lbtns #lnext.bad{box-shadow:none}
+body:not(.gm) .lbtns #lnext[disabled]{background:var(--ols);color:var(--olm)}
+body:not(.gm) .vctl .vplay{background:var(--ol);color:#fff;box-shadow:none}
+body:not(.gm) .vctl button:not(.vplay){background:var(--ols);color:var(--olt)}
+body:not(.gm) .vrow .vth{background:var(--ol);color:#fff;box-shadow:none}body:not(.gm) .vrow .vth svg{fill:#fff}
+body:not(.gm) .vbtns .btn:not(.ghost){background:var(--ol);color:#fff;box-shadow:none}
+body:not(.gm) .vbtns .btn.ghost{background:var(--ols);color:var(--olt)}
+body:not(.gm) .lsctl .lspp{background:var(--ol);color:#fff;box-shadow:none}
+body:not(.gm) .lsctl button:not(.lspp){background:var(--ols);color:var(--olt)}
+body:not(.gm) .seg.sm{background:var(--ols)}
+body:not(.gm) .seg.sm button[aria-pressed=true]{background:var(--ol);color:#fff}
+body:not(.gm) .cxc[aria-pressed=true]{background:var(--ol)!important;color:#fff!important;border-color:var(--ol)!important}
+body:not(.gm) .mexp{background:var(--ols)}body:not(.gm) .mexp summary{color:var(--olt)}
+body:not(.gm) .rcap{background:var(--ols)}
+body:not(.gm) button.stp:not(.ok){outline-color:var(--ol)}
+body:not(.gm) .stp.ok{background:var(--ols)}body:not(.gm) .stp.ok b{color:var(--old)}
+/* Home */
+.home{display:grid;gap:14px;padding-top:6px}
+.hdate{margin:0;font-size:14px;font-weight:600;color:var(--olm)}
+.hh1{margin:2px 0 0;font-size:30px;font-weight:800;letter-spacing:-.03em;color:var(--olt)}
+.hcols{display:grid;gap:14px}.hcols>.stack{gap:14px}
+@media (min-width:900px){.hcols{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}}
+.hcont{background:var(--ol)!important;color:#fff;display:grid;gap:12px;padding:20px!important;border-radius:22px!important}
+.hcont .heb{margin:0;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgb(255 255 255/.8)}
+.hcont .hct{margin:0;font-size:24px;font-weight:800;letter-spacing:-.02em;color:#fff;line-height:1.15}
+.hcont .hcs{margin:4px 0 0;font-size:15px;color:rgb(255 255 255/.8)}
+.hsteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.hsteps.s2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hstep{display:flex;align-items:center;gap:6px;padding:9px 10px;border-radius:12px;background:rgb(255 255 255/.15);color:#fff;font-size:14px;font-weight:600;white-space:nowrap}
+.hstep .i{width:15px;height:15px;stroke-width:3}
+.hstep em{font-style:normal;width:16px;height:16px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;background:rgb(255 255 255/.25)}
+.hstep.now{background:#fff;color:#4e553a;font-weight:800}.hstep.now .i{fill:currentColor;stroke-width:0}
+.hcont .btn{background:#fff!important;color:#4e553a!important;min-height:52px;font-size:16.5px;border-radius:14px}
+.hcont .hcl{justify-self:center;display:flex;align-items:center;gap:6px;color:rgb(255 255 255/.85);font-size:14px;font-weight:600;text-decoration:none;padding:2px 6px}
+.hcont .hcl .i{width:15px;height:15px}
+.hrow{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit}
+.hri{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:var(--ols);color:var(--ol);flex:none}
+.hrt{flex:1;display:grid;gap:2px;min-width:0}.hrt b{font-size:16.5px}.hrt>span{font-size:14px;color:var(--olm);line-height:1.4}
+.hrow .btn.sm{flex:none;min-height:42px;padding:0 18px;border-radius:12px}
+.hrow>.i{color:var(--olm);width:18px;height:18px}
+.hcourses{display:grid;gap:12px}
+.hch{display:flex;justify-content:space-between;align-items:baseline}.hch a{font-size:14px;font-weight:600;text-decoration:none}
+.hcrow{display:grid;gap:6px;text-decoration:none;color:inherit}
+.hcr1{display:flex;justify-content:space-between;gap:10px;font-size:15px}.hcr1 span{color:var(--olm);font-variant-numeric:tabular-nums}
+.hbar{height:8px;border-radius:999px;background:var(--olln);overflow:hidden}.hbar i{display:block;height:100%;border-radius:999px;background:var(--ol);min-width:0}
+.hcr2{font-size:13px;color:var(--olm)}
+.hmore{margin-top:6px}
+body:not(.gm) .lvl .badge{background:var(--ol);box-shadow:none;color:#fff}
 </style>
 </head>
 <body>
 <header class="appbar">
  <div class="wrap">
   <a class="pill gback" id="gback" href="#game"></a>
-  <a class="brand" href="#learn"><span class="logo" id="logo"></span><span class="name">Staff training</span></a>
+  <a class="brand" href="#today"><span class="logo" id="logo"></span><span class="name">Staff training</span></a>
   <div class="pills">
    <a class="pill flame" id="p-streak" href="#progress" title="Day streak"></a>
    <a class="pill xp" id="p-xp" href="#progress" title="XP today against your daily goal"></a>
@@ -4926,21 +5007,19 @@ function renderLearn(k){
  if(um&&PATH[um[1]-1])return learnUnit(+um[1]-1);
  const vm=/^v(\d+)$/.exec(k||"");if(vm&&PATH[vm[1]-1])return learnVids(+vm[1]-1);
  const sm=/^s(\d+)$/.exec(k||"");if(sm&&PATH[sm[1]-1])return learnSheet(+sm[1]-1);
- if(k==="about"){V.innerHTML=`${BACK("learn","Staff training")}<div class="stack mt8">
+ if(k==="about"){V.innerHTML=`${BACK("learn","Learn")}<div class="stack mt8">
  <div class="card"><h2 class="h2">How the path works</h2><div class="legend mt8"><span><i style="background:var(--blue)"></i>Done or current</span><span><i style="background:var(--soft);border:1px solid var(--line)"></i>Still to do</span></div><p class="small mt8">Each topic has three steps: read the lesson, pass a check with 80%, then apply it. The ring round each circle is your readiness for that topic. You can open any topic at any time.</p></div>
  <div class="card"><h2 class="h2">About the exam</h2><div class="stack mt8" style="gap:10px"><div class="tile"><b style="font-size:16px">Paper 1 · knowledge test</b><span>Multiple choice, closed book, 2 hours. 40 marks, pass mark 28 (70%).</span></div><div class="tile"><b style="font-size:16px">Paper 2 · case study</b><span>Open book, 2 hours 15 minutes. 3 questions of 20 marks, pass mark 30. Based on case studies published in advance.</span></div><div class="tile"><b style="font-size:16px">Passing</b><span>Pass both papers. Fail one and you resit only that one.</span></div><div class="tile"><b style="font-size:16px">Check your exam body</b><span>This is the CILT(UK) format. Other awarding bodies may use a different number of questions, so check with yours.</span></div></div><p class="small mt8">Source: ${srcLink("cpc")}</p></div></div>`;return}
- if(k==="terms"){V.innerHTML=`${BACK("learn","Staff training")}<div class="card mt8"><h2 class="h2">Key terms</h2><input type="search" id="gq" placeholder="Search terms" style="width:100%;margin-top:10px" aria-label="Search key terms"><dl class="gl" id="gl" style="grid-template-columns:1fr"></dl></div>`;
+ if(k==="terms"){V.innerHTML=`${BACK("learn","Learn")}<div class="card mt8"><h2 class="h2">Key terms</h2><input type="search" id="gq" placeholder="Search terms" style="width:100%;margin-top:10px" aria-label="Search key terms"><dl class="gl" id="gl" style="grid-template-columns:1fr"></dl></div>`;
   const gl=()=>{const s=($("#gq").value||"").toLowerCase();$("#gl").innerHTML=GLOSS.filter(([a,b])=>(a+b).toLowerCase().includes(s)).map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")||'<p class="small">No matching terms.</p>'};
   $("#gq").addEventListener("input",gl);gl();return}
  const nk=nextTopic();
  const due=dueList().length;
- V.innerHTML=`<div class="stack">${PHEAD("Staff training","Pick a unit. Each one has explainer videos, lessons, flashcards, a unit test and a summary sheet.")}
- ${due?`<a class="card dailyup" href="#today"><span class="nodeico">${ic("flame")}</span><span><b>${due} review${due===1?"":"s"} due today</b><br><span class="small">Keep what you've learned fresh. About ${Math.max(1,Math.round(due*.6))} min.</span></span>${ic("arrow")}</a>`:""}
- ${nk?`<a class="card nextup ${MC(nk)}" href="${tHref(nk)}"><span class="nodeico">${ic("book")}</span><span><span class="eyebrow">Continue · ${esc(MODOF(nk))}</span><br><b style="font-size:18px">${esc(T[nk])}</b><br><span class="small">${esc(tNext(nk))}</span></span></a>`:""}
+ V.innerHTML=`<div class="stack">${PHEAD("Learn","Work through each unit in order. Every topic has 3 steps: read the lesson, watch the video, pass the check.")}
+ <h2 class="h3 crsh0">Transport Manager CPC</h2>
  ${HUB(PATH.map((p,mi)=>[p,mi]).filter(([p])=>p.c!=="neb").map(([p,mi])=>UHUB(p,mi)).concat([
   {h:"learn/about",c:"var(--rest)",i:"info",t:"How it works and the exam",d:"The three steps, and the Paper 1 and Paper 2 format"},
   {h:"learn/terms",c:"var(--rest)",i:"book",t:"Key terms",d:"Searchable glossary of the words used"}]))}
- <a class="card cta gplay" href="#game"><span class="gpi">${ic("truck")}</span><span class="gpt"><span class="eyebrow">Put it into practice</span><b>Transport Boss</b><span class="small">Run your own haulage firm: plan drivers' hours, price jobs, pass DVSA checks and keep your licence.</span></span><span class="btn">Play${ic("arrow")}</span></a>
  ${NEBU.length?`<div class="crsh"><h2 class="h2">NEBOSH General Certificate</h2><p class="muted mt8">Health and safety, built on the NEBOSH National General Certificate syllabus: 11 elements in ${NEBU.length} units. Separate from your TM CPC, so it doesn't count towards your exam readiness or mock exams.</p></div>
  ${HUB(NEBU.map(mi=>UHUB(PATH[mi],mi)).concat([{h:"learn/nbexam",c:"var(--rest)",i:"info",t:"How NEBOSH is assessed",d:"The GNC1 open-book exam and the GNC2 risk assessment"}]))}`:""}</div>`;
 }
@@ -4981,7 +5060,7 @@ function learnVids(mi){const p=PATH[mi],u=mi+1;
 }
 function learnUnit(mi){
  const p=PATH[mi],nk=isNebU(mi)?NEBU.flatMap(i=>PATH[i].k).find(k=>tInfo(k).base<100):nextTopic(),zz=[0,1,1.5,1,0,-1,-1.5,-1],done=uProg(mi);
- $("#v-learn").innerHTML=`${BACK("learn","Staff training")}<div class="stack mt8"><div class="unit m${mi+1}"><div><p class="eyebrow">${ULAB(mi)}${typeof XT!=="undefined"&&p.k.every(k=>XT.has(k))?" · not in the exam":""}</p><h1 class="h2">${esc(p.m)}</h1></div><span class="prog">${done}%</span></div>
+ $("#v-learn").innerHTML=`${BACK("learn","Learn")}<div class="stack mt8"><div class="unit m${mi+1}"><div><p class="eyebrow">${ULAB(mi)}${typeof XT!=="undefined"&&p.k.every(k=>XT.has(k))?" · not in the exam":""}</p><h1 class="h2">${esc(p.m)}</h1></div><span class="prog">${done}%</span></div>
  ${UTILES(mi)}
  <div class="path">${p.k.map((t,n)=>{const x=zz[n%8],l=st.learn[t]||{},ti=tInfo(t),cls=ti.base===100?"done":t===nk?"cur":"",r=ti.p/100;return `<a class="node m${mi+1} ${cls}" href="#learn/${t}" style="--x:${x}" aria-label="${esc(T[t])}: ${esc(lstate(t))}, ${ti.p}% complete">${t===nk?`<span class="bubble">${l.r?"Continue":"Start"}</span>`:""}<span class="disc">${ring(r,78,6,"var(--mc)")}<span class="face">${ti.base===100?ic("check"):t===nk?ic("book"):n+1}</span></span><span class="lbl">${esc(T[t])}</span><span class="st">${esc(lstate(t))} · ${ti.p}%</span></a>`}).join("")}</div>
  <a class="btn ghost wide" href="#learn/s${mi+1}">${ic("doc")}${ULAB(mi)} summary sheet</a>
@@ -5227,10 +5306,10 @@ addEventListener("keydown",e=>{
 
 // ---------- routing ----------
 const VIEWS=["game","today","learn","practise","scenarios","tools","progress"];
-const view=()=>{const v=location.hash.slice(1).split("/")[0];return v==="lesson"?"lesson":VIEWS.includes(v)?v:"learn"};
+const view=()=>{const v=location.hash.slice(1).split("/")[0];return v==="lesson"?"lesson":VIEWS.includes(v)?v:"today"};
 let RLAST="",LFROM=null;
 function route(){
- const prev=RLAST;RLAST=location.hash.slice(1).split("/")[0]||"learn";
+ const prev=RLAST;RLAST=location.hash.slice(1).split("/")[0]||"today";
  if(RLAST!=="game")document.querySelectorAll(".gsheet,.gtoast").forEach(x=>x.remove());
  if(SES||document.body.classList.contains("focus")){if(SES){clearInterval(SES.tick);SES.live=false}SES=null;hideSheet();document.body.classList.remove("focus");$("#v-session").hidden=true;document.querySelectorAll(".confetti").forEach(c=>c.remove())}
  const hv=location.hash.slice(1).split("/");if(hv[0]==="lesson"&&typeof LES!=="undefined"&&LES[hv[1]]){if(prev==="game")LFROM="game";else if(prev!=="lesson")LFROM=null;VIEWS.forEach(x=>$("#v-"+x).hidden=true);document.body.classList.remove("gm");if(typeof bLeave==="function")bLeave();openLesson(hv[1],hv[2]==="all");refresh();scrollTo(0,0);return}
@@ -15123,7 +15202,7 @@ const NBCW=[["Identify","Name or select the point. A word or short phrase is eno
 let NBT=null;
 function nbHome(){
  const el=$("#v-practise");st.nb=st.nb||{};
- el.innerHTML=`${BACK("learn","Staff training")}<div class="stack mt8">${PHEAD("NEBOSH GNC1 practice","Practice scenarios in the style of the GNC1 open-book exam: read the scenario, answer each task in your own words, then mark yourself against the points.")}
+ el.innerHTML=`${BACK("learn","Learn")}<div class="stack mt8">${PHEAD("NEBOSH GNC1 practice","Practice scenarios in the style of the GNC1 open-book exam: read the scenario, answer each task in your own words, then mark yourself against the points.")}
  <div class="hub">${NBP.map((p,i)=>{const sc=p.q.map((_,qi)=>st.nb[p.id+qi]);const tot=sc.reduce((s,x)=>s+(x||0),0),done=sc.filter(x=>x!=null).length;return `<a class="hcard" href="#practise/neb/${i}" style="--tc:${UC[6+i]}"><span class="hi">${ic("doc")}</span><span class="ht"><b>${esc(p.name)}</b><span class="hd">${esc(p.tag)}</span><span class="hm">${done?`${tot} / ${nbPaperMax(p)} · ${done} of ${p.q.length} tasks marked`:`${p.q.length} tasks · ${nbPaperMax(p)} marks`}</span></span></a>`}).join("")}</div>
  <div class="card"><h2 class="h3">How the real GNC1 works</h2><ul class="small mt8" style="padding-left:18px;line-height:1.6"><li>One workplace scenario with a series of tasks, released at a set time on the exam day.</li><li>You get a 24-hour window to submit; it's designed to take about 5 hours of work.</li><li>Pass 45%, Credit 65%, Distinction 75%. A short online closing interview follows, to check the work is your own.</li><li>It's open book, but marks only come from applying what you know to the people and problems in the scenario.</li></ul><p class="small mt8">These practice papers are written for this app; they aren't NEBOSH papers. Check the details on NEBOSH's site.</p><a class="btn ghost mt" href="${SRC.nb_lpg[1]}" target="_blank" rel="noopener">NEBOSH's qualification guide</a></div>
  <div class="card"><h2 class="h3">Command words</h2><dl class="nbcw mt8">${NBCW.map(([w,d])=>`<div><dt>${w}</dt><dd>${d}</dd></div>`).join("")}</dl><p class="small mt8">Rule of thumb: about one well-made, scenario-linked point per mark.</p></div></div>`;
@@ -15254,7 +15333,7 @@ function nbraHome(tab){
  else if(t===3)body=`<div class="card"><h2 class="h3">Communicate and review</h2><div class="nbfs mt8">${F("rev.comm","How you'll share the findings","Toolbox talks, email, notice boards, read-and-sign",3)}${F("rev.check","How you'll check the actions are done","Meetings, trackers, inspections",3)}${F("rev.next","Next review date")}${F("rev.why","Why that date, and what would trigger an earlier review","Allow time for actions; changes, incidents, new equipment",3)}</div></div>`;
  else if(t===4)body=nbraCheckHTML(v);
  else body=nbraDocHTML(NBRA_EX,1);
- el.innerHTML=`${BACK("learn","Staff training")}<div class="stack mt8">${PHEAD("NEBOSH GNC2 practice","A practice risk assessment of your own workplace, laid out in the four stages of the GNC2 practical. It saves on this device as you type.")}
+ el.innerHTML=`${BACK("learn","Learn")}<div class="stack mt8">${PHEAD("NEBOSH GNC2 practice","A practice risk assessment of your own workplace, laid out in the four stages of the GNC2 practical. It saves on this device as you type.")}
  <div class="segtabs">${tabs.map((x,i)=>`<button type="button" data-rt="${i}" aria-pressed="${i===t}">${esc(x)}</button>`).join("")}</div>${body}
  <div class="card"><div class="row" style="gap:10px;flex-wrap:wrap">${t<4?`<button class="btn" type="button" data-rt="${t+1}">${t<3?"Next part":"Check it"}${ic("arrow")}</button>`:""}<button class="btn ghost" type="button" id="nbprint">${ic("doc")}Print or save as PDF</button><button class="btn ghost" type="button" id="nbcopy">Copy as text</button>${t<4?`<button class="btn ghost" type="button" id="nbclear">Start again</button>`:""}</div>
  <p class="small mt8">Practice only. For the real GNC2, use NEBOSH's own template and write it in your own words: NEBOSH checks that the work is yours. The example is fictional; don't copy it.</p></div></div>`;
@@ -15522,7 +15601,7 @@ const prCard=p=>{const b=(st.pr||{})[p.k];return {h:p.go.slice(1),c:UC[p.u-1],i:
 function prHome(){
  $("#v-practise").innerHTML=`${BACK("practise","Practise")}<div class="stack mt8">${PHEAD("Practicals","Do the job, not just the quiz: realistic tasks built on the game's own rules and records. Each one is marked and explained.")}
  ${[...new Set(PRALL().map(p=>p.u))].sort((a,b)=>a-b).map(u=>`<h2 class="h3 mt">${esc(ULAB(u-1))}: ${esc(PATH[u-1].m)}</h2>${HUB(PRALL().filter(p=>p.u===u).map(prCard))}`).join("")}
- <div class="card"><p class="small">Want the whole job? The full Transport Boss game is still there: tap <b>Play the game</b> at the top.</p></div></div>`}
+ <div class="card"><p class="small">Want the whole job? The full Transport Boss game is at the bottom of the Practise page.</p></div></div>`}
 {const _rP=renderPractise;renderPractise=function(sub){
  if(sub==="pr"){const k=location.hash.slice(1).split("/")[2];const pl=PRPLAN.find(p=>p.k===k);if(pl)return prPlan(pl);if(k===PRTW.k)return prTacho();if(k===PRCO.k)return prCosting();const x=PRX.find(p=>p.k===k);if(x)return x.run();return prHome()}
  _rP(sub);
@@ -16734,6 +16813,61 @@ function prSsw(){
  const c=$("#sqclr");if(c)c.onclick=()=>{S.seq=[];const y=scrollY;re();scrollTo(0,y)};
 }
 PRX.push({k:"ssw1",t:"Safe system of work",u:8,i:"wrench",d:"Score workshop risks, put a lock-off in the right order, decide which jobs need a permit and read the safety culture. New risks every time.",run:prSsw});
+
+// ---------- v38 Home + 4 tabs (Mitchell picked option E: TX8 olive, light, filled Continue card) ----------
+P.rev="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5";
+TABS.length=0;TABS.push(["today","Home","home"],["learn","Learn","book"],["practise","Practise","target"],["progress","Progress","chart"]);
+const TABOF={lesson:"learn",scenarios:"practise",tools:"practise",game:"practise"};
+tabs=function(){const due=dueList().length,v0=view(),v=TABOF[v0]||v0;const h=TABS.map(([k,l,i])=>`<a href="#${k}" aria-current="${v===k?"page":"false"}">${ic(i)}<span>${l}</span>${k==="today"&&due?`<span class="n">${due}</span>`:""}</a>`).join("");$("#tabs1").innerHTML=h;$("#tabs2").innerHTML=h};
+const TMU=()=>PATH.map((p,mi)=>mi).filter(mi=>!isNebU(mi));
+const cPct=us=>us.length?Math.round(us.reduce((a,mi)=>a+uProg(mi),0)/us.length):0;
+function hNext(){let k=nextTopic();if(!k&&typeof NEBU!=="undefined")k=NEBU.flatMap(i=>PATH[i].k).find(t=>tInfo(t).base<100);return k||null}
+function hCont(k){
+ const mi=MODI(k),p=PATH[mi],i=tInfo(k),l=st.learn[k]||{},cur=i.s.findIndex(x=>!x[1]),lab=["Lesson",hasVid(k)?"Video":"Check","Check"];
+ const chips=i.s.map((x,n)=>`<span class="hstep${x[1]?" ok":n===cur?" now":""}">${x[1]?ic("check"):n===cur?ic("play"):`<em>${n+1}</em>`}${lab[n]}</span>`).join("");
+ const btn=!l.r?`<a class="btn wide" href="#lesson/${k}">${ic("book")}Read the lesson</a>`
+  :hasVid(k)&&!vWatched(k)?`<button class="btn wide" type="button" data-vid="${k}">${ic("play")}Watch the video · ${vidMins(k)} min</button>`
+  :`<button class="btn wide" type="button" id="hchk">${ic("target")}Take the check · 80% to pass</button>`;
+ return `<section class="card hcont" aria-label="Continue">
+ <p class="heb">Continue · ${esc(ULAB(mi))} · Topic ${p.k.indexOf(k)+1} of ${p.k.length}</p>
+ <div><h2 class="hct">${esc(T[k])}</h2><p class="hcs">${esc(p.m)}</p></div>
+ <div class="hsteps${i.s.length===2?" s2":""}">${chips}</div>${btn}
+ <a class="hcl" href="#learn/${k}">Open the topic page${ic("arrow")}</a></section>`}
+renderToday=function(){
+ const due=dueList(),nl=Math.max(0,st.set.np-newToday()),nw=pickNew(nl),tot=due.length+nw.length,d0=today(),hr=new Date().getHours();
+ const hi=hr<12?"Good morning":hr<18?"Good afternoon":"Good evening",nk=hNext(),tomorrow=Q.filter(q=>{const e=st.q[q.id];return e&&e[1]===d0+1}).length;
+ const fade=TOPA.filter(k=>tInfo(k).fade),tm=TMU(),tmDone=TOP.filter(k=>tInfo(k).base===100).length,nbT=NEBU.flatMap(i=>PATH[i].k),nbDone=nbT.filter(k=>tInfo(k).base===100).length;
+ const date=dayDate(d0).toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});
+ const crow=(t,pc,sub,h)=>`<a class="hcrow" href="${h}"><span class="hcr1"><b>${t}</b><span>${pc}%</span></span><span class="hbar"><i style="width:${pc}%"></i></span><span class="hcr2">${sub}</span></a>`;
+ const ec=typeof examCard==="function"?examCard():"";
+ $("#v-today").innerHTML=`<div class="home">
+ <div class="hhead"><p class="hdate">${esc(date)}</p><h1 class="hh1">${hi}</h1></div>
+ <div class="hcols"><div class="stack">
+ ${nk?hCont(nk):`<section class="card hcont"><p class="heb">All topics complete</p><h2 class="hct">Every lesson, video and check is done</h2><p class="hcs">Keep revising, sit mock exams and try the practicals.</p><a class="btn wide" href="#practise">${ic("target")}Go to Practise</a></section>`}
+ <section class="card hrow"><span class="hri">${ic("rev")}</span><span class="hrt"><b>${tot?`Revise ${tot} question${tot===1?"":"s"}`:"Revision done for today"}</b><span>${tot?`${due.length?`${due.length} from topics you've done`:"No reviews due"}${nw.length?`, ${nw.length} new`:""}. About ${Math.max(1,Math.round(tot*.6))} min.`:`${tomorrow} question${tomorrow===1?"":"s"} come back tomorrow.`}</span></span>${tot?`<button class="btn sm" type="button" id="tgo">Start</button>`:""}</section>
+ ${fade.length?`<section class="card hrow"><span class="hri">${ic("clock")}</span><span class="hrt"><b>Recap due: ${esc(T[fade[0]])}</b><span>${fade.length>1?`And ${fade.length-1} more topic${fade.length>2?"s":""}. `:""}8 quick questions put it back to 100%.</span></span><a class="btn sm line" href="#learn/${fade[0]}">Recap</a></section>`:""}
+ </div><div class="stack">
+ <section class="card hcourses"><div class="hch"><h2 class="h3">Your courses</h2><a href="#learn">All units</a></div>
+ ${crow("Transport Manager CPC",cPct(tm),`${tmDone} of ${TOP.length} topics complete`,"#learn")}
+ ${NEBU.length?crow("NEBOSH General Certificate",cPct(NEBU),nbDone?`${nbDone} of ${nbT.length} topics complete`:"Not started","#learn"):""}</section>
+ ${ec}
+ <a class="card hrow hgame" href="#game"><span class="hri">${ic("truck")}</span><span class="hrt"><b>Put it into practice</b><span>Transport Boss: run your own haulage firm with what you've learned.</span></span>${ic("arrow")}</a>
+ </div></div></div>`;
+ const tg=$("#tgo");if(tg)tg.addEventListener("click",startToday);
+ const hc=$("#hchk");if(hc&&nk)hc.addEventListener("click",()=>startCheck(nk));
+};
+// Progress: daily settings and personal plan move here from the old Daily page
+{const _rPr=renderProgress;renderProgress=function(sub){_rPr(sub);if(sub)return;const V=$("#v-progress"),s=V&&V.querySelector(".stack");if(!s)return;const g=st.set.goal;
+ s.insertAdjacentHTML("beforeend",`${typeof planCard==="function"?planCard():""}<div class="card"><h2 class="h3">Daily settings</h2><label class="small" for="goal" style="display:block;margin-top:10px">Daily XP goal</label><select id="goal" style="width:100%;margin-top:6px">${[[30,"30 XP · casual"],[50,"50 XP · regular"],[100,"100 XP · serious"],[150,"150 XP · intense"]].map(([v,l])=>`<option value="${v}"${g===v?" selected":""}>${l}</option>`).join("")}</select><label class="small" for="np" style="display:block;margin-top:12px">New questions a day</label><select id="np" style="width:100%;margin-top:6px">${[[5,"5 · light"],[10,"10 · steady"],[20,"20 · intensive"],[40,"40 · cramming"]].map(([v,l])=>`<option value="${v}"${st.set.np===v?" selected":""}>${l}</option>`).join("")}</select>
+ <details class="more"><summary>${ic("info")}How XP and revision work</summary><p class="small mt8">Each question comes back at growing gaps: 1 day, 3, 7, 16, 35, then 70. If you knew it, the gap grows. A guess or a miss brings it back tomorrow. You earn 10 XP for answers you knew, 6 for guesses and 2 for misses, plus bonuses for passing topic checks and reading lessons.</p></details></div>`);
+ $("#goal").addEventListener("change",e=>{st.set.goal=+e.target.value;st.set.su=Date.now();save();refresh()});
+ $("#np").addEventListener("change",e=>{st.set.np=+e.target.value;st.set.su=Date.now();save()})}}
+// Practise: scenarios, tools and the game live here now
+{const _rPh=renderPractise;renderPractise=function(sub){_rPh(sub);if(sub)return;const V=$("#v-practise"),s=V&&V.querySelector(".stack");if(!s||s.querySelector(".hmore"))return;
+ s.insertAdjacentHTML("beforeend",`<div class="hmore"><h2 class="h3">More ways to practise</h2><div class="mt8">${HUB([
+  {h:"scenarios",c:"var(--purple)",i:"clock",t:"Scenarios",d:"Short real-world situations: is it legal, what do you do?"},
+  {h:"tools",c:"var(--rest)",i:"wrench",t:"Tools and plans",d:"Calculators, checklists, your exam plan and your plan to February 2028"},
+  {h:"game",c:"var(--green)",i:"truck",t:"Transport Boss",d:"Run your own haulage firm using everything you've learned"}])}</div></div>`)}}
 
 // ---------- Paper 2: full CILT-style case study papers ----------
 // Each paper: a fictional company in the six standard CILT sections, then 3 questions x 20 marks.

@@ -2809,13 +2809,94 @@ button.stp{font-family:inherit;font-size:14px;line-height:inherit;color:inherit;
 .stepper.s2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .rcap{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--hv,#ffcc00) 18%,var(--card))}
 .rcap>div{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}.rcap .btn{flex:none;white-space:nowrap}
+/* ---------- Training skin v38: TX8 olive, light (Mitchell picked option E). Overrides the v31 navy training skin; the game (body.gm) is unchanged ---------- */
+body:not(.gm){--ol:light-dark(#68704e,#a3ad7f);--old:light-dark(#4e553a,#c9d1a6);--ols:light-dark(#eceee4,#23261d);--olt:light-dark(#1e211a,#eceee4);--olm:light-dark(#5f6457,#a7ab9f);--olln:light-dark(#e2e3dc,#2c2f27);
+ --pg:light-dark(#f3f3f0,#111310);--bg:var(--pg);--blue:var(--ol);--nvt:var(--olt);--ink:var(--olt);--mute:var(--olm);--line:var(--olln);--soft:light-dark(#efefea,#1b1d18);--sh:0 1px 2px rgb(30 33 26/.06),0 2px 10px rgb(30 33 26/.04);background:var(--pg)}
+body:not(.gm) .appbar{background:light-dark(rgb(243 243 240/.92),rgb(17 19 16/.92));-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);color:var(--olt);box-shadow:none;border-bottom:1px solid var(--olln)}
+body:not(.gm) .pill.gback{display:none}
+body:not(.gm) .brand,body:not(.gm) .brand .name{color:var(--olt)}
+body:not(.gm) .brand .logo{background:var(--ol);color:#fff;width:36px;height:36px;border-radius:10px}
+body:not(.gm) .appbar .pill:not(.gback){background:var(--card);color:var(--olt);border:1px solid var(--olln);min-height:36px;padding:0 12px}
+body:not(.gm) .appbar .pill .sub{color:var(--olm)}
+body:not(.gm) .appbar .pill.flame.off svg{fill:light-dark(#cfd0c8,#3a3d34)}
+body:not(.gm) .bottom{background:light-dark(rgb(255 255 255/.94),rgb(23 25 21/.94));border-top:1px solid var(--olln);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px)}
+body:not(.gm) .bottom .tabs a{color:light-dark(#7e8277,#9ea395);font-size:12px}
+body:not(.gm) .bottom .tabs a[aria-current=page],body:not(.gm) .bottom .tabs a[aria-current=page]:hover{color:var(--ol)}
+@media (hover:hover){body:not(.gm) .bottom .tabs a:not([aria-current=page]):hover{color:var(--olt)}}
+body:not(.gm) .desk-tabs{background:var(--pg);border-bottom:1px solid var(--olln)}
+body:not(.gm) .desk-tabs .tabs a{color:var(--olm)}body:not(.gm) .desk-tabs .tabs a:hover{background:var(--ols);color:var(--olt)}
+body:not(.gm) .desk-tabs .tabs a[aria-current=page]{background:var(--ols);color:var(--old)}
+body:not(.gm) main h1.h2:not(:is(.unit,.card,.hcard,.topichead,.hello,.lvl,.tool,.cta) *)::before{background:var(--ol)}
+body:not(.gm) .tile{background:light-dark(#f5f5f1,#1a1c17)}
+body:not(.gm) .opt{border-color:var(--olln);box-shadow:0 1px 2px rgb(30 33 26/.04)}
+body:not(.gm) .unit{background:var(--ol);box-shadow:none}
+body:not(.gm) .unit .eyebrow{color:rgb(255 255 255/.78)}
+body:not(.gm) .unit .prog{background:#fff;color:#4e553a}
+body:not(.gm) .cta{background:var(--ol)}body:not(.gm) .cta::after{display:none}
+body:not(.gm) .cta .muted,body:not(.gm) .cta .small,body:not(.gm) .cta .eyebrow{color:rgb(255 255 255/.8)}
+body:not(.gm) .nextup .nodeico{background:var(--ol);color:#fff}
+body:not(.gm) .btn{background:var(--ol);color:#fff;font-weight:700;box-shadow:none}
+body:not(.gm) .btn:active{box-shadow:none;transform:scale(.98)}
+body:not(.gm) .btn.ghost{background:var(--ols);color:var(--old)}
+body:not(.gm) .btn.line{background:var(--card);color:var(--olt);border:1.5px solid var(--olln)}
+body:not(.gm) .btn.ok{box-shadow:none}body:not(.gm) .btn.bad{box-shadow:none}
+body:not(.gm) .cta .btn{background:#fff;color:#4e553a;box-shadow:none}
+body:not(.gm) .sbar{background:var(--olln)}body:not(.gm) .sbar i{background:var(--ol);box-shadow:none}
+body:not(.gm) .lbtns #lnext{background:var(--ol);color:#fff;box-shadow:none}
+body:not(.gm) .lbtns #lnext.ok,body:not(.gm) .lbtns #lnext.bad{box-shadow:none}
+body:not(.gm) .lbtns #lnext[disabled]{background:var(--ols);color:var(--olm)}
+body:not(.gm) .vctl .vplay{background:var(--ol);color:#fff;box-shadow:none}
+body:not(.gm) .vctl button:not(.vplay){background:var(--ols);color:var(--olt)}
+body:not(.gm) .vrow .vth{background:var(--ol);color:#fff;box-shadow:none}body:not(.gm) .vrow .vth svg{fill:#fff}
+body:not(.gm) .vbtns .btn:not(.ghost){background:var(--ol);color:#fff;box-shadow:none}
+body:not(.gm) .vbtns .btn.ghost{background:var(--ols);color:var(--olt)}
+body:not(.gm) .lsctl .lspp{background:var(--ol);color:#fff;box-shadow:none}
+body:not(.gm) .lsctl button:not(.lspp){background:var(--ols);color:var(--olt)}
+body:not(.gm) .seg.sm{background:var(--ols)}
+body:not(.gm) .seg.sm button[aria-pressed=true]{background:var(--ol);color:#fff}
+body:not(.gm) .cxc[aria-pressed=true]{background:var(--ol)!important;color:#fff!important;border-color:var(--ol)!important}
+body:not(.gm) .mexp{background:var(--ols)}body:not(.gm) .mexp summary{color:var(--olt)}
+body:not(.gm) .rcap{background:var(--ols)}
+body:not(.gm) button.stp:not(.ok){outline-color:var(--ol)}
+body:not(.gm) .stp.ok{background:var(--ols)}body:not(.gm) .stp.ok b{color:var(--old)}
+/* Home */
+.home{display:grid;gap:14px;padding-top:6px}
+.hdate{margin:0;font-size:14px;font-weight:600;color:var(--olm)}
+.hh1{margin:2px 0 0;font-size:30px;font-weight:800;letter-spacing:-.03em;color:var(--olt)}
+.hcols{display:grid;gap:14px}.hcols>.stack{gap:14px}
+@media (min-width:900px){.hcols{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}}
+.hcont{background:var(--ol)!important;color:#fff;display:grid;gap:12px;padding:20px!important;border-radius:22px!important}
+.hcont .heb{margin:0;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgb(255 255 255/.8)}
+.hcont .hct{margin:0;font-size:24px;font-weight:800;letter-spacing:-.02em;color:#fff;line-height:1.15}
+.hcont .hcs{margin:4px 0 0;font-size:15px;color:rgb(255 255 255/.8)}
+.hsteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.hsteps.s2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hstep{display:flex;align-items:center;gap:6px;padding:9px 10px;border-radius:12px;background:rgb(255 255 255/.15);color:#fff;font-size:14px;font-weight:600;white-space:nowrap}
+.hstep .i{width:15px;height:15px;stroke-width:3}
+.hstep em{font-style:normal;width:16px;height:16px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;background:rgb(255 255 255/.25)}
+.hstep.now{background:#fff;color:#4e553a;font-weight:800}.hstep.now .i{fill:currentColor;stroke-width:0}
+.hcont .btn{background:#fff!important;color:#4e553a!important;min-height:52px;font-size:16.5px;border-radius:14px}
+.hcont .hcl{justify-self:center;display:flex;align-items:center;gap:6px;color:rgb(255 255 255/.85);font-size:14px;font-weight:600;text-decoration:none;padding:2px 6px}
+.hcont .hcl .i{width:15px;height:15px}
+.hrow{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit}
+.hri{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:var(--ols);color:var(--ol);flex:none}
+.hrt{flex:1;display:grid;gap:2px;min-width:0}.hrt b{font-size:16.5px}.hrt>span{font-size:14px;color:var(--olm);line-height:1.4}
+.hrow .btn.sm{flex:none;min-height:42px;padding:0 18px;border-radius:12px}
+.hrow>.i{color:var(--olm);width:18px;height:18px}
+.hcourses{display:grid;gap:12px}
+.hch{display:flex;justify-content:space-between;align-items:baseline}.hch a{font-size:14px;font-weight:600;text-decoration:none}
+.hcrow{display:grid;gap:6px;text-decoration:none;color:inherit}
+.hcr1{display:flex;justify-content:space-between;gap:10px;font-size:15px}.hcr1 span{color:var(--olm);font-variant-numeric:tabular-nums}
+.hbar{height:8px;border-radius:999px;background:var(--olln);overflow:hidden}.hbar i{display:block;height:100%;border-radius:999px;background:var(--ol);min-width:0}
+.hcr2{font-size:13px;color:var(--olm)}
+.hmore{margin-top:6px}
+body:not(.gm) .lvl .badge{background:var(--ol);box-shadow:none;color:#fff}
 </style>
 </head>
 <body>
 <header class="appbar">
  <div class="wrap">
   <a class="pill gback" id="gback" href="#game"></a>
-  <a class="brand" href="#learn"><span class="logo" id="logo"></span><span class="name">Staff training</span></a>
+  <a class="brand" href="#today"><span class="logo" id="logo"></span><span class="name">Staff training</span></a>
   <div class="pills">
    <a class="pill flame" id="p-streak" href="#progress" title="Day streak"></a>
    <a class="pill xp" id="p-xp" href="#progress" title="XP today against your daily goal"></a>
