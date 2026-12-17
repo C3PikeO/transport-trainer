@@ -197,8 +197,13 @@ function prFs(){
 }
 PRX.push({k:"fs1",t:"Can we grow?",u:2,i:"chart",d:"Work out a firm's financial standing from its bank records and facilities, then advise how many lorries to apply for. New firm every time.",run:prFs});
 
-// ===================== D. Public inquiry =====================
-const PRPI={docs:[["pmi","PMI sheets for every lorry and trailer, last 15 months, including the late ones",1,"The commissioner asked for them. Leaving out the late ones would look like hiding the problem, which is far worse than the problem itself."],
+// ===================== D. Public inquiry (three cases picked at random) =====================
+const PRPIREP=t=>["Why should I find that you still have good repute as transport manager?",[[`Because the evidence shows real change: ${t}. I've done a refresher course, I'm offering undertakings to keep this going, and I can show the hours I spend on the job.`,3],["I've been doing this for 20 years without any trouble.",0],["If you think I should go, I'll resign.",0]]];
+const PRPIV=[
+ {co:"Northgate Haulage Ltd",lic:"8 lorries and 9 trailers",n:8,area:"North West of England",
+  concerns:["An immediate prohibition, marked as a significant failure, for a brake imbalance on axle 3.","Your licence says inspections every 6 weeks; three lorries went 8 to 10 weeks.","No roller brake tests at inspections; driver defect reports only handed in when a fault was found.","No tachograph analysis for the last four months; two drivers' hours fixed penalties."],
+  src:"a DVSA maintenance investigation",
+  docs:[["pmi","PMI sheets for every lorry and trailer, last 15 months, including the late ones",1,"The commissioner asked for them. Leaving out the late ones would look like hiding the problem, which is far worse than the problem itself."],
   ["rbt","Roller brake test printouts from the last 3 months of inspections",1,"Direct evidence about the brake prohibition and what has changed."],
   ["ddr","Driver defect reports, including nil reports since they started",1,"Shows how defects are reported and fixed."],
   ["plan","Maintenance planner with every inspection booked for the next 12 months",1,"Evidence the late inspections won't happen again."],
@@ -210,35 +215,78 @@ const PRPI={docs:[["pmi","PMI sheets for every lorry and trailer, last 15 months
   ["sav","Director's personal savings statement",0,"Not in the licence holder's name, so it can't support financial standing."],
   ["xmas","Photos from the company Christmas party",0,"Irrelevant. It fills the bundle and wastes the commissioner's time."],
   ["blame","Draft letter blaming the maintenance contractor for the late inspections",0,"The operator and transport manager are responsible for maintenance, even when it's contracted out. Blaming others counts against you."]],
- acts:[["rbt","Roller brake test at every safety inspection, for the next year",700,1],["dates","Book every inspection a year ahead and check the planner weekly",0,1],["nil","Introduce nil defect reporting and brief every driver",150,1],["tmc","Transport manager refresher course (2 days)",650,1],["bureau","Weekly tachograph analysis by a bureau, with written debriefs",450,1],["skip","Don't attend; send a written statement instead",0,0],["paint","Repaint the fleet in a smart new livery",3200,0],["telem","Fuel-saving telematics for every lorry",1800,0]],
- budget:3000,
- qs:[["Why were three lorries inspected at 8 to 10 weeks when your licence says 6?",
-   [["That was my responsibility. There was no forward planner, so dates slipped when the garage was busy. Every inspection is now booked a year ahead, I check the planner weekly, and the audit confirms all lorries are on time.",3],["The garage kept cancelling, so it wasn't really our fault.",0],["Eight weeks is close enough, and our lorries are quite new.",0]]],
-  ["Talk me through the brake prohibition.",
-   [["We weren't brake testing at inspections, so the imbalance on axle 3 wasn't picked up. We now roller brake test at every inspection, and I read each report before the lorry is signed off.",3],["The driver should have noticed the lorry pulling to one side.",1],["I think DVSA's equipment may have been wrong that day.",0]]],
-  ["How do you know your drivers report defects?",
-   [["Drivers now hand in a report every day, even with nothing wrong. I check them daily, do spot checks on the lorries, and debrief drivers when a defect found at inspection should have been reported.",3],["They're experienced and they know to tell us.",0],["We've put a poster up in the drivers' room.",1]]],
-  ["Your tachograph analysis stopped for four months. Why, and what now?",
-   [["The person who did it left and I didn't cover it. That was my failing. A bureau now analyses every week, I debrief each infringement in writing, and the records are in the bundle.",3],["We were very busy and it slipped.",1],["The drivers know the rules, so it didn't really matter.",0]]],
-  ["Why should I find that you still have good repute as transport manager?",
-   [["Because the evidence shows real change: the audit, the planner, brake tests, daily reports and weekly analysis. I've done a refresher course, I'm offering undertakings to keep this going, and I can show the hours I spend on the job.",3],["I've been doing this for 20 years without any trouble.",0],["If you think I should go, I'll resign.",0]]]]};
-const PRPIS={st:0,doc:{},act:{},ans:{},ord:null};
+  acts:[["rbt","Roller brake test at every safety inspection, for the next year",700,1],["dates","Book every inspection a year ahead and check the planner weekly",0,1],["nil","Introduce nil defect reporting and brief every driver",150,1],["tmc","Transport manager refresher course (2 days)",650,1],["bureau","Weekly tachograph analysis by a bureau, with written debriefs",450,1]],
+  qs:[["Why were three lorries inspected at 8 to 10 weeks when your licence says 6?",[["That was my responsibility. There was no forward planner, so dates slipped when the garage was busy. Every inspection is now booked a year ahead, I check the planner weekly, and the audit confirms all lorries are on time.",3],["The garage kept cancelling, so it wasn't really our fault.",0],["Eight weeks is close enough, and our lorries are quite new.",0]]],
+   ["Talk me through the brake prohibition.",[["We weren't brake testing at inspections, so the imbalance on axle 3 wasn't picked up. We now roller brake test at every inspection, and I read each report before the lorry is signed off.",3],["The driver should have noticed the lorry pulling to one side.",1],["I think DVSA's equipment may have been wrong that day.",0]]],
+   ["How do you know your drivers report defects?",[["Drivers now hand in a report every day, even with nothing wrong. I check them daily, do spot checks on the lorries, and debrief drivers when a defect found at inspection should have been reported.",3],["They're experienced and they know to tell us.",0],["We've put a poster up in the drivers' room.",1]]],
+   ["Your tachograph analysis stopped for four months. Why, and what now?",[["The person who did it left and I didn't cover it. That was my failing. A bureau now analyses every week, I debrief each infringement in writing, and the records are in the bundle.",3],["We were very busy and it slipped.",1],["The drivers know the rules, so it didn't really matter.",0]]],
+   PRPIREP("the audit, the planner, brake tests, daily reports and weekly analysis")],
+  und:"roller brake tests at every inspection, an independent audit in 6 months, and weekly tachograph analysis",cut:6,link:"enf"},
+ {co:"Calder Freight Ltd",lic:"8 lorries and 8 trailers",n:8,area:"North East of England",
+  concerns:["On three days, 9 lorries were in use against an authorisation of 8.","46 drivers' hours infringements in 3 months, including 6 daily rests of under 9 hours.","Driver cards not downloaded for up to 70 days, and one vehicle unit not downloaded for 5 months.","Two drivers given fixed penalties for driving without a driver card in the tachograph."],
+  src:"a DVSA drivers' hours investigation",
+  docs:[["ana","Weekly tachograph analysis reports and signed driver debriefs since the DVSA visit",1,"Shows infringements are now found and acted on."],
+  ["dl","Download records: every card within 28 days and every vehicle unit within 90 days",1,"Those are the legal maximum intervals: shows the gap is closed."],
+  ["veh","The vehicle list, with your variation application or proof the extra lorry has gone",1,"Using more lorries than authorised is an offence: show it can't happen again."],
+  ["pol","Your drivers' hours policy and records of every driver's training on it",1,"Shows drivers know the rules and the firm's expectations."],
+  ["sched","Your new planning rules, with realistic run times and breaks built in",1,"The operator must organise work so drivers can comply."],
+  ["bank","Company bank statements for the last 3 months",1,"Financial standing is always checked at a public inquiry."],
+  ["audit","Independent compliance audit report and action plan, with progress so far",1,"Independent evidence carries far more weight than your own word."],
+  ["tm","Your TM CPC certificate and a log of the hours and duties you do each week",1,"The commissioner will test whether you exercise continuous and effective management."],
+  ["ref","Customer letter praising your on-time deliveries",0,"On-time deliveries achieved by breaking the hours rules are part of the problem."],
+  ["fuel","Telematics report showing your fuel savings this year",0,"Nothing to do with the concerns in the letter."],
+  ["xmas","Photos from the company Christmas party",0,"Irrelevant. It fills the bundle and wastes the commissioner's time."],
+  ["blame","Letter blaming the drivers for not taking their breaks",0,"The operator must organise drivers' work so they can comply. Blaming them counts against you."]],
+  acts:[["bureau","Weekly tachograph analysis by a bureau, with written debriefs",450,1],["dlp","A download schedule with reminders: cards every 28 days, vehicle units every 90",0,1],["var","Apply to vary the licence to 9 lorries, or take the extra lorry off the road",257,1],["train","A drivers' hours refresher for every driver",900,1],["tmc","Transport manager refresher course (2 days)",650,1]],
+  qs:[["On three days you ran 9 lorries on a licence for 8. Why?",[["I didn't check the authorisation when we hired an extra lorry for a busy week. That was my failing. We now check the list before any hire, and I've applied to vary the licence.",3],["It was only for a few days, so I didn't think it would matter.",0],["The hire company told us it would be fine to use it.",0]]],
+   ["Why weren't driver cards downloaded for up to 70 days?",[["Nobody owned the job after our clerk left. Every card is now downloaded at least every 28 days and every vehicle unit every 90 days, with reminders, and the records are in the bundle.",3],["The drivers kept forgetting to bring their cards into the office.",1],["We download them when we get round to it, as we're very busy.",0]]],
+   ["There were 46 infringements in three months. What has changed?",[["Weekly analysis by a bureau, a written debrief for every infringement, retraining, and planning that builds breaks into every run. Infringements are down by three-quarters.",3],["The drivers need to manage their own hours: they're professionals.",0],["We've told all the drivers to be more careful in future.",1]]],
+   ["Two drivers drove without a card. How did that happen?",[["We weren't checking that cards were in use. The analysis now flags any missing driving records, and both drivers went through our disciplinary procedure.",3],["They'd left their cards at home and had urgent deliveries to make.",0],["I didn't know about it until DVSA told me.",0]]],
+   PRPIREP("weekly analysis, downloads on time, the licence variation, retraining and the audit")],
+  und:"weekly tachograph analysis by an independent bureau, downloads within the legal intervals, an audit in 6 months, and never more lorries than authorised",cut:6,link:"tacho"},
+ {co:"Moorside Haulage Ltd",lic:"10 lorries and 10 trailers",n:10,area:"West Midlands",
+  concerns:["When asked, the company couldn't show financial standing: its average balance over 3 months was well below the £48,500 needed for 10 lorries.","A new director joined 5 months ago and the traffic commissioner wasn't told.","The transport manager is external and says he spends about 4 hours a month on the licence.","Two lorries were 3 weeks late for safety inspections."],
+  src:"a request for financial evidence and a DVSA visit",
+  docs:[["bank","Company bank statements for the last 3 months, showing the new capital",1,"The core evidence for financial standing."],
+  ["od","The bank's signed overdraft facility letter",1,"A formal written facility counts towards financial standing."],
+  ["cap","Evidence the directors have paid new capital into the company account",1,"Money in the licence holder's name counts."],
+  ["dir","Your notification of the new director, with his details",1,"Shows the change has now been reported."],
+  ["tmc","The transport manager's written contract, with hours and duties",1,"Shows how continuous and effective management will work."],
+  ["log","The transport manager's time log for the last 6 weeks",1,"Evidence of the hours actually spent on the job."],
+  ["pmi","PMI planner and inspection records for every lorry",1,"Shows inspections are back on time."],
+  ["audit","Independent compliance audit report and action plan",1,"Independent evidence carries far more weight than your own word."],
+  ["sav","A director's personal savings statement",0,"Not in the licence holder's name, so it can't count unless it's paid into the company."],
+  ["offer","A letter from the bank offering to lend more “if needed”",0,"An offer isn't a facility: only a formal written commitment counts."],
+  ["val","A valuation of the 10 lorries at £520,000",0,"Lorries used on the licence can't count towards financial standing."],
+  ["xmas","Photos from the company Christmas party",0,"Irrelevant. It fills the bundle and wastes the commissioner's time."]],
+  acts:[["odx","Get the overdraft facility confirmed in writing by the bank",0,1],["notify","Notify the new director through the online licensing system",0,1],["tmh","A written contract for the transport manager: 2 days a week, duties listed",1200,1],["aud","An independent compliance audit, with an action plan",650,1],["plan","Book every inspection a year ahead and check the planner weekly",0,1]],
+  qs:[["Why couldn't the company show financial standing?",[["We'd paid out too much while we grew. The directors have now paid £40,000 into the company account, and the bank has confirmed an overdraft facility in writing. The statements are in the bundle.",3],["We've got lorries worth over half a million pounds, so money isn't a problem.",0],["The directors have personal savings we can use if we ever need them.",0]]],
+   ["Why didn't you tell us about the new director?",[["We didn't realise it had to be reported, but it should have been, within 28 days. It's done now, and I keep a list of changes we must report.",3],["He's only a minor shareholder, so it didn't seem important enough.",0],["Our accountant was meant to deal with it, so I left it to him.",1]]],
+   ["You spend about 4 hours a month on this licence. How is that continuous and effective management?",[["It isn't enough, and I accept that. I now have a written contract for 2 days a week with the duties listed, and my time log is in the bundle.",3],["I can manage everything by email and phone from home.",0],["The drivers are experienced, so they don't need much from me.",0]]],
+   ["Two lorries were three weeks late for inspection. Why?",[["I wasn't there enough to see the planner. Every inspection is now booked a year ahead, I check it weekly, and the audit confirms they're on time.",3],["The garage was very busy, so they couldn't fit us in.",0],["Three weeks late isn't much for lorries in good condition.",0]]],
+   PRPIREP("the new capital and written facility, the director reported, a proper contract with a time log, and inspections on time")],
+  und:"financial standing shown every quarter for a year, the transport manager working at least 2 days a week, and an audit in 6 months",cut:8,link:"olic"}];
+const PRPIBAD=[["skip","Don't attend; send a written statement instead",0,0],["paint","Repaint the fleet in a smart new livery",3200,0],["telem","Fuel-saving telematics for every lorry",1800,0]];
+let PRPIS={st:0,doc:{},act:{},ans:{},ord:null,v:-1,last:-1};
+function prPiNew(){let v;do{v=prRi(0,PRPIV.length-1)}while(v===PRPIS.last);PRPIS={st:0,doc:{},act:{},ans:{},ord:null,v,last:v,do:null,ao:null}}
 function prPi(){
- const P=PRPI,S=PRPIS,el=$("#v-practise");if(!S.ord)S.ord=P.qs.map(q=>PR2S(q[1].map((_,i)=>i)));
+ if(PRPIS.v<0)prPiNew();const S=PRPIS,V=PRPIV[S.v],P={docs:V.docs,acts:[...V.acts,...PRPIBAD],budget:3000,qs:V.qs},el=$("#v-practise");
+ if(!S.ord)S.ord=P.qs.map(q=>PR2S(q[1].map((_,i)=>i)));if(!S.do)S.do=PR2S(P.docs.map((_,i)=>i));if(!S.ao)S.ao=PR2S(P.acts.map((_,i)=>i));
+ window.__pra.pi1=()=>({docs:P.docs.filter(d=>d[2]).map(d=>d[0]),acts:V.acts.map(a=>a[0]),ans:P.qs.map(q=>q[1].findIndex(x=>x[1]===3))});
  const spent=P.acts.filter(a=>S.act[a[0]]).reduce((t,a)=>t+a[2],0);
  const steps=["The letter","The bundle","Before the hearing","The hearing","The decision"];
  let body="";
- if(S.st===0)body=`<div class="card pilet"><p class="small">Office of the Traffic Commissioner · North West of England</p><h2 class="h3 mt8">Call-up to a public inquiry</h2>
-  <p class="small mt8" style="font-size:15px;line-height:1.6">Northgate Haulage Ltd holds a standard national licence for <b>8 lorries and 9 trailers</b>. The traffic commissioner will hold a public inquiry in <b>6 weeks</b> to consider whether to take action against the licence under sections 26 and 27 of the Goods Vehicles (Licensing of Operators) Act 1995, and whether you, the transport manager, still have good repute and professional competence under Schedule 3.</p>
-  <p class="small mt8" style="font-size:15px;line-height:1.6"><b>Matters of concern</b> from a DVSA maintenance investigation:</p>
-  <ul class="small mt8" style="padding-left:18px;line-height:1.6"><li>An immediate prohibition, marked as a significant failure, for a brake imbalance on axle 3.</li><li>Your licence says inspections every 6 weeks; three lorries went 8 to 10 weeks.</li><li>No roller brake tests at inspections; driver defect reports only handed in when a fault was found.</li><li>No tachograph analysis for the last four months; two drivers' hours fixed penalties.</li></ul>
+ if(S.st===0)body=`<div class="card pilet"><p class="small">Office of the Traffic Commissioner · ${V.area}</p><h2 class="h3 mt8">Call-up to a public inquiry</h2>
+  <p class="small mt8" style="font-size:15px;line-height:1.6">${V.co} holds a standard national licence for <b>${V.lic}</b>. The traffic commissioner will hold a public inquiry in <b>6 weeks</b> to consider whether to take action against the licence under sections 26 and 27 of the Goods Vehicles (Licensing of Operators) Act 1995, and whether you, the transport manager, still have good repute and professional competence under Schedule 3.</p>
+  <p class="small mt8" style="font-size:15px;line-height:1.6"><b>Matters of concern</b> from ${V.src}:</p>
+  <ul class="small mt8" style="padding-left:18px;line-height:1.6">${V.concerns.map(c=>`<li>${c}</li>`).join("")}</ul>
   <p class="small mt8" style="font-size:15px;line-height:1.6">You must send your evidence by the date in the letter, before the hearing. The commissioner can take no action, give a warning, accept undertakings, or curtail, suspend or revoke the licence, and can find that a transport manager has lost good repute.</p>
   <button class="btn wide mt" type="button" data-pst="1">Build the evidence bundle${ic("arrow")}</button></div>`;
  else if(S.st===1)body=`<div class="card"><h2 class="h3">What goes in the bundle?</h2><p class="small mt8">Pick every document that should go to the commissioner. Leave out anything that doesn't help or would count against you.</p>
-  <div class="fsl mt8">${P.docs.map(([k,t])=>`<button type="button" class="prc fsi" data-pd="${k}" aria-pressed="${!!S.doc[k]}">${ic("doc")} ${esc(t)}</button>`).join("")}</div>
+  <div class="fsl mt8">${S.do.map(i=>{const [k,t]=P.docs[i];return `<button type="button" class="prc fsi" data-pd="${k}" aria-pressed="${!!S.doc[k]}">${ic("doc")} ${esc(t)}</button>`}).join("")}</div>
   <button class="btn wide mt" type="button" data-pst="2">Send the bundle${ic("arrow")}</button></div>`;
  else if(S.st===2)body=`<div class="card"><h2 class="h3">Six weeks to the hearing</h2><p class="small mt8">You have a budget of <b>£${P.budget.toLocaleString()}</b>. Choose what to do before the hearing. The commissioner will want to see change that fixes the problems in the letter.</p>
-  <div class="fsl mt8">${P.acts.map(([k,t,c])=>`<button type="button" class="prc fsi" data-pa="${k}" aria-pressed="${!!S.act[k]}">${esc(t)} <span class="small">· ${c?"£"+c.toLocaleString():"free"}</span></button>`).join("")}</div>
+  <div class="fsl mt8">${S.ao.map(i=>{const [k,t,c]=P.acts[i];return `<button type="button" class="prc fsi" data-pa="${k}" aria-pressed="${!!S.act[k]}">${esc(t)} <span class="small">· ${c?"£"+c.toLocaleString():"free"}</span></button>`}).join("")}</div>
   <p class="mt"><b>Spent: £${spent.toLocaleString()}</b> of £${P.budget.toLocaleString()}${spent>P.budget?` <span style="color:var(--red)">· over budget</span>`:""}</p>
   <button class="btn wide mt" type="button" data-pst="3"${spent>P.budget?" disabled":""}>Go to the hearing${ic("arrow")}</button></div>`;
  else if(S.st===3)body=`${S.act.skip?`<div class="card"><p class="small" style="font-size:15px;line-height:1.6">You sent a written statement instead of attending. The commissioner notes your absence: there's nobody to answer questions or explain the changes. The hearing goes ahead without you.</p><button class="btn wide mt" type="button" data-pst="4">See the decision${ic("arrow")}</button></div>`:
@@ -249,24 +297,25 @@ function prPi(){
   const qS=S.act.skip?0:P.qs.reduce((t,q,i)=>t+(S.ans[i]!=null?q[1][S.ans[i]][1]:0),0)/(P.qs.length*3);
   const sc=Math.max(0,Math.round((dS*30+aS*30+qS*40)-bad*3));prSave("pi1",sc);
   const tier=S.act.skip||sc<50?3:sc<70?2:sc<88?1:0;
-  const out=[["Formal warning, undertakings accepted","The commissioner accepts that the problems were serious, but the evidence shows they've been dealt with. The licence continues for 8 lorries with undertakings: roller brake tests at every inspection, an independent audit in 6 months, and weekly tachograph analysis. Your repute as transport manager is tarnished, but not lost."],
-   ["Licence curtailed","The commissioner finds the changes only partly made or explained. The licence is curtailed from 8 to 6 lorries for 3 months, with undertakings. You keep your repute as transport manager, but with a formal warning that any repeat is likely to cost it."],
-   ["Licence suspended","The commissioner isn't satisfied that maintenance and drivers' hours are under control. The licence is suspended for 4 weeks and undertakings are imposed before it restarts. Your repute is badly damaged: a further failure would almost certainly mean losing it."],
+  const out=[["Formal warning, undertakings accepted",`The commissioner accepts that the problems were serious, but the evidence shows they've been dealt with. The licence continues for ${V.n} lorries with undertakings: ${V.und}. Your repute as transport manager is tarnished, but not lost.`],
+   ["Licence curtailed",`The commissioner finds the changes only partly made or explained. The licence is curtailed from ${V.n} to ${V.cut} lorries for 3 months, with undertakings. You keep your repute as transport manager, but with a formal warning that any repeat is likely to cost it.`],
+   ["Licence suspended","The commissioner isn't satisfied that the problems are under control. The licence is suspended for 4 weeks and undertakings are imposed before it restarts. Your repute is badly damaged: a further failure would almost certainly mean losing it."],
    ["Licence revoked, repute lost","The commissioner finds the operator can't be trusted to comply. The licence is revoked, and you're found to have lost your good repute as transport manager, with a disqualification from acting as a TM until you prove your competence again."]][tier];
   body=`<div class="card pilet"><p class="eyebrow">Decision · illustrative</p><h2 class="h2 mt8">${out[0]}</h2><p class="small mt8" style="font-size:15px;line-height:1.6">${out[1]}</p><p class="mt"><span class="big">${sc}%</span> <span class="small">bundle ${Math.round(dS*100)}% · preparation ${Math.round(aS*100)}% · hearing ${Math.round(qS*100)}%</span></p></div>
   <div class="card"><h2 class="h3">The bundle</h2><ul class="nbck mt8">${P.docs.map((d,i)=>prRes(dk[i],`${d[2]?"Include":"Leave out"}: ${d[1]}`,esc(d[3]))).join("")}</ul></div>
   <div class="card"><h2 class="h3">Your preparation</h2><ul class="nbck mt8">${P.acts.map(a=>{const ch=!!S.act[a[0]],r=ch===!!a[3];return prRes(r,`${a[1]}${ch?" (you did this)":""}`,a[3]?"Tackles a problem in the letter: exactly what the commissioner wants to see.":a[0]==="skip"?"You must attend: the commissioner wants to hear from you and test your evidence. Not turning up nearly always goes badly.":"Doesn't address road safety or compliance, so it does nothing for the inquiry.")}).join("")}</ul></div>
   ${S.act.skip?"":`<div class="card"><h2 class="h3">Your answers</h2><ul class="nbck mt8">${P.qs.map((q,i)=>{const a=S.ans[i],best=q[1].findIndex(x=>x[1]===3),r=a===best;return prRes(r,q[0],r?"Honest, takes responsibility, and backed by evidence.":`Better: “${esc(q[1][best][0])}”`)}).join("")}</ul></div>`}
-  <div class="card"><p class="small">Real decisions depend on all the facts and on the commissioner. This is a simulation to practise the principles: be honest, take responsibility, show evidence of change, and attend. <a href="#learn/enf">Enforcement lesson</a></p><button class="btn ghost wide mt" type="button" id="pire">Start the inquiry again</button></div>`}
- el.innerHTML=`${BACK("practise/pr","Practicals")}<div class="stack mt8">${PHEAD("Public inquiry","Practical · operator licensing and repute")}
+  <div class="card"><p class="small">Real decisions depend on all the facts and on the commissioner. This is a simulation to practise the principles: be honest, take responsibility, show evidence of change, and attend. <a href="#learn/enf">Enforcement lesson</a>${V.link!=="enf"?` · <a href="#learn/${V.link}">Topic lesson</a>`:""}</p><button class="btn ghost wide mt" type="button" id="pire">${ic("arrow")}Face another inquiry</button></div>`}
+ el.innerHTML=`${BACK("practise/pr","Practicals")}<div class="stack mt8">${PHEAD("Public inquiry",`Practical · operator licensing and repute · ${V.co}`)}
  <div class="pisteps">${steps.map((t,i)=>`<span class="${i<S.st?"dn":i===S.st?"on":""}">${i+1}. ${t}</span>`).join("")}</div>${body}</div>`;
  el.querySelectorAll("[data-pst]").forEach(b=>b.onclick=()=>{S.st=+b.dataset.pst;prPi();scrollTo(0,0)});
  el.querySelectorAll("[data-pd]").forEach(b=>b.onclick=()=>{S.doc[b.dataset.pd]=!S.doc[b.dataset.pd];b.setAttribute("aria-pressed",!!S.doc[b.dataset.pd])});
  el.querySelectorAll("[data-pa]").forEach(b=>b.onclick=()=>{const y=scrollY;S.act[b.dataset.pa]=!S.act[b.dataset.pa];prPi();scrollTo(0,y)});
  el.querySelectorAll("[data-pq]").forEach(b=>b.onclick=()=>{const y=scrollY;S.ans[+b.dataset.pq]=+b.dataset.v;prPi();scrollTo(0,y)});
- const re=$("#pire");if(re)re.onclick=()=>{Object.assign(PRPIS,{st:0,doc:{},act:{},ans:{},ord:null});prPi();scrollTo(0,0)};
+ const re=$("#pire");if(re)re.onclick=()=>{prPiNew();prPi();scrollTo(0,0)};
 }
-PRX.push({k:"pi1",t:"Public inquiry",u:2,i:"alert",d:"You've been called to a public inquiry. Build the evidence bundle, prepare in six weeks, face the traffic commissioner's questions and hear the decision.",run:prPi});
+PRX.push({k:"pi1",t:"Public inquiry",u:2,i:"alert",d:"You've been called to a public inquiry. Build the evidence bundle, prepare in six weeks, face the traffic commissioner's questions and hear the decision. One of three cases each time.",run:prPi});
+
 
 // ===================== E. NEBOSH hazard hunt =====================
 const HZP=(x,y,o={})=>{const f=o.f?-1:1,sk=o.sk||"#f1c7a5",tr=o.tr||"#374151",top=o.vest===false?(o.shirt||"#60a5fa"):"#ffd400",T=(a,b)=>`${(x+a*f).toFixed(1)} ${(y+b).toFixed(1)}`;
@@ -289,45 +338,45 @@ const HZFORK=(x,y,fy,o={})=>`<g><rect x="${x+14}" y="${y-22}" width="34" height=
  <circle cx="${x+22}" cy="${y-4}" r="5.5" fill="#1f2937"/><circle cx="${x+44}" cy="${y-4}" r="5" fill="#1f2937"/><circle cx="${x+22}" cy="${y-4}" r="2" fill="#9ca3af"/><circle cx="${x+44}" cy="${y-4}" r="1.8" fill="#9ca3af"/>${o.blue?`<circle cx="${x+30}" cy="${y-46}" r="2" fill="#60a5fa"/>`:""}</g>`;
 const HZPAL=(x,y,w,h,c)=>`<rect x="${x}" y="${y-2.4}" width="${w}" height="2.4" fill="#a16207"/><rect x="${x+1}" y="${y-2.4-h}" width="${w-2}" height="${h}" rx="1" fill="${c||"#c8a26b"}"/><path d="M${x+1} ${y-2.4-h/2}h${w-2}M${x+w/2} ${y-2.4-h}v${h}" stroke="#a47c48" stroke-width=".7"/>`;
 const HZEXT=(x,y)=>`<g><rect x="${x-4}" y="${y-22}" width="8" height="5" rx="1" fill="#dc2626"/><rect x="${x-3.5}" y="${y-15}" width="7" height="15" rx="3" fill="#dc2626"/><rect x="${x-3.5}" y="${y-9}" width="7" height="2.2" fill="#111827"/><path d="M${x-2} ${y-15}q-4-2-3 -6" stroke="#111827" stroke-width="1.2" fill="none"/></g>`;
-function hzYard(){return `
+function hzYard(on){return `
  <rect width="520" height="250" fill="#dbeafe"/><rect y="200" width="520" height="50" fill="#cfd4da"/><path d="M0 200H520" stroke="#9ca3af" stroke-width="1"/>
  <path d="M0 228h520" stroke="#e5e7eb" stroke-width="1.4" stroke-dasharray="10 8"/>
  <rect x="0" y="62" width="152" height="138" fill="#e5e7eb"/><rect x="0" y="56" width="156" height="8" fill="#64748b"/>${[...Array(9)].map((_,i)=>`<path d="M${8+i*16} 66V198" stroke="#d1d5db" stroke-width="1"/>`).join("")}
  <rect x="8" y="76" width="40" height="18" rx="2" fill="#0d1b38"/><text x="28" y="88" text-anchor="middle" font-size="8" font-weight="800" fill="#ffcc00">DEPOT</text>
- <rect x="110" y="136" width="42" height="52" fill="#1f2937"/><rect x="110" y="128" width="42" height="9" fill="#9ca3af"/><path d="M110 132h42" stroke="#6b7280"/><rect x="104" y="188" width="48" height="12" fill="#6b7280"/><rect x="146" y="186" width="10" height="3" fill="#ffd400"/>
+ ${on.dock?`<rect x="110" y="136" width="42" height="52" fill="#1f2937"/>`:`<rect x="110" y="136" width="42" height="52" fill="#9ca3af"/>${[0,1,2,3,4,5,6].map(i=>`<path d="M110 ${142+i*7}h42" stroke="#6b7280"/>`).join("")}`}<rect x="110" y="128" width="42" height="9" fill="#9ca3af"/><path d="M110 132h42" stroke="#6b7280"/><rect x="104" y="188" width="48" height="12" fill="#6b7280"/><rect x="146" y="186" width="10" height="3" fill="#ffd400"/>
  <rect x="22" y="148" width="22" height="40" fill="#15803d"/><rect x="40" y="166" width="2.4" height="5" fill="#e5e7eb"/><rect x="20" y="138" width="26" height="8" rx="1" fill="#16a34a"/><text x="33" y="144.6" text-anchor="middle" font-size="5.4" font-weight="800" fill="#fff">FIRE EXIT</text>
- ${HZPAL(14,200,20,10)}${HZPAL(14,190,20,9,"#d4b483")}${HZPAL(30,200,22,12,"#cfa66e")}${HZPAL(32,188,18,9)}
+ ${on.exit?`${HZPAL(14,200,20,10)}${HZPAL(14,190,20,9,"#d4b483")}${HZPAL(30,200,22,12,"#cfa66e")}${HZPAL(32,188,18,9)}`:`<path d="M16 199l6-5M24 199l6-5M32 199l6-5M40 199l6-5" stroke="#facc15" stroke-width="2"/><text x="33" y="196" text-anchor="middle" font-size="4.6" font-weight="800" fill="#92400e">KEEP CLEAR</text>`}
  ${HZEXT(80,182)}<rect x="74" y="148" width="12" height="9" rx="1" fill="#dc2626"/><text x="80" y="154.6" text-anchor="middle" font-size="5" font-weight="800" fill="#fff">FIRE</text>
- ${HZP(146,188,{f:1,p:"stand"})}
- <g transform="translate(196 143.6) scale(.95)">${PR2L("r26",{body:"box"})}</g><circle cx="198.6" cy="183" r="2.2" fill="#fff" stroke="#fde68a" stroke-width="1.4"/><path d="M190 172l-6 4 6 4M184 172l-6 4 6 4" stroke="#ef4444" stroke-width="1.6" fill="none"/><text x="187" y="166" text-anchor="middle" font-size="6" font-weight="800" fill="#ef4444">BEEP</text>
- ${HZP(176,200,{p:"walk",vest:false,shirt:"#94a3b8"})}
+ ${on.dock?HZP(146,188,{f:1,p:"stand"}):""}
+ <g transform="translate(196 143.6) scale(.95)">${PR2L("r26",{body:"box"})}</g>${on.rev?`<circle cx="198.6" cy="183" r="2.2" fill="#fff" stroke="#fde68a" stroke-width="1.4"/><path d="M190 172l-6 4 6 4M184 172l-6 4 6 4" stroke="#ef4444" stroke-width="1.6" fill="none"/><text x="187" y="166" text-anchor="middle" font-size="6" font-weight="800" fill="#ef4444">BEEP</text>
+ ${HZP(176,200,{p:"walk",vest:false,shirt:"#94a3b8"})}`:`<circle cx="198.6" cy="183" r="2" fill="#9ca3af"/><rect x="180" y="186" width="7" height="10" rx="2" fill="#f97316"/><path d="M180 189h7" stroke="#fff" stroke-width="1.4"/>`}
  <rect x="440" y="150" width="72" height="5" fill="#94a3b8"/><rect x="446" y="155" width="4" height="45" fill="#94a3b8"/><rect x="502" y="155" width="4" height="45" fill="#94a3b8"/>
  <rect x="466" y="168" width="16" height="32" rx="2" fill="#16a34a"/><rect x="469" y="172" width="10" height="7" rx="1" fill="#d1fae5"/><path d="M482 178q8 2 6 14" stroke="#111827" stroke-width="1.6" fill="none"/><rect x="456" y="198" width="36" height="3" fill="#9ca3af"/>
- <ellipse cx="478" cy="207" rx="20" ry="3.6" fill="#7c6fd8" opacity=".55"/><ellipse cx="474" cy="206.4" rx="9" ry="1.4" fill="#f0abfc" opacity=".5"/>
- ${HZP(500,200,{p:"smoke",f:1,vest:false,shirt:"#f97316"})}
+ ${on.spill?`<ellipse cx="478" cy="207" rx="20" ry="3.6" fill="#7c6fd8" opacity=".55"/><ellipse cx="474" cy="206.4" rx="9" ry="1.4" fill="#f0abfc" opacity=".5"/>`:`<rect x="448" y="184" width="12" height="16" rx="2" fill="#facc15" stroke="#a16207"/><text x="454" y="194" text-anchor="middle" font-size="3.6" font-weight="800" fill="#7c2d12">SPILL</text>`}
+ ${on.smoke?HZP(500,200,{p:"smoke",f:1,vest:false,shirt:"#f97316"}):HZP(500,200,{p:"stand",f:1})}
  <g><rect x="296" y="226" width="150" height="5" fill="#475569"/><rect x="306" y="231" width="3" height="12" fill="#6b7280"/><circle cx="412" cy="240" r="6" fill="#1f2937"/><circle cx="426" cy="240" r="6" fill="#1f2937"/><circle cx="440" cy="240" r="6" fill="#1f2937"/>
   <rect x="304" y="205" width="38" height="21" rx="1" fill="#a8a29e"/><rect x="344" y="208" width="44" height="18" rx="1" fill="#a3a3a3"/><rect x="390" y="203" width="52" height="23" rx="1" fill="#94a3b8"/>
   <path d="M304 205h52l6 4v17h-58z" fill="#2563eb" opacity=".88"/><path d="M356 205q8-10 12-14" stroke="#2563eb" stroke-width="3" fill="none" stroke-linecap="round"/></g>
- ${HZP(368,204,{p:"arms"})}
- <g>${[64,76].map(x=>`<rect x="${x}" y="218" width="10" height="27" rx="4.6" fill="#f59e0b"/><rect x="${x+3}" y="213" width="4" height="5" fill="#6b7280"/><rect x="${x+1.6}" y="211.6" width="6.8" height="2.2" rx="1" fill="#374151"/>`).join("")}
-  <rect x="88" y="235" width="27" height="10" rx="4.6" fill="#f59e0b"/><rect x="115" y="238" width="5" height="4" fill="#6b7280"/><rect x="120" y="236.6" width="2.2" height="6.8" rx="1" fill="#374151"/></g>
+ ${on.top?HZP(368,204,{p:"arms"}):`<path d="M330 205v21M370 205v21M410 203v23" stroke="#f59e0b" stroke-width="2"/>`}
+ ${on.cyl?`<g>${[64,76].map(x=>`<rect x="${x}" y="218" width="10" height="27" rx="4.6" fill="#f59e0b"/><rect x="${x+3}" y="213" width="4" height="5" fill="#6b7280"/><rect x="${x+1.6}" y="211.6" width="6.8" height="2.2" rx="1" fill="#374151"/>`).join("")}
+  <rect x="88" y="235" width="27" height="10" rx="4.6" fill="#f59e0b"/><rect x="115" y="238" width="5" height="4" fill="#6b7280"/><rect x="120" y="236.6" width="2.2" height="6.8" rx="1" fill="#374151"/></g>`:`<g>${[64,76,88].map(x=>`<rect x="${x}" y="218" width="10" height="27" rx="4.6" fill="#f59e0b"/><rect x="${x+3}" y="213" width="4" height="5" fill="#6b7280"/><rect x="${x+1.6}" y="211.6" width="6.8" height="2.2" rx="1" fill="#374151"/>`).join("")}<rect x="60" y="206" width="42" height="40" fill="none" stroke="#475569" stroke-width="1.6"/>${[66,72,78,84,90,96].map(x=>`<path d="M${x} 206v40" stroke="#475569" stroke-width=".7"/>`).join("")}<path d="M60 226h42" stroke="#111827" stroke-width="1.4"/></g>`}
  <path d="M136 238h70" stroke="#facc15" stroke-width="2"/><path d="M136 232h70" stroke="#facc15" stroke-width="2"/>${[136,159,182,206].map(x=>`<path d="M${x} 231v8" stroke="#facc15" stroke-width="2"/>`).join("")}
  ${HZP(168,248,{p:"walk",hat:"#fff"})}`}
-function hzShed(){return `
+function hzShed(on){return `
  <rect width="400" height="250" fill="#eef2f7"/><rect y="196" width="400" height="54" fill="#d6dbe2"/><path d="M0 196H400" stroke="#b8bfc9"/>
  <rect x="0" y="0" width="400" height="10" fill="#cbd5e1"/>${[60,160,260,360].map(x=>`<rect x="${x-14}" y="10" width="28" height="4" fill="#fde68a"/>`).join("")}
  <path d="M0 236h180M0 248h180" stroke="#facc15" stroke-width="2.4"/>
- ${[12,74,136].map((x,i)=>i===1?`<path d="M${x} 196V176l4-6l-3-6V40" stroke="#2563eb" stroke-width="4" fill="none"/>`:`<rect x="${x-2}" y="40" width="4" height="156" fill="#2563eb"/>`).join("")}
+ ${[12,74,136].map((x,i)=>i===1&&on.rack?`<path d="M${x} 196V176l4-6l-3-6V40" stroke="#2563eb" stroke-width="4" fill="none"/>`:`<rect x="${x-2}" y="40" width="4" height="156" fill="#2563eb"/>`).join("")}${on.rack?"":`<rect x="66" y="182" width="16" height="14" rx="2" fill="#facc15" stroke="#a16207"/><path d="M68 186l12 6M68 192l12-6" stroke="#111827" stroke-width="1.2"/>`}
  ${[78,128,176].map(y=>`<rect x="12" y="${y}" width="124" height="4" fill="#f97316"/>`).join("")}
  ${HZPAL(16,78,54,22,"#c8a26b")}${HZPAL(80,78,52,16,"#d4b483")}${HZPAL(16,128,54,18)}${HZPAL(80,128,52,20,"#cfa66e")}${HZPAL(16,176,54,16,"#d4b483")}
- ${HZFORK(162,240,112,{blue:1})}${HZPAL(140,112,28,0)}${HZP(152,109.6,{p:"reach"})}
- ${HZP(254,240,{p:"bend"})}<rect x="266" y="222" width="14" height="18" rx="2" fill="#2563eb"/><path d="M266 226h14M266 236h14" stroke="#1e40af"/>
+ ${on.forks?`${HZFORK(162,240,112,{blue:1})}${HZPAL(140,112,28,0)}${HZP(152,109.6,{p:"reach"})}`:HZFORK(162,240,234,{blue:1})}
+ ${on.lift?`${HZP(254,240,{p:"bend"})}<rect x="266" y="222" width="14" height="18" rx="2" fill="#2563eb"/><path d="M266 226h14M266 236h14" stroke="#1e40af"/>`:`${HZP(248,240,{p:"work"})}<rect x="258" y="214" width="14" height="18" rx="2" fill="#2563eb"/><path d="M258 218h14M258 228h14" stroke="#1e40af"/><path d="M256 236h20M256 212v24" stroke="#374151" stroke-width="2"/><circle cx="260" cy="238" r="2.6" fill="#111827"/><circle cx="273" cy="238" r="2.6" fill="#111827"/>`}
  <rect x="290" y="186" width="76" height="5" fill="#78716c"/><rect x="293" y="191" width="4" height="49" fill="#57534e"/><rect x="359" y="191" width="4" height="49" fill="#57534e"/>
- <rect x="304" y="174" width="24" height="12" rx="2" fill="#4b5563"/><circle cx="302" cy="176" r="8" fill="#9ca3af" stroke="#6b7280" stroke-width="1.2"/><path d="M296 182l-6 4M297 184l-4 7M299 185l-1 7" stroke="#fbbf24" stroke-width="1"/>
- ${HZP(304,240,{p:"work"})}
- <rect x="342" y="172" width="9" height="14" rx="2" fill="#e5e7eb" stroke="#9ca3af"/><rect x="344" y="169" width="5" height="3" fill="#9ca3af"/><path d="M347 186q1 3 0 5" stroke="#a3e635" stroke-width="1.4"/>
- <rect x="236" y="120" width="12" height="9" rx="1.4" fill="#fff" stroke="#9ca3af"/><path d="M240 124.5h4M242 122.5v4" stroke="#6b7280"/><path d="M242 129V200q0 30 30 36h60" stroke="#111827" stroke-width="1.4" fill="none"/>
- <rect x="268" y="232" width="14" height="6" rx="1.4" fill="#f8fafc" stroke="#64748b"/><rect x="318" y="232" width="14" height="6" rx="1.4" fill="#f8fafc" stroke="#64748b"/><path d="M332 236q20 2 42-4" stroke="#111827" stroke-width="1.4" fill="none"/>
+ <rect x="304" y="174" width="24" height="12" rx="2" fill="#4b5563"/><circle cx="302" cy="176" r="8" fill="#9ca3af" stroke="#6b7280" stroke-width="1.2"/>${on.grind?`<path d="M296 182l-6 4M297 184l-4 7M299 185l-1 7" stroke="#fbbf24" stroke-width="1"/>`:`<path d="M292 178a10 10 0 0 1 20 0" stroke="#374151" stroke-width="3.2" fill="none"/><rect x="292" y="180" width="6" height="2" fill="#374151"/>`}
+ ${HZP(304,240,{p:"work"})}${on.grind?"":`<rect x="300" y="207" width="9" height="3" rx="1.4" fill="#38bdf8"/>`}
+ <rect x="342" y="172" width="9" height="14" rx="2" fill="#e5e7eb" stroke="#9ca3af"/><rect x="344" y="169" width="5" height="3" fill="#9ca3af"/>${on.bottle?`<path d="M347 186q1 3 0 5" stroke="#a3e635" stroke-width="1.4"/>`:`<rect x="343" y="176" width="7" height="6" fill="#fff" stroke="#dc2626" stroke-width=".6"/><path d="M346.5 177l2 2-2 2-2-2z" fill="none" stroke="#dc2626" stroke-width=".5"/>`}
+ ${on.lead?`<rect x="236" y="120" width="12" height="9" rx="1.4" fill="#fff" stroke="#9ca3af"/><path d="M240 124.5h4M242 122.5v4" stroke="#6b7280"/><path d="M242 129V200q0 30 30 36h60" stroke="#111827" stroke-width="1.4" fill="none"/>
+ <rect x="268" y="232" width="14" height="6" rx="1.4" fill="#f8fafc" stroke="#64748b"/><rect x="318" y="232" width="14" height="6" rx="1.4" fill="#f8fafc" stroke="#64748b"/><path d="M332 236q20 2 42-4" stroke="#111827" stroke-width="1.4" fill="none"/>`:`<rect x="378" y="198" width="12" height="9" rx="1.4" fill="#fff" stroke="#9ca3af"/><path d="M382 202.5h4M384 200.5v4" stroke="#6b7280"/><path d="M384 207v5" stroke="#111827" stroke-width="1.4"/>`}
  <rect x="372" y="212" width="24" height="28" rx="2" fill="#334155"/><rect x="376" y="217" width="16" height="7" rx="1" fill="#86efac"/>
  <rect x="200" y="34" width="20" height="16" rx="2" fill="#16a34a"/><path d="M210 37v10M205 42h10" stroke="#fff" stroke-width="2.6"/>
  ${HZEXT(220,196)}<rect x="214" y="160" width="12" height="9" rx="1" fill="#dc2626"/><text x="220" y="166.6" text-anchor="middle" font-size="5" font-weight="800" fill="#fff">FIRE</text>
@@ -348,26 +397,31 @@ const HZH=[["rev","y",178,182,"Pedestrian walking behind a reversing lorry","Ped
  ["grind","s",298,180,"Bench grinder with no wheel guard, used without eye protection","Work equipment and machinery",["Refit the wheel guard and tool rest before use, and provide eye protection","Give him safety glasses only","Put a warning sign on the grinder"],"Guarding comes first; PPE as well, not instead."],
  ["bottle","s",346,178,"Unlabelled chemical bottle, leaking on the bench","Chemical and biological agents",["Find out what it is, label it, and store it in the COSHH cupboard with its safety data sheet","Put it on the floor out of the way","Smell it to find out what it is"],"You can't control a substance you can't identify. Never sniff unknown chemicals."]];
 const HZD=[["ext1","y",80,168,"Fire extinguisher on its bracket, with a sign: that's how it should be."],["walk1","y",168,232,"Person walking inside a barriered walkway, wearing hi-vis: good practice."],["aid","s",210,42,"First-aid box, clearly signed: fine."],["ext2","s",220,182,"Extinguisher on its bracket with a sign: fine."],["walk2","s",64,232,"Pedestrian walkway marked on the floor, being used: fine."],["coshh","s",384,140,"Labelled COSHH cupboard: the right place for chemicals."]];
-const HZS={sc:"y",found:{},fa:{},t0:null,ph:0,q:null,qa:{}};
+const HZSAFE={rev:["y",190,182,"Lorry parked with the engine off and a cone behind it: fine."],dock:["y",131,160,"Dock door shut while no lorry is docked: good."],top:["y",368,212,"Load strapped and sheeted from the ground, nobody on top: fine."],exit:["y",33,175,"Fire exit clear, with a keep-clear zone marked: good."],spill:["y",454,192,"Spill kit next to the pump, floor clean: good."],cyl:["y",82,228,"Cylinders upright and chained in a cage: good."],smoke:["y",500,180,"Driver waiting by the pump, not smoking: fine."],
+ forks:["s",162,222,"Forklift parked with its forks lowered: fine."],lead:["s",384,206,"Charger plugged into a fixed socket: fine."],rack:["s",74,188,"Racking upright straight, with a protector at the base: good."],lift:["s",264,224,"Drum moved on a drum trolley: good."],grind:["s",302,176,"Grinder with its guard on, operator in goggles: fine."],bottle:["s",346,178,"Labelled bottle, lid on: fine."]};
+const hzOn=()=>{const y=prShuf(HZH.filter(h=>h[1]==="y").map(h=>h[0])).slice(0,prRi(4,6)),sh=prShuf(HZH.filter(h=>h[1]==="s").map(h=>h[0])).slice(0,prRi(3,5));return Object.fromEntries([...y,...sh].map(k=>[k,1]))};
+const HZA=()=>HZH.filter(h=>HZS.on[h[0]]),HZDA=()=>[...HZD,...Object.entries(HZSAFE).filter(([k])=>!HZS.on[k]).map(([k,v])=>["ok_"+k,...v])];
+const HZS={sc:"y",found:{},fa:{},t0:null,ph:0,q:null,qa:{},on:null};
 function prHz(){
- const S=HZS,el=$("#v-practise");if(S.t0==null)S.t0=Date.now();const nF=Object.keys(S.found).length,nFA=Object.keys(S.fa).length;
- if(S.ph===0){const mark=HZH.filter(h=>h[1]===S.sc&&S.found[h[0]]).map(h=>`<g class="hzm"><circle cx="${h[2]}" cy="${h[3]}" r="13"/><text x="${h[2]}" y="${h[3]+3.4}" text-anchor="middle">${HZH.indexOf(h)+1}</text></g>`).join("")+HZD.filter(d=>d[1]===S.sc&&S.fa[d[0]]).map(d=>`<g class="hzx"><circle cx="${d[2]}" cy="${d[3]}" r="11"/><path d="M${d[2]-4} ${d[3]-4}l8 8M${d[2]+4} ${d[3]-4}l-8 8"/></g>`).join("");
+ const S=HZS,el=$("#v-practise");if(!S.on)S.on=hzOn();const HA=HZA(),HD=HZDA();if(S.t0==null)S.t0=Date.now();
+ window.__pra.hz1=()=>({hz:HA.map(h=>[h[0],h[1],h[2],h[3]]),dec:HD.map(d=>[d[0],d[1],d[2],d[3]])});const nF=Object.keys(S.found).length,nFA=Object.keys(S.fa).length;
+ if(S.ph===0){const mark=HA.filter(h=>h[1]===S.sc&&S.found[h[0]]).map(h=>`<g class="hzm"><circle cx="${h[2]}" cy="${h[3]}" r="13"/><text x="${h[2]}" y="${h[3]+3.4}" text-anchor="middle">${HA.indexOf(h)+1}</text></g>`).join("")+HD.filter(d=>d[1]===S.sc&&S.fa[d[0]]).map(d=>`<g class="hzx"><circle cx="${d[2]}" cy="${d[3]}" r="11"/><path d="M${d[2]-4} ${d[3]-4}l8 8M${d[2]+4} ${d[3]-4}l-8 8"/></g>`).join("");
   el.innerHTML=`${BACK("practise/pr","Practicals")}<div class="stack mt8">${PHEAD("Hazard hunt","Practical · NEBOSH workplace inspection")}
-  <div class="card"><p class="small" style="font-size:15px;line-height:1.6">You're doing a safety inspection of a transport depot. There are <b>${HZH.length} hazards</b> across the yard and the warehouse. Tap each one you spot. Careful: tapping something that's actually fine counts against you.</p></div>
-  <div class="card"><div class="row" style="justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center"><div class="segtabs" style="margin:0">${[["y","The yard"],["s","The warehouse"]].map(([k,t])=>`<button type="button" data-hs="${k}" aria-pressed="${S.sc===k}">${t} · ${HZH.filter(h=>h[1]===k&&S.found[h[0]]).length}/${HZH.filter(h=>h[1]===k).length}</button>`).join("")}</div><span class="tag" id="hzt"></span></div>
-   <div class="hzw mt8"><svg class="hzsv ${S.sc}" viewBox="0 0 ${S.sc==="y"?520:400} 250" id="hzsv" role="img" aria-label="${S.sc==="y"?"The depot yard":"Inside the warehouse"}: tap the hazards">${S.sc==="y"?hzYard():hzShed()}${mark}</svg></div><p class="small mt8 hzsw">Swipe sideways to see the whole scene.</p>
+  <div class="card"><p class="small" style="font-size:15px;line-height:1.6">You're doing a safety inspection of a transport depot. There are <b>${HA.length} hazards</b> across the yard and the warehouse. Tap each one you spot. Careful: tapping something that's actually fine counts against you.</p></div>
+  <div class="card"><div class="row" style="justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center"><div class="segtabs" style="margin:0">${[["y","The yard"],["s","The warehouse"]].map(([k,t])=>`<button type="button" data-hs="${k}" aria-pressed="${S.sc===k}">${t} · ${HA.filter(h=>h[1]===k&&S.found[h[0]]).length}/${HA.filter(h=>h[1]===k).length}</button>`).join("")}</div><span class="tag" id="hzt"></span></div>
+   <div class="hzw mt8"><svg class="hzsv ${S.sc}" viewBox="0 0 ${S.sc==="y"?520:400} 250" id="hzsv" role="img" aria-label="${S.sc==="y"?"The depot yard":"Inside the warehouse"}: tap the hazards">${S.sc==="y"?hzYard(S.on):hzShed(S.on)}${mark}</svg></div><p class="small mt8 hzsw">Swipe sideways to see the whole scene.</p>
    <p class="small mt8" id="hzmsg" aria-live="polite">${nF} found · ${nFA} false alarm${nFA===1?"":"s"}</p>
-   ${HZH.some(h=>S.found[h[0]])?`<ol class="hzl mt8">${HZH.map((h,i)=>S.found[h[0]]?`<li value="${i+1}">${esc(h[4])}</li>`:"").join("")}</ol>`:""}</div>
+   ${HA.some(h=>S.found[h[0]])?`<ol class="hzl mt8">${HA.map((h,i)=>S.found[h[0]]?`<li value="${i+1}">${esc(h[4])}</li>`:"").join("")}</ol>`:""}</div>
   <div class="card"><button class="btn wide" type="button" id="hzdone">${ic("check")}I've finished the inspection</button><p class="small mt8">Next, you'll choose the right control for some of the hazards.</p></div></div>`;
   const tick=()=>{const e=$("#hzt");if(!e){clearInterval(S.tm);return}const s=Math.floor((Date.now()-S.t0)/1000);e.textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`};clearInterval(S.tm);tick();S.tm=setInterval(tick,1000);
   el.querySelectorAll("[data-hs]").forEach(b=>b.onclick=()=>{const y=scrollY;S.sc=b.dataset.hs;prHz();scrollTo(0,y)});
   $("#hzsv").addEventListener("click",e=>{const sv=$("#hzsv"),pt=sv.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const p=pt.matrixTransform(sv.getScreenCTM().inverse());
    const near=(a)=>a.filter(h=>h[1]===S.sc).map(h=>[h,Math.hypot(h[2]-p.x,h[3]-p.y)]).sort((a,b)=>a[1]-b[1])[0];
-   const h=near(HZH),d=near(HZD),msg=$("#hzmsg"),keep=()=>{const sl=$(".hzw").scrollLeft,y=scrollY;prHz();$(".hzw").scrollLeft=sl;scrollTo(0,y)};
+   const h=near(HA),d=near(HD),msg=$("#hzmsg"),keep=()=>{const sl=$(".hzw").scrollLeft,y=scrollY;prHz();$(".hzw").scrollLeft=sl;scrollTo(0,y)};
    if(h&&h[1]<=20&&(!d||h[1]<=d[1])){if(!S.found[h[0][0]]){S.found[h[0][0]]=1;keep();const m=$("#hzmsg");if(m)m.textContent=`Found: ${h[0][4]}.`}return}
    if(d&&d[1]<=16){if(!S.fa[d[0][0]]){S.fa[d[0][0]]=1;keep();const m=$("#hzmsg");if(m)m.textContent=`False alarm: ${d[0][4]}`}return}
    if(msg)msg.textContent="Nothing wrong there. Keep looking."});
-  $("#hzdone").onclick=()=>{clearInterval(S.tm);S.time=Math.floor((Date.now()-S.t0)/1000);S.ph=1;const pool=HZH.filter(h=>S.found[h[0]]),rest=HZH.filter(h=>!S.found[h[0]]);S.q=PR2S(pool.length>=5?pool.slice():pool.concat(PR2S(rest.slice()).slice(0,5-pool.length))).slice(0,5).map(h=>({h,ord:PR2S([0,1,2])}));prHz();scrollTo(0,0)};
+  $("#hzdone").onclick=()=>{clearInterval(S.tm);S.time=Math.floor((Date.now()-S.t0)/1000);S.ph=1;const pool=HA.filter(h=>S.found[h[0]]),rest=HA.filter(h=>!S.found[h[0]]);S.q=PR2S(pool.length>=5?pool.slice():pool.concat(PR2S(rest.slice()).slice(0,5-pool.length))).slice(0,5).map(h=>({h,ord:PR2S([0,1,2])}));prHz();scrollTo(0,0)};
   return}
  if(S.ph===1){el.innerHTML=`${BACK("practise/pr","Practicals")}<div class="stack mt8">${PHEAD("Hazard hunt","Practical · choose the controls")}
   <div class="card"><p class="small" style="font-size:15px;line-height:1.6">For each hazard, choose the best control. Think about the hierarchy of control: eliminate, substitute, engineering, administrative, then PPE.</p></div>
@@ -375,13 +429,13 @@ function prHz(){
   <div class="card"><button class="btn wide" type="button" id="hzfin"${Object.keys(S.qa).length<S.q.length?" disabled":""}>${ic("check")}${Object.keys(S.qa).length<S.q.length?"Choose a control for each":"See my results"}</button></div></div>`;
   el.querySelectorAll("[data-hq]").forEach(b=>b.onclick=()=>{const y=scrollY;S.qa[+b.dataset.hq]=+b.dataset.v;prHz();scrollTo(0,y)});
   const f=$("#hzfin");if(f)f.onclick=()=>{S.ph=2;prHz();scrollTo(0,0)};return}
- const fnd=HZH.filter(h=>S.found[h[0]]).length,qok=S.q.filter((x,i)=>S.qa[i]===0).length,tot=HZH.length+S.q.length,ok=Math.max(0,fnd-nFA)+qok,sc=Math.round(ok/tot*100);prSave("hz1",sc);
+ const fnd=HA.filter(h=>S.found[h[0]]).length,qok=S.q.filter((x,i)=>S.qa[i]===0).length,tot=HA.length+S.q.length,ok=Math.max(0,fnd-nFA)+qok,sc=Math.round(ok/tot*100);prSave("hz1",sc);
  el.innerHTML=`${BACK("practise/pr","Practicals")}<div class="stack mt8">${PHEAD("Hazard hunt","Practical · results")}
- <div class="card"><p><span class="big">${sc}%</span> <span class="small">${fnd} of ${HZH.length} hazards found · ${nFA} false alarm${nFA===1?"":"s"} · ${qok} of ${S.q.length} controls right · ${Math.floor(S.time/60)}:${String(S.time%60).padStart(2,"0")}</span></p></div>
- <div class="card"><h2 class="h3">The hazards</h2><ul class="nbck mt8">${HZH.map((h,i)=>prRes(!!S.found[h[0]],`${i+1}. ${h[4]} (${h[1]==="y"?"yard":"warehouse"})`,`${esc(h[5])}. Best control: ${esc(h[6][0])}.`)).join("")}</ul></div>
- ${nFA?`<div class="card"><h2 class="h3">False alarms</h2><ul class="nbck mt8">${HZD.filter(d=>S.fa[d[0]]).map(d=>prRes(false,"Not a hazard",esc(d[4]))).join("")}</ul></div>`:""}
+ <div class="card"><p><span class="big">${sc}%</span> <span class="small">${fnd} of ${HA.length} hazards found · ${nFA} false alarm${nFA===1?"":"s"} · ${qok} of ${S.q.length} controls right · ${Math.floor(S.time/60)}:${String(S.time%60).padStart(2,"0")}</span></p></div>
+ <div class="card"><h2 class="h3">The hazards</h2><ul class="nbck mt8">${HA.map((h,i)=>prRes(!!S.found[h[0]],`${i+1}. ${h[4]} (${h[1]==="y"?"yard":"warehouse"})`,`${esc(h[5])}. Best control: ${esc(h[6][0])}.`)).join("")}</ul></div>
+ ${nFA?`<div class="card"><h2 class="h3">False alarms</h2><ul class="nbck mt8">${HD.filter(d=>S.fa[d[0]]).map(d=>prRes(false,"Not a hazard",esc(d[4]))).join("")}</ul></div>`:""}
  <div class="card"><h2 class="h3">Controls</h2><ul class="nbck mt8">${S.q.map((x,i)=>prRes(S.qa[i]===0,x.h[4],`${S.qa[i]===0?"Right":"Best answer: "+esc(x.h[6][0])}. ${esc(x.h[7])}`)).join("")}</ul></div>
- <div class="card"><p class="small">Good practice for your GNC2: record each hazard with who could be harmed and how, what's in place now, and what more is needed. <a href="#practise/ra">Open the GNC2 practice</a></p><button class="btn ghost wide mt" type="button" id="hzre">Inspect again</button></div></div>`;
- $("#hzre").onclick=()=>{Object.assign(HZS,{sc:"y",found:{},fa:{},t0:null,ph:0,q:null,qa:{}});prHz();scrollTo(0,0)};
+ <div class="card"><p class="small">Good practice for your GNC2: record each hazard with who could be harmed and how, what's in place now, and what more is needed. <a href="#practise/ra">Open the GNC2 practice</a></p><button class="btn ghost wide mt" type="button" id="hzre">${ic("arrow")}Inspect a different day</button></div></div>`;
+ $("#hzre").onclick=()=>{Object.assign(HZS,{sc:"y",found:{},fa:{},t0:null,ph:0,q:null,qa:{},on:null});prHz();scrollTo(0,0)};
 }
-PRX.push({k:"hz1",t:"Hazard hunt",u:11,i:"alert",d:"Inspect a transport depot: find the hazards in the yard and the warehouse, then pick the right controls.",run:prHz});
+PRX.push({k:"hz1",t:"Hazard hunt",u:11,i:"alert",d:"Inspect a transport depot: find the hazards in the yard and the warehouse, then pick the right controls. Different hazards every time.",run:prHz});
