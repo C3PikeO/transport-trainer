@@ -1857,15 +1857,7 @@ details.bdrv3[open]>summary{margin-bottom:6px}
 .game .btn,.gsheet .btn{min-height:46px}
 .game .ghelp,.game .gtrain{min-height:40px;min-width:40px}
 .game :focus-visible,.gsheet :focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:10px}
-/* 9. tablets and computers: two columns */
-@media (min-width:1000px){
- body.gm .game{max-width:1040px}
- body.gm .gtabs.btabs,.bdock{width:min(100%,1040px)}
- body.gm .gpanel{display:block;columns:2;column-gap:16px}
- body.gm .gpanel>*{break-inside:avoid;margin-bottom:12px}
- body.gm .gpanel>h3.gh{column-span:all}
- body.gm .gpanel>.bmapc,body.gm .gpanel>.fwin,body.gm .gpanel>.gdeb,body.gm .gpanel>.gres{column-span:all}
-}
+/* 9. tablets and computers: see "Desktop v35" at the end */
 
 /* v15: toasts = one small pill above the tabs, out of the way */
 .gtoasts{top:auto!important;width:auto!important;max-width:min(92vw,420px);display:flex!important;justify-content:center}
@@ -2616,6 +2608,97 @@ body.gm .bvst em.bkp{background:color-mix(in srgb,#16a34a 12%,var(--card));color
 .bmi-go{justify-self:start;margin-top:2px}
 .bmis-f{margin:0;font-size:12.5px;color:var(--mute)}
 .gbkxb{border:0;background:none;padding:0;font:inherit;font-weight:700;color:#c62828;text-decoration:underline;cursor:pointer;min-height:0}
+
+/* ---------- Desktop v35 (Mitchell: "not quite built for Mac desktop"): navy sidebar, one content column, grids ---------- */
+.rbrand,.rfoot{display:none}
+@media (min-width:1024px){
+ body.gm{--rw:232px;--mw:1480px;--px:28px;--rl:max(0px,calc((100% - var(--mw))/2))}
+ body.gm.grail main.wrap{max-width:var(--mw);padding-left:calc(var(--rw) + var(--px));padding-right:var(--px);box-sizing:border-box}
+ body.gm:not(.grail) main.wrap{max-width:960px}
+ body.gm.grail #v-game .gtopb{margin-inline:calc(-1*var(--px))!important;padding-inline:var(--px)!important;padding-top:14px!important;padding-bottom:4px!important;justify-content:flex-end}
+ body.gm.grail #v-game .gtopb .gname{display:none}
+ body.gm.grail .ghud{margin-inline:calc(-1*var(--px))!important;padding-inline:var(--px)!important}
+ body.gm.grail .fstw{margin:-12px calc(-1*var(--px)) 0!important;padding:4px var(--px) 18px!important}
+ body.gm .game{max-width:none;padding-bottom:40px}
+ body.gm.hasdock .game{padding-bottom:110px}
+ /* sidebar */
+ body.gm .game .gtabs.btabs{position:fixed;top:0;bottom:0;left:var(--rl);translate:none;width:var(--rw);max-width:none;height:auto;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:4px;padding:18px 14px 18px!important;border-radius:0!important;box-shadow:none!important;overflow-y:auto;z-index:21}
+ body.gm .btabs button{flex:none!important;flex-direction:row!important;justify-content:flex-start!important;gap:12px!important;min-height:46px;padding:0 14px!important;border-radius:12px!important;font-size:15px!important;font-weight:700!important;color:#b9c5dc!important;transition:background .15s,color .15s}
+ body.gm .btabs button .i{width:22px!important;height:22px!important;padding:0!important}
+ body.gm .btabs button span{flex:1;text-align:left}
+ body.gm .btabs button.on{background:rgb(255 204 0/.13)!important;color:var(--hv)!important}
+ body.gm .btabs button.on::before{content:"";position:absolute;left:-14px;top:10px;bottom:10px;width:4px;border-radius:0 3px 3px 0;background:var(--hv)}
+ body.gm .btabs em{position:static!important;margin-left:auto;flex:none;box-shadow:none!important;border:0!important}
+ body.gm .btabs .cohl::after{left:auto!important;right:10px!important;top:50%!important;translate:0 -50%}
+ body.gm .btabs .tdot{position:static!important;order:3;margin-left:auto;flex:none}
+ body.gm .btabs em~.tdot{display:none}
+ body.gm .btabs .cohl::after{display:none}
+ body.gm .btabs button.cohl{box-shadow:inset 0 0 0 1.5px rgb(255 204 0/.55)!important}
+ body.gm .rbrand{display:flex;align-items:center;gap:11px;padding:4px 8px 18px;margin:0 0 10px;border-bottom:1px solid rgb(255 255 255/.09);color:#fff;font-weight:800;font-size:18px;letter-spacing:-.025em;white-space:nowrap}
+ body.gm .rbrand i{flex:none;display:block;width:36px;height:36px}body.gm .rbrand svg{width:100%;height:100%;display:block}
+ body.gm .rfoot{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;margin-top:auto;padding:14px 8px 2px;border-top:1px solid rgb(255 255 255/.09);color:#8fa0c0;font-size:12.5px}
+ body.gm .rfoot b{grid-column:1/-1;color:#d6deec;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:800}
+ body.gm .rfoot kbd{font-family:inherit;font-size:12px;font-weight:700;color:#d6deec;background:rgb(255 255 255/.09);border-radius:6px;padding:2px 7px;justify-self:start;white-space:nowrap}
+ @media (hover:hover){body.gm .btabs button:not(.on):hover{background:rgb(255 255 255/.07)!important;color:#fff!important}
+  body.gm .game .ntile:hover,body.gm .game .tapc:hover,body.gm .game .gjob:hover,body.gm .game details.bveh>summary:hover{box-shadow:0 2px 4px rgb(13 27 56/.08),0 10px 24px rgb(13 27 56/.10)}
+  body.gm .game .ntile,body.gm .game .tapc{transition:box-shadow .15s,transform .15s}body.gm .game .ntile:hover{transform:translateY(-2px)}}
+ /* action bar along the bottom of the content column */
+ body.gm.grail .bdock{left:calc(var(--rl) + var(--rw));right:var(--rl);width:auto!important;translate:none;bottom:0;padding:12px var(--px);border-radius:0;box-shadow:0 -6px 18px rgb(13 27 56/.08)}
+ body.gm .bdock .bdi{max-width:none}
+ /* page chrome */
+ body.gm .game .gsubt.btdsub{max-width:560px;width:100%;justify-self:start}
+ body.gm .game .pgrow{justify-content:flex-end}
+ body.gm .nhd .pgrow,body.gm .nbar .pgrow{margin:0 0 0 auto;flex:none}
+ body.gm .nhd .pgrow{align-self:flex-end;padding-bottom:10px}
+ body.gm .nhd{gap:18px}body.gm .nhd>small{margin-left:auto}body.gm .nhd>small+.pgrow{margin-left:0}
+ body.gm .nbar{flex-wrap:wrap;row-gap:0}
+ body.gm .nbar::before{content:"";flex-basis:100%;order:0;height:0}
+ body.gm .nbar .nback{order:-1;min-height:32px;padding-left:0}
+ body.gm .nbar>b{order:1;flex:1 1 auto!important;font-size:28px!important;letter-spacing:-.03em;text-align:left!important;line-height:1.15}
+ body.gm .nbar .pgrow{order:2}
+ body.gm .game .btdsub+.pgrow{margin-top:-50px;justify-self:end;position:relative;z-index:3}
+ body.gm .game .seg2{max-width:560px}
+ body.gm .game .pgnew{max-width:720px}
+ body.gm .game .coach.fco{max-width:720px}
+ /* content: two columns of cards, everything else full width, reading order left to right */
+ body.gm .gpanel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;align-items:start}
+ body.gm .gpanel>*{grid-column:1/-1;margin:0}
+ body.gm .gpanel>.gjob,body.gm .gpanel>.tapc,body.gm .gpanel>.btrip{grid-column:auto}
+ body.gm .bphone{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;align-items:start}
+ body.gm .nhub{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px}
+ body.gm .nsec{gap:14px}
+ body.gm .nbody{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;align-items:start}
+ body.gm .nbody>*{grid-column:1/-1;min-width:0}
+ body.gm .nbody>.bveh,body.gm .nbody>.gtask,body.gm .nbody>.stfc,body.gm .nbody>.bcd,body.gm .nbody>.glor{grid-column:auto}
+ body.gm .nseg{max-width:640px}
+ /* Yard: the depot on the left, the day's checklist on the right */
+ body.gm .gpanel[data-dk="today.Yard"]{grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr);row-gap:0}
+ body.gm .gpanel[data-dk="today.Yard"]>*{grid-column:2;margin-bottom:14px}
+ body.gm .gpanel[data-dk="today.Yard"]>.bdepot{grid-column:1;grid-row:1/span 40}
+ body.gm .gpanel[data-dk="today.Yard"]>.bdepot~.bdepot{grid-row:auto}
+ /* live day: map on the left, your lorries down the right */
+ body.gm .gpanel[data-dk="today.run"]{grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);row-gap:0}
+ body.gm .gpanel[data-dk="today.run"]>*{margin-bottom:14px}
+ body.gm .gpanel[data-dk="today.run"]>.bmapc{grid-column:1;grid-row:span 40}
+ body.gm .gpanel[data-dk="today.run"]>.bmapc~*:not(.bmapc){grid-column:2}
+ body.gm .gpanel[data-dk="today.run"]>.bmapc~h3.gh{margin-top:6px}
+ /* end of the day: lorries coming home on the left, results on the right */
+ body.gm .gpanel[data-dk="today.report"]{grid-template-columns:minmax(0,1.4fr) minmax(340px,1fr);row-gap:0}
+ body.gm .gpanel[data-dk="today.report"]>*{margin-bottom:14px}
+ body.gm .gpanel[data-dk="today.report"]>.bdepot{grid-column:1;grid-row:span 40}
+ body.gm .gpanel[data-dk="today.report"]>.bdepot~*{grid-column:2}
+ /* sheets become centred dialogs */
+ body.gm .gsheet{align-items:center;padding:24px}
+ body.gm.grail .gsheet{padding-left:calc(var(--rl) + var(--rw) + 24px);padding-right:calc(var(--rl) + 24px)}
+ body.gm:has(.gsheet) .gtoasts{top:14px!important;bottom:auto!important}
+ body.gm.grail .gtoasts{left:calc(var(--rl) + var(--rw))!important;right:var(--rl)!important;translate:none!important;transform:none!important;margin-inline:auto;width:fit-content!important;max-width:min(560px,calc(100% - var(--rw) - 2*var(--rl)))!important}
+ body.gm .gsb{border-radius:22px!important;max-width:640px;max-height:min(86vh,900px);padding-bottom:20px;box-shadow:0 24px 60px rgb(13 27 56/.3)}
+ body.gm .gsheet.wide .gsb,body.gm .gsheet .gsb.wide{max-width:960px}
+ body.gm .wcal2 .gsb{max-width:880px;height:min(88vh,900px);max-height:88vh}
+ body.gm .wcal2 .wch2{border-radius:22px 22px 0 0}
+}
+@media (min-width:1024px) and (max-width:1199px){body.gm{--rw:210px;--px:22px}body.gm .nhub{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media (min-width:1600px){body.gm .nhub{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
 </style>
 </head>
 <body>
