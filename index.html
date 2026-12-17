@@ -8759,7 +8759,7 @@ function bCollect(){G.rec.forEach(r=>{if(r.done)return;
 const bLateFix=a=>a<1000?40:a<10000?70:100;
 function bActTrade(a,v){
  if(a==="qall"){bQAllSheet();return 1}
- if(a==="qacc"){const j=G.jobs.find(x=>x.id===+v);j.state="open";j.pay=j.offer;bSave();bRender();return 1}
+ if(a==="qacc"){const j=G.jobs.find(x=>x.id===+v);j.state="open";j.pay=j.offer;bSave();bRender();if(typeof bToast==="function")bToast(j.date===G.day?"Won. It's waiting in Plan, ready to give to a driver.":`Won. It's booked for ${bfds(j.date)}.`);return 1}
  if(a==="qdec"){const j=G.jobs.find(x=>x.id===+v);j.state="lost";j.lostBy=0;bSave();bRender();return 1}
  if(a==="qopen"){bQuoteSheet(+v);return 1}
  if(a==="sub"){bSubSheet(+v);return 1}
@@ -10896,16 +10896,17 @@ function bTodaySplit(el){if(G.tab!=="today"||G.phase!=="plan"||G.ts||G.stage==="
   if(zone!=="Yard"&&k.matches("h3.gh")){const t=k.textContent.trim();if(/^Enquiries/.test(t)){zone="Jobs";jh="enq"}else if(/^Won/.test(t)){zone="Jobs";jh="won"}else if(!/^Your drivers/.test(t)){zone="Jobs";jh="rest"}}
   if(zone!=="Yard"&&k.matches("details.glost")&&!/more enquir/.test(k.textContent)){zone="Jobs";jh="rest"}
   if(zone==="Jobs")J[jh||"rest"].push(k);else P[zone].push(k)});
- P.Jobs=[...J.enq,...J.won,...J.rest];
+ P.Jobs=[...J.enq,...J.rest];P.Plan=[...J.won,...P.Plan]; /* Mitchell: won (accepted) work for today sits in Plan, above the drivers */
+ if(cur==="Plan"&&J.won.length){const anc=P.Plan.find(k=>!J.won.includes(k)&&k.matches("h3.gh"))||pn.querySelector(".seg2");J.won.forEach(k=>anc?anc.before(k):pn.prepend(k))}
  const enq=G.jobs.filter(j=>j.state==="enq"&&j.date===G.day).length,won=G.jobs.filter(j=>j.date===G.day&&(j.state==="open"||j.state==="booked")&&!j.a&&!j.sub).length;
  if(cur==="Jobs"){const gend=pn.querySelector(".gend");P.Jobs.forEach(k=>gend?gend.before(k):pn.appendChild(k));
   if(!P.Jobs.length){const e=document.createElement("div");e.className="gempty";e.innerHTML=`${ic("doc")}<b>No work for today yet</b><span>New enquiries come in each morning. Won work for later days shows here too.</span>`;gend?gend.before(e):pn.appendChild(e)}
-  else{const hd=document.createElement("p");hd.className="small muted bjh";hd.textContent=enq?"Price the enquiries, then plan the won jobs onto a driver in Plan.":won?"Assign each won job to a driver, or plan it in Plan.":"Everything for today is priced and planned.";P.Jobs[0].before(hd)}}
+  else{const hd=document.createElement("p");hd.className="small muted bjh";hd.textContent=enq?"Price the enquiries. Jobs you win move to Plan, ready to give to a driver.":won?"Today's won jobs are waiting in Plan.":"Everything for today is priced and planned.";P.Jobs[0].before(hd)}}
  BTDS.forEach(n=>{if(n!==cur)P[n].forEach(k=>k.style.display="none")});
  const bar=document.createElement("nav");bar.className="gsubt btdsub";bar.setAttribute("aria-label","Today");
- const badge={Jobs:enq+won,Plan:pn.querySelectorAll(".bdrv2.bad").length};
+ const badge={Jobs:enq,Plan:won+pn.querySelectorAll(".bdrv2.bad").length};
  BTDS.forEach(n=>{const b=document.createElement("button");b.type="button";b.className=n===cur?"on":"";if(n===cur)b.setAttribute("aria-current","page");
-  b.innerHTML=esc(n)+(badge[n]?(n==="Jobs"?`<em class="btdn">${badge[n]}</em>`:'<i class="gdot"></i>'):"");
+  b.innerHTML=esc(n)+(badge[n]?(n==="Jobs"?`<em class="btdn">${badge[n]}</em>`:n==="Plan"&&won?`<em class="btdn">${won}</em>`:'<i class="gdot"></i>'):"");
   b.addEventListener("click",ev=>{ev.stopPropagation();if(n===cur)return;G.sub.today=n;bSave();bRender();scrollTo(0,0)});bar.appendChild(b)});
  let at=pn;while(at.previousElementSibling&&at.previousElementSibling.matches(".coach,.gtip,.gnote"))at=at.previousElementSibling;at.before(bar)}
 // the guide's "price" step points at Price all (on Yard); "plan" step points at a driver (on Plan): follow the guide to its page

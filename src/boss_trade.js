@@ -60,7 +60,7 @@ function bCollect(){G.rec.forEach(r=>{if(r.done)return;
 const bLateFix=a=>a<1000?40:a<10000?70:100;
 function bActTrade(a,v){
  if(a==="qall"){bQAllSheet();return 1}
- if(a==="qacc"){const j=G.jobs.find(x=>x.id===+v);j.state="open";j.pay=j.offer;bSave();bRender();return 1}
+ if(a==="qacc"){const j=G.jobs.find(x=>x.id===+v);j.state="open";j.pay=j.offer;bSave();bRender();if(typeof bToast==="function")bToast(j.date===G.day?"Won. It's waiting in Plan, ready to give to a driver.":`Won. It's booked for ${bfds(j.date)}.`);return 1}
  if(a==="qdec"){const j=G.jobs.find(x=>x.id===+v);j.state="lost";j.lostBy=0;bSave();bRender();return 1}
  if(a==="qopen"){bQuoteSheet(+v);return 1}
  if(a==="sub"){bSubSheet(+v);return 1}
