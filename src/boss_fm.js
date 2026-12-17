@@ -43,7 +43,7 @@ function bPromDaily(){G.drv.forEach(d=>{if(d.agency)return;(d.prom||[]).filter(p
 // ---------- 2b. requests from drivers (weekly) ----------
 function bReqWeek(){const L=G.drv.filter(d=>!d.agency&&!d.quit);let sent=0;
  L.forEach(d=>{if(sent>=2||(d.reqD&&G.day-d.reqD<21)||(d.prom||[]).some(p=>p.st==="open"))return;const C=[];
-  if(d.rate<d.want-.3||(d.tr==="ambitious"&&G.day-(d.raise||d.start)>56))C.push(["raise",3]);
+  if(d.rate<Math.min(d.want,bMktRate(d)+1)-.3||(d.tr==="ambitious"&&G.day-(d.raise||d.start)>182&&d.rate<bMktRate(d)+1.5))C.push(["raise",3]);
   if((d.satL||[]).filter(x=>x>G.day-28).length>=2)C.push(["nosat",3]);
   if((d.awL||[]).filter(x=>x>G.day-14).length>=3)C.push(["night",3]);
   if((d.vsw||0)>=3)C.push(["own",1.5]);

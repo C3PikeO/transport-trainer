@@ -3806,7 +3806,7 @@ const Q8=[
 ["border","What is a T1 transit document for?",["Moving non-Union goods, duty unpaid, under customs control","Moving goods already in free circulation in the EU","Temporarily exporting goods for a trade exhibition","Carrying dangerous goods across EU borders"],"T1 covers goods not in free circulation, with duty suspended. T2 covers Union goods moving through non-EU countries.","cilt",1,["That's T2.","That's an ATA carnet.","Dangerous goods use ADR documents."]],
 ["border","What's the maximum penalty for failing to secure a goods vehicle, even if no one gets in?",["£6,000 per responsible person per incident","£10,000 per entrant found in the vehicle","£500 fixed penalty for the driver only","Nothing, as long as no one is found inside"],"Since 2023, poor security can be penalised on its own. Carrying clandestine entrants can cost up to £10,000 per entrant per responsible person.","clancop",1,["£10,000 is for carrying entrants.","The penalty is much higher.","A penalty applies even if no one is found."]],
 // carr
-["carr","What does a freight forwarder do?",["Arranges transport, often subcontracting the carriage","Drives the lorry itself on every job it books","Only handles customs paperwork at the border","Insures the goods while they're in transit"],"Forwarders organise and often consolidate freight; they may act as principal or agent.","cilt",0,["Many forwarders own no lorries.","Customs agents handle customs.","Insurers insure."]],
+["carr","A freight forwarder books a load in its own name and invoices the customer for the whole journey. How is it likely to be treated?",["As a principal: liable like a carrier","As an agent: never liable for the goods","As the customer's insurer for the load","As the driver's employer under the rules"],"A forwarder that contracts in its own name and charges an all-in price usually acts as principal, so it can be liable as a carrier. One that only arranges carriage for a fee acts as agent.","cilt",0,["Contracting in its own name is the mark of a principal, not an agent.","Goods in transit cover comes from an insurer, not the forwarder.","Drivers are employed by whoever engages them, not by the forwarder's role."]],
 ["carr","A customer hasn't paid and the haulier still has their goods. What right may let the haulier keep them until paid?",["A lien","Subrogation","Cabotage","Indemnity"],"A lien is a right to hold goods until charges are paid. A particular lien covers the charges for those goods; a general lien covers other debts too, if the contract says so.","cilt",1,["Subrogation is an insurer's right.","Cabotage is domestic carriage by a foreign lorry.","Indemnity is compensation for a loss."]],
 // env
 ["env","What does AdBlue do in a Euro VI engine?",["It's injected into the exhaust (SCR) to cut NOx","It cools the engine on long motorway runs","It replaces part of the diesel to save fuel","It lubricates the gearbox and the clutch"],"Selective catalytic reduction uses AdBlue to turn NOx into nitrogen and water. A diesel particulate filter traps soot.","cilt",1,["It isn't coolant.","It's an additive, not a fuel.","It's an exhaust treatment."]],
@@ -6193,7 +6193,7 @@ function vVeh(kind,u){
  if(kind==="r26")g=rigid(0,78,[14,26,90]);
  if(kind==="rt")g=`<rect x="2" y="20" width="24" height="16" rx="2" class="bd"/><rect x="25" y="33" width="9" height="2.5" class="cs"/>`+w(14)+rigid(32,66,[16,78]);
  if(kind==="dbar")g=ch(2,58)+box(2,56,32)+w(14)+w(44)+`<rect x="57" y="34" width="9" height="2.5" class="cs"/>`+rigid(64,66,[16,78]);
- if(kind==="artic")g=ch(2,104)+box(2,100,34)+w(12)+w(24)+w(36)+ch(84,134)+cab(112,30)+`<rect x="100" y="30" width="12" height="6" rx="1" class="cs"/>`+w(96)+w(108)+w(128);
+ if(kind==="artic")g=ch(2,104)+box(2,100,34)+w(12)+w(24)+w(36)+ch(84,134)+cab(112,30)+`<rect x="100" y="30" width="12" height="6" rx="1" class="cs"/>`+w(91)+w(102)+w(123);
  return `<svg class="veh" viewBox="0 0 ${W} 48" width="${Math.round(W*u)}" height="${Math.round(48*u)}" aria-hidden="true">${g}</svg>`;
 }
 
@@ -9652,7 +9652,7 @@ function bAct(a,v,el){
   bMorning();bRender();scrollTo(0,0);return}
  if(a==="ans"){const[id,i]=v.split("|");bMsgAns(+id,+i);return}
 }
-function bossGame(){if(!G||G.over){const s=bLoad();G=s&&!s.over?s:null}if(G)bMig(G);if(G&&G.phase==="run")G.run=0;bRender()}
+function bossGame(){if(!G||G.over){const s=bLoad();G=s||null} /* a finished firm keeps showing its result screen (with "Start a new firm") after a reload */if(G)bMig(G);if(G&&G.phase==="run")G.run=0;bRender()}
 // leaving the game for training: pause the clock and save where you are
 function bLeave(){clearInterval(BTIMER);BTIMER=null;if(G&&!G.over){if(G.phase==="run")G.run=0;bSave()}}
 
@@ -9733,13 +9733,13 @@ const BMX={
   out:[["ok","Correct","A driver with untreated sleep apnoea causing excessive sleepiness must stop driving and tell DVLA. Supporting them keeps a good driver.",["fat","lic"]],["bad","Dangerous and illegal","Untreated sleepiness causes fatal crashes. The driver must stop and notify DVLA; knowingly letting them drive puts your licence at risk.",["fat"]]],eff:(i,d)=>{if(i===0&&d){d.inj=G.day+10;d.morale=Math.min(100,d.morale+6)}}},
  ratecut:{p:.03,need:()=>G.cust&&Object.keys(G.cust).length,txt:()=>`We need 8% off your rates from next week or we'll look elsewhere.`,from:"cust",o:["Show them your costs and offer 3% for a 13-week commitment","Agree to 8%","Say no"],
   out:[["ok","Good negotiating","Know your costs. Trade a smaller cut for volume or a longer commitment.",["cost","comm"]],["mid","Busy for nothing?","An 8% cut can wipe out your margin. Check your real costs before agreeing.",["cost"]],["mid","Fair, but risky","Holding your price is fine if your costs justify it. You may lose some work.",["comm"]]],eff:i=>{if(i===1)G.rc=Math.max(5,(G.rc||25)-5);if(i===2)G.relHit=(G.relHit||0)+1}},
- poach:{p:.025,need:()=>G.drv.filter(d=>!d.agency).length&&G.riv,txt:()=>`${G.mxr.n} have offered me £1.50 an hour more. I'd rather stay, but…`,o:["Match it","Thank them and let them go","Offer 50p and better hours"],
+ poach:{p:.025,need:()=>G.riv&&G.drv.some(d=>!d.agency&&d.rate<bMktRate(d)+.75),txt:()=>`${G.mxr.n} have offered me £1.50 an hour more. I'd rather stay, but…`,o:["Match it","Thank them and let them go","Offer 50p and better hours"],
   out:[["ok","Kept","Good drivers are hard to find. Matching is cheaper than recruiting.",["emp"]],["mid","Gone","Recruitment and training cost far more than £1.50 an hour.",["emp"]],["ok","Kept, for now","Pay isn't everything: predictable hours and respect keep drivers.",["emp","fat"]]],eff:(i,d)=>{if(!d)return;if(i===0)d.rate+=1.5;if(i===1)d.quit=bWorkAdd(G.day,5);if(i===2){d.rate+=.5;d.morale=Math.min(100,d.morale+12)}}},
  fuelthief:{p:.02,need:()=>G.veh.length,txt:()=>`Someone's drilled the fuel tank on ${G.mxv.reg} overnight. About 300 litres gone.`,o:["Report it to police, check the yard security and tell the insurer","Just refill it"],
   out:[["ok","Correct","Crime number, insurer told, and look at lighting, locking caps and CCTV. Fuel theft is common at unsecured yards.",["depot","ins"]],["mid","Costly","Without a report there's no claim, and nothing changes at the yard.",["depot"]]],eff:i=>{bPay(i===0?-150:-420,`Fuel theft${i===0?": insurance excess":""}`,"fuel")}}
 };
 function bMorningMix(){G.mxd=G.mxd||{};if(Math.random()>.32)return;const ks=Object.keys(BMX).filter(k=>BMX[k].need()&&!(G.mxd[k]>G.day-25));if(!ks.length)return;
- const k=gpick(ks);G.mxd[k]=G.day;G.mxv=gpick(G.veh)||{reg:"the lorry"};G.mxr=G.riv?gpick(G.riv.filter(r=>r.alive)):{n:"A rival"};const B=BMX[k],d=gpick(G.drv.filter(x=>!x.agency));
+ const k=gpick(ks);G.mxd[k]=G.day;G.mxv=gpick(G.veh)||{reg:"the lorry"};G.mxr=G.riv?gpick(G.riv.filter(r=>r.alive)):{n:"A rival"};const B=BMX[k],d=gpick(G.drv.filter(x=>!x.agency&&(k!=="poach"||x.rate<bMktRate(x)+.75)));
  const from=B.from==="cust"?gpick(Object.keys(G.cust)):B.from||(d?d.n:"Driver");bMsg(from,B.txt(),{d:d&&d.id,v:G.mxv.id},"mx:"+k)}
 
 // ===== rivals =====
@@ -10362,9 +10362,9 @@ function bLorry(t,o={}){const u=o.u||.5,L=BLIV,CO=(typeof G!=="undefined"&&G&&G.
  let g="",W;
  // side view facing right: cab at the front (right), axles where a real lorry has them
  const under=x=>`<rect x="${x-3}" y="45.4" width="7" height="4.6" rx="1" fill="#3a4048"/>`,tank=(a,b)=>`<rect x="${a}" y="44.6" width="${b-a}" height="6.4" rx="1.8" fill="#b6bcc5"/><rect x="${a+1.5}" y="45.6" width="${b-a-3}" height="1.2" rx=".6" fill="#d7dbe1"/>`;
- if(t==="artic"){W=214;g=`<ellipse cx="108" cy="60" rx="104" ry="2.6" fill="#000" opacity=".08"/>`+chassis(4,162)+under(5)+flap(14.6)+wl(24)+wl(38)+wl(52)+guard(62,112)+`<rect x="121" y="46" width="2.4" height="8.6" fill="#6b727c"/><rect x="118.4" y="54" width="7.6" height="1.8" rx=".6" fill="#6b727c"/>`+body(2,164,4)+chassis(150,208)+`<rect x="144" y="40.6" width="22" height="4.4" rx="1.2" fill="#2a2f36"/>`+`<rect x="2" y="37.6" width="2.6" height="4.4" rx=".8" fill="#d7263d"/>`+tank(169,186)+`<path d="M167.4 12V6q0-2 2-2h9l10.6 8z" fill="${L.cabD}"/>`+cab(166,12)+flap(135.8)+wl(145,7.4)+wl(160,7.6)+wl(197,7.6)}
- else if(t==="r26"){W=170;g=`<ellipse cx="86" cy="60" rx="82" ry="2.6" fill="#000" opacity=".08"/>`+chassis(4,164)+under(5)+flap(26.6)+wl(36)+wl(51)+guard(61,100)+body(2,120,6)+`<rect x="2" y="37.6" width="2.6" height="4.4" rx=".8" fill="#d7263d"/>`+tank(103,119)+cab(122,12)+wl(152)}
- else if(t==="r18"){W=154;g=`<ellipse cx="78" cy="60" rx="74" ry="2.6" fill="#000" opacity=".08"/>`+chassis(4,148)+under(5)+flap(22.6)+wl(32)+guard(42,84)+body(2,104,8)+`<rect x="2" y="37.6" width="2.6" height="4.4" rx=".8" fill="#d7263d"/>`+tank(87,103)+cab(106,13)+wl(136)}
+ if(t==="artic"){W=214;g=`<ellipse cx="108" cy="60" rx="104" ry="2.6" fill="#000" opacity=".08"/>`+chassis(4,162)+under(5)+flap(14.6)+wl(24)+wl(38)+wl(52)+guard(62,106)+`<rect x="114" y="46" width="2.4" height="8.6" fill="#6b727c"/><rect x="111.4" y="54" width="7.6" height="1.8" rx=".6" fill="#6b727c"/>`+body(2,164,4)+chassis(128,208)+`<rect x="136" y="40.6" width="22" height="4.4" rx="1.2" fill="#2a2f36"/>`+`<rect x="2" y="37.6" width="2.6" height="4.4" rx=".8" fill="#d7263d"/>`+tank(164,180)+`<path d="M167.4 12V6q0-2 2-2h9l10.6 8z" fill="${L.cabD}"/>`+cab(166,12)+flap(127.8)+wl(137,7.4)+wl(152,7.6)+wl(190,7.6)}
+ else if(t==="r26"){W=170;g=`<ellipse cx="86" cy="60" rx="82" ry="2.6" fill="#000" opacity=".08"/>`+chassis(4,164)+under(5)+flap(26.6)+wl(36)+wl(51)+guard(61,100)+body(2,120,6)+`<rect x="2" y="37.6" width="2.6" height="4.4" rx=".8" fill="#d7263d"/>`+tank(103,119)+cab(122,12)+wl(146)}
+ else if(t==="r18"){W=154;g=`<ellipse cx="78" cy="60" rx="74" ry="2.6" fill="#000" opacity=".08"/>`+chassis(4,148)+under(5)+flap(22.6)+wl(32)+guard(42,84)+body(2,104,8)+`<rect x="2" y="37.6" width="2.6" height="4.4" rx=".8" fill="#d7263d"/>`+tank(87,103)+cab(106,13)+wl(130)}
  else return vVeh(t,u*1.4);
  const vor=o.vor?`<g transform="translate(${W/2-9} 14)"><circle cx="9" cy="9" r="9" fill="#c42b2b"/><path d="M5.6 9h6.8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></g>`:"";
  return `<svg class="blorry" viewBox="0 0 ${W} 64" width="${Math.round(W*u)}" height="${Math.round(64*u)}" aria-hidden="true">${g}${vor}</svg>`}
@@ -11919,7 +11919,7 @@ function bPromDaily(){G.drv.forEach(d=>{if(d.agency)return;(d.prom||[]).filter(p
 // ---------- 2b. requests from drivers (weekly) ----------
 function bReqWeek(){const L=G.drv.filter(d=>!d.agency&&!d.quit);let sent=0;
  L.forEach(d=>{if(sent>=2||(d.reqD&&G.day-d.reqD<21)||(d.prom||[]).some(p=>p.st==="open"))return;const C=[];
-  if(d.rate<d.want-.3||(d.tr==="ambitious"&&G.day-(d.raise||d.start)>56))C.push(["raise",3]);
+  if(d.rate<Math.min(d.want,bMktRate(d)+1)-.3||(d.tr==="ambitious"&&G.day-(d.raise||d.start)>182&&d.rate<bMktRate(d)+1.5))C.push(["raise",3]);
   if((d.satL||[]).filter(x=>x>G.day-28).length>=2)C.push(["nosat",3]);
   if((d.awL||[]).filter(x=>x>G.day-14).length>=3)C.push(["night",3]);
   if((d.vsw||0)>=3)C.push(["own",1.5]);
@@ -12207,10 +12207,12 @@ const bHpTxt=(k,v)=>k==="cons"?(v>=15?"very consistent":v>=10?"fairly consistent
 const BCTO={guar:[40,45,48],ot:[[1,"Flat"],[1.25,"Time and a quarter"],[1.5,"Time and a half"]],na:[0,25,35,45],sb:[0,250,500,1000]};
 const bPkgV=o=>o.rate*o.guar+o.rate*(o.ot-1)*5+o.na*1.2+o.sb/52+(o.type==="perm"?18:0);
 const bPkgCost=o=>o.rate*o.guar+o.rate*o.ot*Math.max(0,50-o.guar)*.4+o.na*1.2;
-function bNegWant(x){const p=x.p,isD=x.kind!=="hire";let w=(isD?Math.max(Math.min(p.want||p.rate,p.rate*1.06),p.rate*1.03):p.want)*45+18;
+function bNegWant(x){const p=x.p,isD=x.kind!=="hire";let w=(isD?Math.max(Math.min(p.want||p.rate,p.rate*1.06),p.rate*(p.rate>=bMktRate(p)+1.5?1.01:1.03)):p.want)*45+18;
  const av=p.at?Object.values(p.at).reduce((a,b)=>a+b,0)/8:11;if(!isD)w*=1+(av-11)*.008;
  const rep=G.pr?G.pr.rep:50;w*=rep>=70?.97:rep<40?1.04:1;if(isD){const t=p.trust==null?60:p.trust;w*=t>=70?.97:t<35?1.06:1;if(p.tr==="loyal")w*=.96}if(p.tr==="ambitious")w*=1.04;
- if(x.kind==="poach")w=Math.max(w,bPkgV({rate:x.rr,guar:45,ot:1.25,na:25,sb:0,type:"perm"})*(p.tr==="loyal"?.97:1));return w}
+ if(x.kind==="poach")w=Math.max(w,bPkgV({rate:x.rr,guar:45,ot:1.25,na:25,sb:0,type:"perm"})*(p.tr==="loyal"?.97:1));
+ if(x.kind==="review"&&x.o){const cur=bPkgV(x.o),cap=(p.rate>=bMktRate(p)+1.5?.03:.06)*p.rate*(x.o.guar||45);w=Math.min(w,cur+cap)} // v32: annual reviews ask 3-6%, not 12-16%
+ return w}
 let NEG=null;
 function bNegOpen(kind,p,extra){bP2Mig();const base=kind==="hire"?Object.assign({rate:+(p.want-.25).toFixed(2)},(G.ctr&&G.ctr.std)||{type:"perm",guar:45,ot:1,na:0,sb:0}):Object.assign({rate:p.rate,sb:0},p.ct||{type:"perm",guar:45,ot:1,na:0});
  NEG=Object.assign({kind,p,o:{rate:base.rate,guar:base.guar,ot:base.ot,na:base.na,type:base.type,sb:0},round:0,mood:1,msg:"",st:"open",max:p.tr==="hothead"?2:3},extra||{});NEG.w=bNegWant(NEG);
@@ -12352,6 +12354,8 @@ function bEco(){G.eco=G.eco||{ph:"normal",since:0,short:0};return G.eco}
 const bEcoD=()=>BECO[bEco().ph][1]*bSeas();
 const bEcoR=()=>BECO[bEco().ph][2]*(1+(bSeas()-1)*.35);
 const bEcoW=()=>BECO[bEco().ph][3]*(bEco().short>G.day?1.06:1);
+// v32: the going hourly rate for this driver (C+E or C), economy and skill adjusted. Pay requests, poaching and reviews are anchored to it.
+function bMktRate(d){let ce=1;try{ce=bCan(d,"CE")}catch(e){}let r=(ce?17.75:16.25);try{r*=bEcoW()}catch(e){}const at=d&&d.at?Object.values(d.at):null;if(at&&at.length){const av=at.reduce((a,b)=>a+b,0)/at.length;r+=Math.max(-.6,Math.min(1.2,(av-10)*.12))}return +r.toFixed(2)}
 function bWdMig(){if(!G)return;bEco();G.pr=G.pr||{rep:50,news:[],aw:[],seen:{}};G.lm=G.lm||[];G.aws=G.aws||{d0:G.day,jobs:0,ot:0,left:0,mor:[],v0:G.veh?G.veh.length:0,crs:0,proh:(G.proh||[]).length,pi:G.pi?G.pi.date:null};
  if(typeof bRivInit==="function"){bRivInit();G.riv.forEach(r=>{if(r.cash==null){r.cash=r.size*gri(9000,16000);r.rep=gri(40,72);r.style=r.ag<.99?"cheap":r.ag>1.02?"quality":gpick(["steady","aggressive"]);r.h=[]}})}}
 // ---------- economy hooks ----------
@@ -12375,7 +12379,7 @@ function bRivSim(){const live=G.riv.filter(r=>r.alive);live.forEach(r=>{const re
    if(G.riv.filter(x=>x.alive).length<=2){const n=BRIV.find(x=>!G.riv.some(y=>y.n===x[0]))||[gpick(["Cotswold Carriers","Thames Valley Freight","Marches Transport"]),1];if(!G.riv.some(y=>y.n===n[0]))G.riv.push({n:n[0],ag:n[1],size:2,alive:1,won:0,cash:20000,rep:45,style:"aggressive",h:[]})}}})
  // poaching your drivers
  const L=G.drv.filter(d=>!d.agency&&!d.quit&&!d.app&&!(d.poachD>G.day-21)),sh=bEco().short>G.day?1.6:1;const hunt=live.filter(r=>r.style==="aggressive"||r.grew>G.day-28);
- if(hunt.length&&L.length&&Math.random()<.12*sh){const d=L.sort((a,b)=>(a.morale+(a.trust||60))-(b.morale+(b.trust||60)))[0];if(d.morale<65||d.rate<d.want||Math.random()<.25){const r=gpick(hunt),rr=+(Math.max(d.rate+.75,(d.want||d.rate)+.3)).toFixed(2);d.poachD=G.day;
+ if(hunt.length&&L.length&&Math.random()<.12*sh){const d=L.sort((a,b)=>(a.morale+(a.trust||60))-(b.morale+(b.trust||60)))[0];if(d.rate<bMktRate(d)+1&&(d.morale<65||d.rate<d.want||Math.random()<.25)){const r=gpick(hunt),rr=+(Math.max(d.rate+.75,bMktRate(d)+.5+Math.random()*.75)).toFixed(2);d.poachD=G.day;
    bFMsg(d.n,`${r.n} have offered me £${rr.toFixed(2)} an hour. I'm tempted, to be honest.`,"poach",{d:d.id,rv:r.n,rr},["Open talks: make a counter-offer","Wish them well"])}}
  // undercutting your customers
  if(live.length&&typeof bKeyAcc==="function"&&Math.random()<.08){const K=bKeyAcc().filter(c=>!(c.uc>G.day-56));if(K.length){const c=gpick(K),r=gpick(live);c.uc=G.day;bFMsg(c.n,`${r.n} have quoted us 8% less than you for our regular work. Can you match it?`,"under",{c:c.n,rv:r.n},["Match it for 12 weeks","Hold your price: point to your service record","Meet halfway: 4% off"])}}}
@@ -12443,7 +12447,7 @@ const _bGrowWd=bGrow;bGrow=function(){let h=_bGrowWd();if(!G||G.stage!=="run")re
 
 const _bActWd=bAct;bAct=function(a,v,el){try{
  if(a==="lmins"){const L=G.lm.find(x=>x.id===+v);if(L&&!L.insp){bPay(-150,`Pre-purchase inspection: ${BV[L.t].n} at auction`,"maint");L.insp=1;bSave();bRender()}return}
- if(a==="lmbuy"){const L=G.lm.find(x=>x.id===+v);if(!L)return;if(!confirm(`Buy this ${BV[L.t].n} for £${L.price.toLocaleString("en-GB")}?`))return;const e=bLmBuy(L);bToast(e||"Bought. It's in your fleet: book its safety inspection.");bSave();bRender();return}
+ if(a==="lmbuy"){const L=G.lm.find(x=>x.id===+v);if(!L)return;if(G.cash-L.price<-(G.od||0)){bToast("Not enough money (including your overdraft).");return}if(!confirm(`Buy this ${BV[L.t].n} for £${L.price.toLocaleString("en-GB")}?\n\n${typeof bRoomTxt==="function"?bRoomTxt(L.price):""}`))return;const e=bLmBuy(L);bToast(e||"Bought. It's in your fleet: book its safety inspection.");bSave();bRender();return}
  if(a==="lmsell"){const [id,how]=v.split("|"),veh=bVeh(+id);if(!veh)return;const val=bLVal({t:veh.t,age:veh.age,km:veh.km,cond:bVCond(veh)});
   if(how==="d"){const amt=Math.round(val*.82/100)*100;if(!confirm(`Sell ${veh.reg} to the dealer for £${amt.toLocaleString("en-GB")}?`))return;bLmRemove(veh);bPay(amt,`Sold to dealer: ${BV[veh.t].n} ${veh.reg}`,"capex");bToast(`Sold. Tell the traffic commissioner it's no longer specified on your licence.`)}
   else{(G.sell=G.sell||[]).push({v:veh.id,val});bToast(`${veh.reg} goes in next week's auction.`)}bSave();bRender();return}
@@ -13249,6 +13253,21 @@ const _bActNx=bAct;bAct=function(a,v,el){if(a==="noxoff"){const j=G.jobs.find(x=
 // explanations: the planned night out, and why a night out couldn't fix an over-limit day
 BWW.unshift([/after the last drop/,"Night out after the last drop","You chose to have this driver take the daily rest away from base, so the day ends at the last drop instead of driving back over the limit.",["It's legal and planned: nothing to fix.","Tomorrow, give them work from near there, or they drive back empty first thing."],t=>{const m=String(t).match(/^Night out at (.+?) after/),j=m&&G.jobs.find(x=>x.nox&&x.date===G.day&&BPL[x.to][0].split(",")[0]===m[1]);return j?["noxoff",j.id,"Cancel the night out"]:null},["breaks","weekly"],"info"]);
 try{Object.assign(window.__boss,{bNoxOk,bNoxTry,BPL,bRtH,bMakeJob,bTick,bNextDay,bStartDay,bHrsBlock,bPlanFor,bDow,bAnswer})}catch(e){}
+
+// ---------- v32: money guard rails (full check, Dec 2026) ----------
+// Going bust used to come without warning, and a used lorry could be bought down to the last pound of the overdraft.
+// bBurn(): average daily outgoings over the last 14 game days (ledger, excluding transfers and VAT returns).
+// The bank rings when headroom falls under about a week of costs; the purchase confirm says what headroom is left.
+function bBurn(){const L=(G.led||[]).filter(x=>x.d>G.day-14&&x.d<=G.day&&x.a<0&&!/^(bank|vat)$/.test(x.c||""));const s=-L.reduce((a,x)=>a+x.a,0);let wk=0;try{wk=(G.drv||[]).filter(d=>!d.agency).reduce((a,d)=>a+(d.guar||45)*(d.rate||16),0)+(G.veh||[]).reduce((a,v)=>a+(v.how==="lease"?BV[v.t].lease[0]*1.2:0)+(G.ins&&G.ins.motor?BV[v.t].ins:0)+5*140,0)+(G.oc?G.oc.rent:0)}catch(e){}
+ return Math.max(150,s/14,wk/7)}
+const bDaysTx=n=>{n=Math.max(0,Math.floor(n));return n===1?"1 day":n+" days"};
+function bRoomTxt(price){const after=G.cash-price+(G.od||0),days=after/bBurn();
+ return after<0?"You can't: it would take you past your overdraft limit.":`After this you'd have ${gmoney(after)} left before your overdraft limit, about ${bDaysTx(days)} of normal running costs.${days<10?"\n\nCareful: one slow-paying customer and the bank stops your payments. That ends the game.":""}`}
+const _bEndGuard=bEndDay;bEndDay=function(){const r=_bEndGuard.apply(this,arguments);try{if(!G.over&&G.od!=null){const room=G.cash+G.od,burn=bBurn(),days=room/burn;
+  if(days<6&&!(G.lowCashD>G.day-5)){G.lowCashD=G.day;const due=(G.rec||[]).filter(x=>!x.done&&x.due<=G.day+7).reduce((a,x)=>a+x.amt+(x.vat||0),0);
+   bMsg("Your bank",`You're ${gmoney(Math.max(0,room))} from your ${gmoney(G.od)} overdraft limit: about ${bDaysTx(days)} at your current spending. Customers owe you ${gmoney(due)} due this week. If you go past the limit we'll stop your payments. Chase late payers, hold off big spending, and check your cash-flow forecast.`,{why:["fin"]},"info");
+   if(typeof bSfx==="function")bSfx("alert")}}}catch(e){console.error(e)}return r};
+try{Object.assign(window.__boss,{bBurn,bRoomTxt})}catch(e){}
 
 // ---------- Study extras (Dec 2026): Listen mode, Key figures drill, Calculation practice ----------
 // Routes: #learn/l<N> (listen to unit N), #learn/f<N> (key figures, unit N), #practise/figures (all units), #practise/calc

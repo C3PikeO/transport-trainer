@@ -10,6 +10,8 @@ function bEco(){G.eco=G.eco||{ph:"normal",since:0,short:0};return G.eco}
 const bEcoD=()=>BECO[bEco().ph][1]*bSeas();
 const bEcoR=()=>BECO[bEco().ph][2]*(1+(bSeas()-1)*.35);
 const bEcoW=()=>BECO[bEco().ph][3]*(bEco().short>G.day?1.06:1);
+// v32: the going hourly rate for this driver (C+E or C), economy and skill adjusted. Pay requests, poaching and reviews are anchored to it.
+function bMktRate(d){let ce=1;try{ce=bCan(d,"CE")}catch(e){}let r=(ce?17.75:16.25);try{r*=bEcoW()}catch(e){}const at=d&&d.at?Object.values(d.at):null;if(at&&at.length){const av=at.reduce((a,b)=>a+b,0)/at.length;r+=Math.max(-.6,Math.min(1.2,(av-10)*.12))}return +r.toFixed(2)}
 function bWdMig(){if(!G)return;bEco();G.pr=G.pr||{rep:50,news:[],aw:[],seen:{}};G.lm=G.lm||[];G.aws=G.aws||{d0:G.day,jobs:0,ot:0,left:0,mor:[],v0:G.veh?G.veh.length:0,crs:0,proh:(G.proh||[]).length,pi:G.pi?G.pi.date:null};
  if(typeof bRivInit==="function"){bRivInit();G.riv.forEach(r=>{if(r.cash==null){r.cash=r.size*gri(9000,16000);r.rep=gri(40,72);r.style=r.ag<.99?"cheap":r.ag>1.02?"quality":gpick(["steady","aggressive"]);r.h=[]}})}}
 // ---------- economy hooks ----------
@@ -33,7 +35,7 @@ function bRivSim(){const live=G.riv.filter(r=>r.alive);live.forEach(r=>{const re
    if(G.riv.filter(x=>x.alive).length<=2){const n=BRIV.find(x=>!G.riv.some(y=>y.n===x[0]))||[gpick(["Cotswold Carriers","Thames Valley Freight","Marches Transport"]),1];if(!G.riv.some(y=>y.n===n[0]))G.riv.push({n:n[0],ag:n[1],size:2,alive:1,won:0,cash:20000,rep:45,style:"aggressive",h:[]})}}})
  // poaching your drivers
  const L=G.drv.filter(d=>!d.agency&&!d.quit&&!d.app&&!(d.poachD>G.day-21)),sh=bEco().short>G.day?1.6:1;const hunt=live.filter(r=>r.style==="aggressive"||r.grew>G.day-28);
- if(hunt.length&&L.length&&Math.random()<.12*sh){const d=L.sort((a,b)=>(a.morale+(a.trust||60))-(b.morale+(b.trust||60)))[0];if(d.morale<65||d.rate<d.want||Math.random()<.25){const r=gpick(hunt),rr=+(Math.max(d.rate+.75,(d.want||d.rate)+.3)).toFixed(2);d.poachD=G.day;
+ if(hunt.length&&L.length&&Math.random()<.12*sh){const d=L.sort((a,b)=>(a.morale+(a.trust||60))-(b.morale+(b.trust||60)))[0];if(d.rate<bMktRate(d)+1&&(d.morale<65||d.rate<d.want||Math.random()<.25)){const r=gpick(hunt),rr=+(Math.max(d.rate+.75,bMktRate(d)+.5+Math.random()*.75)).toFixed(2);d.poachD=G.day;
    bFMsg(d.n,`${r.n} have offered me £${rr.toFixed(2)} an hour. I'm tempted, to be honest.`,"poach",{d:d.id,rv:r.n,rr},["Open talks: make a counter-offer","Wish them well"])}}
  // undercutting your customers
  if(live.length&&typeof bKeyAcc==="function"&&Math.random()<.08){const K=bKeyAcc().filter(c=>!(c.uc>G.day-56));if(K.length){const c=gpick(K),r=gpick(live);c.uc=G.day;bFMsg(c.n,`${r.n} have quoted us 8% less than you for our regular work. Can you match it?`,"under",{c:c.n,rv:r.n},["Match it for 12 weeks","Hold your price: point to your service record","Meet halfway: 4% off"])}}}
@@ -101,7 +103,7 @@ const _bGrowWd=bGrow;bGrow=function(){let h=_bGrowWd();if(!G||G.stage!=="run")re
 
 const _bActWd=bAct;bAct=function(a,v,el){try{
  if(a==="lmins"){const L=G.lm.find(x=>x.id===+v);if(L&&!L.insp){bPay(-150,`Pre-purchase inspection: ${BV[L.t].n} at auction`,"maint");L.insp=1;bSave();bRender()}return}
- if(a==="lmbuy"){const L=G.lm.find(x=>x.id===+v);if(!L)return;if(!confirm(`Buy this ${BV[L.t].n} for £${L.price.toLocaleString("en-GB")}?`))return;const e=bLmBuy(L);bToast(e||"Bought. It's in your fleet: book its safety inspection.");bSave();bRender();return}
+ if(a==="lmbuy"){const L=G.lm.find(x=>x.id===+v);if(!L)return;if(G.cash-L.price<-(G.od||0)){bToast("Not enough money (including your overdraft).");return}if(!confirm(`Buy this ${BV[L.t].n} for £${L.price.toLocaleString("en-GB")}?\n\n${typeof bRoomTxt==="function"?bRoomTxt(L.price):""}`))return;const e=bLmBuy(L);bToast(e||"Bought. It's in your fleet: book its safety inspection.");bSave();bRender();return}
  if(a==="lmsell"){const [id,how]=v.split("|"),veh=bVeh(+id);if(!veh)return;const val=bLVal({t:veh.t,age:veh.age,km:veh.km,cond:bVCond(veh)});
   if(how==="d"){const amt=Math.round(val*.82/100)*100;if(!confirm(`Sell ${veh.reg} to the dealer for £${amt.toLocaleString("en-GB")}?`))return;bLmRemove(veh);bPay(amt,`Sold to dealer: ${BV[veh.t].n} ${veh.reg}`,"capex");bToast(`Sold. Tell the traffic commissioner it's no longer specified on your licence.`)}
   else{(G.sell=G.sell||[]).push({v:veh.id,val});bToast(`${veh.reg} goes in next week's auction.`)}bSave();bRender();return}

@@ -331,7 +331,7 @@ function bAct(a,v,el){
   bMorning();bRender();scrollTo(0,0);return}
  if(a==="ans"){const[id,i]=v.split("|");bMsgAns(+id,+i);return}
 }
-function bossGame(){if(!G||G.over){const s=bLoad();G=s&&!s.over?s:null}if(G)bMig(G);if(G&&G.phase==="run")G.run=0;bRender()}
+function bossGame(){if(!G||G.over){const s=bLoad();G=s||null} /* a finished firm keeps showing its result screen (with "Start a new firm") after a reload */if(G)bMig(G);if(G&&G.phase==="run")G.run=0;bRender()}
 // leaving the game for training: pause the clock and save where you are
 function bLeave(){clearInterval(BTIMER);BTIMER=null;if(G&&!G.over){if(G.phase==="run")G.run=0;bSave()}}
 

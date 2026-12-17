@@ -33,7 +33,7 @@ function vVeh(kind,u){
  if(kind==="r26")g=rigid(0,78,[14,26,90]);
  if(kind==="rt")g=`<rect x="2" y="20" width="24" height="16" rx="2" class="bd"/><rect x="25" y="33" width="9" height="2.5" class="cs"/>`+w(14)+rigid(32,66,[16,78]);
  if(kind==="dbar")g=ch(2,58)+box(2,56,32)+w(14)+w(44)+`<rect x="57" y="34" width="9" height="2.5" class="cs"/>`+rigid(64,66,[16,78]);
- if(kind==="artic")g=ch(2,104)+box(2,100,34)+w(12)+w(24)+w(36)+ch(84,134)+cab(112,30)+`<rect x="100" y="30" width="12" height="6" rx="1" class="cs"/>`+w(96)+w(108)+w(128);
+ if(kind==="artic")g=ch(2,104)+box(2,100,34)+w(12)+w(24)+w(36)+ch(84,134)+cab(112,30)+`<rect x="100" y="30" width="12" height="6" rx="1" class="cs"/>`+w(91)+w(102)+w(123);
  return `<svg class="veh" viewBox="0 0 ${W} 48" width="${Math.round(W*u)}" height="${Math.round(48*u)}" aria-hidden="true">${g}</svg>`;
 }
 

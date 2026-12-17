@@ -23,10 +23,12 @@ const bHpTxt=(k,v)=>k==="cons"?(v>=15?"very consistent":v>=10?"fairly consistent
 const BCTO={guar:[40,45,48],ot:[[1,"Flat"],[1.25,"Time and a quarter"],[1.5,"Time and a half"]],na:[0,25,35,45],sb:[0,250,500,1000]};
 const bPkgV=o=>o.rate*o.guar+o.rate*(o.ot-1)*5+o.na*1.2+o.sb/52+(o.type==="perm"?18:0);
 const bPkgCost=o=>o.rate*o.guar+o.rate*o.ot*Math.max(0,50-o.guar)*.4+o.na*1.2;
-function bNegWant(x){const p=x.p,isD=x.kind!=="hire";let w=(isD?Math.max(Math.min(p.want||p.rate,p.rate*1.06),p.rate*1.03):p.want)*45+18;
+function bNegWant(x){const p=x.p,isD=x.kind!=="hire";let w=(isD?Math.max(Math.min(p.want||p.rate,p.rate*1.06),p.rate*(p.rate>=bMktRate(p)+1.5?1.01:1.03)):p.want)*45+18;
  const av=p.at?Object.values(p.at).reduce((a,b)=>a+b,0)/8:11;if(!isD)w*=1+(av-11)*.008;
  const rep=G.pr?G.pr.rep:50;w*=rep>=70?.97:rep<40?1.04:1;if(isD){const t=p.trust==null?60:p.trust;w*=t>=70?.97:t<35?1.06:1;if(p.tr==="loyal")w*=.96}if(p.tr==="ambitious")w*=1.04;
- if(x.kind==="poach")w=Math.max(w,bPkgV({rate:x.rr,guar:45,ot:1.25,na:25,sb:0,type:"perm"})*(p.tr==="loyal"?.97:1));return w}
+ if(x.kind==="poach")w=Math.max(w,bPkgV({rate:x.rr,guar:45,ot:1.25,na:25,sb:0,type:"perm"})*(p.tr==="loyal"?.97:1));
+ if(x.kind==="review"&&x.o){const cur=bPkgV(x.o),cap=(p.rate>=bMktRate(p)+1.5?.03:.06)*p.rate*(x.o.guar||45);w=Math.min(w,cur+cap)} // v32: annual reviews ask 3-6%, not 12-16%
+ return w}
 let NEG=null;
 function bNegOpen(kind,p,extra){bP2Mig();const base=kind==="hire"?Object.assign({rate:+(p.want-.25).toFixed(2)},(G.ctr&&G.ctr.std)||{type:"perm",guar:45,ot:1,na:0,sb:0}):Object.assign({rate:p.rate,sb:0},p.ct||{type:"perm",guar:45,ot:1,na:0});
  NEG=Object.assign({kind,p,o:{rate:base.rate,guar:base.guar,ot:base.ot,na:base.na,type:base.type,sb:0},round:0,mood:1,msg:"",st:"open",max:p.tr==="hothead"?2:3},extra||{});NEG.w=bNegWant(NEG);
