@@ -2805,6 +2805,8 @@ details.nbr>summary::after{content:"Edit";font-size:13px;font-weight:700;color:v
 .gplay .gpi{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--hv,#ffcc00);color:var(--nv,#0d1b38);flex:none}.gplay .gpi svg{width:26px;height:26px}
 .gplay .btn{flex:none;white-space:nowrap}
 @media (max-width:420px){.gplay{flex-wrap:wrap}.gplay .btn{width:100%;justify-content:center}}
+button.stp{font-family:inherit;font-size:14px;line-height:inherit;color:inherit;border:0;text-align:left;cursor:pointer;width:100%}button.stp:not(.ok){outline:2px solid var(--hv,#ffcc00);outline-offset:-2px}
+.stepper.s2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .rcap{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--hv,#ffcc00) 18%,var(--card))}
 .rcap>div{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}.rcap .btn{flex:none;white-space:nowrap}
 </style>
@@ -4728,7 +4730,7 @@ function record(id,out){
  const h=H(d).slice();h[0]++;if(out!=="wrong")h[1]++;h[2]=(h[2]||0)+XP[out];st.hist[d]=h;
  save();refresh();return XP[out];
 }
-const nextTopic=()=>TOP.find(k=>!(st.learn[k]&&st.learn[k].d));
+const nextTopic=()=>TOP.find(k=>tInfo(k).base<100);
 
 // ---------- top bar ----------
 const TABS=[["learn","Units","map"],["today","Daily","flame"],["practise","Practise","target"],["scenarios","Scenarios","clock"],["tools","Tools","wrench"],["progress","Progress","chart"]];
@@ -4896,7 +4898,7 @@ function renderToday(){
  ${tot?`<div class="nums"><div><b>${due.length}</b><span>reviews due</span></div><div><b>${nw.length}</b><span>new questions</span></div><div><b>~${Math.max(1,Math.round(tot*.6))}</b><span>minutes</span></div></div><button class="btn wide" type="button" id="tgo">${ic("play")}Start session</button>`:`<p class="small mt8">${tomorrow} question${tomorrow===1?"":"s"} due tomorrow. Keep going with a lesson or a quick test.</p><div class="row mt"><a class="btn" href="#learn${nk?"/"+nk:""}">${ic("book")}Next lesson</a><a class="btn" href="#practise" style="background:rgb(255 255 255 / .2);color:#fff">${ic("target")}Quick test</a></div>`}</div>
  ${Object.keys(byT).length?`<div class="card"><h3 class="h3">What's due today</h3><div class="chiprow mt8">${Object.entries(byT).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<span class="chipx">${esc(T[k])} <b>${n}</b></span>`).join("")}</div></div>`:""}
  </div><div class="stack">
- ${nk?`<a class="card nextup ${MC(nk)}" href="#${st.learn[nk]&&st.learn[nk].r?"learn":"lesson"}/${nk}"><span class="nodeico">${ic("book")}</span><span><span class="eyebrow">Continue your path · ${esc(MODOF(nk))}</span><br><b style="font-size:18px">${esc(T[nk])}</b><br><span class="small">${st.learn[nk]&&st.learn[nk].r?"Lesson read. Next: pass the check.":"Start with the lesson."}</span></span></a>`:`<div class="card"><h3 class="h3">Path complete</h3><p class="small mt8">Every topic is done. Keep your daily reviews going and sit mock exams.</p></div>`}${typeof examCard==="function"?examCard():""}${typeof planCard==="function"?planCard():""}
+ ${nk?`<a class="card nextup ${MC(nk)}" href="${tHref(nk)}"><span class="nodeico">${ic("book")}</span><span><span class="eyebrow">Continue your path · ${esc(MODOF(nk))}</span><br><b style="font-size:18px">${esc(T[nk])}</b><br><span class="small">${esc(tNext(nk))}</span></span></a>`:`<div class="card"><h3 class="h3">Path complete</h3><p class="small mt8">Every topic is done. Keep your daily reviews going and sit mock exams.</p></div>`}${typeof examCard==="function"?examCard():""}${typeof planCard==="function"?planCard():""}
  <div class="card"><div class="row" style="justify-content:space-between"><h3 class="h3">Exam readiness</h3><span class="tag ${readyOf(EXQ())>=80?"good":""}">${readyOf(EXQ())}%</span></div><div class="bar mt8"><i style="width:${readyOf(EXQ())}%;background:var(--blue)"></i></div><p class="small mt8">Rises as you recall questions at longer gaps. Aim for 80% before booking the exam.</p>${weak?`<button class="btn line wide mt" type="button" id="tweak">${ic("target")}Practise your weakest: ${esc(T[weak])}</button>`:""}</div>
  <div class="card"><h3 class="h3">Daily settings</h3><label class="small" for="goal" style="display:block;margin-top:10px">Daily XP goal</label><select id="goal" style="width:100%;margin-top:6px">${[[30,"30 XP · casual"],[50,"50 XP · regular"],[100,"100 XP · serious"],[150,"150 XP · intense"]].map(([v,l])=>`<option value="${v}"${g===v?" selected":""}>${l}</option>`).join("")}</select><label class="small" for="np" style="display:block;margin-top:12px">New questions a day</label><select id="np" style="width:100%;margin-top:6px">${[[5,"5 · light"],[10,"10 · steady"],[20,"20 · intensive"],[40,"40 · cramming"]].map(([v,l])=>`<option value="${v}"${st.set.np===v?" selected":""}>${l}</option>`).join("")}</select>
  <details class="more"><summary>${ic("info")}How XP and reviews work</summary><p class="small mt8">Each question returns at growing gaps: 1 day, 3, 7, 16, 35, then 70. If you knew it, the gap grows. A guess or a miss brings it back tomorrow. You earn 10 XP for answers you knew, 6 for guesses and 2 for misses, plus bonuses for passing topic checks and reading lessons.</p></details></div>
@@ -4908,12 +4910,12 @@ function renderToday(){
 }
 
 // ---------- learn ----------
-function lstate(k){const l=st.learn[k]||{};return l.d?"done":l.b?`Best check ${l.b}%`:l.r?"Lesson read":"Not started"}
+function lstate(k){const i=tInfo(k);return i.fade?"Recap due":i.base===100?"Complete":i.n?`${i.n} of ${i.s.length} steps`:"Not started"}
 
 // ---------- hub pages: boxes that open one section at a time ----------
 const UC=["var(--blue)","var(--green)","var(--amber)","var(--purple)","#0a8f8f","#c0396b","#0f766e","#b45309","#4338ca","#be123c","#0369a1"];
 const UICO=["users","shield","truck","chart","star","target","shield","users","chart","alert","bolt"];
-function UHUB(p,mi){const done=p.k.filter(t=>st.learn[t]&&st.learn[t].d).length,rd=Math.round(p.k.reduce((a,t)=>a+ready(t),0)/p.k.length);return {h:"learn/u"+(mi+1),c:UC[mi],i:UICO[mi]||"book",t:p.m,d:`${ULAB(mi)} · ${p.k.length} topics`,p:done/p.k.length*100,m:`${done} of ${p.k.length} done · ${rd}% ready`}}
+function UHUB(p,mi){const done=p.k.filter(t=>tInfo(t).base===100).length,np=uPr(mi).length,pp=uProg(mi);return {h:"learn/u"+(mi+1),c:UC[mi],i:UICO[mi]||"book",t:p.m,d:`${ULAB(mi)} · ${p.k.length} topics${np?` · ${np} practical${np===1?"":"s"}`:""}`,p:pp,m:`${pp}% complete · ${done} of ${p.k.length} topics`}}
 const USAME=(a,b)=>!!(PATH[a]&&PATH[b])&&isNebU(a)===isNebU(b);
 const HUB=items=>`<div class="hub">${items.map(x=>`<a class="hcard" href="#${x.h}" style="--tc:${x.c||"var(--blue)"}"><span class="hi">${ic(x.i)}</span><span class="ht"><b>${esc(x.t)}</b>${x.d?`<span class="hd">${esc(x.d)}</span>`:""}${x.p!=null?`<span class="hbar" aria-hidden="true"><i style="width:${Math.max(0,Math.min(100,x.p))}%"></i></span>`:""}${x.m?`<span class="hm">${esc(x.m)}</span>`:""}</span></a>`).join("")}</div>`;
 const BACK=(h,t)=>`<a class="back" href="#${h}">${ic("left")}${esc(t)}</a>`;
@@ -4934,7 +4936,7 @@ function renderLearn(k){
  const due=dueList().length;
  V.innerHTML=`<div class="stack">${PHEAD("Staff training","Pick a unit. Each one has explainer videos, lessons, flashcards, a unit test and a summary sheet.")}
  ${due?`<a class="card dailyup" href="#today"><span class="nodeico">${ic("flame")}</span><span><b>${due} review${due===1?"":"s"} due today</b><br><span class="small">Keep what you've learned fresh. About ${Math.max(1,Math.round(due*.6))} min.</span></span>${ic("arrow")}</a>`:""}
- ${nk?`<a class="card nextup ${MC(nk)}" href="#${st.learn[nk]&&st.learn[nk].r?"learn":"lesson"}/${nk}"><span class="nodeico">${ic("book")}</span><span><span class="eyebrow">Continue · ${esc(MODOF(nk))}</span><br><b style="font-size:18px">${esc(T[nk])}</b><br><span class="small">${st.learn[nk]&&st.learn[nk].r?"Lesson read. Next: pass the check.":"Start with the lesson."}</span></span></a>`:""}
+ ${nk?`<a class="card nextup ${MC(nk)}" href="${tHref(nk)}"><span class="nodeico">${ic("book")}</span><span><span class="eyebrow">Continue · ${esc(MODOF(nk))}</span><br><b style="font-size:18px">${esc(T[nk])}</b><br><span class="small">${esc(tNext(nk))}</span></span></a>`:""}
  ${HUB(PATH.map((p,mi)=>[p,mi]).filter(([p])=>p.c!=="neb").map(([p,mi])=>UHUB(p,mi)).concat([
   {h:"learn/about",c:"var(--rest)",i:"info",t:"How it works and the exam",d:"The three steps, and the Paper 1 and Paper 2 format"},
   {h:"learn/terms",c:"var(--rest)",i:"book",t:"Key terms",d:"Searchable glossary of the words used"}]))}
@@ -4950,6 +4952,17 @@ const UTILES=mi=>{const p=PATH[mi],vk=p.k.filter(k=>typeof VID!=="undefined"&&VI
  <button type="button" class="utile" data-utest="${u}"><span class="ui">${ic("target")}</span><b>Unit test</b><span>${st.ut&&st.ut[u]!=null?`Best ${st.ut[u]}%`:"20 questions"}</span></button>
  <a class="utile" href="#learn/s${u}"><span class="ui">${ic("doc")}</span><b>Summary sheet</b><span>Key rules and figures</span></a></div>`};
 const vWatched=k=>{try{return (JSON.parse(localStorage.getItem("tt_vw")||"[]")).includes(k)}catch(e){return false}};
+/* v37 topic progress = steps done (lesson, video, check 80%), then fades after 3 weeks until a quick recap */
+const hasVid=k=>typeof VID!=="undefined"&&!!VID[k];
+const tSteps=k=>{const l=st.learn[k]||{},s=[["Read the lesson",!!l.r]];if(hasVid(k))s.push(["Watch the video",vWatched(k)]);s.push(["Pass the check (80% or more)",!!l.d]);return s};
+function tInfo(k){const s=tSteps(k),n=s.filter(x=>x[1]).length,base=Math.round(n/s.length*100);let age=0,p=base;
+ if(base===100){const l=st.learn[k]=st.learn[k]||{};if(!l.rc){l.rc=today();save()}age=today()-l.rc;p=age>=42?80:age>=21?90:100}
+ return {s,n,base,p,age,fade:base===100&&age>=21}}
+const tprog=k=>tInfo(k).p;
+const tNext=k=>{const i=tInfo(k);if(i.fade)return "Quick recap due: 8 questions.";const m=i.s.find(x=>!x[1]);return m?(i.n?`${i.n} of ${i.s.length} steps done. Next: ${m[0].toLowerCase()}.`:"Start with the lesson."):"Complete."};
+const tHref=k=>"#"+(st.learn[k]&&st.learn[k].r?"learn":"lesson")+"/"+k;
+const uPr=mi=>{try{return PRALL().filter(p=>p.u===mi+1)}catch(e){return []}};
+function uProg(mi){const p=PATH[mi],pr=uPr(mi),v=p.k.reduce((a,t)=>a+tprog(t),0)+pr.reduce((a,x)=>a+((st.pr||{})[x.k]!=null?100:0),0);return Math.round(v/(p.k.length+pr.length))}
 // Fair unit test: every topic gets a share of the 20, and questions from the last few tests are held back.
 function utPick(u,n){const p=PATH[u-1],pool=Q.filter(q=>p.k.includes(q.t));let H={};try{H=JSON.parse(localStorage.getItem("tt_uth")||"{}")}catch(e){}
  const seen=new Set(H[u]||[]),by={};p.k.forEach(k=>by[k]=[]);
@@ -4967,10 +4980,10 @@ function learnVids(mi){const p=PATH[mi],u=mi+1;
  ${USAME(mi,mi+1)&&PATH[mi+1].k.some(k=>VID[k])?`<a class="btn line wide" href="#learn/v${u+1}">Next: ${ULAB(mi+1)} videos${ic("arrow")}</a>`:""}</div>`;
 }
 function learnUnit(mi){
- const p=PATH[mi],nk=isNebU(mi)?NEBU.flatMap(i=>PATH[i].k).find(k=>!(st.learn[k]&&st.learn[k].d)):nextTopic(),zz=[0,1,1.5,1,0,-1,-1.5,-1],done=p.k.filter(t=>st.learn[t]&&st.learn[t].d).length;
- $("#v-learn").innerHTML=`${BACK("learn","Staff training")}<div class="stack mt8"><div class="unit m${mi+1}"><div><p class="eyebrow">${ULAB(mi)}${typeof XT!=="undefined"&&p.k.every(k=>XT.has(k))?" · not in the exam":""}</p><h1 class="h2">${esc(p.m)}</h1></div><span class="prog">${done} / ${p.k.length}</span></div>
+ const p=PATH[mi],nk=isNebU(mi)?NEBU.flatMap(i=>PATH[i].k).find(k=>tInfo(k).base<100):nextTopic(),zz=[0,1,1.5,1,0,-1,-1.5,-1],done=uProg(mi);
+ $("#v-learn").innerHTML=`${BACK("learn","Staff training")}<div class="stack mt8"><div class="unit m${mi+1}"><div><p class="eyebrow">${ULAB(mi)}${typeof XT!=="undefined"&&p.k.every(k=>XT.has(k))?" · not in the exam":""}</p><h1 class="h2">${esc(p.m)}</h1></div><span class="prog">${done}%</span></div>
  ${UTILES(mi)}
- <div class="path">${p.k.map((t,n)=>{const x=zz[n%8],l=st.learn[t]||{},cls=l.d?"done":t===nk?"cur":"",r=ready(t)/100;return `<a class="node m${mi+1} ${cls}" href="#learn/${t}" style="--x:${x}" aria-label="${esc(T[t])}: ${esc(lstate(t))}, ${ready(t)}% ready">${t===nk?`<span class="bubble">${l.r?"Continue":"Start"}</span>`:""}<span class="disc">${ring(r,78,6,"var(--mc)")}<span class="face">${l.d?ic("check"):t===nk?ic("book"):n+1}</span></span><span class="lbl">${esc(T[t])}</span><span class="st">${esc(lstate(t))} · ${ready(t)}%</span></a>`}).join("")}</div>
+ <div class="path">${p.k.map((t,n)=>{const x=zz[n%8],l=st.learn[t]||{},ti=tInfo(t),cls=ti.base===100?"done":t===nk?"cur":"",r=ti.p/100;return `<a class="node m${mi+1} ${cls}" href="#learn/${t}" style="--x:${x}" aria-label="${esc(T[t])}: ${esc(lstate(t))}, ${ti.p}% complete">${t===nk?`<span class="bubble">${l.r?"Continue":"Start"}</span>`:""}<span class="disc">${ring(r,78,6,"var(--mc)")}<span class="face">${ti.base===100?ic("check"):t===nk?ic("book"):n+1}</span></span><span class="lbl">${esc(T[t])}</span><span class="st">${esc(lstate(t))} · ${ti.p}%</span></a>`}).join("")}</div>
  <a class="btn ghost wide" href="#learn/s${mi+1}">${ic("doc")}${ULAB(mi)} summary sheet</a>
  ${USAME(mi,mi+1)?`<a class="btn line wide" href="#learn/u${mi+2}">Next unit: ${esc(PATH[mi+1].m)}${ic("arrow")}</a>`:""}</div>`;
 }
@@ -4979,20 +4992,20 @@ function topicQuiz(k,back){
 }
 const rcapNeed=n=>Math.max(1,Math.ceil(n*.85));
 function topicRecap(k){
- const d0=today(),all=dueIn(Q.filter(q=>q.t===k)).sort((a,b)=>st.q[a.id][1]-st.q[b.id][1]),deck=shuffle(all.slice(0,8)),ids=new Set(deck.map(q=>q.id));
+ const qs=Q.filter(q=>q.t===k),d0=today(),due=dueIn(qs).sort((a,b)=>st.q[a.id][1]-st.q[b.id][1]),rest=shuffle(qs.filter(q=>!due.includes(q))).sort((a,b)=>box(a.id)-box(b.id)),deck=shuffle(due.concat(rest).slice(0,8)),ids=new Set(deck.map(q=>q.id));
  session(deck,{mode:"quiz",label:T[k]+" recap",back:"learn/"+k,title:`${T[k]} recap`,done:R=>{
   if(R.right<rcapNeed(deck.length))return 0;
-  const d=today();dueIn(Q.filter(q=>q.t===k)).forEach(q=>{if(ids.has(q.id))return;const e=st.q[q.id];e[1]=d+INT[Math.max(1,e[0])]});save();return 0}});
+  const d=today();st.learn[k]=Object.assign({},st.learn[k],{rc:d});
+  dueIn(qs).forEach(q=>{if(ids.has(q.id))return;const e=st.q[q.id];e[1]=d+INT[Math.max(1,e[0])]});save();return 0}});
 }
 function learnTopic(k){
- const n=NOTES[k],l=st.learn[k]||{},qs=Q.filter(q=>q.t===k),scs=SC.map((s,i)=>[s,i]).filter(([s])=>s.k.includes(k)),tool=TOOLS.filter(t=>t.k.includes(k)),r=ready(k);
+ const n=NOTES[k],l=st.learn[k]||{},qs=Q.filter(q=>q.t===k),scs=SC.map((s,i)=>[s,i]).filter(([s])=>s.k.includes(k)),tool=TOOLS.filter(t=>t.k.includes(k)),r=ready(k),ti=tInfo(k);
  $("#v-learn").innerHTML=`${BACK("learn/u"+(MODI(k)+1),MODOF(k))}
  <div class="cols mt8 ${MC(k)}"><div class="stack">
- <div class="card"><div class="topichead"><div style="position:relative;width:86px;height:86px;flex:none">${ring(r/100,86,8,"var(--mc)")}<div style="position:absolute;inset:0;display:grid;place-items:center;font-weight:800">${r}%</div></div><div><p class="eyebrow">${esc(MODOF(k))}</p><h1 class="h2" style="font-size:26px">${esc(T[k])}</h1><p class="small">Memory strength · ${qs.filter(q=>isM(q.id)).length} of ${qs.length} questions mastered</p></div></div>
- ${(()=>{const due=dueIn(qs).length;return due?`<div class="rcap"><div><b>Quick recap · ${Math.min(due,8)} question${Math.min(due,8)===1?"":"s"}</b><span class="small">${due} due for review. Get ${rcapNeed(Math.min(due,8))} right and the whole topic is refreshed.</span></div><button class="btn" type="button" id="lrcap">${ic("play")}Recap</button></div>`:""})()}
- <details class="mexp"><summary>${r>=100?"How does it stay at 100%?":"Why isn't this 100% yet?"}</summary><p class="small">The ring isn't how much you've done: it's how well the ${qs.length} questions have stuck. A question moves up a step each time you get it right <b>on a later day</b>, spaced out: the first time, then 1 day later, then 3 days, then 7 days. Four right answers spread over at least 11 days take it to 100%. Answering it again on the same day doesn't move it on.</p><p class="small mt8">After that it comes back for review after 16, then 35, then 70 days. While a review is due, that question counts 10% less (20% less once it's 4 weeks overdue), so the ring slips to about 90% until you do a quick recap.</p>${(()=>{const d=today(),due=dueIn(qs).length,nx=qs.filter(q=>{const e=st.q[q.id];return e&&e[1]>d}).map(q=>st.q[q.id][1]).sort((a,b)=>a-b)[0];return `<p class="small mt8"><b>${due?`${due} of these ${due===1?"is":"are"} due for review now.`:nx?`Next review: ${nx-d===1?"tomorrow":"in "+(nx-d)+" days"}.`:"Answer the questions to start."}</b></p>`})()}</details>
-
- <div class="stepper"><div class="stp${l.r?" ok":""}"><b>${l.r?ic("check"):"1"} Lesson</b>${l.r?"Read":"To do"}</div><div class="stp${l.d?" ok":""}"><b>${l.d?ic("check"):"2"} Check</b>${l.b?`Best ${l.b}%`:"80% to pass"}</div><div class="stp${l.d&&r>=80?" ok":""}"><b>${r>=80?ic("check"):"3"} Ready</b>${r>=80?"Exam-ready":"Memory 80%"}</div></div></div>
+ <div class="card"><div class="topichead"><div style="position:relative;width:86px;height:86px;flex:none">${ring(ti.p/100,86,8,"var(--mc)")}<div style="position:absolute;inset:0;display:grid;place-items:center;font-weight:800">${ti.p}%</div></div><div><p class="eyebrow">${esc(MODOF(k))}</p><h1 class="h2" style="font-size:26px">${esc(T[k])}</h1><p class="small">${ti.fade?"Recap due":ti.base===100?"Complete":`${ti.n} of ${ti.s.length} steps done`} · memory ${r}%</p></div></div>
+ ${ti.fade?`<div class="rcap"><div><b>Quick recap · ${Math.min(8,qs.length)} questions</b><span class="small">It's been ${Math.floor(ti.age/7)} weeks. Get ${rcapNeed(Math.min(8,qs.length))} right to put it back to 100%.</span></div><button class="btn" type="button" id="lrcap">${ic("play")}Recap</button></div>`:""}
+ <div class="stepper${ti.s.length===2?" s2":""}">${ti.s.map((x,i)=>{const lb=["Lesson",hasVid(k)?"Video":"Check","Check"][i],sub=x[1]?(lb==="Check"?`Best ${l.b}%`:lb==="Video"?"Watched":"Read"):(lb==="Check"?(l.b?`Best ${l.b}%`:"80% to pass"):"To do");return lb==="Video"?`<button type="button" class="stp${x[1]?" ok":""}" data-vid="${k}"><b>${x[1]?ic("check"):i+1} ${lb}</b>${x[1]?sub:"Watch it"}</button>`:`<div class="stp${x[1]?" ok":""}"><b>${x[1]?ic("check"):i+1} ${lb}</b>${sub}</div>`}).join("")}</div>
+ <details class="mexp"><summary>${ti.base<100?"How do I get this to 100%?":"How does it stay at 100%?"}</summary><p class="small">${ti.s.length} steps make a topic 100%: ${ti.s.map(x=>x[0].toLowerCase()).join(", ").replace(/, ([^,]*)$/," and $1")}. Each step is ${Math.round(100/ti.s.length)}%.</p><p class="small mt8">Once it's complete it stays at 100% for 3 weeks, then slips to 90% (80% after 6 weeks) until you do a quick 8-question recap. Get 7 or more right and it's back to 100%.</p><p class="small mt8">Memory (${r}%) is separate: it's how well the ${qs.length} questions have stuck in your Daily reviews, and it feeds your exam readiness.</p></details></div>
  <div class="card lesson" id="lesson"></div>
  </div><div class="stack">
  <div class="card"><h3 class="h3">Check yourself</h3><p class="small mt8">${qs.length} questions on this topic. Score 80% to complete it and earn a 50 XP bonus.${l.b?` Your best: ${l.b}%.`:""}</p><button class="btn wide mt" type="button" id="lgo">${ic("play")}${l.b?"Retake the check":"Start the check"}</button></div>
@@ -7351,7 +7364,7 @@ function vOpen(k){
 function vStop(){VS.tok=(VS.tok||0)+1;VS.wait=false;cancelAnimationFrame(VS.raf);clearTimeout(VS.t1);clearTimeout(VS.t2);(VS.tt||[]).forEach(clearTimeout);VS.tt=[];
  if(VS.au){try{VS.au.pause();VS.au.onended=VS.au.onerror=VS.au.onloadedmetadata=null}catch(e){}}
  if(vCanSpeak())try{speechSynthesis.cancel()}catch(e){}}
-function vClose(){vStop();VS.on=false;const el=$("#vid");if(el)el.remove();document.body.classList.remove("vopen");if(VS.onrs)removeEventListener("resize",VS.onrs);if(/^#learn\/[uv]\d$/.test(location.hash)&&typeof renderLearn==="function")renderLearn(location.hash.slice(1).split("/")[1])}
+function vClose(){vStop();VS.on=false;const el=$("#vid");if(el)el.remove();document.body.classList.remove("vopen");if(VS.onrs)removeEventListener("resize",VS.onrs);if(/^#learn\/[a-z0-9]+$/.test(location.hash)&&typeof renderLearn==="function")renderLearn(location.hash.slice(1).split("/")[1])}
 function vBtn(){const b=$("#vpp");if(!b)return;b.disabled=false;const n=VS.playing?"pause":VS.done?"again":"play";b.innerHTML=ic(n);b.setAttribute("aria-label",VS.playing?"Pause":VS.done?"Watch again":"Play");$("#vid").classList.toggle("paused",!VS.playing)}
 function vToggle(){
  if(VS.wait)return;
@@ -15509,7 +15522,7 @@ const prCard=p=>{const b=(st.pr||{})[p.k];return {h:p.go.slice(1),c:UC[p.u-1],i:
 function prHome(){
  $("#v-practise").innerHTML=`${BACK("practise","Practise")}<div class="stack mt8">${PHEAD("Practicals","Do the job, not just the quiz: realistic tasks built on the game's own rules and records. Each one is marked and explained.")}
  ${[...new Set(PRALL().map(p=>p.u))].sort((a,b)=>a-b).map(u=>`<h2 class="h3 mt">${esc(ULAB(u-1))}: ${esc(PATH[u-1].m)}</h2>${HUB(PRALL().filter(p=>p.u===u).map(prCard))}`).join("")}
- <div class="card"><p class="small">Want the whole job? The full Transport Boss game is still there: tap <b>Your firm</b> at the top.</p></div></div>`}
+ <div class="card"><p class="small">Want the whole job? The full Transport Boss game is still there: tap <b>Play the game</b> at the top.</p></div></div>`}
 {const _rP=renderPractise;renderPractise=function(sub){
  if(sub==="pr"){const k=location.hash.slice(1).split("/")[2];const pl=PRPLAN.find(p=>p.k===k);if(pl)return prPlan(pl);if(k===PRTW.k)return prTacho();if(k===PRCO.k)return prCosting();const x=PRX.find(p=>p.k===k);if(x)return x.run();return prHome()}
  _rP(sub);

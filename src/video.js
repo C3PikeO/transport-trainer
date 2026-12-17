@@ -198,7 +198,7 @@ function vOpen(k){
 function vStop(){VS.tok=(VS.tok||0)+1;VS.wait=false;cancelAnimationFrame(VS.raf);clearTimeout(VS.t1);clearTimeout(VS.t2);(VS.tt||[]).forEach(clearTimeout);VS.tt=[];
  if(VS.au){try{VS.au.pause();VS.au.onended=VS.au.onerror=VS.au.onloadedmetadata=null}catch(e){}}
  if(vCanSpeak())try{speechSynthesis.cancel()}catch(e){}}
-function vClose(){vStop();VS.on=false;const el=$("#vid");if(el)el.remove();document.body.classList.remove("vopen");if(VS.onrs)removeEventListener("resize",VS.onrs);if(/^#learn\/[uv]\d$/.test(location.hash)&&typeof renderLearn==="function")renderLearn(location.hash.slice(1).split("/")[1])}
+function vClose(){vStop();VS.on=false;const el=$("#vid");if(el)el.remove();document.body.classList.remove("vopen");if(VS.onrs)removeEventListener("resize",VS.onrs);if(/^#learn\/[a-z0-9]+$/.test(location.hash)&&typeof renderLearn==="function")renderLearn(location.hash.slice(1).split("/")[1])}
 function vBtn(){const b=$("#vpp");if(!b)return;b.disabled=false;const n=VS.playing?"pause":VS.done?"again":"play";b.innerHTML=ic(n);b.setAttribute("aria-label",VS.playing?"Pause":VS.done?"Watch again":"Play");$("#vid").classList.toggle("paused",!VS.playing)}
 function vToggle(){
  if(VS.wait)return;
