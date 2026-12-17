@@ -5,4 +5,4 @@ buildFp();fpCheck(false);renderS();renderK();route();
 initSync();
 // offline: the GitHub Pages copy keeps working without a signal after the first visit
 try{if("serviceWorker" in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
-try{window.__trt={TOP,TOOLS,SC,SRC,TMC,T,LES,VID:typeof VID!=="undefined"?VID:{},PATH}}catch(e){}
+try{window.__trt={Q,TOP,TOOLS,SC,SRC,TMC,T,LES,VID:typeof VID!=="undefined"?VID:{},PATH}}catch(e){}

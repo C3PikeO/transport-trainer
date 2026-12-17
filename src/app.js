@@ -42,7 +42,9 @@ let pushT=null;
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}clearTimeout(pushT);pushT=setTimeout(push,2500)}
 const box=id=>(st.q[id]||[0])[0];
 const isM=id=>box(id)>=3;
-const readyOf=qs=>qs.length?Math.round(qs.reduce((s,q)=>s+Math.min(box(q.id),4)/4,0)/qs.length*100):0;
+const strength=id=>{const e=st.q[id];if(!e)return 0;const d=today(),s=Math.min(e[0],4)/4;return e[1]<=d?s*(d-e[1]>28?.8:.9):s};
+const readyOf=qs=>qs.length?Math.round(qs.reduce((s,q)=>s+strength(q.id),0)/qs.length*100):0;
+const dueIn=qs=>{const d=today();return qs.filter(q=>{const e=st.q[q.id];return e&&e[1]<=d})};
 const ready=k=>readyOf(Q.filter(q=>q.t===k));
 const dueList=()=>{const d=today();return Q.filter(q=>{const e=st.q[q.id];return e&&e[1]<=d}).sort((a,b)=>st.q[a.id][1]-st.q[b.id][1])};
 const newToday=()=>{const d=today();return Object.values(st.q).filter(e=>e[5]===d).length};
@@ -77,7 +79,7 @@ function refresh(){
  $("#p-xp").innerHTML=`${ic("bolt")}${x}<span class="sub">/ ${g} XP</span>`;
  tabs();
 }
-$("#logo").innerHTML=ic("book");$("#gback").innerHTML=ic("left")+"<span>Your firm</span>";
+$("#logo").innerHTML=ic("book");$("#gback").innerHTML=ic("truck")+"<span>Play the game</span>";
 
 // ---------- sync between devices ----------
 let dbRef=null,synced=false,syncing=false,again=false,syncMsg="Saved on this device";
@@ -275,6 +277,7 @@ function renderLearn(k){
  ${HUB(PATH.map((p,mi)=>[p,mi]).filter(([p])=>p.c!=="neb").map(([p,mi])=>UHUB(p,mi)).concat([
   {h:"learn/about",c:"var(--rest)",i:"info",t:"How it works and the exam",d:"The three steps, and the Paper 1 and Paper 2 format"},
   {h:"learn/terms",c:"var(--rest)",i:"book",t:"Key terms",d:"Searchable glossary of the words used"}]))}
+ <a class="card cta gplay" href="#game"><span class="gpi">${ic("truck")}</span><span class="gpt"><span class="eyebrow">Put it into practice</span><b>Transport Boss</b><span class="small">Run your own haulage firm: plan drivers' hours, price jobs, pass DVSA checks and keep your licence.</span></span><span class="btn">Play${ic("arrow")}</span></a>
  ${NEBU.length?`<div class="crsh"><h2 class="h2">NEBOSH General Certificate</h2><p class="muted mt8">Health and safety, built on the NEBOSH National General Certificate syllabus: 11 elements in ${NEBU.length} units. Separate from your TM CPC, so it doesn't count towards your exam readiness or mock exams.</p></div>
  ${HUB(NEBU.map(mi=>UHUB(PATH[mi],mi)).concat([{h:"learn/nbexam",c:"var(--rest)",i:"info",t:"How NEBOSH is assessed",d:"The GNC1 open-book exam and the GNC2 risk assessment"}]))}`:""}</div>`;
 }
@@ -313,12 +316,21 @@ function learnUnit(mi){
 function topicQuiz(k,back){
  session(shuffle(Q.filter(q=>q.t===k)).slice(0,20),{mode:"quiz",label:T[k],back:back||"practise",title:`${T[k]} practice`,again:["Go again",()=>topicQuiz(k,back)]});
 }
+const rcapNeed=n=>Math.max(1,Math.ceil(n*.85));
+function topicRecap(k){
+ const d0=today(),all=dueIn(Q.filter(q=>q.t===k)).sort((a,b)=>st.q[a.id][1]-st.q[b.id][1]),deck=shuffle(all.slice(0,8)),ids=new Set(deck.map(q=>q.id));
+ session(deck,{mode:"quiz",label:T[k]+" recap",back:"learn/"+k,title:`${T[k]} recap`,done:R=>{
+  if(R.right<rcapNeed(deck.length))return 0;
+  const d=today();dueIn(Q.filter(q=>q.t===k)).forEach(q=>{if(ids.has(q.id))return;const e=st.q[q.id];e[1]=d+INT[Math.max(1,e[0])]});save();return 0}});
+}
 function learnTopic(k){
  const n=NOTES[k],l=st.learn[k]||{},qs=Q.filter(q=>q.t===k),scs=SC.map((s,i)=>[s,i]).filter(([s])=>s.k.includes(k)),tool=TOOLS.filter(t=>t.k.includes(k)),r=ready(k);
  $("#v-learn").innerHTML=`${BACK("learn/u"+(MODI(k)+1),MODOF(k))}
  <div class="cols mt8 ${MC(k)}"><div class="stack">
  <div class="card"><div class="topichead"><div style="position:relative;width:86px;height:86px;flex:none">${ring(r/100,86,8,"var(--mc)")}<div style="position:absolute;inset:0;display:grid;place-items:center;font-weight:800">${r}%</div></div><div><p class="eyebrow">${esc(MODOF(k))}</p><h1 class="h2" style="font-size:26px">${esc(T[k])}</h1><p class="small">Memory strength · ${qs.filter(q=>isM(q.id)).length} of ${qs.length} questions mastered</p></div></div>
- <details class="mexp"><summary>Why isn't this 100% yet?</summary><p class="small">The ring isn't how much you've done: it's how well the ${qs.length} questions have stuck. Each question moves up a step when you get it right <b>on a later day</b>: it comes back after 1, then 3, then 7, then 16 days. 100% means every question has passed 4 spaced reviews, so it takes about 4 weeks of Daily reviews. Answering it again on the same day doesn't move it on.</p>${(()=>{const d=today(),due=qs.filter(q=>{const e=st.q[q.id];return e&&e[1]<=d}).length,nx=qs.filter(q=>{const e=st.q[q.id];return e&&e[1]>d}).map(q=>st.q[q.id][1]).sort((a,b)=>a-b)[0];return `<p class="small mt8"><b>${due?`${due} of these are due for review now.`:nx?`Next review: ${nx-d===1?"tomorrow":"in "+(nx-d)+" days"}.`:"Answer the questions to start."}</b>${due?` <a href="#today">Do your Daily reviews</a>`:""}</p>`})()}</details>
+ ${(()=>{const due=dueIn(qs).length;return due?`<div class="rcap"><div><b>Quick recap · ${Math.min(due,8)} question${Math.min(due,8)===1?"":"s"}</b><span class="small">${due} due for review. Get ${rcapNeed(Math.min(due,8))} right and the whole topic is refreshed.</span></div><button class="btn" type="button" id="lrcap">${ic("play")}Recap</button></div>`:""})()}
+ <details class="mexp"><summary>${r>=100?"How does it stay at 100%?":"Why isn't this 100% yet?"}</summary><p class="small">The ring isn't how much you've done: it's how well the ${qs.length} questions have stuck. A question moves up a step each time you get it right <b>on a later day</b>, spaced out: the first time, then 1 day later, then 3 days, then 7 days. Four right answers spread over at least 11 days take it to 100%. Answering it again on the same day doesn't move it on.</p><p class="small mt8">After that it comes back for review after 16, then 35, then 70 days. While a review is due, that question counts 10% less (20% less once it's 4 weeks overdue), so the ring slips to about 90% until you do a quick recap.</p>${(()=>{const d=today(),due=dueIn(qs).length,nx=qs.filter(q=>{const e=st.q[q.id];return e&&e[1]>d}).map(q=>st.q[q.id][1]).sort((a,b)=>a-b)[0];return `<p class="small mt8"><b>${due?`${due} of these ${due===1?"is":"are"} due for review now.`:nx?`Next review: ${nx-d===1?"tomorrow":"in "+(nx-d)+" days"}.`:"Answer the questions to start."}</b></p>`})()}</details>
+
  <div class="stepper"><div class="stp${l.r?" ok":""}"><b>${l.r?ic("check"):"1"} Lesson</b>${l.r?"Read":"To do"}</div><div class="stp${l.d?" ok":""}"><b>${l.d?ic("check"):"2"} Check</b>${l.b?`Best ${l.b}%`:"80% to pass"}</div><div class="stp${l.d&&r>=80?" ok":""}"><b>${r>=80?ic("check"):"3"} Ready</b>${r>=80?"Exam-ready":"Memory 80%"}</div></div></div>
  <div class="card lesson" id="lesson"></div>
  </div><div class="stack">
@@ -328,6 +340,7 @@ function learnTopic(k){
  renderLesson(k);
  const lr=$("#lread");if(lr)lr.addEventListener("click",()=>{if(!(st.learn[k]&&st.learn[k].r))addXP(20);st.learn[k]=Object.assign({},st.learn[k],{r:1});save();refresh();learnTopic(k)});
  $("#lcards").addEventListener("click",()=>{cardsTopic=k;location.hash="practise/cards"});
+ const rc=$("#lrcap");if(rc)rc.addEventListener("click",()=>topicRecap(k));
  $("#lgo").addEventListener("click",()=>startCheck(k));
 }
 function startCheck(k){
@@ -540,10 +553,10 @@ addEventListener("keydown",e=>{
 
 // ---------- routing ----------
 const VIEWS=["game","today","learn","practise","scenarios","tools","progress"];
-const view=()=>{const v=location.hash.slice(1).split("/")[0];return v==="lesson"?"lesson":VIEWS.includes(v)?v:"game"};
+const view=()=>{const v=location.hash.slice(1).split("/")[0];return v==="lesson"?"lesson":VIEWS.includes(v)?v:"learn"};
 let RLAST="",LFROM=null;
 function route(){
- const prev=RLAST;RLAST=location.hash.slice(1).split("/")[0]||"game";
+ const prev=RLAST;RLAST=location.hash.slice(1).split("/")[0]||"learn";
  if(RLAST!=="game")document.querySelectorAll(".gsheet,.gtoast").forEach(x=>x.remove());
  if(SES||document.body.classList.contains("focus")){if(SES){clearInterval(SES.tick);SES.live=false}SES=null;hideSheet();document.body.classList.remove("focus");$("#v-session").hidden=true;document.querySelectorAll(".confetti").forEach(c=>c.remove())}
  const hv=location.hash.slice(1).split("/");if(hv[0]==="lesson"&&typeof LES!=="undefined"&&LES[hv[1]]){if(prev==="game")LFROM="game";else if(prev!=="lesson")LFROM=null;VIEWS.forEach(x=>$("#v-"+x).hidden=true);document.body.classList.remove("gm");if(typeof bLeave==="function")bLeave();openLesson(hv[1],hv[2]==="all");refresh();scrollTo(0,0);return}
