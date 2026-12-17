@@ -2705,6 +2705,26 @@ body.gm .bvst em.bkp{background:color-mix(in srgb,#16a34a 12%,var(--card));color
 .crsh{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
 .crsh .h2{display:flex;align-items:center;gap:10px}
 .crsh .h2::before{content:"";width:6px;height:22px;border-radius:3px;background:#0f766e}
+
+/* NEBOSH practice (GNC1 papers, GNC2 builder) */
+.nbcw{display:grid;gap:8px;margin:0}.nbcw div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;align-items:baseline}.nbcw dt{font-weight:700}.nbcw dd{margin:0;color:var(--mute);font-size:14px;line-height:1.5}
+.nbfs{display:grid;gap:14px}.nbf{display:grid;gap:4px;min-width:0}.nbfl{font-weight:700;font-size:15px}.nbf .small{line-height:1.4}
+.nbf input,.nbf select{width:100%;box-sizing:border-box}.nbf textarea{min-height:0;font-size:15px}
+.nbf2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}@media(max-width:480px){.nbf2{grid-template-columns:1fr}}
+details.nbr>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}details.nbr>summary::-webkit-details-marker{display:none}
+details.nbr>summary::after{content:"Edit";font-size:13px;font-weight:700;color:var(--blue)}details.nbr[open]>summary::after{content:"Close"}
+.nbsel{background:var(--bg2,rgba(127,127,127,.08));border-radius:12px;padding:10px 12px}
+.nbck{list-style:none;padding:0;margin:0;display:grid;gap:10px}.nbck li{display:flex;gap:10px;align-items:flex-start;line-height:1.45}.nbck li svg{flex:none;width:20px;height:20px;margin-top:1px}
+.nbck li.ok svg{color:var(--green)}.nbck li.no svg{color:var(--red)}
+.nbdl{display:grid;gap:10px;margin:0}.nbdl div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px}.nbdl dt{font-weight:700;font-size:14px}.nbdl dd{margin:0;font-size:14px;line-height:1.5;white-space:pre-line}
+@media(max-width:560px){.nbdl div{grid-template-columns:1fr;gap:2px}}
+.nbtw{overflow-x:auto;-webkit-overflow-scrolling:touch}.nbtab{border-collapse:collapse;min-width:760px;font-size:13px;line-height:1.45}
+.nbtab th,.nbtab td{border:1px solid var(--line);padding:8px;vertical-align:top;text-align:left;display:table-cell}.nbtab th{background:var(--bg2,rgba(127,127,127,.08));font-size:12px}
+#nbraPrint{display:none}
+@media print{body.nbpr>*:not(#nbraPrint){display:none!important}body.nbpr #nbraPrint{display:block!important;color:#000}
+ #nbraPrint h1{font-size:18pt;margin:0 0 4pt}#nbraPrint .card{border:1px solid #999;border-radius:0;padding:8pt;margin:0 0 8pt;box-shadow:none!important;background:#fff}
+ #nbraPrint .nbtw{overflow:visible}#nbraPrint .nbtab{min-width:0;width:100%;font-size:8.5pt}#nbraPrint .nbtab th,#nbraPrint .nbtab td{border:1px solid #999;padding:4pt}#nbraPrint tr{break-inside:avoid}
+ #nbraPrint .nbdl div{grid-template-columns:120pt 1fr}#nbraPrint dd,#nbraPrint dt{font-size:9.5pt}}
 </style>
 </head>
 <body>

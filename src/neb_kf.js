@@ -15,7 +15,10 @@ KF.push(
 ["nbinc","RIDDOR: report a specified injury in writing within","10 days",["15 days","7 days","30 days"]],
 ["nbinc","RIDDOR: injuries recorded but not reported","Over 3 days",["Over 7 days","Over 1 day","Over 14 days"]],
 ["nbinc","Keep RIDDOR records for at least","3 years",["1 year","6 years","10 years"]],
-["nbexam","GNC1 open-book exam length","5 hours",["2 hours","3 hours","24 hours"]],
+["nbexam","GNC1 open-book exam: window to submit","24 hours",["5 hours","48 hours","12 hours"]],
+["nbexam","GNC2 pass mark","60%",["45%","50%","65%"]],
+["nbexam","GNC2: minimum number of hazards","10, from 5+ categories",["5, from 3+ categories","20, from 10+ categories","3 priority actions"]],
+["nbexam","GNC2 deadline after the GNC1 date","10 working days",["5 working days","20 working days","1 month"]],
 ["nbexam","GNC1 pass mark","45%",["50%","40%","65%"]],
 ["nbexam","GNC1 Distinction","75% and over",["70% and over","80% and over","65% and over"]],
 ["nbnoi","Noise: lower exposure action value","80 dB(A)",["85 dB(A)","87 dB(A)","75 dB(A)"]],
@@ -46,5 +49,11 @@ KF.push(
 ["nbfire","Extinguisher band colour for dry powder","Blue",["Black","Cream","Red"]],
 ["nbfire","Extinguisher band colour for wet chemical","Yellow",["Cream","Blue","Black"]],
 ["nbelec","110 V centre-tapped supply: voltage to earth","55 V",["110 V","24 V","230 V"]],
-["nbelec","RCD rating for personal protection","30 mA",["300 mA","100 mA","13 A"]]
+["nbelec","RCD rating for personal protection","30 mA",["300 mA","100 mA","13 A"]],
+["nbcul","Set up a safety committee after 2 union reps ask in writing, within","3 months",["1 month","6 months","28 days"]],
+["nbra","Martyn's Law standard tier","200 to 799 people",["100 to 499 people","50 to 199 people","800 to 1,999 people"]],
+["nbra","Martyn's Law enhanced tier","800 or more people",["500 or more people","1,000 or more people","2,000 or more people"]],
+["nbchem","COSHH principles of good practice (Schedule 2A)","8",["5","6","10"]],
+["nbwah","Construction guard rail: top rail at least","950 mm",["900 mm","1,100 mm","750 mm"]],
+["nbwah","Construction guard rail: biggest unprotected gap","470 mm",["500 mm","300 mm","600 mm"]]
 );
