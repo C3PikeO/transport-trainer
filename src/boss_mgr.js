@@ -15,8 +15,8 @@ function bAttGen(o,seed,rnd){const r=rnd||(n=>bAH(seed,n)),exp=Math.min(1,(o.yrs
  const tr=BTRAIT[Math.floor(r(9)*BTRAIT.length)][0];if(tr==="perfect")at.care=bClamp(at.care+3);if(tr==="steady")at.comp=bClamp(at.comp+1);return{at,tr}}
 function bAttFix(d){if(!d||d.at)return d;const g=bAttGen(d,d.full+"|"+d.id);d.at=g.at;d.tr=d.tr||g.tr;d.st=d.st||{jobs:0,ot:0,late:0,km:0,lit:0,sick:0};return d}
 const bTrait=k=>BTRAIT.find(x=>x[0]===k)||BTRAIT[0];
-function bForm(d){if(!d||d.agency||!d.at)return 0;const m=d.morale==null?70:d.morale;let f=m>=80?2:m>=65?1:m>=45?0:m>=30?-1:-2;if((d.fat||0)>=70)f--;if((G.feud||[]).some(x=>x.st!=="done"&&(x.a===d.id||x.b===d.id)))f--;return Math.max(-3,Math.min(2,f))}
-const bEff=(d,k)=>bClamp(d.at[k]+bForm(d));
+function bForm(d){if(!d||d.agency||!d.at)return 0;const m=d.morale==null?70:d.morale;let f=m>=80?2:m>=65?1:m>=45?0:m>=30?-1:-2;if((d.fat||0)>=70)f--;if(d.hp&&d.hp.pres<9&&(d.fat||0)>=55)f--;f+=d.dfo||0;if((G.feud||[]).some(x=>x.st!=="done"&&(x.a===d.id||x.b===d.id)))f--;return Math.max(-3,Math.min(2,f))}
+const bEff=(d,k)=>bClamp(d.at[k]+bForm(d)+((k==="comp"||k==="care")&&d.hp?Math.round((d.hp.prof-10)/4):0)+(typeof bPolEff==="function"?bPolEff(d,k):0));
 const BFORM=f=>f>=2?["Excellent","atg"]:f===1?["Good","atg"]:f===0?["Steady","atm"]:f===-1?["Poor","atw"]:["Very poor","atb"];
 const bAttCol=v=>v>=15?"atg":v>=10?"atm":v>=6?"atw":"atb";
 function bMgrMig(){(G.drv||[]).forEach(bAttFix);G.ctr=G.ctr||{ded:0};G.scout=G.scout||[]}

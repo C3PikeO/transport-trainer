@@ -264,7 +264,7 @@ function bStaffHTML(){const has=r=>bStf(r);
 const _bGrowFm=bGrow;bGrow=function(){let h=_bGrowFm();if(!G||G.stage!=="run")return h;try{bFMMig();const bc=bBoardHTML()+bCustHTML();
  const i=h.indexOf('<h3 class="gh">Season</h3>')>=0?h.indexOf('<h3 class="gh">Season</h3>'):h.indexOf('<h3 class="gh">Rivals');h=i>=0?h.slice(0,i)+bc+h.slice(i):h+bc;
  const j=h.indexOf('<h3 class="gh">Recruit')>=0?h.indexOf('<h3 class="gh">Recruit'):h.indexOf('<h3 class="gh">Agency drivers');h=j>=0?h.slice(0,j)+bStaffHTML()+h.slice(j):h+bStaffHTML()}catch(e){console.error(e)}return h};
-try{BSUBG.grow["Office and workshop staff"]="Fleet and staff"}catch(e){}
+
 function bAccSheet(n){const c=bCust(n);bFMMig();const el=document.createElement("div");el.className="gsheet accsh";let pick=0;
  const draw=()=>{const ot=bCOt(c,56),L=(c.h||[]).slice(-12).reverse(),vis=(G.cact||[]).filter(a=>a.k==="visit"&&a.c===c.n);
   el.innerHTML=`<div class="gsb"><div class="gsh"><b>${esc(c.n)}</b><small>${c.r==="good"?"Pays on time":c.r==="slow"?"Slow payer":"Credit risk"}${bKeyAcc().includes(c)?" · key account":""}</small></div>
