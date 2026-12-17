@@ -2417,6 +2417,37 @@ body.gm .nseg .gdot{position:absolute;top:5px;right:5px;box-shadow:0 0 0 2px lig
 .pxwk>.btn,.pxwk>.gdone{flex:none;align-self:center}.pxwk>.btn{min-height:38px;padding:0 14px}
 .pxpg{margin:2px 0 6px;font-size:13.5px}.pxpg .pos{color:#15803d;font-weight:800}
 .sqw{display:flex;align-items:center;gap:4px;margin-top:3px;font-size:12px;font-weight:700;color:#a15c00}.sqw .i{width:13px;height:13px;flex:none}
+
+/* ---------- v28 cause and effect ---------- */
+.pxmood{display:grid;gap:8px;padding:12px;border-radius:14px;background:var(--card);box-shadow:var(--sh);margin:6px 0}
+.pxmh{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.pxmh b{font-size:15px}.pxmh span{font-weight:800;font-size:13.5px;color:var(--mute)}.pxmh .pos{color:#15803d}.pxmh .neg{color:#c81e1e}
+.pxpref{display:grid;gap:1px;padding:8px 10px;border-radius:10px;background:light-dark(#eef1f6,#1a2338)}.pxpref small{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}.pxpref b{font-size:14px}.pxpref span{font-size:12.5px;color:var(--mute)}
+.pxml{list-style:none;margin:0;padding:0;display:grid;gap:6px}.pxml li{display:flex;gap:8px;align-items:baseline;font-size:13.5px;line-height:1.35}
+.pxml i{flex:none;font-style:normal;font-weight:800;font-size:12.5px;min-width:28px;text-align:center;padding:1px 6px;border-radius:99px}.pxml .pos i{background:color-mix(in srgb,#16a34a 14%,var(--card));color:#15803d}.pxml .neg i{background:color-mix(in srgb,#dc2626 12%,var(--card));color:#c81e1e}
+.pxmonth{margin:0;font-size:12.5px;color:var(--mute)}.pxmonth b{color:var(--ink)}
+.pxbon{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.pxbon small{flex:1 1 auto;font-size:12.5px;font-weight:700;color:var(--mute)}
+.pfair{display:block;font-size:12px;color:var(--mute);margin:6px 0 0 50px;line-height:1.35}.pfair.w{color:#a15c00;font-weight:700}
+
+/* ---------- v28 documents ---------- */
+.bdocs .gsb{background:light-dark(#e9edf3,#0f1626);gap:10px}
+.bdocb{display:flex;align-items:center;justify-content:space-between;gap:8px}.bdocb small{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.bdoc{background:#fff;color:#1b1f27;border-radius:4px;padding:18px 16px 20px;box-shadow:0 1px 2px rgb(0 0 0/.08),0 8px 24px rgb(13 27 56/.12);font-size:13px;line-height:1.45;display:grid;gap:10px}
+.bdoc .dh{display:grid;gap:2px;border-bottom:2px solid #1b1f27;padding-bottom:8px}.bdoc .dh b{font-size:17px;letter-spacing:-.01em}.bdoc .dh span{font-size:12.5px;color:#4b5263}
+.bdoc table{border-collapse:collapse;width:100%}.bdoc td,.bdoc th{border:1px solid #b9c0cc;padding:5px 7px;vertical-align:top;text-align:left;font-size:12.5px}
+.bdoc .dmeta td:first-child{width:44%;background:#f3f5f8;font-weight:700;color:#3a4150}
+.bdoc .dscroll{overflow-x:auto;margin:0 -4px;padding:0 4px}.bdoc .dtab th{background:#f3f5f8;font-size:11.5px;line-height:1.25}
+.bdoc .dscroll .dtab{min-width:640px}.bdoc .dchk td:last-child{width:36px;text-align:center;font-weight:800;color:#15803d}
+.bdoc .dsub{font-size:13px;margin-top:4px}.bdoc .dlist{margin:0;padding-left:20px;display:grid;gap:5px}.bdoc .dsm{margin:0;font-size:12px;color:#4b5263}
+.bdoc .dbox{margin:0;border:1px solid #b9c0cc;padding:8px;min-height:36px}.bdoc .dfoot{margin:0;font-size:11.5px;color:#4b5263}
+.bdoc .dsigs{display:grid;gap:6px;border-top:1px solid #b9c0cc;padding-top:8px}.bdoc .dsigs>b{font-size:12.5px}
+.bdoc .dsr{display:grid;grid-template-columns:1fr 1.2fr auto;gap:8px;align-items:end;border-bottom:1px dotted #9aa3b2;padding-bottom:3px;font-size:12px}
+.bdoc .dsig{font-family:"Segoe Script","Bradley Hand","Snell Roundhand","Brush Script MT",cursive;font-size:17px;color:#1d3a8a;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:clip}
+.bdocn{text-align:center;margin:0}
+.dview{display:inline-flex;align-items:center;gap:5px;margin-top:6px;padding:6px 10px;border:0;border-radius:99px;background:light-dark(#e8edf5,#1f2a40);color:var(--nvt,var(--ink));font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;min-height:32px}.dview .i{width:14px;height:14px}
+.dvw{display:flex;flex-wrap:wrap;gap:6px}.dfrec .dview{margin:0 0 0 4px;padding:3px 8px;min-height:26px}
+.bdoc table{display:table!important;table-layout:auto}.bdoc tr{display:table-row!important}.bdoc td,.bdoc th{display:table-cell!important;width:auto}.bdoc td::before,.bdoc th::before{content:none!important;display:none!important}.bdoc .dmeta td:first-child{width:44%!important}.bdoc .dchk td:last-child{width:36px!important}
+.bdoc .dscroll .dtab{width:860px!important;min-width:860px}.bdoc .dscroll td,.bdoc .dscroll th{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;width:130px!important;max-width:none!important}.bdoc .dscroll td:last-child,.bdoc .dscroll th:last-child{width:44px!important;text-align:center}.bdoc .dhint{margin:-4px 0 0;font-size:11.5px;color:#6b7383}
+.bdoc td,.bdoc th{text-align:left!important;color:#1b1f27!important;font-weight:400;letter-spacing:0!important;text-transform:none!important;font-variant-numeric:normal}.bdoc th,.bdoc .dmeta td:first-child{font-weight:700!important;color:#3a4150!important}.bdoc .dchk td:last-child{text-align:center!important;color:#15803d!important;font-weight:800}.bdoc .dsig{color:#1d3a8a!important}
 </style>
 </head>
 <body>
@@ -11652,7 +11683,7 @@ function bDrvProf(id){const d=bAttFix(bDrv(id));if(!d)return;const st=d.st||{},t
  const say=(t,kind)=>{const p=el.querySelector(".dsay");if(p)p.remove();el.querySelector(".dact").insertAdjacentHTML("afterend",`<div class="gout ${kind||"ok"} dsay"><p>${t}</p></div>`)};
  draw();
  el.addEventListener("click",e=>{const b=e.target.closest("button");if(e.target===el||(b&&b.dataset.x)){el.remove();bRender();return}if(b&&!b.disabled&&b.dataset.fx&&typeof bProfXAct==="function"){bProfXAct(d,b.dataset.fx,b.dataset.fv,{draw,say:(t,k)=>{draw();const sb=el.querySelector(".dpx")||el.querySelector(".dact");if(sb)sb.insertAdjacentHTML("afterend",`<div class="gout ${k||"ok"} dsay"><p>${t}</p></div>`)},el});bSave();return}if(!b||b.disabled||!b.dataset.dm)return;const a=b.dataset.dm;
-  if(a==="praise"){d.praise=bWeek();d.morale=Math.min(100,d.morale+4);draw();say(`${esc(d.n)} appreciated it. Morale up.`)}
+  if(a==="praise"){d.prL=(d.prL||[]).filter(x=>G.day-x<28);const bad=(d.ev||[]).filter(e=>G.day-e[0]<=14).length>=3,n=d.prL.length,up=bad?1:n>=2?1:n?2:4;d.praise=bWeek();d.prL.push(G.day);d.morale=Math.min(100,d.morale+up);if(bad)G.drv.forEach(x=>{if(x!==d&&!x.agency)x.morale=Math.max(0,x.morale-1)});draw();say(bad?`Praise while ${esc(d.n)}'s record shows problems felt hollow, and the others noticed. Praise specific good work.`:n?`${esc(d.n)} appreciated it, but praise every week starts to mean less.`:`${esc(d.n)} appreciated it. Morale up.`,bad?"mid":undefined)}
   else if(a==="word"){const issue=d.infr>(d.wordN||0)||(d.st.late||0)>(d.wordL||0);d.wordN=d.infr||0;d.wordL=d.st.late||0;if(issue){d.at.comp=bClamp(d.at.comp+(Math.random()<.5?1:0));d.morale=Math.max(0,d.morale-2);draw();say(`You talked through the problem and wrote a short note of it. An informal chat comes before any formal step.`)}else{d.morale=Math.max(0,d.morale-4);draw();say(`There wasn't anything to talk about. ${esc(d.n)} felt picked on: morale down.`,"bad")}}
   else if(a==="raise"){d.rate=+(d.rate+.5).toFixed(2);d.raise=G.day;d.trust=Math.min(100,(d.trust==null?60:d.trust)+4);d.morale=Math.min(100,d.morale+10);draw();say(`Pay now £${d.rate.toFixed(2)} an hour. Morale up. It adds about £${Math.round(.5*45*52).toLocaleString("en-GB")} a year to your wage bill.`)}
   else if(a==="fine"){const dmg=(G.incl||[]).find(x=>x.dn===d.n&&x.k==="crash"&&!x.rec);if(!d.ded){say(`You can't just fine an employee. Taking money from wages is an unlawful deduction unless the law requires it, the written contract allowed it beforehand, or ${esc(d.n)} agrees in writing first. Use your disciplinary process instead.`,"bad")}
@@ -12821,6 +12852,190 @@ const _bRenWk=bRender;bRender=function(){_bRenWk();if(typeof document==="undefin
  el.querySelectorAll(".squad .sqr[data-v]").forEach(r=>{if(r.querySelector(".sqw"))return;const d=bDrv(+r.dataset.v),w=bWeak(d),n=r.querySelector(".sqn");if(!w||!n)return;const s=document.createElement("span");s.className="sqw";
   s.innerHTML=`${ic("target")}Work on ${esc(w.lab.toLowerCase())}${d.tp&&d.tp.foc===w.k?" · coaching":""}`;n.appendChild(s)})}catch(e){console.error(e)}};
 try{Object.assign(window.__boss,{bMVRun,bEval,bWeak,bDfHTML,bEffX,bDfGarFix,bRect})}catch(e){}
+
+// ---------- v28: cause and effect (Mitchell: "everything should have consequences ... if I keep giving one driver all the
+// long jobs and another all the short ones, that gets noticed") ----------
+// Every driver has a work preference (BPREF). Each evening the day's work is logged per driver (d.wl: km, hours, start,
+// finish, night away, lorry, customers). bMood(d) turns the last 4 weeks into morale factors [pts, text, type]: nights and
+// long runs against their preference and against the team average, early starts, Saturdays, long days, being under- or
+// over-worked, favouritism (one driver always on the easy local work), training load, 1-to-1s, bonuses (with diminishing
+// returns, expectation and jealousy), pay against colleagues on the same licence, having their own lorry, broken or kept
+// promises. Every Friday the factors move morale (bMoodWeek); the worst one can turn into a complaint with three answers
+// (FMA.fair/train/pay/bonusj), and a "share it out" promise is checked 3 weeks later. The profile shows "What's affecting
+// morale", the plan shows each driver's month at a glance, and familiar faces build customer goodwill.
+const BPREF={trunk:["Likes the long runs","Long trips and nights away suit them. A diet of local work bores them."],local:["Home every night","Nights away and long days wear them down."],early:["Early bird","Early starts suit them. Late finishes don't."],money:["Wants the hours","Overtime and Saturdays are welcome: more pay."],flex:["Easy-going","Takes whatever work comes."]};
+function bPref(d){if(!d.pref){let h=7;for(const c of (d.full||d.n||"")+d.id)h=(h*31+c.charCodeAt(0))>>>0;const x=h%100;d.pref=x<22?"trunk":x<47?"local":x<62?"early":x<80?"money":"flex"}return d.pref}
+const bWL=(d,days)=>(d.wl||[]).filter(w=>G.day-w.day<days);
+function bWStat(d,days){const L=bWL(d,days||28);return{W:L.length,N:L.filter(w=>w.n).length,Lg:L.filter(w=>w.km>=350||w.h>=11).length,E:L.filter(w=>w.st<6.25).length,F:L.filter(w=>w.en>=18.5).length,H:L.length?L.reduce((a,w)=>a+w.h,0)/L.length:0,S:(d.satL||[]).filter(x=>G.day-x<days).length,V:[...new Set(bWL(d,14).map(w=>w.v))].length,km:L.reduce((a,w)=>a+w.km,0)}}
+function bTeamStat(){const T=G.drv.filter(d=>!d.agency&&!d.quit&&(d.wl||[]).length).map(d=>[d,bWStat(d)]).filter(x=>x[1].W>=3);const n=T.length||1,avg=k=>T.reduce((a,x)=>a+x[1][k],0)/n;return{T,n:T.length,N:avg("N"),Lg:avg("Lg"),E:avg("E"),W:avg("W"),S:avg("S")}}
+const bLic=d=>/C\+E|CE/.test(d.seen||"")?"CE":"C";
+function bMood(d,TS){if(!d||d.agency||!G)return[];bPref(d);TS=TS||bTeamStat();const s=bWStat(d),p=d.pref,F=[],add=(pts,t,k)=>F.push([pts,t,k||"gen"]);
+ if(s.W>=3){
+  if(s.N>=2&&s.N>TS.N+1.5){if(p==="trunk")add(2,`${s.N} nights away this month: the long runs they enjoy`,"good");else add(p==="local"?-3:-1,`${s.N} nights away this month (team average ${TS.N.toFixed(1)})`,"nights")}
+  else if(p==="trunk"&&s.N+s.Lg<=Math.max(0,TS.N+TS.Lg-2)&&TS.N+TS.Lg>=2)add(-2,"Stuck on local work while others get the long runs","local");
+  else if(p==="local"&&s.N===0&&s.W>=5)add(1,"Home every night, the way they like it","good");
+  if(p==="early"&&s.E>=3)add(1,"Plenty of the early starts they like","good");else if(p!=="early"&&s.E>=3&&s.E>TS.E+2)add(-1,`Always on the early starts (${s.E} this month)`,"early");
+  if(p==="early"&&s.F>=4)add(-1,`Late finishes (${s.F} after 18:30)`,"early");
+  if(s.H>=11)add(p==="money"?1:-2,`Long days: ${s.H.toFixed(1)} hours on average${p==="money"?", and the overtime pay":""}`,"hours");
+  if(s.W>=TS.W+3)add(-1,`Working more days than the rest (${s.W} in 4 weeks)`,"hours");
+  if(p==="money"&&s.W<=TS.W-4)add(-2,"Not getting enough hours","under")}
+ if(s.S>=1&&p==="money")add(1,"Saturday work: welcome extra pay","good");else if(s.S>=2)add(-2,`${s.S} Saturdays in 4 weeks`,"sat");
+ // favouritism: one driver never gets the long work while the others carry it
+ if(p!=="trunk"&&s.N+s.Lg>=2){const fav=TS.T.find(([x,t])=>x!==d&&t.W>=5&&t.N+t.Lg===0);if(fav&&TS.N+TS.Lg>=2)add(-1,`${fav[0].n} never gets the long runs`,"fav")}
+ // training load
+ const crs=((d.tc2||[]).filter(c=>G.day-c.d0<28&&c.d0<=G.day).reduce((a,c)=>a+Math.max(1,(c.d1||c.d0)-c.d0+1),0))+((d.crsL||[]).filter(c=>G.day-c.d<28&&c.d<=G.day).length);
+ const tbt=((G.trn&&G.trn.tbt)||[]).filter(r=>G.day-r.day<28&&(r.att||[]).includes(d.id)).length,ones=(G.cact||[]).filter(a=>a.k==="121"&&a.d===d.id&&a.day<=G.day&&G.day-a.day<28).length;
+ if(crs>=3)add(d.tr==="ambitious"?-1:-3,`${crs} days on courses in 4 weeks: lost overtime and too much classroom`,"train");else if(crs>=1&&d.tr==="ambitious")add(1,"Pleased to be developed","good");
+ if(tbt>=4)add(-1,"A toolbox talk every week is getting old","train");
+ if(ones>=3)add(-2,`${ones} 1-to-1s in 4 weeks: feels watched`,"train");else if(ones===1)add(1,"Had a proper 1-to-1","good");
+ if(d.tp&&d.tp.base&&G.day-d.tp.base.d0>=56&&d.at[d.tp.base.k]<=d.tp.base.v)add(-1,"Coaching going nowhere","train");
+ // bonuses: a lift that fades, less each time, missed once expected, resented by those left out
+ const B=(d.bon||[]).filter(b=>G.day-b[0]<56),rec=B.filter(b=>G.day-b[0]<14);
+ if(rec.length){const prev=B.length-rec.length;const v=Math.min(4,Math.round(rec.reduce((a,b)=>a+b[1],0)/100))>>(prev?1:0);add(Math.max(1,v),`Bonus of £${rec.reduce((a,b)=>a+b[1],0)}${prev?" (another one: it means less each time)":""}`,"good")}
+ else if(B.length>=3)add(-1,"Got used to bonuses: expected another","bonus");
+ const jb=G.drv.find(x=>x!==d&&!x.agency&&(x.bon||[]).some(b=>G.day-b[0]<14));if(jb&&!rec.length&&s.W>=bWStat(jb).W&&s.W>=4)add(-2,`${jb.n} got a bonus, and they worked as hard`,"bonusj");
+ // pay against colleagues on the same licence
+ const peers=G.drv.filter(x=>x!==d&&!x.agency&&!x.quit&&x.rate&&bLic(x)===bLic(d)&&!x.app);
+ if(peers.length&&d.rate&&!d.app){const top=peers.reduce((a,x)=>x.rate>a.rate?x:a);const svcD=G.day-(d.start||0),svcT=G.day-(top.start||0);
+  if(top.rate-d.rate>=1&&svcD>=svcT-14)add(-2,`Paid £${(top.rate-d.rate).toFixed(2)} an hour less than ${top.n} for the same job`,"pay");
+  else if(d.rate>=top.rate&&peers.length>=2)add(1,"Best paid in the yard","good")}
+ // own lorry
+ if(s.W>=5){if(s.V===1)add(1,"Has their own lorry","good");else if(s.V>=4)add(-1,`${s.V} different lorries in two weeks`,"lorry")}
+ if(d.fairP&&d.fairP.res&&G.day-d.fairP.res.day<28)add(d.fairP.res.ok?2:-3,d.fairP.res.ok?"You kept your word on sharing the work":"You said you'd share the work out: you didn't","prom");
+ return F}
+function bMoodTotal(F){return Math.max(-6,Math.min(5,F.reduce((a,f)=>a+f[0],0)))}
+// ---- the evening log ----
+const _bEndCa=bEndDay;bEndDay=function(){let pre=[];try{pre=(G.trips||[]).map(tr=>{const sg=tr.segs||[];return{tr,d:tr.d,v:tr.v,km:sg.reduce((a,x)=>a+(x.km||0),0),st:sg.length?sg[0].s:tr.start,en:sg.length?sg[sg.length-1].e:tr.start,c:(tr.jobs||[]).map(id=>(G.jobs.find(j=>j.id===id)||{}).c).filter(Boolean)}})}catch(e){}
+ const day=G.day,r=_bEndCa.apply(this,arguments);
+ try{pre.forEach(p=>{const d=bDrv(p.d);if(!d||d.agency)return;const two=(p.tr.jobs||[]).some(id=>{const j=G.jobs.find(x=>x.id===id);return j&&j.two&&j.leg===2&&j.date>day});
+   d.wl=(d.wl||[]).filter(w=>day-w.day<42);d.wl.push({day,km:Math.round(p.km),h:+(p.en-p.st).toFixed(2),st:p.st,en:p.en,n:!!(p.tr.away||p.tr.oohLoc||two||d.loc),v:p.v,c:p.c});
+   // familiar face: the same driver on the same customer builds goodwill
+   p.c.forEach(cn=>{const n=(d.wl||[]).filter(w=>(w.c||[]).includes(cn)).length,cu=bCust(cn);if(cu&&n>=3)cu.rel=Math.min(1.15,(cu.rel||1)+.006)})});
+  if(bDow(day)===4)bMoodWeek()}catch(e){console.error(e)}return r};
+const _bSatAnsCa=bSatAns;bSatAns=function(m,i){const r=_bSatAnsCa(m,i);try{const id=m.data.ids[i],d=id!=null&&bDrv(id);if(d&&d.sat)(d.satL=d.satL||[]).push(G.day+1)}catch(e){}return r};
+// ---- Friday: factors move morale; the worst becomes a complaint; promises get checked ----
+function bMoodWeek(){const TS=bTeamStat();G.drv.forEach(d=>{if(d.agency||d.quit||!d.at)return;const F=bMood(d,TS),t=bMoodTotal(F);bMor(d,t);d.mood={day:G.day,t};
+ if(d.fairP&&!d.fairP.res&&G.day>=d.fairP.due){const s=bWStat(d,21),ok=(P=>({local:s.N+s.Lg>P.b,nights:s.N<P.b,early:s.E<P.b,sat:s.S<P.b,under:s.W>P.b,hours:s.W<P.b||s.H<(P.bh||99)-.5})[P.k])(d.fairP);d.fairP.res={day:G.day,ok};bTru(d,ok?8:-12);bMor(d,ok?4:-6);
+  bFMsg(d.n,ok?"Thanks for sorting the work out. It's noticed.":"You said you'd share the work out more fairly. Nothing's changed.",null,null)}
+ d.cmK=d.cmK||{};const worst=F.filter(f=>!(d.cmK[f[2]]&&G.day-d.cmK[f[2]]<56)).filter(f=>f[0]<=-2&&["nights","local","early","sat","hours","under","train","pay","bonusj"].includes(f[2])).sort((a,b)=>a[0]-b[0])[0];
+ if(worst&&!(d.cmpl&&G.day-d.cmpl<21)&&!(d.fairP&&!d.fairP.res)){d.cmpl=G.day;const k=worst[2];d.cmK[k]=G.day;
+  if(["nights","local","early","sat","hours","under"].includes(k)){const tx={nights:`Can I have a word? ${worst[1]}. I'd like to be home more.`,local:"Any chance of some of the longer runs? I'm stuck on local work while the others get the trunk jobs.",early:`I'm always the one on the early starts. ${worst[1]}.`,sat:`That's ${bWStat(d).S} Saturdays in a month. I need my weekends.`,hours:`${worst[1]}. I'm shattered. Can you share the work out a bit?`,under:"I'm not getting enough hours. I need the money: any chance of more work or a Saturday?"}[k];
+   const s21=bWStat(d,21);bFMsg(d.n,tx,"fair",{d:d.id,fk2:k,bh:s21.H,b:{local:s21.N+s21.Lg,nights:s21.N,early:s21.E,sat:s21.S,under:s21.W,hours:s21.W}[k]},["Fair point: I'll share the work out more evenly",k==="nights"?"Explain, and add £30 to their night-out allowance":"Explain why, and give them a £100 bonus for it","It's the job: someone has to do it"])}
+  else if(k==="train")bFMsg(d.n,`Honestly, I'm sick of training. ${worst[1]}.`,"train",{d:d.id},["Agree: no more courses for a month","Explain it's an investment, and pay £120 for the lost overtime","Training is part of the job"]);
+  else if(k==="pay"){const peers=G.drv.filter(x=>x!==d&&!x.agency&&!x.quit&&bLic(x)===bLic(d));const top=peers.reduce((a,x)=>x.rate>a.rate?x:a,peers[0]);bFMsg(d.n,`I've found out ${top.n} earns £${(top.rate-d.rate).toFixed(2)} an hour more than me for the same work. Why?`,"pay",{d:d.id,to:top.rate},[`Match it: £${(top.rate-.25).toFixed(2)} an hour`,"Promise a pay review within 4 weeks","Explain the difference"])}
+  else if(k==="bonusj")bFMsg(d.n,`${worst[1].split(" got")[0]} got a bonus. I've done as many jobs. What about me?`,"bonusj",{d:d.id},["Give them a bonus too (£100)","Explain what the bonus was for","Ignore it"])}})}
+Object.assign(FMA,{
+ fair:(m,i)=>{const d=bDrv(m.data.d);if(!d){m.out=["mid","They've left",""];return}m.k="emp";const k=m.data.fk2;
+  if(i===0){d.fairP={k,due:G.day+21,b:m.data.b,bh:m.data.bh};bMor(d,2);bTru(d,2);m.out=["ok","Promise made",`Fair rotas keep good drivers. Over the next 3 weeks, ${k==="local"?`give ${d.n} more of the long runs`:k==="nights"?`give ${d.n} fewer nights away`:k==="early"?`give ${d.n} fewer early starts`:k==="sat"?`keep ${d.n} off Saturday work`:k==="under"?`give ${d.n} more days of work`:`ease ${d.n}'s hours`}. You'll be judged on it. The plan screen shows each driver's month.`]}
+  else if(i===1){if(k==="nights"&&d.ct){d.ct.na=(d.ct.na||0)+30;bMor(d,4);m.out=["mid","Allowance raised",`£30 more for every night away. It softens it, but if ${d.n} wants to be home, money only goes so far.`]}else{bPay(-115,`Bonus for ${d.n} (with employer NI)`,"staff");(d.bon=d.bon||[]).push([G.day,100]);bMor(d,3);m.out=["mid","Bonus paid",`A one-off thank you helps for a while. It doesn't change the rota.`]}}
+  else{bMor(d,-4);bTru(d,-6);m.out=["bad","Brushed off",`${d.n} feels ignored. Unfair rotas are a top reason drivers leave: morale and trust down.`]}},
+ train:(m,i)=>{const d=bDrv(m.data.d);if(!d){m.out=["mid","They've left",""];return}m.k="emp";
+  if(i===0){d.noTrn=G.day+28;bMor(d,3);m.out=["ok","Agreed","Training works best spread out. A month off courses: they'll come back to it fresher."]}
+  else if(i===1){bPay(-120,`Lost overtime paid to ${d.n} for training days`,"staff");bMor(d,3);bTru(d,2);m.out=["ok","Fair","Paying for lost overtime shows the training is for them, not a cost-cutting exercise."]}
+  else{bMor(d,-3);m.out=["mid","Heard, not helped","Training is part of the job, but piling it on costs goodwill. Spread courses out."]}},
+ pay:(m,i)=>{const d=bDrv(m.data.d);if(!d){m.out=["mid","They've left",""];return}m.k="emp";
+  if(i===0){const to=+(m.data.to-.25).toFixed(2);if(to>d.rate){d.rate=to;d.raise=G.day}bMor(d,8);bTru(d,5);m.out=["ok","Matched",`${d.n} is now on £${d.rate.toFixed(2)} an hour. Pay gaps for the same work are noticed fast in a small yard.`]}
+  else if(i===1){bPromise(d,"raise",28);bMor(d,2);m.out=["mid","Promise made",`Give ${d.n} a rise from their profile within 4 weeks, or it's a broken promise.`]}
+  else{const top=G.drv.find(x=>Math.abs(x.rate-m.data.to)<.01),why=top&&(G.day-(top.start||0)>G.day-(d.start||0)+60||top.adr&&!d.adr);if(why){bMor(d,-1);m.out=["mid","Explained",`There's a real reason (${top.adr&&!d.adr?"ADR":"longer service"}), so it lands, just about. Show ${d.n} how to get there too.`]}else{bMor(d,-5);bTru(d,-8);m.out=["bad","No good reason","With the same licence and service, there's no real difference to explain. Expect them to look elsewhere."]}}},
+ bonusj:(m,i)=>{const d=bDrv(m.data.d);if(!d){m.out=["mid","They've left",""];return}m.k="emp";
+  if(i===0){bPay(-115,`Bonus for ${d.n} (with employer NI)`,"staff");(d.bon=d.bon||[]).push([G.day,100]);bMor(d,3);m.out=["mid","Bonus paid","Fixes it today, but bonuses handed out on request soon become expected."]}
+  else if(i===1){bMor(d,1);m.out=["ok","Explained","Bonuses for something specific and visible, like a clean DVSA check or covering a sick colleague, are seen as fair."]}
+  else{bMor(d,-4);bTru(d,-5);m.out=["bad","Resentment","Ignoring it lets the resentment grow."]}}});
+// courses are refused while a driver has had "a month off"
+const _bProfXActCa=bProfXAct;bProfXAct=function(d,a,v,U){try{
+ if(a==="bonus"){const amt=+v;bPay(-Math.round(amt*1.15),`Bonus for ${d.n} (with employer NI)`,"staff");(d.bon=d.bon||[]).push([G.day,amt]);const prev=(d.bon||[]).filter(b=>G.day-b[0]<56).length-1;bMor(d,Math.max(1,Math.round(amt/50)>>(prev>0?1:0)));bTru(d,1);bSave();U.say(`£${amt} bonus paid${prev>0?". Each bonus means a little less than the last":""}. The others will notice who got one.`);return}
+ if(d.noTrn&&G.day<d.noTrn&&/^crs/.test(a)){U.say(`You agreed no more courses for ${d.n} until ${bfds(d.noTrn)}.`,"bad");return}
+}catch(e){console.error(e)}return _bProfXActCa(d,a,v,U)};
+// ---- profile: what's affecting morale, preference, bonus buttons ----
+const _bProfXCa=bProfX;bProfX=function(d){let h=_bProfXCa(d);try{if(d.agency)return h;const F=bMood(d),t=bMoodTotal(F),p=BPREF[bPref(d)],s=bWStat(d),lb=(d.bon||[]).filter(b=>G.day-b[0]<56);
+ const card=`<div class="pxmood"><div class="pxmh"><b>What's affecting morale</b><span class="${t>0?"pos":t<0?"neg":""}">${t>0?"+":""}${t} this week</span></div>
+ <div class="pxpref"><small>Prefers</small><b>${p[0]}</b><span>${p[1]}</span></div>
+ ${F.length?`<ul class="pxml">${F.sort((a,b)=>a[0]-b[0]).map(f=>`<li class="${f[0]>0?"pos":"neg"}"><i>${f[0]>0?"+":""}${f[0]}</i>${esc(f[1])}</li>`).join("")}</ul>`:`<p class="small muted">Nothing pulling morale up or down at the moment.</p>`}
+ <p class="pxmonth">Last 4 weeks: <b>${s.W}</b> days · <b>${s.N}</b> nights away · <b>${s.Lg}</b> long days · <b>${s.E}</b> early starts · <b>${s.S}</b> Saturdays</p>
+ <div class="pxbon"><small>One-off bonus${lb.length?` · ${lb.length} in 8 weeks`:""}</small><button type="button" class="gmini" data-fx="bonus" data-fv="100">£100</button><button type="button" class="gmini" data-fx="bonus" data-fv="250">£250</button></div></div>`;
+ const at=h.indexOf('<div class="pxwk');h=at>=0?h.slice(0,at)+card+h.slice(at):h.replace('<h3 class="gh">Training plan</h3>',card+'<h3 class="gh">Training plan</h3>')}catch(e){console.error(e)}return h};
+// ---- plan: each driver's month at a glance, so fair rotas are a choice you can see ----
+const _bRenCa=bRender;bRender=function(){_bRenCa();if(typeof document==="undefined"||!G||G.stage==="setup"||G.phase!=="plan")return;try{const el=bEl&&bEl();if(!el)return;const TS=bTeamStat();
+ el.querySelectorAll('[data-a=pdrv][data-v]').forEach(b=>{const d=bDrv(+b.dataset.v);if(!d||d.agency)return;const card=b.closest(".bdrv2");if(!card||card.querySelector(".pfair"))return;const hd=card.querySelector(".bdh");bPref(d);const s=bWStat(d);
+  const warn=(d.pref==="local"&&s.N>=2)||(d.pref==="trunk"&&s.N+s.Lg===0&&TS.N+TS.Lg>=2)||(s.N>TS.N+1.5&&d.pref!=="trunk")||s.S>=2,el2=document.createElement("small");el2.className="pfair"+(warn?" w":"");
+  el2.textContent=`${BPREF[d.pref][0]} · last 4 weeks: ${s.N} night${s.N===1?"":"s"} away, ${s.Lg} long day${s.Lg===1?"":"s"}, ${s.E} early start${s.E===1?"":"s"}`;if(hd)hd.after(el2);else card.appendChild(el2)})}catch(e){console.error(e)}};
+try{Object.assign(window.__boss,{bMood,bMoodWeek,bWStat,bTeamStat,bPref})}catch(e){}
+
+// ---------- v28: see the paperwork (Mitchell: "very basic, but realistic, so I get a feel for what the documents are") ----------
+// Simple, realistic versions of the records the game asks you to keep, opened with action "doc":
+//   ra:<key>  risk assessment on HSE's template layout (company, assessed by, date, next review; hazards, who might be
+//             harmed and how, what you're already doing, further action, who, when, done)
+//   hb        driver handbook (contents and the key rules, with the drivers' signatures)
+//   ind:<id>  induction record for a driver (checklist, both signatures)
+//   tbt:<i>   toolbox talk attendance sheet (topic, key points, names and signatures)
+//   rect:<i>  driver's defect report with the rectification and roadworthy sign-off
+const bTMn=()=>(G.car&&G.car.nm)||"Transport manager",bCoN=()=>G.co||"Your firm";
+const bSig=n=>`<span class="dsig">${esc(n)}</span>`;
+const BRADOC={
+ yard:[["Lorries reversing and moving in the yard","Drivers, yard staff and visitors: struck or crushed by a reversing vehicle","One-way route marked. 10 mph signs. Pedestrian walkway painted and kept clear. Hi-vis worn in the yard.","Reversing alarms and cameras checked at each walkaround. Banksman for any blind reverse.","Drivers / transport manager","Ongoing"],
+  ["Coupling and uncoupling trailers","Drivers: crushed between tractor and trailer if it rolls","Trailer parking brake applied before any coupling work. Landing legs down before uncoupling.","Coupling procedure and tug test covered in every induction.","Transport manager","At induction"],
+  ["Poor lighting early and late","Anyone in the yard: trips, falls, not being seen","Floodlights on the gate and loading area.","Add a light at the fuel point. Report any failed lights the same day.","Yard / office","1 month"]],
+ load:[["Drive-aways during loading","Drivers and forklift operators: struck if the lorry moves while being loaded","Keys out of the cab while loading at our yard. Drivers stand in the safe area.","Follow each customer's site rules (vehicle restraints, traffic lights). Record any drive-away near miss.","Drivers","Ongoing"],
+  ["Falls from the trailer bed or load","Drivers: falls of over a metre","Drivers told not to climb on loads. Steps and handholds on every trailer.","Sheeting and strapping done from the ground wherever possible.","Drivers / transport manager","Ongoing"],
+  ["Unsecured or shifting loads","Drivers and other road users: load moving or falling in transit","Rated straps and edge protectors in every cab. Loads checked before leaving.","Straps inspected weekly and damaged ones replaced. Check the load again after the first few miles.","Drivers","Weekly"]],
+ fat:[["Long shifts and early starts","Drivers and other road users: tired driving","Plans kept within the drivers' hours rules and working time limits. Planner warns of long days.","Share early starts and nights away fairly. Watch tiredness and morale on the team page.","Transport manager","Each week"],
+  ["Night work and nights away","Drivers: poor sleep, fatigue on the next shift","Daily rest planned. Sleeper cabs or a hotel for nights out.","No night-out trunk followed straight by an early start.","Transport manager","Ongoing"],
+  ["Driving while tired","Drivers and the public","Drivers can stop and rest without blame. Fatigue reporting explained at induction.","Toolbox talk on spotting fatigue twice a year.","Transport manager","6 months"]],
+ mh:[["Roll cages","Drivers: strains, trapped fingers and feet, cages toppling","Push, don't pull. Two people for heavy cages. Safety shoes worn.","Damaged cages refused and reported to the customer.","Drivers","Ongoing"],
+  ["Hand-balling loose goods","Drivers: back injury","Pallet trucks carried where loads allow. Lifting technique covered at induction.","Agree weight limits with customers who ask for hand-balling.","Transport manager","3 months"],
+  ["Tail lifts","Drivers and helpers: falls, crushing","Tail lift examined every 6 months (LOLER). Only trained drivers operate it. Checked before use.","Record each tail lift check on the defect sheet.","Drivers","Each shift"]]};
+const BTBTP={walk:["Check every lorry before every shift, in daylight or with a torch.","Report defects in writing, and write \"nil defects\" when there are none.","Don't take a lorry out with a defect that affects safety: ring the office."],
+ load:["Use enough rated straps for the weight, with edge protectors on sharp corners.","Heavy items low and against the headboard; spread the weight across the axles.","Re-check straps after the first few miles and after every drop."],
+ bridge:["Know your vehicle's height: it's shown in the cab, in feet and inches and in metres.","Plan routes for high vehicles; car sat-navs don't know about low bridges.","If you hit a bridge, stop and report it at once so the railway can be checked."],
+ phone:["It's illegal to use a hand-held phone while driving, even when stopped in traffic.","Penalty: 6 points and a £200 fine. Set the sat-nav before you move.","Let calls go to voicemail; ring back when parked with the engine off."],
+ hours:["After 4 h 30 of driving, take a 45-minute break (or 15 minutes then 30).","Daily driving is 9 hours, extended to 10 twice a week.","A daily rest is 11 hours, reduced to 9 no more than 3 times between weekly rests."],
+ fat:["Warning signs: yawning, heavy eyes, drifting, missing junctions.","Stop somewhere safe and rest. Caffeine only buys a short time.","Tell the office if you're too tired to drive. You won't be blamed."],
+ vru:["Check your mirrors before every turn, especially left turns.","Cyclists and pedestrians can be hidden right next to the cab.","Take extra care at junctions in London, where the Direct Vision Standard applies."],
+ clan:["Check the lorry inside and out before boarding for the UK and after every stop.","Use the security checklist and fit seals and locks.","Penalties for carrying someone hidden in your lorry can reach £10,000 per person."]};
+function bDocOpen(title,body){const el=document.createElement("div");el.className="gsheet bdocs";
+ el.innerHTML=`<div class="gsb"><div class="bdocb"><button type="button" class="nback" data-x="1">${ic("chevl")}<span>Back</span></button><small>${esc(title)}</small></div><div class="bdoc">${body}</div><p class="small muted bdocn">A simplified example of the real document.</p></div>`;
+ el.addEventListener("click",e=>{const b=e.target.closest("button");if(e.target===el||(b&&b.dataset.x))el.remove()});document.body.appendChild(el);setTimeout(()=>el.classList.add("on"),30)}
+function bDoc(v){if(!G)return;const [k,x]=String(v).split(":");const co=esc(bCoN()),tm=bTMn(),oc=G.oc?esc(G.oc.n):"";
+ if(k==="ra"){const r=BRA.find(z=>z[0]===x),d=G.ra[x],rows=BRADOC[x]||[];if(!r)return;
+  bDocOpen("Risk assessment",`<div class="dh"><b>Risk assessment</b><span>${esc(r[1])}</span></div>
+  <table class="dmeta"><tr><td>Company name</td><td>${co}</td></tr><tr><td>Assessment carried out by</td><td>${esc(tm)}</td></tr><tr><td>Date carried out</td><td>${d!=null?bfd(d):"–"}</td></tr><tr><td>Date of next review</td><td>${d!=null?bfd(d+365):"–"}</td></tr></table>
+  <p class="dhint">Scroll sideways to see every column →</p><div class="dscroll"><table class="dtab"><tr><th>What are the hazards?</th><th>Who might be harmed and how?</th><th>What are you already doing to control the risks?</th><th>What further action do you need to take?</th><th>Who needs to carry out the action?</th><th>When is it needed by?</th><th>Done</th></tr>
+  ${rows.map((w,i)=>`<tr>${w.map(c=>`<td>${esc(c)}</td>`).join("")}<td>${d!=null&&G.day-d>30||i===0&&d!=null?"✓":""}</td></tr>`).join("")}</table></div>
+  <p class="dfoot">Shared with all staff. Review after any accident or change in the work.</p>`);return}
+ if(k==="hb"){const sg=G.drv.filter(d=>!d.agency&&!(G.trn.ind&&G.trn.ind[d.id]===false));
+  bDocOpen("Driver handbook",`<div class="dh"><b>Driver handbook</b><span>${co} · ${oc}</span></div><p class="dsm">Issued ${bfd(G.trn.hand)} by ${esc(tm)}, transport manager</p>
+  <ol class="dlist"><li><b>Walkaround check</b> before every shift. Use the check sheet in the cab.</li><li><b>Defects</b> reported in writing every day, including "nil defects". Never drive a lorry with a safety defect.</li><li><b>Drivers' hours and tachograph</b>: card in for all work, manual entries for other work, breaks and rests as the rules say.</li><li><b>Mobile phones</b>: no hand-held use while driving, even in traffic.</li><li><b>Drink and drugs</b>: never at work or before it. You may be tested.</li><li><b>Accidents</b>: stop, make safe, phone the office, take photos, fill in the accident report.</li><li><b>Loads</b>: secure every load and check it after the first few miles.</li><li><b>Height and weight</b>: know your vehicle's height and never overload.</li><li><b>Working time</b>: no more than 48 hours a week on average.</li><li><b>Discipline and grievances</b>: our procedure follows the Acas Code of Practice.</li></ol>
+  <div class="dsigs"><b>I have received, read and understood this handbook.</b>${sg.length?sg.map(d=>`<div class="dsr"><span>${esc(d.full)}</span>${bSig(d.full)}<span>${bfd(Math.max(G.trn.hand,d.start||0))}</span></div>`).join(""):"<p class='dsm'>No drivers have signed yet.</p>"}</div>`);return}
+ if(k==="ind"){const d=bDrv(+x);if(!d)return;const day=G.trn.ind[d.id];const its=[`Right to work checked`,`Driving licence checked with DVLA (${esc(d.seen||"")})`,"Driver CPC card and tachograph card seen","Handbook issued and signed","Walkaround check demonstrated","Defect reporting explained","Tachograph use: modes, manual entries, printouts","Drivers' hours and working time","Load security","Yard rules and site safety","Accident and emergency procedure","Drug and alcohol policy","Fuel card and expenses"];
+  bDocOpen("Induction record",`<div class="dh"><b>Driver induction record</b><span>${co}</span></div>
+  <table class="dmeta"><tr><td>Driver</td><td>${esc(d.full)}</td></tr><tr><td>Start date</td><td>${bfd(d.start||day)}</td></tr><tr><td>Induction date</td><td>${typeof day==="number"?bfd(day):"Not done"}</td></tr><tr><td>Inducted by</td><td>${esc(tm)}</td></tr></table>
+  <table class="dtab dchk">${its.map(t=>`<tr><td>${t}</td><td>${typeof day==="number"?"✓":""}</td></tr>`).join("")}</table>
+  ${typeof day==="number"?`<div class="dsigs"><div class="dsr"><span>Driver</span>${bSig(d.full)}<span>${bfd(day)}</span></div><div class="dsr"><span>Transport manager</span>${bSig(tm)}<span>${bfd(day)}</span></div></div>`:""}`);return}
+ if(k==="tbt"){const r=(G.trn.tbt||[])[+x||0];if(!r)return;const t=BTBT.find(z=>z[0]===r.k)||["",r.k];
+  bDocOpen("Toolbox talk",`<div class="dh"><b>Toolbox talk record</b><span>${co}</span></div>
+  <table class="dmeta"><tr><td>Subject</td><td>${esc(t[1])}</td></tr><tr><td>Date</td><td>${bfd(r.day)}, 06:00</td></tr><tr><td>Given by</td><td>${esc(tm)}</td></tr><tr><td>Length</td><td>30 minutes</td></tr></table>
+  <b class="dsub">Key points</b><ul class="dlist">${(BTBTP[r.k]||[]).map(p=>`<li>${esc(p)}</li>`).join("")}</ul>
+  <b class="dsub">Attendance</b><table class="dtab">${(r.att||[]).map(id=>{const d=bDrv(id);return d?`<tr><td>${esc(d.full)}</td><td>${bSig(d.full)}</td></tr>`:""}).join("")}</table>`);return}
+ if(k==="rect"){const r=(G.rect||[])[+x||0];if(!r)return;const v=G.veh.find(z=>z.reg===r.reg);
+  bDocOpen("Defect report",`<div class="dh"><b>Driver's vehicle defect report</b><span>${co}</span></div>
+  <table class="dmeta"><tr><td>Vehicle</td><td>${esc(r.reg)}</td></tr><tr><td>Date</td><td>${bfd(r.d)}</td></tr><tr><td>Odometer</td><td>${v?Math.round(v.km).toLocaleString("en-GB")+" km":"–"}</td></tr></table>
+  <b class="dsub">Defect reported</b><p class="dbox">${esc(r.t)}</p><p class="dsm">Reported to: ${esc(tm)}</p>
+  <b class="dsub">Rectification</b><table class="dmeta"><tr><td>Action taken</td><td>${r.how==="driver"?"Replaced from the spares in the cab":"Repaired at the garage"}</td></tr><tr><td>Done by</td><td>${esc(r.by)}</td></tr><tr><td>Date</td><td>${bfd(r.d)}</td></tr></table>
+  <div class="dsigs"><b>I confirm the defect has been repaired and the vehicle is safe and roadworthy.</b><div class="dsr"><span>${esc(r.how==="driver"?r.by:"Garage")}</span>${bSig(r.how==="driver"?r.by:r.by.split(" (")[0])}<span>${bfd(r.d)}</span></div></div>
+  <p class="dfoot">Kept for 15 months.</p>`);return}}
+const _bActDoc=bAct;bAct=function(a,v,el){if(a==="doc"){bDoc(v);return}return _bActDoc(a,v,el)};
+// "View" buttons on the records
+const _bRenDoc=bRender;bRender=function(){_bRenDoc();if(typeof document==="undefined"||!G||G.stage==="setup"||!G.trn)return;try{const el=bEl&&bEl();if(!el)return;
+ const vb=(v,t)=>`<button type="button" class="dview" data-a="doc" data-v="${v}">${ic("doc")}${t}</button>`;
+ el.querySelectorAll(".gtask").forEach(g=>{if(g.querySelector(".dview"))return;const b=g.querySelector(":scope>div>b");if(!b)return;const t=b.textContent.trim(),box=b.parentElement;
+  if(t==="Driver handbook"&&G.trn.hand!=null)box.insertAdjacentHTML("beforeend",vb("hb","View the handbook"));
+  else if(t==="Toolbox talks"&&(G.trn.tbt||[]).length)box.insertAdjacentHTML("beforeend",vb("tbt:0","View the last attendance sheet"));
+  else{const r=BRA.find(z=>z[1]===t);if(r&&G.ra[r[0]]!=null)box.insertAdjacentHTML("beforeend",vb("ra:"+r[0],"View the risk assessment"))}});
+ const hb=[...el.querySelectorAll(".gtask")].find(g=>{const b=g.querySelector(":scope>div>b");return b&&b.textContent.trim()==="Driver handbook"});
+ const done=G.drv.filter(d=>!d.agency&&typeof (G.trn.ind||{})[d.id]==="number");
+ if(hb&&done.length&&!el.querySelector(".dindr"))hb.insertAdjacentHTML("afterend",`<div class="gtask done dindr"><div><b>Induction records</b><small>${done.length} driver${done.length>1?"s":""} inducted and signed off.</small><div class="dvw">${done.map(d=>vb("ind:"+d.id,esc(d.n))).join("")}</div></div></div>`);
+ el.querySelectorAll(".dfrec li").forEach((li,i)=>{if(!li.querySelector(".dview"))li.insertAdjacentHTML("beforeend"," "+vb("rect:"+i,"View"))})}catch(e){console.error(e)}};
+try{Object.assign(window.__boss,{bDoc})}catch(e){}
 
 // ---------- Study extras (Dec 2026): Listen mode, Key figures drill, Calculation practice ----------
 // Routes: #learn/l<N> (listen to unit N), #learn/f<N> (key figures, unit N), #practise/figures (all units), #practise/calc
