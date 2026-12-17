@@ -166,13 +166,14 @@ function kfStart(u,only){
  if(only&&only.length)deck=shuffle(only);
  else{const by={};pool.forEach(r=>(by[r[0]]=by[r[0]]||[]).push(r));Object.values(by).forEach(a=>a.splice(0,a.length,...shuffle(a)));
   deck=[];const ks=shuffle(Object.keys(by)),n=Math.min(u?12:15,pool.length);while(deck.length<n)for(const k of ks){if(deck.length>=n)break;const r=by[k].shift();if(r)deck.push(r)}}
- Object.assign(KFS,{u,deck,i:0,right:0,streak:0,best:0,miss:[],t:null,lock:false,timer:SLS("tt_kft")!==false});
+ Object.assign(KFS,{u,deck,i:0,right:0,streak:0,best:0,miss:[],t:null,lock:false,h:location.hash,timer:SLS("tt_kft")!==false});
  kfDraw();
 }
 function kfView(){return $(KFS.u?"#v-learn":"#v-practise")}
 function kfBack(){return KFS.u?BACK("learn/u"+KFS.u,"Unit "+KFS.u):BACK("practise","Practise")}
+const kfGone=()=>{if(location.hash===KFS.h)return false;clearInterval(KFS.t);KFS.t=null;return true};
 function kfDraw(){
- clearInterval(KFS.t);const V=kfView(),r=KFS.deck[KFS.i];if(!V)return;
+ clearInterval(KFS.t);if(kfGone())return;const V=kfView(),r=KFS.deck[KFS.i];if(!V)return;
  if(!r)return kfEnd();
  const opts=shuffle([r[2],...r[3]]),mc=KFS.u?" m"+KFS.u:" m3";
  V.innerHTML=`${kfBack()}<div class="stack mt8 kf${mc}">
@@ -187,13 +188,13 @@ function kfDraw(){
  if(KFS.timer){const t0=Date.now(),bar=V.querySelector("#kftm");KFS.t=setInterval(()=>{const f=(Date.now()-t0)/10000;if(bar)bar.style.width=Math.max(0,100-f*100)+"%";if(f>=1)kfAns(null)},100)}
 }
 function kfAns(a){
- if(KFS.lock)return;KFS.lock=true;clearInterval(KFS.t);
+ if(KFS.lock||kfGone())return;KFS.lock=true;clearInterval(KFS.t);
  const r=KFS.deck[KFS.i],ok=a===r[2],V=kfView();
  V.querySelectorAll("[data-kf]").forEach(b=>{const v=b.dataset.kf;b.disabled=true;b.classList.add(v===r[2]?"right":v===a?"wrong":"dim")});
  if(ok){KFS.right++;KFS.streak++;KFS.best=Math.max(KFS.best,KFS.streak)}else{KFS.streak=0;KFS.miss.push(r)}
  const st=V.querySelector(".kfst");if(st)st.innerHTML=ic("flame")+KFS.streak;
  const q=V.querySelector(".kfq");if(q&&!ok)q.insertAdjacentHTML("beforeend",`<p class="kfa">${a===null?"Out of time. ":""}Answer: <b>${esc(r[2])}</b></p>`);
- setTimeout(()=>{if(KFS.deck[KFS.i]!==r)return;KFS.i++;kfDraw()},ok?750:2000);
+ setTimeout(()=>{if(KFS.deck[KFS.i]!==r||kfGone())return;KFS.i++;kfDraw()},ok?750:2000);
 }
 function kfEnd(){
  const V=kfView(),n=KFS.deck.length,p=pct(KFS.right,n),key=KFS.u?"u"+KFS.u:"all",B=SLS("tt_kfb")||{};
@@ -287,7 +288,7 @@ function learnListen(mi){
  lsList();lsPaint();if(LS.au&&LS.au.src)lsCue();
  scrollTo(0,0);
 }
-addEventListener("hashchange",()=>{if(!/^#learn\/l\d$/.test(location.hash))lsStop()});
+addEventListener("hashchange",()=>{if(!/^#learn\/l\d$/.test(location.hash))lsStop();if(KFS.h&&location.hash!==KFS.h)kfGone()});
 
 // ===================== Calculation practice =====================
 const cxR=(a,b,s=1)=>a+s*Math.floor(Math.random()*(Math.floor((b-a)/s)+1));

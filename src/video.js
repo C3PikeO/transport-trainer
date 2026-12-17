@@ -228,7 +228,7 @@ function vGo(i){
  const V=VID[VS.k];if(!V)return;if(i<0)i=0;if(i>=V.s.length){vEnd();return}
  vStop();VS.i=i;VS.done=false;VS.cur=-1;VS.fb=false;const s=V.s[i],d=vDur(s),el=$("#vid");if(!el)return;
  el.querySelectorAll(".vseg button").forEach((x,j)=>{x.classList.remove("d","c");if(j<i)x.classList.add("d");if(j===i)x.classList.add("c");x.style.setProperty("--dur",d.toFixed(1)+"s")});
- const st=$("#vstage");st.innerHTML=`<div class="vsc-in">${vScene(s)}</div>`;vFit();vBtn();
+ const st=$("#vstage");st.style.visibility="hidden";st.innerHTML=`<div class="vsc-in">${vScene(s)}</div>`;requestAnimationFrame(()=>requestAnimationFrame(()=>{st.style.visibility=""}));vFit();vBtn();
  if(s.t==="quiz"&&VS.ans[i]!=null){vCue(99);vShowFb(i,false);return}
  if(!VS.playing){VS.mode="";vCue(99);return}
  vCue(0);const tok=VS.tok;vSpeak(s.b,vTimes(i),vSrc(i),d,()=>vNext(tok));
