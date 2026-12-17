@@ -57,7 +57,7 @@ function bNavStat(tab,k){try{const D=G.drv.filter(d=>!d.agency),gk=n=>n>=1000?"�
   firm:()=>`Level ${typeof bLvAt==="function"?bLvAt(G.fun?G.fun.xp:0):1}${typeof bCarScore==="function"?` · score ${bCarScore()}`:""}`};return S[k]?S[k]():""}catch(e){return ""}}
 function bNavTab(tab){if(typeof document==="undefined")return"";G.nav=G.nav||{};G.navp=G.navp||{};const C=bNavChunks().filter(c=>c.to&&c.to[0]===tab),k=G.nav[tab],sec=k&&bNavSec(tab,k);
  if(!sec){const nal=BNAV[tab].secs.filter(([sk])=>C.some(c=>c.to[1]===sk&&c.alert)).length;return `<div class="nhd"><h2>${BNAV[tab].t}</h2><small class="${nal?"al":""}">${nal?nal+(nal>1?" areas need":" area needs")+" you":"All in order"}</small></div><div class="nhub">${BNAV[tab].secs.map(([sk,t,icn])=>{const cs=C.filter(c=>c.to[1]===sk);if(!cs.length)return"";const al=cs.some(c=>c.alert);
-   return `<button type="button" class="ntile${al?" al":""}" data-a="navs" data-v="${sk}"><span class="nti">${ic(icn)}</span><span class="ntt"><b>${t}</b><small>${esc(bNavStat(tab,sk))}</small></span>${al?'<i class="gdot" aria-label="Needs attention"></i>':""}<span class="nchev">${ic("chev")}</span></button>`}).join("")}</div>`}
+   return `<button type="button" class="ntile${al?" al":""}" data-a="navs" data-v="${sk}"><span class="nti">${ic(icn)}</span><span class="ntt"><b>${t}</b><small>${al?'<i class="nneed">Needs you</i>':""}${esc(bNavStat(tab,sk))}</small></span>${al?'<i class="gdot" aria-label="Needs attention"></i>':""}<span class="nchev">${ic("chev")}</span></button>`}).join("")}</div>`}
  const cs=C.filter(c=>c.to[1]===k),pages=sec[3].filter(p=>cs.some(c=>c.to[2]===p));let pg=G.navp[tab+"."+k];if(!pages.includes(pg))pg=pages[0];
  const BNO={"grow|Your licence":0,"office|Your operator licence":1,"office|Licence and policies":2},show=cs.filter(c=>c.to[2]===pg).sort((a,b)=>(BNO[a.src+"|"+a.title]??5)-(BNO[b.src+"|"+b.title]??5));const body=show.map((c,i)=>{const hd=c.head&&!(show.length===1||i===0&&c.title===pg)?`<h3 class="gh ghsub">${esc(c.title)}</h3>`:"";return hd+c.html}).join("");
  return `<div class="nsec"><div class="nbar"><button type="button" class="nback" data-a="navb" aria-label="Back to ${BNAV[tab].t}">${ic("chevl")}<span>${BNAV[tab].t}</span></button><b>${sec[1]}</b></div>
@@ -99,3 +99,8 @@ const _bRenSq=bRender;bRender=function(){_bRenSq();if(typeof document==="undefin
   const sm=c.querySelector("summary small"),pill=c.querySelector("summary .bvst");const n=r.querySelector(".sqn");
   if(n&&!n.querySelector(".sqx")){const x=document.createElement("span");x.className="sqx";const t=((sm?sm.textContent:"").split(" · ").find(p=>/driven/.test(p))||"").replace("driven ","");if(pill)x.appendChild(pill);x.insertAdjacentHTML("beforeend",`<em>${esc(t)}</em>`);n.appendChild(x)}
   c.remove()})}catch(e){console.error(e)}};
+
+// v26: a red dot on every hub tab with something to action (sections whose content carries red .bad markers)
+const _bRenDot=bRender;bRender=function(){_bRenDot();if(typeof document==="undefined"||!G||G.stage==="setup"||G.phase==="run")return;try{const el=bEl&&bEl();if(!el)return;const C=bNavChunks();
+ BNAVT.forEach(t=>{const b=el.querySelector(`.btabs [data-a=tab][data-v=${t}]`);if(!b)return;b.querySelectorAll(".tdot").forEach(x=>x.remove());if(b.querySelector("em"))return;
+  if(C.some(c=>c.to&&c.to[0]===t&&c.alert)){const i=document.createElement("i");i.className="tdot";i.setAttribute("aria-label","Needs attention");b.appendChild(i)}})}catch(e){console.error(e)}};

@@ -2389,6 +2389,14 @@ body.gm .gtopb .gtrain{height:34px;min-height:34px;box-sizing:border-box;flex:no
 @media (prefers-reduced-motion:reduce){.btr-h,.btr-c{transition:none}}
 .hlp2 .bhr small,.hlp2 .bhsteps small,.hlp2 .bhaim small,.hlp2 .bhs>summary small{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;display:block}
 body.gm .btour .btn{background:var(--hv);color:var(--nv);font-weight:800;box-shadow:0 3px 0 var(--hvd)}body.gm .btour .btn.ghost{background:light-dark(#e4e9f2,#1f2a40);color:var(--nvt);box-shadow:none}body.gm .btour .btn.line{background:var(--card);color:var(--nvt);border:1.5px solid light-dark(#d3dae6,#2b3650);box-shadow:none}
+/* v26 alerts: red dot styles were only defined for the old chip row, so hub dots were invisible */
+.gdot{display:block;width:10px;height:10px;border-radius:50%;background:#dc2626;box-shadow:0 0 0 2px var(--card)}
+body.gm .ntile .gdot{position:absolute;top:13px;right:32px;left:auto;width:11px;height:11px}
+body.gm .ntile.al{box-shadow:var(--sh),inset 0 0 0 1.5px color-mix(in srgb,#dc2626 45%,transparent)}
+body.gm .ntile.al .nti{background:#dc2626!important;color:#fff!important}
+.ntile .nneed{display:block;font-style:normal;font-weight:800;color:#c81e1e;font-size:12.5px}
+.btabs .tdot{position:absolute;top:4px;right:calc(50% - 16px);width:9px;height:9px;border-radius:50%;background:#dc2626;box-shadow:0 0 0 2px var(--nv,#0d1b38)}
+body.gm .nseg .gdot{position:absolute;top:5px;right:5px;box-shadow:0 0 0 2px light-dark(#dde3ee,#1a2338)}
 </style>
 </head>
 <body>
