@@ -17,7 +17,7 @@ bToast=function(t){t=String(t).replace(/\s*\([^)]*\)\s*$/,"");const goal=/^Goal 
  else{if(e){e.remove()}e=document.createElement("button");e.type="button";e.className="gtoast"+(goal?" gok":"");e.dataset.t=t;if(goal)e.dataset.g=1;
   e.innerHTML='<i aria-hidden="true"></i><span></span>';e.querySelector("span").textContent=t;e.setAttribute("aria-label",t+". Tap to close");
   e.onclick=()=>{clearTimeout(e._k);e.classList.add("out");setTimeout(()=>e.remove(),200)};box.appendChild(e)}
- e._k=setTimeout(()=>{e.classList.add("out");setTimeout(()=>{e.remove();if(!box.children.length)box.remove()},220)},goal?3000:2400)};
+ e._k=setTimeout(()=>{e.classList.add("out");setTimeout(()=>{e.remove();if(!box.children.length)box.remove()},220)},goal?3000:(typeof bWWFind==="function"&&bWWFind(t)?6000:2400))};
 
 // ---------- docked action bar: the day's main button always sits just above the tabs ----------
 function bDock(el){el.querySelectorAll(".bdock").forEach(x=>x.remove());if(!G||G.stage==="setup"||G.over||G.tab!=="today"||G.ts||G.call||G.lastOut)return document.body.classList.remove("hasdock");
