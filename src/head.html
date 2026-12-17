@@ -2355,7 +2355,16 @@ body.gm .nseg{top:calc(var(--abh,0px) + var(--hudh,56px) + 6px);box-shadow:0 0 0
 body.gm .game .btrip.sel{box-shadow:var(--sh),0 0 0 2px var(--blue)}
 body.gm .game .gform.warnf{box-shadow:var(--sh),inset 0 0 0 1.5px color-mix(in srgb,var(--red) 45%,transparent)}
 .gpgn{display:flex;align-items:center;justify-content:space-between;gap:8px}.gpgn b{font-size:14px;font-weight:750;text-align:center;flex:1}.gpgn .gmini{min-height:40px}.gpgn .gmini[disabled]{opacity:.4}.gpgn .gmini .i{width:16px;height:16px}
-.sqx{display:flex;flex-wrap:wrap;align-items:center;gap:3px 6px;margin-top:4px;min-width:0}.sqx .bvst{margin:0;flex:none}.sqx>em{font-style:normal;font-size:12px;color:var(--mute);font-weight:600;white-space:nowrap}.sqx .bvst{display:inline-flex}.sqx .bvst em{font-size:11.5px;padding:2px 7px;white-space:nowrap}.sqx .bvst em .i{width:12px;height:12px}
+.sqx{display:flex;flex-wrap:wrap;align-items:center;gap:3px 6px;margin-top:4px;min-width:0}.sqx .bvst{margin:0;flex:none}.sqx>em{font-style:normal;font-size:12px;color:var(--mute);font-weight:600;white-space:nowrap}.sqx .bvst{display:inline-flex;flex-wrap:wrap;gap:4px;flex:0 1 auto;min-width:0;max-width:100%}
+.sqr>.sqa,.sqr>.sqf,.sqr>.sqm{flex:none}
+/* team rows: everything top-aligned, stats share one value row + one label row */
+.sqr{align-items:flex-start;gap:8px}
+.sqr>.gav{margin-top:2px;flex:none}
+.sqr>.sqa,.sqr>.sqf,.sqr>.sqm{display:grid;grid-template-rows:24px auto;align-items:center;justify-items:center;row-gap:2px;margin-top:2px}
+.sqr>.sqm{width:52px;justify-items:stretch;text-align:center}
+.sqr>.sqa i{line-height:24px}
+.sqr>.sqa small,.sqr>.sqf small,.sqr>.sqm small{line-height:1.2;white-space:nowrap}
+@media (max-width:400px){.sqr>.sqm{width:44px}.sqr{gap:6px}}.sqx .bvst em{font-size:11.5px;padding:2px 7px;white-space:nowrap}.sqx .bvst em .i{width:12px;height:12px}
 body.gm .gtopb .gtrain{height:34px;min-height:34px;box-sizing:border-box;flex:none;padding-block:0}@media (max-width:440px){body.gm .gtopb .gtrain{width:34px;min-width:34px;padding:0;border-radius:50%}}body.gm .gtopb .gtrain svg{width:18px;height:18px}
 .gtask .gdone{white-space:normal;flex:0 1 auto;max-width:45%;text-align:right;justify-content:flex-end;line-height:1.25}.gtask .gdone .i{flex:none}.gtask>div{min-width:0}
 .gch button,.bvact .gmini,.gsum>div,.ggrid>div,.dstat>div,.scg>span{align-content:start}
@@ -2588,6 +2597,25 @@ body.gm .bvst em.bkp{background:color-mix(in srgb,#16a34a 12%,var(--card));color
 .bhpg{display:grid;gap:6px;padding:14px;border-radius:16px;background:light-dark(#fff8d6,#2a2410);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--hv) 60%,transparent)}
 .bhpg small{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#a37f00}.bhpg b{font-size:17px;font-weight:800}.bhpg p{margin:0;font-size:14.5px;line-height:1.45}
 .bhpg .btn{margin-top:4px}
+
+/* v34 missed items message */
+.bmis{display:grid;gap:8px;margin-top:6px}
+.bmis-h{margin:0;font-weight:700;font-size:14px;color:var(--ink)}
+.bmi{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:light-dark(#fff4e5,#3a2a12);min-width:0}
+.bmi.urg{background:light-dark(#fdecec,#3d1717)}
+.bmi.done{background:light-dark(#e9f5ee,#12301f)}
+.bmi-i{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#b45d00;color:#fff;margin-top:1px}
+.bmi.urg .bmi-i{background:#c62828}.bmi.done .bmi-i{background:#18794e}
+.bmi-i .i{width:15px;height:15px}
+.bmi-t{display:grid;gap:4px;min-width:0;flex:1}
+.bmi-t b{font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+.bmi-t small{font-size:13px;line-height:1.4;color:var(--mute)}
+.bmi-t small em{font-style:normal;font-weight:700;color:#a15c00}
+.bmi.done b{color:var(--mute);text-decoration:line-through;text-decoration-thickness:1px}
+.bmi.done small{color:#18794e;font-weight:700}
+.bmi-go{justify-self:start;margin-top:2px}
+.bmis-f{margin:0;font-size:12.5px;color:var(--mute)}
+.gbkxb{border:0;background:none;padding:0;font:inherit;font-weight:700;color:#c62828;text-decoration:underline;cursor:pointer;min-height:0}
 </style>
 </head>
 <body>

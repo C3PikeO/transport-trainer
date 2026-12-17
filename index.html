@@ -2355,7 +2355,16 @@ body.gm .nseg{top:calc(var(--abh,0px) + var(--hudh,56px) + 6px);box-shadow:0 0 0
 body.gm .game .btrip.sel{box-shadow:var(--sh),0 0 0 2px var(--blue)}
 body.gm .game .gform.warnf{box-shadow:var(--sh),inset 0 0 0 1.5px color-mix(in srgb,var(--red) 45%,transparent)}
 .gpgn{display:flex;align-items:center;justify-content:space-between;gap:8px}.gpgn b{font-size:14px;font-weight:750;text-align:center;flex:1}.gpgn .gmini{min-height:40px}.gpgn .gmini[disabled]{opacity:.4}.gpgn .gmini .i{width:16px;height:16px}
-.sqx{display:flex;flex-wrap:wrap;align-items:center;gap:3px 6px;margin-top:4px;min-width:0}.sqx .bvst{margin:0;flex:none}.sqx>em{font-style:normal;font-size:12px;color:var(--mute);font-weight:600;white-space:nowrap}.sqx .bvst{display:inline-flex}.sqx .bvst em{font-size:11.5px;padding:2px 7px;white-space:nowrap}.sqx .bvst em .i{width:12px;height:12px}
+.sqx{display:flex;flex-wrap:wrap;align-items:center;gap:3px 6px;margin-top:4px;min-width:0}.sqx .bvst{margin:0;flex:none}.sqx>em{font-style:normal;font-size:12px;color:var(--mute);font-weight:600;white-space:nowrap}.sqx .bvst{display:inline-flex;flex-wrap:wrap;gap:4px;flex:0 1 auto;min-width:0;max-width:100%}
+.sqr>.sqa,.sqr>.sqf,.sqr>.sqm{flex:none}
+/* team rows: everything top-aligned, stats share one value row + one label row */
+.sqr{align-items:flex-start;gap:8px}
+.sqr>.gav{margin-top:2px;flex:none}
+.sqr>.sqa,.sqr>.sqf,.sqr>.sqm{display:grid;grid-template-rows:24px auto;align-items:center;justify-items:center;row-gap:2px;margin-top:2px}
+.sqr>.sqm{width:52px;justify-items:stretch;text-align:center}
+.sqr>.sqa i{line-height:24px}
+.sqr>.sqa small,.sqr>.sqf small,.sqr>.sqm small{line-height:1.2;white-space:nowrap}
+@media (max-width:400px){.sqr>.sqm{width:44px}.sqr{gap:6px}}.sqx .bvst em{font-size:11.5px;padding:2px 7px;white-space:nowrap}.sqx .bvst em .i{width:12px;height:12px}
 body.gm .gtopb .gtrain{height:34px;min-height:34px;box-sizing:border-box;flex:none;padding-block:0}@media (max-width:440px){body.gm .gtopb .gtrain{width:34px;min-width:34px;padding:0;border-radius:50%}}body.gm .gtopb .gtrain svg{width:18px;height:18px}
 .gtask .gdone{white-space:normal;flex:0 1 auto;max-width:45%;text-align:right;justify-content:flex-end;line-height:1.25}.gtask .gdone .i{flex:none}.gtask>div{min-width:0}
 .gch button,.bvact .gmini,.gsum>div,.ggrid>div,.dstat>div,.scg>span{align-content:start}
@@ -2588,6 +2597,25 @@ body.gm .bvst em.bkp{background:color-mix(in srgb,#16a34a 12%,var(--card));color
 .bhpg{display:grid;gap:6px;padding:14px;border-radius:16px;background:light-dark(#fff8d6,#2a2410);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--hv) 60%,transparent)}
 .bhpg small{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#a37f00}.bhpg b{font-size:17px;font-weight:800}.bhpg p{margin:0;font-size:14.5px;line-height:1.45}
 .bhpg .btn{margin-top:4px}
+
+/* v34 missed items message */
+.bmis{display:grid;gap:8px;margin-top:6px}
+.bmis-h{margin:0;font-weight:700;font-size:14px;color:var(--ink)}
+.bmi{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:light-dark(#fff4e5,#3a2a12);min-width:0}
+.bmi.urg{background:light-dark(#fdecec,#3d1717)}
+.bmi.done{background:light-dark(#e9f5ee,#12301f)}
+.bmi-i{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#b45d00;color:#fff;margin-top:1px}
+.bmi.urg .bmi-i{background:#c62828}.bmi.done .bmi-i{background:#18794e}
+.bmi-i .i{width:15px;height:15px}
+.bmi-t{display:grid;gap:4px;min-width:0;flex:1}
+.bmi-t b{font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+.bmi-t small{font-size:13px;line-height:1.4;color:var(--mute)}
+.bmi-t small em{font-style:normal;font-weight:700;color:#a15c00}
+.bmi.done b{color:var(--mute);text-decoration:line-through;text-decoration-thickness:1px}
+.bmi.done small{color:#18794e;font-weight:700}
+.bmi-go{justify-self:start;margin-top:2px}
+.bmis-f{margin:0;font-size:12.5px;color:var(--mute)}
+.gbkxb{border:0;background:none;padding:0;font:inherit;font-weight:700;color:#c62828;text-decoration:underline;cursor:pointer;min-height:0}
 </style>
 </head>
 <body>
@@ -11472,7 +11500,7 @@ function bGSheet(vid,k){const v=bVeh(vid),g=BGAR[k];if(!v||!g)return;const due=b
  const el=document.createElement("div");el.className="gsheet";
  const draw=()=>{const left=due!=null?due-G.day:null;
   el.innerHTML=`<div class="gsb gbk"><div class="gsh"><b>Book ${esc(v.reg)} in</b><small>${esc(g.t)} · ${esc(g.n)} · ${esc(g.c)}</small></div>
-  ${ex?`<p class="gbkx">Already booked for <b>${bfds(ex.day)}</b>, taken in by ${esc((bDrv(ex.d)||{}).n||"a driver")}. Pick a new day to move it.</p>`:""}
+  ${ex?`<p class="gbkx">Already booked for <b>${bfds(ex.day)}</b>, taken in by ${esc((bDrv(ex.d)||{}).n||"a driver")}. Pick a new day to move it, or <button type="button" class="gbkxb" data-gx="1">cancel the booking</button>.</p>`:""}
   ${k==="rep"&&typeof bDfRepHTML==="function"?bDfRepHTML(v):due!=null?`<p class="gbkd ${left<0?"neg":left<=7?"warnc":""}">${left<0?`Overdue since ${bfds(due)}: book the first free day and keep the lorry off the road until then`:`Due by <b>${bfds(due)}</b> (${left} day${left===1?"":"s"})`}</p>`:`<p class="gbkd">Due by mileage: book it in before it's needed.</p>`}
   <p class="small muted">The diary fills up as the date gets closer. Book two or three weeks ahead to get the day you want.</p>
   <h3 class="gh">Pick a day</h3><div class="gpgn"><button type="button" class="gmini" data-gp="-1" ${gpg?"":"disabled"} aria-label="Earlier weeks">${ic("chevl")}Earlier</button><b>${bfds(days[0]).split(" ").slice(1).join(" ")} – ${bfds(days[days.length-1]).split(" ").slice(1).join(" ")}</b><button type="button" class="gmini" data-gp="1" ${gpg<gmax-1?"":"disabled"} aria-label="Later weeks">Later${ic("chev")}</button></div><div class="gcal">${days.map(day=>{const f=bGFree(k,day),late=due!=null&&day>due,mine=ex&&ex.day===day;
@@ -11484,6 +11512,7 @@ function bGSheet(vid,k){const v=bVeh(vid),g=BGAR[k];if(!v||!g)return;const due=b
  draw();
  el.addEventListener("click",e=>{const b=e.target.closest("button");if(e.target===el||(b&&b.dataset.x)){el.remove();return}if(!b||b.disabled)return;
   const sy=el.querySelector(".gsb").scrollTop;
+  if(b.dataset.gx&&ex){el.remove();bAct("gbkx",String(ex.id));return}
   if(b.dataset.gp){gpg=Math.max(0,Math.min(gmax-1,gpg+ +b.dataset.gp));days=bGDays(gpg);draw();const gc=el.querySelector(".gpgn");if(gc)gc.scrollIntoView({block:"start"});return}
   if(b.dataset.day){sel=+b.dataset.day;sd=null;draw()}
   else if(b.dataset.d){sd=+b.dataset.d;draw()}
@@ -11514,6 +11543,7 @@ const _bActGar=bAct;bAct=function(a,v,el){try{
  if((a==="cal"||a==="svc")&&v!=null&&bVeh(+v)){const b=bGFor(G.day).find(x=>x.v===+v&&x.k===a&&!x.done);if(b){b.done=1;bActTask(a,String(v));bSave();bRender();return}bGSheet(+v,a);return}
  if(a==="loler"&&v!=null&&bVeh(+v)){const b=bGFor(G.day).find(x=>x.v===+v&&x.k==="loler"&&!x.done);if(b){b.done=1;return _bActGar(a,v,el)}bGSheet(+v,"loler");return}
  if(a==="gbkx"){const b=bGbk().find(x=>x.id===+v);if(b&&!b.done){const short=b.day-G.day<=2;if(!confirm(`Cancel this booking?${short?" Cancelling within 2 days costs £50.":""}`))return;b.x=1;if(short)bPay(-50,`Late cancellation, ${BGAR[b.k].n}`,"maint");if(b.day===G.day){const ve=bVeh(b.v),d=bDrv(b.d);if(d){d.off=0;d.gar=0}if(ve)ve.vor=ve.pn?1:0}bSave();bRender()}return}
+ if(a==="gbkm"){const b=bGbk().find(x=>x.id===+v);if(!b)return;if(b.k==="rep"){bNavGo("fleet","Defects");bSave();bRender();scrollTo(0,0);return}bAct(b.k==="pmi"||b.k==="mot"?"ts":b.k,b.k==="pmi"||b.k==="mot"?b.k+b.v:String(b.v));return}
  if(a==="gbko"){const b=bGbk().find(x=>x.id===+v);if(b&&b.k==="rep"){bGFinish(b,1);bSave();bRender();return}if(b)bAct(b.k==="pmi"||b.k==="mot"?"ts":b.k,b.k==="pmi"||b.k==="mot"?b.k+b.v:String(b.v));return}
  }catch(e){console.error(e)}return _bActGar(a,v,el)};
 const _bDSGar=bDrvStatus;bDrvStatus=function(d){if(d&&d.gar&&d.off&&!d.onhol)return["Garage run","p"];return _bDSGar(d)};
@@ -11525,7 +11555,7 @@ function bGCard(where){const L=bGbk().filter(b=>!b.x&&b.day>=G.day&&!(b.done&&b.
 const _bRenGar=bRender;bRender=function(){_bRenGar();if(typeof document==="undefined"||!G||G.stage!=="run")return;
  try{const el=bEl&&bEl();if(!el||el.querySelector(".gbkc"))return;
   if(G.tab==="today"){const h=bGCard("yard");if(!h)return;const a=el.querySelector(".baway")||el.querySelector(".bdepot");if(a)a.insertAdjacentHTML("afterend",h)}
-  else if(G.tab==="fleet"&&G.nav&&G.nav.fleet==="lorries"&&(!G.navp||!G.navp["fleet.lorries"]||G.navp["fleet.lorries"]==="Lorries")){const f=el.querySelector(".bveh");if(f)f.insertAdjacentHTML("beforebegin",bGCard("fleet"))}}catch(e){console.error(e)}};
+  /* future bookings live on the calendar and on each lorry card (Booked <date>), not as a list on Fleet */}catch(e){console.error(e)}};
 
 // ---------- v20: more of a real transport manager's office (Mitchell's list) ----------
 // Fines and notices, working time records, incidents and claims (+ insurance renewal), training records,
@@ -11663,7 +11693,7 @@ const WCS={m:null,sel:null,f:"all",add:0};
 const bDayOf=dt=>Math.round((new Date(dt.getFullYear(),dt.getMonth(),dt.getDate())-new Date(bDate(0).getFullYear(),bDate(0).getMonth(),bDate(0).getDate()))/864e5);
 function bWItems(){const L=[],add=(d,c,t,s,a,v)=>{if(d!=null&&!isNaN(d))L.push({d:Math.round(d),c,t,s:s||"",a:a||"",v:v==null?"":v})};
  (G.jobs||[]).forEach(j=>{if(j.state==="lost"||j.state==="enq"||j.state==="failed")return;const dr=j.a?bDrv(j.a.d):null;add(j.date,"job",`${j.load.split(",")[0]}${j.leg===2?" (day 2)":""}`,`${j.c} · ${bTown(j.from)} to ${bTown(j.to)}${dr?" · "+dr.n:" · not planned yet"}${j.state==="done"?" · delivered":""}`,"jobs","")});
- (G.gbk||[]).filter(b=>!b.x).forEach(b=>{const v=bVeh(b.v),d=bDrv(b.d);add(b.day,"fleet",`Garage: ${v?v.reg:""} ${BGAR[b.k].t.toLowerCase()}`,`${BGAR[b.k].n} · taken in by ${d?d.n:"a driver"}${b.done?" · done":""}`,"","")});
+ (G.gbk||[]).filter(b=>!b.x).forEach(b=>{const v=bVeh(b.v),d=bDrv(b.d);add(b.day,"fleet",`Garage: ${v?v.reg:""} ${BGAR[b.k].t.toLowerCase()}`,`${BGAR[b.k].n} · taken in by ${d?d.n:"a driver"}${b.done?" · done":""}`,b.done?"":"gbkm",b.id)});
  (G.veh||[]).forEach(v=>{const iv=bInt(v);add(v.insp+iv*7,"fleet",`Safety inspection due: ${v.reg}`,`Every ${iv} weeks`,"ts",`pmi${v.id}`);add(v.test,"fleet",`Annual test due: ${v.reg}`,"Test certificate expires","ts",`mot${v.id}`);add(v.cal,"fleet",`Tachograph calibration due: ${v.reg}`,"Every 2 years","cal",v.id);add(v.vu+90,"fleet",`Vehicle unit download due: ${v.reg}`,"At least every 90 days","","");if(v.tl)add(v.tl.ex+182,"fleet",`Tail-lift examination due: ${v.reg}`,"LOLER, every 6 months","loler",v.id)});
  (G.drv||[]).filter(d=>!d.agency).forEach(d=>{add(d.card+28,"drv",`Driver card download due: ${d.n}`,"At least every 28 days","","");add(d.chk+91,"drv",`DVLA licence check: ${d.n}`,"About every 3 months","","");
   try{bQItems(d).forEach(q=>add(q.exp*7,"drv",`${q.t} expires: ${d.n}`,q.sub,"",""))}catch(e){}
@@ -12737,7 +12767,7 @@ function bWx(){const raw=bWItems().filter(x=>!(x.c==="job"&&x.a==="jobs")),L=[];
    go:["tdgo",j.date===G.day&&!dr?"Plan":"Jobs",dr?"Open in Today":"Plan it"]})});
  raw.forEach(x=>{const y={...x,lines:[]};const t=x.t;
   const drv=(G.drv||[]).find(d=>t.includes(d.n));
-  if(/^Garage:/.test(t)){y.tm=8;y.te=17;y.go=["dgo","fleet|Lorries","Open the lorry"]}
+  if(/^Garage:/.test(t)){y.tm=8;y.te=17;y.go=x.a==="gbkm"&&x.d>=G.day?["gbkm",x.v,x.d===G.day?"Open it":"Change or cancel"]:["dgo","fleet|Lorries","Open the lorry"]}
   else if(x.a==="ts"||x.a==="cal"||x.a==="loler"){y.go=[x.a,x.v,"Book it in"];y.lines.push(["What to do","Book a garage slot before this date. Late bookings find full days."])}
   else if(/DVSA maintenance/.test(t)){y.tm=8;y.te=12;y.go=["dgo","office|To do","Get ready"]}
   else if(/Public inquiry/.test(t)){y.tm=10;y.te=13;y.go=["dgo","office|To do","Prepare"]}
@@ -13474,6 +13504,91 @@ const _bHelpPg=bHelp;bHelp=function(){const key=bPgKey();const r=_bHelpPg.apply(
   if(D){const h=`<div class="bhpg"><small>This page</small><b>${esc(D.t)}</b><p>${esc(D.w)}</p>${D.d.length?`<ul class="pgul">${D.d.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}<button type="button" class="btn wide" data-pgh="1">${ic("info")}Show me this page</button></div>`;
    const now=el.querySelector(".bhnow");if(now)now.insertAdjacentHTML("afterend",h);el.querySelector("[data-pgh]").addEventListener("click",ev=>{ev.stopPropagation();el.remove();setTimeout(()=>bPgTour(key),60)})}}catch(e){console.error(e)}return r};
 try{Object.assign(window.__boss,{bPgKey,bPgDef,bPgTour,bTourAll,BPG})}catch(e){}
+
+// ---------- v34 missed items: one phone message each morning for anything important left undone ----------
+// bMissed() -> [{k key, t what, w why it matters, go [act,val,label], u urgent}]; items only count once they are
+// overdue, or past a short grace period since they first appeared (G.msd.f). Reminded again every 3 days.
+const BMSFROM="Things you've missed";
+try{BORGAV.unshift([/^Things you've missed/,"alert","#c62828"])}catch(e){}
+function bMsState(){G.msd=G.msd||{f:{},n:{}};G.msd.f=G.msd.f||{};G.msd.n=G.msd.n||{};return G.msd}
+function bMsCalGo(x){const t=x.t;
+ if(/VAT/.test(t))return["dgo","biz|VAT","Open VAT"];
+ if(/Driver card|Vehicle unit/.test(t))return["dgo","office|Tachographs","Open Tachographs"];
+ if(/DVLA|CPC|licence|ADR|card|medical|D4/i.test(t)&&!/Operator/.test(t))return["dgo","people|Qualifications","Open Qualifications"];
+ if(/traffic commissioner/.test(t))return["dgo","office|Changes","Open Licence changes"];
+ return["dgo","fleet|Due dates","Open Due dates"]}
+function bMsCalWhy(t){
+ if(/Safety inspection|Trailer safety/.test(t))return"Using it past its inspection is a maintenance lapse. DVSA and the traffic commissioner treat this seriously.";
+ if(/annual test/i.test(t))return"Without a valid test it can't legally go on the road. A stop means a prohibition and OCRS points.";
+ if(/calibration/.test(t))return"An out-of-date calibration is an offence and the tachograph records can't be trusted.";
+ if(/LOLER/.test(t))return"The tail lift can't be used for work until it has been examined.";
+ if(/Driver card/.test(t))return"Cards must be downloaded at least every 28 days. Missed downloads lose records you must keep.";
+ if(/Vehicle unit/.test(t))return"The vehicle unit must be downloaded at least every 90 days.";
+ if(/DVLA/.test(t))return"You must check drivers still hold the right licence. An unchecked ban means an unlicensed driver.";
+ if(/VAT/.test(t))return"Late returns earn penalty points with HMRC, then fines.";
+ if(/traffic commissioner/.test(t))return"Changes must be notified within 28 days or it counts against your repute.";
+ return"This is a legal requirement for an operator."}
+function bMissed(){if(!G||!G.veh)return[];const L=[],S=bMsState(),now=G.day,
+ add=(k,g,t,w,go,u)=>{if(S.f[k]==null)S.f[k]=now;if(now-S.f[k]>=g)L.push({k,t,w,go,u:u?1:0})};
+ // overdue dates (inspections, tests, downloads, checks, VAT, notifications)
+ try{bCal().forEach(x=>{if(x.d>=now||!x.a&&!/traffic commissioner/.test(x.t))return;
+  add("cal|"+x.t+"|"+x.w,0,`${x.t} · ${x.w}: overdue since ${bfds(x.d)}`,bMsCalWhy(x.t),bMsCalGo(x),/inspection|test|calibration|LOLER|DVLA/i.test(x.t))})}catch(e){}
+ // open defects
+ G.veh.forEach(v=>(v.faults||[]).forEach(f=>{if(f.hidden||f.fixed)return;const s=f.sev||1;
+  add("def|"+v.id+"|"+f.txt,s>=3?0:s===2?1:5,`${v.reg}: ${f.txt} (reported ${bfds(f.day!=null?f.day:now)})`,
+   s>=3?"This lorry must not be used until it's repaired.":s===2?"It needs fixing before the lorry goes out. Driving with it risks a prohibition.":"An advisory left too long turns into a real defect.",["dgo","fleet|Defects","Open Defects"],s>=2)}));
+ // walkaround checks nobody did, not followed up
+ try{for(let x=now-5;x<now;x++){const W=G.wc&&G.wc[x];if(!W)continue;G.veh.forEach(v=>{const r=W[v.id];if(r&&!r.ok&&!r.fu)
+  add("wc|"+x+"|"+v.id,0,`No walkaround check for ${v.reg} on ${bfds(x)}${r.d?` (${r.d})`:""}`,"Follow it up with the driver. Three days without a follow-up counts as a lapse.",["dgo","fleet|Walkarounds","Open Walkarounds"],0)})}}catch(e){}
+ // fines and notices
+ (G.fines||[]).forEach(f=>{if(f.st!=="open")return;const left=f.due-now;
+  add("fine|"+f.id,left<=7?0:3,`${f.k==="nip"?"Speeding notice":f.k==="cc"?"Congestion charge PCN":"Penalty charge"} for ${f.reg}: ${left<0?"past its deadline":left===0?"deadline today":`deadline ${bfds(f.due)}`}`,
+   f.k==="nip"?"You must name the driver within 28 days, or face a £1,000 fine for failing to.":f.due14&&now<f.due14?`Pay or challenge by ${bfds(f.due14)} to keep the discount.`:"Unpaid charges go up.",["dgo","office|Fines","Open Fines"],left<=7)});
+ // incidents not reported
+ (G.incl||[]).forEach(L2=>{if(L2.ins===-1)add("ins|"+L2.id,1,`Incident on ${bfds(L2.day)} (${L2.reg||"lorry"}): not reported to your insurer`,"Insurers need to hear promptly. Late notice can void the cover for that claim.",["dgo","office|Incidents","Open Incidents"],1);
+  if(L2.rid===-1)add("rid|"+L2.id,1,`Injury on ${bfds(L2.day)}: not reported under RIDDOR`,"Reportable injuries must go to HSE. Not reporting is an offence.",["dgo","office|Incidents","Open Incidents"],1)});
+ // inductions and handbook
+ if(G.trn){G.drv.filter(d=>!d.agency&&G.trn.ind&&G.trn.ind[d.id]===false).forEach(d=>add("ind|"+d.id,5,`${d.n} hasn't had an induction`,"New drivers without an induction make more mistakes and have more incidents. DVSA asks to see the records.",["dgo","people|Training records","Open Training records"],0));
+  if(G.trn.hand==null&&now>=14)add("hand",0,"No driver handbook issued","Without your rules in writing, drivers slip on walkarounds and hours, and you can't show DVSA your system.",["dgo","people|Training records","Open Training records"],0)}
+ // risk assessments, insurance, ICO, specified lorries
+ try{if(bStaffN()>=5&&BRA.some(x=>G.ra[x[0]]==null||now-G.ra[x[0]]>365))add("ra",3,"Risk assessments aren't written up or are over a year old","With 5 or more staff they must be written down. An injury without them brings an HSE fee for intervention.",["dgo","office|Risk","Open Risk"],0)}catch(e){}
+ if(G.insR!=null&&!G.insC&&G.insR-now<=7&&G.insR>=now)add("insr|"+G.insR,0,`Fleet insurance renews ${bfds(G.insR)} and you haven't shopped around`,"It will renew automatically at the insurer's new, higher price.",["dgo","office|Insurance","Open Insurance"],0);
+ if(G.icoD!=null&&G.icoD-now<=7)add("ico|"+G.icoD,0,`ICO data protection fee ${G.icoD<now?"is overdue":`due ${bfds(G.icoD)}`}`,"You hold drivers' personal data, so the fee is a legal requirement.",["dgo","office|Data protection","Open Data protection"],0);
+ G.veh.filter(v=>!v.spec).forEach(v=>add("spec|"+v.id,2,`${v.reg} isn't specified on your operator licence`,"Every lorry you use must be on the licence. Using one that isn't counts against you.",["dgo","office|Licence","Open Licence"],1));
+ // CPC courses waiting for study time
+ (G.cpcP||[]).forEach(p=>{const d=G.drv.find(x=>x.id===p.d);add("cpc|"+p.id,2,`Driver CPC course${d?` for ${d.n}`:""}: study not done yet`,"The hours only count once you've done 10 minutes of study in the training side.",["cpctr",p.id,"Start training"],0)});
+ // public inquiry and DVSA visit
+ if(G.pi&&G.pi.st!=="done"&&!G.pi.sent&&G.pi.due-now<=10)add("pi|"+G.pi.date,0,`Public inquiry evidence due ${bfds(G.pi.due)}`,"Evidence not sent in time weakens your case with the traffic commissioner.",["dgo","office|To do","Open Office"],1);
+ if(G.mv&&G.mv.st==="booked"&&G.mv.date-now<=3)add("mv|"+G.mv.date,0,`DVSA maintenance investigation on ${bfds(G.mv.date)}`,"Get your inspection records, defect reports and repairs in order before they arrive.",["dgo","office|To do","Open Office"],1);
+ // money owed, unchased
+ (G.rec||[]).forEach(r=>{if(r.done||r.ch||r.lc)return;const od=now-r.due;if(od>=14)add("rec|"+r.id,0,`${r.c||r.txt} owes ${gmoney(r.amt)}: ${od} days overdue`,"Chase it, or claim late payment compensation. Cash in the bank keeps you above financial standing.",["dgo","biz|Owed","Open Money owed"],0)});
+ // last week's tachograph records not analysed by Wednesday
+ try{if(bDow(now)>=2&&!G.did.anal&&bLastWeekRecs().length)add("anal|"+bWeek(),0,"Last week's tachograph records haven't been checked","Analyse them and debrief drivers about any infringements. Unchecked records hide offences.",["dgo","office|Tachographs","Open Tachographs"],0)}catch(e){}
+ // tidy memory of items that have gone
+ const live=new Set(L.map(x=>x.k));Object.keys(S.f).forEach(k=>{if(!live.has(k)&&now-S.f[k]>60)delete S.f[k]});
+ return L.sort((a,b)=>b.u-a.u)}
+function bMissedSend(force){if(!G||G.msOff||!G.drv||!G.drv.length)return 0;const S=bMsState(),all=bMissed(),now=G.day;
+ const due=all.filter(x=>force||!S.n[x.k]||now-S.n[x.k][0]>=3);if(!due.length)return 0;
+ const items=due.slice(0,8).map(x=>{const n=S.n[x.k]?S.n[x.k][1]+1:1;S.n[x.k]=[now,n];return Object.assign({},x,{n})});
+ Object.keys(S.n).forEach(k=>{if(!all.some(x=>x.k===k))delete S.n[k]});
+ const more=due.length-items.length;
+ bMsg(BMSFROM,`${items.length===1?"One thing needs":`${items.length} things need`} you:\n• `+items.map(x=>x.t).join("\n• ")+(more>0?`\n• and ${more} more`:""),{mis:items,more},"miss");return items.length}
+const _bMorMs=bMorning;bMorning=function(){_bMorMs();try{bMissedSend()}catch(e){console.error(e)}};
+// render: each item with why it matters and a button that goes to it; done items turn green
+function bMsHTML(m){const live=new Set(bMissed().map(x=>x.k)),L=m.data.mis||[],open=L.filter(x=>live.has(x.k)).length;
+ return `<div class="bmis"><p class="bmis-h">${open?`${open} of ${L.length} still need${open===1?"s":""} doing.`:"All sorted. Nice work."}</p>${L.map(x=>{const done=!live.has(x.k);
+  return `<div class="bmi${done?" done":x.u?" urg":""}"><span class="bmi-i">${ic(done?"check":"alert")}</span><div class="bmi-t"><b>${esc(x.t)}</b>${done?`<small>Done</small>`:`<small>${esc(x.w)}${x.n>1?` <em>Reminder ${x.n}.</em>`:""}</small><button type="button" class="gmini bmi-go" data-a="${x.go[0]}" data-v="${esc(String(x.go[1]))}">${esc(x.go[2])}</button>`}</div></div>`}).join("")}
+  ${m.data.more?`<p class="bmis-f">and ${m.data.more} more. They'll come in the next reminder.</p>`:""}<p class="bmis-f">Switch these off in Settings › Missed items.</p></div>`}
+const _bRenMs=bRender;bRender=function(){_bRenMs.apply(this,arguments);try{if(!G||G.tab!=="phone")return;const els=document.querySelectorAll(".bphone > .bmsg");
+ G.phone.forEach((m,i)=>{if(m.kind!=="miss"||!m.data||!els[i])return;const b=els[i].querySelector(".bbub");if(b&&!b.dataset.ms){b.dataset.ms=1;b.outerHTML=bMsHTML(m)}})}catch(e){console.error(e)}};
+// settings switch + "check now"
+const _bGrowMs=bGrow;bGrow=function(){const h=_bGrowMs();const tag='data-a="remset" data-v="0">Off</button></div></div>';const i=h.indexOf(tag);if(i<0)return h;const n=bMissed().length;
+ return h.slice(0,i+tag.length)+`<div class="gform"><div class="gfh"><b>Missed items</b><small>A message each morning if something important has been left undone: overdue checks, defects, fines, reports, inductions and more. Each one has a button that takes you to it. Reminded again every 3 days until it's sorted.</small></div><div class="seg2"><button type="button" class="${G.msOff?"":"on"}" data-a="msset" data-v="1">On</button><button type="button" class="${G.msOff?"on":""}" data-a="msset" data-v="0">Off</button></div>${G.msOff?"":`<button type="button" class="btn line sm mt8" data-a="msnow">Check now${n?` (${n})`:""}</button>`}</div>`+h.slice(i+tag.length)};
+const _bActMs=bActPlus;bActPlus=function(a,v){
+ if(a==="msset"){G.msOff=v==="0"?1:0;bToast(G.msOff?"Missed-item messages off.":"Missed-item messages on.");bSave();bRender();return 1}
+ if(a==="msnow"){const n=bMissedSend(1);document.querySelectorAll(".gsheet").forEach(x=>x.remove());if(n){G.tab="phone";bToast(`${n} missed item${n>1?"s":""} sent to your phone.`)}else bToast("Nothing missed. You're on top of it.");bSave();bRender();scrollTo(0,0);return 1}
+ return _bActMs(a,v)};
+try{Object.assign(window.__boss||{},{bMissed,bMissedSend})}catch(e){}
 
 // ---------- Study extras (Dec 2026): Listen mode, Key figures drill, Calculation practice ----------
 // Routes: #learn/l<N> (listen to unit N), #learn/f<N> (key figures, unit N), #practise/figures (all units), #practise/calc

@@ -22,7 +22,7 @@ function bGSheet(vid,k){const v=bVeh(vid),g=BGAR[k];if(!v||!g)return;const due=b
  const el=document.createElement("div");el.className="gsheet";
  const draw=()=>{const left=due!=null?due-G.day:null;
   el.innerHTML=`<div class="gsb gbk"><div class="gsh"><b>Book ${esc(v.reg)} in</b><small>${esc(g.t)} · ${esc(g.n)} · ${esc(g.c)}</small></div>
-  ${ex?`<p class="gbkx">Already booked for <b>${bfds(ex.day)}</b>, taken in by ${esc((bDrv(ex.d)||{}).n||"a driver")}. Pick a new day to move it.</p>`:""}
+  ${ex?`<p class="gbkx">Already booked for <b>${bfds(ex.day)}</b>, taken in by ${esc((bDrv(ex.d)||{}).n||"a driver")}. Pick a new day to move it, or <button type="button" class="gbkxb" data-gx="1">cancel the booking</button>.</p>`:""}
   ${k==="rep"&&typeof bDfRepHTML==="function"?bDfRepHTML(v):due!=null?`<p class="gbkd ${left<0?"neg":left<=7?"warnc":""}">${left<0?`Overdue since ${bfds(due)}: book the first free day and keep the lorry off the road until then`:`Due by <b>${bfds(due)}</b> (${left} day${left===1?"":"s"})`}</p>`:`<p class="gbkd">Due by mileage: book it in before it's needed.</p>`}
   <p class="small muted">The diary fills up as the date gets closer. Book two or three weeks ahead to get the day you want.</p>
   <h3 class="gh">Pick a day</h3><div class="gpgn"><button type="button" class="gmini" data-gp="-1" ${gpg?"":"disabled"} aria-label="Earlier weeks">${ic("chevl")}Earlier</button><b>${bfds(days[0]).split(" ").slice(1).join(" ")} – ${bfds(days[days.length-1]).split(" ").slice(1).join(" ")}</b><button type="button" class="gmini" data-gp="1" ${gpg<gmax-1?"":"disabled"} aria-label="Later weeks">Later${ic("chev")}</button></div><div class="gcal">${days.map(day=>{const f=bGFree(k,day),late=due!=null&&day>due,mine=ex&&ex.day===day;
@@ -34,6 +34,7 @@ function bGSheet(vid,k){const v=bVeh(vid),g=BGAR[k];if(!v||!g)return;const due=b
  draw();
  el.addEventListener("click",e=>{const b=e.target.closest("button");if(e.target===el||(b&&b.dataset.x)){el.remove();return}if(!b||b.disabled)return;
   const sy=el.querySelector(".gsb").scrollTop;
+  if(b.dataset.gx&&ex){el.remove();bAct("gbkx",String(ex.id));return}
   if(b.dataset.gp){gpg=Math.max(0,Math.min(gmax-1,gpg+ +b.dataset.gp));days=bGDays(gpg);draw();const gc=el.querySelector(".gpgn");if(gc)gc.scrollIntoView({block:"start"});return}
   if(b.dataset.day){sel=+b.dataset.day;sd=null;draw()}
   else if(b.dataset.d){sd=+b.dataset.d;draw()}
@@ -64,6 +65,7 @@ const _bActGar=bAct;bAct=function(a,v,el){try{
  if((a==="cal"||a==="svc")&&v!=null&&bVeh(+v)){const b=bGFor(G.day).find(x=>x.v===+v&&x.k===a&&!x.done);if(b){b.done=1;bActTask(a,String(v));bSave();bRender();return}bGSheet(+v,a);return}
  if(a==="loler"&&v!=null&&bVeh(+v)){const b=bGFor(G.day).find(x=>x.v===+v&&x.k==="loler"&&!x.done);if(b){b.done=1;return _bActGar(a,v,el)}bGSheet(+v,"loler");return}
  if(a==="gbkx"){const b=bGbk().find(x=>x.id===+v);if(b&&!b.done){const short=b.day-G.day<=2;if(!confirm(`Cancel this booking?${short?" Cancelling within 2 days costs £50.":""}`))return;b.x=1;if(short)bPay(-50,`Late cancellation, ${BGAR[b.k].n}`,"maint");if(b.day===G.day){const ve=bVeh(b.v),d=bDrv(b.d);if(d){d.off=0;d.gar=0}if(ve)ve.vor=ve.pn?1:0}bSave();bRender()}return}
+ if(a==="gbkm"){const b=bGbk().find(x=>x.id===+v);if(!b)return;if(b.k==="rep"){bNavGo("fleet","Defects");bSave();bRender();scrollTo(0,0);return}bAct(b.k==="pmi"||b.k==="mot"?"ts":b.k,b.k==="pmi"||b.k==="mot"?b.k+b.v:String(b.v));return}
  if(a==="gbko"){const b=bGbk().find(x=>x.id===+v);if(b&&b.k==="rep"){bGFinish(b,1);bSave();bRender();return}if(b)bAct(b.k==="pmi"||b.k==="mot"?"ts":b.k,b.k==="pmi"||b.k==="mot"?b.k+b.v:String(b.v));return}
  }catch(e){console.error(e)}return _bActGar(a,v,el)};
 const _bDSGar=bDrvStatus;bDrvStatus=function(d){if(d&&d.gar&&d.off&&!d.onhol)return["Garage run","p"];return _bDSGar(d)};
@@ -75,4 +77,4 @@ function bGCard(where){const L=bGbk().filter(b=>!b.x&&b.day>=G.day&&!(b.done&&b.
 const _bRenGar=bRender;bRender=function(){_bRenGar();if(typeof document==="undefined"||!G||G.stage!=="run")return;
  try{const el=bEl&&bEl();if(!el||el.querySelector(".gbkc"))return;
   if(G.tab==="today"){const h=bGCard("yard");if(!h)return;const a=el.querySelector(".baway")||el.querySelector(".bdepot");if(a)a.insertAdjacentHTML("afterend",h)}
-  else if(G.tab==="fleet"&&G.nav&&G.nav.fleet==="lorries"&&(!G.navp||!G.navp["fleet.lorries"]||G.navp["fleet.lorries"]==="Lorries")){const f=el.querySelector(".bveh");if(f)f.insertAdjacentHTML("beforebegin",bGCard("fleet"))}}catch(e){console.error(e)}};
+  /* future bookings live on the calendar and on each lorry card (Booked <date>), not as a list on Fleet */}catch(e){console.error(e)}};

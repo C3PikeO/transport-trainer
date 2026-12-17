@@ -11,7 +11,7 @@ function bWx(){const raw=bWItems().filter(x=>!(x.c==="job"&&x.a==="jobs")),L=[];
    go:["tdgo",j.date===G.day&&!dr?"Plan":"Jobs",dr?"Open in Today":"Plan it"]})});
  raw.forEach(x=>{const y={...x,lines:[]};const t=x.t;
   const drv=(G.drv||[]).find(d=>t.includes(d.n));
-  if(/^Garage:/.test(t)){y.tm=8;y.te=17;y.go=["dgo","fleet|Lorries","Open the lorry"]}
+  if(/^Garage:/.test(t)){y.tm=8;y.te=17;y.go=x.a==="gbkm"&&x.d>=G.day?["gbkm",x.v,x.d===G.day?"Open it":"Change or cancel"]:["dgo","fleet|Lorries","Open the lorry"]}
   else if(x.a==="ts"||x.a==="cal"||x.a==="loler"){y.go=[x.a,x.v,"Book it in"];y.lines.push(["What to do","Book a garage slot before this date. Late bookings find full days."])}
   else if(/DVSA maintenance/.test(t)){y.tm=8;y.te=12;y.go=["dgo","office|To do","Get ready"]}
   else if(/Public inquiry/.test(t)){y.tm=10;y.te=13;y.go=["dgo","office|To do","Prepare"]}
