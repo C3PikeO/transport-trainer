@@ -92,3 +92,10 @@ const _bRecNav=bRecruit;bRecruit=function(){let h=_bRecNav();try{if(typeof docum
   d.appendChild(sm);const box=document.createElement("div");box.className="bcdb";while(el.firstChild)box.appendChild(el.firstChild);d.appendChild(box);el.replaceWith(d)});return t.innerHTML}catch(e){console.error(e);return h}};
 document.addEventListener("toggle",e=>{const d=e.target;if(d&&d.classList&&d.classList.contains("bcd")){if(d.open)BCOPEN.add(d.dataset.cid);else BCOPEN.delete(d.dataset.cid)}},true);
 const _bActNav2=bAct;bAct=function(a,v,el){if(a==="cchk"||a==="cint"||a==="ctrial"||a==="negc")BCOPEN.add(String(v).split("|")[0]);return _bActNav2(a,v,el)};
+// v26: Drivers page showed the team twice (squad table + one card per driver). Fold each card's pay, hours and
+// fit/tired badge into the table row and drop the card; agency drivers (not in the table) keep their cards.
+const _bRenSq=bRender;bRender=function(){_bRenSq();if(typeof document==="undefined"||!G)return;try{const el=bEl&&bEl();if(!el)return;
+ el.querySelectorAll(".squad .sqr[data-v]").forEach(r=>{const c=el.querySelector(`details.bdrv3[data-vx="d${r.dataset.v}"]`);if(!c)return;
+  const sm=c.querySelector("summary small"),pill=c.querySelector("summary .bvst");const n=r.querySelector(".sqn");
+  if(n&&!n.querySelector(".sqx")){const x=document.createElement("span");x.className="sqx";const t=((sm?sm.textContent:"").split(" · ").find(p=>/driven/.test(p))||"").replace("driven ","");if(pill)x.appendChild(pill);x.insertAdjacentHTML("beforeend",`<em>${esc(t)}</em>`);n.appendChild(x)}
+  c.remove()})}catch(e){console.error(e)}};

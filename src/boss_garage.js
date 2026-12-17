@@ -14,9 +14,9 @@ function bGFree(k,day){const g=BGAR[k],away=day-G.day;let n=0;for(let s=0;s<g.ca
  n-=bGbk().filter(b=>!b.x&&b.day===day&&BGAR[b.k].n===g.n).length;return Math.max(0,n)}
 function bGDue(v,k){if(k==="pmi")return v.insp+bInt(v)*7;if(k==="mot")return v.test;if(k==="cal")return v.cal;if(k==="loler")return v.tl?v.tl.ex+182:null;return null}
 function bGFor(day){return bGbk().filter(b=>!b.x&&b.day===day)}
-function bGDays(){const out=[];let d=G.day;if(G.phase!=="plan"||bDow(d)>4)d=bWorkAdd(d,1);while(out.length<20){if(bDow(d)<5)out.push(d);d++}return out}
+function bGDays(pg){const out=[];let d=G.day;if(G.phase!=="plan"||bDow(d)>4)d=bWorkAdd(d,1);const n=20*((pg||0)+1);while(out.length<n){if(bDow(d)<5)out.push(d);d++}return out.slice(n-20)}
 function bGDrvOk(d,day){if((d.hol||[]).includes(day)||(d.crsL||[]).some(x=>x.d===day))return "Away";if(bGFor(day).some(b=>b.d===d.id))return "Already on a garage run";if(day===G.day&&(d.sick||d.off||d.loc))return d.sick?"Sick":d.loc?"Away overnight":"Off today";return ""}
-function bGSheet(vid,k){const v=bVeh(vid),g=BGAR[k];if(!v||!g)return;const due=bGDue(v,k),days=bGDays();let sel=null,sd=null;
+function bGSheet(vid,k){const v=bVeh(vid),g=BGAR[k];if(!v||!g)return;const due=bGDue(v,k);let sel=null,sd=null,gpg=0,days=bGDays(0);const gmax=Math.max(3,Math.min(6,due!=null?Math.ceil(Math.max(0,due-G.day)*5/7/20)+1:3));
  const ex=bGbk().find(b=>!b.x&&!b.done&&b.v===vid&&b.k===k);
  const el=document.createElement("div");el.className="gsheet";
  const draw=()=>{const left=due!=null?due-G.day:null;
@@ -24,7 +24,7 @@ function bGSheet(vid,k){const v=bVeh(vid),g=BGAR[k];if(!v||!g)return;const due=b
   ${ex?`<p class="gbkx">Already booked for <b>${bfds(ex.day)}</b>, taken in by ${esc((bDrv(ex.d)||{}).n||"a driver")}. Pick a new day to move it.</p>`:""}
   ${due!=null?`<p class="gbkd ${left<0?"neg":left<=7?"warnc":""}">${left<0?`Overdue since ${bfds(due)}: book the first free day and keep the lorry off the road until then`:`Due by <b>${bfds(due)}</b> (${left} day${left===1?"":"s"})`}</p>`:`<p class="gbkd">Due by mileage: book it in before it's needed.</p>`}
   <p class="small muted">The diary fills up as the date gets closer. Book two or three weeks ahead to get the day you want.</p>
-  <h3 class="gh">Pick a day</h3><div class="gcal">${days.map(day=>{const f=bGFree(k,day),late=due!=null&&day>due,mine=ex&&ex.day===day;
+  <h3 class="gh">Pick a day</h3><div class="gpgn"><button type="button" class="gmini" data-gp="-1" ${gpg?"":"disabled"} aria-label="Earlier weeks">${ic("chevl")}Earlier</button><b>${bfds(days[0]).split(" ").slice(1).join(" ")} – ${bfds(days[days.length-1]).split(" ").slice(1).join(" ")}</b><button type="button" class="gmini" data-gp="1" ${gpg<gmax-1?"":"disabled"} aria-label="Later weeks">Later${ic("chev")}</button></div><div class="gcal">${days.map(day=>{const f=bGFree(k,day),late=due!=null&&day>due,mine=ex&&ex.day===day;
    return `<button type="button" class="gcd${sel===day?" on":""}${late?" late":""}" data-day="${day}" ${f<1||mine?"disabled":""}><small>${bfds(day).split(" ")[0]}</small><b>${bfds(day).split(" ").slice(1).join(" ")}</b><span>${mine?"Booked":f<1?"Full":f+" free"}</span>${late?'<i>Late</i>':due===day?'<i class="dd">Due</i>':""}</button>`}).join("")}</div>
   ${sel!=null?`<h3 class="gh">Who takes it in?</h3><div class="gch gbkdr">${G.drv.map(d=>{const why=bGDrvOk(d,sel),busy=G.jobs.some(j=>j.date===sel&&j.a&&j.a.d===d.id);return `<button type="button" data-d="${d.id}" class="${sd===d.id?"on":""}" ${why?"disabled":""}><b>${esc(d.n)}</b><small>${why||(busy?"Has work that day: it'll be unplanned":"Free")}</small></button>`}).join("")}</div>
   <p class="small muted">On ${bfds(sel)} ${esc(v.reg)} and the driver can't be given other work.</p>`:""}
@@ -33,6 +33,7 @@ function bGSheet(vid,k){const v=bVeh(vid),g=BGAR[k];if(!v||!g)return;const due=b
  draw();
  el.addEventListener("click",e=>{const b=e.target.closest("button");if(e.target===el||(b&&b.dataset.x)){el.remove();return}if(!b||b.disabled)return;
   const sy=el.querySelector(".gsb").scrollTop;
+  if(b.dataset.gp){gpg=Math.max(0,Math.min(gmax-1,gpg+ +b.dataset.gp));days=bGDays(gpg);draw();const gc=el.querySelector(".gpgn");if(gc)gc.scrollIntoView({block:"start"});return}
   if(b.dataset.day){sel=+b.dataset.day;sd=null;draw()}
   else if(b.dataset.d){sd=+b.dataset.d;draw()}
   else if(b.dataset.ok){if(ex)ex.x=1;const bk={id:(G.nid++),v:vid,k,day:sel,d:sd};bGbk().push(bk);
