@@ -52,7 +52,7 @@ function pickNew(n){if(n<=0)return [];const rd=k=>st.learn[k]&&st.learn[k].r?0:1
 const XP={knew:10,guess:6,wrong:2};
 function record(id,out){
  const d=today();let e=st.q[id];if(!e)e=[0,d,0,0,0,d];
- if(out==="knew"){e[0]=Math.min(e[0]+1,6);e[1]=d+INT[e[0]];e[2]++}
+ if(out==="knew"){if(e[0]===0||e[1]<=d){e[0]=Math.min(e[0]+1,6);e[1]=d+INT[e[0]]}e[2]++} // right before it is due again: counted, but the memory step only moves on a spaced review
  else if(out==="guess"){e[0]=1;e[1]=d+1;e[2]++}
  else{e[0]=1;e[1]=d+1;e[3]++}
  e[4]=Date.now();st.q[id]=e;
@@ -306,8 +306,9 @@ function learnTopic(k){
  const n=NOTES[k],l=st.learn[k]||{},qs=Q.filter(q=>q.t===k),scs=SC.map((s,i)=>[s,i]).filter(([s])=>s.k.includes(k)),tool=TOOLS.filter(t=>t.k.includes(k)),r=ready(k);
  $("#v-learn").innerHTML=`${BACK("learn/u"+(MODI(k)+1),MODOF(k))}
  <div class="cols mt8 ${MC(k)}"><div class="stack">
- <div class="card"><div class="topichead"><div style="position:relative;width:86px;height:86px;flex:none">${ring(r/100,86,8,"var(--mc)")}<div style="position:absolute;inset:0;display:grid;place-items:center;font-weight:800">${r}%</div></div><div><p class="eyebrow">${esc(MODOF(k))}</p><h1 class="h2" style="font-size:26px">${esc(T[k])}</h1><p class="small">${qs.filter(q=>isM(q.id)).length} of ${qs.length} questions mastered</p></div></div>
- <div class="stepper"><div class="stp${l.r?" ok":""}"><b>${l.r?ic("check"):"1"} Lesson</b>${l.r?"Read":"To do"}</div><div class="stp${l.d?" ok":""}"><b>${l.d?ic("check"):"2"} Check</b>${l.b?`Best ${l.b}%`:"80% to pass"}</div><div class="stp${l.d&&r>=80?" ok":""}"><b>${r>=80?ic("check"):"3"} Ready</b>${r>=80?"Exam-ready":"Reach 80%"}</div></div></div>
+ <div class="card"><div class="topichead"><div style="position:relative;width:86px;height:86px;flex:none">${ring(r/100,86,8,"var(--mc)")}<div style="position:absolute;inset:0;display:grid;place-items:center;font-weight:800">${r}%</div></div><div><p class="eyebrow">${esc(MODOF(k))}</p><h1 class="h2" style="font-size:26px">${esc(T[k])}</h1><p class="small">Memory strength · ${qs.filter(q=>isM(q.id)).length} of ${qs.length} questions mastered</p></div></div>
+ <details class="mexp"><summary>Why isn't this 100% yet?</summary><p class="small">The ring isn't how much you've done: it's how well the ${qs.length} questions have stuck. Each question moves up a step when you get it right <b>on a later day</b>: it comes back after 1, then 3, then 7, then 16 days. 100% means every question has passed 4 spaced reviews, so it takes about 4 weeks of Daily reviews. Answering it again on the same day doesn't move it on.</p>${(()=>{const d=today(),due=qs.filter(q=>{const e=st.q[q.id];return e&&e[1]<=d}).length,nx=qs.filter(q=>{const e=st.q[q.id];return e&&e[1]>d}).map(q=>st.q[q.id][1]).sort((a,b)=>a-b)[0];return `<p class="small mt8"><b>${due?`${due} of these are due for review now.`:nx?`Next review: ${nx-d===1?"tomorrow":"in "+(nx-d)+" days"}.`:"Answer the questions to start."}</b>${due?` <a href="#today">Do your Daily reviews</a>`:""}</p>`})()}</details>
+ <div class="stepper"><div class="stp${l.r?" ok":""}"><b>${l.r?ic("check"):"1"} Lesson</b>${l.r?"Read":"To do"}</div><div class="stp${l.d?" ok":""}"><b>${l.d?ic("check"):"2"} Check</b>${l.b?`Best ${l.b}%`:"80% to pass"}</div><div class="stp${l.d&&r>=80?" ok":""}"><b>${r>=80?ic("check"):"3"} Ready</b>${r>=80?"Exam-ready":"Memory 80%"}</div></div></div>
  <div class="card lesson" id="lesson"></div>
  </div><div class="stack">
  <div class="card"><h3 class="h3">Check yourself</h3><p class="small mt8">${qs.length} questions on this topic. Score 80% to complete it and earn a 50 XP bonus.${l.b?` Your best: ${l.b}%.`:""}</p><button class="btn wide mt" type="button" id="lgo">${ic("play")}${l.b?"Retake the check":"Start the check"}</button></div>
