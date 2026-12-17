@@ -12,7 +12,7 @@ function hCont(k){
  const btn=!l.r?`<a class="btn wide" href="#lesson/${k}">${ic("book")}Read the lesson</a>`
   :hasVid(k)&&!vWatched(k)?`<button class="btn wide" type="button" data-vid="${k}">${ic("play")}Watch the video · ${vidMins(k)} min</button>`
   :`<button class="btn wide" type="button" id="hchk">${ic("target")}Take the check · 80% to pass</button>`;
- return `<section class="card hcont" aria-label="Continue">
+ return `<section class="card hcont ${MC(k)}" aria-label="Continue">
  <p class="heb">Continue · ${esc(ULAB(mi))} · Topic ${p.k.indexOf(k)+1} of ${p.k.length}</p>
  <div><h2 class="hct">${esc(T[k])}</h2><p class="hcs">${esc(p.m)}</p></div>
  <div class="hsteps${i.s.length===2?" s2":""}">${chips}</div>${btn}
@@ -52,3 +52,5 @@ renderToday=function(){
   {h:"scenarios",c:"var(--purple)",i:"clock",t:"Scenarios",d:"Short real-world situations: is it legal, what do you do?"},
   {h:"tools",c:"var(--rest)",i:"wrench",t:"Tools and plans",d:"Calculators, checklists, your exam plan and your plan to February 2028"},
   {h:"game",c:"var(--green)",i:"truck",t:"Transport Boss",d:"Run your own haulage firm using everything you've learned"}])}</div></div>`)}}
+// flashcards carry the colour of the question's unit
+{const _rC=renderC;renderC=function(){_rC();const f=$("#flash"),q=cdeck&&cdeck[ci];if(!f||!q)return;f.className=f.className.replace(/\bm\d+\b/g,"").trim()+" "+MC(q.t)}}

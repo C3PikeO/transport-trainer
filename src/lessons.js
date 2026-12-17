@@ -6,7 +6,7 @@ const BARS=(rows,max,cap,unit)=>`<figure class="ldia"><div class="lbars">${rows.
 const FLOW=(steps,cap)=>`<figure class="ldia"><div class="lflow">${steps.map((s,i)=>`<span class="flst"><span class="fb${s[1]?" "+s[1]:""}">${s[0]}</span>${i<steps.length-1?'<span class="arr" aria-hidden="true">→</span>':""}</span>`).join("")}</div>${cap?`<figcaption>${cap}</figcaption>`:""}</figure>`;
 const TBL=(head,rows,cap)=>`<figure class="ldia"><table class="ltab"><thead><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>${cap?`<figcaption>${cap}</figcaption>`:""}</figure>`;
 
-const lmd=x=>esc(x).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+const lmd=x=>esc(x).replace(/\*\*(.+?)\*\*/g,(m,g)=>/\d/.test(g)?`<mark class="kf">${g}</mark>`:`<b>${g}</b>`);
 const LES={
 lic:{w:"Every driver needs the right licence category, a valid Driver CPC and an in-date medical. Checking these is one of a transport manager's basic duties.",
  s:[{h:"Licence categories",p:["Lorry licence categories are based on **maximum authorised mass (MAM)**. That's the heaviest the vehicle is allowed to be when fully loaded, and it's shown on the vehicle's plate. What matters is the plated weight, not what the lorry happens to weigh today.","**C1** covers vehicles from 3,500 kg up to 7,500 kg, such as small box vans and 7.5-tonne lorries. **Category C** covers anything over 3,500 kg, so in practice it's every rigid lorry heavier than a 7.5-tonner.","With C1 or C, the driver can only tow a trailer of up to 750 kg. A bigger trailer needs the **+E** added: **C1+E** or **C+E** (shown on the licence as CE). C+E is what you need for an articulated lorry or a rigid towing a drawbar trailer.","**Example:** a driver with category C can drive an 18-tonne or 26-tonne rigid. To drive a 44-tonne artic they need C+E. If they turn up for a shift on the artics with only C on their licence, they're not licensed for that vehicle, and nor is your firm's insurance likely to cover them.","**For you as TM:** check each driver's licence before they start, and check the category matches the vehicle they'll actually drive, not just that they 'have an HGV licence'."],
@@ -319,7 +319,7 @@ function lScreen(scr,idx){const L=LCUR,k=L.k,LE=LES[k],n=NOTES[k];
    <div class="stack lendb"><button class="btn wide" type="button" id="lchk">${ic("play")}Take the topic check</button>${nk?`<a class="btn line wide" href="#lesson/${nk}">Next lesson: ${esc(T[nk])}${ic("arrow")}</a>`:""}${LFROM==="game"?`<a class="btn ghost wide" href="#game">Back to your firm</a>`:`<a class="btn ghost wide" href="#learn/${k}">Back to the topic</a>`}</div></div>`}
  }}
 function drawL(){
- const L=LCUR;if(!L)return;const k=L.k,sc=L.sc,n=sc.length,V=$("#v-session");
+ const L=LCUR;if(!L)return;const k=L.k,sc=L.sc,n=sc.length,V=$("#v-session");V.className=MC(k);
  if(L.all){
   V.innerHTML=`<div class="wrap"><div class="stop"><button class="xbtn" id="lx" aria-label="Close lesson">${ic("x")}</button><div class="sbar"><i style="width:100%;background:var(--mc)"></i></div></div><div class="lread ${MC(k)}">${sc.filter(x=>x.t!=="end").map((x,j)=>`<section class="lsec">${lScreen(x,j)}</section>`).join("")}<div class="row mt" style="padding-bottom:40px"><button class="btn wide" type="button" id="lfin">${ic("check")}${st.learn[k]&&st.learn[k].r?"Done":"Finish lesson +20 XP"}</button></div></div></div>`;
   V.className=MC(k);

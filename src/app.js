@@ -155,7 +155,7 @@ function topbar(R,p){
 function renderR(R){
  if(R.i>=R.deck.length)return finishR(R);
  const q=R.deck[R.i],exam=R.opt.mode==="exam";R.phase="q";R.order=shuffle(q.o.map((_,i)=>i));R.xsure=false;
- const tags=`<span class="tag">${esc(T[q.t])}</span>`+(R.newIds.has(q.id)&&!R.seen[q.id]?'<span class="tag new">New question</span>':(R.opt.mode==="today"&&!R.seen[q.id]?'<span class="tag">Review</span>':""))+(R.seen[q.id]?'<span class="tag bad">Try again</span>':"")+(q.h?'<span class="tag app">Work it out</span>':"");
+ const tags=`<span class="tag utag ${MC(q.t)}">${esc(T[q.t])}</span>`+(R.newIds.has(q.id)&&!R.seen[q.id]?'<span class="tag new">New question</span>':(R.opt.mode==="today"&&!R.seen[q.id]?'<span class="tag">Review</span>':""))+(R.seen[q.id]?'<span class="tag bad">Try again</span>':"")+(q.h?'<span class="tag app">Work it out</span>':"");
  $("#v-session").innerHTML=`<div class="wrap">${topbar(R,R.i/R.deck.length)}<div class="sbody"><div class="qmeta">${tags}</div><div class="qtext">${esc(q.q)}</div><div class="opts">${R.order.map((i,n)=>`<button type="button" class="opt" data-i="${i}"><span class="k">${n+1}</span><span>${esc(q.o[i])}</span></button>`).join("")}</div><p class="kbd">${exam?"No feedback until the end. Keys 1 to 4 answer.":"Tip: keys 1 to 4 answer. Enter continues, G marks a lucky guess."}</p></div></div>`;
  if(exam)timer(R);
 }
@@ -250,7 +250,7 @@ function renderToday(){
 function lstate(k){const i=tInfo(k);return i.fade?"Recap due":i.base===100?"Complete":i.n?`${i.n} of ${i.s.length} steps`:"Not started"}
 
 // ---------- hub pages: boxes that open one section at a time ----------
-const UC=["var(--blue)","var(--green)","var(--amber)","var(--purple)","#0a8f8f","#c0396b","#0f766e","#b45309","#4338ca","#be123c","#0369a1"];
+const UC=["var(--u1)","var(--u2)","var(--u3)","var(--u4)","var(--u5)","var(--u6)","var(--u1)","var(--u2)","var(--u3)","var(--u4)","var(--u5)"];
 const UICO=["users","shield","truck","chart","star","target","shield","users","chart","alert","bolt"];
 function UHUB(p,mi){const done=p.k.filter(t=>tInfo(t).base===100).length,np=uPr(mi).length,pp=uProg(mi);return {h:"learn/u"+(mi+1),c:UC[mi],i:UICO[mi]||"book",t:p.m,d:`${ULAB(mi)} · ${p.k.length} topics${np?` · ${np} practical${np===1?"":"s"}`:""}`,p:pp,m:`${pp}% complete · ${done} of ${p.k.length} topics`}}
 const USAME=(a,b)=>!!(PATH[a]&&PATH[b])&&isNebU(a)===isNebU(b);
