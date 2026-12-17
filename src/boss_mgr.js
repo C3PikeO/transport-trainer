@@ -15,6 +15,9 @@ function bAttGen(o,seed,rnd){const r=rnd||(n=>bAH(seed,n)),exp=Math.min(1,(o.yrs
  const tr=BTRAIT[Math.floor(r(9)*BTRAIT.length)][0];if(tr==="perfect")at.care=bClamp(at.care+3);if(tr==="steady")at.comp=bClamp(at.comp+1);return{at,tr}}
 function bAttFix(d){if(!d||d.at)return d;const g=bAttGen(d,d.full+"|"+d.id);d.at=g.at;d.tr=d.tr||g.tr;d.st=d.st||{jobs:0,ot:0,late:0,km:0,lit:0,sick:0};return d}
 const bTrait=k=>BTRAIT.find(x=>x[0]===k)||BTRAIT[0];
+function bForm(d){if(!d||d.agency||!d.at)return 0;const m=d.morale==null?70:d.morale;let f=m>=80?2:m>=65?1:m>=45?0:m>=30?-1:-2;if((d.fat||0)>=70)f--;if((G.feud||[]).some(x=>x.st!=="done"&&(x.a===d.id||x.b===d.id)))f--;return Math.max(-3,Math.min(2,f))}
+const bEff=(d,k)=>bClamp(d.at[k]+bForm(d));
+const BFORM=f=>f>=2?["Excellent","atg"]:f===1?["Good","atg"]:f===0?["Steady","atm"]:f===-1?["Poor","atw"]:["Very poor","atb"];
 const bAttCol=v=>v>=15?"atg":v>=10?"atm":v>=6?"atw":"atb";
 function bMgrMig(){(G.drv||[]).forEach(bAttFix);G.ctr=G.ctr||{ded:0};G.scout=G.scout||[]}
 // ---- candidates come with hidden attributes; what you know depends on how you found them ----
@@ -27,35 +30,35 @@ function bCandFrom(src){const c=bCand(G.day);c.id=G.nid++;c.src=src;
 const bRange=(c,k)=>{const u=c.unc||0,v=c.at[k];if(!u)return String(v);const a=Math.round(bAH("c"+c.id,k)*2*u),lo=bClamp(v-a),hi=bClamp(v-a+2*u);return lo===hi?String(lo):`${lo}–${hi}`};
 // ---- effects on the job ----
 let BBUILD=0;const _bBTM=bBuildTrip;bBuildTrip=function(d,j){BBUILD=1;try{return _bBTM(d,j)}finally{BBUILD=0}};
-const _bStartTM=bStartT;bStartT=function(d,js){let t=_bStartTM(d,js);try{if(BBUILD&&d&&d.at&&!d.agency){const p=Math.max(0,11-d.at.time)/28;if(Math.random()<p&&!(js[0]&&js[0].leg===2)){const late=[.25,.33,.5][gri(0,2)];t+=late;bMsg(d.n,`Sorry, running late this morning. Be in about ${Math.round(late*60)} minutes late.`,null,"rem")}}}catch(e){}return t};
+const _bStartTM=bStartT;bStartT=function(d,js){let t=_bStartTM(d,js);try{if(BBUILD&&d&&d.at&&!d.agency){const p=Math.max(0,11-bEff(d,"time"))/28;if(Math.random()<p&&!(js[0]&&js[0].leg===2)){const late=[.25,.33,.5][gri(0,2)];t+=late;bMsg(d.n,`Sorry, running late this morning. Be in about ${Math.round(late*60)} minutes late.`,null,"rem")}}}catch(e){}return t};
 const _bEndM=bEndDay;bEndDay=function(){let pre=[];try{bMgrMig();pre=(G.trips||[]).map(tr=>({d:tr.d,v:tr.v,km:tr.segs.reduce((a,s)=>a+(s.km||0),0)}))}catch(e){}
  const r=_bEndM.apply(this,arguments);
  try{const R=G.res;pre.forEach(p=>{const d=bDrv(p.d),v=bVeh(p.v);if(!d||!v||d.agency||!d.at)return;bAttFix(d);
-  const lit=p.km*BV[v.t].lpk,f=1+(10.5-d.at.eco)*.01,adj=lit*1.55*(G.fuel||1)*(f-1);d.st.km+=p.km;d.st.lit+=lit*f;
+  const lit=p.km*BV[v.t].lpk,f=1+(10.5-bEff(d,"eco"))*.01,adj=lit*1.55*(G.fuel||1)*(f-1);d.st.km+=p.km;d.st.lit+=lit*f;
   if(Math.abs(adj)>=1)bPay(-adj,`Fuel: ${d.n}'s driving style (${adj>0?"heavy":"light"} on the pedal)`,"fuel");
-  d.fat=Math.max(0,Math.min(100,(d.fat||0)+(10-d.at.stam)*.5));
-  const h=d.hist[d.hist.length-1];if(h&&h.day===G.day&&d.at.comp<12&&Math.random()<(12-d.at.comp)/55){const i=h.s.findIndex((g,k)=>g[2]==="brk"&&g[1]-g[0]>=.74&&h.s[k+1]&&h.s[k+1][2]==="drive");
+  d.fat=Math.max(0,Math.min(100,(d.fat||0)+(10-bEff(d,"stam"))*.5));
+  const h=d.hist[d.hist.length-1];if(h&&h.day===G.day&&bEff(d,"comp")<12&&Math.random()<(12-bEff(d,"comp"))/55){const i=h.s.findIndex((g,k)=>g[2]==="brk"&&g[1]-g[0]>=.74&&h.s[k+1]&&h.s[k+1][2]==="drive");
    if(i>=0){const cut=gri(5,10)/60;h.s[i]=[h.s[i][0],h.s[i][1]-cut,"brk"];h.s[i+1]=[h.s[i+1][0]-cut,h.s[i+1][1],"drive"];h.inf=bInfDay(h.s);h.slip=1}}
-  if(d.at.drv<8&&Math.random()<.003*(8-d.at.drv)){bPay(-380,`Repair: ${v.reg} scraped a bollard at a delivery (${d.n})`,"maint");(G.incl=G.incl||[]).unshift({day:G.day,k:"crash",reg:v.reg,dn:d.n,id:G.nid++,ins:-1,rid:null});d.st.inc=(d.st.inc||0)+1;bMsg(d.n,`I clipped a bollard reversing onto the bay at the drop. Light damage to the ${v.reg}. Sorry.`,null,"rem")}});
-  if(R&&R.jobs)R.jobs.forEach(j=>{const d=G.drv.find(x=>x.n===j.d);if(!d||!d.at||j.transit)return;d.st.jobs++;if(j.ok&&!j.late)d.st.ot++;if(j.late)d.st.late++;const cu=bCust(j.c);if(cu)cu.rel=Math.max(.5,Math.min(1.15,(cu.rel||1)+(d.at.cust-10)*.002+(d.tr==="hothead"&&Math.random()<.08?-.04:0)))});
-  if(bDow(G.day)===4)G.drv.forEach(d=>{if(!d.at||d.agency)return;if(d.age<55&&Math.random()<.18){const k=gpick(Object.keys(d.at));d.at[k]=bClamp(d.at[k]+1)}
+  if(bEff(d,"drv")<8&&Math.random()<.003*(8-bEff(d,"drv"))){bPay(-380,`Repair: ${v.reg} scraped a bollard at a delivery (${d.n})`,"maint");(G.incl=G.incl||[]).unshift({day:G.day,k:"crash",reg:v.reg,dn:d.n,id:G.nid++,ins:-1,rid:null});d.st.inc=(d.st.inc||0)+1;bMsg(d.n,`I clipped a bollard reversing onto the bay at the drop. Light damage to the ${v.reg}. Sorry.`,null,"rem")}});
+  if(R&&R.jobs)R.jobs.forEach(j=>{const d=G.drv.find(x=>x.n===j.d);if(!d||!d.at||j.transit)return;d.st.jobs++;if(j.ok&&!j.late)d.st.ot++;if(j.late)d.st.late++;const cu=bCust(j.c);if(cu)cu.rel=Math.max(.5,Math.min(1.15,(cu.rel||1)+(bEff(d,"cust")-10)*.002+(d.tr==="hothead"&&Math.random()<.08?-.04:0)))});
+  if(bDow(G.day)===4)G.drv.forEach(d=>{if(!d.at||d.agency)return;if(d.age<55&&Math.random()<.08){const k=gpick(Object.keys(d.at));d.at[k]=bClamp(d.at[k]+1)}
    if(d.tr==="ambitious"&&G.day-(d.raise||d.start)>56)d.morale=Math.max(0,d.morale-2);if(d.tr==="loyal")d.morale=Math.min(100,d.morale+1)})}catch(e){console.error(e)}return r};
 const _bMorM=bMorning;bMorning=function(){_bMorM();try{bMgrMig();if(G.day<1)return;
- G.drv.forEach(d=>{if(!d.at||d.agency||d.sick||d.off||d.loc)return;if(Math.random()<Math.max(0,12-d.at.rel)*.0025){d.sick=1;d.st.sick++;G.jobs.forEach(j=>{if(j.date===G.day&&j.a&&j.a.d===d.id&&j.leg!==2)j.a=null});bMsg(d.n,"I'm not well. I won't make it in today, sorry.",null,"rem")}});
- const used=Object.values((G.vlog||{})[G.day-1]||[]);used.forEach(e=>{const d=bDrv(e.d),v=bVeh(e.v);if(!d||!v||!d.at)return;if(d.at.care<10&&Math.random()<(10-d.at.care)/30){v.faults.push({txt:gpick(["Brake light out, offside","Tyre cut, sidewall, axle 2","Mudguard bracket cracked","Number plate lamp out","Wiper blade split"]),sev:2,day:G.day,fixed:0,hidden:1})}})}catch(e){console.error(e)}};
+ G.drv.forEach(d=>{if(!d.at||d.agency||d.sick||d.off||d.loc)return;if(Math.random()<Math.max(0,12-bEff(d,"rel"))*.0025){d.sick=1;d.st.sick++;G.jobs.forEach(j=>{if(j.date===G.day&&j.a&&j.a.d===d.id&&j.leg!==2)j.a=null});bMsg(d.n,"I'm not well. I won't make it in today, sorry.",null,"rem")}});
+ const used=Object.values((G.vlog||{})[G.day-1]||[]);used.forEach(e=>{const d=bDrv(e.d),v=bVeh(e.v);if(!d||!v||!d.at)return;if(bEff(d,"care")<10&&Math.random()<(10-bEff(d,"care"))/30){v.faults.push({txt:gpick(["Brake light out, offside","Tyre cut, sidewall, axle 2","Mudguard bracket cracked","Number plate lamp out","Wiper blade split"]),sev:2,day:G.day,fixed:0,hidden:1})}})}catch(e){console.error(e)}};
 // ---- driver profile ----
 function bDrvProf(id){const d=bAttFix(bDrv(id));if(!d)return;const st=d.st||{},tr=bTrait(d.tr),svc=G.day-d.start,fl=st.km?st.lit/st.km*100:null;
  const all=G.drv.filter(x=>x.st&&x.st.km>0),avgL=all.length?all.reduce((a,x)=>a+x.st.lit,0)/all.reduce((a,x)=>a+x.st.km,0)*100:null;
  const pts=((d.lic&&d.lic.pts)||[]).reduce((a,p)=>a+p[2],0),inc=(G.incl||[]).filter(x=>x.dn===d.n).length;
  const el=document.createElement("div");el.className="gsheet dprof";
  const draw=()=>{el.innerHTML=`<div class="gsb"><div class="dph">${bAvH(d.n,1)}<div><b>${esc(d.full)}</b><small>${d.age} · ${esc(d.seen==="Not checked"?"licence not checked":d.seen)}${d.adr?" · ADR":""} · with you ${svc<14?svc+" days":Math.round(svc/7)+" weeks"}</small><span class="dtr">${esc(tr[1])}</span></div></div>
- <p class="small muted">${esc(tr[2])}</p>
- <div class="datt">${BATT.map(([k,n,w])=>`<div class="darow" title="${esc(w)}"><span>${n}</span><i class="dab"><i class="${bAttCol(d.at[k])}" style="width:${d.at[k]*5}%"></i></i><b class="${bAttCol(d.at[k])}">${d.at[k]}</b></div>`).join("")}</div>
+ <p class="small muted">${esc(tr[2])}</p>${d.agency?"":`<div class="dform"><span>Form</span><b class="${BFORM(bForm(d))[1]}">${BFORM(bForm(d))[0]}${bForm(d)?` (${bForm(d)>0?"+":""}${bForm(d)} on every rating)`:""}</b><small>From morale${(d.fat||0)>=70?", tiredness":""}${(G.feud||[]).some(x=>x.st!=="done"&&(x.a===d.id||x.b===d.id))?" and a falling-out":""}</small></div>`}
+ <div class="datt">${BATT.map(([k,n,w])=>`<div class="darow" title="${esc(w)}"><span>${n}</span><i class="dab"><i class="${bAttCol(bEff(d,k))}" style="width:${bEff(d,k)*5}%"></i></i><b class="${bAttCol(bEff(d,k))}">${bEff(d,k)}</b></div>`).join("")}</div>
  <div class="dgrid"><div><small>Jobs</small><b>${st.jobs||0}</b></div><div><small>On time</small><b>${st.jobs?Math.round((st.ot||0)/st.jobs*100)+"%":"–"}</b></div><div><small>Fuel</small><b>${fl?fl.toFixed(1)+" l/100 km":"–"}</b><small>${fl&&avgL?(fl<=avgL?"better":"worse")+" than fleet "+avgL.toFixed(1):""}</small></div>
  <div><small>Infringements</small><b class="${d.infr?"neg":""}">${d.infr||0}</b></div><div><small>Incidents</small><b class="${inc?"neg":""}">${inc}</b></div><div><small>Sick days</small><b>${st.sick||0}</b></div></div>
  <div class="dmet"><span>Morale</span><div class="bmor"><i style="width:${d.morale}%"></i></div><span>Tiredness</span><div class="bmor ft"><i style="width:${d.fat||0}%"></i></div></div>
  <div class="dfoot"><span>Pay <b>£${d.rate.toFixed(2)}/h</b></span><span>Points <b>${pts}</b></span><span>Driver CPC <b>to ${bfd(d.cpcExp*7)}</b></span><span>Contract <b>45 h${d.ded?" · deduction clause":""}</b></span>${d.disc?`<span>On file <b>${esc(BDISC[d.disc])}</b></span>`:""}</div>
- ${d.agency?"":`<h3 class="gh">Manage</h3><div class="dact">
+ ${typeof bProfX==="function"&&!d.agency?bProfX(d):""}${d.agency?"":`<h3 class="gh">Manage</h3><div class="dact">
   <button type="button" class="gmini" data-dm="praise" ${d.praise===bWeek()?"disabled":""}><b>Praise</b><small>${d.praise===bWeek()?"Done this week":"Morale up a little"}</small></button>
   <button type="button" class="gmini" data-dm="word"><b>Have a word</b><small>Informal chat about a problem</small></button>
   <button type="button" class="gmini" data-dm="raise"><b>Pay rise</b><small>+£0.50 an hour</small></button>
@@ -65,10 +68,10 @@ function bDrvProf(id){const d=bAttFix(bDrv(id));if(!d)return;const st=d.st||{},t
  <div class="grow2"><button type="button" class="btn" data-x="1">Close</button></div></div>`};
  const say=(t,kind)=>{const p=el.querySelector(".dsay");if(p)p.remove();el.querySelector(".dact").insertAdjacentHTML("afterend",`<div class="gout ${kind||"ok"} dsay"><p>${t}</p></div>`)};
  draw();
- el.addEventListener("click",e=>{const b=e.target.closest("button");if(e.target===el||(b&&b.dataset.x)){el.remove();bRender();return}if(!b||b.disabled||!b.dataset.dm)return;const a=b.dataset.dm;
+ el.addEventListener("click",e=>{const b=e.target.closest("button");if(e.target===el||(b&&b.dataset.x)){el.remove();bRender();return}if(b&&!b.disabled&&b.dataset.fx&&typeof bProfXAct==="function"){bProfXAct(d,b.dataset.fx,b.dataset.fv,{draw,say:(t,k)=>{draw();const sb=el.querySelector(".dpx")||el.querySelector(".dact");if(sb)sb.insertAdjacentHTML("afterend",`<div class="gout ${k||"ok"} dsay"><p>${t}</p></div>`)},el});bSave();return}if(!b||b.disabled||!b.dataset.dm)return;const a=b.dataset.dm;
   if(a==="praise"){d.praise=bWeek();d.morale=Math.min(100,d.morale+4);draw();say(`${esc(d.n)} appreciated it. Morale up.`)}
   else if(a==="word"){const issue=d.infr>(d.wordN||0)||(d.st.late||0)>(d.wordL||0);d.wordN=d.infr||0;d.wordL=d.st.late||0;if(issue){d.at.comp=bClamp(d.at.comp+(Math.random()<.5?1:0));d.morale=Math.max(0,d.morale-2);draw();say(`You talked through the problem and wrote a short note of it. An informal chat comes before any formal step.`)}else{d.morale=Math.max(0,d.morale-4);draw();say(`There wasn't anything to talk about. ${esc(d.n)} felt picked on: morale down.`,"bad")}}
-  else if(a==="raise"){d.rate=+(d.rate+.5).toFixed(2);d.raise=G.day;d.morale=Math.min(100,d.morale+10);draw();say(`Pay now £${d.rate.toFixed(2)} an hour. Morale up. It adds about £${Math.round(.5*45*52).toLocaleString("en-GB")} a year to your wage bill.`)}
+  else if(a==="raise"){d.rate=+(d.rate+.5).toFixed(2);d.raise=G.day;d.trust=Math.min(100,(d.trust==null?60:d.trust)+4);d.morale=Math.min(100,d.morale+10);draw();say(`Pay now £${d.rate.toFixed(2)} an hour. Morale up. It adds about £${Math.round(.5*45*52).toLocaleString("en-GB")} a year to your wage bill.`)}
   else if(a==="fine"){const dmg=(G.incl||[]).find(x=>x.dn===d.n&&x.k==="crash"&&!x.rec);if(!d.ded){say(`You can't just fine an employee. Taking money from wages is an unlawful deduction unless the law requires it, the written contract allowed it beforehand, or ${esc(d.n)} agrees in writing first. Use your disciplinary process instead.`,"bad")}
    else if(!dmg){say(`${esc(d.n)}'s contract has a deduction clause, but there's no damage to recover. Deductions aren't a punishment for behaviour.`,"bad")}
    else{dmg.rec=1;const amt=Math.min(250,G.insX||500);bPay(amt,`Recovered from ${d.n}'s wages under the contract (damage on ${bfds(dmg.day)})`,"maint");d.morale=Math.max(0,d.morale-15);draw();say(`Recovered £${amt} under the written deduction clause. It's lawful, but it costs goodwill: morale down sharply.`,"mid")}}
@@ -110,7 +113,7 @@ function bVehProf(id){const v=bVeh(id);if(!v)return;const V=BV[v.t],mk=BMAKE[v.t
  document.body.appendChild(el);setTimeout(()=>el.classList.add("on"),30)}
 // ---- squad view and finding drivers (Fleet > Drivers, Grow > Recruit) ----
 function bSquad(){const L=G.drv.filter(d=>!d.agency).map(bAttFix);if(!L.length)return"";const avg=d=>Math.round(BATT.reduce((a,[k])=>a+d.at[k],0)/BATT.length);
- return `<div class="gform squad"><h3 class="gfh">Your team <small>tap a driver for the full profile</small></h3><div class="sqt">${L.map(d=>`<button type="button" class="sqr" data-a="dprof" data-v="${d.id}">${bAvH(d.n)}<span class="sqn"><b>${esc(d.n)}</b><small>${esc(bTrait(d.tr)[1])} · ${esc(d.seen==="Not checked"?"?":d.seen)}${d.adr?" · ADR":""}</small></span><span class="sqa"><i class="${bAttCol(avg(d))}">${avg(d)}</i><small>avg</small></span><span class="sqm"><i class="dab"><i style="width:${d.morale}%"></i></i><small>morale</small></span></button>`).join("")}</div></div>`}
+ return `<div class="gform squad"><h3 class="gfh">Your team <small>tap a driver for the full profile</small></h3><div class="sqt">${L.map(d=>`<button type="button" class="sqr" data-a="dprof" data-v="${d.id}">${bAvH(d.n)}<span class="sqn"><b>${esc(d.n)}</b><small>${esc(bTrait(d.tr)[1])} · ${esc(d.seen==="Not checked"?"?":d.seen)}${d.adr?" · ADR":""}${typeof bSqTags==="function"?bSqTags(d):""}</small></span><span class="sqa"><i class="${bAttCol(avg(d))}">${avg(d)}</i><small>avg</small></span><span class="sqf ${BFORM(bForm(d))[1]}" title="Form: ${BFORM(bForm(d))[0]}">${bForm(d)>0?"▲":bForm(d)<0?"▼":"●"}<small>form</small></span><span class="sqm"><i class="dab"><i style="width:${d.morale}%"></i></i><small>morale</small></span></button>`).join("")}</div></div>`}
 function bScoutCard(c){if(!c.at)return"";const known=!c.unc;return `<div class="scout"><div class="scth"><b>${known?"Scout report":"What you know so far"}</b><small>${{board:"Job board advert",agency:"Recruitment agency",ref:"Referred by your driver",poach:`Works for ${c.rival||"a rival"}`}[c.src||"board"]}</small></div>
  <div class="scg">${BATT.map(([k,n])=>`<span title="${esc(n)}"><small>${BATS[k]}</small><b>${bRange(c,k)}</b></span>`).join("")}</div><p class="small">Trait: <b>${c.unc>2?"unknown":esc(bTrait(c.tr)[1])}</b></p>
  ${c.unc?`<div class="scb">${c.unc>1?`<button type="button" class="gmini" data-a="cint" data-v="${c.id}">Interview · 1 h</button>`:""}<button type="button" class="gmini" data-a="ctrial" data-v="${c.id}">Trial day · £180</button></div>`:""}</div>`}

@@ -10,7 +10,7 @@ function bHud(){const b=bBand(),clock=G.phase==="run"?ghm(G.t):G.phase==="plan"?
  <div><small>OCRS</small><span class="gband ${b[0]}"><i></i>${b[1]}</span></div></div></div>`}
 function bTabs(){const un=G.phone.filter(m=>!m.read||m.ans==null&&bNeedsAns(m)).length,oc=(G.pi&&G.pi.st!=="done"?1:0)+(G.mv&&G.mv.st==="booked"?1:0)+(G.vatR&&!G.vatR.sub?1:0)+(typeof bQDue==="function"&&bQDue()[1]?1:0);
  return `<div class="gtabs btabs">${[["today","Today",ic("sun")],["phone","Phone",ic("phone2"),un],["office","Office",ic("office"),oc],["fleet","Fleet",ic("truck")],["money","Money",ic("bank")],["grow","Grow",ic("plus")]].map(t=>`<button type="button" data-a="tab" data-v="${t[0]}" class="${G.tab===t[0]?"on":""}">${t[2]}<span>${t[1]}</span>${t[3]?`<em class="r">${t[3]}</em>`:""}</button>`).join("")}</div>`}
-const bNeedsAns=m=>m.kind==="def"||m.kind==="gd"||m.kind==="staff"||m.kind==="hol"||m.kind==="quit";
+const bNeedsAns=m=>m.kind==="def"||m.kind==="gd"||m.kind==="staff"||m.kind==="hol"||m.kind==="quit"||String(m.kind||"").startsWith("fm:");
 // ---------- start, setup ----------
 function bStartScr(){const s=bLoad();
  return `<div class="gstart"><div class="ghero">${bLorry("artic",{u:1.5})}</div><h1 class="h2">Transport Boss</h1><p class="muted">Build a haulage firm from nothing and run it to real UK rules. Cut corners and you'll answer to the traffic commissioner.</p>
