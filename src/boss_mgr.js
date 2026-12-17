@@ -16,7 +16,7 @@ function bAttGen(o,seed,rnd){const r=rnd||(n=>bAH(seed,n)),exp=Math.min(1,(o.yrs
 function bAttFix(d){if(!d||d.at)return d;const g=bAttGen(d,d.full+"|"+d.id);d.at=g.at;d.tr=d.tr||g.tr;d.st=d.st||{jobs:0,ot:0,late:0,km:0,lit:0,sick:0};return d}
 const bTrait=k=>BTRAIT.find(x=>x[0]===k)||BTRAIT[0];
 function bForm(d){if(!d||d.agency||!d.at)return 0;const m=d.morale==null?70:d.morale;let f=m>=80?2:m>=65?1:m>=45?0:m>=30?-1:-2;if((d.fat||0)>=70)f--;if(d.hp&&d.hp.pres<9&&(d.fat||0)>=55)f--;f+=d.dfo||0;if((G.feud||[]).some(x=>x.st!=="done"&&(x.a===d.id||x.b===d.id)))f--;return Math.max(-3,Math.min(2,f))}
-const bEff=(d,k)=>bClamp(d.at[k]+bForm(d)+((k==="comp"||k==="care")&&d.hp?Math.round((d.hp.prof-10)/4):0)+(typeof bPolEff==="function"?bPolEff(d,k):0));
+const bEff=(d,k)=>bClamp(d.at[k]+bForm(d)+((k==="comp"||k==="care")&&d.hp?Math.round((d.hp.prof-10)/4):0)+(typeof bPolEff==="function"?bPolEff(d,k):0)+(typeof bEffX==="function"?bEffX(d,k):0));
 const BFORM=f=>f>=2?["Excellent","atg"]:f===1?["Good","atg"]:f===0?["Steady","atm"]:f===-1?["Poor","atw"]:["Very poor","atb"];
 const bAttCol=v=>v>=15?"atg":v>=10?"atm":v>=6?"atw":"atb";
 function bMgrMig(){(G.drv||[]).forEach(bAttFix);G.ctr=G.ctr||{ded:0};G.scout=G.scout||[]}
@@ -29,8 +29,9 @@ function bCandFrom(src){const c=bCand(G.day);c.id=G.nid++;c.src=src;
  return c}
 const bRange=(c,k)=>{const u=c.unc||0,v=c.at[k];if(!u)return String(v);const a=Math.round(bAH("c"+c.id,k)*2*u),lo=bClamp(v-a),hi=bClamp(v-a+2*u);return lo===hi?String(lo):`${lo}–${hi}`};
 // ---- effects on the job ----
+const bEvLog=(d,k)=>{try{d.ev=(d.ev||[]).filter(e=>G.day-e[0]<=90);d.ev.push([G.day,k])}catch(e){}};
 let BBUILD=0;const _bBTM=bBuildTrip;bBuildTrip=function(d,j){BBUILD=1;try{return _bBTM(d,j)}finally{BBUILD=0}};
-const _bStartTM=bStartT;bStartT=function(d,js){let t=_bStartTM(d,js);try{if(BBUILD&&d&&d.at&&!d.agency){const p=Math.max(0,11-bEff(d,"time"))/28;if(Math.random()<p&&!(js[0]&&js[0].leg===2)){const late=[.25,.33,.5][gri(0,2)];t+=late;bMsg(d.n,`Sorry, running late this morning. Be in about ${Math.round(late*60)} minutes late.`,null,"rem")}}}catch(e){}return t};
+const _bStartTM=bStartT;bStartT=function(d,js){let t=_bStartTM(d,js);try{if(BBUILD&&d&&d.at&&!d.agency){const p=Math.max(0,11-bEff(d,"time"))/28;if(Math.random()<p&&!(js[0]&&js[0].leg===2)){const late=[.25,.33,.5][gri(0,2)];t+=late;bEvLog(d,"time");bMsg(d.n,`Sorry, running late this morning. Be in about ${Math.round(late*60)} minutes late.`,null,"rem")}}}catch(e){}return t};
 const _bEndM=bEndDay;bEndDay=function(){let pre=[];try{bMgrMig();pre=(G.trips||[]).map(tr=>({d:tr.d,v:tr.v,km:tr.segs.reduce((a,s)=>a+(s.km||0),0)}))}catch(e){}
  const r=_bEndM.apply(this,arguments);
  try{const R=G.res;pre.forEach(p=>{const d=bDrv(p.d),v=bVeh(p.v);if(!d||!v||d.agency||!d.at)return;bAttFix(d);
@@ -38,14 +39,14 @@ const _bEndM=bEndDay;bEndDay=function(){let pre=[];try{bMgrMig();pre=(G.trips||[
   if(Math.abs(adj)>=1)bPay(-adj,`Fuel: ${d.n}'s driving style (${adj>0?"heavy":"light"} on the pedal)`,"fuel");
   d.fat=Math.max(0,Math.min(100,(d.fat||0)+(10-bEff(d,"stam"))*.5));
   const h=d.hist[d.hist.length-1];if(h&&h.day===G.day&&bEff(d,"comp")<12&&Math.random()<(12-bEff(d,"comp"))/55){const i=h.s.findIndex((g,k)=>g[2]==="brk"&&g[1]-g[0]>=.74&&h.s[k+1]&&h.s[k+1][2]==="drive");
-   if(i>=0){const cut=gri(5,10)/60;h.s[i]=[h.s[i][0],h.s[i][1]-cut,"brk"];h.s[i+1]=[h.s[i+1][0]-cut,h.s[i+1][1],"drive"];h.inf=bInfDay(h.s);h.slip=1}}
-  if(bEff(d,"drv")<8&&Math.random()<.003*(8-bEff(d,"drv"))){bPay(-380,`Repair: ${v.reg} scraped a bollard at a delivery (${d.n})`,"maint");(G.incl=G.incl||[]).unshift({day:G.day,k:"crash",reg:v.reg,dn:d.n,id:G.nid++,ins:-1,rid:null});d.st.inc=(d.st.inc||0)+1;bMsg(d.n,`I clipped a bollard reversing onto the bay at the drop. Light damage to the ${v.reg}. Sorry.`,null,"rem")}});
-  if(R&&R.jobs)R.jobs.forEach(j=>{const d=G.drv.find(x=>x.n===j.d);if(!d||!d.at||j.transit)return;d.st.jobs++;if(j.ok&&!j.late)d.st.ot++;if(j.late)d.st.late++;const cu=bCust(j.c);if(cu)cu.rel=Math.max(.5,Math.min(1.15,(cu.rel||1)+(bEff(d,"cust")-10)*.002+(d.tr==="hothead"&&Math.random()<.08?-.04:0)))});
+   if(i>=0){const cut=gri(5,10)/60;h.s[i]=[h.s[i][0],h.s[i][1]-cut,"brk"];h.s[i+1]=[h.s[i+1][0]-cut,h.s[i+1][1],"drive"];h.inf=bInfDay(h.s);h.slip=1;bEvLog(d,"comp")}}
+  if(bEff(d,"drv")<8&&Math.random()<.003*(8-bEff(d,"drv"))){bPay(-380,`Repair: ${v.reg} scraped a bollard at a delivery (${d.n})`,"maint");(G.incl=G.incl||[]).unshift({day:G.day,k:"crash",reg:v.reg,dn:d.n,id:G.nid++,ins:-1,rid:null});d.st.inc=(d.st.inc||0)+1;bEvLog(d,"drv");bMsg(d.n,`I clipped a bollard reversing onto the bay at the drop. Light damage to the ${v.reg}. Sorry.`,null,"rem")}});
+  if(R&&R.jobs)R.jobs.forEach(j=>{const d=G.drv.find(x=>x.n===j.d);if(!d||!d.at||j.transit)return;d.st.jobs++;if(j.ok&&!j.late)d.st.ot++;if(j.late){d.st.late++;bEvLog(d,"lated")}const cu=bCust(j.c);if(cu)cu.rel=Math.max(.5,Math.min(1.15,(cu.rel||1)+(bEff(d,"cust")-10)*.002+(d.tr==="hothead"&&Math.random()<.08?-.04:0)))});
   if(bDow(G.day)===4)G.drv.forEach(d=>{if(!d.at||d.agency)return;if(d.age<55&&Math.random()<.08){const k=gpick(Object.keys(d.at));d.at[k]=bClamp(d.at[k]+1)}
    if(d.tr==="ambitious"&&G.day-(d.raise||d.start)>56)d.morale=Math.max(0,d.morale-2);if(d.tr==="loyal")d.morale=Math.min(100,d.morale+1)})}catch(e){console.error(e)}return r};
 const _bMorM=bMorning;bMorning=function(){_bMorM();try{bMgrMig();if(G.day<1)return;
- G.drv.forEach(d=>{if(!d.at||d.agency||d.sick||d.off||d.loc)return;if(Math.random()<Math.max(0,12-bEff(d,"rel"))*.0025){d.sick=1;d.st.sick++;G.jobs.forEach(j=>{if(j.date===G.day&&j.a&&j.a.d===d.id&&j.leg!==2)j.a=null});bMsg(d.n,"I'm not well. I won't make it in today, sorry.",null,"rem")}});
- const used=Object.values((G.vlog||{})[G.day-1]||[]);used.forEach(e=>{const d=bDrv(e.d),v=bVeh(e.v);if(!d||!v||!d.at)return;if(bEff(d,"care")<10&&Math.random()<(10-bEff(d,"care"))/30){v.faults.push({txt:gpick(["Brake light out, offside","Tyre cut, sidewall, axle 2","Mudguard bracket cracked","Number plate lamp out","Wiper blade split"]),sev:2,day:G.day,fixed:0,hidden:1})}})}catch(e){console.error(e)}};
+ G.drv.forEach(d=>{if(!d.at||d.agency||d.sick||d.off||d.loc)return;if(Math.random()<Math.max(0,12-bEff(d,"rel"))*.0025){d.sick=1;d.st.sick++;bEvLog(d,"rel");G.jobs.forEach(j=>{if(j.date===G.day&&j.a&&j.a.d===d.id&&j.leg!==2)j.a=null});bMsg(d.n,"I'm not well. I won't make it in today, sorry.",null,"rem")}});
+ const used=Object.values((G.vlog||{})[G.day-1]||[]);used.forEach(e=>{const d=bDrv(e.d),v=bVeh(e.v);if(!d||!v||!d.at)return;if(bEff(d,"care")<10&&Math.random()<(10-bEff(d,"care"))/30){v.faults.push({txt:gpick(["Brake light out, offside","Tyre cut, sidewall, axle 2","Mudguard bracket cracked","Number plate lamp out","Wiper blade split"]),sev:2,day:G.day,fixed:0,hidden:1,by:d.id});bEvLog(d,"care")}})}catch(e){console.error(e)}};
 // ---- driver profile ----
 function bDrvProf(id){const d=bAttFix(bDrv(id));if(!d)return;const st=d.st||{},tr=bTrait(d.tr),svc=G.day-d.start,fl=st.km?st.lit/st.km*100:null;
  const all=G.drv.filter(x=>x.st&&x.st.km>0),avgL=all.length?all.reduce((a,x)=>a+x.st.lit,0)/all.reduce((a,x)=>a+x.st.km,0)*100:null;

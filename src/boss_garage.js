@@ -7,7 +7,8 @@ const BGAR={
  svc:{n:"Westway Commercials",cap:2,lead:18,t:"Service",c:"£380"},
  mot:{n:"Westway ATF test lane",cap:1,lead:28,t:"Annual test",c:"£450 DVSA fee"},
  cal:{n:"Severn Tachograph Centre",cap:2,lead:12,t:"Tachograph calibration",c:"£120"},
- loler:{n:"LiftSafe examiners",cap:2,lead:12,t:"Tail lift examination (LOLER)",c:"£95"}};
+ loler:{n:"LiftSafe examiners",cap:2,lead:12,t:"Tail lift examination (LOLER)",c:"£95"},
+ rep:{n:"Westway Commercials",cap:2,lead:18,t:"Defect repairs",c:"parts and labour, one visit"}};
 const bGH=(a,b,c)=>{let h=2166136261;for(const ch of a+"|"+b+"|"+c){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return (h>>>0)};
 function bGbk(){G.gbk=G.gbk||[];return G.gbk}
 function bGFree(k,day){const g=BGAR[k],away=day-G.day;let n=0;for(let s=0;s<g.cap;s++){const off=bGH(g.n,day,s)%g.lead;if(away>off)n++}
@@ -22,7 +23,7 @@ function bGSheet(vid,k){const v=bVeh(vid),g=BGAR[k];if(!v||!g)return;const due=b
  const draw=()=>{const left=due!=null?due-G.day:null;
   el.innerHTML=`<div class="gsb gbk"><div class="gsh"><b>Book ${esc(v.reg)} in</b><small>${esc(g.t)} · ${esc(g.n)} · ${esc(g.c)}</small></div>
   ${ex?`<p class="gbkx">Already booked for <b>${bfds(ex.day)}</b>, taken in by ${esc((bDrv(ex.d)||{}).n||"a driver")}. Pick a new day to move it.</p>`:""}
-  ${due!=null?`<p class="gbkd ${left<0?"neg":left<=7?"warnc":""}">${left<0?`Overdue since ${bfds(due)}: book the first free day and keep the lorry off the road until then`:`Due by <b>${bfds(due)}</b> (${left} day${left===1?"":"s"})`}</p>`:`<p class="gbkd">Due by mileage: book it in before it's needed.</p>`}
+  ${k==="rep"&&typeof bDfRepHTML==="function"?bDfRepHTML(v):due!=null?`<p class="gbkd ${left<0?"neg":left<=7?"warnc":""}">${left<0?`Overdue since ${bfds(due)}: book the first free day and keep the lorry off the road until then`:`Due by <b>${bfds(due)}</b> (${left} day${left===1?"":"s"})`}</p>`:`<p class="gbkd">Due by mileage: book it in before it's needed.</p>`}
   <p class="small muted">The diary fills up as the date gets closer. Book two or three weeks ahead to get the day you want.</p>
   <h3 class="gh">Pick a day</h3><div class="gpgn"><button type="button" class="gmini" data-gp="-1" ${gpg?"":"disabled"} aria-label="Earlier weeks">${ic("chevl")}Earlier</button><b>${bfds(days[0]).split(" ").slice(1).join(" ")} – ${bfds(days[days.length-1]).split(" ").slice(1).join(" ")}</b><button type="button" class="gmini" data-gp="1" ${gpg<gmax-1?"":"disabled"} aria-label="Later weeks">Later${ic("chev")}</button></div><div class="gcal">${days.map(day=>{const f=bGFree(k,day),late=due!=null&&day>due,mine=ex&&ex.day===day;
    return `<button type="button" class="gcd${sel===day?" on":""}${late?" late":""}" data-day="${day}" ${f<1||mine?"disabled":""}><small>${bfds(day).split(" ")[0]}</small><b>${bfds(day).split(" ").slice(1).join(" ")}</b><span>${mine?"Booked":f<1?"Full":f+" free"}</span>${late?'<i>Late</i>':due===day?'<i class="dd">Due</i>':""}</button>`}).join("")}</div>
@@ -52,6 +53,7 @@ function bGFinish(b,auto){const v=bVeh(b.v);if(!v||b.done)return;b.done=1;
  if(b.k==="pmi"){if(v.insp===G.day)return;bActTask("ts","pmi"+b.v);const r=G.ts&&G.ts.r;if(r){r.fl=bPmiTruth(r);r.bm="laden";bActTask("pmis")}G.ts=null}
  else if(b.k==="mot"){if(v.test>G.day+300)return;bActTask("ts","mot"+b.v);if(G.ts){G.ts.o={lad:1};bActTask("motb")}G.ts=null}
  else if(b.k==="svc"||b.k==="cal")bActTask(b.k,String(b.v));
+ else if(b.k==="rep"&&typeof bDfGarFix==="function")bDfGarFix(v,b);
  else if(b.k==="loler"&&v.tl){v.tl.ex=G.day;v.tlF=0;bPay(-95,`Tail-lift thorough examination (LOLER), ${v.reg}`,"maint")}
  if(auto)v.hist.unshift({d:G.day,t:`${BGAR[b.k].t} done at ${BGAR[b.k].n}`})}
 const _bEndGar=bEndDay;bEndDay=function(){try{bGFor(G.day).forEach(b=>{if(!b.done)bGFinish(b,1)})}catch(e){console.error(e)}return _bEndGar.apply(this,arguments)};
@@ -62,7 +64,7 @@ const _bActGar=bAct;bAct=function(a,v,el){try{
  if((a==="cal"||a==="svc")&&v!=null&&bVeh(+v)){const b=bGFor(G.day).find(x=>x.v===+v&&x.k===a&&!x.done);if(b){b.done=1;bActTask(a,String(v));bSave();bRender();return}bGSheet(+v,a);return}
  if(a==="loler"&&v!=null&&bVeh(+v)){const b=bGFor(G.day).find(x=>x.v===+v&&x.k==="loler"&&!x.done);if(b){b.done=1;return _bActGar(a,v,el)}bGSheet(+v,"loler");return}
  if(a==="gbkx"){const b=bGbk().find(x=>x.id===+v);if(b&&!b.done){const short=b.day-G.day<=2;if(!confirm(`Cancel this booking?${short?" Cancelling within 2 days costs £50.":""}`))return;b.x=1;if(short)bPay(-50,`Late cancellation, ${BGAR[b.k].n}`,"maint");if(b.day===G.day){const ve=bVeh(b.v),d=bDrv(b.d);if(d){d.off=0;d.gar=0}if(ve)ve.vor=ve.pn?1:0}bSave();bRender()}return}
- if(a==="gbko"){const b=bGbk().find(x=>x.id===+v);if(b)bAct(b.k==="pmi"||b.k==="mot"?"ts":b.k,b.k==="pmi"||b.k==="mot"?b.k+b.v:String(b.v));return}
+ if(a==="gbko"){const b=bGbk().find(x=>x.id===+v);if(b&&b.k==="rep"){bGFinish(b,1);bSave();bRender();return}if(b)bAct(b.k==="pmi"||b.k==="mot"?"ts":b.k,b.k==="pmi"||b.k==="mot"?b.k+b.v:String(b.v));return}
  }catch(e){console.error(e)}return _bActGar(a,v,el)};
 const _bDSGar=bDrvStatus;bDrvStatus=function(d){if(d&&d.gar&&d.off&&!d.onhol)return["Garage run","p"];return _bDSGar(d)};
 const _bVFGar=bVehFits;bVehFits=function(v,jobs,d){const b=bGFor(G.day).find(x=>x.v===v.id&&!x.done);if(b)return`In the garage today (${BGAR[b.k].t.toLowerCase()})`;return _bVFGar(v,jobs,d)};
