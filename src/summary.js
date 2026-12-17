@@ -40,9 +40,9 @@ carr:[["RHA conditions","£1,300 per tonne"],["Not in contract","Liability can b
 const SUMBOX=(k,bare)=>SUM[k]?`<div class="lsum">${bare?"":`<p class="lsumh">${ic("bolt")}Summary</p>`}<dl>${SUM[k].map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl></div>`:"";
 function learnSheet(mi){
  const p=PATH[mi];
- $("#v-learn").innerHTML=`${BACK("learn/u"+(mi+1),"Unit "+(mi+1))}<div class="stack mt8"><div class="unit m${mi+1}"><div><p class="eyebrow">Unit ${mi+1} · summary sheet</p><h1 class="h2">${esc(p.m)}</h1></div><span class="prog">${p.k.length} topics</span></div>
+ $("#v-learn").innerHTML=`${BACK("learn/u"+(mi+1),ULAB(mi))}<div class="stack mt8"><div class="unit m${mi+1}"><div><p class="eyebrow">${ULAB(mi)} · summary sheet</p><h1 class="h2">${esc(p.m)}</h1></div><span class="prog">${p.k.length} topics</span></div>
  <p class="muted">Every key rule and figure from the ${p.k.length} lessons in this unit, as briefly as possible. Tap a topic name to open its lesson.</p>
  ${p.k.map((t,n)=>`<section class="card ssheet m${mi+1}"><a class="ssh" href="#learn/${t}"><span>${n+1}</span>${esc(T[t])}${ic("arrow")}</a>${SUMBOX(t,1)}</section>`).join("")}
- ${mi<PATH.length-1?`<a class="btn line wide" href="#learn/s${mi+2}">Next: Unit ${mi+2} summary sheet${ic("arrow")}</a>`:""}</div>`;
+ ${USAME(mi,mi+1)?`<a class="btn line wide" href="#learn/s${mi+2}">Next: ${ULAB(mi+1)} summary sheet${ic("arrow")}</a>`:""}</div>`;
  scrollTo(0,0);
 }

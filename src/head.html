@@ -142,7 +142,7 @@ details.more{margin-top:12px}
 details.more summary{cursor:pointer;font-weight:600;min-height:36px;display:flex;align-items:center;gap:6px;color:var(--ink)}
 .ring{display:block}
 .ring .t{stroke:var(--soft)}
-.m1{--mc:var(--blue)}.m2{--mc:var(--green)}.m3{--mc:var(--amber)}.m4{--mc:var(--purple)}.m5{--mc:var(--teal,#0a8f8f)}.m6{--mc:#c0396b}
+.m1{--mc:var(--blue)}.m2{--mc:var(--green)}.m3{--mc:var(--amber)}.m4{--mc:var(--purple)}.m5{--mc:var(--teal,#0a8f8f)}.m6{--mc:#c0396b}.m7{--mc:#0f766e}.m8{--mc:#b45309}.m9{--mc:#4338ca}.m10{--mc:#be123c}.m11{--mc:#0369a1}
 
 /* home */
 .hello{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 20px;align-items:end}
@@ -534,7 +534,7 @@ body.focus .asof{display:none!important}
 .lmeta.big{font-size:15px;margin-top:16px}
 .lres{display:grid;gap:6px}
 .lgo{background:var(--mc);font-size:17px;min-height:54px}
-#v-session.m1,#v-session.m2,#v-session.m3,#v-session.m4,#v-session.m5,#v-session.m6{--x:0}
+#v-session.m1,#v-session.m2,#v-session.m3,#v-session.m4,#v-session.m5,#v-session.m6,#v-session.m7,#v-session.m8,#v-session.m9,#v-session.m10,#v-session.m11{--x:0}
 .lbody{padding:8px 0 190px}
 .lscr{animation:lin .28s ease-out}
 .lscr.rev{animation:linr .28s ease-out}
@@ -2030,6 +2030,7 @@ dl dt{overflow-wrap:anywhere;min-width:0}
 /* Study extras (Dec 2026): listen, key figures, calculations */
 .utiles{grid-template-columns:repeat(3,1fr)}
 @media(max-width:620px){.utiles{grid-template-columns:1fr 1fr}}
+.utiles.n4{grid-template-columns:repeat(4,1fr)}@media(max-width:620px){.utiles.n4{grid-template-columns:1fr 1fr}}
 @media(min-width:760px){.hubmodes>:last-child:nth-child(3n+1){grid-column:1/-1}}
 .kfhd{display:flex;justify-content:space-between;align-items:center}
 .kfst{display:inline-flex;align-items:center;gap:4px;font-weight:800;color:var(--mc)}.kfst svg{width:18px;height:18px}
@@ -2699,6 +2700,11 @@ body.gm .bvst em.bkp{background:color-mix(in srgb,#16a34a 12%,var(--card));color
 }
 @media (min-width:1024px) and (max-width:1199px){body.gm{--rw:210px;--px:22px}body.gm .nhub{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 @media (min-width:1600px){body.gm .nhub{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+
+/* NEBOSH course on the units page */
+.crsh{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.crsh .h2{display:flex;align-items:center;gap:10px}
+.crsh .h2::before{content:"";width:6px;height:22px;border-radius:3px;background:#0f766e}
 </style>
 </head>
 <body>

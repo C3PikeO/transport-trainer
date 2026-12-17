@@ -162,7 +162,7 @@ const KF=[
 const KFS={};// running state
 const kfUnit=t=>PATH.findIndex(p=>p.k.includes(t))+1;
 function kfStart(u,only){
- const pool=KF.filter(r=>!u||kfUnit(r[0])===u);let deck;
+ const pool=KF.filter(r=>u?kfUnit(r[0])===u:!NEB.has(r[0]));let deck;
  if(only&&only.length)deck=shuffle(only);
  else{const by={};pool.forEach(r=>(by[r[0]]=by[r[0]]||[]).push(r));Object.values(by).forEach(a=>a.splice(0,a.length,...shuffle(a)));
   deck=[];const ks=shuffle(Object.keys(by)),n=Math.min(u?12:15,pool.length);while(deck.length<n)for(const k of ks){if(deck.length>=n)break;const r=by[k].shift();if(r)deck.push(r)}}
@@ -170,7 +170,7 @@ function kfStart(u,only){
  kfDraw();
 }
 function kfView(){return $(KFS.u?"#v-learn":"#v-practise")}
-function kfBack(){return KFS.u?BACK("learn/u"+KFS.u,"Unit "+KFS.u):BACK("practise","Practise")}
+function kfBack(){return KFS.u?BACK("learn/u"+KFS.u,ULAB(KFS.u-1)):BACK("practise","Practise")}
 const kfGone=()=>{if(location.hash===KFS.h)return false;clearInterval(KFS.t);KFS.t=null;return true};
 function kfDraw(){
  clearInterval(KFS.t);if(kfGone())return;const V=kfView(),r=KFS.deck[KFS.i];if(!V)return;
@@ -225,7 +225,7 @@ function lsAudio(){
 function lsLoad(autoplay){
  const k=lsTracks(LS.u)[LS.ti];if(!k)return;const sc=VID[k].s[LS.si];if(!sc)return;
  const a=lsAudio();clearTimeout(LS.gap);LS.gap=null;a.src=lsSrc(k,LS.si,LS.part==="f");a.playbackRate=LS.rate;LS.cue=-1;
- if("mediaSession" in navigator&&window.MediaMetadata)try{navigator.mediaSession.metadata=new MediaMetadata({title:sc.h||T[k],artist:T[k],album:"Unit "+LS.u+": "+PATH[LS.u-1].m})}catch(e){}
+ if("mediaSession" in navigator&&window.MediaMetadata)try{navigator.mediaSession.metadata=new MediaMetadata({title:sc.h||T[k],artist:T[k],album:ULAB(LS.u-1)+": "+PATH[LS.u-1].m})}catch(e){}
  lsPaint();
  if(autoplay){const p=a.play();if(p&&p.catch)p.catch(()=>{LS.playing=false;lsCtl()})}
 }
@@ -273,7 +273,7 @@ function learnListen(mi){
  const u=mi+1,p=PATH[mi],tr=lsTracks(u);
  if(LS.u!==u){lsStop();Object.assign(LS,{u,ti:0,si:0,part:"b"})}
  const d=lsDone(),mins=tr.reduce((a,k)=>a+lsMins(k),0),auto=SLS("tt_lsa")!==false;
- $("#v-learn").innerHTML=`${BACK("learn/u"+u,"Unit "+u)}<div class="stack mt8 ls m${u}"><div class="unit m${u}"><div><p class="eyebrow">Unit ${u} · listen</p><h1 class="h2">${esc(p.m)}</h1></div><span class="prog">${tr.filter(k=>d.includes(k)).length} / ${tr.length}</span></div>
+ $("#v-learn").innerHTML=`${BACK("learn/u"+u,ULAB(u-1))}<div class="stack mt8 ls m${u}"><div class="unit m${u}"><div><p class="eyebrow">${ULAB(u-1)} · listen</p><h1 class="h2">${esc(p.m)}</h1></div><span class="prog">${tr.filter(k=>d.includes(k)).length} / ${tr.length}</span></div>
  <p class="muted">The video narration with no pictures, about ${mins} minutes in all. Good for the cab, the gym or a walk. Lock-screen controls work on most phones.</p>
  ${tr.length?`<div class="card lsplayer"><div id="lsnow"></div><p class="lscap" id="lscap" aria-live="polite"></p>
  <div class="lsctl"><button type="button" id="lsprev" aria-label="Previous scene">${ic("prev")}</button><button type="button" class="lspp" id="lspp" aria-label="Play">${ic("play")}</button><button type="button" id="lsnext" aria-label="Next scene">${ic("next")}</button></div>
@@ -401,13 +401,13 @@ function cxHome(){if(!CXS.p)return cxNew();cxDraw()}
 
 // ===================== Routing =====================
 {const _rL=renderLearn;renderLearn=function(k){
- const lm=/^l(\d)$/.exec(k||"");if(lm&&PATH[lm[1]-1])return learnListen(+lm[1]-1);
- const fm=/^f(\d)$/.exec(k||"");if(fm&&PATH[fm[1]-1])return kfStart(+fm[1]);
+ const lm=/^l(\d+)$/.exec(k||"");if(lm&&PATH[lm[1]-1])return learnListen(+lm[1]-1);
+ const fm=/^f(\d+)$/.exec(k||"");if(fm&&PATH[fm[1]-1])return kfStart(+fm[1]);
  return _rL(k)}}
 {const _rP=renderPractise;renderPractise=function(sub){
  if(sub==="figures")return kfStart(0);
  if(sub==="calc")return cxHome();
  _rP(sub);
  const hm2=$("#v-practise .hubmodes");if(hm2&&!hm2.querySelector("[data-x2]"))hm2.insertAdjacentHTML("beforeend",
- `<a class="mode m3" data-x2 href="#practise/figures" style="text-decoration:none;color:inherit"><span class="mi">${ic("hash")}</span><span><b>Key figures</b><span class="small">Fast-fire drill on the numbers: limits, fees, weights and deadlines.</span><span class="meta" style="display:block">15 a round · ${KF.length} figures</span></span></a>
+ `<a class="mode m3" data-x2 href="#practise/figures" style="text-decoration:none;color:inherit"><span class="mi">${ic("hash")}</span><span><b>Key figures</b><span class="small">Fast-fire drill on the numbers: limits, fees, weights and deadlines.</span><span class="meta" style="display:block">15 a round · ${KF.filter(r=>!NEB.has(r[0])).length} figures</span></span></a>
  <a class="mode m2" data-x2 href="#practise/calc" style="text-decoration:none;color:inherit"><span class="mi">${ic("calc")}</span><span><b>Calculations</b><span class="small">Step-by-step costing, hours and money sums with new numbers each time.</span><span class="meta" style="display:block">${Object.keys(CX).length} kinds of sum</span></span></a>`)}}

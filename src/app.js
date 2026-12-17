@@ -1,4 +1,10 @@
-const EXQ=()=>Q.filter(q=>!XT.has(q.t));
+// Courses: units with c:"neb" are the NEBOSH General Certificate; everything else is the TM CPC.
+const NEBU=PATH.map((p,i)=>p.c==="neb"?i:-1).filter(i=>i>=0),NEB0=NEBU.length?NEBU[0]:PATH.length;
+const NEB=new Set(PATH.filter(p=>p.c==="neb").flatMap(p=>p.k));
+const isNebU=mi=>!!(PATH[mi]&&PATH[mi].c==="neb");
+const ULAB=mi=>isNebU(mi)?"NEBOSH unit "+(mi-NEB0+1):"Unit "+(mi+1);
+const TMQ=()=>Q.filter(q=>!NEB.has(q.t));
+const EXQ=()=>Q.filter(q=>!XT.has(q.t)&&!NEB.has(q.t));
 // ---------- helpers ----------
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -8,7 +14,7 @@ const srcLink=k=>SRC[k]?`<a href="${SRC[k][1]}" target="_blank" rel="noopener">$
 const NAME={D:"Drive",B:"Break",O:"Other work",R:"Rest"};
 const SCK=[["breaks"],["breaks"],["breaks"],["hours","breaks"],["wt"],["wt"],["breaks"],["hours"],["gb","wt"],["breaks"],["breaks"],["wt"],["weekly"]];
 SC.forEach((s,i)=>s.k=SCK[i]||[]);
-const TOP=PATH.flatMap(p=>p.k);
+const TOP=PATH.filter(p=>p.c!=="neb").flatMap(p=>p.k),TOPA=PATH.flatMap(p=>p.k);
 const MODI=k=>PATH.findIndex(p=>p.k.includes(k));
 const MODOF=k=>(PATH[MODI(k)]||{}).m||"";
 const MC=k=>"m"+(MODI(k)+1);
@@ -48,7 +54,7 @@ function streak(){let d=today(),n=0;if(!active(d))d--;while(active(d)){n++;d--}r
 function bestStreak(){const ds=Object.keys(st.hist).map(Number).filter(active).sort((a,b)=>a-b);let b=0,c=0,p=null;ds.forEach(d=>{c=p!==null&&d===p+1?c+1:1;b=Math.max(b,c);p=d});return b}
 const level=()=>{const x=xpTotal();return {n:Math.floor(x/250)+1,in:x%250}};
 function addXP(n){const d=today(),h=H(d).slice();h[2]=(h[2]||0)+n;st.hist[d]=h}
-function pickNew(n){if(n<=0)return [];const rd=k=>st.learn[k]&&st.learn[k].r?0:1;return Q.filter(q=>!st.q[q.id]).sort((a,b)=>rd(a.t)-rd(b.t)||TOP.indexOf(a.t)-TOP.indexOf(b.t)||(+a.id.slice(1))-(+b.id.slice(1))).slice(0,n)}
+function pickNew(n){if(n<=0)return [];const rd=k=>st.learn[k]&&st.learn[k].r?0:1;return Q.filter(q=>!st.q[q.id]&&(!NEB.has(q.t)||rd(q.t)===0)).sort((a,b)=>rd(a.t)-rd(b.t)||TOPA.indexOf(a.t)-TOPA.indexOf(b.t)||(+a.id.slice(1))-(+b.id.slice(1))).slice(0,n)}
 const XP={knew:10,guess:6,wrong:2};
 function record(id,out){
  const d=today();let e=st.q[id];if(!e)e=[0,d,0,0,0,d];
@@ -242,16 +248,19 @@ function renderToday(){
 function lstate(k){const l=st.learn[k]||{};return l.d?"done":l.b?`Best check ${l.b}%`:l.r?"Lesson read":"Not started"}
 
 // ---------- hub pages: boxes that open one section at a time ----------
-const UC=["var(--blue)","var(--green)","var(--amber)","var(--purple)","#0a8f8f","#c0396b"];
+const UC=["var(--blue)","var(--green)","var(--amber)","var(--purple)","#0a8f8f","#c0396b","#0f766e","#b45309","#4338ca","#be123c","#0369a1"];
+const UICO=["users","shield","truck","chart","star","target","shield","users","chart","alert","bolt"];
+function UHUB(p,mi){const done=p.k.filter(t=>st.learn[t]&&st.learn[t].d).length,rd=Math.round(p.k.reduce((a,t)=>a+ready(t),0)/p.k.length);return {h:"learn/u"+(mi+1),c:UC[mi],i:UICO[mi]||"book",t:p.m,d:`${ULAB(mi)} · ${p.k.length} topics`,p:done/p.k.length*100,m:`${done} of ${p.k.length} done · ${rd}% ready`}}
+const USAME=(a,b)=>!!(PATH[a]&&PATH[b])&&isNebU(a)===isNebU(b);
 const HUB=items=>`<div class="hub">${items.map(x=>`<a class="hcard" href="#${x.h}" style="--tc:${x.c||"var(--blue)"}"><span class="hi">${ic(x.i)}</span><span class="ht"><b>${esc(x.t)}</b>${x.d?`<span class="hd">${esc(x.d)}</span>`:""}${x.p!=null?`<span class="hbar" aria-hidden="true"><i style="width:${Math.max(0,Math.min(100,x.p))}%"></i></span>`:""}${x.m?`<span class="hm">${esc(x.m)}</span>`:""}</span></a>`).join("")}</div>`;
 const BACK=(h,t)=>`<a class="back" href="#${h}">${ic("left")}${esc(t)}</a>`;
 const PHEAD=(t,d)=>`<div><h1 class="h2" style="font-size:26px">${esc(t)}</h1>${d?`<p class="muted mt8">${d}</p>`:""}</div>`;
 function renderLearn(k){
  if(k&&T[k])return learnTopic(k);
- const V=$("#v-learn"),um=/^u(\d)$/.exec(k||"");
+ const V=$("#v-learn"),um=/^u(\d+)$/.exec(k||"");
  if(um&&PATH[um[1]-1])return learnUnit(+um[1]-1);
- const vm=/^v(\d)$/.exec(k||"");if(vm&&PATH[vm[1]-1])return learnVids(+vm[1]-1);
- const sm=/^s(\d)$/.exec(k||"");if(sm&&PATH[sm[1]-1])return learnSheet(+sm[1]-1);
+ const vm=/^v(\d+)$/.exec(k||"");if(vm&&PATH[vm[1]-1])return learnVids(+vm[1]-1);
+ const sm=/^s(\d+)$/.exec(k||"");if(sm&&PATH[sm[1]-1])return learnSheet(+sm[1]-1);
  if(k==="about"){V.innerHTML=`${BACK("learn","Staff training")}<div class="stack mt8">
  <div class="card"><h2 class="h2">How the path works</h2><div class="legend mt8"><span><i style="background:var(--blue)"></i>Done or current</span><span><i style="background:var(--soft);border:1px solid var(--line)"></i>Still to do</span></div><p class="small mt8">Each topic has three steps: read the lesson, pass a check with 80%, then apply it. The ring round each circle is your readiness for that topic. You can open any topic at any time.</p></div>
  <div class="card"><h2 class="h2">About the exam</h2><div class="stack mt8" style="gap:10px"><div class="tile"><b style="font-size:16px">Paper 1 · knowledge test</b><span>Multiple choice, closed book, 2 hours. 40 marks, pass mark 28 (70%).</span></div><div class="tile"><b style="font-size:16px">Paper 2 · case study</b><span>Open book, 2 hours 15 minutes. 3 questions of 20 marks, pass mark 30. Based on case studies published in advance.</span></div><div class="tile"><b style="font-size:16px">Passing</b><span>Pass both papers. Fail one and you resit only that one.</span></div><div class="tile"><b style="font-size:16px">Check your exam body</b><span>This is the CILT(UK) format. Other awarding bodies may use a different number of questions, so check with yours.</span></div></div><p class="small mt8">Source: ${srcLink("cpc")}</p></div></div>`;return}
@@ -263,14 +272,16 @@ function renderLearn(k){
  V.innerHTML=`<div class="stack">${PHEAD("Staff training","Pick a unit. Each one has explainer videos, lessons, flashcards, a unit test and a summary sheet.")}
  ${due?`<a class="card dailyup" href="#today"><span class="nodeico">${ic("flame")}</span><span><b>${due} review${due===1?"":"s"} due today</b><br><span class="small">Keep what you've learned fresh. About ${Math.max(1,Math.round(due*.6))} min.</span></span>${ic("arrow")}</a>`:""}
  ${nk?`<a class="card nextup ${MC(nk)}" href="#${st.learn[nk]&&st.learn[nk].r?"learn":"lesson"}/${nk}"><span class="nodeico">${ic("book")}</span><span><span class="eyebrow">Continue · ${esc(MODOF(nk))}</span><br><b style="font-size:18px">${esc(T[nk])}</b><br><span class="small">${st.learn[nk]&&st.learn[nk].r?"Lesson read. Next: pass the check.":"Start with the lesson."}</span></span></a>`:""}
- ${HUB(PATH.map((p,mi)=>{const done=p.k.filter(t=>st.learn[t]&&st.learn[t].d).length,rd=Math.round(p.k.reduce((a,t)=>a+ready(t),0)/p.k.length);return {h:"learn/u"+(mi+1),c:UC[mi],i:["users","shield","truck","chart","star","target"][mi]||"book",t:p.m,d:`Unit ${mi+1} · ${p.k.length} topics`,p:done/p.k.length*100,m:`${done} of ${p.k.length} done · ${rd}% ready`}}).concat([
+ ${HUB(PATH.map((p,mi)=>[p,mi]).filter(([p])=>p.c!=="neb").map(([p,mi])=>UHUB(p,mi)).concat([
   {h:"learn/about",c:"var(--rest)",i:"info",t:"How it works and the exam",d:"The three steps, and the Paper 1 and Paper 2 format"},
-  {h:"learn/terms",c:"var(--rest)",i:"book",t:"Key terms",d:"Searchable glossary of the words used"}]))}</div>`;
+  {h:"learn/terms",c:"var(--rest)",i:"book",t:"Key terms",d:"Searchable glossary of the words used"}]))}
+ ${NEBU.length?`<div class="crsh"><h2 class="h2">NEBOSH General Certificate</h2><p class="muted mt8">Health and safety, built on the NEBOSH National General Certificate syllabus: 11 elements in ${NEBU.length} units. Separate from your TM CPC, so it doesn't count towards your exam readiness or mock exams.</p></div>
+ ${HUB(NEBU.map(mi=>UHUB(PATH[mi],mi)).concat([{h:"learn/nbexam",c:"var(--rest)",i:"info",t:"How NEBOSH is assessed",d:"The GNC1 open-book exam and the GNC2 risk assessment"}]))}`:""}</div>`;
 }
 const UTILES=mi=>{const p=PATH[mi],vk=p.k.filter(k=>typeof VID!=="undefined"&&VID[k]),u=mi+1,w=vk.filter(vWatched).length;
- return `<div class="utiles m${u}"><a class="utile" href="#learn/v${u}"><span class="ui">${ic("film")}</span><b>Videos</b><span>${vk.length?`${w} of ${vk.length} watched`:"Coming soon"}</span></a>
+ return `<div class="utiles m${u}${vk.length?"":" n4"}">${vk.length?`<a class="utile" href="#learn/v${u}"><span class="ui">${ic("film")}</span><b>Videos</b><span>${w} of ${vk.length} watched</span></a>`:""}
  <button type="button" class="utile" data-ucards="${u}"><span class="ui">${ic("cards")}</span><b>Flashcards</b><span>${Q.filter(q=>p.k.includes(q.t)).length} cards</span></button>
- <a class="utile" href="#learn/l${u}"><span class="ui">${ic("ear")}</span><b>Listen</b><span>${vk.length?"Audio only":"Coming soon"}</span></a>
+ ${vk.length?`<a class="utile" href="#learn/l${u}"><span class="ui">${ic("ear")}</span><b>Listen</b><span>Audio only</span></a>`:""}
  <a class="utile" href="#learn/f${u}"><span class="ui">${ic("hash")}</span><b>Key figures</b><span>${(()=>{const b=(SLS("tt_kfb")||{})["u"+u];return b!=null?"Best "+b+"%":"Fast-fire drill"})()}</span></a>
  <button type="button" class="utile" data-utest="${u}"><span class="ui">${ic("target")}</span><b>Unit test</b><span>${st.ut&&st.ut[u]!=null?`Best ${st.ut[u]}%`:"20 questions"}</span></button>
  <a class="utile" href="#learn/s${u}"><span class="ui">${ic("doc")}</span><b>Summary sheet</b><span>Key rules and figures</span></a></div>`};
@@ -283,21 +294,21 @@ function utPick(u,n){const p=PATH[u-1],pool=Q.filter(q=>p.k.includes(q.t));let H
  const keep=Math.max(0,pool.length-n);H[u]=[...out.map(q=>q.id),...(H[u]||[]).filter(id=>!out.some(q=>q.id===id))].slice(0,keep);
  try{localStorage.setItem("tt_uth",JSON.stringify(H))}catch(e){}return shuffle(out)}
 function unitTest(u){const p=PATH[u-1];
- session(utPick(u,20),{mode:"quiz",label:`Unit ${u} test`,back:"learn/u"+u,title:`Unit ${u} test complete`,again:["Take another",()=>unitTest(u)],done:R=>{st.ut=st.ut||{};st.ut[u]=Math.max(st.ut[u]||0,pct(R.right,R.deck.length));return 0}});
+ session(utPick(u,20),{mode:"quiz",label:`${ULAB(u-1)} test`,back:"learn/u"+u,title:`${ULAB(u-1)} test complete`,again:["Take another",()=>unitTest(u)],done:R=>{st.ut=st.ut||{};st.ut[u]=Math.max(st.ut[u]||0,pct(R.right,R.deck.length));return 0}});
 }
 function learnVids(mi){const p=PATH[mi],u=mi+1;
- $("#v-learn").innerHTML=`${BACK("learn/u"+u,"Unit "+u)}<div class="stack mt8"><div class="unit m${u}"><div><p class="eyebrow">Unit ${u} · explainer videos</p><h1 class="h2">${esc(p.m)}</h1></div><span class="prog">${p.k.filter(vWatched).length} / ${p.k.filter(k=>VID[k]).length}</span></div>
+ $("#v-learn").innerHTML=`${BACK("learn/u"+u,ULAB(mi))}<div class="stack mt8"><div class="unit m${u}"><div><p class="eyebrow">${ULAB(mi)} · explainer videos</p><h1 class="h2">${esc(p.m)}</h1></div><span class="prog">${p.k.filter(vWatched).length} / ${p.k.filter(k=>VID[k]).length}</span></div>
  <p class="muted">Short narrated explainers with a quick question in each. Tap one to play.</p>
  <div class="vlist">${p.k.map((k,n)=>VID[k]?`<button type="button" class="vrow m${u}" data-vid="${k}"><span class="vth">${ic("play")}</span><span class="vtx"><b>${esc(T[k])}</b><span class="small">${n+1} of ${p.k.length} · about ${vidMins(k)} min${vWatched(k)?" · watched":""}</span></span>${vWatched(k)?`<span class="vok">${ic("check")}</span>`:""}</button>`:`<div class="vrow m${u} off"><span class="vth">${ic("film")}</span><span class="vtx"><b>${esc(T[k])}</b><span class="small">Video coming soon · <a href="#lesson/${k}">read the lesson</a></span></span></div>`).join("")}</div>
- ${mi<PATH.length-1?`<a class="btn line wide" href="#learn/v${u+1}">Next: Unit ${u+1} videos${ic("arrow")}</a>`:""}</div>`;
+ ${USAME(mi,mi+1)&&PATH[mi+1].k.some(k=>VID[k])?`<a class="btn line wide" href="#learn/v${u+1}">Next: ${ULAB(mi+1)} videos${ic("arrow")}</a>`:""}</div>`;
 }
 function learnUnit(mi){
- const p=PATH[mi],nk=nextTopic(),zz=[0,1,1.5,1,0,-1,-1.5,-1],done=p.k.filter(t=>st.learn[t]&&st.learn[t].d).length;
- $("#v-learn").innerHTML=`${BACK("learn","Staff training")}<div class="stack mt8"><div class="unit m${mi+1}"><div><p class="eyebrow">Unit ${mi+1}${mi===PATH.length-1&&typeof XT!=="undefined"&&XT.has(p.k[0])?" · not in the exam":""}</p><h1 class="h2">${esc(p.m)}</h1></div><span class="prog">${done} / ${p.k.length}</span></div>
+ const p=PATH[mi],nk=isNebU(mi)?NEBU.flatMap(i=>PATH[i].k).find(k=>!(st.learn[k]&&st.learn[k].d)):nextTopic(),zz=[0,1,1.5,1,0,-1,-1.5,-1],done=p.k.filter(t=>st.learn[t]&&st.learn[t].d).length;
+ $("#v-learn").innerHTML=`${BACK("learn","Staff training")}<div class="stack mt8"><div class="unit m${mi+1}"><div><p class="eyebrow">${ULAB(mi)}${typeof XT!=="undefined"&&p.k.every(k=>XT.has(k))?" · not in the exam":""}</p><h1 class="h2">${esc(p.m)}</h1></div><span class="prog">${done} / ${p.k.length}</span></div>
  ${UTILES(mi)}
  <div class="path">${p.k.map((t,n)=>{const x=zz[n%8],l=st.learn[t]||{},cls=l.d?"done":t===nk?"cur":"",r=ready(t)/100;return `<a class="node m${mi+1} ${cls}" href="#learn/${t}" style="--x:${x}" aria-label="${esc(T[t])}: ${esc(lstate(t))}, ${ready(t)}% ready">${t===nk?`<span class="bubble">${l.r?"Continue":"Start"}</span>`:""}<span class="disc">${ring(r,78,6,"var(--mc)")}<span class="face">${l.d?ic("check"):t===nk?ic("book"):n+1}</span></span><span class="lbl">${esc(T[t])}</span><span class="st">${esc(lstate(t))} · ${ready(t)}%</span></a>`}).join("")}</div>
- <a class="btn ghost wide" href="#learn/s${mi+1}">${ic("doc")}Unit ${mi+1} summary sheet</a>
- ${mi<PATH.length-1?`<a class="btn line wide" href="#learn/u${mi+2}">Next unit: ${esc(PATH[mi+1].m)}${ic("arrow")}</a>`:""}</div>`;
+ <a class="btn ghost wide" href="#learn/s${mi+1}">${ic("doc")}${ULAB(mi)} summary sheet</a>
+ ${USAME(mi,mi+1)?`<a class="btn line wide" href="#learn/u${mi+2}">Next unit: ${esc(PATH[mi+1].m)}${ic("arrow")}</a>`:""}</div>`;
 }
 function topicQuiz(k,back){
  session(shuffle(Q.filter(q=>q.t===k)).slice(0,20),{mode:"quiz",label:T[k],back:back||"practise",title:`${T[k]} practice`,again:["Go again",()=>topicQuiz(k,back)]});
@@ -345,19 +356,19 @@ function startP(m){
  if(m==="case"){location.hash="practise/case";return}
  if(m==="p2"){location.hash="practise/p2";return}
  const again=["Go again",()=>startP(m)];
- if(m==="quick")return session(shuffle(Q).slice(0,20),{mode:"quiz",label:"Quick test",back:"practise",title:"Quick test complete",again});
- if(m==="exam")return session(shuffle(Q.filter(q=>!XT.has(q.t))).slice(0,40),{mode:"exam",label:"Paper 1 mock exam",mins:120,pass:28,back:"practise",again:["Sit another",()=>startP(m)]});
- if(m==="weak"){let d=shuffle(Q.filter(q=>!isM(q.id))).sort((a,b)=>((st.q[b.id]||[0,0,0,0])[3])-((st.q[a.id]||[0,0,0,0])[3])).slice(0,20);if(!d.length)d=shuffle(Q).slice(0,20);return session(d,{mode:"quiz",label:"Weak spots",back:"practise",title:"Weak spots done",again})}
- if(m==="hard")return session(shuffle(Q.filter(q=>q.h)).slice(0,20),{mode:"quiz",label:"Work it out",back:"practise",title:"Applied set complete",again});
+ if(m==="quick")return session(shuffle(TMQ()).slice(0,20),{mode:"quiz",label:"Quick test",back:"practise",title:"Quick test complete",again});
+ if(m==="exam")return session(shuffle(EXQ()).slice(0,40),{mode:"exam",label:"Paper 1 mock exam",mins:120,pass:28,back:"practise",again:["Sit another",()=>startP(m)]});
+ if(m==="weak"){let d=shuffle(TMQ().filter(q=>!isM(q.id))).sort((a,b)=>((st.q[b.id]||[0,0,0,0])[3])-((st.q[a.id]||[0,0,0,0])[3])).slice(0,20);if(!d.length)d=shuffle(TMQ()).slice(0,20);return session(d,{mode:"quiz",label:"Weak spots",back:"practise",title:"Weak spots done",again})}
+ if(m==="hard")return session(shuffle(TMQ().filter(q=>q.h)).slice(0,20),{mode:"quiz",label:"Work it out",back:"practise",title:"Applied set complete",again});
 }
 
 // flashcards
 let cdeck=[],ci=0,flip=false;
 function cards(){
  const el=$("#v-practise");
- const um=/^u(\d)$/.exec(cardsTopic),pool=k=>k==="all"?Q.slice():k==="weak"?Q.filter(q=>!isM(q.id)):um?Q.filter(q=>PATH[um[1]-1].k.includes(q.t)):Q.filter(q=>q.t===k);
- cdeck=shuffle(pool(cardsTopic));if(!cdeck.length)cdeck=shuffle(Q);ci=0;flip=false;
- el.innerHTML=`${um?BACK("learn/u"+um[1],"Unit "+um[1]):T[cardsTopic]?BACK("learn/"+cardsTopic,T[cardsTopic]):BACK("practise","Practise")}<div class="card mt8" style="max-width:760px"><div class="row" style="justify-content:space-between"><h1 class="h2">Flashcards</h1><span class="small" id="cpos"></span></div><div class="row mt"><select id="ctopic" aria-label="Flashcard topic"><option value="all">All topics</option><option value="weak">Not yet mastered</option>${PATH.map((p,mi)=>`<optgroup label="${esc(p.m)}"><option value="u${mi+1}">Whole of unit ${mi+1}</option>${p.k.map(k=>`<option value="${k}">${esc(T[k])}</option>`).join("")}</optgroup>`).join("")}</select></div>
+ const um=/^u(\d+)$/.exec(cardsTopic),pool=k=>k==="all"?TMQ():k==="weak"?TMQ().filter(q=>!isM(q.id)):k==="neb"?Q.filter(q=>NEB.has(q.t)):um?Q.filter(q=>PATH[um[1]-1].k.includes(q.t)):Q.filter(q=>q.t===k);
+ cdeck=shuffle(pool(cardsTopic));if(!cdeck.length)cdeck=shuffle(TMQ());ci=0;flip=false;
+ el.innerHTML=`${um?BACK("learn/u"+um[1],ULAB(um[1]-1)):T[cardsTopic]?BACK("learn/"+cardsTopic,T[cardsTopic]):BACK("practise","Practise")}<div class="card mt8" style="max-width:760px"><div class="row" style="justify-content:space-between"><h1 class="h2">Flashcards</h1><span class="small" id="cpos"></span></div><div class="row mt"><select id="ctopic" aria-label="Flashcard topic"><option value="all">All TM CPC topics</option><option value="weak">TM CPC: not yet mastered</option>${NEBU.length?`<option value="neb">All NEBOSH topics</option>`:""}${PATH.map((p,mi)=>`<optgroup label="${isNebU(mi)?"NEBOSH: ":""}${esc(p.m)}"><option value="u${mi+1}">Whole of ${ULAB(mi).replace(/^Unit/,"unit")}</option>${p.k.map(k=>`<option value="${k}">${esc(T[k])}</option>`).join("")}</optgroup>`).join("")}</select></div>
  <div class="flash mt" id="flash" role="button" tabindex="0" aria-label="Flip card"></div><div class="row mt"><button class="btn line" id="cprev" type="button">${ic("left")}Back</button><button class="btn" id="cflip" type="button" style="flex:1">Flip</button><button class="btn line" id="cnext" type="button">Next${ic("arrow")}</button></div><p class="kbd">Keys: space flips, arrows move.</p></div>`;
  $("#ctopic").value=cardsTopic;
  $("#ctopic").addEventListener("change",e=>{cardsTopic=e.target.value;cards()});
@@ -483,12 +494,12 @@ function renderProgress(sub){
  if(sub==="tests"){V.innerHTML=`${bk}<div class="stack mt8"><div class="card"><h1 class="h2">Test history</h1>${ex.length?`<ul class="hist mt">${ex.map(x=>{const p=pct(x.s,x.n);return `<li><span>${new Date(x.t).toLocaleDateString("en-GB",{day:"numeric",month:"short"})} · ${esc(x.m)}</span><span><b>${x.s}/${x.n}</b> ${p}% ${x.n===40?(x.s>=28?'<span class="tag good">Pass</span>':'<span class="tag bad">Below 28</span>'):""}</span></li>`}).join("")}</ul>`:`<p class="small mt8">No tests yet. Try a quick test or a mock exam in Practise.</p>`}</div>
  <div class="card"><h2 class="h2">Paper 2 mock papers</h2><ul class="hist mt">${P2.map((p,pi)=>{const sc=p.q.map((_,qi)=>(st.p2||{})[p.id+qi]),d=sc.filter(x=>x!=null).length,t=sc.reduce((s,x)=>s+(x||0),0);return `<li><span><a href="#practise/p2/${pi}">${esc(p.name)}</a></span><span>${d?`<b>${t}/60</b> <span class="small">${d} of 3 marked</span> ${d===3&&t>=30?'<span class="tag good">Pass</span>':""}`:'<span class="small">Not tried</span>'}</span></li>`}).join("")}</ul></div>
  <div class="card"><h2 class="h2">Short case questions</h2><ul class="hist mt">${CS.map((_,i)=>`<li><span>Question ${i+1}</span><span>${st.cs[i]?`<b>${st.cs[i]}/20</b> ${st.cs[i]>=10?'<span class="tag good">Pass</span>':""}`:'<span class="small">Not tried</span>'}</span></li>`).join("")}</ul></div></div>`;return}
- if(sub==="readiness"){V.innerHTML=`${bk}<div class="card mt8"><h1 class="h2">Readiness by topic</h1><p class="small mt8">80% or more is exam-ready. Tap a topic to open it.</p><div class="mt">${PATH.map((p,mi)=>`<div class="mod">${esc(p.m)}</div>`+p.k.map(k=>{const r=ready(k);return `<a class="mrow m${mi+1}" href="#learn/${k}" style="display:block;text-decoration:none;color:inherit"><div><span>${esc(T[k])}${r>=80?' <span class="tag good">Ready</span>':""}</span><span>${r}%</span></div><div class="bar"><i style="width:${r}%"></i></div></a>`}).join("")).join("")}</div></div>`;return}
+ if(sub==="readiness"){V.innerHTML=`${bk}<div class="card mt8"><h1 class="h2">Readiness by topic</h1><p class="small mt8">80% or more is exam-ready. Tap a topic to open it.</p><div class="mt">${PATH.map((p,mi)=>`<div class="mod">${isNebU(mi)?"NEBOSH · ":""}${esc(p.m)}</div>`+p.k.map(k=>{const r=ready(k);return `<a class="mrow m${mi+1}" href="#learn/${k}" style="display:block;text-decoration:none;color:inherit"><div><span>${esc(T[k])}${r>=80?' <span class="tag good">Ready</span>':""}</span><span>${r}%</span></div><div class="bar"><i style="width:${r}%"></i></div></a>`}).join("")).join("")}</div></div>`;return}
  if(sub==="data"){V.innerHTML=`${bk}<div class="mt8">${acctHTML()}</div>`;wireReset();acctWire();return}
  const rdy=readyOf(EXQ()),cases=CS.filter((_,i)=>st.cs[i]).length;
  V.innerHTML=`<div class="stack">
  <div class="card"><div class="lvl"><div class="badge">${L.n}</div><div style="flex:1"><p class="eyebrow">Level ${L.n}</p><h1 class="h2">${xpTotal()} XP earned</h1><div class="bar mt8"><i style="width:${L.in/250*100}%;background:var(--gold)"></i></div><p class="small mt8">${250-L.in} XP to level ${L.n+1}</p></div></div>
- <div class="tiles mt"><div class="tile"><b style="color:var(--flame)">${streak()}</b><span>day streak (best ${bestStreak()})</span></div><div class="tile"><b>${ans}</b><span>answers</span></div><div class="tile"><b>${ans?pct(cor,ans)+"%":"–"}</b><span>accuracy</span></div><div class="tile"><b>${Q.filter(q=>isM(q.id)).length}<span style="font-size:15px;color:var(--mute)"> / ${Q.length}</span></b><span>mastered</span></div><div class="tile"><b style="color:var(--blue)">${rdy}%</b><span>exam readiness</span></div></div></div>
+ <div class="tiles mt"><div class="tile"><b style="color:var(--flame)">${streak()}</b><span>day streak (best ${bestStreak()})</span></div><div class="tile"><b>${ans}</b><span>answers</span></div><div class="tile"><b>${ans?pct(cor,ans)+"%":"–"}</b><span>accuracy</span></div><div class="tile"><b>${TMQ().filter(q=>isM(q.id)).length}<span style="font-size:15px;color:var(--mute)"> / ${TMQ().length}</span></b><span>TM CPC mastered</span></div><div class="tile"><b style="color:var(--blue)">${rdy}%</b><span>exam readiness</span></div></div></div>
  ${HUB([
   {h:"progress/readiness",c:"var(--blue)",i:"target",t:"Readiness by topic",d:"Every topic's readiness, weakest to strongest",p:rdy,m:`${rdy}% exam-ready`},
   {h:"progress/tests",c:"var(--purple)",i:"clock",t:"Tests and case studies",d:"Mock exam and quick test scores",m:`${st.ex.length} tests · ${cases} of ${CS.length} case studies`},
