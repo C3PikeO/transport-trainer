@@ -292,36 +292,39 @@ const DGC=[
   {q:"Acid residues were found in the body after unloading. What must happen?",m:4,refs:["7.5.8.1","1.4.3.7"],pts:[["Clean the body as soon as possible, and before reloading",1],["The unloader makes sure it's cleaned and decontaminated",1],["Until cleaned it's treated as empty uncleaned: plates and placards stay",1],["Remove the placards and cover the plates once it's clean",1]],a:"The body must be cleaned as soon as possible and before it's reloaded (7.5.8.1); the unloader makes sure this is done (1.4.3.7). Until then it's an empty uncleaned vehicle and keeps its placards and plates; they're removed or covered once it's clean."}]}
 ];
 const dgcMax=c=>c.q.reduce((s,p)=>s+p.m,0);
+const DGK={road:["practise/dgcs","Road case studies",75],core:["practise/dgcore","Core practice papers",75],all:["practise/dgall","All classes practice papers",105]};
+const dgcK=c=>DGK[c.kind||"road"];const dgcLab=(c,i)=>c.kind?`Q${i+1}`:`(${String.fromCharCode(97+i)})`;
 const dgcKey=(ci,qi,r)=>`dgc:${DGC[ci].id}:${qi}${r?":r":""}`;
 let DGCT=null;
 function dgcTimer(c){const el=$("#dgtm");if(!el)return;let t=null;try{t=JSON.parse(localStorage.getItem("tt_dgt")||"null")}catch(e){}
- const mins=75;
- if(!t||t.id!==c.id){el.innerHTML=`<button class="btn ghost" type="button" id="dggo">${ic("clock")}Start 1 h 15 min timer</button>`;$("#dggo").onclick=()=>{try{localStorage.setItem("tt_dgt",JSON.stringify({id:c.id,end:Date.now()+mins*60000}))}catch(e){}dgcTimer(c)};clearInterval(DGCT);return}
+ const mins=dgcK(c)[2];
+ if(!t||t.id!==c.id){el.innerHTML=`<button class="btn ghost" type="button" id="dggo">${ic("clock")}Start ${Math.floor(mins/60)} h ${mins%60} min timer</button>`;$("#dggo").onclick=()=>{try{localStorage.setItem("tt_dgt",JSON.stringify({id:c.id,end:Date.now()+mins*60000}))}catch(e){}dgcTimer(c)};clearInterval(DGCT);return}
  const draw=()=>{const left=Math.max(0,t.end-Date.now()),m=Math.floor(left/60000),s=Math.floor(left%60000/1000);const box=$("#dgtl");if(!box){clearInterval(DGCT);return}box.textContent=left?`${Math.floor(m/60)}:${String(m%60).padStart(2,"0")}:${String(s).padStart(2,"0")} left`:"Time's up";box.style.color=left<10*60000?"var(--red)":""};
  el.innerHTML=`<span class="big" id="dgtl" style="font-size:22px;font-variant-numeric:tabular-nums"></span> <button class="btn ghost" type="button" id="dgstop">Stop</button>`;$("#dgstop").onclick=()=>{try{localStorage.removeItem("tt_dgt")}catch(e){}dgcTimer(c)};
  clearInterval(DGCT);draw();DGCT=setInterval(draw,1000)}
 const dgcSc=c=>{st.dgc=st.dgc||{};return c.q.map((_,qi)=>st.dgc[c.id+qi])};
+const dgwProg=(f,w)=>{st.dgc=st.dgc||{};const L=DGC.filter(f),n=L.reduce((a,c)=>a+dgcSc(c).filter(x=>x!=null).length,0),all=L.reduce((a,c)=>a+c.q.length,0);return n?`${n} of ${all} ${w} marked`:"Not started"};
 function dgcHome(){
  const el=$("#v-practise");st.dgc=st.dgc||{};
  el.innerHTML=`${BACK("learn/dgsa","DGSA safety adviser")}<div class="stack mt8">${PHEAD("DGSA Road case studies","Six case studies in the style of Section A of the Road paper (35 marks each). Read the scenario, answer each part with a reference, then mark it.")}
- <div class="hub">${DGC.map((c,i)=>{const sc=dgcSc(c),tot=sc.reduce((s,x)=>s+(x||0),0),done=sc.filter(x=>x!=null).length;return `<a class="hcard" href="#practise/dgcs/${i}" style="--tc:${UC[17+(i%6)]}"><span class="hi">${ic("truck")}</span><span class="ht"><b>${esc(c.name)}</b><span class="hd">${esc(c.tag)}</span><span class="hm">${done?`${tot} / ${dgcMax(c)} · ${done} of ${c.q.length} parts marked`:`${c.q.length} parts · ${dgcMax(c)} marks`}</span></span></a>`}).join("")}</div>
+ <div class="hub">${DGC.map((c,i)=>c.kind?"":(()=>{const sc=dgcSc(c),tot=sc.reduce((s,x)=>s+(x||0),0),done=sc.filter(x=>x!=null).length;return `<a class="hcard" href="#practise/dgcs/${i}" style="--tc:${UC[17+(i%6)]}"><span class="hi">${ic("truck")}</span><span class="ht"><b>${esc(c.name)}</b><span class="hd">${esc(c.tag)}</span><span class="hm">${done?`${tot} / ${dgcMax(c)} · ${done} of ${c.q.length} parts marked`:`${c.q.length} parts · ${dgcMax(c)} marks`}</span></span></a>`})()).join("")}</div>
  ${HUB([{h:"practise/pr/dgp_case",c:UC[22],i:"truck",t:"Road load check",d:"A new mixed load every go, marked for you",m:(st.pr||{}).dgp_case!=null?`Best ${(st.pr||{}).dgp_case}%`:"Not tried"},{h:"practise/pr/dgp_ref",c:UC[22],i:"doc",t:"Find it in ADR",d:"Ten situations: type the reference",m:(st.pr||{}).dgp_ref!=null?`Best ${(st.pr||{}).dgp_ref}%`:"Not tried"}])}
  <div class="card"><h2 class="h3">How the real Road paper works</h2><ul class="small mt8" style="padding-left:18px;line-height:1.6"><li>1 hour 45 minutes, 50 marks: one case study from a choice (Section A, 35 marks), then short questions (Section B, 15 marks). Pass mark 32.</li><li>Answer every part in the light of the whole scenario, not as stand-alone questions.</li><li>Give ADR references to the sub-section (e.g. 5.4.1.1.1) and CDG 2009 references by regulation, schedule, part and paragraph when asked. Marks can be lost if reference detail is missing.</li><li>You may take in printed ADR, CDG 2009, the EAC list and the derogations.</li></ul><p class="small mt8">These case studies are written for this app; they aren't Qualifications Scotland papers. Allow about 75 minutes for one.</p><a class="btn ghost mt" href="${SRC.dg_road[1]}" target="_blank" rel="noopener">GOV.UK Road sample paper</a></div></div>`;
 }
 function dgcPaper(ci,tab){
  const c=DGC[ci];if(!c)return dgcHome();tab=tab==null?0:tab;const el=$("#v-practise");st.dgc=st.dgc||{};
- const tabs=["Scenario"].concat(c.q.map((q,i)=>`(${String.fromCharCode(97+i)})${st.dgc[c.id+i]!=null?` ${st.dgc[c.id+i]}/${q.m}`:""}`));
+ const tabs=[c.kind?"Instructions":"Scenario"].concat(c.q.map((q,i)=>`${dgcLab(c,i)}${st.dgc[c.id+i]!=null?` ${st.dgc[c.id+i]}/${q.m}`:""}`));
  let body="";
- if(tab===0)body=`<div class="card"><p class="eyebrow">Case study · ${dgcMax(c)} marks</p><h2 class="h2 mt8">${esc(c.name)}</h2>${c.sc.map(([h,t])=>`<h3 class="h3 mt">${esc(h)}</h3><p class="small mt8" style="font-size:15px;line-height:1.6">${esc(t)}</p>`).join("")}
-  <h3 class="h3 mt">The load</h3><div style="overflow-x:auto"><table class="prrec mt8"><tbody><tr><th>Goods</th><th>Packaging</th><th>Quantity</th></tr>${c.load.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
-  <p class="small mt">Read it all twice, list every dangerous good with its Table A data, then work through the parts in order.</p><button class="btn mt" type="button" data-tab="1">Start part (a)${ic("arrow")}</button></div>`;
+ if(tab===0)body=`<div class="card"><p class="eyebrow">${c.kind?"Practice paper":"Case study"} · ${dgcMax(c)} marks</p><h2 class="h2 mt8">${esc(c.name)}</h2>${c.sc.map(([h,t])=>`<h3 class="h3 mt">${esc(h)}</h3><p class="small mt8" style="font-size:15px;line-height:1.6">${esc(t)}</p>`).join("")}
+  ${c.load?`<h3 class="h3 mt">The load</h3><div style="overflow-x:auto"><table class="prrec mt8"><tbody><tr><th>Goods</th><th>Packaging</th><th>Quantity</th></tr>${c.load.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:""}
+  <p class="small mt">${c.kind?"Answer every question. Give a reference to the sub-section wherever you can.":"Read it all twice, list every dangerous good with its Table A data, then work through the parts in order."}</p><button class="btn mt" type="button" data-tab="1">Start ${c.kind?"question 1":"part (a)"}${ic("arrow")}</button></div>`;
  else{const qi=tab-1,q=c.q[qi];
-  body=`<div class="card"><div class="row" style="justify-content:space-between;gap:12px;align-items:flex-start"><p style="font-size:17px;font-weight:600">(${String.fromCharCode(96+tab)}) ${esc(q.q)}</p><span class="tag">${q.m} marks</span></div><p class="small mt8">Scenario: ${esc(c.name)}.</p>
+  body=`<div class="card"><div class="row" style="justify-content:space-between;gap:12px;align-items:flex-start"><p style="font-size:17px;font-weight:600;white-space:pre-line">${dgcLab(c,qi)} ${esc(q.q)}</p><span class="tag">${q.m} marks</span></div>${c.kind?"":`<p class="small mt8">Scenario: ${esc(c.name)}.</p>`}
   <textarea class="mt8 p2a" data-k="${dgcKey(ci,qi)}" placeholder="Your answer: the point, why, and what should happen.">${esc(drafts[dgcKey(ci,qi)]||"")}</textarea>
   <label class="small mt8" style="display:block">References<input type="text" class="p2r" data-k="${dgcKey(ci,qi,1)}" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(drafts[dgcKey(ci,qi,1)]||"")}" placeholder="e.g. 8.1.4.1"></label>
   <div class="p2m" id="p2m0"></div></div>
-  <div class="card"><div class="row" style="gap:10px;flex-wrap:wrap"><button class="btn" type="button" id="p2ai" hidden>Mark with Claude</button><button class="btn ghost" type="button" id="p2self">Mark it myself</button>${qi<c.q.length-1?`<button class="btn ghost" type="button" data-tab="${tab+1}">Next part${ic("arrow")}</button>`:`<a class="btn ghost" href="#practise/dgcs">All case studies</a>`}</div><p class="small mt8" id="p2st"></p><div id="p2sum"></div></div>`}
- el.innerHTML=`${BACK("practise/dgcs","Road case studies")}<div class="stack mt8"><div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:10px"><h1 class="h2">${esc(c.name)}</h1><div id="dgtm" class="row" style="gap:10px"></div></div><div class="segtabs">${tabs.map((t,i)=>`<button type="button" data-tab="${i}" aria-pressed="${i===tab}">${esc(t)}</button>`).join("")}</div>${body}</div>`;
+  <div class="card"><div class="row" style="gap:10px;flex-wrap:wrap"><button class="btn" type="button" id="p2ai" hidden>Mark with Claude</button><button class="btn ghost" type="button" id="p2self">Mark it myself</button>${qi<c.q.length-1?`<button class="btn ghost" type="button" data-tab="${tab+1}">Next ${c.kind?"question":"part"}${ic("arrow")}</button>`:`<a class="btn ghost" href="#${dgcK(c)[0]}">All ${c.kind?"papers":"case studies"}</a>`}</div><p class="small mt8" id="p2st"></p><div id="p2sum"></div></div>`}
+ el.innerHTML=`${BACK(dgcK(c)[0],dgcK(c)[1])}<div class="stack mt8"><div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:10px"><h1 class="h2">${esc(c.name)}</h1><div id="dgtm" class="row" style="gap:10px"></div></div><div class="segtabs">${tabs.map((t,i)=>`<button type="button" data-tab="${i}" aria-pressed="${i===tab}">${esc(t)}</button>`).join("")}</div>${body}</div>`;
  dgcTimer(c);
  el.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{dgcPaper(ci,+b.dataset.tab);scrollTo(0,0)}));
  if(tab===0)return;
@@ -331,9 +334,9 @@ function dgcPaper(ci,tab){
  if(window.claude&&claude.use)claude.use("sample").then(s=>{if(!s)return;const b=$("#p2ai");if(!b)return;b.hidden=false;b.onclick=()=>dgcClaude(ci,qi,s)}).catch(()=>{});
 }
 function dgcMarking(ci,qi,ai){
- const c=DGC[ci],q=c.q[qi],rv=drafts[dgcKey(ci,qi,1)]||"",rm=q.refs.reduce((m,a)=>Math.max(m,dgRefMark(rv,[a])),0),cap=rm===1?q.m:q.m-1,hit=new Set(((ai&&ai.hit)||[]).map(Number));
+ const c=DGC[ci],q=c.q[qi],rv=drafts[dgcKey(ci,qi,1)]||"",rm=q.refs.length?q.refs.reduce((m,a)=>Math.max(m,dgRefMark(rv,[a])),0):1,cap=rm===1?q.m:q.m-1,hit=new Set(((ai&&ai.hit)||[]).map(Number));
  $("#p2m0").innerHTML=`<h3 class="h3 mt">Marking points</h3><p class="small mt8">Tick each point your answer clearly makes and applies to the scenario.</p>${ai&&ai.feedback?`<p class="small mt8 p2fb"></p>`:""}<ul class="pts">${q.pts.map(([t,mk],k)=>`<li><label><input type="checkbox" data-mk="${mk}"${hit.has(k)?" checked":""}><span>${esc(t)} <b>(${mk})</b></span></label></li>`).join("")}</ul>
- <ul class="nbck mt8">${prRes(rm===1,`References: ${q.refs.join(", ")}`,rm===1?"Your reference matches.":rm?`Nearly: you put ${esc(rv)}; give the full sub-section. Capped at ${cap} marks.`:`${rv?`You put ${esc(rv)}. `:"No reference given. "}Marks can be lost without the reference: capped at ${cap}.`)}</ul>
+ <ul class="nbck mt8">${!q.refs.length?prRes(1,"No reference needed for this question",""):prRes(rm===1,`References: ${q.refs.join(", ")}`,rm===1?"Your reference matches.":rm?`Nearly: you put ${esc(rv)}; give the full sub-section. Capped at ${cap} marks.`:`${rv?`You put ${esc(rv)}. `:"No reference given. "}Marks can be lost without the reference: capped at ${cap}.`)}</ul>
  <details class="mt8"><summary class="small" style="cursor:pointer;font-weight:600">Model answer</summary><p class="small mt8" style="line-height:1.6">${esc(q.a)}</p></details>`;
  if(ai&&ai.feedback)$("#p2m0").querySelector(".p2fb").textContent="Claude: "+ai.feedback;
  const score=()=>Math.min(cap,[...document.querySelectorAll("#p2m0 input:checked")].reduce((a,x)=>a+(+x.dataset.mk),0));
@@ -348,13 +351,13 @@ async function dgcClaude(ci,qi,sample){
  const c=DGC[ci],q=c.q[qi],ans=(drafts[dgcKey(ci,qi)]||"").trim(),rv=(drafts[dgcKey(ci,qi,1)]||"").trim();
  if(!ans){$("#p2st").textContent="Write an answer first.";return}
  const b=$("#p2ai");b.disabled=true;$("#p2st").textContent="Claude is marking your answer…";
- const prompt=`You are a strict, fair DGSA (Dangerous Goods Safety Adviser) Road examiner in Great Britain, marking against ADR and CDG 2009. Award a marking point only if the answer clearly makes it and applies it to the case study; don't award vague or wrong statements.
+ const prompt=`You are a strict, fair DGSA (Dangerous Goods Safety Adviser) ${c.kind==="core"?"Core":c.kind==="all"?"All classes":"Road"} examiner in Great Britain, marking against ADR and CDG 2009. Award a marking point only if the answer clearly makes it and applies it to the question; don't award vague or wrong statements.
 
-CASE STUDY: ${c.name}
+${c.kind?"PRACTICE PAPER":"CASE STUDY"}: ${c.name}
 ${c.sc.map(([h,t])=>h+": "+t).join("\n")}
-LOAD: ${c.load.map(r=>r.join("; ")).join(" | ")}
+${c.load?"LOAD: "+c.load.map(r=>r.join("; ")).join(" | "):""}
 
-PART [max ${q.m} marks]: ${q.q}
+${c.kind?"QUESTION":"PART"} [max ${q.m} marks]: ${q.q}
 Marking points (index: text [marks]):
 ${q.pts.map(([t,m],k)=>`${k}: ${t} [${m}]`).join("\n")}
 Expected references: ${q.refs.join(", ")}
@@ -374,11 +377,15 @@ Reply with JSON only, no other text:
 // ----- routes and entry points -----
 {const _rP=renderPractise;renderPractise=function(sub){
  if(sub==="dgcs"){const h=location.hash.slice(1).split("/");return h[2]!=null&&DGC[+h[2]]?dgcPaper(+h[2]):dgcHome()}
+ if(sub==="dgcore"||sub==="dgall")return dgwHome(sub==="dgcore"?"core":"all");
  _rP(sub);
  const hm=$("#v-practise .hubmodes");if(hm&&!hm.querySelector("[data-dgm]"))hm.insertAdjacentHTML("beforeend",
- `<a class="mode m23" data-dgm href="#practise/dgcs" style="text-decoration:none;color:inherit"><span class="mi">${ic("truck")}</span><span><b>DGSA Road exam practice</b><span class="small">Written case studies with references, a load checker and a find-it-in-ADR drill.</span><span class="meta" style="display:block">${DGC.length} case studies</span></span></a>`)}}
+ `<a class="mode m23" data-dgm href="#practise/dgcs" style="text-decoration:none;color:inherit"><span class="mi">${ic("truck")}</span><span><b>DGSA Road exam practice</b><span class="small">Written Road case studies, Core and All classes papers, a load checker, a classification drill and a find-it-in-ADR drill.</span><span class="meta" style="display:block">${DGC.filter(c=>!c.kind).length} case studies · ${DGC.filter(c=>c.kind).length} written papers</span></span></a>`)}}
 {const _rL=renderLearn;renderLearn=function(k){_rL(k);
  if(k==="dgsa"&&!$("#v-learn [data-dgx]")){const hubs=[...document.querySelectorAll("#v-learn .hub")],h=hubs[hubs.length-1];if(h)h.insertAdjacentHTML("afterend",`<div data-dgx><h2 class="h3 mt">Exam practice</h2>${HUB([
-  {h:"practise/dgcs",c:UC[22],i:"truck",t:"Road case studies",d:`${DGC.length} written case studies in the Section A style, with references`,m:(()=>{st.dgc=st.dgc||{};const n=DGC.reduce((a,c)=>a+dgcSc(c).filter(x=>x!=null).length,0),all=DGC.reduce((a,c)=>a+c.q.length,0);return n?`${n} of ${all} parts marked`:"Not started"})()},
+  {h:"practise/dgcs",c:UC[22],i:"truck",t:"Road case studies",d:`${DGC.filter(c=>!c.kind).length} written case studies in the Section A style, with references`,m:dgwProg(c=>!c.kind,"parts")},
+  {h:"practise/dgcore",c:UC[17],i:"doc",t:"Core practice papers",d:`${DGC.filter(c=>c.kind==="core").length} papers of 10 written questions, 50 marks each`,m:dgwProg(c=>c.kind==="core","questions")},
+  {h:"practise/dgall",c:UC[18],i:"flame",t:"All classes practice papers",d:`${DGC.filter(c=>c.kind==="all").length} papers of 8 written questions, 50 marks each`,m:dgwProg(c=>c.kind==="all","questions")},
+  {h:"practise/pr/dgp_cls",c:UC[18],i:"flame",t:"Classify from test data",d:"New test data every go: class, packing group, precedence, entry",m:(st.pr||{}).dgp_cls!=null?`Best ${(st.pr||{}).dgp_cls}%`:"Not tried"},
   {h:"practise/pr/dgp_case",c:UC[22],i:"chart",t:"Road load check",d:"A new mixed load every go, marked for you",m:(st.pr||{}).dgp_case!=null?`Best ${(st.pr||{}).dgp_case}%`:"Not tried"},
   {h:"practise/pr/dgp_ref",c:UC[22],i:"doc",t:"Find it in ADR",d:"Type the reference for ten situations",m:(st.pr||{}).dgp_ref!=null?`Best ${(st.pr||{}).dgp_ref}%`:"Not tried"}])}</div>`)}}}
