@@ -2954,6 +2954,29 @@ body:not(.gm) .bottom .tabs a:hover{color:light-dark(#7e8277,#9ea395)}body:not(.
 
 /* ADR course: pills in unit heroes never squash */
 .unit .prog{flex-shrink:0}
+
+/* ADR video templates: hazard diamonds (dia) and numbered orange plates (aplate) */
+.vdia,.vapl{width:100%;max-width:440px;display:grid;gap:14px;justify-items:center}
+.vdia .dg{display:grid;grid-template-columns:repeat(var(--dn,3),minmax(0,1fr));gap:12px;width:100%;justify-items:center}
+.vdia .dg.n1{--dn:1}.vdia .dg.n2{--dn:2}.vdia .dg.n4{--dn:2}
+.vdia .di{display:grid;justify-items:center;gap:6px;text-align:center}
+.vdia .di.cue{transform:scale(.6)}
+.vdia .di.cue.in{transform:none}
+.vdia .dsv{width:86px;height:86px;filter:drop-shadow(0 3px 6px rgb(0 0 0/.18))}
+.vdia .dg.n1 .dsv{width:120px;height:120px}
+.vdia .di b{font-size:13px;font-weight:800;line-height:1.25}
+.vapl .pr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:100%;align-items:start}
+.vapl .pi{display:grid;justify-items:center;gap:8px;text-align:center}
+.vapl .op{width:112px;height:84px;box-sizing:border-box;background:#f39200;border:6px solid #111;border-radius:4px;display:grid;grid-template-rows:1fr 1fr}
+.vapl .op.t b{display:grid;place-items:center;font-size:24px;font-weight:900;color:#111;font-family:Arial,sans-serif}
+.vapl .op.t b+b{border-top:4px solid #111}
+.vapl .pi.cue{transform:scale(.6)}
+.vapl .pi.cue.in{transform:none}
+.vapl .pi small{font-size:13px;font-weight:700;line-height:1.3}
+
+/* ADR topics with a practical: 4 steps */
+.stepper.s4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hsteps.s4{grid-template-columns:repeat(2,minmax(0,1fr))}
 </style>
 </head>
 <body>

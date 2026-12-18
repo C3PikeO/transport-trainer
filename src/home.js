@@ -17,15 +17,15 @@ function hNext(){const lk=st.lastK&&st.lastK.k;
  let k=nextTopic();if(!k)k=CKEYS("neb").concat(CKEYS("adr")).find(t=>tInfo(t).base<100);return k||null}
 const hGap=k=>{const L=hCourse(k),i=L.indexOf(k);return L.slice(0,i).filter(t=>tInfo(t).base<100)};
 function hCont(k){
- const mi=MODI(k),p=PATH[mi],i=tInfo(k),l=st.learn[k]||{},cur=i.s.findIndex(x=>!x[1]),lab=["Lesson",hasVid(k)?"Video":"Check","Check"];
+ const mi=MODI(k),p=PATH[mi],i=tInfo(k),l=st.learn[k]||{},cur=i.s.findIndex(x=>!x[1]),lab=i.s.map(x=>STLB(x[0]));
  const chips=i.s.map((x,n)=>`<span class="hstep${x[1]?" ok":n===cur?" now":""}">${x[1]?ic("check"):n===cur?ic("play"):`<em>${n+1}</em>`}${lab[n]}</span>`).join("");
  const btn=!l.r?`<a class="btn wide" href="#lesson/${k}">${ic("book")}Read the lesson</a>`
   :hasVid(k)&&!vWatched(k)?`<button class="btn wide" type="button" data-vid="${k}">${ic("play")}Watch the video · ${vidMins(k)} min</button>`
-  :`<button class="btn wide" type="button" id="hchk">${ic("target")}Take the check · 80% to pass</button>`;
+  :!l.d||!PRTK[k]?`<button class="btn wide" type="button" id="hchk">${ic("target")}Take the check · 80% to pass</button>`:`<a class="btn wide" href="#practise/pr/${PRTK[k]}">${ic("wrench")}Do the practical</a>`;
  return `<section class="card hcont ${MC(k)}" aria-label="Continue">
  <p class="heb">Continue · ${esc(ULAB(mi))} · Topic ${p.k.indexOf(k)+1} of ${p.k.length}</p>
  <div><h2 class="hct">${esc(T[k])}</h2><p class="hcs">${esc(p.m)}</p></div>
- <div class="hsteps${i.s.length===2?" s2":""}">${chips}</div>${btn}
+ <div class="hsteps${i.s.length===2?" s2":i.s.length===4?" s4":""}">${chips}</div>${btn}
  <a class="hcl" href="#learn/${k}">Open the topic page${ic("arrow")}</a>${(()=>{const g=hGap(k);if(!g.length)return "";const t=g[0],m=tInfo(t).s.find(x=>!x[1]);return `<a class="hgap" href="${tHref(t)}">${ic("alert")}<span><b>${g.length===1?"1 earlier topic":g.length+" earlier topics"} not finished.</b> ${esc(T[t])}: ${esc(m[0].toLowerCase())}.</span></a>`})()}</section>`}
 renderToday=function(){
  const due=dueList(),nl=Math.max(0,st.set.np-newToday()),nw=pickNew(nl),tot=due.length+nw.length,d0=today(),hr=new Date().getHours();
