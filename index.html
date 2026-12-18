@@ -2940,6 +2940,7 @@ body:not(.gm) #flash[class*="m"]{box-shadow:inset 0 4px 0 var(--mc)}body:not(.gm
 .hcont[class*="m"] .hcl{color:var(--mcd)}
 /* key figures in lessons: one highlighter style, used only for bold text that holds a number */
 mark.kf{background:light-dark(#fff1b3,#5a4a10);color:inherit;font-weight:750;padding:0 3px;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hcont .hgap{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--pg);box-shadow:inset 0 0 0 1px var(--olln);color:var(--olt);font-size:13.5px;line-height:1.4;text-decoration:none}.hcont .hgap .i{width:16px;height:16px;flex:none;margin-top:2px;color:light-dark(#b45d00,#f2a344)}.hcont .hgap b{font-weight:700}
 </style>
 </head>
 <body>
@@ -16871,7 +16872,17 @@ const TABOF={lesson:"learn",scenarios:"practise",tools:"practise",game:"practise
 tabs=function(){const due=dueList().length,v0=view(),v=TABOF[v0]||v0;const h=TABS.map(([k,l,i])=>`<a href="#${k}" aria-current="${v===k?"page":"false"}">${ic(i)}<span>${l}</span>${k==="today"&&due?`<span class="n">${due}</span>`:""}</a>`).join("");$("#tabs1").innerHTML=h;$("#tabs2").innerHTML=h};
 const TMU=()=>PATH.map((p,mi)=>mi).filter(mi=>!isNebU(mi));
 const cPct=us=>us.length?Math.round(us.reduce((a,mi)=>a+uProg(mi),0)/us.length):0;
-function hNext(){let k=nextTopic();if(!k&&typeof NEBU!=="undefined")k=NEBU.flatMap(i=>PATH[i].k).find(t=>tInfo(t).base<100);return k||null}
+// Continue where you left off: the last topic you opened (lesson, video, check or topic page); if that one is complete, the next unfinished topic after it in the same course
+const hTouch=k=>{if(!k||!TOPA.includes(k))return;st.lastK={k,at:Date.now()};save()};
+{const _oL=openLesson;openLesson=function(k,a){hTouch(k);return _oL(k,a)}}
+{const _vO=vOpen;vOpen=function(k){hTouch(k);return _vO(k)}}
+{const _sC=startCheck;startCheck=function(k){hTouch(k);return _sC(k)}}
+{const _lT=learnTopic;learnTopic=function(k){hTouch(k);return _lT(k)}}
+const hCourse=k=>{const neb=isNebU(MODI(k));return PATH.map((p,mi)=>mi).filter(mi=>isNebU(mi)===neb).flatMap(mi=>PATH[mi].k)};
+function hNext(){const lk=st.lastK&&st.lastK.k;
+ if(lk&&TOPA.includes(lk)){if(tInfo(lk).base<100)return lk;const L=hCourse(lk),i=L.indexOf(lk),nx=L.slice(i+1).concat(L.slice(0,i)).find(t=>tInfo(t).base<100);if(nx)return nx}
+ let k=nextTopic();if(!k&&typeof NEBU!=="undefined")k=NEBU.flatMap(i=>PATH[i].k).find(t=>tInfo(t).base<100);return k||null}
+const hGap=k=>{const L=hCourse(k),i=L.indexOf(k);return L.slice(0,i).filter(t=>tInfo(t).base<100)};
 function hCont(k){
  const mi=MODI(k),p=PATH[mi],i=tInfo(k),l=st.learn[k]||{},cur=i.s.findIndex(x=>!x[1]),lab=["Lesson",hasVid(k)?"Video":"Check","Check"];
  const chips=i.s.map((x,n)=>`<span class="hstep${x[1]?" ok":n===cur?" now":""}">${x[1]?ic("check"):n===cur?ic("play"):`<em>${n+1}</em>`}${lab[n]}</span>`).join("");
@@ -16882,7 +16893,7 @@ function hCont(k){
  <p class="heb">Continue · ${esc(ULAB(mi))} · Topic ${p.k.indexOf(k)+1} of ${p.k.length}</p>
  <div><h2 class="hct">${esc(T[k])}</h2><p class="hcs">${esc(p.m)}</p></div>
  <div class="hsteps${i.s.length===2?" s2":""}">${chips}</div>${btn}
- <a class="hcl" href="#learn/${k}">Open the topic page${ic("arrow")}</a></section>`}
+ <a class="hcl" href="#learn/${k}">Open the topic page${ic("arrow")}</a>${(()=>{const g=hGap(k);if(!g.length)return "";const t=g[0],m=tInfo(t).s.find(x=>!x[1]);return `<a class="hgap" href="${tHref(t)}">${ic("alert")}<span><b>${g.length===1?"1 earlier topic":g.length+" earlier topics"} not finished.</b> ${esc(T[t])}: ${esc(m[0].toLowerCase())}.</span></a>`})()}</section>`}
 renderToday=function(){
  const due=dueList(),nl=Math.max(0,st.set.np-newToday()),nw=pickNew(nl),tot=due.length+nw.length,d0=today(),hr=new Date().getHours();
  const hi=hr<12?"Good morning":hr<18?"Good afternoon":"Good evening",nk=hNext(),tomorrow=Q.filter(q=>{const e=st.q[q.id];return e&&e[1]===d0+1}).length;
