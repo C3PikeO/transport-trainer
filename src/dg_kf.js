@@ -159,5 +159,13 @@ KF.push(
 ["dgexam","Orange plate size (5.3.2.2.1)","400 × 300 mm",["300 × 300 mm","250 × 250 mm","400 × 250 mm"]]
 ,
 ["dgc79","Total TI per vehicle (not exclusive use)","50",["10","100","25"]],
-["dgc79","Dose rate 2 m from a class 7 vehicle","0.1 mSv/h",["2 mSv/h","0.5 mSv/h","1 mSv/h"]]
+["dgc79","Dose rate 2 m from a class 7 vehicle","0.1 mSv/h",["2 mSv/h","0.5 mSv/h","1 mSv/h"]],
+["dgveh","EX/II limit: 1.1 (not A)","1,000 kg",["3,000 kg","5,000 kg","16,000 kg"]],
+["dgveh","EX/II limit: 1.2","3,000 kg",["1,000 kg","5,000 kg","15,000 kg"]],
+["dgveh","EX/II limit: 1.3, 1.5, 1.6","5,000 kg",["3,000 kg","1,000 kg","16,000 kg"]],
+["dgveh","EX/II limit: 1.4 (not S)","15,000 kg",["16,000 kg","5,000 kg","No limit"]],
+["dgveh","EX/III limit (not 1.1A)","16,000 kg",["15,000 kg","10,000 kg","No limit"]],
+["dgveh","1.1A limit: EX/II / EX/III","6.25 / 18.75 kg",["1,000 / 16,000 kg","20 / 50 kg","12.5 / 25 kg"]],
+["dgops","Explosives convoy spacing (S1)","50 m",["25 m","100 m","80 m"]],
+["dgops","S1 supervision for 1.3 (not C), 1.4, 1.6","Over 50 kg net",["Any quantity","Over 500 kg net","Over 1,000 kg net"]]
 );

@@ -125,7 +125,7 @@ adcls:{s:[
 adexp:{s:[
  {t:"title",h:"Class 1: explosives",sub:"The specialist module",chips:[["alert","Divisions",1],["list","Compatibility groups",2],["truck","Vehicles and loads",3],["shield","On the road",4]],
   b:["Explosives have their own 6-hour module and the strictest rules.","The divisions.","Compatibility groups.","Vehicles and loads.","And the rules on the road."]},
- {t:"hbars",h:"The six divisions",max:6,rows:[["1.1",[[6,"var(--red)","mass explosion"]],"",1],["1.2",[[5,"var(--red)","projection"]],"",2],["1.3",[[4,"var(--amber)","fire, minor blast"]],"",3],["1.4",[[2,"var(--green)","no significant hazard"]],"",4],["1.5 · 1.6",[[3,"var(--blue)","very / extremely insensitive"]],"",5]],
+ {t:"hbars",h:"The six divisions",max:6,rows:[["1.1",[[6,"var(--red)","mass explosion"]],"",1],["1.2",[[5,"var(--red)","projection"]],"",2],["1.3",[[4,"var(--amber)","fire, minor blast"]],"",3],["1.4",[[2,"var(--green)","minor hazard"]],"no significant hazard",4],["1.5 · 1.6",[[3,"var(--blue)","insensitive"]],"very / extremely insensitive",5]],
   b:["Class 1 is split into six divisions.","1 point 1 has a mass explosion hazard.","1 point 2 has a projection hazard.","1 point 3 is a fire hazard, with minor blast or projection.","1 point 4 has no significant hazard.","1 point 5 and 1 point 6 are very and extremely insensitive."]},
  {t:"dia",h:"Compatibility groups",items:[["1","1.1D",1],["1","1.4G",2],["1","1.4S",3]],
   b:["A letter after the division is the compatibility group.","It decides which explosives can travel together, like 1 point 1 D.","Fireworks are often 1 point 4 G.","And 1 point 4 S is the lowest risk."]},

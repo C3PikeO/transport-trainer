@@ -4,7 +4,7 @@
 Object.assign(SRC,{
  dg_p9:["UNECE: Consolidated table of Part 9 of ADR (EX/II, EX/III, FL, AT, MEMU)","https://unece.org/DAM/trans/danger/publi/adr/guidelines/Consolidated_table_of_the_applicable_provisions_of_Part_9_of_ADR-ENG.pdf"],
  dg_hsecon:["HSE: CDG manual, consignment procedures","https://www.hse.gov.uk/CDG/manual/consignment.htm"],
- dg_hsebat:["HSE: Carriage of waste batteries","https://www.hse.gov.uk/CDG/commonproblems/batteries.htm"]
+ dg_adr25:["UNECE: ADR 2025 files (7.2.4, 7.5.5.2, 8.5)","https://unece.org/adr-2025-files"],dg_hsebat:["HSE: Carriage of waste batteries","https://www.hse.gov.uk/CDG/commonproblems/batteries.htm"]
 });
 const QG5=[
 // ===== dgload: explosives mixed loading =====
@@ -50,6 +50,13 @@ const QG5=[
 ["dgexam","A question asks why a 1.1.3.6 calculation matters. Which reference sets out what does and doesn't apply under the exemption?",["1.1.3.6.2","1.1.3.6.3","1.1.3.6.4","1.1.3.1"],"1.1.3.6.2 lists what still applies.","dg_ans",1,["The table of limits.","The mixed load calculation.","General exemptions."]],
 // ===== dgc79: class 7 in carriage (added after the review) =====
 ["dgc79","What is the most total TI allowed on a vehicle that isn't under exclusive use?",["50","10","100","200"],"CV33 (7.5.11).","dg_rid",0,["That's the III-YELLOW package TI limit.","Not the limit.","Not the limit."]],
-["dgc79","What's the dose rate limit 2 m from the outer surface of a class 7 vehicle?",["0.1 mSv/h","2 mSv/h","0.5 mSv/h","10 mSv/h"],"CV33: 0.1 mSv/h at 2 m.","dg_rid",1,["That's the vehicle surface limit.","That's the II-YELLOW surface limit.","Package surface under exclusive use."]]
+["dgc79","What's the dose rate limit 2 m from the outer surface of a class 7 vehicle?",["0.1 mSv/h","2 mSv/h","0.5 mSv/h","10 mSv/h"],"CV33: 0.1 mSv/h at 2 m.","dg_rid",1,["That's the vehicle surface limit.","That's the II-YELLOW surface limit.","Package surface under exclusive use."]],
+// ===== explosives depth (Dec 2026, after the second review) =====
+["dgveh","What is the most net explosive mass of division 1.1D allowed on one EX/II transport unit?",["1,000 kg","3,000 kg","5,000 kg","16,000 kg"],"7.5.5.2.1: EX/II 1.1 (not A) 1,000 kg; EX/III 16,000 kg.","dg_adr25",0,["That's the EX/II limit for 1.2.","That's the EX/II limit for 1.3, 1.5 and 1.6.","That's the EX/III limit."]],
+["dgveh","A load is 600 kg net of 1.2E and 2,000 kg net of 1.3G. Which vehicle is needed?",["EX/II: all 2,600 kg counts as 1.2, within 3,000 kg","EX/III, because two divisions share the vehicle","EX/II, but only if the 1.3G goes in a trailer","Any vehicle, as each division is under 5,000 kg"],"7.5.5.2.2: the whole load counts as 1.2 (the more dangerous division); 2,600 kg is within the EX/II 1.2 limit of 3,000 kg.","dg_adr25",1,["Mixing divisions doesn't by itself require EX/III.","There's no trailer rule like that.","V2 always requires EX/II or EX/III above small-load quantities."]],
+["dgveh","Which explosives have no net explosive mass limit per transport unit?",["Division 1.4S","Division 1.4G","Division 1.6N","Division 1.5D"],"7.5.5.2.1: 1.4S and empty uncleaned packagings have no limit.","dg_adr25",0,["1.4 other than S: 15,000 kg on EX/II.","1.6: 5,000 kg on EX/II.","1.5: 5,000 kg on EX/II."]],
+["dgveh","An EX/II motor vehicle draws an EX/III trailer. Which limit applies to the transport unit?",["The EX/II limit, for the whole unit","The EX/III limit, for the whole unit","Each vehicle's own limit, added together","The EX/III limit, as the trailer carries most"],"7.5.5.2.1: where an EX/II and an EX/III vehicle are combined, the EX/II limit applies to the whole unit.","dg_adr25",1,["The lower limit applies.","Limits aren't added.","The trailer doesn't decide it."]],
+["dgops","Under S1, how far apart must transport units carrying explosives keep in a convoy?",["At least 50 m","At least 25 m","At least 100 m","At least 80 m"],"8.5 S1: at least 50 m between transport units in a convoy.","dg_adr25",0,["Too short.","Too long.","Not the figure."]],
+["dgops","Which explosives must be supervised under S1 whatever the quantity?",["1.1, 1.2, 1.5 and 1.3C","All of class 1 including 1.4S","Only 1.1 and 1.2","Only explosives on EX/III vehicles"],"8.5 S1: 1.1, 1.2, 1.5 and 1.3C in any quantity; other 1.3, 1.4 and 1.6 above 50 kg net.","dg_adr25",0,["1.4S isn't supervised under S1.","1.5 and 1.3C are included too.","It depends on the division, not the vehicle."]]
 ];
 QG5.forEach((r,i)=>Q.push({id:"g"+(4000+i),t:r[0],q:r[1],o:r[2],e:r[3],s:r[4],h:!!r[5],w:r[6]}));

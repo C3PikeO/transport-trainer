@@ -142,7 +142,7 @@ const VT={
   ${v.days.map(d=>`<div class="dc">${vc(d[3],"bar"+(d[2]?" "+d[2]:""),d[1]?`<b>${d[1]}</b>`:"","div",` style="height:${d[1]/mx*100}%"`)}<small>${esc(d[0])}</small></div>`).join("")}</div>
   ${v.total?vc(v.total[1],"vtot",esc(v.total[0]),"p"):""}${v.brace?vc(v.brace[1],"wbr",`<span>${esc(v.brace[0])}</span>`):""}${vNotes(v)}</div>`},
  calc:(v,hd)=>`<div class="vcalc">${hd}${v.rows.map(r=>`<div class="cr">${r.map(t=>vc(t[1],"ct"+(t[2]?" "+t[2].split(" ").map(c=>"k"+c).join(" "):""),`<b>${esc(t[0])}</b>${t[3]?`<small>${esc(t[3])}</small>`:""}`,"span")).join("")}</div>`).join("")}${vNotes(v)}</div>`,
- hbars:(v,hd)=>`<div class="vhb">${hd}${v.rows.map(r=>vc(r[3],"hbr",`<div class="hbl"><b>${esc(r[0])}</b>${r[2]?`<small>${esc(r[2])}</small>`:""}</div><div class="hbt">${r[1].map(sg=>vc(sg[3]??r[3],"hbs"+(sg[1]==="owed"?" ow":""),`<span>${esc(sg[2]||"")}</span>`,"i",` style="width:${sg[0]/v.max*100}%;--c:${SEGC[sg[1]]||sg[1]}"`)).join("")}</div>`)).join("")}${vNotes(v)}</div>`,
+ hbars:(v,hd)=>`<div class="vhb">${hd}${v.rows.map(r=>vc(r[3],"hbr",`<div class="hbl"><b>${esc(r[0])}</b>${r[2]?`<small>${esc(r[2])}</small>`:""}</div><div class="hbt">${r[1].map(sg=>vc(sg[3]??r[3],"hbs"+(sg[1]==="owed"?" ow":"")+(r[1].length===1&&((w,t)=>w<t&&330-w>t+8)(sg[0]/v.max*330,(sg[2]||"").length*7.4+22)?" sm":""),`<span>${esc(sg[2]||"")}</span>`,"i",` style="width:${sg[0]/v.max*100}%;--c:${SEGC[sg[1]]||sg[1]}"`)).join("")}</div>`)).join("")}${vNotes(v)}</div>`,
  bridge:(v,hd)=>`<div class="vbrg">${hd}<svg viewBox="0 0 320 180" class="bsvg" aria-hidden="true">
   <rect x="0" y="168" width="320" height="4" class="rd"/>
   <g class="cue lorry" data-s="0">${vVeh("r18",1.5).replace('<svg class="veh"','<svg class="veh" x="22" y="96"')}
