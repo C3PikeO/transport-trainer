@@ -280,7 +280,7 @@ function renderLearn(k){
   {h:"learn/terms",c:"var(--rest)",i:"book",t:"Key terms",d:"Searchable glossary of the words used"}]))}</div>`;return}
  if(k==="neb"&&NEBU.length){V.innerHTML=`${BACK("learn","Learn")}<div class="stack mt8">${PHEAD("NEBOSH General Certificate","Health and safety, built on the NEBOSH National General Certificate syllabus: 11 elements in "+NEBU.length+" units. Every topic has 2 steps: read the lesson, pass the check.")}
  ${HUB(NEBU.map(mi=>UHUB(PATH[mi],mi)))}</div>`;return}
- if(k==="dgsa"&&DGU.length){V.innerHTML=`${BACK("learn","Learn")}<div class="stack mt8">${PHEAD("DGSA safety adviser","Dangerous Goods Safety Adviser, road: the Core, All classes and Road exam syllabus in "+DGU.length+" units, with ADR and CDG 2009 references. Every topic: read the lesson, pass the check.")}
+ if(k==="dgsa"&&DGU.length){V.innerHTML=`${BACK("learn","Learn")}<div class="stack mt8">${PHEAD("DGSA safety adviser","Dangerous Goods Safety Adviser, road: the Core, All classes and Road exam syllabus in "+DGU.length+" units, with ADR and CDG 2009 references. Every topic: read the lesson and pass the check, then practise with written Road case studies.")}
  ${HUB(DGU.map(mi=>UHUB(PATH[mi],mi)))}</div>`;return}
  if(k==="adr"&&ADRU.length){V.innerHTML=`${BACK("learn","Learn")}<div class="stack mt8">${PHEAD("ADR dangerous goods driver","The initial ADR driver course: core, packages, tanks and the classes, in "+ADRU.length+" units. Every topic has 2 steps: read the lesson, pass the check.")}
  ${HUB(ADRU.map(mi=>UHUB(PATH[mi],mi)))}</div>`;return}

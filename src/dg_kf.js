@@ -144,4 +144,20 @@ KF.push(
 ["dgexam","Road case study marks","35",["15","25","50"]],
 ["dgexam","Exam fee","£135",["£95","£250","£405"]],
 ["dgexam","Results within","8 weeks",["2 weeks","4 weeks","12 weeks"]]
+
+,["dgveh","Speed limiter setting (9.2.5)","90 km/h",["80 km/h","100 km/h","56 mph"]],
+["dgveh","Speed limiter needed above","3.5 t",["7.5 t","12 t","16 t"]],
+["dgveh","Anti-lock braking: motor vehicles over","16 t",["12 t","7.5 t","3.5 t"]],
+["dgveh","Anti-lock braking: trailers over","10 t",["3.5 t","16 t","7.5 t"]],
+["dgtnk","Tank type approval valid up to","10 years",["6 years","5 years","3 years"]],
+["dgtnk","Code letters for tank equipment","TE",["TC","TT","TM"]],
+["dgtnk","Code letters for tank testing","TT",["TA","TE","TC"]],
+["dgload","Explosives that may go with other labels","1.4S",["1.4G","1.4C","1.6N"]],
+["dgload","Group S can't go with","A and L",["B and D","C and E","N and G"]],
+["dgload","Group N with C, D or E is treated as","D",["S","C","E"]],
+["dglaw","Document statement for sea/air chain","1.1.4.2.1",["1.1.4.5","5.4.2","1.1.3.6"]],
+["dgexam","Orange plate size (5.3.2.2.1)","400 × 300 mm",["300 × 300 mm","250 × 250 mm","400 × 250 mm"]]
+,
+["dgc79","Total TI per vehicle (not exclusive use)","50",["10","100","25"]],
+["dgc79","Dose rate 2 m from a class 7 vehicle","0.1 mSv/h",["2 mSv/h","0.5 mSv/h","1 mSv/h"]]
 );
