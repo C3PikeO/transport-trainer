@@ -2941,6 +2941,16 @@ body:not(.gm) #flash[class*="m"]{box-shadow:inset 0 4px 0 var(--mc)}body:not(.gm
 /* key figures in lessons: one highlighter style, used only for bold text that holds a number */
 mark.kf{background:light-dark(#fff1b3,#5a4a10);color:inherit;font-weight:750;padding:0 3px;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .hcont .hgap{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--pg);box-shadow:inset 0 0 0 1px var(--olln);color:var(--olt);font-size:13.5px;line-height:1.4;text-decoration:none}.hcont .hgap .i{width:16px;height:16px;flex:none;margin-top:2px;color:light-dark(#b45d00,#f2a344)}.hcont .hgap b{font-weight:700}
+/* v41 Learn: course chooser */
+.ccards{display:grid;gap:12px}@media (min-width:900px){.ccards{grid-template-columns:1fr 1fr}}
+.ccard{display:flex;align-items:center;gap:14px;padding:18px;border-radius:18px;background:var(--card);border:1px solid var(--olln);text-decoration:none;color:var(--olt)}
+.ccard:active{transform:scale(.99)}
+.cci{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--ols);color:var(--ol);box-shadow:inset 0 0 0 1px var(--olb);flex:none}.cci .i{width:26px;height:26px}
+.cct{flex:1;display:grid;gap:6px;min-width:0}.cct b{font-size:19px;letter-spacing:-.01em}.ccd{font-size:14px;color:var(--olm)}.ccm{font-size:13px;color:var(--olm)}
+.ccard .hbar{height:8px;border-radius:999px;background:var(--olln);overflow:hidden;display:block}.ccard .hbar i{display:block;height:100%;background:var(--ol);border-radius:999px}
+.ccard>.i{color:var(--olm);width:18px;height:18px;flex:none}
+body:not(.gm) .hcard .hbar i{background:var(--tc)}
+body:not(.gm) .bottom .tabs a:hover{color:light-dark(#7e8277,#9ea395)}body:not(.gm) .bottom .tabs a[aria-current=page]:hover{color:var(--ol)}
 </style>
 </head>
 <body>

@@ -2941,6 +2941,16 @@ body:not(.gm) #flash[class*="m"]{box-shadow:inset 0 4px 0 var(--mc)}body:not(.gm
 /* key figures in lessons: one highlighter style, used only for bold text that holds a number */
 mark.kf{background:light-dark(#fff1b3,#5a4a10);color:inherit;font-weight:750;padding:0 3px;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .hcont .hgap{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--pg);box-shadow:inset 0 0 0 1px var(--olln);color:var(--olt);font-size:13.5px;line-height:1.4;text-decoration:none}.hcont .hgap .i{width:16px;height:16px;flex:none;margin-top:2px;color:light-dark(#b45d00,#f2a344)}.hcont .hgap b{font-weight:700}
+/* v41 Learn: course chooser */
+.ccards{display:grid;gap:12px}@media (min-width:900px){.ccards{grid-template-columns:1fr 1fr}}
+.ccard{display:flex;align-items:center;gap:14px;padding:18px;border-radius:18px;background:var(--card);border:1px solid var(--olln);text-decoration:none;color:var(--olt)}
+.ccard:active{transform:scale(.99)}
+.cci{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--ols);color:var(--ol);box-shadow:inset 0 0 0 1px var(--olb);flex:none}.cci .i{width:26px;height:26px}
+.cct{flex:1;display:grid;gap:6px;min-width:0}.cct b{font-size:19px;letter-spacing:-.01em}.ccd{font-size:14px;color:var(--olm)}.ccm{font-size:13px;color:var(--olm)}
+.ccard .hbar{height:8px;border-radius:999px;background:var(--olln);overflow:hidden;display:block}.ccard .hbar i{display:block;height:100%;background:var(--ol);border-radius:999px}
+.ccard>.i{color:var(--olm);width:18px;height:18px;flex:none}
+body:not(.gm) .hcard .hbar i{background:var(--tc)}
+body:not(.gm) .bottom .tabs a:hover{color:light-dark(#7e8277,#9ea395)}body:not(.gm) .bottom .tabs a[aria-current=page]:hover{color:var(--ol)}
 </style>
 </head>
 <body>
@@ -5058,21 +5068,24 @@ function renderLearn(k){
  if(um&&PATH[um[1]-1])return learnUnit(+um[1]-1);
  const vm=/^v(\d+)$/.exec(k||"");if(vm&&PATH[vm[1]-1])return learnVids(+vm[1]-1);
  const sm=/^s(\d+)$/.exec(k||"");if(sm&&PATH[sm[1]-1])return learnSheet(+sm[1]-1);
- if(k==="about"){V.innerHTML=`${BACK("learn","Learn")}<div class="stack mt8">
+ if(k==="about"){V.innerHTML=`${BACK("learn/tm","Transport Manager CPC")}<div class="stack mt8">
  <div class="card"><h2 class="h2">How the path works</h2><div class="legend mt8"><span><i style="background:var(--blue)"></i>Done or current</span><span><i style="background:var(--soft);border:1px solid var(--line)"></i>Still to do</span></div><p class="small mt8">Each topic has three steps: read the lesson, pass a check with 80%, then apply it. The ring round each circle is your readiness for that topic. You can open any topic at any time.</p></div>
  <div class="card"><h2 class="h2">About the exam</h2><div class="stack mt8" style="gap:10px"><div class="tile"><b style="font-size:16px">Paper 1 · knowledge test</b><span>Multiple choice, closed book, 2 hours. 40 marks, pass mark 28 (70%).</span></div><div class="tile"><b style="font-size:16px">Paper 2 · case study</b><span>Open book, 2 hours 15 minutes. 3 questions of 20 marks, pass mark 30. Based on case studies published in advance.</span></div><div class="tile"><b style="font-size:16px">Passing</b><span>Pass both papers. Fail one and you resit only that one.</span></div><div class="tile"><b style="font-size:16px">Check your exam body</b><span>This is the CILT(UK) format. Other awarding bodies may use a different number of questions, so check with yours.</span></div></div><p class="small mt8">Source: ${srcLink("cpc")}</p></div></div>`;return}
- if(k==="terms"){V.innerHTML=`${BACK("learn","Learn")}<div class="card mt8"><h2 class="h2">Key terms</h2><input type="search" id="gq" placeholder="Search terms" style="width:100%;margin-top:10px" aria-label="Search key terms"><dl class="gl" id="gl" style="grid-template-columns:1fr"></dl></div>`;
+ if(k==="terms"){V.innerHTML=`${BACK("learn/tm","Transport Manager CPC")}<div class="card mt8"><h2 class="h2">Key terms</h2><input type="search" id="gq" placeholder="Search terms" style="width:100%;margin-top:10px" aria-label="Search key terms"><dl class="gl" id="gl" style="grid-template-columns:1fr"></dl></div>`;
   const gl=()=>{const s=($("#gq").value||"").toLowerCase();$("#gl").innerHTML=GLOSS.filter(([a,b])=>(a+b).toLowerCase().includes(s)).map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")||'<p class="small">No matching terms.</p>'};
   $("#gq").addEventListener("input",gl);gl();return}
- const nk=nextTopic();
- const due=dueList().length;
- V.innerHTML=`<div class="stack">${PHEAD("Learn","Work through each unit in order. Every topic has 3 steps: read the lesson, watch the video, pass the check.")}
- <h2 class="h3 crsh0">Transport Manager CPC</h2>
- ${HUB(PATH.map((p,mi)=>[p,mi]).filter(([p])=>p.c!=="neb").map(([p,mi])=>UHUB(p,mi)).concat([
+ const tmU=PATH.map((p,mi)=>mi).filter(mi=>!isNebU(mi)),tmT=tmU.flatMap(mi=>PATH[mi].k),nbT=NEBU.flatMap(mi=>PATH[mi].k),cp=us=>us.length?Math.round(us.reduce((a,mi)=>a+uProg(mi),0)/us.length):0,dn=ks=>ks.filter(t=>tInfo(t).base===100).length;
+ if(k==="tm"){V.innerHTML=`${BACK("learn","Learn")}<div class="stack mt8">${PHEAD("Transport Manager CPC","Work through each unit in order. Every topic has 3 steps: read the lesson, watch the video, pass the check.")}
+ ${HUB(tmU.map(mi=>UHUB(PATH[mi],mi)).concat([
   {h:"learn/about",c:"var(--rest)",i:"info",t:"How it works and the exam",d:"The three steps, and the Paper 1 and Paper 2 format"},
-  {h:"learn/terms",c:"var(--rest)",i:"book",t:"Key terms",d:"Searchable glossary of the words used"}]))}
- ${NEBU.length?`<div class="crsh"><h2 class="h2">NEBOSH General Certificate</h2><p class="muted mt8">Health and safety, built on the NEBOSH National General Certificate syllabus: 11 elements in ${NEBU.length} units. Separate from your TM CPC, so it doesn't count towards your exam readiness or mock exams.</p></div>
- ${HUB(NEBU.map(mi=>UHUB(PATH[mi],mi)).concat([{h:"learn/nbexam",c:"var(--rest)",i:"info",t:"How NEBOSH is assessed",d:"The GNC1 open-book exam and the GNC2 risk assessment"}]))}`:""}</div>`;
+  {h:"learn/terms",c:"var(--rest)",i:"book",t:"Key terms",d:"Searchable glossary of the words used"}]))}</div>`;return}
+ if(k==="neb"&&NEBU.length){V.innerHTML=`${BACK("learn","Learn")}<div class="stack mt8">${PHEAD("NEBOSH General Certificate","Health and safety, built on the NEBOSH National General Certificate syllabus: 11 elements in "+NEBU.length+" units. Every topic has 2 steps: read the lesson, pass the check.")}
+ ${HUB(NEBU.map(mi=>UHUB(PATH[mi],mi)))}</div>`;return}
+ const cc=(h,ic0,t,d,pc,done,all,nxt)=>`<a class="ccard" href="#${h}"><span class="cci">${ic(ic0)}</span><span class="cct"><b>${t}</b><span class="ccd">${d}</span><span class="hbar"><i style="width:${pc}%"></i></span><span class="ccm">${pc}% complete · ${done} of ${all} topics${nxt?` · next: ${esc(T[nxt])}`:""}</span></span>${ic("arrow")}</a>`;
+ const tmN=tmT.find(t=>tInfo(t).base<100),nbN=nbT.find(t=>tInfo(t).base<100);
+ V.innerHTML=`<div class="stack">${PHEAD("Learn","Choose a course.")}
+ <div class="ccards">${cc("learn/tm","truck","Transport Manager CPC",`${tmU.length} units · ${tmT.length} topics · CILT exam`,cp(tmU),dn(tmT),tmT.length,tmN)}
+ ${NEBU.length?cc("learn/neb","shield","NEBOSH General Certificate",`${NEBU.length} units · ${nbT.length} topics · health and safety`,cp(NEBU),dn(nbT),nbT.length,nbN):""}</div></div>`;
 }
 const UTILES=mi=>{const p=PATH[mi],vk=p.k.filter(k=>typeof VID!=="undefined"&&VID[k]),u=mi+1,w=vk.filter(vWatched).length;
  return `<div class="utiles m${u}${vk.length?"":" n4"}">${vk.length?`<a class="utile" href="#learn/v${u}"><span class="ui">${ic("film")}</span><b>Videos</b><span>${w} of ${vk.length} watched</span></a>`:""}
@@ -5111,7 +5124,7 @@ function learnVids(mi){const p=PATH[mi],u=mi+1;
 }
 function learnUnit(mi){
  const p=PATH[mi],nk=isNebU(mi)?NEBU.flatMap(i=>PATH[i].k).find(k=>tInfo(k).base<100):nextTopic(),zz=[0,1,1.5,1,0,-1,-1.5,-1],done=uProg(mi);
- $("#v-learn").innerHTML=`${BACK("learn","Learn")}<div class="stack mt8"><div class="unit m${mi+1}"><div><p class="eyebrow">${ULAB(mi)}${typeof XT!=="undefined"&&p.k.every(k=>XT.has(k))?" · not in the exam":""}</p><h1 class="h2">${esc(p.m)}</h1></div><span class="prog">${done}%</span></div>
+ $("#v-learn").innerHTML=`${isNebU(mi)?BACK("learn/neb","NEBOSH General Certificate"):BACK("learn/tm","Transport Manager CPC")}<div class="stack mt8"><div class="unit m${mi+1}"><div><p class="eyebrow">${ULAB(mi)}${typeof XT!=="undefined"&&p.k.every(k=>XT.has(k))?" · not in the exam":""}</p><h1 class="h2">${esc(p.m)}</h1></div><span class="prog">${done}%</span></div>
  ${UTILES(mi)}
  <div class="path">${p.k.map((t,n)=>{const x=zz[n%8],l=st.learn[t]||{},ti=tInfo(t),cls=ti.base===100?"done":t===nk?"cur":"",r=ti.p/100;return `<a class="node m${mi+1} ${cls}" href="#learn/${t}" style="--x:${x}" aria-label="${esc(T[t])}: ${esc(lstate(t))}, ${ti.p}% complete">${t===nk?`<span class="bubble">${l.r?"Continue":"Start"}</span>`:""}<span class="disc">${ring(r,78,6,"var(--mc)")}<span class="face">${ti.base===100?ic("check"):t===nk?ic("book"):n+1}</span></span><span class="lbl">${esc(T[t])}</span><span class="st">${esc(lstate(t))} · ${ti.p}%</span></a>`}).join("")}</div>
  <a class="btn ghost wide" href="#learn/s${mi+1}">${ic("doc")}${ULAB(mi)} summary sheet</a>
@@ -15253,7 +15266,7 @@ const NBCW=[["Identify","Name or select the point. A word or short phrase is eno
 let NBT=null;
 function nbHome(){
  const el=$("#v-practise");st.nb=st.nb||{};
- el.innerHTML=`${BACK("learn","Learn")}<div class="stack mt8">${PHEAD("NEBOSH GNC1 practice","Practice scenarios in the style of the GNC1 open-book exam: read the scenario, answer each task in your own words, then mark yourself against the points.")}
+ el.innerHTML=`${BACK("learn/neb","NEBOSH General Certificate")}<div class="stack mt8">${PHEAD("NEBOSH GNC1 practice","Practice scenarios in the style of the GNC1 open-book exam: read the scenario, answer each task in your own words, then mark yourself against the points.")}
  <div class="hub">${NBP.map((p,i)=>{const sc=p.q.map((_,qi)=>st.nb[p.id+qi]);const tot=sc.reduce((s,x)=>s+(x||0),0),done=sc.filter(x=>x!=null).length;return `<a class="hcard" href="#practise/neb/${i}" style="--tc:${UC[6+i]}"><span class="hi">${ic("doc")}</span><span class="ht"><b>${esc(p.name)}</b><span class="hd">${esc(p.tag)}</span><span class="hm">${done?`${tot} / ${nbPaperMax(p)} · ${done} of ${p.q.length} tasks marked`:`${p.q.length} tasks · ${nbPaperMax(p)} marks`}</span></span></a>`}).join("")}</div>
  <div class="card"><h2 class="h3">How the real GNC1 works</h2><ul class="small mt8" style="padding-left:18px;line-height:1.6"><li>One workplace scenario with a series of tasks, released at a set time on the exam day.</li><li>You get a 24-hour window to submit; it's designed to take about 5 hours of work.</li><li>Pass 45%, Credit 65%, Distinction 75%. A short online closing interview follows, to check the work is your own.</li><li>It's open book, but marks only come from applying what you know to the people and problems in the scenario.</li></ul><p class="small mt8">These practice papers are written for this app; they aren't NEBOSH papers. Check the details on NEBOSH's site.</p><a class="btn ghost mt" href="${SRC.nb_lpg[1]}" target="_blank" rel="noopener">NEBOSH's qualification guide</a></div>
  <div class="card"><h2 class="h3">Command words</h2><dl class="nbcw mt8">${NBCW.map(([w,d])=>`<div><dt>${w}</dt><dd>${d}</dd></div>`).join("")}</dl><p class="small mt8">Rule of thumb: about one well-made, scenario-linked point per mark.</p></div></div>`;
@@ -15384,7 +15397,7 @@ function nbraHome(tab){
  else if(t===3)body=`<div class="card"><h2 class="h3">Communicate and review</h2><div class="nbfs mt8">${F("rev.comm","How you'll share the findings","Toolbox talks, email, notice boards, read-and-sign",3)}${F("rev.check","How you'll check the actions are done","Meetings, trackers, inspections",3)}${F("rev.next","Next review date")}${F("rev.why","Why that date, and what would trigger an earlier review","Allow time for actions; changes, incidents, new equipment",3)}</div></div>`;
  else if(t===4)body=nbraCheckHTML(v);
  else body=nbraDocHTML(NBRA_EX,1);
- el.innerHTML=`${BACK("learn","Learn")}<div class="stack mt8">${PHEAD("NEBOSH GNC2 practice","A practice risk assessment of your own workplace, laid out in the four stages of the GNC2 practical. It saves on this device as you type.")}
+ el.innerHTML=`${BACK("learn/neb","NEBOSH General Certificate")}<div class="stack mt8">${PHEAD("NEBOSH GNC2 practice","A practice risk assessment of your own workplace, laid out in the four stages of the GNC2 practical. It saves on this device as you type.")}
  <div class="segtabs">${tabs.map((x,i)=>`<button type="button" data-rt="${i}" aria-pressed="${i===t}">${esc(x)}</button>`).join("")}</div>${body}
  <div class="card"><div class="row" style="gap:10px;flex-wrap:wrap">${t<4?`<button class="btn" type="button" data-rt="${t+1}">${t<3?"Next part":"Check it"}${ic("arrow")}</button>`:""}<button class="btn ghost" type="button" id="nbprint">${ic("doc")}Print or save as PDF</button><button class="btn ghost" type="button" id="nbcopy">Copy as text</button>${t<4?`<button class="btn ghost" type="button" id="nbclear">Start again</button>`:""}</div>
  <p class="small mt8">Practice only. For the real GNC2, use NEBOSH's own template and write it in your own words: NEBOSH checks that the work is yours. The example is fictional; don't copy it.</p></div></div>`;
@@ -15449,7 +15462,7 @@ function nbraPrint(v,ex){let d=$("#nbraPrint");if(!d){d=document.createElement("
  `<a class="mode m7" data-nbm href="#practise/neb" style="text-decoration:none;color:inherit"><span class="mi">${ic("doc")}</span><span><b>NEBOSH GNC1 practice</b><span class="small">Scenario tasks in the open-book exam style, with marking points and model answers.</span><span class="meta" style="display:block">${NBP.length} scenarios</span></span></a>
  <a class="mode m8" data-nbm href="#practise/ra" style="text-decoration:none;color:inherit"><span class="mi">${ic("check")}</span><span><b>NEBOSH GNC2 practice</b><span class="small">Build a practice risk assessment of your own workplace, part by part.</span><span class="meta" style="display:block">10 hazards · 4 parts</span></span></a>`)}}
 {const _rL=renderLearn;renderLearn=function(k){_rL(k);
- if(!k){const s=$("#v-learn .crsh");if(s&&!$("#v-learn [data-nbx]")){const hubs=[...document.querySelectorAll("#v-learn .hub")],h=hubs[hubs.length-1];if(h)h.insertAdjacentHTML("afterend",`<div data-nbx>${HUB([
+ if(k==="neb"){if(!$("#v-learn [data-nbx]")){const hubs=[...document.querySelectorAll("#v-learn .hub")],h=hubs[hubs.length-1];if(h)h.insertAdjacentHTML("afterend",`<div data-nbx>${HUB([
   {h:"practise/neb",c:"#0f766e",i:"doc",t:"GNC1 exam practice",d:`${NBP.length} practice scenarios with tasks, marking points and model answers`,m:(()=>{st.nb=st.nb||{};const n=NBP.reduce((a,p)=>a+p.q.filter((_,qi)=>st.nb[p.id+qi]!=null).length,0),all=NBP.reduce((a,p)=>a+p.q.length,0);return n?`${n} of ${all} tasks marked`:"Not started"})()},
   {h:"practise/ra",c:"#b45309",i:"check",t:"GNC2 risk assessment practice",d:"Build a practice risk assessment of your own workplace, part by part",m:(()=>{const v=nbraGet(),n=v.rows.filter(nbraRowDone).length;return n?`${n} hazards done`:"Not started"})()}])}</div>`)}}}}
 
