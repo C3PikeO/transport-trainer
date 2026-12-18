@@ -1,10 +1,14 @@
-// Courses: units with c:"neb" are the NEBOSH General Certificate; everything else is the TM CPC.
-const NEBU=PATH.map((p,i)=>p.c==="neb"?i:-1).filter(i=>i>=0),NEB0=NEBU.length?NEBU[0]:PATH.length;
-const NEB=new Set(PATH.filter(p=>p.c==="neb").flatMap(p=>p.k));
-const isNebU=mi=>!!(PATH[mi]&&PATH[mi].c==="neb");
-const ULAB=mi=>isNebU(mi)?"NEBOSH unit "+(mi-NEB0+1):"Unit "+(mi+1);
-const TMQ=()=>Q.filter(q=>!NEB.has(q.t));
-const EXQ=()=>Q.filter(q=>!XT.has(q.t)&&!NEB.has(q.t));
+// Courses: PATH units carry c ("neb" NEBOSH, "adr" ADR driver); units without c are the TM CPC.
+const CRSN={tm:"Transport Manager CPC",neb:"NEBOSH General Certificate",adr:"ADR dangerous goods driver"},CRSS={tm:"",neb:"NEBOSH",adr:"ADR"};
+const CK=mi=>(PATH[mi]&&PATH[mi].c)||"tm";
+const CUS=c=>PATH.map((p,i)=>i).filter(i=>CK(i)===c);
+const CKEYS=c=>CUS(c).flatMap(i=>PATH[i].k);
+const NEBU=CUS("neb"),NEB0=NEBU.length?NEBU[0]:PATH.length,ADRU=CUS("adr");
+const NEB=new Set(CKEYS("neb")),ADR=new Set(CKEYS("adr")),XTM=new Set(PATH.filter(p=>p.c).flatMap(p=>p.k));
+const isNebU=mi=>CK(mi)==="neb",isAdrU=mi=>CK(mi)==="adr";
+const ULAB=mi=>{const c=CK(mi);return c==="tm"?"Unit "+(mi+1):CRSS[c]+" unit "+(mi-CUS(c)[0]+1)};
+const TMQ=()=>Q.filter(q=>!XTM.has(q.t));
+const EXQ=()=>Q.filter(q=>!XT.has(q.t)&&!XTM.has(q.t));
 // ---------- helpers ----------
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -14,7 +18,7 @@ const srcLink=k=>SRC[k]?`<a href="${SRC[k][1]}" target="_blank" rel="noopener">$
 const NAME={D:"Drive",B:"Break",O:"Other work",R:"Rest"};
 const SCK=[["breaks"],["breaks"],["breaks"],["hours","breaks"],["wt"],["wt"],["breaks"],["hours"],["gb","wt"],["breaks"],["breaks"],["wt"],["weekly"]];
 SC.forEach((s,i)=>s.k=SCK[i]||[]);
-const TOP=PATH.filter(p=>p.c!=="neb").flatMap(p=>p.k),TOPA=PATH.flatMap(p=>p.k);
+const TOP=PATH.filter(p=>!p.c).flatMap(p=>p.k),TOPA=PATH.flatMap(p=>p.k);
 const MODI=k=>PATH.findIndex(p=>p.k.includes(k));
 const MODOF=k=>(PATH[MODI(k)]||{}).m||"";
 const MC=k=>"m"+(MODI(k)+1);
@@ -56,7 +60,7 @@ function streak(){let d=today(),n=0;if(!active(d))d--;while(active(d)){n++;d--}r
 function bestStreak(){const ds=Object.keys(st.hist).map(Number).filter(active).sort((a,b)=>a-b);let b=0,c=0,p=null;ds.forEach(d=>{c=p!==null&&d===p+1?c+1:1;b=Math.max(b,c);p=d});return b}
 const level=()=>{const x=xpTotal();return {n:Math.floor(x/250)+1,in:x%250}};
 function addXP(n){const d=today(),h=H(d).slice();h[2]=(h[2]||0)+n;st.hist[d]=h}
-function pickNew(n){if(n<=0)return [];const rd=k=>st.learn[k]&&st.learn[k].r?0:1;return Q.filter(q=>!st.q[q.id]&&(!NEB.has(q.t)||rd(q.t)===0)).sort((a,b)=>rd(a.t)-rd(b.t)||TOPA.indexOf(a.t)-TOPA.indexOf(b.t)||(+a.id.slice(1))-(+b.id.slice(1))).slice(0,n)}
+function pickNew(n){if(n<=0)return [];const rd=k=>st.learn[k]&&st.learn[k].r?0:1;return Q.filter(q=>!st.q[q.id]&&(!XTM.has(q.t)||rd(q.t)===0)).sort((a,b)=>rd(a.t)-rd(b.t)||TOPA.indexOf(a.t)-TOPA.indexOf(b.t)||(+a.id.slice(1))-(+b.id.slice(1))).slice(0,n)}
 const XP={knew:10,guess:6,wrong:2};
 function record(id,out){
  const d=today();let e=st.q[id];if(!e)e=[0,d,0,0,0,d];
@@ -250,10 +254,10 @@ function renderToday(){
 function lstate(k){const i=tInfo(k);return i.fade?"Recap due":i.base===100?"Complete":i.n?`${i.n} of ${i.s.length} steps`:"Not started"}
 
 // ---------- hub pages: boxes that open one section at a time ----------
-const UC=["var(--u1)","var(--u2)","var(--u3)","var(--u4)","var(--u5)","var(--u6)","var(--u1)","var(--u2)","var(--u3)","var(--u4)","var(--u5)"];
-const UICO=["users","shield","truck","chart","star","target","shield","users","chart","alert","bolt"];
+const UC=["var(--u1)","var(--u2)","var(--u3)","var(--u4)","var(--u5)","var(--u6)","var(--u1)","var(--u2)","var(--u3)","var(--u4)","var(--u5)","var(--u1)","var(--u2)","var(--u3)","var(--u4)","var(--u5)"];
+const UICO=["users","shield","truck","chart","star","target","shield","users","chart","alert","bolt","book","alert","doc","truck","flame"];
 function UHUB(p,mi){const done=p.k.filter(t=>tInfo(t).base===100).length,np=uPr(mi).length,pp=uProg(mi);return {h:"learn/u"+(mi+1),c:UC[mi],i:UICO[mi]||"book",t:p.m,d:`${ULAB(mi)} · ${p.k.length} topics${np?` · ${np} practical${np===1?"":"s"}`:""}`,p:pp,m:`${pp}% complete · ${done} of ${p.k.length} topics`}}
-const USAME=(a,b)=>!!(PATH[a]&&PATH[b])&&isNebU(a)===isNebU(b);
+const USAME=(a,b)=>!!(PATH[a]&&PATH[b])&&CK(a)===CK(b);
 const HUB=items=>`<div class="hub">${items.map(x=>`<a class="hcard" href="#${x.h}" style="--tc:${x.c||"var(--blue)"}"><span class="hi">${ic(x.i)}</span><span class="ht"><b>${esc(x.t)}</b>${x.d?`<span class="hd">${esc(x.d)}</span>`:""}${x.p!=null?`<span class="hbar" aria-hidden="true"><i style="width:${Math.max(0,Math.min(100,x.p))}%"></i></span>`:""}${x.m?`<span class="hm">${esc(x.m)}</span>`:""}</span></a>`).join("")}</div>`;
 const BACK=(h,t)=>`<a class="back" href="#${h}">${ic("left")}${esc(t)}</a>`;
 const PHEAD=(t,d)=>`<div><h1 class="h2" style="font-size:26px">${esc(t)}</h1>${d?`<p class="muted mt8">${d}</p>`:""}</div>`;
@@ -269,18 +273,21 @@ function renderLearn(k){
  if(k==="terms"){V.innerHTML=`${BACK("learn/tm","Transport Manager CPC")}<div class="card mt8"><h2 class="h2">Key terms</h2><input type="search" id="gq" placeholder="Search terms" style="width:100%;margin-top:10px" aria-label="Search key terms"><dl class="gl" id="gl" style="grid-template-columns:1fr"></dl></div>`;
   const gl=()=>{const s=($("#gq").value||"").toLowerCase();$("#gl").innerHTML=GLOSS.filter(([a,b])=>(a+b).toLowerCase().includes(s)).map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")||'<p class="small">No matching terms.</p>'};
   $("#gq").addEventListener("input",gl);gl();return}
- const tmU=PATH.map((p,mi)=>mi).filter(mi=>!isNebU(mi)),tmT=tmU.flatMap(mi=>PATH[mi].k),nbT=NEBU.flatMap(mi=>PATH[mi].k),cp=us=>us.length?Math.round(us.reduce((a,mi)=>a+uProg(mi),0)/us.length):0,dn=ks=>ks.filter(t=>tInfo(t).base===100).length;
+ const tmU=CUS("tm"),adT=CKEYS("adr"),tmT=tmU.flatMap(mi=>PATH[mi].k),nbT=NEBU.flatMap(mi=>PATH[mi].k),cp=us=>us.length?Math.round(us.reduce((a,mi)=>a+uProg(mi),0)/us.length):0,dn=ks=>ks.filter(t=>tInfo(t).base===100).length;
  if(k==="tm"){V.innerHTML=`${BACK("learn","Learn")}<div class="stack mt8">${PHEAD("Transport Manager CPC","Work through each unit in order. Every topic has 3 steps: read the lesson, watch the video, pass the check.")}
  ${HUB(tmU.map(mi=>UHUB(PATH[mi],mi)).concat([
   {h:"learn/about",c:"var(--rest)",i:"info",t:"How it works and the exam",d:"The three steps, and the Paper 1 and Paper 2 format"},
   {h:"learn/terms",c:"var(--rest)",i:"book",t:"Key terms",d:"Searchable glossary of the words used"}]))}</div>`;return}
  if(k==="neb"&&NEBU.length){V.innerHTML=`${BACK("learn","Learn")}<div class="stack mt8">${PHEAD("NEBOSH General Certificate","Health and safety, built on the NEBOSH National General Certificate syllabus: 11 elements in "+NEBU.length+" units. Every topic has 2 steps: read the lesson, pass the check.")}
  ${HUB(NEBU.map(mi=>UHUB(PATH[mi],mi)))}</div>`;return}
+ if(k==="adr"&&ADRU.length){V.innerHTML=`${BACK("learn","Learn")}<div class="stack mt8">${PHEAD("ADR dangerous goods driver","The initial ADR driver course: core, packages, tanks and the classes, in "+ADRU.length+" units. Every topic has 2 steps: read the lesson, pass the check.")}
+ ${HUB(ADRU.map(mi=>UHUB(PATH[mi],mi)))}</div>`;return}
  const cc=(h,ic0,t,d,pc,done,all,nxt)=>`<a class="ccard" href="#${h}"><span class="cci">${ic(ic0)}</span><span class="cct"><b>${t}</b><span class="ccd">${d}</span><span class="hbar"><i style="width:${pc}%"></i></span><span class="ccm">${pc}% complete · ${done} of ${all} topics${nxt?` · next: ${esc(T[nxt])}`:""}</span></span>${ic("arrow")}</a>`;
- const tmN=tmT.find(t=>tInfo(t).base<100),nbN=nbT.find(t=>tInfo(t).base<100);
+ const tmN=tmT.find(t=>tInfo(t).base<100),nbN=nbT.find(t=>tInfo(t).base<100),adN=adT.find(t=>tInfo(t).base<100);
  V.innerHTML=`<div class="stack">${PHEAD("Learn","Choose a course.")}
  <div class="ccards">${cc("learn/tm","truck","Transport Manager CPC",`${tmU.length} units · ${tmT.length} topics · CILT exam`,cp(tmU),dn(tmT),tmT.length,tmN)}
- ${NEBU.length?cc("learn/neb","shield","NEBOSH General Certificate",`${NEBU.length} units · ${nbT.length} topics · health and safety`,cp(NEBU),dn(nbT),nbT.length,nbN):""}</div></div>`;
+ ${NEBU.length?cc("learn/neb","shield","NEBOSH General Certificate",`${NEBU.length} units · ${nbT.length} topics · health and safety`,cp(NEBU),dn(nbT),nbT.length,nbN):""}
+ ${ADRU.length?cc("learn/adr","alert","ADR dangerous goods driver",`${ADRU.length} units · ${adT.length} topics · core, packages and tanks`,cp(ADRU),dn(adT),adT.length,adN):""}</div></div>`;
 }
 const UTILES=mi=>{const p=PATH[mi],vk=p.k.filter(k=>typeof VID!=="undefined"&&VID[k]),u=mi+1,w=vk.filter(vWatched).length;
  return `<div class="utiles m${u}${vk.length?"":" n4"}">${vk.length?`<a class="utile" href="#learn/v${u}"><span class="ui">${ic("film")}</span><b>Videos</b><span>${w} of ${vk.length} watched</span></a>`:""}
@@ -318,8 +325,8 @@ function learnVids(mi){const p=PATH[mi],u=mi+1;
  ${USAME(mi,mi+1)&&PATH[mi+1].k.some(k=>VID[k])?`<a class="btn line wide" href="#learn/v${u+1}">Next: ${ULAB(mi+1)} videos${ic("arrow")}</a>`:""}</div>`;
 }
 function learnUnit(mi){
- const p=PATH[mi],nk=isNebU(mi)?NEBU.flatMap(i=>PATH[i].k).find(k=>tInfo(k).base<100):nextTopic(),zz=[0,1,1.5,1,0,-1,-1.5,-1],done=uProg(mi);
- $("#v-learn").innerHTML=`${isNebU(mi)?BACK("learn/neb","NEBOSH General Certificate"):BACK("learn/tm","Transport Manager CPC")}<div class="stack mt8"><div class="unit m${mi+1}"><div><p class="eyebrow">${ULAB(mi)}${typeof XT!=="undefined"&&p.k.every(k=>XT.has(k))?" · not in the exam":""}</p><h1 class="h2">${esc(p.m)}</h1></div><span class="prog">${done}%</span></div>
+ const p=PATH[mi],nk=CK(mi)!=="tm"?CKEYS(CK(mi)).find(k=>tInfo(k).base<100):nextTopic(),zz=[0,1,1.5,1,0,-1,-1.5,-1],done=uProg(mi);
+ $("#v-learn").innerHTML=`${BACK("learn/"+CK(mi),CRSN[CK(mi)])}<div class="stack mt8"><div class="unit m${mi+1}"><div><p class="eyebrow">${ULAB(mi)}${typeof XT!=="undefined"&&p.k.every(k=>XT.has(k))?" · not in the exam":""}</p><h1 class="h2">${esc(p.m)}</h1></div><span class="prog">${done}%</span></div>
  ${UTILES(mi)}
  <div class="path">${p.k.map((t,n)=>{const x=zz[n%8],l=st.learn[t]||{},ti=tInfo(t),cls=ti.base===100?"done":t===nk?"cur":"",r=ti.p/100;return `<a class="node m${mi+1} ${cls}" href="#learn/${t}" style="--x:${x}" aria-label="${esc(T[t])}: ${esc(lstate(t))}, ${ti.p}% complete">${t===nk?`<span class="bubble">${l.r?"Continue":"Start"}</span>`:""}<span class="disc">${ring(r,78,6,"var(--mc)")}<span class="face">${ti.base===100?ic("check"):t===nk?ic("book"):n+1}</span></span><span class="lbl">${esc(T[t])}</span><span class="st">${esc(lstate(t))} · ${ti.p}%</span></a>`}).join("")}</div>
  <a class="btn ghost wide" href="#learn/s${mi+1}">${ic("doc")}${ULAB(mi)} summary sheet</a>
@@ -368,7 +375,7 @@ function renderPractise(sub){
  if(sub==="cards")return cards();
  if(sub==="case")return caseStudy(0);
  if(sub==="p2"){const h=location.hash.slice(1).split("/");return h[2]!=null&&P2[+h[2]]?p2Paper(+h[2]):p2Home()}
- if(sub==="topics"){$("#v-practise").innerHTML=`${BACK("practise","Practise")}<div class="stack mt8">${PHEAD("Practise one topic","Pick a topic to drill up to 20 of its questions. The figure is your readiness.")}${PATH.map((p,mi)=>`<div class="card m${mi+1}"><h2 class="h3">${isNebU(mi)?"NEBOSH · ":""}${esc(p.m)}</h2><div class="tlist mt8">${p.k.map(k=>`<button type="button" class="trow" data-t="${k}"><span>${esc(T[k])}</span><span class="tr"><b>${ready(k)}%</b>${ic("arrow")}</span></button>`).join("")}</div></div>`).join("")}</div>`;
+ if(sub==="topics"){$("#v-practise").innerHTML=`${BACK("practise","Practise")}<div class="stack mt8">${PHEAD("Practise one topic","Pick a topic to drill up to 20 of its questions. The figure is your readiness.")}${PATH.map((p,mi)=>`<div class="card m${mi+1}"><h2 class="h3">${CRSS[CK(mi)]?CRSS[CK(mi)]+" · ":""}${esc(p.m)}</h2><div class="tlist mt8">${p.k.map(k=>`<button type="button" class="trow" data-t="${k}"><span>${esc(T[k])}</span><span class="tr"><b>${ready(k)}%</b>${ic("arrow")}</span></button>`).join("")}</div></div>`).join("")}</div>`;
   $("#v-practise").querySelectorAll("[data-t]").forEach(b=>b.addEventListener("click",()=>topicQuiz(b.dataset.t,"practise/topics")));return}
  $("#v-practise").innerHTML=`<div class="stack">${PHEAD("Practise","Choose how you want to practise. Every answer also feeds your daily reviews and readiness.")}
  <div class="modes hubmodes">${MODES.map(([k,t,d,m,i,c])=>`<button type="button" class="mode ${c}" data-p="${k}"><span class="mi">${ic(i)}</span><span><b>${t}</b><span class="small">${d}</span><span class="meta" style="display:block">${m}</span></span></button>`).join("")}</div>
@@ -391,9 +398,9 @@ function startP(m){
 let cdeck=[],ci=0,flip=false;
 function cards(){
  const el=$("#v-practise");
- const um=/^u(\d+)$/.exec(cardsTopic),pool=k=>k==="all"?TMQ():k==="weak"?TMQ().filter(q=>!isM(q.id)):k==="neb"?Q.filter(q=>NEB.has(q.t)):um?Q.filter(q=>PATH[um[1]-1].k.includes(q.t)):Q.filter(q=>q.t===k);
+ const um=/^u(\d+)$/.exec(cardsTopic),pool=k=>k==="all"?TMQ():k==="weak"?TMQ().filter(q=>!isM(q.id)):k==="neb"?Q.filter(q=>NEB.has(q.t)):k==="adr"?Q.filter(q=>ADR.has(q.t)):um?Q.filter(q=>PATH[um[1]-1].k.includes(q.t)):Q.filter(q=>q.t===k);
  cdeck=shuffle(pool(cardsTopic));if(!cdeck.length)cdeck=shuffle(TMQ());ci=0;flip=false;
- el.innerHTML=`${um?BACK("learn/u"+um[1],ULAB(um[1]-1)):T[cardsTopic]?BACK("learn/"+cardsTopic,T[cardsTopic]):BACK("practise","Practise")}<div class="card mt8" style="max-width:760px"><div class="row" style="justify-content:space-between"><h1 class="h2">Flashcards</h1><span class="small" id="cpos"></span></div><div class="row mt"><select id="ctopic" aria-label="Flashcard topic"><option value="all">All TM CPC topics</option><option value="weak">TM CPC: not yet mastered</option>${NEBU.length?`<option value="neb">All NEBOSH topics</option>`:""}${PATH.map((p,mi)=>`<optgroup label="${isNebU(mi)?"NEBOSH: ":""}${esc(p.m)}"><option value="u${mi+1}">Whole of ${ULAB(mi).replace(/^Unit/,"unit")}</option>${p.k.map(k=>`<option value="${k}">${esc(T[k])}</option>`).join("")}</optgroup>`).join("")}</select></div>
+ el.innerHTML=`${um?BACK("learn/u"+um[1],ULAB(um[1]-1)):T[cardsTopic]?BACK("learn/"+cardsTopic,T[cardsTopic]):BACK("practise","Practise")}<div class="card mt8" style="max-width:760px"><div class="row" style="justify-content:space-between"><h1 class="h2">Flashcards</h1><span class="small" id="cpos"></span></div><div class="row mt"><select id="ctopic" aria-label="Flashcard topic"><option value="all">All TM CPC topics</option><option value="weak">TM CPC: not yet mastered</option>${NEBU.length?`<option value="neb">All NEBOSH topics</option>`:""}${ADRU.length?`<option value="adr">All ADR topics</option>`:""}${PATH.map((p,mi)=>`<optgroup label="${CRSS[CK(mi)]?CRSS[CK(mi)]+": ":""}${esc(p.m)}"><option value="u${mi+1}">Whole of ${ULAB(mi).replace(/^Unit/,"unit")}</option>${p.k.map(k=>`<option value="${k}">${esc(T[k])}</option>`).join("")}</optgroup>`).join("")}</select></div>
  <div class="flash mt" id="flash" role="button" tabindex="0" aria-label="Flip card"></div><div class="row mt"><button class="btn line" id="cprev" type="button">${ic("left")}Back</button><button class="btn" id="cflip" type="button" style="flex:1">Flip</button><button class="btn line" id="cnext" type="button">Next${ic("arrow")}</button></div><p class="kbd">Keys: space flips, arrows move.</p></div>`;
  $("#ctopic").value=cardsTopic;
  $("#ctopic").addEventListener("change",e=>{cardsTopic=e.target.value;cards()});
@@ -519,7 +526,7 @@ function renderProgress(sub){
  if(sub==="tests"){V.innerHTML=`${bk}<div class="stack mt8"><div class="card"><h1 class="h2">Test history</h1>${ex.length?`<ul class="hist mt">${ex.map(x=>{const p=pct(x.s,x.n);return `<li><span>${new Date(x.t).toLocaleDateString("en-GB",{day:"numeric",month:"short"})} · ${esc(x.m)}</span><span><b>${x.s}/${x.n}</b> ${p}% ${x.n===40?(x.s>=28?'<span class="tag good">Pass</span>':'<span class="tag bad">Below 28</span>'):""}</span></li>`}).join("")}</ul>`:`<p class="small mt8">No tests yet. Try a quick test or a mock exam in Practise.</p>`}</div>
  <div class="card"><h2 class="h2">Paper 2 mock papers</h2><ul class="hist mt">${P2.map((p,pi)=>{const sc=p.q.map((_,qi)=>(st.p2||{})[p.id+qi]),d=sc.filter(x=>x!=null).length,t=sc.reduce((s,x)=>s+(x||0),0);return `<li><span><a href="#practise/p2/${pi}">${esc(p.name)}</a></span><span>${d?`<b>${t}/60</b> <span class="small">${d} of 3 marked</span> ${d===3&&t>=30?'<span class="tag good">Pass</span>':""}`:'<span class="small">Not tried</span>'}</span></li>`}).join("")}</ul></div>
  <div class="card"><h2 class="h2">Short case questions</h2><ul class="hist mt">${CS.map((_,i)=>`<li><span>Question ${i+1}</span><span>${st.cs[i]?`<b>${st.cs[i]}/20</b> ${st.cs[i]>=10?'<span class="tag good">Pass</span>':""}`:'<span class="small">Not tried</span>'}</span></li>`).join("")}</ul></div></div>`;return}
- if(sub==="readiness"){V.innerHTML=`${bk}<div class="card mt8"><h1 class="h2">Readiness by topic</h1><p class="small mt8">80% or more is exam-ready. Tap a topic to open it.</p><div class="mt">${PATH.map((p,mi)=>`<div class="mod">${isNebU(mi)?"NEBOSH · ":""}${esc(p.m)}</div>`+p.k.map(k=>{const r=ready(k);return `<a class="mrow m${mi+1}" href="#learn/${k}" style="display:block;text-decoration:none;color:inherit"><div><span>${esc(T[k])}${r>=80?' <span class="tag good">Ready</span>':""}</span><span>${r}%</span></div><div class="bar"><i style="width:${r}%"></i></div></a>`}).join("")).join("")}</div></div>`;return}
+ if(sub==="readiness"){V.innerHTML=`${bk}<div class="card mt8"><h1 class="h2">Readiness by topic</h1><p class="small mt8">80% or more is exam-ready. Tap a topic to open it.</p><div class="mt">${PATH.map((p,mi)=>`<div class="mod">${CRSS[CK(mi)]?CRSS[CK(mi)]+" · ":""}${esc(p.m)}</div>`+p.k.map(k=>{const r=ready(k);return `<a class="mrow m${mi+1}" href="#learn/${k}" style="display:block;text-decoration:none;color:inherit"><div><span>${esc(T[k])}${r>=80?' <span class="tag good">Ready</span>':""}</span><span>${r}%</span></div><div class="bar"><i style="width:${r}%"></i></div></a>`}).join("")).join("")}</div></div>`;return}
  if(sub==="data"){V.innerHTML=`${bk}<div class="mt8">${acctHTML()}</div>`;wireReset();acctWire();return}
  const rdy=readyOf(EXQ()),cases=CS.filter((_,i)=>st.cs[i]).length;
  V.innerHTML=`<div class="stack">

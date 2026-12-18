@@ -162,7 +162,7 @@ const KF=[
 const KFS={};// running state
 const kfUnit=t=>PATH.findIndex(p=>p.k.includes(t))+1;
 function kfStart(u,only){
- const pool=KF.filter(r=>u?kfUnit(r[0])===u:!NEB.has(r[0]));let deck;
+ const pool=KF.filter(r=>u?kfUnit(r[0])===u:!XTM.has(r[0]));let deck;
  if(only&&only.length)deck=shuffle(only);
  else{const by={};pool.forEach(r=>(by[r[0]]=by[r[0]]||[]).push(r));Object.values(by).forEach(a=>a.splice(0,a.length,...shuffle(a)));
   deck=[];const ks=shuffle(Object.keys(by)),n=Math.min(u?12:15,pool.length);while(deck.length<n)for(const k of ks){if(deck.length>=n)break;const r=by[k].shift();if(r)deck.push(r)}}

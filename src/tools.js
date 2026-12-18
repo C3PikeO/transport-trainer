@@ -169,7 +169,7 @@ TP.nums={html:()=>`<label for="n_q" class="srch">${ic("target")}<input id="n_q" 
  init(){$("#n_q").addEventListener("input",()=>runT("nums"))},
  run(){const q=($("#n_q").value||"").trim().toLowerCase(),words=q.split(/\s+/).filter(Boolean);let n=0;
   const hl=s=>{let h=esc(s);words.forEach(w=>{const e=esc(w).replace(/[.*+?^${}()|[\]\\]/g,"\\$&");h=h.replace(new RegExp(`(${e})(?![^<]*>)`,"gi"),"<mark>$1</mark>")});return h};
-  const html=PATH.map((p,mi)=>{if(p.c==="neb")return "";const blocks=p.k.map(k=>{const items=(NOTES[k]?NOTES[k].b:[]).filter(x=>words.every(w=>(x+" "+T[k]).toLowerCase().includes(w)));n+=items.length;return items.length?`<div class="numt m${mi+1}"><h4><a href="#learn/${k}">${esc(T[k])}</a></h4><ul>${items.map(x=>`<li>${hl(x)}</li>`).join("")}</ul></div>`:""}).join("");return blocks?`<div class="mod">${esc(p.m)}</div>${blocks}`:""}).join("");
+  const html=PATH.map((p,mi)=>{if(p.c)return "";const blocks=p.k.map(k=>{const items=(NOTES[k]?NOTES[k].b:[]).filter(x=>words.every(w=>(x+" "+T[k]).toLowerCase().includes(w)));n+=items.length;return items.length?`<div class="numt m${mi+1}"><h4><a href="#learn/${k}">${esc(T[k])}</a></h4><ul>${items.map(x=>`<li>${hl(x)}</li>`).join("")}</ul></div>`:""}).join("");return blocks?`<div class="mod">${esc(p.m)}</div>${blocks}`:""}).join("");
   $("#n_c").textContent=q?`${n} fact${n===1?"":"s"} match “${q}”.`:`${n} key facts across ${TOP.length} topics.`;
   $("#n_l").innerHTML=html||'<p class="small">Nothing matches. Try a shorter search.</p>';return ""}};
 

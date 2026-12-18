@@ -3,7 +3,7 @@ P.rev="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5";
 TABS.length=0;TABS.push(["today","Home","home"],["learn","Learn","book"],["practise","Practise","target"],["progress","Progress","chart"]);
 const TABOF={lesson:"learn",scenarios:"practise",tools:"practise",game:"practise"};
 tabs=function(){const due=dueList().length,v0=view(),v=TABOF[v0]||v0;const h=TABS.map(([k,l,i])=>`<a href="#${k}" aria-current="${v===k?"page":"false"}">${ic(i)}<span>${l}</span>${k==="today"&&due?`<span class="n">${due}</span>`:""}</a>`).join("");$("#tabs1").innerHTML=h;$("#tabs2").innerHTML=h};
-const TMU=()=>PATH.map((p,mi)=>mi).filter(mi=>!isNebU(mi));
+const TMU=()=>CUS("tm");
 const cPct=us=>us.length?Math.round(us.reduce((a,mi)=>a+uProg(mi),0)/us.length):0;
 // Continue where you left off: the last topic you opened (lesson, video, check or topic page); if that one is complete, the next unfinished topic after it in the same course
 const hTouch=k=>{if(!k||!TOPA.includes(k))return;st.lastK={k,at:Date.now()};save()};
@@ -11,10 +11,10 @@ const hTouch=k=>{if(!k||!TOPA.includes(k))return;st.lastK={k,at:Date.now()};save
 {const _vO=vOpen;vOpen=function(k){hTouch(k);return _vO(k)}}
 {const _sC=startCheck;startCheck=function(k){hTouch(k);return _sC(k)}}
 {const _lT=learnTopic;learnTopic=function(k){hTouch(k);return _lT(k)}}
-const hCourse=k=>{const neb=isNebU(MODI(k));return PATH.map((p,mi)=>mi).filter(mi=>isNebU(mi)===neb).flatMap(mi=>PATH[mi].k)};
+const hCourse=k=>CKEYS(CK(MODI(k)));
 function hNext(){const lk=st.lastK&&st.lastK.k;
  if(lk&&TOPA.includes(lk)){if(tInfo(lk).base<100)return lk;const L=hCourse(lk),i=L.indexOf(lk),nx=L.slice(i+1).concat(L.slice(0,i)).find(t=>tInfo(t).base<100);if(nx)return nx}
- let k=nextTopic();if(!k&&typeof NEBU!=="undefined")k=NEBU.flatMap(i=>PATH[i].k).find(t=>tInfo(t).base<100);return k||null}
+ let k=nextTopic();if(!k)k=CKEYS("neb").concat(CKEYS("adr")).find(t=>tInfo(t).base<100);return k||null}
 const hGap=k=>{const L=hCourse(k),i=L.indexOf(k);return L.slice(0,i).filter(t=>tInfo(t).base<100)};
 function hCont(k){
  const mi=MODI(k),p=PATH[mi],i=tInfo(k),l=st.learn[k]||{},cur=i.s.findIndex(x=>!x[1]),lab=["Lesson",hasVid(k)?"Video":"Check","Check"];
@@ -42,8 +42,9 @@ renderToday=function(){
  ${fade.length?`<section class="card hrow"><span class="hri">${ic("clock")}</span><span class="hrt"><b>Recap due: ${esc(T[fade[0]])}</b><span>${fade.length>1?`And ${fade.length-1} more topic${fade.length>2?"s":""}. `:""}8 quick questions put it back to 100%.</span></span><a class="btn sm line" href="#learn/${fade[0]}">Recap</a></section>`:""}
  </div><div class="stack">
  <section class="card hcourses"><div class="hch"><h2 class="h3">Your courses</h2><a href="#learn">All units</a></div>
- ${crow("Transport Manager CPC",cPct(tm),`${tmDone} of ${TOP.length} topics complete`,"#learn")}
- ${NEBU.length?crow("NEBOSH General Certificate",cPct(NEBU),nbDone?`${nbDone} of ${nbT.length} topics complete`:"Not started","#learn"):""}</section>
+ ${crow("Transport Manager CPC",cPct(tm),`${tmDone} of ${TOP.length} topics complete`,"#learn/tm")}
+ ${NEBU.length?crow("NEBOSH General Certificate",cPct(NEBU),nbDone?`${nbDone} of ${nbT.length} topics complete`:"Not started","#learn/neb"):""}
+ ${ADRU.length?(()=>{const aT=CKEYS("adr"),aD=aT.filter(k=>tInfo(k).base===100).length;return crow("ADR dangerous goods driver",cPct(ADRU),aD?`${aD} of ${aT.length} topics complete`:"Not started","#learn/adr")})():""}</section>
  ${ec}
  <a class="card hrow hgame" href="#game"><span class="hri">${ic("truck")}</span><span class="hrt"><b>Put it into practice</b><span>Transport Boss: run your own haulage firm with what you've learned.</span></span>${ic("arrow")}</a>
  </div></div></div>`;
