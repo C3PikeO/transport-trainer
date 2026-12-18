@@ -177,7 +177,7 @@ function kfDraw(){
  if(!r)return kfEnd();
  const opts=shuffle([r[2],...r[3]]),mc=KFS.u?" m"+KFS.u:" m3";
  V.innerHTML=`${kfBack()}<div class="stack mt8 kf${mc}">
- <div class="kfhd"><span class="eyebrow">Key figures${KFS.u?" · Unit "+KFS.u:""} · ${KFS.i+1} of ${KFS.deck.length}</span><span class="kfst" aria-label="Streak">${ic("flame")}${KFS.streak}</span></div>
+ <div class="kfhd"><span class="eyebrow">Key figures${KFS.u?" · "+ULAB(KFS.u-1):""} · ${KFS.i+1} of ${KFS.deck.length}</span><span class="kfst" aria-label="Streak">${ic("flame")}${KFS.streak}</span></div>
  <div class="bar kfbar" aria-hidden="true"><i style="width:${KFS.i/KFS.deck.length*100}%"></i></div>
  <div class="card kfq"><span class="tag">${esc(T[r[0]]||"")}</span><h2 class="kfp">${esc(r[1])}</h2>${KFS.timer?'<div class="kftm" aria-hidden="true"><i id="kftm"></i></div>':""}</div>
  <div class="opts kfo">${opts.map(o=>`<button type="button" class="opt" data-kf="${esc(o)}">${esc(o)}</button>`).join("")}</div>
@@ -199,7 +199,7 @@ function kfAns(a){
 function kfEnd(){
  const V=kfView(),n=KFS.deck.length,p=pct(KFS.right,n),key=KFS.u?"u"+KFS.u:"all",B=SLS("tt_kfb")||{};
  const nb=p>(B[key]||0);if(nb){B[key]=p;SLW("tt_kfb",B)}
- V.innerHTML=`${kfBack()}<div class="stack mt8 kf${KFS.u?" m"+KFS.u:" m3"}"><div class="card kfend"><p class="eyebrow">Key figures${KFS.u?" · Unit "+KFS.u:""}</p><h2 class="h2">${KFS.right} of ${n} right</h2>
+ V.innerHTML=`${kfBack()}<div class="stack mt8 kf${KFS.u?" m"+KFS.u:" m3"}"><div class="card kfend"><p class="eyebrow">Key figures${KFS.u?" · "+ULAB(KFS.u-1):""}</p><h2 class="h2">${KFS.right} of ${n} right</h2>
  <p class="muted">${p===100?"Every figure right.":p>=80?"Strong. Go again to make them stick.":"Run it again: figures stick with repeats."} Longest streak: ${KFS.best}.${nb?" New best.":""}</p>
  ${KFS.miss.length?`<h3 class="kfmh">To learn</h3><dl class="kfml">${KFS.miss.map(r=>`<div><dt>${esc(r[1])}</dt><dd>${esc(r[2])}</dd></div>`).join("")}</dl>`:""}
  <div class="kfbtn">${KFS.miss.length?'<button type="button" class="btn" id="kfmiss">Just the ones I missed</button>':""}<button type="button" class="btn${KFS.miss.length?" line":""}" id="kfagain">New round</button></div></div></div>`;
