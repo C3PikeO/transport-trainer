@@ -1,10 +1,10 @@
 // Courses: PATH units carry c ("neb" NEBOSH, "adr" ADR driver); units without c are the TM CPC.
-const CRSN={tm:"Transport Manager CPC",neb:"NEBOSH General Certificate",adr:"ADR dangerous goods driver",dgsa:"DGSA safety adviser"},CRSS={tm:"",neb:"NEBOSH",adr:"ADR",dgsa:"DGSA"};
+const CRSN={tm:"Transport Manager CPC",neb:"NEBOSH General Certificate",adr:"ADR dangerous goods driver",dgsa:"DGSA safety adviser",p2:"PRINCE2 Foundation"},CRSS={tm:"",neb:"NEBOSH",adr:"ADR",dgsa:"DGSA",p2:"PRINCE2"};
 const CK=mi=>(PATH[mi]&&PATH[mi].c)||"tm";
 const CUS=c=>PATH.map((p,i)=>i).filter(i=>CK(i)===c);
 const CKEYS=c=>CUS(c).flatMap(i=>PATH[i].k);
-const NEBU=CUS("neb"),NEB0=NEBU.length?NEBU[0]:PATH.length,ADRU=CUS("adr"),DGU=CUS("dgsa");
-const NEB=new Set(CKEYS("neb")),ADR=new Set(CKEYS("adr")),DGS=new Set(CKEYS("dgsa")),XTM=new Set(PATH.filter(p=>p.c).flatMap(p=>p.k));
+const NEBU=CUS("neb"),NEB0=NEBU.length?NEBU[0]:PATH.length,ADRU=CUS("adr"),DGU=CUS("dgsa"),P2U=CUS("p2");
+const NEB=new Set(CKEYS("neb")),ADR=new Set(CKEYS("adr")),DGS=new Set(CKEYS("dgsa")),P2S=new Set(CKEYS("p2")),XTM=new Set(PATH.filter(p=>p.c).flatMap(p=>p.k));
 const isNebU=mi=>CK(mi)==="neb",isAdrU=mi=>CK(mi)==="adr";
 const ULAB=mi=>{const c=CK(mi);return c==="tm"?"Unit "+(mi+1):CRSS[c]+" unit "+(mi-CUS(c)[0]+1)};
 const TMQ=()=>Q.filter(q=>!XTM.has(q.t));
@@ -254,8 +254,8 @@ function renderToday(){
 function lstate(k){const i=tInfo(k);return i.fade?"Recap due":i.base===100?"Complete":i.n?`${i.n} of ${i.s.length} steps`:"Not started"}
 
 // ---------- hub pages: boxes that open one section at a time ----------
-const UC=["var(--u1)","var(--u2)","var(--u3)","var(--u4)","var(--u5)","var(--u6)","var(--u1)","var(--u2)","var(--u3)","var(--u4)","var(--u5)","var(--u1)","var(--u2)","var(--u3)","var(--u4)","var(--u5)","var(--u6)","var(--u1)","var(--u2)","var(--u3)","var(--u4)","var(--u5)","var(--u6)"];
-const UICO=["users","shield","truck","chart","star","target","shield","users","chart","alert","bolt","book","flame","alert","doc","truck","shield","users","flame","box","doc","truck","target"];
+const UC=["var(--u1)","var(--u2)","var(--u3)","var(--u4)","var(--u5)","var(--u6)","var(--u1)","var(--u2)","var(--u3)","var(--u4)","var(--u5)","var(--u1)","var(--u2)","var(--u3)","var(--u4)","var(--u5)","var(--u6)","var(--u1)","var(--u2)","var(--u3)","var(--u4)","var(--u5)","var(--u6)","var(--u1)","var(--u2)","var(--u3)","var(--u4)","var(--u5)","var(--u6)"];
+const UICO=["users","shield","truck","chart","star","target","shield","users","chart","alert","bolt","book","flame","alert","doc","truck","shield","users","flame","box","doc","truck","target","star","users","chart","alert","doc","target"];
 function UHUB(p,mi){const done=p.k.filter(t=>tInfo(t).base===100).length,np=uPr(mi).length,pp=uProg(mi);return {h:"learn/u"+(mi+1),c:UC[mi],i:UICO[mi]||"book",t:p.m,d:`${ULAB(mi)} · ${p.k.length} topics${np?` · ${np} practical${np===1?"":"s"}`:""}`,p:pp,m:`${pp}% complete · ${done} of ${p.k.length} topics`}}
 const USAME=(a,b)=>!!(PATH[a]&&PATH[b])&&CK(a)===CK(b);
 const HUB=items=>`<div class="hub">${items.map(x=>`<a class="hcard" href="#${x.h}" style="--tc:${x.c||"var(--blue)"}"><span class="hi">${ic(x.i)}</span><span class="ht"><b>${esc(x.t)}</b>${x.d?`<span class="hd">${esc(x.d)}</span>`:""}${x.p!=null?`<span class="hbar" aria-hidden="true"><i style="width:${Math.max(0,Math.min(100,x.p))}%"></i></span>`:""}${x.m?`<span class="hm">${esc(x.m)}</span>`:""}</span></a>`).join("")}</div>`;
@@ -273,7 +273,7 @@ function renderLearn(k){
  if(k==="terms"){V.innerHTML=`${BACK("learn/tm","Transport Manager CPC")}<div class="card mt8"><h2 class="h2">Key terms</h2><input type="search" id="gq" placeholder="Search terms" style="width:100%;margin-top:10px" aria-label="Search key terms"><dl class="gl" id="gl" style="grid-template-columns:1fr"></dl></div>`;
   const gl=()=>{const s=($("#gq").value||"").toLowerCase();$("#gl").innerHTML=GLOSS.filter(([a,b])=>(a+b).toLowerCase().includes(s)).map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")||'<p class="small">No matching terms.</p>'};
   $("#gq").addEventListener("input",gl);gl();return}
- const tmU=CUS("tm"),adT=CKEYS("adr"),dgT=CKEYS("dgsa"),tmT=tmU.flatMap(mi=>PATH[mi].k),nbT=NEBU.flatMap(mi=>PATH[mi].k),cp=us=>us.length?Math.round(us.reduce((a,mi)=>a+uProg(mi),0)/us.length):0,dn=ks=>ks.filter(t=>tInfo(t).base===100).length;
+ const tmU=CUS("tm"),adT=CKEYS("adr"),dgT=CKEYS("dgsa"),p2T=CKEYS("p2"),tmT=tmU.flatMap(mi=>PATH[mi].k),nbT=NEBU.flatMap(mi=>PATH[mi].k),cp=us=>us.length?Math.round(us.reduce((a,mi)=>a+uProg(mi),0)/us.length):0,dn=ks=>ks.filter(t=>tInfo(t).base===100).length;
  if(k==="tm"){V.innerHTML=`${BACK("learn","Learn")}<div class="stack mt8">${PHEAD("Transport Manager CPC","Work through each unit in order. Every topic has 3 steps: read the lesson, watch the video, pass the check.")}
  ${HUB(tmU.map(mi=>UHUB(PATH[mi],mi)).concat([
   {h:"learn/about",c:"var(--rest)",i:"info",t:"How it works and the exam",d:"The three steps, and the Paper 1 and Paper 2 format"},
@@ -282,15 +282,18 @@ function renderLearn(k){
  ${HUB(NEBU.map(mi=>UHUB(PATH[mi],mi)))}</div>`;return}
  if(k==="dgsa"&&DGU.length){V.innerHTML=`${BACK("learn","Learn")}<div class="stack mt8">${PHEAD("DGSA safety adviser","Dangerous Goods Safety Adviser, road: the Core, All classes and Road exam syllabus in "+DGU.length+" units, with ADR and CDG 2009 references. Every topic: read the lesson and pass the check, then practise with written Road case studies.")}
  ${HUB(DGU.map(mi=>UHUB(PATH[mi],mi)))}</div>`;return}
+ if(k==="p2"&&P2U.length){V.innerHTML=`${BACK("learn","Learn")}<div class="stack mt8">${PHEAD("PRINCE2 Foundation","PRINCE2 7 project management, built on the PeopleCert Foundation syllabus: key concepts, principles, people, the seven practices and the seven processes, in "+P2U.length+" units. Every topic: read the lesson, watch the video, pass the check, then practise with mock exams.")}
+ ${HUB(P2U.map(mi=>UHUB(PATH[mi],mi)))}</div>`;return}
  if(k==="adr"&&ADRU.length){V.innerHTML=`${BACK("learn","Learn")}<div class="stack mt8">${PHEAD("ADR dangerous goods driver","The initial ADR driver course: core, packages, tanks and the classes, in "+ADRU.length+" units. Every topic has 2 steps: read the lesson, pass the check.")}
  ${HUB(ADRU.map(mi=>UHUB(PATH[mi],mi)))}</div>`;return}
  const cc=(h,ic0,t,d,pc,done,all,nxt)=>`<a class="ccard" href="#${h}"><span class="cci">${ic(ic0)}</span><span class="cct"><b>${t}</b><span class="ccd">${d}</span><span class="hbar"><i style="width:${pc}%"></i></span><span class="ccm">${pc}% complete · ${done} of ${all} topics${nxt?` · next: ${esc(T[nxt])}`:""}</span></span>${ic("arrow")}</a>`;
- const tmN=tmT.find(t=>tInfo(t).base<100),nbN=nbT.find(t=>tInfo(t).base<100),adN=adT.find(t=>tInfo(t).base<100),dgN=dgT.find(t=>tInfo(t).base<100);
+ const tmN=tmT.find(t=>tInfo(t).base<100),nbN=nbT.find(t=>tInfo(t).base<100),adN=adT.find(t=>tInfo(t).base<100),dgN=dgT.find(t=>tInfo(t).base<100),p2N=p2T.find(t=>tInfo(t).base<100);
  V.innerHTML=`<div class="stack">${PHEAD("Learn","Choose a course.")}
  <div class="ccards">${cc("learn/tm","truck","Transport Manager CPC",`${tmU.length} units · ${tmT.length} topics · CILT exam`,cp(tmU),dn(tmT),tmT.length,tmN)}
  ${NEBU.length?cc("learn/neb","shield","NEBOSH General Certificate",`${NEBU.length} units · ${nbT.length} topics · health and safety`,cp(NEBU),dn(nbT),nbT.length,nbN):""}
  ${ADRU.length?cc("learn/adr","alert","ADR dangerous goods driver",`${ADRU.length} units · ${adT.length} topics · core, packages and tanks`,cp(ADRU),dn(adT),adT.length,adN):""}
- ${DGU.length?cc("learn/dgsa","doc","DGSA safety adviser",`${DGU.length} units · ${dgT.length} topics · Core, All classes and Road`,cp(DGU),dn(dgT),dgT.length,dgN):""}</div></div>`;
+ ${DGU.length?cc("learn/dgsa","doc","DGSA safety adviser",`${DGU.length} units · ${dgT.length} topics · Core, All classes and Road`,cp(DGU),dn(dgT),dgT.length,dgN):""}
+ ${P2U.length?cc("learn/p2","target","PRINCE2 Foundation",`${P2U.length} units · ${p2T.length} topics · project management`,cp(P2U),dn(p2T),p2T.length,p2N):""}</div></div>`;
 }
 const UTILES=mi=>{const p=PATH[mi],vk=p.k.filter(k=>typeof VID!=="undefined"&&VID[k]),u=mi+1,w=vk.filter(vWatched).length;
  return `<div class="utiles m${u}${vk.length?"":" n4"}">${vk.length?`<a class="utile" href="#learn/v${u}"><span class="ui">${ic("film")}</span><b>Videos</b><span>${w} of ${vk.length} watched</span></a>`:""}
@@ -403,9 +406,9 @@ function startP(m){
 let cdeck=[],ci=0,flip=false;
 function cards(){
  const el=$("#v-practise");
- const um=/^u(\d+)$/.exec(cardsTopic),pool=k=>k==="all"?TMQ():k==="weak"?TMQ().filter(q=>!isM(q.id)):k==="neb"?Q.filter(q=>NEB.has(q.t)):k==="adr"?Q.filter(q=>ADR.has(q.t)):k==="dgsa"?Q.filter(q=>DGS.has(q.t)):um?Q.filter(q=>PATH[um[1]-1].k.includes(q.t)):Q.filter(q=>q.t===k);
+ const um=/^u(\d+)$/.exec(cardsTopic),pool=k=>k==="all"?TMQ():k==="weak"?TMQ().filter(q=>!isM(q.id)):k==="neb"?Q.filter(q=>NEB.has(q.t)):k==="adr"?Q.filter(q=>ADR.has(q.t)):k==="dgsa"?Q.filter(q=>DGS.has(q.t)):k==="p2"?Q.filter(q=>P2S.has(q.t)):um?Q.filter(q=>PATH[um[1]-1].k.includes(q.t)):Q.filter(q=>q.t===k);
  cdeck=shuffle(pool(cardsTopic));if(!cdeck.length)cdeck=shuffle(TMQ());ci=0;flip=false;
- el.innerHTML=`${um?BACK("learn/u"+um[1],ULAB(um[1]-1)):T[cardsTopic]?BACK("learn/"+cardsTopic,T[cardsTopic]):BACK("practise","Practise")}<div class="card mt8" style="max-width:760px"><div class="row" style="justify-content:space-between"><h1 class="h2">Flashcards</h1><span class="small" id="cpos"></span></div><div class="row mt"><select id="ctopic" aria-label="Flashcard topic"><option value="all">All TM CPC topics</option><option value="weak">TM CPC: not yet mastered</option>${NEBU.length?`<option value="neb">All NEBOSH topics</option>`:""}${ADRU.length?`<option value="adr">All ADR topics</option>`:""}${DGU.length?`<option value="dgsa">All DGSA topics</option>`:""}${PATH.map((p,mi)=>`<optgroup label="${CRSS[CK(mi)]?CRSS[CK(mi)]+": ":""}${esc(p.m)}"><option value="u${mi+1}">Whole of ${ULAB(mi).replace(/^Unit/,"unit")}</option>${p.k.map(k=>`<option value="${k}">${esc(T[k])}</option>`).join("")}</optgroup>`).join("")}</select></div>
+ el.innerHTML=`${um?BACK("learn/u"+um[1],ULAB(um[1]-1)):T[cardsTopic]?BACK("learn/"+cardsTopic,T[cardsTopic]):BACK("practise","Practise")}<div class="card mt8" style="max-width:760px"><div class="row" style="justify-content:space-between"><h1 class="h2">Flashcards</h1><span class="small" id="cpos"></span></div><div class="row mt"><select id="ctopic" aria-label="Flashcard topic"><option value="all">All TM CPC topics</option><option value="weak">TM CPC: not yet mastered</option>${NEBU.length?`<option value="neb">All NEBOSH topics</option>`:""}${ADRU.length?`<option value="adr">All ADR topics</option>`:""}${DGU.length?`<option value="dgsa">All DGSA topics</option>`:""}${P2U.length?`<option value="p2">All PRINCE2 topics</option>`:""}${PATH.map((p,mi)=>`<optgroup label="${CRSS[CK(mi)]?CRSS[CK(mi)]+": ":""}${esc(p.m)}"><option value="u${mi+1}">Whole of ${ULAB(mi).replace(/^Unit/,"unit")}</option>${p.k.map(k=>`<option value="${k}">${esc(T[k])}</option>`).join("")}</optgroup>`).join("")}</select></div>
  <div class="flash mt" id="flash" role="button" tabindex="0" aria-label="Flip card"></div><div class="row mt"><button class="btn line" id="cprev" type="button">${ic("left")}Back</button><button class="btn" id="cflip" type="button" style="flex:1">Flip</button><button class="btn line" id="cnext" type="button">Next${ic("arrow")}</button></div><p class="kbd">Keys: space flips, arrows move.</p></div>`;
  $("#ctopic").value=cardsTopic;
  $("#ctopic").addEventListener("change",e=>{cardsTopic=e.target.value;cards()});
