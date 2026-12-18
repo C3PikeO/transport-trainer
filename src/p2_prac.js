@@ -52,7 +52,7 @@ const P2WHO=[
 const P2ROLES=["Project executive","Senior user","Senior supplier","Project manager","Team manager","Project support","Business layer","Change authority","Project assurance"];
 const P2CMB=[["Project executive and senior user",1,"Allowed, e.g. on an internal project."],["Project manager and team manager",1,"Allowed on smaller projects."],["Project manager and project support",1,"Allowed: support defaults to the project manager."],["Project manager and project executive",0,"Not allowed: the project manager can't be on the board."],["Project support and project assurance",0,"Not allowed: assurance must be independent."],["Project manager and senior user",0,"Not allowed: the project manager can't be on the board."]];
 function p2WhoGen(){const P=p2Pj(),qs=adPick(P2WHO,6).map((x,i)=>adO("r"+i,x[0]+": which role?",p2Opts(P2ROLES,x[1],4),x[1]+"."));
- qs.push(adM("cmb",`${P.org} is short of people. Which of these role combinations are allowed?`,adPick(P2CMB,4).map(x=>[x[0],x[1],x[2]])));
+ qs.push(adM("cmb",`${P.org} is short of people. Which of these role combinations are allowed?`,prShuf([...adPick(P2CMB.filter(x=>x[1]),2),...adPick(P2CMB.filter(x=>!x[1]),2)]).map(x=>[x[0],x[1],x[2]])));
  return {intro:`<p>${esc(P.org)} is setting up the project management team for its project: ${esc(P.what)}. Match the responsibilities to the right roles.</p>`,qs}}
 
 // ---------- 5. Plan from products ----------
@@ -134,7 +134,7 @@ function p2PrcGen(){const P=p2Pj(),qs=adPick(P2PC,6).map((x,i)=>adO("c"+i,x[0]+"
  qs.push(adO("tr",`What triggers ${tr[0].toLowerCase()}?`,p2Opts(["Project mandate","Authority to initiate","Authority to deliver a work package","Request to initiate a project","End project report"],tr[1],4),tr[1]+"."));
  return {intro:`<p>Follow ${esc(P.org)}'s project (${esc(P.what)}) through its life. Which <b>process</b> is happening?</p>`,qs}}
 
-[["p2x_prn","p2pr2",1,"Spot the principle","star","Six things happening on a real project: which principle is each applying?",p2PrnGen],
+[["p2x_prn","p2pr1",1,"Spot the principle","star","Six things happening on a real project: which principle is each applying?",p2PrnGen],
  ["p2x_ppl","p2chg",2,"People in practice","users","Leadership, co-creation, ecosystems, approaches and teams in real situations.",p2PplGen],
  ["p2x_bc","p2ben",3,"Business case numbers","chart","Payback, ROI, outputs, outcomes and benefits, with new figures every go.",p2BenGen],
  ["p2x_who","p2rol",3,"Who does what","users","Match duties to roles, and decide which role combinations are allowed.",p2WhoGen],
@@ -169,4 +169,4 @@ function p2fHome(){const el=$("#v-practise"),ex=(st.ex||[]).filter(x=>x.m==="PRI
 {const _rL=renderLearn;renderLearn=function(k){_rL(k);
  if(k==="p2"&&!$("#v-learn [data-p2x]")){const hubs=[...document.querySelectorAll("#v-learn .hub")],h=hubs[hubs.length-1];if(h)h.insertAdjacentHTML("afterend",`<div data-p2x><h2 class="h3 mt">Exam practice</h2>${HUB([
   {h:"practise/p2f",c:UC[P2U0],i:"target",t:"Foundation mock exams",d:"60 questions, 60 minutes, pass 36: a new paper every time",m:(()=>{const ex=(st.ex||[]).filter(x=>x.m==="PRINCE2 Foundation mock");return ex.length?`Best ${Math.max(...ex.map(x=>x.s))} / 60`:"Not sat"})()},
-  {h:"practise/p2f",c:UC[P2U0+2],i:"star",t:"Practicals",d:"11 scenario drills: principles, people, roles, planning, quality, risk, issues, progress, processes",m:`${PRX.filter(p=>p.k.startsWith("p2x_")&&(st.pr||{})[p.k]!=null).length} of 11 tried`}])}</div>`)}}}
+  {h:"practise/p2f",c:UC[P2U0+2],i:"star",t:"Practicals",d:`${PRX.filter(p=>p.k.startsWith("p2x_")).length} scenario drills: principles, tailoring, people, roles, planning, quality, risk, issues, progress, processes, products`,m:`${PRX.filter(p=>p.k.startsWith("p2x_")&&(st.pr||{})[p.k]!=null).length} of ${PRX.filter(p=>p.k.startsWith("p2x_")).length} tried`}])}</div>`)}}}
