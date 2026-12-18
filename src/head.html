@@ -2112,7 +2112,7 @@ li.good .cxw svg{color:var(--green)}li.miss .cxw svg{color:var(--red)}
 .wcal .gsb{display:grid;gap:12px}
 .wch{display:flex;align-items:center;gap:8px}.wch b{flex:1;text-align:center;font-size:18px}.wch .wnx svg{transform:rotate(180deg)}
 .wcf{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.wcf::-webkit-scrollbar{display:none}
-.wcf button{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 12px;font-family:inherit;font-size:13.5px;font-weight:700;color:var(--ink);cursor:pointer;min-height:36px}
+.wcf button{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 12px;font-family:inherit;font-size:13.5px;font-weight:700;color:var(--ink);cursor:pointer;min-height:44px;min-width:44px}
 .wcf button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}.wcf i{width:9px;height:9px;border-radius:50%;display:inline-block}
 .wgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .wdh{text-align:center;font-size:12px;font-weight:700;color:var(--mute);padding-bottom:2px}
@@ -2978,6 +2978,25 @@ body:not(.gm) .bottom .tabs a:hover{color:light-dark(#7e8277,#9ea395)}body:not(.
 /* ADR topics with a practical: 4 steps */
 .stepper.s4{grid-template-columns:repeat(2,minmax(0,1fr))}
 .hsteps.s4{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* Cross-course tools (Dec 2026 audit): exam dates, course practise row, progress per course */
+.cxexd .hch,.cxprac .hch{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.cxexd .lnk{background:none;border:0;padding:10px 6px;margin:-10px -6px;color:var(--ol,#68704e);font:600 14px/1.2 Inter,system-ui,sans-serif;cursor:pointer;min-height:44px;min-width:44px}
+.cxexl,.cxpl{list-style:none;margin:0;padding:0}
+.cxexl li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-top:1px solid #ecece7;font-size:14px}
+.cxexl li:first-child{border-top:0}
+.cxexl li>span:last-child{text-align:right;display:flex;flex-direction:column;align-items:flex-end;flex:none;max-width:52%}
+.cxexl li small,.cxpl small{color:#6b6b66;font-size:12px;line-height:1.35}
+.cxexl li.un>span:first-child{color:#6b6b66}
+.cxexf{margin-top:10px;display:grid;gap:8px}
+.cxexr{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px}
+.cxexr input{font-family:inherit;font-size:14px;padding:6px 8px;border:1px solid #d9d9d3;border-radius:8px;background:#fff;color:inherit;min-height:36px}
+.cxbtns{display:flex;flex-wrap:wrap;gap:8px}
+.cxbtns .btn{flex:1 1 calc(50% - 8px);justify-content:center}
+.cxpl li a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #ecece7;color:inherit;text-decoration:none}
+.cxpl li:first-child a{border-top:0}
+.cxpn{font-weight:600;font-size:14px;flex:1;min-width:0}
+.cxpv{display:flex;flex-direction:column;align-items:flex-end;text-align:right;flex:none;max-width:60%}
+.cxpv b{font-size:16px}
 </style>
 </head>
 <body>
@@ -3037,7 +3056,7 @@ body:not(.gm) .bottom .tabs a:hover{color:light-dark(#7e8277,#9ea395)}body:not(.
  <section id="v-progress" hidden></section>
  <section id="v-session" hidden></section>
  <footer class="asof card">
-  <div class="asof-h"><span class="asof-badge">Accurate as of 16 Dec 2026</span><span class="small">Checked against GOV.UK, DVSA, DVLA, Traffic Commissioners, HSE, HMRC, TfL, UK legislation, UNECE (ADR) and CILT. Costing, contract and accounting basics use marked industry references.</span></div>
+  <div class="asof-h"><span class="asof-badge">Accurate as of 16 Dec 2026</span><span class="small">Checked against GOV.UK, DVSA, DVLA, Traffic Commissioners, HSE, HMRC, TfL, UK legislation, UNECE (ADR), OTIF (RID), NEBOSH, PeopleCert (PRINCE2) and CILT. Costing, contract and accounting basics use marked industry references.</span></div>
   <details class="mt8"><summary>Due for review</summary>
    <ul class="small">
     <li><b>From 1 Jan 2027:</b> ADR 2027 replaces ADR 2025 (ADR 2025 can still be used until 30 Jun 2027). Recheck the dangerous goods topic.</li>
