@@ -254,8 +254,8 @@ function renderToday(){
 function lstate(k){const i=tInfo(k);return i.fade?"Recap due":i.base===100?"Complete":i.n?`${i.n} of ${i.s.length} steps`:"Not started"}
 
 // ---------- hub pages: boxes that open one section at a time ----------
-const UC=["var(--u1)","var(--u2)","var(--u3)","var(--u4)","var(--u5)","var(--u6)","var(--u1)","var(--u2)","var(--u3)","var(--u4)","var(--u5)","var(--u1)","var(--u2)","var(--u3)","var(--u4)","var(--u5)"];
-const UICO=["users","shield","truck","chart","star","target","shield","users","chart","alert","bolt","book","alert","doc","truck","flame"];
+const UC=["var(--u1)","var(--u2)","var(--u3)","var(--u4)","var(--u5)","var(--u6)","var(--u1)","var(--u2)","var(--u3)","var(--u4)","var(--u5)","var(--u1)","var(--u2)","var(--u3)","var(--u4)","var(--u5)","var(--u6)"];
+const UICO=["users","shield","truck","chart","star","target","shield","users","chart","alert","bolt","book","flame","alert","doc","truck","shield"];
 function UHUB(p,mi){const done=p.k.filter(t=>tInfo(t).base===100).length,np=uPr(mi).length,pp=uProg(mi);return {h:"learn/u"+(mi+1),c:UC[mi],i:UICO[mi]||"book",t:p.m,d:`${ULAB(mi)} · ${p.k.length} topics${np?` · ${np} practical${np===1?"":"s"}`:""}`,p:pp,m:`${pp}% complete · ${done} of ${p.k.length} topics`}}
 const USAME=(a,b)=>!!(PATH[a]&&PATH[b])&&CK(a)===CK(b);
 const HUB=items=>`<div class="hub">${items.map(x=>`<a class="hcard" href="#${x.h}" style="--tc:${x.c||"var(--blue)"}"><span class="hi">${ic(x.i)}</span><span class="ht"><b>${esc(x.t)}</b>${x.d?`<span class="hd">${esc(x.d)}</span>`:""}${x.p!=null?`<span class="hbar" aria-hidden="true"><i style="width:${Math.max(0,Math.min(100,x.p))}%"></i></span>`:""}${x.m?`<span class="hm">${esc(x.m)}</span>`:""}</span></a>`).join("")}</div>`;
