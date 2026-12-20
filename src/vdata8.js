@@ -57,3 +57,9 @@ VADD("staff",[
 VADD("enf",[
  {t:"chain",h:"How DVSA enforces",items:[["Warning or rectification notice","21 days to fix non-safety issues",1],["Fixed penalty or deposit","deposit if no UK address",2],["Prohibition or immobilisation","until it's put right",3],["Prosecution or TC referral","for serious cases",4]],
   b:["DVSA has a ladder of actions.","A verbal warning, or a rectification notice giving 21 days to fix a non-safety problem.","A fixed penalty, or a deposit for drivers without a UK address.","A prohibition, and the vehicle can be immobilised until it's put right.","And for serious cases, prosecution, or a report to the traffic commissioner."]}]);
+
+// Dec 2026: two drivers on board (Driving limits video)
+VADD("hours",[
+ {t:"vs",h:"Two drivers on board",a:["Each driver","own limits","9 hours a day, 10 twice a week, 56 a week, 90 a fortnight",1],c:["The vehicle","both added","Two 10-hour drivers: up to 20 hours before daily rest",2],notes:[["Two 9-hour days: 18 hours · a 10 and a 9: 19 hours",3,"info"]],
+  b:["With two drivers on board, each driver keeps their own limits.","Nine hours a day, or ten twice a week, plus the weekly and fortnightly limits.","But while one drives, the other can take a break, so the lorry can be driven for both totals added together: up to 20 hours if both have a 10-hour day.","Two 9-hour days give 18 hours, and a 10 and a 9 give 19."]}
+]);
