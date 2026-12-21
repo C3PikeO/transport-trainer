@@ -224,7 +224,7 @@ function lsAudio(){
 }
 function lsLoad(autoplay){
  const k=lsTracks(LS.u)[LS.ti];if(!k)return;const sc=VID[k].s[LS.si];if(!sc)return;
- const a=lsAudio();clearTimeout(LS.gap);LS.gap=null;a.src=lsSrc(k,LS.si,LS.part==="f");a.playbackRate=LS.rate;LS.cue=-1;
+ const a=lsAudio();clearTimeout(LS.gap);LS.gap=null;a.src=lsSrc(k,LS.si,LS.part==="f");a.defaultPlaybackRate=a.playbackRate=LS.rate/VBASE;LS.cue=-1;
  if("mediaSession" in navigator&&window.MediaMetadata)try{navigator.mediaSession.metadata=new MediaMetadata({title:sc.h||T[k],artist:T[k],album:ULAB(LS.u-1)+": "+PATH[LS.u-1].m})}catch(e){}
  lsPaint();
  if(autoplay){const p=a.play();if(p&&p.catch)p.catch(()=>{LS.playing=false;lsCtl()})}
@@ -277,13 +277,13 @@ function learnListen(mi){
  <p class="muted">The video narration with no pictures, about ${mins} minutes in all. Good for the cab, the gym or a walk. Lock-screen controls work on most phones.</p>
  ${tr.length?`<div class="card lsplayer"><div id="lsnow"></div><p class="lscap" id="lscap" aria-live="polite"></p>
  <div class="lsctl"><button type="button" id="lsprev" aria-label="Previous scene">${ic("prev")}</button><button type="button" class="lspp" id="lspp" aria-label="Play">${ic("play")}</button><button type="button" id="lsnext" aria-label="Next scene">${ic("next")}</button></div>
- <div class="lsopt"><div class="seg sm" role="group" aria-label="Speed">${[1,1.25,1.5].map(r=>`<button type="button" data-lsr="${r}" aria-pressed="${LS.rate===r}">${r}×</button>`).join("")}</div>
+ <div class="lsopt"><div class="seg sm" role="group" aria-label="Speed">${[0.9,1,1.25,1.5].map(r=>`<button type="button" data-lsr="${r}" aria-pressed="${LS.rate===r}">${r}×</button>`).join("")}</div>
  <label class="small"><input type="checkbox" id="lsauto"${auto?" checked":""}> Play the next topic</label></div></div>
  <div class="lslist" id="lslist"></div>`:`<div class="card"><p class="muted">No narration for this unit yet.</p></div>`}</div>`;
  if(!tr.length)return;
  $("#lspp").addEventListener("click",()=>LS.playing||LS.gap?lsPause():lsPlay());
  $("#lsprev").addEventListener("click",()=>lsJump(-1));$("#lsnext").addEventListener("click",()=>lsJump(1));
- $("#v-learn").querySelectorAll("[data-lsr]").forEach(b=>b.addEventListener("click",()=>{LS.rate=+b.dataset.lsr;if(LS.au)LS.au.playbackRate=LS.rate;$("#v-learn").querySelectorAll("[data-lsr]").forEach(x=>x.setAttribute("aria-pressed",x===b))}));
+ $("#v-learn").querySelectorAll("[data-lsr]").forEach(b=>b.addEventListener("click",()=>{LS.rate=+b.dataset.lsr;if(LS.au)LS.au.defaultPlaybackRate=LS.au.playbackRate=LS.rate/VBASE;$("#v-learn").querySelectorAll("[data-lsr]").forEach(x=>x.setAttribute("aria-pressed",x===b))}));
  $("#lsauto").addEventListener("change",e=>SLW("tt_lsa",e.target.checked));
  lsList();lsPaint();if(LS.au&&LS.au.src)lsCue();
  scrollTo(0,0);

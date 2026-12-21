@@ -158,6 +158,11 @@ const VT={
 function vScene(v){const hd=vc(0,"vhd",esc(v.h),"p");return VT[v.t]?VT[v.t](v,hd):""}
 
 const VS={on:false};
+/* voice was rendered at Kokoro speed 0.9, so 1x plays it at 1/0.9 */
+const VBASE=0.9,VRATES=[0.9,1,1.1,1.25];
+const vRate=()=>{let r=1;try{r=+localStorage.getItem("tt_vrate")||1}catch(e){}return VRATES.includes(r)?r:1};
+const vRLab=r=>(r===1?"1":String(r))+"×";
+function vRateApply(){const a=VS.au;if(!a)return;const r=vRate()/VBASE;try{a.preservesPitch=true;a.webkitPreservesPitch=true;a.defaultPlaybackRate=r;a.playbackRate=r}catch(e){}}
 const vCanSpeak=()=>"speechSynthesis" in window&&typeof SpeechSynthesisUtterance!=="undefined";
 function vPickVoice(){if(!vCanSpeak())return null;const vs=speechSynthesis.getVoices();if(!vs.length)return null;
  const sc=v=>(/en[-_]GB/i.test(v.lang)?10:/^en/i.test(v.lang)?2:0)+(/premium/i.test(v.name)?4:/enhanced|neural|natural/i.test(v.name)?3:0)+(/serena|kate|martha|stephanie|libby|sonia|female/i.test(v.name)?2:/google uk english/i.test(v.name)?1:0);
@@ -172,11 +177,11 @@ function vOpen(k){
  let voice=true;try{voice=localStorage.getItem("tt_vvoice")!=="0"}catch(e){}
  const aud=typeof VAUD!=="undefined"&&!!VAUD[k];
  Object.assign(VS,{on:true,k,i:0,playing:true,voice:voice&&(aud||vCanSpeak()),cc:true,aud,noaud:false,done:false,cur:-1,ans:{}});
- if(aud&&!VS.au){VS.au=new Audio();VS.au.preload="auto"}
+ if(aud&&!VS.au){VS.au=new Audio();VS.au.preload="auto"}vRateApply();
  if(!VS.vo)VS.vo=vPickVoice();
  const mi=PATH.findIndex(p=>p.k.includes(k)),el=document.createElement("div");
  el.className="vid m"+(mi+1);el.id="vid";el.setAttribute("role","dialog");el.setAttribute("aria-label","Explainer: "+T[k]);
- el.innerHTML=`<div class="vtop"><button class="xbtn" id="vx" aria-label="Close explainer">${ic("x")}</button><div class="vseg">${VID[k].s.map((s,j)=>`<button data-j="${j}" aria-label="Scene ${j+1}: ${esc(s.h)}"${s.t==="quiz"?' class="q"':""}><i></i></button>`).join("")}</div></div>
+ el.innerHTML=`<div class="vtop"><button class="xbtn" id="vx" aria-label="Close explainer">${ic("x")}</button><div class="vseg">${VID[k].s.map((s,j)=>`<button data-j="${j}" aria-label="Scene ${j+1}: ${esc(s.h)}"${s.t==="quiz"?' class="q"':""}><i></i></button>`).join("")}</div><button id="vsp" class="vsp" aria-label="Speed ${vRLab(vRate())}">${vRLab(vRate())}</button></div>
  <div class="vstage" id="vstage"></div><p class="vcap" id="vcap" aria-live="polite"></p>
  <div class="vctl"><button id="vvo" aria-label="Voice" aria-pressed="${VS.voice}"${aud||vCanSpeak()?"":" hidden"}>${ic(VS.voice?"vol":"mute")}</button><button id="vprev" aria-label="Previous scene">${ic("prev")}</button><button class="vplay" id="vpp" aria-label="Pause">${ic("pause")}</button><button id="vnext" aria-label="Next scene">${ic("next")}</button><button id="vcc" aria-label="Captions" aria-pressed="true">${ic("cc")}</button></div>`;
  document.body.appendChild(el);document.body.classList.add("vopen");
@@ -187,6 +192,7 @@ function vOpen(k){
  el.querySelector("#vstage").onclick=e=>{if(!e.target.closest("button"))vToggle()};
  el.querySelector(".vseg").onclick=e=>{const b=e.target.closest("button");if(b)vGo(+b.dataset.j)};
  el.querySelector("#vvo").onclick=e=>{VS.voice=!VS.voice;try{localStorage.setItem("tt_vvoice",VS.voice?"1":"0")}catch(x){}const b=e.currentTarget;b.setAttribute("aria-pressed",VS.voice);b.innerHTML=ic(VS.voice?"vol":"mute");if(VS.playing)vGo(VS.i)};
+ el.querySelector("#vsp").onclick=e=>{const r=VRATES[(VRATES.indexOf(vRate())+1)%VRATES.length];try{localStorage.setItem("tt_vrate",String(r))}catch(x){}vRateApply();const b=e.currentTarget;b.textContent=vRLab(r);b.setAttribute("aria-label","Speed "+vRLab(r));if(typeof toast==="function")toast("Speed "+vRLab(r)+(r===1?" (normal)":r<1?" (slower)":" (faster)"))};
  el.querySelector("#vcc").onclick=e=>{VS.cc=!VS.cc;e.currentTarget.setAttribute("aria-pressed",VS.cc);$("#vcap").classList.toggle("off",!VS.cc)};
  el.addEventListener("click",e=>{
   const q=e.target.closest("[data-vq]");if(q){vAnswer(+q.dataset.vq);return}
@@ -237,12 +243,12 @@ function vSpeak(sents,times,src,d,done){
  const tok=VS.tok,el=$("#vid");
  if(VS.voice&&VS.aud&&!VS.noaud&&(times||times===false)){
   VS.mode="aud";const au=VS.au;au.src=src;
-  au.onloadedmetadata=()=>{if(tok===VS.tok&&au.duration&&el&&times)el.querySelectorAll(".vseg button.c").forEach(x=>x.style.setProperty("--dur",au.duration.toFixed(1)+"s"))};
+  au.onloadedmetadata=()=>{if(tok===VS.tok&&au.duration&&el&&times)el.querySelectorAll(".vseg button.c").forEach(x=>x.style.setProperty("--dur",(au.duration/(au.playbackRate||1)).toFixed(1)+"s"))};
   au.onerror=()=>{if(tok!==VS.tok)return;VS.noaud=true;vSpeak(sents,times,src,d,done)};
   VS.onDone=done;vAudGo(tok,times||null);
  }else if(VS.voice&&vCanSpeak()){
   VS.mode="tts";
-  sents.forEach((x,j)=>{const u=new SpeechSynthesisUtterance(vSay(x));u.lang="en-GB";u.rate=.95;if(VS.vo)u.voice=VS.vo;u.onstart=()=>{if(tok===VS.tok&&times!==false)vCue(j)};if(j===sents.length-1)u.onend=()=>{if(tok===VS.tok)done()};speechSynthesis.speak(u)});
+  sents.forEach((x,j)=>{const u=new SpeechSynthesisUtterance(vSay(x));u.lang="en-GB";u.rate=vRate();if(VS.vo)u.voice=VS.vo;u.onstart=()=>{if(tok===VS.tok&&times!==false)vCue(j)};if(j===sents.length-1)u.onend=()=>{if(tok===VS.tok)done()};speechSynthesis.speak(u)});
   VS.t1=setTimeout(()=>{if(tok===VS.tok)done()},(d*2+5)*1000);
  }else{
   VS.mode="txt";let t=0;const tot=vWords(sents.join(" "));
@@ -251,7 +257,7 @@ function vSpeak(sents,times,src,d,done){
  }
 }
 function vAudGo(tok,times){
- const au=VS.au;au.onended=()=>{if(tok===VS.tok&&VS.onDone)VS.onDone()};
+ const au=VS.au;vRateApply();au.onended=()=>{if(tok===VS.tok&&VS.onDone)VS.onDone()};
  const p=au.play();if(p&&p.catch)p.catch(()=>{if(tok===VS.tok){VS.playing=false;vBtn()}});
  if(!times||!times.length)return;
  const loop=()=>{if(tok!==VS.tok||!VS.playing)return;let j=0;times.forEach((t,n)=>{if(au.currentTime+0.06>=t)j=n});if(j!==VS.cur)vCue(j);VS.raf=requestAnimationFrame(loop)};loop();
