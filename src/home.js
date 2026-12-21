@@ -6,7 +6,7 @@ tabs=function(){const due=dueList().length,v0=view(),v=TABOF[v0]||v0;const h=TAB
 const TMU=()=>CUS("tm");
 const cPct=us=>us.length?Math.round(us.reduce((a,mi)=>a+uProg(mi),0)/us.length):0;
 // Continue where you left off: the last topic you opened (lesson, video, check or topic page); if that one is complete, the next unfinished topic after it in the same course
-const hTouch=k=>{if(!k||!TOPA.includes(k))return;st.lastK={k,at:Date.now()};save()};
+const hTouch=k=>{if(!k||!TOPA.includes(k))return;st.lastK={k,at:Date.now()};st.tch=st.tch||{};st.tch[k]=Date.now();save()};
 {const _oL=openLesson;openLesson=function(k,a){hTouch(k);return _oL(k,a)}}
 {const _vO=vOpen;vOpen=function(k){hTouch(k);return _vO(k)}}
 {const _sC=startCheck;startCheck=function(k){hTouch(k);return _sC(k)}}
@@ -27,20 +27,46 @@ function hCont(k){
  <div><h2 class="hct">${esc(T[k])}</h2><p class="hcs">${esc(p.m)}</p></div>
  <div class="hsteps${i.s.length===2?" s2":i.s.length===4?" s4":""}">${chips}</div>${btn}
  <a class="hcl" href="#learn/${k}">Open the topic page${ic("arrow")}</a>${(()=>{const g=hGap(k);if(!g.length)return "";const t=g[0],m=tInfo(t).s.find(x=>!x[1]);return `<a class="hgap" href="${tHref(t)}">${ic("alert")}<span><b>${g.length===1?"1 earlier topic":g.length+" earlier topics"} not finished.</b> ${esc(T[t])}: ${esc(m[0].toLowerCase())}.</span></a>`})()}</section>`}
+/* Home = the launch pad (Mitchell: "where I come to jump straight into training"): continue, today's training,
+   everything started but not finished, things to refresh, then courses and exam dates. */
+const hNx=k=>{const l=st.learn[k]||{};return !l.r?["book","Lesson",`href="#lesson/${k}"`,"read the lesson"]:hasVid(k)&&!vWatched(k)?["play","Video",`data-vid="${k}"`,"watch the video"]:!l.d?["target","Check",`data-hck="${k}"`,"take the check"]:PRTK[k]&&(st.pr||{})[PRTK[k]]==null?["wrench","Practical",`href="#practise/pr/${PRTK[k]}"`,"do the practical"]:["arrow","Open",`href="#learn/${k}"`,"open the topic"]};
+const hBtn=(k,cls)=>{const n=hNx(k),tag=n[2].startsWith("href")?"a":"button";return `<${tag} class="btn sm ${cls||""}" ${tag==="button"?'type="button" ':""}${n[2]}>${ic(n[0])}${n[1]}</${tag}>`};
+const hCrs=k=>CRSS&&CRSS[CK(MODI(k))]||"TM CPC";
+function hStarted(skip){const tch=st.tch||{};
+ return TOPA.filter(k=>k!==skip&&(()=>{const i=tInfo(k);return i.n>0&&i.base<100})()).sort((a,b)=>(tch[b]||0)-(tch[a]||0)||TOPA.indexOf(a)-TOPA.indexOf(b))}
+function hFresh(){const out=[],seen=new Set();
+ TOPA.filter(k=>tInfo(k).fade).forEach(k=>{seen.add(k);out.push({k,t:"Recap due",d:`Done ${Math.floor(tInfo(k).age/7)} weeks ago · 8 questions put it back to 100%`,b:`<button class="btn sm line" type="button" data-hrc="${k}">${ic("rev")}Recap</button>`})});
+ TOPA.filter(k=>{const l=st.learn[k]||{};return !seen.has(k)&&!l.d&&l.b!=null&&l.b<80}).forEach(k=>{seen.add(k);out.push({k,t:"Check not passed",d:`Best ${st.learn[k].b}% · you need 80%`,b:`<button class="btn sm line" type="button" data-hck="${k}">${ic("target")}Retake</button>`})});
+ TOPA.filter(k=>!seen.has(k)&&tInfo(k).base===100&&Q.some(q=>q.t===k&&st.q[q.id])).map(k=>[k,ready(k)]).filter(x=>x[1]<60).sort((a,b)=>a[1]-b[1]).slice(0,4).forEach(([k,r])=>out.push({k,t:"Memory fading",d:`Memory ${r}% · a 20-question practice firms it up`,b:`<button class="btn sm line" type="button" data-hpq="${k}">${ic("bolt")}Practise</button>`}));
+ return out}
+function hWarm(){const d0=today(),studied=new Set(TOPA.filter(k=>(st.learn[k]||{}).r));
+ const pool=Q.filter(q=>studied.has(q.t)&&!(st.q[q.id]&&st.q[q.id][1]<=d0));
+ const deck=shuffle(pool).sort((a,b)=>strength(a.id)-strength(b.id)).slice(0,30);
+ if(!deck.length)return;session(shuffle(deck).slice(0,5),{mode:"quiz",label:"Warm-up",back:"today",title:"Warm-up done",again:["Another 5",hWarm]})}
 renderToday=function(){
  const due=dueList(),nl=Math.max(0,st.set.np-newToday()),nw=pickNew(nl),tot=due.length+nw.length,d0=today(),hr=new Date().getHours();
  const hi=hr<12?"Good morning":hr<18?"Good afternoon":"Good evening",nk=hNext(),tomorrow=Q.filter(q=>{const e=st.q[q.id];return e&&e[1]===d0+1}).length;
- const fade=TOPA.filter(k=>tInfo(k).fade),tm=TMU(),tmDone=TOP.filter(k=>tInfo(k).base===100).length,nbT=NEBU.flatMap(i=>PATH[i].k),nbDone=nbT.filter(k=>tInfo(k).base===100).length;
+ const tm=TMU(),tmDone=TOP.filter(k=>tInfo(k).base===100).length,nbT=NEBU.flatMap(i=>PATH[i].k),nbDone=nbT.filter(k=>tInfo(k).base===100).length;
  const date=dayDate(d0).toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});
+ const x=xpDay(d0),g=st.set.goal;
  const crow=(t,pc,sub,h)=>`<a class="hcrow" href="${h}"><span class="hcr1"><b>${t}</b><span>${pc}%</span></span><span class="hbar"><i style="width:${pc}%"></i></span><span class="hcr2">${sub}</span></a>`;
  const ec=typeof examCard==="function"?examCard():"";
+ const studied=TOPA.some(k=>(st.learn[k]||{}).r),ku=nk?MODI(nk)+1:0,kfN=nk?KF.filter(r=>kfUnit(r[0])===ku).length:0;
+ const started=hStarted(nk),SHOW=4,fresh=hFresh();
+ const srow=k=>{const i=tInfo(k),mi=MODI(k),n=hNx(k);return `<li class="hli ${MC(k)}"><a class="hlt" href="#learn/${k}"><b>${esc(T[k])}</b><span>${esc(hCrs(k))} · ${esc(ULAB(mi))} · ${i.n} of ${i.s.length} steps · next: ${n[3]}</span><span class="hdots">${i.s.map(s=>`<i class="${s[1]?"ok":""}"></i>`).join("")}</span></a>${hBtn(k,"line")}</li>`};
  $("#v-today").innerHTML=`<div class="home">
- <div class="hhead"><p class="hdate">${esc(date)}</p><h1 class="hh1">${hi}</h1></div>
+ <div class="hhead"><p class="hdate">${esc(date)}</p><h1 class="hh1">${hi}</h1>
+ <div class="hstat"><span>${ic("rev")}<b>${due.length}</b> due today</span><span>${ic("bolt")}<b>${x}</b>of ${g} XP</span>${(()=>{if(typeof exdGet!=="function")return "";const D=exdGet(),n=Object.entries(D).map(([c,v])=>[c,exdDays(v)]).filter(e=>e[1]!=null&&e[1]>=0).sort((a,b)=>a[1]-b[1])[0];return n?`<span>${ic("flag")}${esc((CRSS[n[0]]||"TM CPC"))} exam in <b>${n[1]}</b>d</span>`:""})()}</div></div>
  <div class="hcols"><div class="stack">
  ${nk?hCont(nk):`<section class="card hcont"><p class="heb">All topics complete</p><h2 class="hct">Every lesson, video and check is done</h2><p class="hcs">Keep revising, sit mock exams and try the practicals.</p><a class="btn wide" href="#practise">${ic("target")}Go to Practise</a></section>`}
- <section class="card hrow"><span class="hri">${ic("rev")}</span><span class="hrt"><b>${tot?`Revise ${tot} question${tot===1?"":"s"}`:"Revision done for today"}</b><span>${tot?`${due.length?`${due.length} from topics you've done`:"No reviews due"}${nw.length?`, ${nw.length} new`:""}. About ${Math.max(1,Math.round(tot*.6))} min.`:`${tomorrow} question${tomorrow===1?"":"s"} come back tomorrow.`}</span></span>${tot?`<button class="btn sm" type="button" id="tgo">Start</button>`:""}</section>
- ${fade.length?`<section class="card hrow"><span class="hri">${ic("clock")}</span><span class="hrt"><b>Recap due: ${esc(T[fade[0]])}</b><span>${fade.length>1?`And ${fade.length-1} more topic${fade.length>2?"s":""}. `:""}8 quick questions put it back to 100%.</span></span><a class="btn sm line" href="#learn/${fade[0]}">Recap</a></section>`:""}
+ <section class="card htrain"><h2 class="h3">Today's training</h2><ul class="htl">
+  <li><span class="hri">${ic("rev")}</span><span class="hrt"><b>${tot?`Revise ${tot} question${tot===1?"":"s"}`:"Revision done for today"}</b><span>${tot?`${due.length?`${due.length} due from topics you've studied`:"Nothing due"}${nw.length?`, ${nw.length} new`:""} · about ${Math.max(1,Math.round(tot*.6))} min`:`${tomorrow} come back tomorrow`}</span></span>${tot?`<button class="btn sm" type="button" id="tgo">${ic("play")}Start</button>`:`<span class="hok">${ic("check")}</span>`}</li>
+  ${studied?`<li><span class="hri">${ic("bolt")}</span><span class="hrt"><b>Warm-up · 5 questions</b><span>Quick refresher from topics you've already read · 2 min</span></span><button class="btn sm line" type="button" id="hwarm">Go</button></li>`:""}
+  ${kfN?`<li><span class="hri">${ic("hash")}</span><span class="hrt"><b>Key figures · ${esc(ULAB(ku-1))}</b><span>Fast-fire limits, fees and deadlines from the unit you're on</span></span><a class="btn sm line" href="#learn/f${ku}">Go</a></li>`:""}
+ </ul></section>
+ ${started.length?`<section class="card hstart"><div class="hch"><h2 class="h3">Started, not finished</h2><span class="hcnt">${started.length}</span></div><ul class="hlist">${started.slice(0,SHOW).map(srow).join("")}</ul>${started.length>SHOW?`<details class="hmorel"><summary>Show ${started.length-SHOW} more</summary><ul class="hlist">${started.slice(SHOW).map(srow).join("")}</ul></details>`:""}</section>`:""}
  </div><div class="stack">
+ ${fresh.length?`<section class="card hfresh"><div class="hch"><h2 class="h3">Keep it fresh</h2><span class="hcnt">${fresh.length}</span></div><ul class="hlist">${fresh.slice(0,5).map(f=>`<li class="hli ${MC(f.k)}"><a class="hlt" href="#learn/${f.k}"><b>${esc(T[f.k])}</b><span><em>${f.t}</em> · ${esc(f.d)}</span></a>${f.b}</li>`).join("")}</ul>${fresh.length>5?`<details class="hmorel"><summary>Show ${fresh.length-5} more</summary><ul class="hlist">${fresh.slice(5).map(f=>`<li class="hli ${MC(f.k)}"><a class="hlt" href="#learn/${f.k}"><b>${esc(T[f.k])}</b><span><em>${f.t}</em> · ${esc(f.d)}</span></a>${f.b}</li>`).join("")}</ul></details>`:""}</section>`:""}
  <section class="card hcourses"><div class="hch"><h2 class="h3">Your courses</h2><a href="#learn">All units</a></div>
  ${crow("Transport Manager CPC",cPct(tm),`${tmDone} of ${TOP.length} topics complete`,"#learn/tm")}
  ${NEBU.length?crow("NEBOSH General Certificate",cPct(NEBU),nbDone?`${nbDone} of ${nbT.length} topics complete`:"Not started","#learn/neb"):""}
@@ -50,8 +76,13 @@ renderToday=function(){
  ${ec}
  <a class="card hrow hgame" href="#game"><span class="hri">${ic("truck")}</span><span class="hrt"><b>Put it into practice</b><span>Transport Boss: run your own haulage firm with what you've learned.</span></span>${ic("arrow")}</a>
  </div></div></div>`;
+ const V=$("#v-today");
  const tg=$("#tgo");if(tg)tg.addEventListener("click",startToday);
+ const hw=$("#hwarm");if(hw)hw.addEventListener("click",hWarm);
  const hc=$("#hchk");if(hc&&nk)hc.addEventListener("click",()=>startCheck(nk));
+ V.querySelectorAll("[data-hck]").forEach(b=>b.addEventListener("click",()=>startCheck(b.dataset.hck)));
+ V.querySelectorAll("[data-hrc]").forEach(b=>b.addEventListener("click",()=>{hTouch(b.dataset.hrc);topicRecap(b.dataset.hrc)}));
+ V.querySelectorAll("[data-hpq]").forEach(b=>b.addEventListener("click",()=>{hTouch(b.dataset.hpq);topicQuiz(b.dataset.hpq,"today")}));
 };
 // Progress: daily settings and personal plan move here from the old Daily page
 {const _rPr=renderProgress;renderProgress=function(sub){_rPr(sub);if(sub)return;const V=$("#v-progress"),s=V&&V.querySelector(".stack");if(!s)return;const g=st.set.goal;

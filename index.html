@@ -2997,6 +2997,39 @@ body:not(.gm) .bottom .tabs a:hover{color:light-dark(#7e8277,#9ea395)}body:not(.
 .cxpn{font-weight:600;font-size:14px;flex:1;min-width:0}
 .cxpv{display:flex;flex-direction:column;align-items:flex-end;text-align:right;flex:none;max-width:60%}
 .cxpv b{font-size:16px}
+
+/* Home v42: launch pad + diary */
+.hstat{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.hstat span{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;white-space:nowrap;border:1px solid #e8e8e3;border-radius:999px;background:#fff;font-size:13.5px;color:var(--olm)}
+.hstat b{color:var(--olt);font-weight:800}.hstat .i{width:15px;height:15px;color:var(--ol)}
+.htl,.hlist,.dyl,.dyd ul{list-style:none;margin:0;padding:0}
+.htl{display:grid;gap:12px;margin-top:12px}.htl>li{display:flex;align-items:center;gap:12px}
+.htl .hri{width:40px;height:40px;border-radius:11px}.htl .btn.sm{flex:none;min-height:40px;padding:0 16px;border-radius:12px}
+.hok{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#e7f4ec;color:#1f8a4c;flex:none}.hok .i{width:16px;height:16px}
+.hcnt{min-width:24px;height:24px;padding:0 8px;border-radius:999px;background:var(--ols);color:var(--ol);font-size:13px;font-weight:800;display:inline-grid;place-items:center}
+.hch .hcnt{align-self:center}
+.hlist{display:grid;gap:10px;margin-top:12px}
+.hli{display:flex;align-items:center;gap:12px;padding:10px 10px 10px 14px;border:1px solid #e8e8e3;border-radius:14px;position:relative;background:#fff}
+.hli:before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:4px;border-radius:0 4px 4px 0;background:var(--mc,var(--ol))}
+.hlt{flex:1;min-width:0;display:grid;gap:3px;text-decoration:none;color:inherit}
+.hlt b{font-size:15.5px;line-height:1.3}.hlt>span{font-size:13px;color:var(--olm);line-height:1.4}.hlt em{font-style:normal;font-weight:700;color:var(--mcd,var(--olt))}
+.hdots{display:flex;gap:4px;margin-top:2px}.hdots i{width:16px;height:5px;border-radius:3px;background:#e3e3dc}.hdots i.ok{background:var(--mc,var(--ol))}
+.hli .btn.sm{flex:none;min-height:40px;padding:0 13px;border-radius:11px;gap:6px}.hli .btn.sm .i{width:16px;height:16px}
+.hmorel{margin-top:10px}.hmorel summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--ol);padding:6px 0}
+.hdiary .lnk{display:inline-flex;align-items:center;gap:4px;border:0;background:none;padding:6px 2px;font:inherit;font-size:14px;font-weight:700;color:var(--ol);cursor:pointer;min-height:36px}.hdiary .lnk .i{width:16px;height:16px}
+.dyf{display:grid;gap:8px;margin-top:12px;padding:12px;border:1px solid #e8e8e3;border-radius:14px;background:#fafaf7}
+.dyfr{display:flex;gap:8px}.dyfr input[type=text]{flex:1;min-width:0}.dyfr input,.dyfr select{min-height:42px;border:1px solid #dcdcd4;border-radius:10px;padding:0 10px;font-size:15px;font-family:inherit;background:#fff}
+.dyfr select{flex:1}.dyfr input[type=date]{flex:none;width:150px}
+.dyl{display:grid;gap:12px;margin-top:12px}.dyd>b{display:block;font-size:12.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--olm);margin-bottom:6px}
+.dyd ul{display:grid;gap:6px}.dyr{display:flex;align-items:center;gap:10px;min-height:36px}
+.dyi{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none;background:var(--ols);color:var(--ol)}.dyi .i{width:15px;height:15px}
+.dyi.exam,.dyi.sit{background:#fdecec;color:#c62828}.dyi.event{background:#eaf1fb;color:#2f6fc6}.dyi.recap{background:#fbf3e2;color:#a06b00}
+.dytk{width:30px;height:30px;border-radius:9px;border:2px solid #cfcfc6;background:#fff;display:grid;place-items:center;flex:none;padding:0;cursor:pointer;color:#fff}
+.dytk.on{background:var(--ol);border-color:var(--ol)}.dytk .i{width:15px;height:15px}
+.dyt{flex:1;min-width:0;font-size:14.5px;line-height:1.35;color:inherit;text-decoration:none}a.dyt{font-weight:600}
+.dyt.done{text-decoration:line-through;color:var(--olm)}.dyt em{font-style:normal;font-size:12px;font-weight:700;color:#c62828}
+.dyx{width:32px;height:32px;border:0;background:none;color:#9a9a90;display:grid;place-items:center;flex:none;cursor:pointer;border-radius:8px}.dyx .i{width:15px;height:15px}
+@media (max-width:380px){.dyfr input[type=date]{width:136px}.hli .btn.sm{padding:0 10px}}
 </style>
 </head>
 <body>
@@ -23519,7 +23552,7 @@ tabs=function(){const due=dueList().length,v0=view(),v=TABOF[v0]||v0;const h=TAB
 const TMU=()=>CUS("tm");
 const cPct=us=>us.length?Math.round(us.reduce((a,mi)=>a+uProg(mi),0)/us.length):0;
 // Continue where you left off: the last topic you opened (lesson, video, check or topic page); if that one is complete, the next unfinished topic after it in the same course
-const hTouch=k=>{if(!k||!TOPA.includes(k))return;st.lastK={k,at:Date.now()};save()};
+const hTouch=k=>{if(!k||!TOPA.includes(k))return;st.lastK={k,at:Date.now()};st.tch=st.tch||{};st.tch[k]=Date.now();save()};
 {const _oL=openLesson;openLesson=function(k,a){hTouch(k);return _oL(k,a)}}
 {const _vO=vOpen;vOpen=function(k){hTouch(k);return _vO(k)}}
 {const _sC=startCheck;startCheck=function(k){hTouch(k);return _sC(k)}}
@@ -23540,20 +23573,46 @@ function hCont(k){
  <div><h2 class="hct">${esc(T[k])}</h2><p class="hcs">${esc(p.m)}</p></div>
  <div class="hsteps${i.s.length===2?" s2":i.s.length===4?" s4":""}">${chips}</div>${btn}
  <a class="hcl" href="#learn/${k}">Open the topic page${ic("arrow")}</a>${(()=>{const g=hGap(k);if(!g.length)return "";const t=g[0],m=tInfo(t).s.find(x=>!x[1]);return `<a class="hgap" href="${tHref(t)}">${ic("alert")}<span><b>${g.length===1?"1 earlier topic":g.length+" earlier topics"} not finished.</b> ${esc(T[t])}: ${esc(m[0].toLowerCase())}.</span></a>`})()}</section>`}
+/* Home = the launch pad (Mitchell: "where I come to jump straight into training"): continue, today's training,
+   everything started but not finished, things to refresh, then courses and exam dates. */
+const hNx=k=>{const l=st.learn[k]||{};return !l.r?["book","Lesson",`href="#lesson/${k}"`,"read the lesson"]:hasVid(k)&&!vWatched(k)?["play","Video",`data-vid="${k}"`,"watch the video"]:!l.d?["target","Check",`data-hck="${k}"`,"take the check"]:PRTK[k]&&(st.pr||{})[PRTK[k]]==null?["wrench","Practical",`href="#practise/pr/${PRTK[k]}"`,"do the practical"]:["arrow","Open",`href="#learn/${k}"`,"open the topic"]};
+const hBtn=(k,cls)=>{const n=hNx(k),tag=n[2].startsWith("href")?"a":"button";return `<${tag} class="btn sm ${cls||""}" ${tag==="button"?'type="button" ':""}${n[2]}>${ic(n[0])}${n[1]}</${tag}>`};
+const hCrs=k=>CRSS&&CRSS[CK(MODI(k))]||"TM CPC";
+function hStarted(skip){const tch=st.tch||{};
+ return TOPA.filter(k=>k!==skip&&(()=>{const i=tInfo(k);return i.n>0&&i.base<100})()).sort((a,b)=>(tch[b]||0)-(tch[a]||0)||TOPA.indexOf(a)-TOPA.indexOf(b))}
+function hFresh(){const out=[],seen=new Set();
+ TOPA.filter(k=>tInfo(k).fade).forEach(k=>{seen.add(k);out.push({k,t:"Recap due",d:`Done ${Math.floor(tInfo(k).age/7)} weeks ago · 8 questions put it back to 100%`,b:`<button class="btn sm line" type="button" data-hrc="${k}">${ic("rev")}Recap</button>`})});
+ TOPA.filter(k=>{const l=st.learn[k]||{};return !seen.has(k)&&!l.d&&l.b!=null&&l.b<80}).forEach(k=>{seen.add(k);out.push({k,t:"Check not passed",d:`Best ${st.learn[k].b}% · you need 80%`,b:`<button class="btn sm line" type="button" data-hck="${k}">${ic("target")}Retake</button>`})});
+ TOPA.filter(k=>!seen.has(k)&&tInfo(k).base===100&&Q.some(q=>q.t===k&&st.q[q.id])).map(k=>[k,ready(k)]).filter(x=>x[1]<60).sort((a,b)=>a[1]-b[1]).slice(0,4).forEach(([k,r])=>out.push({k,t:"Memory fading",d:`Memory ${r}% · a 20-question practice firms it up`,b:`<button class="btn sm line" type="button" data-hpq="${k}">${ic("bolt")}Practise</button>`}));
+ return out}
+function hWarm(){const d0=today(),studied=new Set(TOPA.filter(k=>(st.learn[k]||{}).r));
+ const pool=Q.filter(q=>studied.has(q.t)&&!(st.q[q.id]&&st.q[q.id][1]<=d0));
+ const deck=shuffle(pool).sort((a,b)=>strength(a.id)-strength(b.id)).slice(0,30);
+ if(!deck.length)return;session(shuffle(deck).slice(0,5),{mode:"quiz",label:"Warm-up",back:"today",title:"Warm-up done",again:["Another 5",hWarm]})}
 renderToday=function(){
  const due=dueList(),nl=Math.max(0,st.set.np-newToday()),nw=pickNew(nl),tot=due.length+nw.length,d0=today(),hr=new Date().getHours();
  const hi=hr<12?"Good morning":hr<18?"Good afternoon":"Good evening",nk=hNext(),tomorrow=Q.filter(q=>{const e=st.q[q.id];return e&&e[1]===d0+1}).length;
- const fade=TOPA.filter(k=>tInfo(k).fade),tm=TMU(),tmDone=TOP.filter(k=>tInfo(k).base===100).length,nbT=NEBU.flatMap(i=>PATH[i].k),nbDone=nbT.filter(k=>tInfo(k).base===100).length;
+ const tm=TMU(),tmDone=TOP.filter(k=>tInfo(k).base===100).length,nbT=NEBU.flatMap(i=>PATH[i].k),nbDone=nbT.filter(k=>tInfo(k).base===100).length;
  const date=dayDate(d0).toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});
+ const x=xpDay(d0),g=st.set.goal;
  const crow=(t,pc,sub,h)=>`<a class="hcrow" href="${h}"><span class="hcr1"><b>${t}</b><span>${pc}%</span></span><span class="hbar"><i style="width:${pc}%"></i></span><span class="hcr2">${sub}</span></a>`;
  const ec=typeof examCard==="function"?examCard():"";
+ const studied=TOPA.some(k=>(st.learn[k]||{}).r),ku=nk?MODI(nk)+1:0,kfN=nk?KF.filter(r=>kfUnit(r[0])===ku).length:0;
+ const started=hStarted(nk),SHOW=4,fresh=hFresh();
+ const srow=k=>{const i=tInfo(k),mi=MODI(k),n=hNx(k);return `<li class="hli ${MC(k)}"><a class="hlt" href="#learn/${k}"><b>${esc(T[k])}</b><span>${esc(hCrs(k))} · ${esc(ULAB(mi))} · ${i.n} of ${i.s.length} steps · next: ${n[3]}</span><span class="hdots">${i.s.map(s=>`<i class="${s[1]?"ok":""}"></i>`).join("")}</span></a>${hBtn(k,"line")}</li>`};
  $("#v-today").innerHTML=`<div class="home">
- <div class="hhead"><p class="hdate">${esc(date)}</p><h1 class="hh1">${hi}</h1></div>
+ <div class="hhead"><p class="hdate">${esc(date)}</p><h1 class="hh1">${hi}</h1>
+ <div class="hstat"><span>${ic("rev")}<b>${due.length}</b> due today</span><span>${ic("bolt")}<b>${x}</b>of ${g} XP</span>${(()=>{if(typeof exdGet!=="function")return "";const D=exdGet(),n=Object.entries(D).map(([c,v])=>[c,exdDays(v)]).filter(e=>e[1]!=null&&e[1]>=0).sort((a,b)=>a[1]-b[1])[0];return n?`<span>${ic("flag")}${esc((CRSS[n[0]]||"TM CPC"))} exam in <b>${n[1]}</b>d</span>`:""})()}</div></div>
  <div class="hcols"><div class="stack">
  ${nk?hCont(nk):`<section class="card hcont"><p class="heb">All topics complete</p><h2 class="hct">Every lesson, video and check is done</h2><p class="hcs">Keep revising, sit mock exams and try the practicals.</p><a class="btn wide" href="#practise">${ic("target")}Go to Practise</a></section>`}
- <section class="card hrow"><span class="hri">${ic("rev")}</span><span class="hrt"><b>${tot?`Revise ${tot} question${tot===1?"":"s"}`:"Revision done for today"}</b><span>${tot?`${due.length?`${due.length} from topics you've done`:"No reviews due"}${nw.length?`, ${nw.length} new`:""}. About ${Math.max(1,Math.round(tot*.6))} min.`:`${tomorrow} question${tomorrow===1?"":"s"} come back tomorrow.`}</span></span>${tot?`<button class="btn sm" type="button" id="tgo">Start</button>`:""}</section>
- ${fade.length?`<section class="card hrow"><span class="hri">${ic("clock")}</span><span class="hrt"><b>Recap due: ${esc(T[fade[0]])}</b><span>${fade.length>1?`And ${fade.length-1} more topic${fade.length>2?"s":""}. `:""}8 quick questions put it back to 100%.</span></span><a class="btn sm line" href="#learn/${fade[0]}">Recap</a></section>`:""}
+ <section class="card htrain"><h2 class="h3">Today's training</h2><ul class="htl">
+  <li><span class="hri">${ic("rev")}</span><span class="hrt"><b>${tot?`Revise ${tot} question${tot===1?"":"s"}`:"Revision done for today"}</b><span>${tot?`${due.length?`${due.length} due from topics you've studied`:"Nothing due"}${nw.length?`, ${nw.length} new`:""} · about ${Math.max(1,Math.round(tot*.6))} min`:`${tomorrow} come back tomorrow`}</span></span>${tot?`<button class="btn sm" type="button" id="tgo">${ic("play")}Start</button>`:`<span class="hok">${ic("check")}</span>`}</li>
+  ${studied?`<li><span class="hri">${ic("bolt")}</span><span class="hrt"><b>Warm-up · 5 questions</b><span>Quick refresher from topics you've already read · 2 min</span></span><button class="btn sm line" type="button" id="hwarm">Go</button></li>`:""}
+  ${kfN?`<li><span class="hri">${ic("hash")}</span><span class="hrt"><b>Key figures · ${esc(ULAB(ku-1))}</b><span>Fast-fire limits, fees and deadlines from the unit you're on</span></span><a class="btn sm line" href="#learn/f${ku}">Go</a></li>`:""}
+ </ul></section>
+ ${started.length?`<section class="card hstart"><div class="hch"><h2 class="h3">Started, not finished</h2><span class="hcnt">${started.length}</span></div><ul class="hlist">${started.slice(0,SHOW).map(srow).join("")}</ul>${started.length>SHOW?`<details class="hmorel"><summary>Show ${started.length-SHOW} more</summary><ul class="hlist">${started.slice(SHOW).map(srow).join("")}</ul></details>`:""}</section>`:""}
  </div><div class="stack">
+ ${fresh.length?`<section class="card hfresh"><div class="hch"><h2 class="h3">Keep it fresh</h2><span class="hcnt">${fresh.length}</span></div><ul class="hlist">${fresh.slice(0,5).map(f=>`<li class="hli ${MC(f.k)}"><a class="hlt" href="#learn/${f.k}"><b>${esc(T[f.k])}</b><span><em>${f.t}</em> · ${esc(f.d)}</span></a>${f.b}</li>`).join("")}</ul>${fresh.length>5?`<details class="hmorel"><summary>Show ${fresh.length-5} more</summary><ul class="hlist">${fresh.slice(5).map(f=>`<li class="hli ${MC(f.k)}"><a class="hlt" href="#learn/${f.k}"><b>${esc(T[f.k])}</b><span><em>${f.t}</em> · ${esc(f.d)}</span></a>${f.b}</li>`).join("")}</ul></details>`:""}</section>`:""}
  <section class="card hcourses"><div class="hch"><h2 class="h3">Your courses</h2><a href="#learn">All units</a></div>
  ${crow("Transport Manager CPC",cPct(tm),`${tmDone} of ${TOP.length} topics complete`,"#learn/tm")}
  ${NEBU.length?crow("NEBOSH General Certificate",cPct(NEBU),nbDone?`${nbDone} of ${nbT.length} topics complete`:"Not started","#learn/neb"):""}
@@ -23563,8 +23622,13 @@ renderToday=function(){
  ${ec}
  <a class="card hrow hgame" href="#game"><span class="hri">${ic("truck")}</span><span class="hrt"><b>Put it into practice</b><span>Transport Boss: run your own haulage firm with what you've learned.</span></span>${ic("arrow")}</a>
  </div></div></div>`;
+ const V=$("#v-today");
  const tg=$("#tgo");if(tg)tg.addEventListener("click",startToday);
+ const hw=$("#hwarm");if(hw)hw.addEventListener("click",hWarm);
  const hc=$("#hchk");if(hc&&nk)hc.addEventListener("click",()=>startCheck(nk));
+ V.querySelectorAll("[data-hck]").forEach(b=>b.addEventListener("click",()=>startCheck(b.dataset.hck)));
+ V.querySelectorAll("[data-hrc]").forEach(b=>b.addEventListener("click",()=>{hTouch(b.dataset.hrc);topicRecap(b.dataset.hrc)}));
+ V.querySelectorAll("[data-hpq]").forEach(b=>b.addEventListener("click",()=>{hTouch(b.dataset.hpq);topicQuiz(b.dataset.hpq,"today")}));
 };
 // Progress: daily settings and personal plan move here from the old Daily page
 {const _rPr=renderProgress;renderProgress=function(sub){_rPr(sub);if(sub)return;const V=$("#v-progress"),s=V&&V.querySelector(".stack");if(!s)return;const g=st.set.goal;
@@ -23796,6 +23860,52 @@ function refreshHome(){if(view()==="today")renderToday()}
 {const _rPg=renderProgress;renderProgress=function(sub){_rPg(sub);if(sub)return;const V=$("#v-progress"),t=V&&V.querySelector(".tiles");if(!t||V.querySelector(".cxprog"))return;
  const rows=CRSX.map(([c,n,h])=>{const us=c==="tm"?PATH.map((_,i)=>i).filter(i=>CK(i)==="tm"):CUS(c),ks=c==="tm"?TOP:CKEYS(c),done=ks.filter(k=>tInfo(k).base===100).length;return `<li><a href="#${h}"><span class="cxpn">${esc(n)}</span><span class="cxpv"><b>${cPct(us)}%</b><small>${done} of ${ks.length} topics · memory ${readyOf(CXQ(c))}%</small></span></a></li>`}).join("");
  t.insertAdjacentHTML("afterend",`<section class="card cxprog mt"><h2 class="h3">Your courses</h2><p class="small mt8">Course % counts lessons, videos, checks and practicals. Memory is how well you're holding on to the answers.</p><ul class="cxpl mt8">${rows}</ul></section>`)}}
+
+/* Home diary (Mitchell: "a diary of upcoming events and tasks"): your own events and tasks (localStorage tt_diary)
+   plus what the app knows is coming: exam dates (tt_exd), DGSA sittings, topic recaps falling due (21 days after
+   completion) and the number of revision questions due each day. Next 7 days shown, the rest of 60 days folds away. */
+P.dcal="M7 3v3M17 3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z";
+P.dplus="M12 5v14M5 12h14";
+const DGSIT=["2027-03-04","2027-06-10","2027-09-09","2027-11-25"];
+const dyGet=()=>{try{return JSON.parse(localStorage.getItem("tt_diary")||"[]")}catch(e){return []}};
+const dySet=a=>{try{localStorage.setItem("tt_diary",JSON.stringify(a))}catch(e){}};
+const dyIdx=s=>{const n=exdDays(s);return n==null?null:today()+n};
+const dyStr=d=>{const x=dayDate(d);return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,"0")}-${String(x.getDate()).padStart(2,"0")}`};
+function dyItems(span){const d0=today(),end=d0+span,out=[],ex=exdGet();
+ dyGet().forEach(e=>{const d=dyIdx(e.d);if(d==null)return;if(d<d0&&(e.k!=="task"||e.done))return;out.push({d:Math.max(d,d0),late:d<d0,ty:e.k,t:e.t,id:e.id,done:e.done})});
+ CRSX.forEach(c=>{const d=dyIdx(ex[c[0]]);if(d!=null&&d>=d0&&d<=end)out.push({d,ty:"exam",t:EXDN[c[0]],h:"#"+c[2]})});
+ if(!ex.dgsa)DGSIT.forEach(s=>{const d=dyIdx(s);if(d!=null&&d>=d0&&d<=end)out.push({d,ty:"sit",t:"DGSA exam sitting (if booked)",h:"#learn/dgsa"})});
+ TOPA.forEach(k=>{const l=st.learn[k];if(!l||!l.rc||tInfo(k).base<100)return;const d=Math.max(d0,l.rc+21);if(d<=end)out.push({d,ty:"recap",t:`Recap due: ${T[k]}`,h:"#learn/"+k,k})});
+ const by={};Q.forEach(q=>{const e=st.q[q.id];if(!e)return;const d=Math.max(d0,e[1]);if(d<=end)by[d]=(by[d]||0)+1});
+ Object.entries(by).forEach(([d,n])=>out.push({d:+d,ty:"rev",t:`${n} revision question${n===1?"":"s"}`,n}));
+ const rank={exam:0,sit:1,event:2,task:3,recap:4,rev:5};
+ return out.filter(i=>i.d<=end).sort((a,b)=>a.d-b.d||rank[a.ty]-rank[b.ty])}
+function dyCard(){const d0=today(),it=dyItems(60),wk=it.filter(i=>i.d<=d0+6),later=it.filter(i=>i.d>d0+6);
+ const dlab=d=>d===d0?"Today":d===d0+1?"Tomorrow":dayDate(d).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"});
+ const ico={exam:"flag",sit:"flag",event:"dcal",task:"check",recap:"rev",rev:"rev"};
+ const recapN=(d)=>it.filter(i=>i.d===d&&i.ty==="recap").length;
+ const row=i=>{
+  if(i.ty==="recap"&&recapN(i.d)>2&&i!==it.find(j=>j.d===i.d&&j.ty==="recap"))return "";
+  const t=i.ty==="recap"&&recapN(i.d)>2?`${recapN(i.d)} topic recaps due`:i.t;
+  const lead=i.ty==="task"?`<button type="button" class="dytk${i.done?" on":""}" data-dyt="${i.id}" aria-label="${i.done?"Mark not done":"Mark done"}">${i.done?ic("check"):""}</button>`:`<span class="dyi ${i.ty}">${ic(ico[i.ty])}</span>`;
+  const body=i.h?`<a class="dyt" href="${i.h}">${esc(t)}</a>`:`<span class="dyt${i.done?" done":""}">${esc(t)}${i.late?` <em>overdue</em>`:""}</span>`;
+  const act=i.ty==="rev"&&i.d===d0?`<button type="button" class="lnk" id="dyrev">Start</button>`:i.id?`<button type="button" class="dyx" data-dyx="${i.id}" aria-label="Delete">${ic("x")}</button>`:"";
+  return `<li class="dyr">${lead}${body}${act}</li>`};
+ const group=a=>{const ds=[...new Set(a.map(i=>i.d))];return ds.map(d=>{const r=a.filter(i=>i.d===d).map(row).join("");return r?`<li class="dyd"><b>${dlab(d)}</b><ul>${r}</ul></li>`:""}).join("")};
+ return `<section class="card hdiary"><div class="hch"><h2 class="h3">Diary</h2><button class="lnk" type="button" id="dyadd">${ic("dplus")}Add</button></div>
+ <form class="dyf" hidden><div class="dyfr"><input type="text" id="dytx" placeholder="e.g. Book the ADR course" maxlength="80" required><input type="date" id="dydt" value="${dyStr(d0)}" required></div>
+ <div class="dyfr"><select id="dyty"><option value="task">Task (tick it off)</option><option value="event">Event</option></select><button class="btn sm" type="submit">Add</button></div></form>
+ <ul class="dyl">${wk.length?group(wk):`<li class="small">Nothing in the next 7 days.</li>`}</ul>
+ ${later.length?`<details class="hmorel"><summary>Later (next 60 days)</summary><ul class="dyl">${group(later)}</ul></details>`:""}</section>`}
+function dyWire(V){const f=V.querySelector(".dyf"),b=V.querySelector("#dyadd");if(!f)return;
+ b.addEventListener("click",()=>{f.hidden=!f.hidden;if(!f.hidden)V.querySelector("#dytx").focus()});
+ f.addEventListener("submit",e=>{e.preventDefault();const t=V.querySelector("#dytx").value.trim(),d=V.querySelector("#dydt").value,k=V.querySelector("#dyty").value;if(!t||!d)return;
+  const a=dyGet();a.push({id:"d"+Date.now().toString(36),d,t,k,done:false});dySet(a);renderToday()});
+ V.querySelectorAll("[data-dyt]").forEach(x=>x.addEventListener("click",()=>{const a=dyGet(),e=a.find(y=>y.id===x.dataset.dyt);if(e){e.done=!e.done;dySet(a);renderToday()}}));
+ V.querySelectorAll("[data-dyx]").forEach(x=>x.addEventListener("click",()=>{dySet(dyGet().filter(y=>y.id!==x.dataset.dyx));renderToday()}));
+ const r=V.querySelector("#dyrev");if(r)r.addEventListener("click",startToday)}
+{const _rT=renderToday;renderToday=function(){_rT.apply(this,arguments);const V=$("#v-today");if(!V||V.querySelector(".hdiary"))return;
+ const col=V.querySelectorAll(".hcols>.stack")[1];if(!col)return;col.insertAdjacentHTML("afterbegin",dyCard());dyWire(V)}}
 
 function toolsReload(){if(!st.tv||st.tv===tv)return;tv=st.tv;wk=Array.isArray(tv.wk)&&tv.wk.length===7?tv.wk:wk;wtw=Array.isArray(tv.wtw)?tv.wtw:wtw;drs=Array.isArray(tv.drs)?tv.drs:drs;vhs=Array.isArray(tv.vhs)?tv.vhs:vhs;adrRows=Array.isArray(tv.adr)?tv.adr:adrRows;buildTools();if(view()==="tools")renderTools(location.hash.slice(1).split("/")[1])}
 buildTools();
