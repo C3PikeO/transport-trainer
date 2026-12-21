@@ -3032,6 +3032,37 @@ body:not(.gm) .bottom .tabs a:hover{color:light-dark(#7e8277,#9ea395)}body:not(.
 @media (max-width:380px){.dyfr input[type=date]{width:136px}.hli .btn.sm{padding:0 10px}}
 /* Video speed button */
 .vtop .vsp{flex:none;min-width:50px;height:32px;padding:0 10px;border-radius:16px;border:1px solid var(--olb,#d9dccb);background:var(--ols,#f1f2ea);color:var(--olt,#3d4330);font-family:inherit;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer;margin-left:2px}
+/* Home v43: daily goals */
+.hgoal .hgh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hgoal .hgc{display:inline-flex;align-items:center;gap:5px;font-size:13.5px;color:var(--olm);white-space:nowrap}
+.hgoal .hgc b{color:var(--olt);font-weight:800}
+.hgoal.all .hgc{color:#2e7d4f;font-weight:700}.hgoal .hgc .i{width:15px;height:15px}
+.hgl{list-style:none;margin:10px 0 0;padding:0}
+.hgl li{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #efefea}
+.hgl li:first-child{border-top:0}
+.hgr{width:38px;height:38px;flex:none;transform:rotate(-90deg)}
+.hgr circle{fill:none;stroke:#ecece6;stroke-width:4}
+.hgr .f{stroke:var(--ol);stroke-linecap:round;transition:stroke-dasharray .4s}
+.hgr.ok .f{stroke:#2e9e5b}
+.hgt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.hgt b{font-size:15px;line-height:1.25;color:var(--ink)}
+.hgt span{font-size:13px;line-height:1.35;color:var(--olm)}
+.hgl li.ok .hgt b{color:var(--olm)}
+.hgl li .btn{flex:none}
+.hgw{display:flex;align-items:center;gap:12px;margin-top:8px;padding-top:12px;border-top:1px solid #efefea;flex-wrap:wrap}
+.hgd{display:flex;gap:6px}
+.hgd span{display:flex;flex-direction:column;align-items:center;gap:3px}
+.hgd small{font-size:11.5px;color:var(--olm);font-weight:600}
+.hgd i{width:22px;height:22px;border-radius:50%;border:2px solid #e2e2db;display:grid;place-items:center;box-sizing:border-box}
+.hgd .m i{background:#2e9e5b;border-color:#2e9e5b;color:#fff}.hgd i .i{width:13px;height:13px}
+.hgd .t small{color:var(--olt);font-weight:800}.hgd .t i{border-color:var(--ol)}.hgd .t.m i{border-color:#2e9e5b}
+.hgw p{margin:0;font-size:13px;color:var(--olm);flex:1;min-width:140px}
+.hgw p b{color:var(--olt)}
+.hgs{margin-top:10px}
+.hgs summary{cursor:pointer;font-size:13.5px;font-weight:600;color:var(--ol);list-style:none}
+.hgs summary::-webkit-details-marker{display:none}
+.hgsf{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 12px;margin-top:8px}
+.hgsf label{display:block;margin-bottom:4px}.hgsf select{width:100%}
 </style>
 </head>
 <body>
@@ -23914,6 +23945,57 @@ function dyWire(V){const f=V.querySelector(".dyf"),b=V.querySelector("#dyadd");i
  const r=V.querySelector("#dyrev");if(r)r.addEventListener("click",startToday)}
 {const _rT=renderToday;renderToday=function(){_rT.apply(this,arguments);const V=$("#v-today");if(!V||V.querySelector(".hdiary"))return;
  const col=V.querySelectorAll(".hcols>.stack")[1];if(!col)return;col.insertAdjacentHTML("afterbegin",dyCard());dyWire(V)}}
+
+// ---------- Daily goals (Home): questions answered, topic steps completed, XP ----------
+st.set=Object.assign({dq:20,ds:1},st.set);
+st.dgh=st.dgh||{};st.dgs=st.dgs||{};
+const GLQ=[10,20,30,50],GLS=[1,2,3],GLX=[30,50,100,150];
+const dgSum=()=>TOPA.reduce((s,k)=>{try{return s+tInfo(k).n}catch(e){return s}},0);
+function dgSteps(){const d=today();let n=dgSum();
+ if(!st.dg||st.dg.d!==d){st.dg={d,s0:n};save()}
+ const v=Math.max(0,n-st.dg.s0);if((st.dgs[d]||0)!==v){st.dgs[d]=v;save()}return v}
+function dgState(){const d=today(),q=H(d)[0]||0,x=xpDay(d),s=dgSteps();
+ const G=[
+  {k:"q",t:`Answer ${st.set.dq} questions`,v:q,n:st.set.dq,i:"rev",sub:"Revision, warm-ups and checks all count"},
+  {k:"s",t:`Complete ${st.set.ds} topic step${st.set.ds>1?"s":""}`,v:s,n:st.set.ds,i:"book",sub:"A lesson, video, check or practical"},
+  {k:"x",t:`Earn ${st.set.goal} XP`,v:x,n:st.set.goal,i:"bolt",sub:"Comes from questions and steps"}];
+ G.forEach(g=>g.ok=g.v>=g.n);const done=G.filter(g=>g.ok).length;
+ if(done===3&&!st.dgh[d]){st.dgh[d]=1;Object.keys(st.dgh).forEach(k=>{if(+k<d-90)delete st.dgh[k]});save()}
+ return {G,done}}
+const dgMet=d=>!!st.dgh[d];
+function dgRun(){let d=today(),n=0;if(!dgMet(d))d--;while(dgMet(d)){n++;d--}return n}
+function dgRing(v,n,ok){const p=Math.min(1,n?v/n:0),c=2*Math.PI*15;
+ return `<svg class="hgr${ok?" ok":""}" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15"/>${p>0?`<circle cx="18" cy="18" r="15" class="f" stroke-dasharray="${(p*c).toFixed(1)} ${c.toFixed(1)}"/>`:""}</svg>`}
+function dgCard(){
+ const {G,done}=dgState(),d=today(),run=dgRun(),L="SMTWTFS";
+ const nk=typeof hNext==="function"?hNext():null,nx=nk?hNx(nk):null;
+ const act=g=>{if(g.ok)return `<span class="hok">${ic("check")}</span>`;
+  if(g.k==="q")return `<button class="btn sm line" type="button" data-dga="q">${ic("play")}Start</button>`;
+  if(g.k==="s"&&nx&&nx[1]!=="Open"){const tag=nx[2].startsWith("href")?"a":"button";return `<${tag} class="btn sm line" ${tag==="button"?'type="button" ':""}${nx[2]}>${ic(nx[0])}${nx[1]}</${tag}>`}
+  return ""};
+ const sub=g=>g.k==="s"&&!g.ok&&nk?`Next: ${esc(hNx(nk)[3])}, ${esc(T[nk])}`:g.sub;
+ const days=[];for(let i=6;i>=0;i--){const dd=d-i,dt=dayDate(dd);days.push(`<span class="${dgMet(dd)?"m":""}${i===0?" t":""}" title="${dt.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"short"})}"><small>${L[dt.getDay()]}</small><i>${dgMet(dd)?ic("check"):""}</i></span>`)}
+ const sel=(id,arr,cur,fmt)=>`<div><label class="small" for="${id}">${fmt[0]}</label><select id="${id}">${arr.map(v=>`<option value="${v}"${v===cur?" selected":""}>${fmt[1](v)}</option>`).join("")}</select></div>`;
+ return `<section class="card hgoal${done===3?" all":""}" aria-label="Today's goals">
+ <div class="hgh"><h2 class="h3">Today's goals</h2><span class="hgc">${done===3?`${ic("check")}All done`:`<b>${done}</b> of 3 done`}</span></div>
+ <ul class="hgl">${G.map(g=>`<li class="${g.ok?"ok":""}">${dgRing(g.v,g.n,g.ok)}<span class="hgt"><b>${esc(g.t)}</b><span>${Math.min(g.v,g.n)} of ${g.n} · ${sub(g)}</span></span>${act(g)}</li>`).join("")}</ul>
+ <div class="hgw"><div class="hgd">${days.join("")}</div><p>${run?`<b>${run} day${run>1?"s":""}</b> in a row with all three goals hit`:done===3?"":"Hit all three today to start a run"}</p></div>
+ <details class="hgs"><summary>Change goals</summary><div class="hgsf">
+  ${sel("dgq",GLQ,st.set.dq,["Questions a day",v=>v+" questions"])}
+  ${sel("dgs",GLS,st.set.ds,["Topic steps a day",v=>v+" step"+(v>1?"s":"")])}
+  ${sel("dgx",GLX,st.set.goal,["XP a day",v=>v+" XP"])}
+ </div></details>
+</section>`}
+function dgWire(V){
+ const c=V.querySelector(".hgoal");if(!c)return;
+ c.querySelectorAll("[data-dga=q]").forEach(b=>b.addEventListener("click",()=>startToday()));
+ c.querySelectorAll("[data-vid]").forEach(b=>b.addEventListener("click",()=>vOpen(b.dataset.vid)));
+ c.querySelectorAll("[data-hck]").forEach(b=>b.addEventListener("click",()=>startCheck(b.dataset.hck)));
+ [["dgq","dq"],["dgs","ds"],["dgx","goal"]].forEach(([id,k])=>{const s=c.querySelector("#"+id);if(s)s.addEventListener("change",()=>{st.set[k]=+s.value;st.set.su=Date.now();save();refresh();renderToday();const n=$("#v-today .hgs");if(n)n.open=true})});
+}
+{const _rT=renderToday;renderToday=function(){_rT.apply(this,arguments);const V=$("#v-today");if(!V||V.querySelector(".hgoal"))return;
+ const st0=V.querySelector(".hcols>.stack");if(!st0)return;st0.insertAdjacentHTML("afterbegin",dgCard());dgWire(V);
+ const ch=V.querySelectorAll(".hstat>span")[1];if(ch){const {done}=dgState();ch.innerHTML=`${ic("target")}<b>${done}</b>of 3 goals`}}}
 
 function toolsReload(){if(!st.tv||st.tv===tv)return;tv=st.tv;wk=Array.isArray(tv.wk)&&tv.wk.length===7?tv.wk:wk;wtw=Array.isArray(tv.wtw)?tv.wtw:wtw;drs=Array.isArray(tv.drs)?tv.drs:drs;vhs=Array.isArray(tv.vhs)?tv.vhs:vhs;adrRows=Array.isArray(tv.adr)?tv.adr:adrRows;buildTools();if(view()==="tools")renderTools(location.hash.slice(1).split("/")[1])}
 buildTools();
