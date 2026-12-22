@@ -179,7 +179,7 @@ function vOpen(k){
  let voice=true;try{voice=localStorage.getItem("tt_vvoice")!=="0"}catch(e){}
  const aud=typeof VAUD!=="undefined"&&!!VAUD[k];
  Object.assign(VS,{on:true,k,i:0,playing:true,voice:voice&&(aud||vCanSpeak()),cc:true,aud,noaud:false,done:false,cur:-1,ans:{}});
- if(aud&&!VS.au){VS.au=new Audio();VS.au.preload="auto"}vRateApply();
+ if(aud&&!VS.au){VS.au=new Audio();VS.au.preload="auto";const au=VS.au;au.addEventListener("pause",()=>{const t=VS.tok;setTimeout(()=>{if(VS.on&&VS.playing&&VS.mode==="aud"&&t===VS.tok&&au.paused&&!au.ended){VS.playing=false;cancelAnimationFrame(VS.raf);vBtn()}},120)})/* iOS paused it (lock, call): show Play */}vRateApply();
  if(!VS.vo)VS.vo=vPickVoice();
  const mi=PATH.findIndex(p=>p.k.includes(k)),el=document.createElement("div");
  el.className="vid m"+(mi+1);el.id="vid";el.setAttribute("role","dialog");el.setAttribute("aria-label","Explainer: "+T[k]);
@@ -206,7 +206,7 @@ function vOpen(k){
 function vStop(){VS.tok=(VS.tok||0)+1;VS.wait=false;cancelAnimationFrame(VS.raf);clearTimeout(VS.t1);clearTimeout(VS.t2);(VS.tt||[]).forEach(clearTimeout);VS.tt=[];
  if(VS.au){try{VS.au.pause();VS.au.onended=VS.au.onerror=VS.au.onloadedmetadata=null}catch(e){}}
  if(vCanSpeak())try{speechSynthesis.cancel()}catch(e){}}
-function vClose(){if(VS.k&&VID[VS.k]&&VS.i>=VID[VS.k].s.length-1)vMark(VS.k);/* reached the recap scene = watched */vStop();VS.on=false;const el=$("#vid");if(el)el.remove();document.body.classList.remove("vopen");if(VS.onrs)removeEventListener("resize",VS.onrs);if(/^#learn\/[a-z0-9]+$/.test(location.hash)&&typeof renderLearn==="function")renderLearn(location.hash.slice(1).split("/")[1])}
+function vClose(){if(VS.k&&VID[VS.k]&&VS.i>=VID[VS.k].s.length-1)vMark(VS.k);/* reached the recap scene = watched */vStop();VS.on=false;const el=$("#vid");if(el)el.remove();document.body.classList.remove("vopen");if(VS.onrs)removeEventListener("resize",VS.onrs);const hh=location.hash;if(/^#learn\/[a-z0-9]+$/.test(hh)&&typeof renderLearn==="function")renderLearn(hh.slice(1).split("/")[1]);else if((hh===""||hh==="#today")&&typeof renderToday==="function")renderToday();else if(hh==="#learn"&&typeof renderLearn==="function")renderLearn()}
 function vBtn(){const b=$("#vpp");if(!b)return;b.disabled=false;const n=VS.playing?"pause":VS.done?"again":"play";b.innerHTML=ic(n);b.setAttribute("aria-label",VS.playing?"Pause":VS.done?"Watch again":"Play");$("#vid").classList.toggle("paused",!VS.playing)}
 function vToggle(){
  if(VS.wait)return;
@@ -216,6 +216,7 @@ function vToggle(){
   vBtn();return}
  VS.playing=true;
  if(VS.done){VS.ans={};vGo(0);return}
+ if(VS.gap){vGo(VS.i+1);return}/* paused between scenes: move on */
  if(VS.fb&&!(VS.mode==="aud"&&VS.au&&VS.au.currentTime>0&&!VS.au.ended)){vGo(VS.i+1);return}
  if(VS.mode==="aud"&&VS.au&&VS.au.currentTime>0&&!VS.au.ended){/* keep the same tok: the scene's done callback holds it */vAudGo(VS.tok,VS.fb?null:vTimes(VS.i));vBtn();return}
  vGo(VS.i);
@@ -234,7 +235,7 @@ function vCue(j){
 }
 function vGo(i){
  const V=VID[VS.k];if(!V)return;if(i<0)i=0;if(i>=V.s.length){vEnd();return}
- vStop();VS.i=i;VS.done=false;VS.cur=-1;VS.fb=false;const s=V.s[i],d=vDur(s),el=$("#vid");if(!el)return;
+ vStop();VS.i=i;VS.done=false;VS.cur=-1;VS.fb=false;VS.gap=false;const s=V.s[i],d=vDur(s),el=$("#vid");if(!el)return;
  el.querySelectorAll(".vseg button").forEach((x,j)=>{x.classList.remove("d","c");if(j<i)x.classList.add("d");if(j===i)x.classList.add("c");x.style.setProperty("--dur",d.toFixed(1)+"s")});
  const st=$("#vstage");st.style.visibility="hidden";st.innerHTML=`<div class="vsc-in">${vScene(s)}</div>`;requestAnimationFrame(()=>requestAnimationFrame(()=>{st.style.visibility=""}));vFit();vBtn();
  if(s.t==="quiz"&&VS.ans[i]!=null){vCue(99);vShowFb(i,false);return}
@@ -267,7 +268,7 @@ function vAudGo(tok,times){
 function vNext(tok){
  if(tok!==VS.tok)return;const s=VID[VS.k].s[VS.i];
  if(s.t==="quiz"&&VS.ans[VS.i]==null){vCue(99);VS.wait=true;const pp=$("#vpp");if(pp)pp.disabled=true;const c=$("#vcap");if(c){c.classList.remove("all");c.textContent="Tap your answer."}return}
- const c=$("#vcap"),t=c?c.textContent:"";vCue(99);if(c){c.classList.remove("all");c.textContent=t}VS.t2=setTimeout(()=>{if(tok===VS.tok)vGo(VS.i+1)},1200);
+ const c=$("#vcap"),t=c?c.textContent:"";vCue(99);if(c){c.classList.remove("all");c.textContent=t}VS.gap=true;VS.t2=setTimeout(()=>{if(tok===VS.tok)vGo(VS.i+1)},1200);
 }
 function vAnswer(j){
  const i=VS.i,s=VID[VS.k].s[i];if(!s||s.t!=="quiz"||VS.ans[i]!=null)return;

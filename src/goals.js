@@ -47,3 +47,4 @@ function dgWire(V){
 {const _rT=renderToday;renderToday=function(){_rT.apply(this,arguments);const V=$("#v-today");if(!V||V.querySelector(".hgoal"))return;
  const st0=V.querySelector(".hcols>.stack");if(!st0)return;st0.insertAdjacentHTML("afterbegin",dgCard());dgWire(V);
  const ch=V.querySelectorAll(".hstat>span")[1];if(ch){const {done}=dgState();ch.innerHTML=`${ic("target")}<b>${done}</b>of 3 goals`}}}
+try{dgSteps()}catch(e){}/* start the day count at load, not only when Home is opened */
