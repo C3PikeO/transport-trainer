@@ -10680,7 +10680,7 @@ function vToggle(){
  VS.playing=true;
  if(VS.done){VS.ans={};vGo(0);return}
  if(VS.fb&&!(VS.mode==="aud"&&VS.au&&VS.au.currentTime>0&&!VS.au.ended)){vGo(VS.i+1);return}
- if(VS.mode==="aud"&&VS.au&&VS.au.currentTime>0&&!VS.au.ended){VS.tok++;vAudGo(VS.tok,VS.fb?null:vTimes(VS.i));vBtn();return}
+ if(VS.mode==="aud"&&VS.au&&VS.au.currentTime>0&&!VS.au.ended){/* keep the same tok: the scene's done callback holds it */vAudGo(VS.tok,VS.fb?null:vTimes(VS.i));vBtn();return}
  vGo(VS.i);
 }
 function vFit(){const st=$("#vstage"),inn=st&&st.firstElementChild;if(!inn)return;inn.style.zoom="";inn.style.width="";
