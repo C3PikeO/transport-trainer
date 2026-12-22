@@ -173,7 +173,9 @@ const vSrc=i=>`audio/${VS.k}/${i}.mp3`+(typeof VAUDV!=="undefined"&&VAUDV[VS.k]?
 const vTimes=i=>typeof VAUD!=="undefined"&&VAUD[VS.k]?VAUD[VS.k][i]:null;
 
 function vOpen(k){
- if(!VID[k])return;vStop();
+ if(!VID[k])return;
+ {const t=Date.now();if(VS.ok===k&&t-(VS.ot||0)<800)return;VS.ok=k;VS.ot=t}
+ vStop();
  let voice=true;try{voice=localStorage.getItem("tt_vvoice")!=="0"}catch(e){}
  const aud=typeof VAUD!=="undefined"&&!!VAUD[k];
  Object.assign(VS,{on:true,k,i:0,playing:true,voice:voice&&(aud||vCanSpeak()),cc:true,aud,noaud:false,done:false,cur:-1,ans:{}});

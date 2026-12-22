@@ -10636,7 +10636,9 @@ const vSrc=i=>`audio/${VS.k}/${i}.mp3`+(typeof VAUDV!=="undefined"&&VAUDV[VS.k]?
 const vTimes=i=>typeof VAUD!=="undefined"&&VAUD[VS.k]?VAUD[VS.k][i]:null;
 
 function vOpen(k){
- if(!VID[k])return;vStop();
+ if(!VID[k])return;
+ {const t=Date.now();if(VS.ok===k&&t-(VS.ot||0)<800)return;VS.ok=k;VS.ot=t}
+ vStop();
  let voice=true;try{voice=localStorage.getItem("tt_vvoice")!=="0"}catch(e){}
  const aud=typeof VAUD!=="undefined"&&!!VAUD[k];
  Object.assign(VS,{on:true,k,i:0,playing:true,voice:voice&&(aud||vCanSpeak()),cc:true,aud,noaud:false,done:false,cur:-1,ans:{}});
@@ -23989,7 +23991,6 @@ function dgCard(){
 function dgWire(V){
  const c=V.querySelector(".hgoal");if(!c)return;
  c.querySelectorAll("[data-dga=q]").forEach(b=>b.addEventListener("click",()=>startToday()));
- c.querySelectorAll("[data-vid]").forEach(b=>b.addEventListener("click",()=>vOpen(b.dataset.vid)));
  c.querySelectorAll("[data-hck]").forEach(b=>b.addEventListener("click",()=>startCheck(b.dataset.hck)));
  [["dgq","dq"],["dgs","ds"],["dgx","goal"]].forEach(([id,k])=>{const s=c.querySelector("#"+id);if(s)s.addEventListener("change",()=>{st.set[k]=+s.value;st.set.su=Date.now();save();refresh();renderToday();const n=$("#v-today .hgs");if(n)n.open=true})});
 }

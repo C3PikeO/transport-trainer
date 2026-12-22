@@ -41,7 +41,6 @@ function dgCard(){
 function dgWire(V){
  const c=V.querySelector(".hgoal");if(!c)return;
  c.querySelectorAll("[data-dga=q]").forEach(b=>b.addEventListener("click",()=>startToday()));
- c.querySelectorAll("[data-vid]").forEach(b=>b.addEventListener("click",()=>vOpen(b.dataset.vid)));
  c.querySelectorAll("[data-hck]").forEach(b=>b.addEventListener("click",()=>startCheck(b.dataset.hck)));
  [["dgq","dq"],["dgs","ds"],["dgx","goal"]].forEach(([id,k])=>{const s=c.querySelector("#"+id);if(s)s.addEventListener("change",()=>{st.set[k]=+s.value;st.set.su=Date.now();save();refresh();renderToday();const n=$("#v-today .hgs");if(n)n.open=true})});
 }
