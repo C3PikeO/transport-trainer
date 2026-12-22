@@ -8324,7 +8324,7 @@ function lessonMins(k){const L=LES[k];const w=L.s.reduce((t,s)=>t+s.p.join(" ").
 function renderLesson(k){
  const box=$("#lesson");if(!box)return;const L=LES[k];if(!L){box.innerHTML="";return}
  const sc=lessonScreens(k),n=sc.length,pos=lpos[k]||0,l=st.learn[k]||{},nq=L.s.filter(s=>s.q).length,resume=pos>0&&pos<n-1;
- box.innerHTML=`<div class="lhero"><span class="lhico">${ic("book")}</span><div><p class="eyebrow">Lesson${l.r?' · <span style="color:var(--green)">Completed</span>':""}</p><h2 class="h2">${esc(T[k])}</h2><p class="small mt8">${esc(L.w)}</p>
+ box.innerHTML=`<div class="lhero"><span class="lhico">${ic("book")}</span><div><p class="eyebrow">Lesson${l.r?' · <span style="color:var(--green)">Read</span>':""}</p><h2 class="h2">${esc(T[k])}</h2><p class="small mt8">${esc(L.w)}</p>
  <div class="lmeta"><span>${ic("clock")}~${lessonMins(k)} min</span><span>${ic("list")}${L.s.length} short steps</span><span>${ic("target")}${nq} quick check${nq===1?"":"s"}</span></div></div></div>
  ${resume?`<div class="lres mt"><div class="bar"><i style="width:${pos/(n-1)*100}%;background:var(--mc)"></i></div><span class="small">Stopped at screen ${pos+1} of ${n}</span></div>`:""}
  <a class="btn wide mt lgo" href="#lesson/${k}">${ic("play")}${resume?"Continue lesson":l.r?"Go through the lesson again":"Start lesson"}</a>
@@ -10669,7 +10669,7 @@ function vOpen(k){
 function vStop(){VS.tok=(VS.tok||0)+1;VS.wait=false;cancelAnimationFrame(VS.raf);clearTimeout(VS.t1);clearTimeout(VS.t2);(VS.tt||[]).forEach(clearTimeout);VS.tt=[];
  if(VS.au){try{VS.au.pause();VS.au.onended=VS.au.onerror=VS.au.onloadedmetadata=null}catch(e){}}
  if(vCanSpeak())try{speechSynthesis.cancel()}catch(e){}}
-function vClose(){vStop();VS.on=false;const el=$("#vid");if(el)el.remove();document.body.classList.remove("vopen");if(VS.onrs)removeEventListener("resize",VS.onrs);if(/^#learn\/[a-z0-9]+$/.test(location.hash)&&typeof renderLearn==="function")renderLearn(location.hash.slice(1).split("/")[1])}
+function vClose(){if(VS.k&&VID[VS.k]&&VS.i>=VID[VS.k].s.length-1)vMark(VS.k);/* reached the recap scene = watched */vStop();VS.on=false;const el=$("#vid");if(el)el.remove();document.body.classList.remove("vopen");if(VS.onrs)removeEventListener("resize",VS.onrs);if(/^#learn\/[a-z0-9]+$/.test(location.hash)&&typeof renderLearn==="function")renderLearn(location.hash.slice(1).split("/")[1])}
 function vBtn(){const b=$("#vpp");if(!b)return;b.disabled=false;const n=VS.playing?"pause":VS.done?"again":"play";b.innerHTML=ic(n);b.setAttribute("aria-label",VS.playing?"Pause":VS.done?"Watch again":"Play");$("#vid").classList.toggle("paused",!VS.playing)}
 function vToggle(){
  if(VS.wait)return;
@@ -10749,7 +10749,8 @@ function vShowFb(i,speak){
   if(VS.mode!=="aud"){VS.tt.push(setTimeout(()=>{if(tok===VS.tok)cap.textContent=s.f[1]},vWords(s.f[0])/2.3*1000+500));return}
   VS.raf=requestAnimationFrame(step)};step()}
 }
-function vEnd(){vStop();VS.playing=false;VS.done=true;try{const w=JSON.parse(localStorage.getItem("tt_vw")||"[]");if(!w.includes(VS.k)){w.push(VS.k);localStorage.setItem("tt_vw",JSON.stringify(w))}}catch(e){}const el=$("#vid");if(!el)return;el.querySelectorAll(".vseg button").forEach(x=>{x.classList.remove("c");x.classList.add("d")});vCue(99);vBtn()}
+function vMark(k){try{const w=JSON.parse(localStorage.getItem("tt_vw")||"[]");if(!w.includes(k)){w.push(k);localStorage.setItem("tt_vw",JSON.stringify(w))}}catch(e){}}
+function vEnd(){vStop();VS.playing=false;VS.done=true;vMark(VS.k);const el=$("#vid");if(!el)return;el.querySelectorAll(".vseg button").forEach(x=>{x.classList.remove("c");x.classList.add("d")});vCue(99);vBtn()}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-vid]");if(b){e.preventDefault();vOpen(b.dataset.vid)}});
 addEventListener("hashchange",()=>{if(VS.on)vClose()});
 

@@ -206,7 +206,7 @@ function vOpen(k){
 function vStop(){VS.tok=(VS.tok||0)+1;VS.wait=false;cancelAnimationFrame(VS.raf);clearTimeout(VS.t1);clearTimeout(VS.t2);(VS.tt||[]).forEach(clearTimeout);VS.tt=[];
  if(VS.au){try{VS.au.pause();VS.au.onended=VS.au.onerror=VS.au.onloadedmetadata=null}catch(e){}}
  if(vCanSpeak())try{speechSynthesis.cancel()}catch(e){}}
-function vClose(){vStop();VS.on=false;const el=$("#vid");if(el)el.remove();document.body.classList.remove("vopen");if(VS.onrs)removeEventListener("resize",VS.onrs);if(/^#learn\/[a-z0-9]+$/.test(location.hash)&&typeof renderLearn==="function")renderLearn(location.hash.slice(1).split("/")[1])}
+function vClose(){if(VS.k&&VID[VS.k]&&VS.i>=VID[VS.k].s.length-1)vMark(VS.k);/* reached the recap scene = watched */vStop();VS.on=false;const el=$("#vid");if(el)el.remove();document.body.classList.remove("vopen");if(VS.onrs)removeEventListener("resize",VS.onrs);if(/^#learn\/[a-z0-9]+$/.test(location.hash)&&typeof renderLearn==="function")renderLearn(location.hash.slice(1).split("/")[1])}
 function vBtn(){const b=$("#vpp");if(!b)return;b.disabled=false;const n=VS.playing?"pause":VS.done?"again":"play";b.innerHTML=ic(n);b.setAttribute("aria-label",VS.playing?"Pause":VS.done?"Watch again":"Play");$("#vid").classList.toggle("paused",!VS.playing)}
 function vToggle(){
  if(VS.wait)return;
@@ -286,6 +286,7 @@ function vShowFb(i,speak){
   if(VS.mode!=="aud"){VS.tt.push(setTimeout(()=>{if(tok===VS.tok)cap.textContent=s.f[1]},vWords(s.f[0])/2.3*1000+500));return}
   VS.raf=requestAnimationFrame(step)};step()}
 }
-function vEnd(){vStop();VS.playing=false;VS.done=true;try{const w=JSON.parse(localStorage.getItem("tt_vw")||"[]");if(!w.includes(VS.k)){w.push(VS.k);localStorage.setItem("tt_vw",JSON.stringify(w))}}catch(e){}const el=$("#vid");if(!el)return;el.querySelectorAll(".vseg button").forEach(x=>{x.classList.remove("c");x.classList.add("d")});vCue(99);vBtn()}
+function vMark(k){try{const w=JSON.parse(localStorage.getItem("tt_vw")||"[]");if(!w.includes(k)){w.push(k);localStorage.setItem("tt_vw",JSON.stringify(w))}}catch(e){}}
+function vEnd(){vStop();VS.playing=false;VS.done=true;vMark(VS.k);const el=$("#vid");if(!el)return;el.querySelectorAll(".vseg button").forEach(x=>{x.classList.remove("c");x.classList.add("d")});vCue(99);vBtn()}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-vid]");if(b){e.preventDefault();vOpen(b.dataset.vid)}});
 addEventListener("hashchange",()=>{if(VS.on)vClose()});

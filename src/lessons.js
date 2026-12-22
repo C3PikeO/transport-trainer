@@ -285,7 +285,7 @@ function lessonMins(k){const L=LES[k];const w=L.s.reduce((t,s)=>t+s.p.join(" ").
 function renderLesson(k){
  const box=$("#lesson");if(!box)return;const L=LES[k];if(!L){box.innerHTML="";return}
  const sc=lessonScreens(k),n=sc.length,pos=lpos[k]||0,l=st.learn[k]||{},nq=L.s.filter(s=>s.q).length,resume=pos>0&&pos<n-1;
- box.innerHTML=`<div class="lhero"><span class="lhico">${ic("book")}</span><div><p class="eyebrow">Lesson${l.r?' · <span style="color:var(--green)">Completed</span>':""}</p><h2 class="h2">${esc(T[k])}</h2><p class="small mt8">${esc(L.w)}</p>
+ box.innerHTML=`<div class="lhero"><span class="lhico">${ic("book")}</span><div><p class="eyebrow">Lesson${l.r?' · <span style="color:var(--green)">Read</span>':""}</p><h2 class="h2">${esc(T[k])}</h2><p class="small mt8">${esc(L.w)}</p>
  <div class="lmeta"><span>${ic("clock")}~${lessonMins(k)} min</span><span>${ic("list")}${L.s.length} short steps</span><span>${ic("target")}${nq} quick check${nq===1?"":"s"}</span></div></div></div>
  ${resume?`<div class="lres mt"><div class="bar"><i style="width:${pos/(n-1)*100}%;background:var(--mc)"></i></div><span class="small">Stopped at screen ${pos+1} of ${n}</span></div>`:""}
  <a class="btn wide mt lgo" href="#lesson/${k}">${ic("play")}${resume?"Continue lesson":l.r?"Go through the lesson again":"Start lesson"}</a>
