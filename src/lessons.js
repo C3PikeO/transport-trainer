@@ -279,19 +279,27 @@ soft:{w:"Almost every operator runs its compliance and planning through software
 // ---------- lesson player (full-screen) ----------
 const LPK="trtL";let lpos={};try{lpos=JSON.parse(localStorage.getItem(LPK)||"{}")||{}}catch(e){lpos={}}
 const lsave=()=>{try{localStorage.setItem(LPK,JSON.stringify(lpos))}catch(e){}};
-function lessonScreens(k){const L=LES[k];if(!L)return null;const sc=[{t:"intro"}];L.s.forEach((s,i)=>{sc.push({t:"learn",s,i});if(s.x)sc.push({t:"ex",s,i});if(s.q)sc.push({t:"q",s,i})});sc.push({t:"traps"},{t:"facts"},{t:"end"});return sc}
-function lessonMins(k){const L=LES[k];const w=L.s.reduce((t,s)=>t+s.p.join(" ").split(/\s+/).length+(s.x?s.x.l.join(" ").split(/\s+/).length:0),0)+L.t.join(" ").split(/\s+/).length;return Math.max(3,Math.round(w/150+L.s.filter(s=>s.q).length*0.5+1))}
+function lessonScreens(k){const L=LES[k];if(!L)return null;const sc=[{t:"intro"}];L.s.forEach((s,i)=>{sc.push({t:"learn",s,i});if(s.x)sc.push({t:"ex",s,i});if(s.q)sc.push({t:"q",s,i})});if(L.job)sc.push({t:"job"},{t:"case"});sc.push({t:"traps"},{t:"facts"},{t:"end"});return sc}
+const lChecks=k=>LES[k].s.filter(s=>s.q).length+(LES[k].job?1:0);
+function lessonMins(k){const L=LES[k];const w=L.s.reduce((t,s)=>t+s.p.join(" ").split(/\s+/).length+(s.x?s.x.l.join(" ").split(/\s+/).length:0),0)+L.t.join(" ").split(/\s+/).length+(L.job?[...L.job.d,...L.job.e,L.job.c[0]].join(" ").split(/\s+/).length:0);return Math.max(3,Math.round(w/170+lChecks(k)*0.4+1))}
 // topic page card
 function renderLesson(k){
  const box=$("#lesson");if(!box)return;const L=LES[k];if(!L){box.innerHTML="";return}
- const sc=lessonScreens(k),n=sc.length,pos=lpos[k]||0,l=st.learn[k]||{},nq=L.s.filter(s=>s.q).length,resume=pos>0&&pos<n-1;
+ const sc=lessonScreens(k),n=sc.length,pos=lpos[k]||0,l=st.learn[k]||{},nq=lChecks(k),resume=pos>0&&pos<n-1;
  box.innerHTML=`<div class="lhero"><span class="lhico">${ic("book")}</span><div><p class="eyebrow">Lesson${l.r?' · <span style="color:var(--green)">Read</span>':""}</p><h2 class="h2">${esc(T[k])}</h2><p class="small mt8">${esc(L.w)}</p>
- <div class="lmeta"><span>${ic("clock")}~${lessonMins(k)} min</span><span>${ic("list")}${L.s.length} short steps</span><span>${ic("target")}${nq} quick check${nq===1?"":"s"}</span></div></div></div>
+ <div class="lmeta"><span>${ic("clock")}~${lessonMins(k)} min</span><span>${ic("list")}${L.s.length} short steps</span><span>${ic("target")}${nq} quick check${nq===1?"":"s"}</span></div></div></div>${lOut(k)}
  ${resume?`<div class="lres mt"><div class="bar"><i style="width:${pos/(n-1)*100}%;background:var(--mc)"></i></div><span class="small">Stopped at screen ${pos+1} of ${n}</span></div>`:""}
  <a class="btn wide mt lgo" href="#lesson/${k}">${ic("play")}${resume?"Continue lesson":l.r?"Go through the lesson again":"Start lesson"}</a>
  ${typeof VID!=="undefined"&&VID[k]?`<button class="btn line wide mt8" data-vid="${k}">${ic("film")}Watch the explainer · ~${vidMins(k)} min</button>`:""}
  <a class="btn ghost wide mt8" href="#lesson/${k}/all">${ic("book")}Read it as one page</a>${SUMBOX(k)}`;
 }
+const lOut=(k,big)=>LES[k].o?`<div class="lout${big?" big":""}"><p>By the end you'll be able to</p><ul>${LES[k].o.map(x=>`<li>${ic("check")}<span>${esc(x)}</span></li>`).join("")}</ul></div>`:"";
+/* a paragraph like "**The main ones:** a; b; c; d. More text." reads as a bullet list */
+function lPara(x){const m=x.match(/^(\*\*[^*]+:\*\*)\s+([^]+)$/);if(m){const it=m[2].split(/;\s+/);
+  if(it.length>=3&&it.every(t=>(t.match(/\*\*/g)||[]).length%2===0&&(t.match(/\(/g)||[]).length===(t.match(/\)/g)||[]).length&&t.length<230)){let last=it.pop(),rest="";const e=last.search(/\.\s+(?=[A-Z*'])/);if(e>0){rest=last.slice(e+1).trim();last=last.slice(0,e)}
+   it.push(last.replace(/^(and|or)\s+/,"").replace(/\.$/,""));
+   return `<p class="lp lpl">${lmd(m[1])}</p><ul class="lbl">${it.map(t=>`<li>${lmd(t.replace(/^(and|or)\s+/,"").replace(/^(\*{0,2})([a-z])/,(q,a,b)=>a+b.toUpperCase()))}</li>`).join("")}</ul>${rest?`<p class="lp">${lmd(rest)}</p>`:""}`}}
+ return `<p class="lp">${lmd(x)}</p>`}
 let LCUR=null;
 function openLesson(k,all){
  const sc=lessonScreens(k);if(!sc)return;let i=all?0:(lpos[k]||0);if(i>=sc.length-1)i=0;
@@ -306,16 +314,19 @@ function lScreen(scr,idx){const L=LCUR,k=L.k,LE=LES[k],n=NOTES[k];
  const eb=t=>`<p class="leb">${t}</p>`;
  switch(scr.t){
   case "intro":return `<div class="lintro"><span class="lbadge">${ic("book")}</span>${eb(esc(MODOF(k)))}<h1 class="lh1">${esc(T[k])}</h1><p class="lp">${esc(LE.w)}</p>
-   <div class="lmeta big"><span>${ic("clock")}~${lessonMins(k)} min</span><span>${ic("target")}${LE.s.filter(s=>s.q).length} quick checks</span></div>
-   <p class="lsub">In this lesson</p><ol class="lol">${LE.s.map(s=>`<li>${esc(s.h)}</li>`).join("")}<li>Common traps and key facts</li></ol></div>`;
-  case "learn":return `${eb(`Learn · ${scr.i+1} of ${LE.s.length}`)}<h1 class="lh1">${esc(scr.s.h)}</h1>${scr.s.p.map(x=>`<p class="lp">${lmd(x)}</p>`).join("")}${scr.s.d?scr.s.d():""}`;
+   <div class="lmeta big"><span>${ic("clock")}~${lessonMins(k)} min</span><span>${ic("target")}${lChecks(k)} quick checks</span></div>
+   ${lOut(k,1)}<p class="lsub">In this lesson</p><ol class="lol">${LE.s.map(s=>`<li>${esc(s.h)}</li>`).join("")}${LE.job?"<li>On the job, and one decision to make</li>":""}<li>Common traps and key facts</li></ol></div>`;
+  case "learn":return `${eb(`Learn · ${scr.i+1} of ${LE.s.length}`)}<h1 class="lh1">${esc(scr.s.h)}</h1>${scr.s.p.map(lPara).join("")}${scr.s.d?scr.s.d():""}`;
   case "ex":return `${eb("Worked example")}<h1 class="lh1">${esc(scr.s.h)}</h1><div class="lexb">${scr.s.x.l.map((x,j)=>`<div class="lexr"><span>${j+1}</span><p>${esc(x)}</p></div>`).join("")}</div>`;
   case "q":return `${eb("Quick check")}<h1 class="lh1 q">${esc(scr.s.q[0])}</h1>${lQ(scr,idx)}`;
+  case "job":return `${eb("On the job")}<h1 class="lh1">What a transport manager does</h1><div class="ljob"><section><h2>${ic("list")}Do this</h2><ul>${LE.job.d.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section><section class="ev"><h2>${ic("doc")}Keep this as proof</h2><ul>${LE.job.e.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section></div>`;
+  case "case":{const c=LE.job.c,a=L.ans[idx],ord=L.ord[idx]||(L.ord[idx]=[1,2,3].sort(()=>Math.random()-.5));
+   return `${eb("Your call")}<div class="lcase">${esc(c[0])}</div><h1 class="lh1 q">What do you do?</h1><div class="opts lco">${ord.map((j,n)=>`<button class="opt${a!=null?(j===1?" right":j-1===a?" wrong":" dim"):""}" type="button" data-lq="${idx}" data-j="${j-1}"${a!=null?" disabled":""}><span class="k">${n+1}</span><span>${esc(c[j][0])}${a!=null?`<small>${esc(c[j][1])}</small>`:""}</span></button>`).join("")}</div>`}
   case "traps":return `${eb("Watch out")}<h1 class="lh1">Common traps</h1><ul class="traps big">${LE.t.map(t=>`<li>${ic("alert")}<span>${lmd(t)}</span></li>`).join("")}</ul>`;
   case "facts":return `${eb("Summary")}<h1 class="lh1">The lesson in brief</h1>${SUM[k]?SUMBOX(k,1):`<div class="facts">${n.b.map((x,j)=>`<div class="fact"><span class="num">${j+1}</span><span>${esc(x)}</span></div>`).join("")}</div>`}<p class="small mt">Sources: ${[].concat(n.s).map(srcLink).join(" · ")}</p>`;
   case "end":{const qs=Object.keys(L.ans),right=qs.filter(x=>L.ans[x]===0).length,ti=TOPA.indexOf(k),nk=TOPA[ti+1]&&CK(MODI(TOPA[ti+1]))===CK(MODI(k))?TOPA[ti+1]:null;
    return `<div class="end"><div class="burst">${ic("star")}</div><h1 class="h2" style="font-size:30px">Lesson complete</h1><p class="lp" style="margin:10px auto 0;max-width:46ch;text-align:center">${esc(T[k])} done. Lock it in now with the topic check while it's fresh.</p>
-   <div class="tiles"><div class="tile gold"><b>+${L.xp||0}</b><span>XP earned</span></div><div class="tile green"><b>${right}/${LE.s.filter(s=>s.q).length}</b><span>quick checks right</span></div><div class="tile blue"><b>~${lessonMins(k)}</b><span>minutes</span></div></div>
+   <div class="tiles"><div class="tile gold"><b>+${L.xp||0}</b><span>XP earned</span></div><div class="tile green"><b>${right}/${lChecks(k)}</b><span>quick checks right</span></div><div class="tile blue"><b>~${lessonMins(k)}</b><span>minutes</span></div></div>
    <div class="stack lendb"><button class="btn wide" type="button" id="lchk">${ic("play")}Take the topic check</button>${nk?`<a class="btn line wide" href="#lesson/${nk}">Next lesson: ${esc(T[nk])}${ic("arrow")}</a>`:""}${LFROM==="game"?`<a class="btn ghost wide" href="#game">Back to your firm</a>`:`<a class="btn ghost wide" href="#learn/${k}">Back to the topic</a>`}</div></div>`}
  }}
 function drawL(){
@@ -324,13 +335,13 @@ function drawL(){
   V.innerHTML=`<div class="wrap"><div class="stop"><button class="xbtn" id="lx" aria-label="Close lesson">${ic("x")}</button><div class="sbar"><i style="width:100%;background:var(--mc)"></i></div></div><div class="lread ${MC(k)}">${sc.filter(x=>x.t!=="end").map((x,j)=>`<section class="lsec">${lScreen(x,j)}</section>`).join("")}<div class="row mt" style="padding-bottom:40px"><button class="btn wide" type="button" id="lfin">${ic("check")}${st.learn[k]&&st.learn[k].r?"Done":"Finish lesson +20 XP"}</button></div></div></div>`;
   V.className=MC(k);
  }else{
-  const cur=sc[L.i],isQ=cur.t==="q",a=L.ans[L.i],need=isQ&&a==null,last=L.i===n-1;
+  const cur=sc[L.i],isQ=cur.t==="q"||cur.t==="case",a=L.ans[L.i],need=isQ&&a==null,last=L.i===n-1;
   if(cur.t==="end"&&L.xp==null){L.xp=(lFinish(k)?20:0)+(L.qxp||0);setTimeout(()=>confetti(),150)}
   const fb=isQ&&a!=null?(a===0?"ok":"no"):"";
   V.className=MC(k);
   V.innerHTML=`<div class="wrap"><div class="stop"><button class="xbtn" id="lx" aria-label="Close lesson">${ic("x")}</button><div class="sbar"><i style="width:${L.i/(n-1)*100}%;background:var(--mc)"></i></div><span class="lcount">${L.i+1}/${n}</span></div>
    <div class="lbody"><div class="lscr ${L.dir<0?"rev":""}">${lScreen(cur,L.i)}</div></div></div>
-   ${last?"":`<div class="lfoot ${fb}"><div class="wrap">${fb?`<div class="lfb"><b>${fb==="ok"?ic("check")+"Correct":ic("x")+"Not quite"}</b><p>${esc(cur.s.q[5])}</p></div>`:""}<div class="lbtns">${L.i?`<button class="btn ghost" type="button" id="lprev">${ic("left")}<span>Back</span></button>`:""}<button class="btn${fb==="no"?" bad":fb==="ok"?" ok":""}" type="button" id="lnext"${need?" disabled":""}>${need?"Choose an answer":cur.t==="intro"?"Start":L.i===n-2?"Finish lesson":"Continue"}${need?"":ic("arrow")}</button></div></div></div>`}`;
+   ${last?"":`<div class="lfoot ${fb}"><div class="wrap">${fb?`<div class="lfb"><b>${fb==="ok"?ic("check")+"Correct":ic("x")+"Not quite"}</b><p>${esc(cur.t==="case"?LES[k].job.c[a+1][1]:cur.s.q[5])}</p></div>`:""}<div class="lbtns">${L.i?`<button class="btn ghost" type="button" id="lprev">${ic("left")}<span>Back</span></button>`:""}<button class="btn${fb==="no"?" bad":fb==="ok"?" ok":""}" type="button" id="lnext"${need?" disabled":""}>${need?"Choose an answer":cur.t==="intro"?"Start":L.i===n-2?"Finish lesson":"Continue"}${need?"":ic("arrow")}</button></div></div></div>`}`;
  }
  const on=(id,f)=>{const e=$("#"+id);if(e)e.addEventListener("click",f)};
  on("lx",lClose);on("lnext",()=>lGo(1));on("lprev",()=>lGo(-1));
@@ -342,7 +353,7 @@ function lAns(idx,j){const L=LCUR;if(!L||L.ans[idx]!=null)return;L.ans[idx]=j;if
 const LST={};
 addEventListener("keydown",e=>{const L=LCUR;if(!L||L.all||!document.body.classList.contains("focus")||(SES&&SES.live))return;if(e.target.closest("input,select,textarea")||e.metaKey||e.ctrlKey||e.altKey)return;
  const cur=L.sc[L.i];
- if(cur.t==="q"&&L.ans[L.i]==null&&/^[1-4]$/.test(e.key)){const b=document.querySelectorAll("#v-session .opt")[+e.key-1];if(b){e.preventDefault();lAns(+b.dataset.lq,+b.dataset.j)}return}
+ if((cur.t==="q"||cur.t==="case")&&L.ans[L.i]==null&&/^[1-4]$/.test(e.key)){const b=document.querySelectorAll("#v-session .opt")[+e.key-1];if(b){e.preventDefault();lAns(+b.dataset.lq,+b.dataset.j)}return}
  if((e.key==="Enter"||e.key==="ArrowRight")&&!e.target.closest("button,a")){const nb=$("#lnext");if(nb&&!nb.disabled){e.preventDefault();lGo(1)}return}
  if(e.key==="ArrowLeft"){e.preventDefault();lGo(-1);return}
  if(e.key==="Escape")lClose();

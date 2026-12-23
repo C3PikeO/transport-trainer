@@ -1,0 +1,27 @@
+// ---------- Key figures for the four working-TM topics + new facts from the Dec 2026 edit ----------
+KF.push(
+["tmsys","Specify a new vehicle on the licence, with margin, within","1 month",["7 days","28 days","3 months"]],
+["tmsys","Keep maintenance records for at least","15 months",["12 months","6 months","2 years"]],
+["tmsys","TM hours a week, starting point for 11 to 14 vehicles","12 to 20",["4 to 8","8 to 12","20 to 30"]],
+["tmsys","TM hours a week, starting point for 3 to 5 vehicles","4 to 8",["2 to 4","8 to 12","12 to 20"]],
+["tmsys","Apply for a variation at least","9 weeks ahead",["4 weeks ahead","21 days ahead","6 months ahead"]],
+["tmsys","An inspection is on time if it's done","In its planned ISO week",["Within 3 days","Within 2 weeks","By month end"]],
+["visit","A delayed prohibition gives up to","10 days",["21 days","7 days","28 days"]],
+["visit","Owner applies to get an impounded lorry back within","21 days",["7 days","28 days","3 months"]],
+["visit","False tachograph records: starting point for disqualification","12 months",["6 months","4 weeks","3 months"]],
+["visit","Careless bridge strike: starting point for disqualification","6 months",["12 months","4 weeks","2 years"]],
+["visit","Drivers report relevant convictions within","28 days",["7 days","21 days","3 months"]],
+["visit","Vehicle files sampled for 4 to 20 vehicles, no recent prohibition","3",["1","6","All of them"]],
+["incid","Minimum ban for drug driving","1 year",["3 months","6 months","3 years"]],
+["incid","Name the driver after a section 172 notice within","28 days",["7 days","14 days","2 months"]],
+["incid","Test a business continuity plan at least","Once a year",["Every 5 years","Every 3 years","Only after a problem"]],
+["agy","Agency workers get equal pay and holiday after","12 weeks",["4 weeks","6 months","1 day"]],
+["agy","TUPE: staff information is due at least","28 days before",["7 days before","14 days before","3 months before"]],
+["agy","TUPE: failing to consult can cost up to","13 weeks' pay each",["4 weeks' pay each","26 weeks' pay each","£10,000 in total"]],
+["agy","Modern slavery statement needed at a turnover of","£36 million",["£1 million","£10 million","£100 million"]],
+["staff","Time limit for most tribunal claims (since 1 Oct 2026)","6 months",["3 months","28 days","1 year"]],
+["intl","Commercial trailers must be registered for Europe above","750 kg",["3,500 kg","7,500 kg","1,500 kg"]],
+["env","Upper tier waste carrier registration is renewed every","3 years",["1 year","5 years","10 years"]],
+["enf","Maximum fine for breaking hours rules (level 4)","£2,500",["£1,000","£5,000","£300"]],
+["enf","False tachograph records: up to","2 years in prison",["6 months in prison","A £1,000 fine","5 years in prison"]]
+);

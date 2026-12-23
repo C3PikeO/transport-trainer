@@ -3,8 +3,8 @@ SRC.sd3=["Traffic commissioners: Statutory Document 3, transport managers","http
 SRC.mivr=["DVSA: maintenance investigation questions","https://www.gov.uk/government/publications/maintenance-investigation-visit-report-mivr-guidance/maintenance-investigations-questions"];
 P.list="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2";
 TOOLS.unshift(
- {id:"tmc",g:"Transport manager",n:"Transport manager checklist",d:"Daily, weekly, monthly, quarterly and yearly duties. Ticks reset each period, so you can see what's still to do.",i:"list",c:"var(--flame)",s:["sd3","road","ops"],k:["olic","mgr","road","tacho","enf"]},
- {id:"dvsa",g:"Transport manager",n:"DVSA visit readiness",d:"Score yourself against what DVSA examiners check on a maintenance investigation, and get a list of gaps to fix.",i:"shield",c:"var(--flame)",s:["mivr","ocrs","sd3"],k:["mgr","road","enf","olic"]}
+ {id:"tmc",g:"Transport manager",n:"Transport manager checklist",d:"Daily, weekly, monthly, quarterly and yearly duties. Ticks reset each period, so you can see what's still to do.",i:"list",c:"var(--flame)",s:["sd3","road","ops"],k:["tmsys","olic","mgr","road","tacho","enf"]},
+ {id:"dvsa",g:"Transport manager",n:"DVSA visit readiness",d:"Score yourself against what DVSA examiners check on a maintenance investigation, and get a list of gaps to fix.",i:"shield",c:"var(--flame)",s:["mivr","ocrs","sd3"],k:["visit","mgr","road","enf","olic"]}
 );
 // ----- checklist -----
 const isoWeek=d=>{const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const n=(t.getUTCDay()+6)%7;t.setUTCDate(t.getUTCDate()-n+3);const f=new Date(Date.UTC(t.getUTCFullYear(),0,4));return t.getUTCFullYear()+"-W"+(1+Math.round(((t-f)/864e5-3+((f.getUTCDay()+6)%7))/7))};

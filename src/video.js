@@ -123,7 +123,7 @@ const VT={
  end:(v,hd)=>`<div class="vli vend">${hd}${v.items.map(t=>vc(t[1],"",`<span>${ic("check")}</span>${esc(t[0])}`)).join("")}
   ${vc(v.btn,"vbtns",`<button class="btn" data-vact="lesson">${ic("play")}Start the lesson</button><button class="btn ghost" data-vact="again">${ic("again")}Watch again</button>`)}</div>`,
  // ---- new templates ----
- stats:(v,hd)=>{const rw=!v.cols&&(v.rowl||v.tiles.length%2),noI=rw&&!v.tiles.every(t=>t[4]);return `<div class="vst">${hd}<div class="vtl2 n${v.tiles.length}${v.cols?" cols":rw?" rows":""}">${v.tiles.map(t=>vc(t[2],"t "+(t[3]||"blue"),`${t[4]&&!noI?`<span class="ti">${t[4].startsWith("tg:")?tg(t[4].slice(3)):ic(t[4])}</span>`:""}<b>${esc(t[0])}</b><small>${esc(t[1])}</small>`)).join("")}</div>${vNotes(v)}</div>`},
+ stats:(v,hd)=>{const rw=!v.cols&&(v.rowl||v.tiles.length%2),noI=rw&&!v.tiles.every(t=>t[4]);return `<div class="vst">${hd}<div class="vtl2 n${v.tiles.length}${v.cols?" cols":rw?" rows"+(v.tiles.some(t=>t[0].length>7)?" lng":""):""}">${v.tiles.map(t=>vc(t[2],"t "+(t[3]||"blue"),`${t[4]&&!noI?`<span class="ti">${t[4].startsWith("tg:")?tg(t[4].slice(3)):ic(t[4])}</span>`:""}<b>${esc(t[0])}</b><small>${esc(t[1])}</small>`)).join("")}</div>${vNotes(v)}</div>`},
  vs:(v,hd)=>{const card=(c,b)=>vc(c[3],"vcard"+(b?" b":""),`<h3>${esc(c[0])}</h3><p>${esc(c[1])}</p>${vc(c[4]??c[3],"vfoot",esc(c[2]),"small")}`);
   return `<div class="vvs-w">${hd}<div class="vvs">${card(v.a)}${card(v.c,1)}</div>${vNotes(v)}</div>`},
  icons:(v,hd)=>`<div class="vic">${hd}<div class="vicg">${v.tiles.map(t=>vc(t[3],"it"+(t[4]?" "+t[4]:""),`<span>${tg(t[0])}</span><b>${esc(t[1])}</b>${t[2]?`<small>${esc(t[2])}</small>`:""}`)).join("")}</div>${vNotes(v)}</div>`,
@@ -222,22 +222,30 @@ function vToggle(){
  vGo(VS.i);
 }
 function vFit(){const st=$("#vstage"),inn=st&&st.firstElementChild;if(!inn)return;inn.style.zoom="";inn.style.width="";
+ const art=inn.querySelector(":scope>.vart");if(art)art.style.display="none";
  const cs=getComputedStyle(st),ah=st.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom),aw=st.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
- const cw=Math.min(inn.scrollWidth,460),mx=aw>=560?1.4:1,s=Math.floor(Math.min(mx,ah/inn.scrollHeight,aw/cw)*1000)/1000;
+ inn.classList.remove("tight");const cw=Math.min(inn.scrollWidth,460),mx=aw>=560?1.4:1;let ch=inn.scrollHeight,s=Math.min(mx,ah/ch,aw/cw);
+ /* the picture gets only the height the text leaves free (72 to 210 px), so it never makes the words smaller; if room is short the cards close up a little */
+ if(art){const fit=()=>{ch=inn.scrollHeight;const s2=Math.max(1,Math.min(mx,aw/cw,ah/(ch+168)));return[s2,Math.min(210,Math.floor(ah/s2-ch-16))]};let[s2,A]=fit();
+  if(A<96){inn.classList.add("tight");[s2,A]=fit()}
+  if(A>=72){art.style.display="";art.style.height=A+"px";s=s2;vArtBox(art,aw/s2+16,A)}else{inn.classList.remove("tight");s=Math.min(mx,ah/inn.scrollHeight,aw/cw)}}
+ s=Math.floor(s*1000)/1000;
  if(s!==1){inn.style.zoom=String(s);inn.style.width=(100/s).toFixed(2)+"%";if(inn.getBoundingClientRect().width>aw+2)inn.style.width="100%"}}
 function vCount(e){const n=parseInt(e.dataset.count,10);if(!n)return;const t0=performance.now(),dur=+e.dataset.cdur||900,run=t=>{const p=Math.min(1,(t-t0)/dur);e.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(run)};requestAnimationFrame(run)}
+/* captions: figures in bold so the eye catches what matters */
+const vCapH=t=>`<span>${esc(t).replace(/&#39;/g,"\u2019").replace(/((?:£|€)?\d[\d,.]*\d|(?:£|€)?\d)( ?(?:%|hours?|hrs?|minutes?|days?|weeks?|months?|years?|tonnes?|kilograms?|kg|km|metres?|mph|points?|micrograms|litres?|t|h)\b)?/g,m=>/[.,]$/.test(m)?`<b>${m.slice(0,-1)}</b>${m.slice(-1)}`:`<b>${m}</b>`)}</span>`;
 function vCue(j){
  const st=$("#vstage"),s=VID[VS.k].s[VS.i];if(!st)return;VS.cur=j;
  st.querySelectorAll(".cue").forEach(e=>{const n=+e.dataset.s,u=e.dataset.u!=null?+e.dataset.u:1e9,was=e.classList.contains("in"),on=n<=j&&j<=u;
   e.classList.toggle("in",on);e.classList.toggle("now",n===j&&j<99&&n>0);if(!was&&on&&e.dataset.count&&j<99)vCount(e)});
  st.querySelectorAll("[data-mv]").forEach(e=>{const m=JSON.parse(e.dataset.mv);let pos=null;Object.keys(m).forEach(b=>{if(+b<=j)pos=m[b]});if(pos!=null)e.style.left=pos});
- const cap=$("#vcap");if(cap&&!VS.wait&&!VS.fb){cap.classList.toggle("all",j>=99);cap.textContent=j>=99?(VS.done?"Finished. Tap a scene at the top to watch it again.":s.t==="quiz"?"Pick an answer.":"Paused. Press play to hear this scene."):(s.b[j]||"")}
+ const cap=$("#vcap");if(cap&&!VS.wait&&!VS.fb){cap.classList.toggle("all",j>=99);cap.innerHTML=j>=99?(VS.done?"Finished. Tap a scene at the top to watch it again.":s.t==="quiz"?"Pick an answer.":"Paused. Press play to hear this scene."):vCapH(s.b[j]||"")}
 }
 function vGo(i){
  const V=VID[VS.k];if(!V)return;if(i<0)i=0;if(i>=V.s.length){vEnd();return}
  vStop();VS.i=i;VS.done=false;VS.cur=-1;VS.fb=false;VS.gap=false;const s=V.s[i],d=vDur(s),el=$("#vid");if(!el)return;
  el.querySelectorAll(".vseg button").forEach((x,j)=>{x.classList.remove("d","c");if(j<i)x.classList.add("d");if(j===i)x.classList.add("c");x.style.setProperty("--dur",d.toFixed(1)+"s")});
- const st=$("#vstage");st.style.visibility="hidden";st.innerHTML=`<div class="vsc-in">${vScene(s)}</div>`;requestAnimationFrame(()=>requestAnimationFrame(()=>{st.style.visibility=""}));vFit();vBtn();
+ const st=$("#vstage");st.style.visibility="hidden";st.innerHTML=`<div class="vsc-in vk-${s.t}">${vArt(VS.k,i)}${vScene(s)}</div>`;requestAnimationFrame(()=>requestAnimationFrame(()=>{st.style.visibility=""}));vFit();vBtn();
  if(s.t==="quiz"&&VS.ans[i]!=null){vCue(99);vShowFb(i,false);return}
  if(!VS.playing){VS.mode="";vCue(99);return}
  vCue(0);const tok=VS.tok;vSpeak(s.b,vTimes(i),vSrc(i),d,()=>vNext(tok));
@@ -268,7 +276,7 @@ function vAudGo(tok,times){
 function vNext(tok){
  if(tok!==VS.tok)return;const s=VID[VS.k].s[VS.i];
  if(s.t==="quiz"&&VS.ans[VS.i]==null){vCue(99);VS.wait=true;const pp=$("#vpp");if(pp)pp.disabled=true;const c=$("#vcap");if(c){c.classList.remove("all");c.textContent="Tap your answer."}return}
- const c=$("#vcap"),t=c?c.textContent:"";vCue(99);if(c){c.classList.remove("all");c.textContent=t}VS.gap=true;VS.t2=setTimeout(()=>{if(tok===VS.tok)vGo(VS.i+1)},1200);
+ const c=$("#vcap"),t=c?c.innerHTML:"";vCue(99);if(c){c.classList.remove("all");c.innerHTML=t}VS.gap=true;VS.t2=setTimeout(()=>{if(tok===VS.tok)vGo(VS.i+1)},1200);
 }
 function vAnswer(j){
  const i=VS.i,s=VID[VS.k].s[i];if(!s||s.t!=="quiz"||VS.ans[i]!=null)return;

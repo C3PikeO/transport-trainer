@@ -3063,6 +3063,82 @@ body:not(.gm) .bottom .tabs a:hover{color:light-dark(#7e8277,#9ea395)}body:not(.
 .hgs summary::-webkit-details-marker{display:none}
 .hgsf{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 12px;margin-top:8px}
 .hgsf label{display:block;margin-bottom:4px}.hgsf select{width:100%}
+
+/* ---- Lessons v44 (23 Dec 2026): learning outcomes, On the job, Your call ---- */
+.lout{margin:14px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--mc) 5%,var(--card))}
+.lout>p{margin:0 0 8px;font-size:14px;font-weight:700;color:var(--mcd,var(--mc))}
+.lout ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.lout li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:9px;font-size:15px;line-height:1.4;font-weight:500}
+.lout li svg{width:18px;height:18px;margin-top:1px;color:var(--mcd,var(--mc))}
+.lout.big{margin:20px 0 4px}.lout.big li{font-size:16.5px}
+.ljob{display:grid;gap:14px;margin-top:18px}
+.ljob section{border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;background:var(--card)}
+.ljob h2{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:16px;font-weight:800;color:var(--mcd,var(--mc))}
+.ljob h2 svg{width:20px;height:20px}
+.ljob ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.ljob li{position:relative;padding-left:20px;font-size:17px;line-height:1.45}
+.ljob li::before{content:"";position:absolute;left:2px;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--mc)}
+.ljob .ev{background:color-mix(in srgb,var(--mc) 5%,var(--card))}
+.lcase{margin:12px 0 0;padding:16px 18px;border-left:4px solid var(--mc);border-radius:4px 14px 14px 4px;background:color-mix(in srgb,var(--mc) 6%,var(--card));font-size:18px;line-height:1.5;font-weight:500}
+.lco .opt small{display:block;margin-top:6px;font-size:14.5px;line-height:1.4;font-weight:500;color:var(--mut,var(--ink2,inherit));opacity:.9}
+.lco .opt.dim{opacity:1}.lco .opt.dim>span:last-child{color:inherit}
+@media(min-width:760px){.ljob{grid-template-columns:1.3fr 1fr}}
+.lread .lout.big{display:block}
+.lbl{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:9px}
+.lbl li{position:relative;padding-left:20px;font-size:17px;line-height:1.5}
+.lbl li::before{content:"";position:absolute;left:3px;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--mc)}
+.lpl+.lbl{margin-top:8px}
+.lcase+.lh1.q{margin-top:20px}
+#v-session .end .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+/* ---- Illustrated video scenes v2 (23 Dec 2026): vart.js ---- */
+.vart{--vm:var(--mc);--vm2:color-mix(in srgb,var(--mc) 32%,#fff);--vm3:color-mix(in srgb,var(--mc) 9%,#fff);--vgr:color-mix(in srgb,#86a56a 62%,#fff);width:calc(100% + 16px);margin:0 -8px 16px;border-radius:16px;height:150px;overflow:hidden;background:var(--vm3);animation:vartin .6s cubic-bezier(.2,.8,.2,1)}
+.vart>svg{display:block;width:100%;height:100%}
+@keyframes vartin{from{opacity:0;transform:scale(1.03)}}
+.vart .vadr{animation:vadr 1.5s cubic-bezier(.2,.7,.2,1) both,vabob .5s 1.5s ease-in-out infinite alternate}
+.vart .vadr2{animation:vadr 1.8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes vadr{from{transform:translateX(-260px)}}
+@keyframes vabob{to{transform:translateY(-.9px)}}
+.vart .varl{animation:varl .7s linear infinite}@keyframes varl{to{stroke-dashoffset:40}}
+.vart .vard{animation:vard .55s linear infinite}@keyframes vard{to{stroke-dashoffset:-22}}
+.vart .vac1{animation:vac 26s linear infinite alternate}.vart .vac2{animation:vac 34s linear infinite alternate-reverse}@keyframes vac{to{transform:translateX(46px)}}
+.vart .vapu{transform-box:fill-box;transform-origin:center;animation:vapu 2s ease-in-out infinite}@keyframes vapu{50%{transform:scale(1.18);opacity:.65}}
+.vart .vapo{transform-box:fill-box;transform-origin:center bottom;animation:vapo .5s cubic-bezier(.3,1.5,.5,1) both}@keyframes vapo{from{opacity:0;transform:scale(.6)}}
+.vart .vash{transform-box:fill-box;transform-origin:center;animation:vash .5s ease-in-out infinite}@keyframes vash{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+.vart .vash2{animation:vash2 4s ease-in-out infinite alternate}@keyframes vash2{to{transform:translateY(3px)}}
+.vart .vawv{animation:vawv 3s linear infinite}@keyframes vawv{to{transform:translateX(-30px)}}
+.vart .vatw{animation:vatw 2.4s ease-in-out infinite}@keyframes vatw{50%{opacity:.25}}
+.vart .vazz text{animation:vazz 3s ease-in-out infinite;opacity:0}.vart .vazz text:nth-child(2){animation-delay:.5s}.vart .vazz text:nth-child(3){animation-delay:1s}@keyframes vazz{30%,75%{opacity:1}100%{transform:translateY(-8px)}}
+.vart .vasp{animation:vatw .7s steps(2) infinite}.vart .vabl{animation:vabl 1.2s steps(2) infinite}@keyframes vabl{50%{opacity:.35}}
+.vart .vafk{animation:vafk 6s ease-in-out infinite alternate}@keyframes vafk{to{transform:translateX(34px)}}
+.vart .vatr{animation:vatr 5s linear infinite}@keyframes vatr{from{transform:translateX(150px)}to{transform:translateX(-420px)}}
+.vart .vapn{animation:vapn 2.4s ease-in-out infinite alternate}@keyframes vapn{to{transform:translate(12px,2px)}}
+.vart .vasg{stroke-dasharray:90;animation:vasg 2.4s ease-out both}@keyframes vasg{from{stroke-dashoffset:90}}
+.vart .vacy{animation:vacy 2.6s cubic-bezier(.2,.7,.2,1) both}@keyframes vacy{from{transform:translateX(110px)}}
+.vart .vacd{animation:vacd 1.4s .3s cubic-bezier(.3,.8,.3,1) both}@keyframes vacd{from{transform:translateY(34px)}}
+.vart .vapt{animation:vapt 1.8s .6s ease-out both;transform-box:fill-box;transform-origin:top}@keyframes vapt{from{transform:scaleY(.05)}}
+.vart .vasc{transform-origin:179px 44px;animation:vascl 3.4s ease-in-out infinite alternate}@keyframes vascl{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.vart .vack{transform-origin:300px 48px;animation:vack 12s linear infinite}@keyframes vack{to{transform:rotate(360deg)}}
+.vart .vasn{animation:vack 7s linear infinite}
+.vart .vacv{animation:vacv 4s linear infinite alternate}@keyframes vacv{to{transform:translateX(26px)}}
+.vart .vabu{animation:vabu 2.4s ease-out infinite}@keyframes vabu{to{transform:translateY(-12px);opacity:0}}
+.vart .valf{animation:valf 2.4s ease-in-out infinite alternate}@keyframes valf{to{transform:translateY(-9px)}}
+.vart .vab1,.vart .vab2{transform-box:fill-box;transform-origin:center bottom;animation:vabb 5s ease-in-out infinite}.vart .vab2{animation-delay:2.5s}@keyframes vabb{0%,45%{opacity:1;transform:none}52%,95%{opacity:.25;transform:scale(.94)}}
+.vart .vafi{transform-origin:173px 150px;animation:vafi .5s ease-in-out infinite alternate}@keyframes vafi{to{transform:scaleY(1.06) scaleX(.97)}}
+.vid.paused .vart :not(.vadr,.vadr2,.vapo,.vacy,.vacd,.vapt,.vasg){animation-play-state:paused}
+.tight .vchip,.tight .vli>div{padding-top:7px;padding-bottom:7px}.tight .vli,.tight .vchips{gap:6px}.tight .vchip span,.tight .vli>.cue:not(.vwarn)>span{width:30px;height:30px}.tight .vart{margin-bottom:10px}.tight .vwarn{margin-top:8px;padding-top:9px;padding-bottom:9px}.tight .vt{gap:0}.tight .vh{margin-top:2px}.tight .btn{min-height:44px;padding-top:9px;padding-bottom:9px}
+/* the item being spoken about stands out; the others step back until the scene ends */
+.vid:not(.paused) .vli:has(>.cue.now)>.cue.in:not(.now):not(.vhd),.vid:not(.paused) .vtl2:has(>.cue.now)>.cue.in:not(.now),.vid:not(.paused) .vvs:has(>.cue.now)>.cue.in:not(.now){opacity:.5}
+.vcap b{font-weight:800;color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.vart,.vart *{animation:none!important}}
+
+/* ---- Feedback and flashcards v2 (23 Dec 2026) ---- */
+.lrc{margin:12px 0 4px;padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.lrh{display:flex;align-items:center;gap:7px;margin:0 0 4px!important;font-size:13.5px;font-weight:700;color:var(--mute)}.lrh svg{width:16px;height:16px;flex:none}
+.lrp{margin:0!important;font-size:15.5px;line-height:1.5}
+.fcbar{height:6px;border-radius:3px;background:var(--soft);overflow:hidden}.fcbar i{display:block;height:100%;width:0;border-radius:3px;background:var(--green);transition:width .3s}
+.fcact{display:grid;grid-template-columns:1fr 1.35fr;gap:10px}.fcact .btn{min-height:50px;white-space:nowrap;padding-left:12px;padding-right:12px}.fcact .btn.wide{grid-column:1/-1}
+.vtl2.rows.lng .t b{font-size:18px;letter-spacing:0}
 </style>
 </head>
 <body>
@@ -3122,10 +3198,14 @@ body:not(.gm) .bottom .tabs a:hover{color:light-dark(#7e8277,#9ea395)}body:not(.
  <section id="v-progress" hidden></section>
  <section id="v-session" hidden></section>
  <footer class="asof card">
-  <div class="asof-h"><span class="asof-badge">Accurate as of 16 Dec 2026</span><span class="small">Checked against GOV.UK, DVSA, DVLA, Traffic Commissioners, HSE, HMRC, TfL, UK legislation, UNECE (ADR), OTIF (RID), NEBOSH, PeopleCert (PRINCE2) and CILT. Costing, contract and accounting basics use marked industry references.</span></div>
+  <div class="asof-h"><span class="asof-badge">Accurate as of 23 Dec 2026</span><span class="small">Checked against GOV.UK, DVSA, DVLA, Traffic Commissioners, HSE, HMRC, TfL, UK legislation, UNECE (ADR), OTIF (RID), NEBOSH, PeopleCert (PRINCE2) and CILT. Costing, contract and accounting basics use marked industry references.</span></div>
   <details class="mt8"><summary>Due for review</summary>
    <ul class="small">
     <li><b>From 1 Jan 2027:</b> ADR 2027 replaces ADR 2025 (ADR 2025 can still be used until 30 Jun 2027). Recheck the dangerous goods topic.</li>
+    <li><b>1 Jan 2027:</b> unfair dismissal needs only 6 months' service and the compensation cap goes. <b>March 2027:</b> fire and rehire limits.</li>
+    <li><b>Drink-drive limit:</b> a cut in England and Wales has been consulted on. Check whether a date is set.</li>
+    <li><b>EU travel:</b> ETIAS has no start date yet. Check before each trip.</li>
+    <li><b>July 2027:</b> waste carrier permits start to replace registration in England.</li>
     <li><b>April 2027:</b> tax rates, the VAT threshold and operator financial standing figures can change.</li>
     <li><b>Vans over 2.5 t:</b> recheck the international hire or reward rules (in force from 1 Jul 2026) for any updates.</li>
     <li><b>London:</b> recheck the HGV safety permit and Direct Vision Standard.</li>

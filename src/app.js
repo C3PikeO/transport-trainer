@@ -168,11 +168,12 @@ function answerR(R,pick){
  const q=R.deck[R.i],ok=pick===0;R.pend={q,pick,ok};
  if(R.opt.mode==="exam"){confR(R,ok?"knew":"wrong");return}
  document.querySelectorAll("#v-session .opt").forEach(b=>{b.disabled=true;const i=+b.dataset.i;if(i===0)b.classList.add("right");else if(!ok&&i===pick)b.classList.add("wrong");else b.classList.add("dim")});
- const others=q.w?[1,2,3].filter(j=>j!==pick):[];
+ /* reasons too short to help ("No.", "Not the rule.") are left out: the explanation and the lesson paragraph do the job */
+ const wOK=j=>{const w=q.w&&q.w[j-1];return !!w&&(w.length>=18||/\d|^That|^It/.test(w))},others=q.w?[1,2,3].filter(j=>j!==pick&&wOK(j)):[];
  const praise=["Nice one!","Spot on!","Correct!","Great work!","You know this!"],pr=praise[Math.floor(Math.random()*praise.length)];
  showSheet(ok?"ok":"no",`<div class="verdict"><span class="vi">${ic(ok?"check":"x")}</span>${ok?pr:"Not quite"}</div>
- ${ok?"":`<p><strong>Correct answer:</strong> ${esc(q.o[0])}</p>${q.w?`<p><strong>Why “${esc(q.o[pick])}” is wrong:</strong> ${esc(q.w[pick-1])}</p>`:""}`}
- <p>${esc(q.e)}</p>
+ ${ok?"":`<p><strong>Correct answer:</strong> ${esc(q.o[0])}</p>${wOK(pick)?`<p><strong>Why “${esc(q.o[pick])}” is wrong:</strong> ${esc(q.w[pick-1])}</p>`:""}`}
+ <p>${esc(q.e)}</p>${typeof lRefHTML==="function"?lRefHTML(q,ok):""}
  ${others.length?`<details class="more why"><summary>${ic("info")}Why the other answers are wrong</summary><ul>${others.map(j=>`<li><strong>${esc(q.o[j])}:</strong> ${esc(q.w[j-1])}</li>`).join("")}</ul></details>`:""}
  <p class="src">Source: ${srcLink(q.s)}</p>
  ${ok?`<p class="ask">Did you know it, or was it a guess?</p><div class="acts"><button class="btn line" type="button" data-c="guess">Lucky guess</button><button class="btn ok" type="button" data-c="knew">I knew it</button></div>`:`<div class="acts"><button class="btn bad" type="button" data-c="wrong">Got it, continue</button></div>`}`);
@@ -407,18 +408,34 @@ let cdeck=[],ci=0,flip=false;
 function cards(){
  const el=$("#v-practise");
  const um=/^u(\d+)$/.exec(cardsTopic),pool=k=>k==="all"?TMQ():k==="weak"?TMQ().filter(q=>!isM(q.id)):k==="neb"?Q.filter(q=>NEB.has(q.t)):k==="adr"?Q.filter(q=>ADR.has(q.t)):k==="dgsa"?Q.filter(q=>DGS.has(q.t)):k==="p2"?Q.filter(q=>P2S.has(q.t)):um?Q.filter(q=>PATH[um[1]-1].k.includes(q.t)):Q.filter(q=>q.t===k);
- cdeck=shuffle(pool(cardsTopic));if(!cdeck.length)cdeck=shuffle(TMQ());ci=0;flip=false;
+ /* cards that only make sense with the options showing are left out; key figures are added as quick recall cards */
+ const opt=/which (?:of|one|two|statement)|\blooks? like\b|:$|\bcorrect\?|\bmatch|\bNOT\b|\n1\. |missing word|\.\.\.|which (?:document|term|role|approach|response|report|process|driver|firm|job|change|label|entry|finding|check|control|system)s?\b.*(?:is|are|fits?|best|shows?)\b/i;
+ const base=pool(cardsTopic),ts=new Set(base.map(q=>q.t)),kf=cardsTopic!=="weak"&&typeof KF!=="undefined"?KF.filter(x=>ts.has(x[0])).map(x=>({id:"k:"+x[0]+":"+x[1],t:x[0],q:x[1],o:[x[2]],e:"",kf:1})):[];
+ let all=base.filter(q=>!opt.test(q.q)).concat(kf);if(!all.length)all=TMQ().filter(q=>!opt.test(q.q));
+ const F=fcAll(),d=today(),rank=q=>{const f=F[q.id];return !f?1:f[0]===0?0:d-f[1]>=[1,3,7,14,30][Math.min(4,f[0]-1)]?.5:2+f[0]};
+ cdeck=shuffle(all).sort((a,b)=>rank(a)-rank(b)).slice(0,20);cdeck=shuffle(cdeck);ci=0;flip=false;FC={n:cdeck.length,ok:0,first:0,again:{},left:all.length};
  el.innerHTML=`${um?BACK("learn/u"+um[1],ULAB(um[1]-1)):T[cardsTopic]?BACK("learn/"+cardsTopic,T[cardsTopic]):BACK("practise","Practise")}<div class="card mt8" style="max-width:760px"><div class="row" style="justify-content:space-between"><h1 class="h2">Flashcards</h1><span class="small" id="cpos"></span></div><div class="row mt"><select id="ctopic" aria-label="Flashcard topic"><option value="all">All TM CPC topics</option><option value="weak">TM CPC: not yet mastered</option>${NEBU.length?`<option value="neb">All NEBOSH topics</option>`:""}${ADRU.length?`<option value="adr">All ADR topics</option>`:""}${DGU.length?`<option value="dgsa">All DGSA topics</option>`:""}${P2U.length?`<option value="p2">All PRINCE2 topics</option>`:""}${PATH.map((p,mi)=>`<optgroup label="${CRSS[CK(mi)]?CRSS[CK(mi)]+": ":""}${esc(p.m)}"><option value="u${mi+1}">Whole of ${ULAB(mi).replace(/^Unit/,"unit")}</option>${p.k.map(k=>`<option value="${k}">${esc(T[k])}</option>`).join("")}</optgroup>`).join("")}</select></div>
- <div class="flash mt" id="flash" role="button" tabindex="0" aria-label="Flip card"></div><div class="row mt"><button class="btn line" id="cprev" type="button">${ic("left")}Back</button><button class="btn" id="cflip" type="button" style="flex:1">Flip</button><button class="btn line" id="cnext" type="button">Next${ic("arrow")}</button></div><p class="kbd">Keys: space flips, arrows move.</p></div>`;
+ <div class="fcbar mt" aria-hidden="true"><i id="fcb"></i></div><div class="flash mt" id="flash" role="button" tabindex="0" aria-label="Flip card"></div><div class="fcact mt" id="fcact"></div><p class="kbd">Keys: space flips, 1 = not yet, 2 = got it.</p></div>`;
  $("#ctopic").value=cardsTopic;
  $("#ctopic").addEventListener("change",e=>{cardsTopic=e.target.value;cards()});
- $("#flash").addEventListener("click",flipC);$("#cflip").addEventListener("click",flipC);
- $("#cnext").addEventListener("click",()=>moveC(1));$("#cprev").addEventListener("click",()=>moveC(-1));
+ $("#flash").addEventListener("click",flipC);
  renderC();
 }
-function renderC(){const q=cdeck[ci],f=$("#flash");if(!f)return;f.classList.toggle("back",flip);f.innerHTML=flip?`<div class="fq">${esc(q.q)}</div><div class="lab ok">Answer</div><div class="ft">${esc(q.o[0])}</div>${(()=>{let e=String(q.e||"");const a=String(q.o[0]).toLowerCase().replace(/[.:]+$/,"");if(e.toLowerCase().startsWith(a)){e=e.slice(a.length).replace(/^[.:,;\s]+/,"")}e=e.charAt(0).toUpperCase()+e.slice(1);return e?`<div class="fe fwhy"><b>Why</b>${esc(e)}</div>`:""})()}`:`<div class="lab">${esc(T[q.t])}</div><div class="ft">${esc(q.q)}</div><div class="fe">Tap to see the answer</div>`;$("#cpos").textContent=`${ci+1} of ${cdeck.length}`}
-const flipC=()=>{flip=!flip;renderC()};
-const moveC=d=>{ci=(ci+d+cdeck.length)%cdeck.length;flip=false;renderC()};
+/* flashcard memory: tt_fc {id:[times known in a row, day]}; missed cards come first next time */
+let FC={n:0,ok:0,first:0,again:{},left:0};
+const fcAll=()=>{try{return JSON.parse(localStorage.getItem("tt_fc")||"{}")||{}}catch(e){return {}}};
+function fcRate(ok){const q=cdeck[ci];if(!q||!flip)return;const F=fcAll(),o=F[q.id]||[0,0];F[q.id]=[ok?Math.min(5,(FC.again[q.id]?0:o[0])+1):0,today()];try{localStorage.setItem("tt_fc",JSON.stringify(F))}catch(e){}
+ cdeck.splice(ci,1);if(ok){FC.ok++;if(!FC.again[q.id])FC.first++}else{FC.again[q.id]=1;cdeck.splice(Math.min(cdeck.length,4),0,q)}
+ ci=0;flip=false;if(!cdeck.length&&FC.n)addXP(10),refresh();renderC()}
+function renderC(){const q=cdeck[ci],f=$("#flash");if(!f)return;const A=$("#fcact"),bar=$("#fcb");f.classList.toggle("back",flip);if(bar)bar.style.width=(FC.n?FC.ok/FC.n*100:0)+"%";
+ if(!q){f.className="flash fcend";f.innerHTML=`<div class="lab ok">Round done</div><div class="ft">${FC.first} of ${FC.n} first time</div><div class="fe">${FC.first===FC.n?"Every card right first time.":"The ones you missed will come up first next time."}</div>`;$("#cpos").textContent="Finished · +10 XP";
+  A.innerHTML=`<button class="btn wide" type="button" id="fcnew">Another round${ic("arrow")}</button>`;$("#fcnew").addEventListener("click",()=>cards());return}
+ f.innerHTML=flip?`<div class="fq">${esc(q.q)}</div><div class="lab ok">Answer</div><div class="ft">${esc(q.o[0])}</div>${(()=>{let e=String(q.e||"");const a=String(q.o[0]).toLowerCase().replace(/[.:]+$/,"");if(e.toLowerCase().startsWith(a)){e=e.slice(a.length).replace(/^[.:,;\s]+/,"")}e=e.charAt(0).toUpperCase()+e.slice(1);return e?`<div class="fe fwhy"><b>Why</b>${esc(e)}</div>`:""})()}`:`<div class="lab">${esc(T[q.t])}${q.kf?" · Key figure":""}</div><div class="ft">${esc(q.q)}</div><div class="fe">Say the answer out loud, then tap to check</div>`;
+ $("#cpos").textContent=`${cdeck.length} left`;
+ A.innerHTML=flip?`<button class="btn line" type="button" data-fc="0">${ic("again")}Not yet</button><button class="btn" type="button" data-fc="1">${ic("check")}Got it</button>`:`<button class="btn line" type="button" data-fcs>Skip</button><button class="btn" type="button" data-fcf>Show answer</button>`;
+ A.querySelectorAll("[data-fc]").forEach(b=>b.addEventListener("click",()=>fcRate(b.dataset.fc==="1")));const s1=A.querySelector("[data-fcs]"),s2=A.querySelector("[data-fcf]");if(s1)s1.addEventListener("click",()=>moveC(1));if(s2)s2.addEventListener("click",flipC)}
+const flipC=()=>{if(!cdeck[ci])return;flip=!flip;renderC()};
+const moveC=d=>{if(cdeck.length>1){d>0?cdeck.push(cdeck.shift()):cdeck.unshift(cdeck.pop())}ci=0;flip=false;renderC()};
 
 // case study
 function caseStudy(i){
@@ -575,7 +592,7 @@ addEventListener("keydown",e=>{
  }
  const v=view();
  if(v==="scenarios"){if(/^[1-4]$/.test(e.key)){const b=$("#spanel").querySelectorAll(".opt:not([disabled])")[+e.key-1];if(b)b.click()}if(e.key==="Enter"&&!e.target.closest("button")){const n=$("#spanel [data-snext]");if(n){e.preventDefault();n.click()}}}
- if(location.hash==="#practise/cards"){if(e.key==="ArrowRight")moveC(1);if(e.key==="ArrowLeft")moveC(-1);if(e.key===" "&&!e.target.closest("button")){e.preventDefault();flipC()}}
+ if(location.hash==="#practise/cards"){if(e.key==="ArrowRight")moveC(1);if(e.key==="ArrowLeft")moveC(-1);if(flip&&(e.key==="1"||e.key==="2"))fcRate(e.key==="2");if(e.key===" "&&!e.target.closest("button")){e.preventDefault();flipC()}}
 });
 
 // ---------- routing ----------
