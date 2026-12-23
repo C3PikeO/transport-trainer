@@ -192,7 +192,7 @@ const PRX=[];// extra practicals pushed by prac2.js: {k,t,u,d,i,run}
 const PRALL=()=>[...PRPLAN.map(p=>({k:p.k,t:p.t,u:p.u,d:p.ty==="trunk"?"Plan an artic's trunk day: start time and breaks against the hours and working time rules. New day every time.":"Plan a multi-drop day: fit the breaks round timed drops. New day every time.",i:"clock",go:"#practise/pr/"+p.k})),
  {k:PRTW.k,t:PRTW.t,u:PRTW.u,d:"Read a week of driver card records and find every infringement. A different week every time.",i:"chart",go:"#practise/pr/"+PRTW.k},
  {k:PRCO.k,t:PRCO.t,u:PRCO.u,d:"Cost three enquiries, price them for your margin and decide which to take. New figures every time.",i:"trend",go:"#practise/pr/"+PRCO.k},
- ...PRX.map(p=>({k:p.k,t:p.t,u:p.u,d:p.d,i:p.i,go:"#practise/pr/"+p.k}))];
+ ...PRX.map(p=>({k:p.k,tk:p.tk,t:p.t,u:p.u,d:p.d,i:p.i,go:"#practise/pr/"+p.k}))];
 const prCard=p=>{const b=(st.pr||{})[p.k];return {h:p.go.slice(1),c:UC[p.u-1],i:p.i,t:p.t,d:p.d,p:b,m:b!=null?`Best ${b}%`:"Not tried"}};
 function prHome(){
  $("#v-practise").innerHTML=`${BACK("practise","Practise")}<div class="stack mt8">${PHEAD("Practicals","Do the job, not just the quiz: realistic tasks built on the game's own rules and records. Each one is marked and explained.")}

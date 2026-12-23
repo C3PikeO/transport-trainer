@@ -4,6 +4,7 @@ TABS.length=0;TABS.push(["today","Home","home"],["learn","Learn","book"],["pract
 const TABOF={lesson:"learn",scenarios:"practise",tools:"practise",game:"practise"};
 tabs=function(){const due=dueList().length,v0=view(),v=TABOF[v0]||v0;const h=TABS.map(([k,l,i])=>`<a href="#${k}" aria-current="${v===k?"page":"false"}">${ic(i)}<span>${l}</span>${k==="today"&&due?`<span class="n">${due}</span>`:""}</a>`).join("");$("#tabs1").innerHTML=h;$("#tabs2").innerHTML=h};
 const TMU=()=>CUS("tm");
+const cSub=(n,ks)=>n||ks.some(k=>tInfo(k).n)?`${n} of ${ks.length} topics complete`:"Not started";
 const cPct=us=>us.length?Math.round(us.reduce((a,mi)=>a+uProg(mi),0)/us.length):0;
 // Continue where you left off: the last topic you opened (lesson, video, check or topic page); if that one is complete, the next unfinished topic after it in the same course
 const hTouch=k=>{if(!k||!TOPA.includes(k))return;st.lastK={k,at:Date.now()};st.tch=st.tch||{};st.tch[k]=Date.now();save()};
@@ -60,7 +61,7 @@ renderToday=function(){
  <div class="hcols"><div class="stack">
  ${nk?hCont(nk):`<section class="card hcont"><p class="heb">All topics complete</p><h2 class="hct">Every lesson, video and check is done</h2><p class="hcs">Keep revising, sit mock exams and try the practicals.</p><a class="btn wide" href="#practise">${ic("target")}Go to Practise</a></section>`}
  <section class="card htrain"><h2 class="h3">Today's training</h2><ul class="htl">
-  <li><span class="hri">${ic("rev")}</span><span class="hrt"><b>${tot?`Revise ${tot} question${tot===1?"":"s"}`:"Revision done for today"}</b><span>${tot?`${due.length?`${due.length} due from topics you've studied`:"Nothing due"}${nw.length?`, ${nw.length} new`:""} · about ${Math.max(1,Math.round(tot*.6))} min`:`${tomorrow} come back tomorrow`}</span></span>${tot?`<button class="btn sm" type="button" id="tgo">${ic("play")}Start</button>`:`<span class="hok">${ic("check")}</span>`}</li>
+  <li><span class="hri">${ic("rev")}</span><span class="hrt"><b>${tot?`Revise ${tot} question${tot===1?"":"s"}`:"Revision done for today"}</b><span>${tot?`${due.length?`${due.length} due from topics you've studied`:"Nothing due"}${nw.length?`, ${nw.length} new`:""} · about ${Math.max(1,Math.round(tot*.6))} min`:tomorrow?`${tomorrow} come back tomorrow`:"Nothing due tomorrow either"}</span></span>${tot?`<button class="btn sm" type="button" id="tgo">${ic("play")}Start</button>`:`<span class="hok">${ic("check")}</span>`}</li>
   ${studied?`<li><span class="hri">${ic("bolt")}</span><span class="hrt"><b>Warm-up · 5 questions</b><span>Quick refresher from topics you've already read · 2 min</span></span><button class="btn sm line" type="button" id="hwarm">Go</button></li>`:""}
   ${kfN?`<li><span class="hri">${ic("hash")}</span><span class="hrt"><b>Key figures · ${esc(ULAB(ku-1))}</b><span>Fast-fire limits, fees and deadlines from the unit you're on</span></span><a class="btn sm line" href="#learn/f${ku}">Go</a></li>`:""}
  </ul></section>
@@ -69,10 +70,10 @@ renderToday=function(){
  ${fresh.length?`<section class="card hfresh"><div class="hch"><h2 class="h3">Keep it fresh</h2><span class="hcnt">${fresh.length}</span></div><ul class="hlist">${fresh.slice(0,5).map(f=>`<li class="hli ${MC(f.k)}"><a class="hlt" href="#learn/${f.k}"><b>${esc(T[f.k])}</b><span><em>${f.t}</em> · ${esc(f.d)}</span></a>${f.b}</li>`).join("")}</ul>${fresh.length>5?`<details class="hmorel"><summary>Show ${fresh.length-5} more</summary><ul class="hlist">${fresh.slice(5).map(f=>`<li class="hli ${MC(f.k)}"><a class="hlt" href="#learn/${f.k}"><b>${esc(T[f.k])}</b><span><em>${f.t}</em> · ${esc(f.d)}</span></a>${f.b}</li>`).join("")}</ul></details>`:""}</section>`:""}
  <section class="card hcourses"><div class="hch"><h2 class="h3">Your courses</h2><a href="#learn">All units</a></div>
  ${crow("Transport Manager CPC",cPct(tm),`${tmDone} of ${TOP.length} topics complete`,"#learn/tm")}
- ${NEBU.length?crow("NEBOSH General Certificate",cPct(NEBU),nbDone?`${nbDone} of ${nbT.length} topics complete`:"Not started","#learn/neb"):""}
- ${ADRU.length?(()=>{const aT=CKEYS("adr"),aD=aT.filter(k=>tInfo(k).base===100).length;return crow("ADR dangerous goods driver",cPct(ADRU),aD?`${aD} of ${aT.length} topics complete`:"Not started","#learn/adr")})():""}
- ${DGU.length?(()=>{const gT=CKEYS("dgsa"),gD=gT.filter(k=>tInfo(k).base===100).length;return crow("DGSA safety adviser",cPct(DGU),gD?`${gD} of ${gT.length} topics complete`:"Not started","#learn/dgsa")})():""}
- ${P2U.length?(()=>{const pT=CKEYS("p2"),pD=pT.filter(k=>tInfo(k).base===100).length;return crow("PRINCE2 Foundation",cPct(P2U),pD?`${pD} of ${pT.length} topics complete`:"Not started","#learn/p2")})():""}</section>
+ ${NEBU.length?crow("NEBOSH General Certificate",cPct(NEBU),cSub(nbDone,nbT),"#learn/neb"):""}
+ ${ADRU.length?(()=>{const aT=CKEYS("adr"),aD=aT.filter(k=>tInfo(k).base===100).length;return crow("ADR dangerous goods driver",cPct(ADRU),cSub(aD,aT),"#learn/adr")})():""}
+ ${DGU.length?(()=>{const gT=CKEYS("dgsa"),gD=gT.filter(k=>tInfo(k).base===100).length;return crow("DGSA safety adviser",cPct(DGU),cSub(gD,gT),"#learn/dgsa")})():""}
+ ${P2U.length?(()=>{const pT=CKEYS("p2"),pD=pT.filter(k=>tInfo(k).base===100).length;return crow("PRINCE2 Foundation",cPct(P2U),cSub(pD,pT),"#learn/p2")})():""}</section>
  ${ec}
  <a class="card hrow hgame" href="#game"><span class="hri">${ic("truck")}</span><span class="hrt"><b>Put it into practice</b><span>Transport Boss: run your own haulage firm with what you've learned.</span></span>${ic("arrow")}</a>
  </div></div></div>`;

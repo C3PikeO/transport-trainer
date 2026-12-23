@@ -145,7 +145,7 @@ const QB=[
 ["admis","Which mark do lithium batteries carry as well as the class 9 label?",["The lithium battery mark","The LQ mark","The EQ mark","The orientation arrows"],"Lithium battery mark with the UN number.","ad_syl",1,["Not the battery mark.","No.","Not specific."]],
 ["admis","A pallet of batteries is hot and smells. What do you do?",["Don't load it; report it","Load it and keep an eye on it","Cover it with a tarpaulin","Spray it with water from a hose"],"Damaged batteries are a fire risk.","ad_syl",0,["Not safe.","Not safe.","Not your call."]],
 ["admis","Where must an environmentally hazardous spill be kept from?",["Drains and watercourses","The road surface","The cab","The vehicle's tyres"],"Aquatic environment.","ad_syl",0,["Not the main concern.","No.","No."]],
-["admis","Which of these is class 9?",["Asbestos","Petrol","Chlorine","Sodium"],"Asbestos is class 9.","ad_syl",0,["3.","2.3.","4.3."]],
+["admis","Which of these goods is also class 9, alongside lithium batteries?",["Asbestos","Petrol","Chlorine","Sodium"],"Asbestos is class 9.","ad_syl",0,["3.","2.3.","4.3."]],
 ["admis","Why protect battery terminals?",["To prevent short circuits","To keep them dry for weight","To stop magnetism","It's not needed"],"Short circuits start fires.","ad_syl",0,["No.","No.","It is."]],
 ["admis","How long is the class 9 module?",["45 minutes","6 hours","1 hour 30 minutes","3 hours"],"45 minutes.","ad_syl",0,["Classes 1 and 7.","Classes 2 and 3.","No."]],
 ["admis","What do vehicle airbag modules count as?",["Class 9","Class 1.1","Class 2.3","Not dangerous"],"Airbag modules are commonly class 9.","ad_syl",1,["Not 1.1.","No.","They are."]],

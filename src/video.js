@@ -194,7 +194,7 @@ function vOpen(k){
  el.querySelector("#vstage").onclick=e=>{if(!e.target.closest("button"))vToggle()};
  el.querySelector(".vseg").onclick=e=>{const b=e.target.closest("button");if(b)vGo(+b.dataset.j)};
  el.querySelector("#vvo").onclick=e=>{VS.voice=!VS.voice;try{localStorage.setItem("tt_vvoice",VS.voice?"1":"0")}catch(x){}const b=e.currentTarget;b.setAttribute("aria-pressed",VS.voice);b.innerHTML=ic(VS.voice?"vol":"mute");if(VS.playing)vGo(VS.i)};
- el.querySelector("#vsp").onclick=e=>{const r=VRATES[(VRATES.indexOf(vRate())+1)%VRATES.length];try{localStorage.setItem("tt_vrate",String(r))}catch(x){}vRateApply();const b=e.currentTarget;b.textContent=vRLab(r);b.setAttribute("aria-label","Speed "+vRLab(r));if(typeof toast==="function")toast("Speed "+vRLab(r)+(r===1?" (normal)":r<1?" (slower)":" (faster)"))};
+ el.querySelector("#vsp").onclick=e=>{const r=VRATES[(VRATES.indexOf(vRate())+1)%VRATES.length];try{localStorage.setItem("tt_vrate",String(r))}catch(x){}vRateApply();const b=e.currentTarget;b.textContent=vRLab(r);b.setAttribute("aria-label","Speed "+vRLab(r));};
  el.querySelector("#vcc").onclick=e=>{VS.cc=!VS.cc;e.currentTarget.setAttribute("aria-pressed",VS.cc);$("#vcap").classList.toggle("off",!VS.cc)};
  el.addEventListener("click",e=>{
   const q=e.target.closest("[data-vq]");if(q){vAnswer(+q.dataset.vq);return}
