@@ -8,3 +8,6 @@ ED.sum("adblk",["IBC inspection","Every 2½ years · plastic 5 years' use"]);
 ED.para("adrad","Packages, labels and limits","**Choosing the label:** **I-WHITE** up to **0.005 mSv/h** at the surface and TI 0. **II-YELLOW** up to **0.5 mSv/h** and TI up to **1**. **III-YELLOW** up to **2 mSv/h** and TI up to **10**. A package has to meet both limits: if either is over, it moves up a category.");
 ED.sum("adrad",["Label categories","I 0.005 · TI 0 · II 0.5 · TI 1 · III 2 · TI 10"]);
 ED.para("adtop","How a tank is built","**Openings:** **A** bottom with 2 closures, **B** bottom with 3, **C** top, with only cleaning holes below the liquid, **D** top, with nothing below the liquid.","**Venting:** **V** breather device, **F** breather device with a flame trap, **N** no breather device and not hermetically closed, **H** hermetically closed.");
+// PRINCE2 (24 Dec 2026): figures the practicals ask for
+ED.para("p2rtc","The risk technique","**Expected value** turns a risk into money: **probability × cost if it happens**. A 30% chance of losing £20,000 is worth £6,000. Add up the threats to compare the total with the tolerance.");
+ED.para("p2prg","Purpose and definitions","**A quick cost forecast:** cost so far ÷ share of the work done. £24,000 spent at 40% complete points to **£60,000** in total. If that's outside tolerance, escalate now.");
