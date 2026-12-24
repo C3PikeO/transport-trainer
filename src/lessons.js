@@ -332,14 +332,14 @@ function lScreen(scr,idx){const L=LCUR,k=L.k,LE=LES[k],n=NOTES[k];
 function drawL(){
  const L=LCUR;if(!L)return;const k=L.k,sc=L.sc,n=sc.length,V=$("#v-session");V.className=MC(k);
  if(L.all){
-  V.innerHTML=`<div class="wrap"><div class="stop"><button class="xbtn" id="lx" aria-label="Close lesson">${ic("x")}</button><div class="sbar"><i style="width:100%;background:var(--mc)"></i></div></div><div class="lread ${MC(k)}">${sc.filter(x=>x.t!=="end").map((x,j)=>`<section class="lsec">${lScreen(x,j)}</section>`).join("")}<div class="row mt" style="padding-bottom:40px"><button class="btn wide" type="button" id="lfin">${ic("check")}${st.learn[k]&&st.learn[k].r?"Done":"Finish lesson +20 XP"}</button></div></div></div>`;
+  V.innerHTML=`<div class="wrap"><div class="stop"><button class="xbtn" id="lx" aria-label="Close lesson">${ic("x")}</button><div class="sbar"><i style="width:100%;background:var(--mc)"></i></div>${thmBtn()}</div><div class="lread ${MC(k)}">${sc.filter(x=>x.t!=="end").map((x,j)=>`<section class="lsec">${lScreen(x,j)}</section>`).join("")}<div class="row mt" style="padding-bottom:40px"><button class="btn wide" type="button" id="lfin">${ic("check")}${st.learn[k]&&st.learn[k].r?"Done":"Finish lesson +20 XP"}</button></div></div></div>`;
   V.className=MC(k);
  }else{
   const cur=sc[L.i],isQ=cur.t==="q"||cur.t==="case",a=L.ans[L.i],need=isQ&&a==null,last=L.i===n-1;
   if(cur.t==="end"&&L.xp==null){L.xp=(lFinish(k)?20:0)+(L.qxp||0);setTimeout(()=>confetti(),150)}
   const fb=isQ&&a!=null?(a===0?"ok":"no"):"";
   V.className=MC(k);
-  V.innerHTML=`<div class="wrap"><div class="stop"><button class="xbtn" id="lx" aria-label="Close lesson">${ic("x")}</button><div class="sbar"><i style="width:${L.i/(n-1)*100}%;background:var(--mc)"></i></div><span class="lcount">${L.i+1}/${n}</span></div>
+  V.innerHTML=`<div class="wrap"><div class="stop"><button class="xbtn" id="lx" aria-label="Close lesson">${ic("x")}</button><div class="sbar"><i style="width:${L.i/(n-1)*100}%;background:var(--mc)"></i></div><span class="lcount">${L.i+1}/${n}</span>${thmBtn()}</div>
    <div class="lbody"><div class="lscr ${L.dir<0?"rev":""}">${lScreen(cur,L.i)}</div></div></div>
    ${last?"":`<div class="lfoot ${fb}"><div class="wrap">${fb?`<div class="lfb"><b>${fb==="ok"?ic("check")+"Correct":ic("x")+"Not quite"}</b><p>${esc(cur.t==="case"?LES[k].job.c[a+1][1]:cur.s.q[5])}</p></div>`:""}<div class="lbtns">${L.i?`<button class="btn ghost" type="button" id="lprev">${ic("left")}<span>Back</span></button>`:""}<button class="btn${fb==="no"?" bad":fb==="ok"?" ok":""}" type="button" id="lnext"${need?" disabled":""}>${need?"Choose an answer":cur.t==="intro"?"Start":L.i===n-2?"Finish lesson":"Continue"}${need?"":ic("arrow")}</button></div></div></div>`}`;
  }

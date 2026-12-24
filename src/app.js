@@ -154,7 +154,7 @@ function timer(R){
 }
 function topbar(R,p){
  const exam=R.opt.mode==="exam";
- return `<div class="stop"><button type="button" class="xbtn" id="xq" aria-label="Quit session">${ic("x")}</button><div class="sbar" role="progressbar" aria-valuenow="${Math.round(p*100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${p*100}%"></i></div>${exam?`<span class="timer"></span>`:R.combo>=3?`<span class="combo">${ic("flame")}${R.combo} in a row</span>`:`<span class="small">${Math.min(R.i+1,R.deck.length)}/${R.deck.length}</span>`}</div>`;
+ return `<div class="stop"><button type="button" class="xbtn" id="xq" aria-label="Quit session">${ic("x")}</button><div class="sbar" role="progressbar" aria-valuenow="${Math.round(p*100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${p*100}%"></i></div>${exam?`<span class="timer"></span>`:R.combo>=3?`<span class="combo">${ic("flame")}${R.combo} in a row</span>`:`<span class="small">${Math.min(R.i+1,R.deck.length)}/${R.deck.length}</span>`}${thmBtn()}</div>`;
 }
 function renderR(R){
  if(R.i>=R.deck.length)return finishR(R);

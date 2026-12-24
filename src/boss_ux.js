@@ -34,7 +34,7 @@ function bSettingsHTML(){const w=document.createElement("div");w.innerHTML=bGrow
  [...w.children].forEach(k=>{if(k.matches("h3.gh")){const n=(k.childNodes[0]&&k.childNodes[0].textContent||k.textContent).trim();take=n==="Game"||n==="Reminders";if(take)out.push(`<h3 class="gh">${n==="Game"?"Game":"Office reminders"}</h3>`);return}if(take)out.push(k.outerHTML)});
  return out.join("")}
 function bSettings(){document.querySelectorAll(".gsheet.bset").forEach(x=>x.remove());const el=document.createElement("div");el.className="gsheet bset";
- const draw=()=>{el.innerHTML=`<div class="gsb"><div class="gsh"><b>Settings</b><small>${esc(G.co||"")}</small></div>${bSettingsHTML()}<button type="button" class="btn ghost wide" data-x="1">Done</button></div>`};draw();
+ const draw=()=>{el.innerHTML=`<div class="gsb"><div class="gsh"><b>Settings</b><small>${esc(G.co||"")}</small></div><h3 class="gh">Background</h3>${thmOpts()}${bSettingsHTML()}<button type="button" class="btn ghost wide" data-x="1">Done</button></div>`};draw();
  el.addEventListener("click",e=>{if(e.target===el||e.target.closest("[data-x]")){el.remove();return}const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;bAct(a,b.dataset.v,b);if(a==="restart"||a==="new"||!document.body.contains(el))return el.remove();setTimeout(()=>{if(document.body.contains(el))draw()},0)});
  document.body.appendChild(el)}
 

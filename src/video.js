@@ -183,7 +183,7 @@ function vOpen(k){
  if(!VS.vo)VS.vo=vPickVoice();
  const mi=PATH.findIndex(p=>p.k.includes(k)),el=document.createElement("div");
  el.className="vid m"+(mi+1);el.id="vid";el.setAttribute("role","dialog");el.setAttribute("aria-label","Explainer: "+T[k]);
- el.innerHTML=`<div class="vtop"><button class="xbtn" id="vx" aria-label="Close explainer">${ic("x")}</button><div class="vseg">${VID[k].s.map((s,j)=>`<button data-j="${j}" aria-label="Scene ${j+1}: ${esc(s.h)}"${s.t==="quiz"?' class="q"':""}><i></i></button>`).join("")}</div><button id="vsp" class="vsp" aria-label="Speed ${vRLab(vRate())}">${vRLab(vRate())}</button></div>
+ el.innerHTML=`<div class="vtop"><button class="xbtn" id="vx" aria-label="Close explainer">${ic("x")}</button><div class="vseg">${VID[k].s.map((s,j)=>`<button data-j="${j}" aria-label="Scene ${j+1}: ${esc(s.h)}"${s.t==="quiz"?' class="q"':""}><i></i></button>`).join("")}</div><button id="vsp" class="vsp" aria-label="Speed ${vRLab(vRate())}">${vRLab(vRate())}</button>${thmBtn()}</div>
  <div class="vstage" id="vstage"></div><p class="vcap" id="vcap" aria-live="polite"></p>
  <div class="vctl"><button id="vvo" aria-label="Voice" aria-pressed="${VS.voice}"${aud||vCanSpeak()?"":" hidden"}>${ic(VS.voice?"vol":"mute")}</button><button id="vprev" aria-label="Previous scene">${ic("prev")}</button><button class="vplay" id="vpp" aria-label="Pause">${ic("pause")}</button><button id="vnext" aria-label="Next scene">${ic("next")}</button><button id="vcc" aria-label="Captions" aria-pressed="true">${ic("cc")}</button></div>`;
  document.body.appendChild(el);document.body.classList.add("vopen");
