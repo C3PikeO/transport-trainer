@@ -136,7 +136,7 @@ pxFollow("strap1","load",[
 ["Block it first, then strap it.","Forwards 100%, sideways and back 50%.","If it can move, it will: check again after a few miles."]);
 
 pxFollow("cab1","intl",[
-["The driver is offered a third job inside the EU for £900 before he comes home.","Turn it down: two is the limit",["Take it: the limit is per country","Take it, as long as it's a cross-trade and not cabotage","Take it, as long as it's finished within 7 days"],"After a laden trip from the UK, 2 more jobs in the EU within 7 days, and only 1 can be cabotage."],
+["The driver is offered a third job inside the EU for £900 before he comes home.","Turn it down: two is the limit",["Take it: the limit is per country","Take it, as long as it's a cross-trade and not cabotage","Take it, as long as it's finished within 7 days"],"After dropping a load from the UK, 2 more jobs in the EU. Only 1 can be cabotage, within 7 days of the drop."],
 ["He dropped in France. A customer offers a job from Antwerp to Brussels.","Not allowed: cabotage only in the country of the drop",["Allowed: one cabotage job in any EU country","Allowed, if he carries the French CMR note","Allowed, if he drives back through France on the way home"],"A job inside Belgium is cabotage in Belgium. He dropped his UK load in France."],
 ["What must be done before a cabotage or cross-trade job starts?","A posting declaration on the EU portal",["A new CMR for the load he has just dropped","A licence variation, granted by the traffic commissioner","A visa for each country on the route"],"It tells the EU country that a foreign driver is working there."],
 ["He's stopped in Lille. What does he show for the licence?","A certified copy of the UK Licence for the Community",["A photo of the operator licence disc","The TM's CPC certificate","A letter from DVSA, dated this year"],"Each vehicle working in the EU carries a certified copy."],
@@ -146,7 +146,7 @@ pxFollow("cab1","intl",[
 ["A job from Lyon to Cologne for a UK lorry. What's it called?","Cross-trade",["Cabotage","Own account","Transit"],"Between two countries, neither of them the lorry's own."],
 ["The trailer going to Spain has never been registered with DVLA. It weighs 7,000 kg.","Register it and fit its own plate before it goes",["Send it: the tractor's plate covers it","Send it, with a UK sticker on the back","Send it, and register it when it gets back"],"Commercial trailers over 750 kg going abroad must be registered."],
 ["A French officer asks when the UK load was dropped. How does the driver prove it?","With the CMR note for the inbound load",["With his posting declaration","With a text from the office","With the fuel receipts from the trip"],"Keep the inbound CMR and one for each job. They show places, dates and vehicles."]],
-["Two jobs, seven days, one cabotage, same country as the drop.","Declare the posting before the job, not after.","Keep every CMR in the cab: they prove the order of the jobs."]);
+["Two jobs at most. One can be cabotage: same country as the drop, within 7 days.","Declare the posting before the job, not after.","Keep every CMR in the cab: they prove the order of the jobs."]);
 
 pxFollow("hz1","nbra",[
 ["You find the fire exit blocked again, a week after it was cleared.","Find out why it keeps happening, and fix that",["Clear it, and put a bigger sign on the door","Clear it, and ask staff to be more careful","Report it at the next yearly review"],"Clearing it treats the symptom. Is there nowhere else to put the pallets?"],

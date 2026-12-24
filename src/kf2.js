@@ -52,7 +52,7 @@ KF.push(
 ["mgr","Earned recognition audits after joining","Every 2 years",["Every year","Every 5 years","Every 6 months"]],
 ["mgr","TC guidance on checking driving licences","About every 3 months",["About once a year","About every 2 years","About every 4 weeks"]],
 ["road","Driver walkaround check at least once every","24 hours in service",["48 hours in service","7 days","Shift change only"]],
-["road","Keep walkaround defect reports for at least","3 months",["15 months","28 days","12 months"]],
+["road","DVSA recommends keeping nil defect reports for at least","3 months",["6 months","28 days","12 months"]],
 ["road","Inspection interval for vehicles 12 or more years old","6 weeks or less",["10 weeks or less","4 weeks or less","13 weeks or less"]],
 ["road","DVSA inspection band for general haulage","6 to 10 weeks",["10 to 13 weeks","4 to 6 weeks","2 to 4 weeks"]],
 ["road","DVSA inspection band for lightly loaded vehicles","10 to 13 weeks",["6 to 10 weeks","13 to 26 weeks","4 to 6 weeks"]],
