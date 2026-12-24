@@ -19,27 +19,27 @@ function prDay(segs){
 function prBar(segs){const g=s=>s.map(x=>[x[0]/60,x[1]/60,x[2]]);const H=g(segs),gaps=[];
  return `<div class="tbar" role="group" aria-label="Activity bar: tap a block for its times">${H.map(x=>`<i data-tip="${PRT[x[2]]} ${ghm(x[0])}–${ghm(x[1])} · ${gdur(x[1]-x[0])}" title="${PRT[x[2]]} ${ghm(x[0])}–${ghm(x[1])}" style="left:${x[0]/24*100}%;width:${Math.max(.2,(x[1]-x[0])/24*100)}%;background:${BTY[x[2]][1]}${x[2]==="drive"?"":";height:55%;top:22.5%"}"></i>`).join("")}</div>${BAX}`}
 const PRKEY=`<div class="prkey"><span><i style="background:${"var(--blue)"}"></i>Driving</span><span><i style="background:#d98a00"></i>Other work</span><span><i style="background:var(--green)"></i>Break</span></div>`;
-const prSave=(k,s)=>{st.pr=st.pr||{};const prev=st.pr[k];if(prev==null||s>prev){if(s>(prev||0))addXP(Math.round((s-(prev||0))/10));st.pr[k]=s;save();refresh()}};
+const prSave=(k,s)=>{if(PXF[k]){s=pxFSc(k,s);setTimeout(()=>pxF2(k),0)}st.pr=st.pr||{};const prev=st.pr[k];if(prev==null||s>prev){if(s>(prev||0))addXP(Math.round((s-(prev||0))/10));st.pr[k]=s;save();refresh()}};
 const prRes=(ok,t,why)=>`<li class="${ok?"ok":"no"}">${ic(ok?"check":"x")}<span><b>${esc(t)}</b>${why?`<br><span class="small">${why}</span>`:""}</span></li>`;
 
 // ===================== random helpers (scenarios change every attempt) =====================
 const prRi=(a,b,s=1)=>a+Math.floor(Math.random()*(Math.floor((b-a)/s)+1))*s;
 const prPk=a=>a[Math.floor(Math.random()*a.length)];
 const prShuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const PRNM=["Dan","Kerry","Sam","Priya","Lee","Jo","Marek","Aisha","Tom","Gemma","Rob","Nina","Callum","Sofia"];
-const PRFEM=new Set(["Kerry","Priya","Jo","Aisha","Gemma","Nina","Sofia"]);
+const PRNM=["Dan","Kerry","Sam","Priya","Lee","Jo","Marek","Aisha","Tom","Gemma","Rob","Nina","Callum","Sofia","Imran","Beth","Owen","Fatima","Gareth","Mei"];
+const PRFEM=new Set(["Kerry","Priya","Jo","Aisha","Gemma","Nina","Sofia","Beth","Fatima","Mei"]);
 const prThey=n=>PRFEM.has(n)?["she","her","her"]:["he","him","his"];
 window.__pra=window.__pra||{};// test hook: current scenario's answers by practical key
 const prNewBtn=(id)=>`<button class="btn ghost wide mt" type="button" id="${id}">${ic("arrow")}Try a new scenario</button>`;
 
 // ===================== 1. Plan a legal day (generated) =====================
 const PRPLAN=[{k:"plan1",t:"Plan a trunk day",u:1,ty:"trunk"},{k:"plan2",t:"Plan a multi-drop day",u:1,ty:"multi"}];
-const PRTRUNK=[["Stoke","Leeds DC","Hull"],["Bristol","Birmingham DC","Coventry"],["Warrington","Newcastle DC","Teesport"],["Northampton","Felixstowe","Ipswich"],["Doncaster","Glasgow DC","Carlisle"],["Avonmouth","Cardiff DC","Swansea"]];
-const PRMULTI=[["Crewe","Chester","Wrexham","Shrewsbury"],["Derby","Nottingham","Leicester","Loughborough"],["Preston","Blackburn","Burnley","Bolton"],["Swindon","Oxford","Reading","Newbury"],["York","Harrogate","Ripon","Thirsk"],["Exeter","Taunton","Bridgwater","Yeovil"]];
+const PRTRUNK=[["Stoke","Leeds DC","Hull"],["Bristol","Birmingham DC","Coventry"],["Warrington","Newcastle DC","Teesport"],["Northampton","Felixstowe","Ipswich"],["Doncaster","Glasgow DC","Carlisle"],["Avonmouth","Cardiff DC","Swansea"],["Telford","Preston DC","Blackburn"],["Peterborough","Hull docks","Lincoln"],["Exeter","Swindon DC","Gloucester"],["Carlisle","Livingston DC","Edinburgh"],["Wakefield","Tamworth DC","Derby"],["Ipswich","Dartford DC","Harlow"],["Southampton","Oxford DC","Reading"],["Crewe","Durham DC","Darlington"]];
+const PRMULTI=[["Crewe","Chester","Wrexham","Shrewsbury"],["Derby","Nottingham","Leicester","Loughborough"],["Preston","Blackburn","Burnley","Bolton"],["Swindon","Oxford","Reading","Newbury"],["York","Harrogate","Ripon","Thirsk"],["Exeter","Taunton","Bridgwater","Yeovil"],["Lincoln","Newark","Grantham","Boston"],["Hull","Beverley","Goole","Selby"],["Ipswich","Colchester","Chelmsford","Braintree"],["Carlisle","Penrith","Kendal","Lancaster"],["Worcester","Hereford","Leominster","Ludlow"],["Perth","Dundee","Arbroath","Forfar"],["Swansea","Neath","Bridgend","Cardiff"],["Durham","Darlington","Bishop Auckland","Stockton"]];
 function prPlanGen(ty){
  for(let n=0;n<400;n++){const nm=prPk(PRNM),T=prThey(nm),lim=prPk([540,540,600]),items=[];
-  if(ty==="trunk"){const [dep,a,b]=prPk(PRTRUNK);items.push(["work","Walkaround check",15],["drive",`Drive ${dep} depot → ${a}`,prRi(120,185,5)],["work",`Unload at ${a}`,prRi(45,75,5)],["drive",`Drive ${a} → ${b}`,prRi(80,135,5)],["work",`Load at ${b}`,prRi(45,90,5)],["drive",`Drive ${b} → ${dep} depot`,prRi(140,215,5)],["work","Drop the trailer and paperwork",prRi(20,30,5)])}
-  else{const tw=prPk(PRMULTI),k=prPk([3,4]);items.push(["work","Walkaround check and load check",20]);for(let i=0;i<k;i++)items.push(["drive",`Drive ${i?tw[i-1]:"depot"} → ${tw[i]}`,prRi(45,115,5)],["work",`Drop ${i+1}: ${tw[i]}`,prRi(20,55,5)]);items.push(["drive",`Drive ${tw[k-1]} → depot`,prRi(90,160,5)],["work","Wash the lorry and hand in paperwork",20])}
+  if(ty==="trunk"){const [dep,a,b]=pxDraw1("plan.t",PRTRUNK);items.push(["work","Walkaround check",15],["drive",`Drive ${dep} depot → ${a}`,prRi(120,185,5)],["work",`Unload at ${a}`,prRi(45,75,5)],["drive",`Drive ${a} → ${b}`,prRi(80,135,5)],["work",`Load at ${b}`,prRi(45,90,5)],["drive",`Drive ${b} → ${dep} depot`,prRi(140,215,5)],["work","Drop the trailer and paperwork",prRi(20,30,5)])}
+  else{const tw=pxDraw1("plan.m",PRMULTI),k=prPk([3,4]);items.push(["work","Walkaround check and load check",20]);for(let i=0;i<k;i++)items.push(["drive",`Drive ${i?tw[i-1]:"depot"} → ${tw[i]}`,prRi(45,115,5)],["work",`Drop ${i+1}: ${tw[i]}`,prRi(20,55,5)]);items.push(["drive",`Drive ${tw[k-1]} → depot`,prRi(90,160,5)],["work","Wash the lorry and hand in paperwork",20])}
   const drv=items.filter(x=>x[0]==="drive").reduce((a,x)=>a+x[2],0);if(drv>lim||drv<lim-75||drv<300)continue;
   // build a legal plan: take a 45-minute break at the latest gap before a rule would break
   const brk={};let run=0,cons=0;items.forEach((it,i)=>{if(i){const l=it[2];if((it[0]==="drive"&&run+l>270)||cons+l>360){brk[i-1]=45;run=0;cons=0}}if(it[0]==="drive")run+=it[2];cons+=it[2]});
@@ -155,7 +155,7 @@ function prTacho(){
 const PRCO={k:"cost1",t:"Price three enquiries",u:3};
 const PRCOD=["Stoke","Warrington","Northampton","Doncaster","Bristol","Leeds"],PRCOT=["Glasgow","Aberdeen","Exeter","Southampton","Inverness","Plymouth","Carlisle","Dover"];
 function prCoGen(){for(let n=0;n<200;n++){const C={sd:prRi(280,360,10),rm:prRi(85,115,5)/100,mg:prPk([10,12,15,20]),dep:prPk(PRCOD)},T=prShuf(PRCOT);
- const J=[{n:`${C.dep} → ${T[0]}, back empty`,d:1,mi:prRi(300,560,10),x:0,xt:""},{n:`Local multi-drop, ${prRi(6,12)} drops`,d:1,mi:prRi(80,160,5),x:0,xt:""},{n:`Two-day trunk to ${T[1]}`,d:2,mi:prRi(600,860,10),x:prPk([55,65,75]),xt:""}];
+ const J=[{n:`${C.dep} → ${T[0]}, back empty`,d:1,mi:prRi(300,560,10),x:0,xt:""},{n:prPk([`Local multi-drop, ${prRi(6,12)} drops`,`Two store deliveries near ${C.dep}`,`Shunting between two sites, ${prRi(4,8)} trips`,`Pallets for ${prRi(5,9)} builders' merchants`]),d:1,mi:prRi(80,160,5),x:0,xt:""},{n:`Two-day trunk to ${T[1]}`,d:2,mi:prRi(600,860,10),x:prPk([55,65,75]),xt:""}];
  J[2].xt=`Night out: £${J[2].x-30} allowance + £30 secure parking = £${J[2].x} extra`;
  const want=prShuf(["Accept","Counter","Decline",prPk(["Accept","Counter","Decline"])]).slice(0,3);
  J.forEach((j,i)=>{const c=C.sd*j.d+C.rm*j.mi+j.x,p=Math.round(c/(1-C.mg/100));j.off=want[i]==="Accept"?Math.ceil((p+prRi(0,60))/10)*10:want[i]==="Counter"?Math.round((c+(p-c)*(prRi(25,75)/100))/10)*10:Math.floor((c-prRi(20,120))/10)*10});

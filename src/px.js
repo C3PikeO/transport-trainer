@@ -95,11 +95,13 @@ function pxKey(G){const r={one:{},many:{},n:{},sort:{},ord:{}};G.qs.forEach(q=>{
 const PXP={};
 function pxRun(k){
  const D=PXP[k],S=p3S(k),G=S.sc,el=$("#v-practise"),re=()=>pxRun(k);window.__pra[k]=()=>pxKey(G);const V=S.st;
- const job=(open)=>`<${open?"div":"details"} class="card p3ev">${open?`<p class="eyebrow">The job</p>`:`<summary><b>The job again</b></summary>`}<div class="small mt8 pxin">${G.intro}</div></${open?"div":"details"}>`;
+ const PG=G.pages,pn=PG?Math.min(S.pg||0,PG.length-1):0,seen=n=>PG?PG.slice(0,n).filter(x=>x[1]).map(x=>`<p class="eyebrow mt">${x[0]}</p>${x[1]}`).join(""):"";
+ const job=(open)=>`<${open?"div":"details"} class="card p3ev">${open?`<p class="eyebrow">The job</p>`:`<summary><b>${V===0?"What you know so far":"The job again"}</b></summary>`}<div class="small mt8 pxin">${G.intro}${open?"":seen(V===0?pn:99)}</div></${open?"div":"details"}>`;
  const ref=G.ref||D.ref,notes=ref?`<details class="card pxnt"><summary>${ic("doc")}<b>On your desk: quick reference</b></summary><div class="small mt8">${ref}</div></details>`:"";
  const task=(q,i,extra)=>p3Q(esc(q.q),pxBody(S,q)+(extra||""),"Task "+(i+1));
  let body="";
- if(V===0){body=job(1)+notes+G.qs.map((q,i)=>task(q,i)).join("")+`<div class="card"><p class="small pxlf" hidden></p><button class="btn wide" type="button" data-pxgo="1">Mark it${ic("check")}</button></div>`}
+ if(V===0){const last=!PG||pn===PG.length-1,on=G.qs.filter(q=>!PG||(q.pg||0)===pn);
+  body=(PG?`<p class="pxpg">Step ${pn+1} of ${PG.length}: <b>${PG[pn][0]}</b></p>`:"")+job(pn===0)+(PG&&PG[pn][1]?`<div class="card p3ev"><p class="eyebrow">${PG[pn][0]}</p><div class="small mt8 pxin">${PG[pn][1]}</div></div>`:"")+notes+on.map(q=>task(q,G.qs.indexOf(q))).join("")+`<div class="card"><p class="small pxlf" hidden></p>${last?`<button class="btn wide" type="button" data-pxgo="1">Mark it${ic("check")}</button>`:`<button class="btn wide" type="button" data-pxpg="1">Next: ${PG[pn+1][0].toLowerCase()}${ic("arrow")}</button><p class="small mt8">You can't change these answers after this.</p>`}</div>`}
  else{const miss=G.qs.filter(q=>S.f[q.id]<1),h=((st.prh||{})[k]||[]),hist=h.length>1?`<p class="small mt8">Your first-go scores: ${h.map(x=>x+"%").join(", ")}</p>`:"";
   const big=(m)=>`<div class="card pilet"><p class="eyebrow">Results</p>${p3Big(S.sc1,m)}${hist}`;
   if(V===1){body=big(`${G.qs.length-miss.length} of ${G.qs.length} tasks fully right.`)+`<p class="small mt8">Have a second go at the ${miss.length===1?"one":miss.length} below before you look at the answers. Putting your own mistake right is what makes it stick. Your score stays as it is.</p><button class="btn ghost wide mt" type="button" data-pxgo="3">Skip and show the answers</button></div>`+job(0)+notes+miss.map(q=>task(q,G.qs.indexOf(q),pxHint(S,q))).join("")+`<div class="card"><button class="btn wide" type="button" data-pxgo="2">Mark my second go${ic("check")}</button></div>`}
@@ -108,7 +110,7 @@ function pxRun(k){
    const good=G.qs.filter(q=>!miss.includes(q)),all=miss.length?"":S.sc1===100?"Every task right first time.":"";
    body=big(all||(S.sc1>=80?"Good enough to do it for real.":"Read the notes below, then try a new scenario."))+(miss.length&&V===2?`<p class="small mt8">Second go: you put right ${fixed} of ${miss.length}.</p>`:"")+`</div>`+miss.map(li).join("")+(good.length?`<details class="card pxgd"${miss.length?"":" open"}><summary>${ic("check")}<b>${miss.length?`${good.length} right first time: see why`:"Why each answer is right"}</b></summary></details><div class="pxgl">${good.map(li).join("")}</div>`:"")
    +(G.tips||D.tips?`<div class="card pxtp"><p class="eyebrow">Take away</p><ul class="pxul mt8">${(G.tips||D.tips).map(t=>`<li>${t}</li>`).join("")}</ul></div>`:"")
-   +`<div class="card"><button class="btn wide" type="button" data-pxnew="1">${ic("again")}Try a new ${D.nw||"scenario"}</button><p class="small mt"><a href="#learn/${D.tk}">${esc(T[D.tk])} lesson</a>${D.more||""}</p></div>`}}
+   +`<div class="card"><button class="btn wide" type="button" data-pxnew="1">${ic("again")}Try a new ${D.nw||"scenario"}</button><p class="small mt"><a href="#learn/${G.les||D.les||D.tk}">${esc(T[G.les||D.les||D.tk])} lesson</a>${D.more||""}</p></div>`}}
  el.innerHTML=p3Top(D.t,`Practical · ${ULAB(D.u-1)} · new ${D.nw||"scenario"} every go`,["Do the job","Put it right","Answers"],V===0?0:V===1?1:2)+body+"</div>";pxWire(el,S,D,re)}
 // second go: point at what to look at again without giving the answer
 function pxHint(S,q){let t="";if(q.ty==="one")t=S.f[q.id]>0?"Not wrong, but there's a better answer.":S.a[q.id]?"Not this one. Try another.":"You left this blank.";
@@ -126,11 +128,30 @@ function pxWire(el,S,D,re){const k=D.k,G=S.sc;
  el.querySelectorAll("[data-pxq]").forEach(b=>b.onclick=()=>{const id=b.dataset.pxq,s=S.m[id]=S.m[id]||[],i=s.indexOf(b.dataset.v);if(i>=0)s.splice(i,1);else s.push(b.dataset.v);b.closest(".fsl").querySelectorAll("[data-pxq]").forEach(x=>{const at=s.indexOf(x.dataset.v);x.setAttribute("aria-pressed",at>=0);x.querySelector(".sqn").textContent=at>=0?at+1:""})});
  el.querySelectorAll("[data-pxn]").forEach(f=>f.oninput=()=>{S.n[f.dataset.pxn]=f.value});
  el.querySelectorAll("[data-pxgo]").forEach(b=>b.onclick=()=>{const t=+b.dataset.pxgo;
-  if(t===1){const bl=G.qs.map((q,i)=>pxBlank(S,q)?i+1:0).filter(Boolean),n=el.querySelector(".pxlf");if(bl.length&&!S.wb){S.wb=1;n.hidden=false;n.textContent=`Task${bl.length>1?"s":""} ${pxLi(bl)} ${bl.length>1?"aren't":"isn't"} finished. Tap Mark it again to mark it as it is.`;return}
+  if(t===1){const lp=G.pages?G.pages.length-1:0,bl=G.qs.map((q,i)=>(q.pg||0)===lp&&pxBlank(S,q)?i+1:0).filter(Boolean),n=el.querySelector(".pxlf");if(bl.length&&!S.wb){S.wb=1;n.hidden=false;n.textContent=`Task${bl.length>1?"s":""} ${pxLi(bl)} ${bl.length>1?"aren't":"isn't"} finished. Tap Mark it again to mark it as it is.`;return}
    S.f={};G.qs.forEach(q=>{S.f[q.id]=pxMark(S,q);pxSend(S,q)});S.sc1=p3Score(k,G.qs.map(q=>[S.f[q.id],1]));st.prh=st.prh||{};(st.prh[k]=st.prh[k]||[]).push(S.sc1);st.prh[k]=st.prh[k].slice(-10);save();S.st=G.qs.some(q=>S.f[q.id]<1)?1:2}
   else S.st=t;re();scrollTo(0,0)});
+ el.querySelectorAll("[data-pxpg]").forEach(b=>b.onclick=()=>{const pn=S.pg||0,bl=G.qs.map((q,i)=>(q.pg||0)===pn&&pxBlank(S,q)?i+1:0).filter(Boolean),n=el.querySelector(".pxlf");
+  if(bl.length&&S.wp!==pn){S.wp=pn;n.hidden=false;n.textContent=`Task${bl.length>1?"s":""} ${pxLi(bl)} ${bl.length>1?"aren't":"isn't"} finished. Tap Next again to move on anyway.`;return}S.pg=pn+1;S.wb=0;re();scrollTo(0,0)});
  el.querySelectorAll("[data-pxnew]").forEach(b=>b.onclick=()=>{P3[k]=p3New(k);re();scrollTo(0,0)});
  const gd=el.querySelector(".pxgd"),gl=el.querySelector(".pxgl");if(gd&&gl){const s=()=>{gl.hidden=!gd.open};gd.addEventListener("toggle",s);s()}}
+// put tasks on step n of a paged case: G.pages = [[title, html shown at the start of the step]]
+const pxOn=(n,qs)=>{qs.forEach(q=>q.pg=n);return qs};
+// ---------- part 2 for the hands-on practicals (prac*.js): "what happens next" decisions dealt from a deck. Part 1 is 70% of the mark, part 2 is 30% ----------
+const PXF={},PXFS={};
+const pxFollow=(k,les,pool,tips,gen)=>{PXF[k]={les,pool,tips,gen}};
+const pxFSc=(k,s)=>{const X=PXFS[k]||(PXFS[k]={});X.s1=s;return Math.round(s*.7+(X.done?X.s2*.3:0))};
+function pxF2(k){const F=PXF[k],host=$("#v-practise .stack");if(!F||!host||!location.hash.endsWith("/"+k))return;const X=PXFS[k]||(PXFS[k]={});
+ if(!X.S)X.S={a:{},m:{},n:{},ord:{},f:{},sc:{qs:(F.gen?F.gen():[]).concat(pxDraw("f2."+k,F.pool,F.gen?3:4).map((x,i)=>pxSit("f"+i,x)))}};
+ const S=X.S,G=S.sc;window.__pra[k+"__2"]=()=>pxKey(G);
+ let c=$("#pxf2");if(!c){host.insertAdjacentHTML("beforeend",`<div id="pxf2" class="stack"></div>`);c=$("#pxf2")}
+ if(!$("#v-practise .pxp2")){const b=$("#v-practise .big");if(b)b.closest("p").insertAdjacentHTML("afterend",`<p class="small mt8 pxp2">${X.done?`With part 2, your mark is <b>${Math.round(X.s1*.7+X.s2*.3)}%</b>.`:`That's 70% of your mark. The rest is <button type="button" class="linkb" data-pxj>part 2: what happens next</button>.`}</p>`)}
+ const j=$("#v-practise [data-pxj]");if(j)j.onclick=()=>c.scrollIntoView({block:"start"});
+ if(!X.done){c.innerHTML=`<div class="card p3ev"><p class="eyebrow">Part 2</p><h2 class="h3 mt8">What happens next</h2><p class="small mt8">The job never stops at the paperwork. ${G.qs.length} quick decisions, different every time.</p></div>${G.qs.map((q,i)=>p3Q(esc(q.q),pxBody(S,q),"Decision "+(i+1))).join("")}<div class="card"><button class="btn wide" type="button" data-pxf2>Mark part 2${ic("check")}</button></div>`;
+  pxWire(c,S,{k},()=>{});c.querySelector("[data-pxf2]").onclick=()=>{let g=0;G.qs.forEach(q=>{const m=pxMark(S,q);S.f[q.id]=m;g+=m;pxSend(S,q)});X.s2=Math.round(g/G.qs.length*100);X.done=1;const o=$("#v-practise .pxp2");if(o)o.remove();prSave(k,X.s1);pxF2(k);c.scrollIntoView({block:"start"})}}
+ else c.innerHTML=`<div class="card pilet"><p class="eyebrow">Part 2</p><p class="mt"><span class="big">${G.qs.filter(q=>S.f[q.id]>=1).length}/${G.qs.length}</span> <span class="small">Overall ${Math.round(X.s1*.7+X.s2*.3)}%: part 1 ${X.s1}%, part 2 ${X.s2}%.</span></p></div>${G.qs.map((q,i)=>`<section class="card"><p class="eyebrow">Decision ${i+1}</p><h2 class="h3">${esc(q.q)}</h2><ul class="nbck mt8">${pxFb(S,q)}</ul></section>`).join("")}<div class="card pxtp"><p class="eyebrow">Take away</p><ul class="pxul mt8">${F.tips.map(t=>`<li>${t}</li>`).join("")}</ul></div><div class="card"><button class="btn wide" type="button" data-pxr>${ic("again")}Try a new scenario</button><p class="small mt"><a href="#learn/${F.les}">${esc(T[F.les])} lesson</a></p></div>`;
+ const r=c.querySelector("[data-pxr]");if(r)r.onclick=()=>{const b=$("#prnew,#pire,#hzre,#v-practise [data-p3re]");if(b)b.click();scrollTo(0,0)}}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#prnew,#pire,#hzre,[data-p3re]");if(b)delete PXFS[location.hash.split("/").pop()]},true);
 function pxAdd(d){PXP[d.k]=d;if(d.tk)PRTK[d.tk]=d.k;P3G[d.k]=d.gen;PRX.push({k:d.k,tk:d.tk,t:d.t,u:d.u,i:d.i,d:d.d,run:()=>pxRun(d.k)})}
 
 // ---------- drawings: hazard labels and orange plates ----------

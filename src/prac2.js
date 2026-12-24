@@ -50,11 +50,12 @@ const PRWK=[
    ["Brake lamp on the offside doesn't light.","fix","Brake lamps must work. Don't use the lorry until it's fixed."]]]];
 const PRWS={};
 function prWalkNew(){const want={fix:5,adv:2};const pts=PR2S(PRWK.map((p,i)=>i));const pick={};
- pts.forEach(i=>{const V=PRWK[i][4];let need=want.fix>0?"fix":want.adv>0?"adv":"ok";let c=V.map((v,j)=>j).filter(j=>V[j][1]===need);if(!c.length)c=V.map((v,j)=>j).filter(j=>V[j][1]==="ok");if(!c.length)c=[0];const j=c[Math.floor(Math.random()*c.length)];pick[i]=j;if(V[j][1]==="fix")want.fix--;else if(V[j][1]==="adv")want.adv--});
- const regs=["KX24 TRB","LD73 HGV","MV25 PLN","YK74 CRW"];Object.assign(PRWS,{pick,ans:{},open:null,go:null,done:0,reg:regs[Math.floor(Math.random()*regs.length)]})}
+ pts.forEach(i=>{const V=PRWK[i][4];let need=want.fix>0?"fix":want.adv>0?"adv":"ok";let c=V.map((v,j)=>j).filter(j=>V[j][1]===need);if(!c.length)c=V.map((v,j)=>j).filter(j=>V[j][1]==="ok");if(!c.length)c=[0];const j=V.indexOf(pxDraw1("walk."+i+need,c.map(j=>V[j])));pick[i]=j;if(V[j][1]==="fix")want.fix--;else if(V[j][1]==="adv")want.adv--});
+ const reg=`${prPk(["KX","LD","MV","YK","BN","SJ","CE","WU"])}${prPk([22,72,23,73,24,74,25])} ${prPk(["TRB","HGV","PLN","CRW","FDK","LMT","NVY","RSE"])}`;Object.assign(PRWS,{pick,ans:{},open:null,go:null,done:0,reg})}
 const PRWV={ok:"Looks fine",adv:"Report it, safe to use",fix:"Defect: don't use until fixed"};
 function prWalk(){
  if(!PRWS.pick)prWalkNew();const el=$("#v-practise"),S=PRWS,n=Object.keys(S.ans).length;
+ window.__pra.walk1=()=>({v:PRWK.map((p,i)=>p[4][S.pick[i]][1]),go:PRWK.some((p,i)=>p[4][S.pick[i]][1]==="fix")?1:0});
  const pin=(p,i)=>{const a=S.ans[i];return `<g class="wkp${a?" on "+a:""}${S.open===i?" sel":""}" data-wp="${i}" role="button" tabindex="0" aria-label="${esc(p[1])}"><circle cx="${p[2]}" cy="${p[3]}" r="7"/><text x="${p[2]}" y="${p[3]+2.1}" text-anchor="middle">${i+1}</text></g>`};
  const op=S.open!=null?PRWK[S.open]:null,ov=op?op[4][S.pick[S.open]]:null;
  el.innerHTML=`${BACK("practise/pr","Practicals")}<div class="stack mt8">${PHEAD("Walkaround check","Practical · daily vehicle check")}
@@ -268,7 +269,7 @@ const PRPIV=[
   und:"financial standing shown every quarter for a year, the transport manager working at least 2 days a week, and an audit in 6 months",cut:8,link:"olic"}];
 const PRPIBAD=[["skip","Don't attend; send a written statement instead",0,0],["paint","Repaint the fleet in a smart new livery",3200,0],["telem","Fuel-saving telematics for every lorry",1800,0]];
 let PRPIS={st:0,doc:{},act:{},ans:{},ord:null,v:-1,last:-1};
-function prPiNew(){let v;do{v=prRi(0,PRPIV.length-1)}while(v===PRPIS.last);PRPIS={st:0,doc:{},act:{},ans:{},ord:null,v,last:v,do:null,ao:null}}
+function prPiNew(){const v=pxDraw1("pi.v",PRPIV.map((x,i)=>[x.co,i]))[1];PRPIS={st:0,doc:{},act:{},ans:{},ord:null,v,last:v,do:null,ao:null}}
 function prPi(){
  if(PRPIS.v<0)prPiNew();const S=PRPIS,V=PRPIV[S.v],P={docs:V.docs,acts:[...V.acts,...PRPIBAD],budget:3000,qs:V.qs},el=$("#v-practise");
  if(!S.ord)S.ord=P.qs.map(q=>PR2S(q[1].map((_,i)=>i)));if(!S.do)S.do=PR2S(P.docs.map((_,i)=>i));if(!S.ao)S.ao=PR2S(P.acts.map((_,i)=>i));
@@ -314,7 +315,7 @@ function prPi(){
  el.querySelectorAll("[data-pq]").forEach(b=>b.onclick=()=>{const y=scrollY;S.ans[+b.dataset.pq]=+b.dataset.v;prPi();scrollTo(0,y)});
  const re=$("#pire");if(re)re.onclick=()=>{prPiNew();prPi();scrollTo(0,0)};
 }
-PRX.push({k:"pi1",t:"Public inquiry",u:2,i:"alert",d:"You've been called to a public inquiry. Build the evidence bundle, prepare in six weeks, face the traffic commissioner's questions and hear the decision. One of three cases each time.",run:prPi});
+PRX.push({k:"pi1",t:"Public inquiry",u:2,i:"alert",d:"You've been called to a public inquiry. Build the evidence bundle, prepare in six weeks, face the traffic commissioner's questions and hear the decision. Five firms, five kinds of trouble.",run:prPi});
 
 
 // ===================== E. NEBOSH hazard hunt =====================
