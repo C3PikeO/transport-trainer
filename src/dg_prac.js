@@ -138,33 +138,15 @@ const DGCDG=[
 ["Which CDG 2009 regulation names the enforcing authorities?",[["Regulation 32",1],["Regulation 5",0],["Regulation 7",0],["Schedule 1",0]],"CDG2009 reg 32."]
 ];
 
-// ---------- runner (like adpRun, plus typed references) ----------
-const DGP={};
-function dgpKey(G){const one={},many={},n={};G.qs.forEach(q=>{if(q.ty==="one")one[q.id]=q.o.find(x=>x[2])[0];else if(q.ty==="many")many[q.id]=q.o.filter(x=>x[2]).map(x=>x[0]);else if(q.ty==="ref")n[q.id]=q.acc[0];else n[q.id]=q.ans});return {one,many,n}}
-const dgIn=(S,id,l)=>`<label>${l}<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-p3n="${id}" value="${esc(S.n[id]??"")}" placeholder="e.g. 5.4.1.1.1"></label>`;
-function dgpRun(k){
- const D=DGP[k],S=p3S(k),G=S.sc,el=$("#v-practise"),re=()=>dgpRun(k);window.__pra[k]=()=>dgpKey(G);
- let body="";
- if(S.st===0)body=`<div class="card p3ev"><p class="eyebrow">The job</p><div class="small mt8" style="font-size:15px;line-height:1.6">${G.intro}</div></div>`+G.qs.map((q,i)=>p3Q(esc(q.q),q.ty==="one"?p3One(S,q.id,q.o):q.ty==="many"?`<p class="small mt8">Pick every one that applies.</p>${p3Many(S,q.id,q.o)}`:q.ty==="ref"?`<div class="prf mt8">${dgIn(S,q.id,"ADR reference")}</div>`:`<div class="prf mt8">${p3In(S,q.id,esc(q.lab))}</div>`,(q.eb||"Task")+" "+(i+1))).join("")+`<div class="card"><button class="btn wide" type="button" data-p3st="1">Mark it${ic("check")}</button></div>`;
- else{const rs=G.qs.map(q=>{if(q.ty==="one"){const r=p3MarkOne(S,q.id,q.q,q.o);return [r[0]/(r[1]||1),r[2]]}if(q.ty==="many"){const r=p3MarkMany(S,q.id,q.o);return [r[0]/r[1],`<li class="nbhd"><b>${esc(q.q)}</b></li>`+r[2]]}
-   if(q.ty==="ref"){const v=S.n[q.id],m=dgRefMark(v,q.acc);return [m,prRes(m===1,`${q.q}: ${q.acc.join(" or ")}`,(m===1?"":m?`Nearly: you put ${esc(v)}; give the full sub-section. `:`You put ${v?esc(v):"nothing"}. `)+esc(q.why))]}
-   const ok=p3Near(S.n[q.id],q.ans,q.tol);return [ok?1:0,prRes(ok,`${q.q} ${adF(q.ans)}${q.unit?" "+q.unit:""}`,(ok?"":`You put ${S.n[q.id]??"nothing"}. `)+q.why)]});
-  const sc=p3Score(k,rs.map(r=>[r[0],1]));
-  body=`<div class="card pilet"><p class="eyebrow">Results</p>${p3Big(sc,sc>=80?"Well done: that's exam standard.":"Check the notes below, then try a new set.")}</div>
-  <div class="card"><ul class="nbck mt8">${rs.map(r=>r[1]).join("")}</ul></div>
-  <div class="card"><p class="small"><a href="#learn/${D.tk}">${esc(T[D.tk])} lesson</a> · <a href="#practise/dgcs">Written Road case studies</a></p><button class="btn wide mt" type="button" data-p3re="${k}">${ic("again")}Try a new ${D.nw||"scenario"}</button></div>`}
- el.innerHTML=p3Top(D.t,`DGSA practice · ${ULAB(D.u-1)} · new ${D.nw||"scenario"} every go`,["Do it","Results"],S.st)+body+"</div>";p3Wire(el,S,re);
-}
-function dgpAdd(d){DGP[d.k]=d;PRTK[d.tk]=d.k;P3G[d.k]=d.gen;PRX.push({k:d.k,tk:d.tk,t:d.t,u:d.u,i:d.i,d:d.d,run:()=>dgpRun(d.k)})}
+// ---------- runner: the shared practical engine (px.js) ----------
+const dgpAdd=d=>pxAdd(Object.assign({more:' · <a href="#practise/dgcs">Written Road case studies</a>'},d));
 const DGU6=(typeof DGU!=="undefined"&&DGU.length>5)?DGU[5]+1:23;
 
 // ---------- 1) Find it in ADR ----------
 dgpAdd({k:"dgp_ref",tk:"dgexam",t:"Find it in ADR",u:DGU6,i:"doc",nw:"set",d:"Ten situations: type the ADR reference to the sub-section, as the exam expects. Plus a CDG 2009 question.",gen:()=>{
- const parts=prShuf([1,2,3,4,5,6,7,8,9]),picks=[];
- parts.forEach(p=>{const c=DGREF.filter(r=>r[0]===p&&!picks.includes(r));if(c.length)picks.push(prPk(c))});
- while(picks.length<10){const r=prPk(DGREF);if(!picks.includes(r))picks.push(r)}
- const qs=prShuf(picks).map((r,i)=>({id:"r"+i,ty:"ref",eb:"Reference",q:r[1],acc:r[2],why:r[3]}));
- const c=prPk(DGCDG);qs.push(Object.assign(adO("cdg",c[0],c[1].map(x=>[x[0],x[1]]),c[2]),{eb:"CDG 2009"}));
+ const picks=[1,2,3,4,5,6,7,8,9].map(p=>pxDraw1("dgref.p"+p,DGREF.filter(r=>r[0]===p)));picks.push(pxDraw1("dgref.x",DGREF.filter(r=>!picks.includes(r))));
+ const qs=prShuf(picks).map((r,i)=>pxRef("r"+i,r[1],r[2],r[3],r));
+ const c=pxDraw1("dgref.c",DGCDG);qs.push(pxOne("cdg",c[0],c[1],c[2],c));
  return {intro:"Open your ADR (or your tabbed copy) and find where each rule lives. Give part, chapter, section and sub-section, e.g. <b>5.4.1.1.1</b>. A deeper sub-section of the right one also counts; one level short earns half.",qs}}});
 
 // ---------- 2) Road load check ----------
@@ -194,12 +176,12 @@ const DGTUN={"(D/E)":"E","(E)":"E","(B/D)":"D","(D)":"D","(-)":""};
 const dgTunBan=L=>L===""?"No tunnel restrictions apply":L==="E"?"Category E tunnels only":L==="D"?"Category D and E tunnels":"Category C, D and E tunnels";
 const dgDesc=(it,o)=>{o=o||{};const pg=o.pg!=null?o.pg:it[4];return o.swap?`${it[1]}, UN ${it[0]}, ${it[2]}${pg?", "+pg:""}, ${it[6]}`:`UN ${it[0]} ${it[1]}, ${it[2]}${pg?", "+pg:""}, ${o.tun||it[6]}`};
 dgpAdd({k:"dgp_case",tk:"dgcase",t:"Road load check",u:DGU6,i:"truck",d:"A new mixed load every go: work out the points, then the plates, driver card, extinguishers, kit, tunnels and a document entry.",gen:()=>{
- const want=Math.random()<.55,M={1:50,2:3,3:1,4:0};let it,pts,tries=0;
- do{const n=prRi(2,4);it=adPick(DGTA.filter((x,i,a)=>a.findIndex(y=>y[0]===x[0])===i),n).map(x=>{const c=x[7]==="l"&&x[9]>=200?prRi(1,8):x[7]==="c"?prRi(2,10):x[9]>=40?prRi(2,12):prRi(2,24);return {x,c,q:c*x[9]}});pts=it.reduce((a,o)=>a+o.q*M[o.x[5]],0);tries++}while(((pts<=1000)!==!want||pts===1000)&&tries<60);
+ const want=Math.random()<.55,M={1:50,2:3,3:1,4:0};let it,pts,tries=0,pick4;
+ do{const n=prRi(2,4);if(tries%25===0)pick4=pxDraw("dgcase.g",DGTA.filter((x,i,a)=>a.findIndex(y=>y[0]===x[0])===i),4);it=prShuf(pick4).slice(0,n).map(x=>{const c=x[7]==="l"&&x[9]>=200?prRi(1,8):x[7]==="c"?prRi(2,10):x[9]>=40?prRi(2,12):prRi(2,24);return {x,c,q:c*x[9]}});pts=it.reduce((a,o)=>a+o.q*M[o.x[5]],0);tries++}while(((pts<=1000)!==!want||pts===1000)&&tries<600);
  const full=pts>1000,mass=prPk([3.5,6,7.5,12,18,26]),veh=mass<=3.5?"3.5-tonne panel van":mass<=7.5?`${mass}-tonne box van`:`${mass}-tonne rigid curtainsider`;
  const labs=new Set(it.flatMap(o=>o.x[3])),has=l=>labs.has(l);
  const food=full&&has("6.1")&&Math.random()<.7;
- const tbl=`<table class="prrec mt8"><tbody><tr><th>Goods</th><th>Packages</th><th>Quantity</th><th>TC</th></tr>${it.map(o=>`<tr><td>UN ${o.x[0]} ${esc(o.x[1].split(" (")[0])}${o.x[4]?", PG "+o.x[4]:""}</td><td>${o.c} × ${esc(o.x[8])}</td><td>${adF(o.q)} ${DGUNIT[o.x[7]]}</td><td>${o.x[5]}</td></tr>`).join("")}${food?`<tr><td>Animal feed (not dangerous)</td><td>6 sacks</td><td>150 kg</td><td>–</td></tr>`:""}</tbody></table>`;
+ const tbl=`<table class="prrec pxt mt8"><tbody><tr><th>Goods</th><th>Packages</th><th>Quantity</th><th>TC</th></tr>${it.map(o=>`<tr><td>UN ${o.x[0]} ${esc(o.x[1].split(" (")[0])}${o.x[4]?", PG "+o.x[4]:""}</td><td>${o.c} × ${esc(o.x[8])}</td><td>${adF(o.q)} ${DGUNIT[o.x[7]]}</td><td>${o.x[5]}</td></tr>`).join("")}${food?`<tr><td>Animal feed (not dangerous)</td><td>6 sacks</td><td>150 kg</td><td>–</td></tr>`:""}</tbody></table>`;
  const qs=[adN("pts","Total 1.1.3.6 points for this transport unit:","Points",pts,0,`${it.map(o=>`${adF(o.q)} × ${M[o.x[5]]}`).join(" + ")} = ${adF(pts)} (1.1.3.6.4). Compressed gases count litres of water capacity; liquefied and dissolved gases count net kg.`),
   adO("ex","Which regime applies?",[["Full ADR: over 1,000 points",full],["Small load: 1,000 points or fewer (1.1.3.6)",!full],["Full ADR only if the vehicle is over 3.5 t",0]],full?"Over 1,000: full ADR whatever the vehicle size.":"Within 1.1.3.6: most of ADR is lifted, but not all (1.1.3.6.2).")];
  qs[0].unit="points";
@@ -214,7 +196,8 @@ dgpAdd({k:"dgp_case",tk:"dgcase",t:"Road load check",u:DGU6,i:"truck",d:"A new m
  const d=prPk(it).x,good=dgDesc(d),bad=[dgDesc(d,{swap:1}),d[4]?dgDesc(d,{pg:d[4]==="II"?"III":"II"}):dgDesc(d,{pg:"II"}),dgDesc(d,{tun:{"(D/E)":"(E)","(E)":"(-)","(B/D)":"(D)","(-)":"(E)"}[d[6]]})];
  qs.push(adO("doc",`Which is the correct transport document description for the UN ${d[0]}?`,[[good,1],...bad.map(b=>[b,0])],`5.4.1.1.1: UN number, proper shipping name, labels (subsidiary in brackets), packing group if any, then the full column 15 tunnel code, in that order.`));
  if(food)qs.push(adO("food","The pesticide boxes and the animal feed share the vehicle. What does ADR require?",[["Keep them apart: a full-height partition or at least 0.8 m, unless the 6.1 packages are overpacked or covered",1],["Nothing: the food rules only apply to tanks and bulk",0],["Load the feed under the pesticide so any leak is contained",0],["Mark the feed sacks 'Not for human consumption'",0]],"7.5.4: 6.1 and 6.2 packages are kept away from food and animal feed."));
- return {intro:`<p>You're the DGSA for a distributor. Tomorrow's ${veh} (maximum mass ${mass} t) will carry these packages on a GB journey:</p>${tbl}<p class="mt8">Check the load the way a Road case study would.</p>`,qs}}});
+ pxDraw("dgcase.q",DGDTQ.concat(DGXQ,DGDCQ),2).forEach((x,i)=>qs.push(pxSit("s"+i,x)));
+ return {intro:`<p>You're the DGSA for ${pxFirm()}. Tomorrow's ${veh} (maximum mass ${mass} t) will carry these packages on a GB journey:</p>${tbl}<p class="mt8">Check the load the way a Road case study would.</p>`,qs}}});
 
 // ---------- 3) Written Road case studies ----------
 // Each: id, name, tag, sc [[heading,text]], load [[goods, packages, quantity]], q [{q, m, pts [[point,marks]], refs [accepted], a model}]
@@ -316,7 +299,7 @@ function dgcPaper(ci,tab){
  const tabs=[c.kind?"Instructions":"Scenario"].concat(c.q.map((q,i)=>`${dgcLab(c,i)}${st.dgc[c.id+i]!=null?` ${st.dgc[c.id+i]}/${q.m}`:""}`));
  let body="";
  if(tab===0)body=`<div class="card"><p class="eyebrow">${c.kind?"Practice paper":"Case study"} · ${dgcMax(c)} marks</p><h2 class="h2 mt8">${esc(c.name)}</h2>${c.sc.map(([h,t])=>`<h3 class="h3 mt">${esc(h)}</h3><p class="small mt8" style="font-size:15px;line-height:1.6">${esc(t)}</p>`).join("")}
-  ${c.load?`<h3 class="h3 mt">The load</h3><div style="overflow-x:auto"><table class="prrec mt8"><tbody><tr><th>Goods</th><th>Packaging</th><th>Quantity</th></tr>${c.load.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:""}
+  ${c.load?`<h3 class="h3 mt">The load</h3><div style="overflow-x:auto"><table class="prrec pxt mt8"><tbody><tr><th>Goods</th><th>Packaging</th><th>Quantity</th></tr>${c.load.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:""}
   <p class="small mt">${c.kind?"Answer every question. Give a reference to the sub-section wherever you can.":"Read it all twice, list every dangerous good with its Table A data, then work through the parts in order."}</p><button class="btn mt" type="button" data-tab="1">Start ${c.kind?"question 1":"part (a)"}${ic("arrow")}</button></div>`;
  else{const qi=tab-1,q=c.q[qi];
   body=`<div class="card"><div class="row" style="justify-content:space-between;gap:12px;align-items:flex-start"><p style="font-size:17px;font-weight:600;white-space:pre-line">${dgcLab(c,qi)} ${esc(q.q)}</p><span class="tag">${q.m} marks</span></div>${c.kind?"":`<p class="small mt8">Scenario: ${esc(c.name)}.</p>`}

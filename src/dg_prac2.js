@@ -91,9 +91,16 @@ const DGCE={ // entry: name, labels for document, PG data [LQ, TC, tunnel]
 const DGPR36={I:{I:"3 I",II:"3 I",III:"3 I"},II:{I:"3 I",II:"3 II",III:"3 II"},III:{I:"6.1 I",II:"6.1 II",III:"3 III"}};
 const DGPR38={I:{I:"3 I",II:"3 I",III:"3 I"},II:{I:"8 I",II:"3 II",III:"3 II"},III:{I:"8 I",II:"8 II",III:"3 III"}};
 const dgPGt=p=>({I:"PG I",II:"PG II",III:"PG III"})[p];
+const DGCLQ=[["A product is 40% acetone in water. Acetone is named in Table A and nothing else in it is dangerous.","Use the acetone entry, with SOLUTION added to the name",["Use UN 1993, because it's no longer pure acetone","It isn't dangerous goods, as it's mostly water","Use the acetone entry, but drop the packing group"],"2.1.3.3, as long as the class, state, packing group and emergency measures stay the same."],
+["You can choose between a generic entry (type B) and a general n.o.s. entry (type D). Both fit.","The generic entry, because it's more specific",["The n.o.s. entry, because it covers more hazards","Either, as long as the document says which","The one that has the longer proper shipping name"],"A before B, B before C, C before D."],
+["A lab needs to move 500 g of something that hasn't been fully classified.","Use a tentative entry, with SAMPLE added to the name",["It can't move until every test has been finished","Send it as class 9 until the results come back","Send it as non-hazardous, marked for test only"],"2.1.4: most severe packing group for the entry, no more than 2.5 kg net."],
+["A substance meets class 7 and class 8.","Class 7 comes first, without using the table",["Class 8 comes first, because it harms skin","Use the table in 2.1.3.10 to decide","It needs two UN numbers on the package"],"2.1.3.5.3 lists the hazards that always win. The table is for the rest."],
+["Which classes have no packing groups?","1, 2, 5.2, 6.2 and 7, among others",["3, 6.1 and 8, among others","Only classes 2 and 9","Every class that has a subsidiary hazard"],"Also self-reactive substances of 4.1, and articles."],
+["A new explosive needs classifying in GB.","The competent authority approves it: HSE",["The consignor does it from the data sheet","The carrier's DGSA signs it off","Any laboratory with an ISO certificate"],"Class 1 classification needs competent authority approval."],
+["The classification code in column 3b is FT1.","Flammable, with a toxic subsidiary hazard",["Flammable only, first category","Toxic, with a flammable subsidiary hazard","A gas that's flammable and toxic"],"F first, so class 3. T is the subsidiary."]];
 function dgClsGen(){
  const R=(a,b)=>prRi(a,b),pick=prPk;
- const kind=pick(["3","6.1","8","36","36","38","38"]),h3=kind==="3"||kind[0]==="3"&&kind.length>1,h6=kind==="6.1"||kind==="36",h8=kind==="8"||kind==="38";
+ const kind=pxDraw1("dgcls.k",["3","6.1","8","36","36a","38","38a"].map(x=>[x]))[0].slice(0,3).replace("a",""),two=kind==="36"||kind==="38",h3=kind==="3"||two,h6=kind==="6.1"||kind==="36",h8=kind==="8"||kind==="38";
  const P=()=>pick(["I","II","III"]);const p3=h3?P():null,p6=h6?P():null,p8=h8?P():null;
  // class 3 data
  let fp,ibp;if(p3==="I"){fp=R(-40,-5);ibp=R(20,34)}else if(p3==="II"){fp=R(-20,21);ibp=R(40,150)}else if(p3==="III"){fp=R(25,58);ibp=R(60,200)}else{fp=R(66,150);ibp=R(160,260)}
@@ -110,7 +117,7 @@ function dgClsGen(){
  const F=pick(["toluene","ethyl acetate","isopropanol"]),Tx=pick(["phenol","aniline"]),Cx=pick(["formic acid","ethanolamine"]);
  const cons=kind==="3"?[F]:kind==="6.1"?[Tx]:kind==="8"?[Cx]:kind==="36"?[F,Tx]:[F,Cx];
  const tech=`(contains ${cons.join(" and ")})`,doc=`UN ${un} ${E[0]} ${tech}, ${E[1]}, ${rp}, ${ed[2]}`;
- const data=`<table class="prrec mt8"><tbody><tr><th>Test</th><th>Result</th></tr><tr><td>Flash point (closed cup)</td><td>${fp}°C</td></tr><tr><td>Initial boiling point</td><td>${ibp}°C</td></tr><tr><td>Oral LD50</td><td>${adF(oral)} mg/kg</td></tr><tr><td>Dermal LD50</td><td>${adF(derm)} mg/kg</td></tr><tr><td>Inhalation</td><td>Not toxic by inhalation</td></tr><tr><td>Skin and metal</td><td>${skin}</td></tr></tbody></table>`;
+ const data=`<table class="prrec pxt mt8"><tbody><tr><th>Test</th><th>Result</th></tr><tr><td>Flash point (closed cup)</td><td>${fp}°C</td></tr><tr><td>Initial boiling point</td><td>${ibp}°C</td></tr><tr><td>Oral LD50</td><td>${adF(oral)} mg/kg</td></tr><tr><td>Dermal LD50</td><td>${adF(derm)} mg/kg</td></tr><tr><td>Inhalation</td><td>Not toxic by inhalation</td></tr><tr><td>Skin and metal</td><td>${skin}</td></tr></tbody></table>`;
  const qs=[];
  const o3=["Class 3, PG I","Class 3, PG II","Class 3, PG III","Not class 3"],c3=p3?"Class 3, "+dgPGt(p3):"Not class 3";
  qs.push(adO("c3","Does it meet class 3, and in which packing group?",o3.map(x=>[x,x===c3]),p3?`Flash point ${fp}°C, initial boiling point ${ibp}°C: ${c3} (2.2.3.1.3). PG I if the boiling point is 35°C or less; II if the flash point is below 23°C; III from 23 to 60°C.`:`Flash point over 60°C: not class 3 (2.2.3.1.1).`));
@@ -119,7 +126,7 @@ function dgClsGen(){
  const o8=["Class 8, PG I","Class 8, PG II","Class 8, PG III","Not class 8"],c8=p8?"Class 8, "+dgPGt(p8):"Not class 8";
  qs.push(adO("c8","Does it meet class 8, and in which packing group?",o8.map(x=>[x,x===c8]),`PG I: exposure 3 minutes or less; II: over 3 minutes to 1 hour; III: over 1 hour to 4 hours, or metal corrosion over 6.25 mm a year (2.2.8.1.5).`));
  const all=["Class 3, PG I","Class 3, PG II","Class 3, PG III","Class 6.1, PG I","Class 6.1, PG II","Class 6.1, PG III","Class 8, PG I","Class 8, PG II","Class 8, PG III"],fin=`Class ${rc}, ${dgPGt(rp)}`;
- qs.push(adO("fin","What is the final class and packing group?",[[fin,1],...prShuf(all.filter(x=>x!==fin)).slice(0,3).map(x=>[x,0])],kind.length>1?`Two hazards: read the table of precedence in 2.1.3.10 (the substance isn't a pesticide): ${p3&&("3 "+p3)} with ${kind==="36"?"6.1 "+p6:"8 "+p8} gives ${res}.`:"Only one hazard, so no precedence step."));
+ qs.push(adO("fin","What is the final class and packing group?",[[fin,1],...prShuf(all.filter(x=>x!==fin)).slice(0,3).map(x=>[x,0])],two?`Two hazards: read the table of precedence in 2.1.3.10 (the substance isn't a pesticide): ${p3&&("3 "+p3)} with ${kind==="36"?"6.1 "+p6:"8 "+p8} gives ${res}.`:"Only one hazard, so no precedence step."));
  const lab=sub?`Labels ${rc} and ${sub} (${sub} as subsidiary)`:`Label ${rc} only`,labO=[lab,sub?`Label ${rc} only`:`Labels ${rc} and ${rc==="3"?"6.1":"3"}`,sub?`Labels ${sub} and ${rc} (${rc} as subsidiary)`:`Label 9 and label ${rc}`,`Label ${rc} and the environmentally hazardous mark`];
  qs.push(adO("lab","Which labels does a package need?",labO.map((x,i)=>[x,i===0]),sub?"Primary label for the class that takes precedence, plus the subsidiary hazard label (5.2.2.1).":"One hazard, one label (5.2.2.1)."));
  const ents=prShuf(Object.keys(DGCE).filter(k=>+k!==un)).slice(0,3);
@@ -130,8 +137,9 @@ function dgClsGen(){
  qs.push(adO("lq",`Could it go as a limited quantity in 1-litre bottles? (Column 7a: ${ed[0]==="0"?"0":ed[0]})`,[["Yes: 1 litre is within the column 7a limit",lqOK],["No: the column 7a limit is less than 1 litre or zero",!lqOK],["Yes: any liquid may go as LQ under 30 kg gross",0]],lqOK?"Inner packagings up to the column 7a quantity qualify (3.4).":"Column 7a is below 1 litre (or 0, LQ not allowed)."));
  const bad=[`UN ${un} ${E[0]}, ${E[1]}, ${rp}, ${ed[2]}`,`UN ${un} ${E[0]} ${tech}, ${sub?`${sub} (${rc})`:E[1]}, ${rp==="I"?"II":"I"}, ${ed[2]}`,`${E[0]} ${tech}, UN ${un}, ${E[1]}, ${rp}, ${ed[2]}`];
  qs.push(adO("doc","Which transport document description is correct?",[[doc,1],...bad.map(b=>[b,0])],"5.4.1.1.1: UN number, name with the technical name (special provision 274), labels with the subsidiary in brackets, packing group, then the column 15 tunnel code."));
- const R1=[["The packing group criteria for class 3",["2.2.3.1.3"],h3||!h3],["The table of precedence of hazards",["2.1.3.10"],kind.length>1],["The packing group criteria for class 6.1",["2.2.61.1.7"],h6],["The packing group criteria for class 8",["2.2.8.1.5"],h8]].filter(r=>r[2]);
- prShuf(R1).slice(0,2).forEach((r,i)=>qs.push({id:"rf"+i,ty:"ref",eb:"Reference",q:r[0],acc:r[1],why:"Give the full sub-section."}));
- const desc=kind.length>1?"a two-hazard liquid":"a liquid";
+ const R1=[["The packing group criteria for class 3",["2.2.3.1.3"],h3||!h3],["The table of precedence of hazards",["2.1.3.10"],two],["The packing group criteria for class 6.1",["2.2.61.1.7"],h6],["The packing group criteria for class 8",["2.2.8.1.5"],h8]].filter(r=>r[2]);
+ prShuf(R1).slice(0,2).forEach((r,i)=>qs.push(pxRef("rf"+i,`Give the ADR reference: ${r[0].charAt(0).toLowerCase()+r[0].slice(1)}`,r[1],"Give the full sub-section.")));
+ pxDraw("dgcls.q",DGCLQ,2).forEach((x,i)=>qs.push(pxSit("s"+i,x)));
+ const desc=two?"a two-hazard liquid":"a liquid";
  return {intro:`<p>A customer sends a new product, <b>${desc}</b> that isn't a pesticide, for transport in 200-litre drums. Main constituents: ${cons.join(" and ")}. The safety data sheet gives these test results:</p>${data}<p class="mt8">Classify it the way the All classes paper expects: each hazard, its packing group, then precedence, entry, labels and document entry.</p>`,qs}}
 dgpAdd({k:"dgp_cls",tk:"dgcls",t:"Classify from test data",u:(typeof DGU!=="undefined"&&DGU.length>1)?DGU[1]+1:19,i:"flame",nw:"product",d:"New test data every go: find each hazard's packing group, apply precedence, then the entry, labels, packaging and document.",gen:dgClsGen});
