@@ -14,7 +14,7 @@ function bTabs(){const un=G.phone.filter(m=>!m.read||m.ans==null&&bNeedsAns(m)).
 const bNeedsAns=m=>m.kind==="def"||m.kind==="gd"||m.kind==="staff"||m.kind==="hol"||m.kind==="quit"||String(m.kind||"").startsWith("fm:");
 // ---------- start, setup ----------
 function bStartScr(){const s=bLoad();
- return `<div class="gstart"><div class="ghero">${bLorry("artic",{u:1.5})}</div><h1 class="h2">Transport Boss</h1><p class="muted">Build a haulage firm from nothing and run it to real UK rules. Cut corners and you'll answer to the traffic commissioner.</p>
+ return `<div class="gstart"><div class="ghero">${bLorry("artic",{u:1.5})}</div><h1 class="h2">Transport Boss</h1><a class="tjent mt8" href="#job" style="background-image:url(job/title_l.webp?v=1)"><small>New</small><b>The Job</b><span>Work a real day as the new transport manager at somebody else's firm.</span></a><h3 class="gh">Run your own firm</h3><p class="muted">Build a haulage firm from nothing and run it to real UK rules. Cut corners and you'll answer to the traffic commissioner.</p>
  <div class="gfeat"><span>${ic("doc")}Get licensed</span><span>${ic("pound")}Price the work</span><span>${ic("truck")}Run live days</span><span>${ic("phone2")}Take the calls</span><span>${ic("wrench2")}Pass DVSA visits</span><span>${ic("shield")}Face the TC</span></div>
  ${s&&!s.over?`<button type="button" class="btn wide" data-a="cont">Continue: ${s.stage==="setup"?"setting up":bfds(s.day)}</button><h3 class="gh">Or start a new firm</h3>`:`<h3 class="gh">Choose how hard</h3>`}
  <div class="bdiff">${BDIFF.map((x,i)=>`<button type="button" class="bopt" data-a="new" data-v="${i}"><b>${x.n}</b><span>${esc(x.d)} Start with ${gmoney(x.cash)}.</span></button>`).join("")}</div>

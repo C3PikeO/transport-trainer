@@ -75,6 +75,7 @@ renderToday=function(){
  ${DGU.length?(()=>{const gT=CKEYS("dgsa"),gD=gT.filter(k=>tInfo(k).base===100).length;return crow("DGSA safety adviser",cPct(DGU),cSub(gD,gT),"#learn/dgsa")})():""}
  ${P2U.length?(()=>{const pT=CKEYS("p2"),pD=pT.filter(k=>tInfo(k).base===100).length;return crow("PRINCE2 Foundation",cPct(P2U),cSub(pD,pT),"#learn/p2")})():""}</section>
  ${ec}
+ <a class="tjent" href="#job" style="background-image:url(job/title_l.webp?v=1)"><small>New</small><b>The Job</b><span>Your first day as a transport manager. Eight lorries, one desk, and paperwork that doesn't add up.</span></a>
  <a class="card hrow hgame" href="#game"><span class="hri">${ic("truck")}</span><span class="hrt"><b>Put it into practice</b><span>Transport Boss: run your own haulage firm with what you've learned.</span></span>${ic("arrow")}</a>
  </div></div></div>`;
  const V=$("#v-today");
@@ -96,6 +97,7 @@ renderToday=function(){
  s.insertAdjacentHTML("beforeend",`<div class="hmore"><h2 class="h3">More ways to practise</h2><div class="mt8">${HUB([
   {h:"scenarios",c:"var(--purple)",i:"clock",t:"Scenarios",d:"Short real-world situations: is it legal, what do you do?"},
   {h:"tools",c:"var(--rest)",i:"wrench",t:"Tools and plans",d:"Calculators, checklists, your exam plan and your plan to February 2028"},
-  {h:"game",c:"var(--green)",i:"truck",t:"Transport Boss",d:"Run your own haulage firm using everything you've learned"}])}</div></div>`)}}
+  {h:"job",c:"var(--green)",i:"doc",t:"The Job",d:"Your first day as a transport manager, minute by minute"},
+  {h:"game",c:"var(--green)",i:"truck",t:"Run your own firm",d:"Transport Boss: build a haulage firm using everything you've learned"}])}</div></div>`)}}
 // flashcards carry the colour of the question's unit
 {const _rC=renderC;renderC=function(){_rC();const f=$("#flash"),q=cdeck&&cdeck[ci];if(!f||!q)return;f.className=f.className.replace(/\bm\d+\b/g,"").trim()+" "+MC(q.t)}}

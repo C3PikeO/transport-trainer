@@ -306,7 +306,7 @@ function openLesson(k,all){
  LCUR={k,sc,i,ans:{},all,dir:1,ord:{}};document.body.classList.add("focus");$("#v-session").hidden=false;drawL();
 }
 function lGo(d){const L=LCUR;if(!L)return;const ni=Math.max(0,Math.min(L.sc.length-1,L.i+d));if(ni===L.i)return;L.dir=d;L.i=ni;lpos[L.k]=ni>=L.sc.length-1?0:ni;lsave();drawL();scrollTo(0,0)}
-function lClose(){const k=LCUR&&LCUR.k;LCUR=null;location.hash=LFROM==="game"?"game":"learn/"+(k||"")}
+function lClose(){const k=LCUR&&LCUR.k;LCUR=null;location.hash=LFROM?LFROM:"learn/"+(k||"")}
 function lFinish(k){const first=!(st.learn[k]&&st.learn[k].r);if(first)addXP(20);st.learn[k]=Object.assign({},st.learn[k],{r:1});lpos[k]=0;lsave();save();refresh();return first}
 function lQ(scr,idx){const q=scr.s.q,L=LCUR,a=L.ans[idx],opts=[q[1],q[2],q[3],q[4]],ord=L.ord[idx]||(L.ord[idx]=[0,1,2,3].sort(()=>Math.random()-.5));
  return `<div class="opts">${ord.map((j,n)=>`<button class="opt${a!=null?(j===0?" right":j===a?" wrong":" dim"):""}" type="button" data-lq="${idx}" data-j="${j}"${a!=null?" disabled":""}><span class="k">${n+1}</span><span>${esc(opts[j])}</span></button>`).join("")}</div>`}
@@ -345,7 +345,7 @@ function drawL(){
  }
  const on=(id,f)=>{const e=$("#"+id);if(e)e.addEventListener("click",f)};
  on("lx",lClose);on("lnext",()=>lGo(1));on("lprev",()=>lGo(-1));
- on("lfin",()=>{lFinish(k);location.hash=LFROM==="game"?"game":"learn/"+k});
+ on("lfin",()=>{lFinish(k);location.hash=LFROM?LFROM:"learn/"+k});
  on("lchk",()=>{LCUR=null;document.body.classList.remove("focus");location.hash="learn/"+k;setTimeout(()=>startCheck(k),60)});
  V.querySelectorAll("[data-lq]").forEach(b=>b.addEventListener("click",()=>lAns(+b.dataset.lq,+b.dataset.j)));
 }
