@@ -1,0 +1,12 @@
+# is the best reply always the longest (or shortest) one? Aim for neither
+from playwright.sync_api import sync_playwright
+with sync_playwright() as p:
+    b=p.chromium.launch();g=b.new_page()
+    g.add_init_script("localStorage.setItem('tt_job_tut','1');localStorage.setItem('tt_job_done1','1');localStorage.setItem('tt_job_snd','0')")
+    g.goto('http://localhost:8811/index.html#job');g.wait_for_timeout(500);g.click('[data-tj=newweek]');g.wait_for_timeout(100)
+    for l in g.evaluate(r"""()=>{const J=__tj;J.tjNewDay();const s=J.TJ.s,L=[],k='dean',v=Object.keys(J.TJV).find(v=>J.TJV[v].t==='r');s.c[k].v=v;s.c[k].eta=500;for(const kd of ['bd','hrs','scr','flt','ref','dash','jam','tfl','a12','qbk','fol','cld','hrt','cyc','adb','fcd','wnd'])L.push({kd,k,v,dn:250,hm:30});L.push({kd:'prc',p0:420,c0:365,q0:380});s.evq=L;for(const kd of ['tl','med','eye','drink','baby','kid'])s.pb.push({i:s.pb.length,kd,k,v:''});
+const ids=L.map((x,i)=>'ev:'+i).concat(s.pb.filter(p=>J.TJKD[p.kd].hp).map(p=>'pb:'+p.i),['cl2','cl2b','cl2c','bev2','bev2b','bev2c','col','colb','colc','tyl','tylb','tylc','cl4','cl4b','cl4c','mk5','mk5b','mk5c','cl5','cl5b','cl5c'].map(x=>x+':0'));const out=[];let n=0,m=0;
+const val=o=>{const kp=JSON.stringify(s),l=s.res.length;let v=null;const t0=JSON.stringify(s.res);if(o.do)o.do();const r=J.TJ.s.res.filter(r=>!t0.includes(JSON.stringify(r)));if(r.length)v=r[0].o;const q=JSON.parse(kp);for(const x in s)delete s[x];Object.assign(s,q);J.reload();return v};
+for(const id of ids){const T=J.tjTx(id);for(const a in T.n){const O=T.n[a].o;if(O.length<2)continue;const V=O.map(val);if(V.every(x=>x===null))continue;const b=Math.max(...V.map(x=>x??-1)),W=O.filter((o,i)=>(V[i]??-1)<b&&V[i]!==null),B=O.filter((o,i)=>V[i]===b);if(!W.length)continue;n++;if(Math.max(...B.map(o=>o.t.length))<Math.min(...W.map(o=>o.t.length)))window.__sh=(window.__sh||0)+1;const mw=Math.max(...W.map(o=>o.t.length)),mb=Math.min(...B.map(o=>o.t.length));if(mb>mw){m++;out.push(id+' '+(L[+id.slice(3)]||{}).kd+' '+a+' +'+(mb-mw)+' | '+B.map(o=>o.t).join(' / ')+' || '+W.map(o=>o.t).join(' / '))}}}
+let mn=0,mm=0;for(const k in J.TJML){const o=J.TJML[k]().o;if(!o)continue;mn++;const b=o.reduce((a,x)=>x[2]>a[2]?x:a);if(o.every(x=>x===b||x[0].length<b[0].length)){mm++;out.push('MAIL '+k+' '+o.map(x=>x[0].length+':'+x[2]))}}return[n+' choices, best is longest in '+m+', shortest in '+window.__sh,'mail '+mm+'/'+mn].concat(out)}"""):print(l[:420])
+    b.close()
