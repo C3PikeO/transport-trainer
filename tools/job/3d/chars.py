@@ -14,6 +14,9 @@ C={
  'imran':dict(skin='#a87048',hair='#17110f',hs='short',brow='#17110f',top='hivis',tc='#ff7a1a',beard='#1d1512',wide=1.0),
  'mick':dict(skin='#d99b7d',hair='#6f6a66',hs='short',brow='#5c5652',top='overall',tc='#2b4a78',beard='#807b77',wide=1.04,nose=1.1,smudge=1),
  'helen':dict(skin='#7a4c34',hair='#140e0d',hs='afro',brow='#140e0d',top='jumper',tc='#7b3f8c',lash=1,lip='#8a3e43',headset=1),
+ 'tc':dict(skin='#e6bba0',hair='#8c8886',hs='bob',brow='#6f6a68',top='jumper',tc='#1c2742',glasses='#17181c',lash=1,lip='#a8524e',ear=0),
+ 'tyler':dict(skin='#f0c3a6',hair='#d9b36a',hs='short',brow='#a88645',top='jumper',tc='#3f8f63',freck=1,wide=.95,young=1),
+ 'colin':dict(skin='#dba98c',hair='#75685c',hs='swept',brow='#5f544a',top='jumper',tc='#6d5a44',tache='#75685c',glasses='#6b4a2a',wide=1.0),
  'officer':dict(skin='#e4b093',hair='#2c2320',hs='short',brow='#2c2320',top='hivis',tc='#d8f000',wide=1.0,glasses='#222222'),
 }
 HR=.30 # head radius

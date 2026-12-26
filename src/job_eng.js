@@ -5,10 +5,10 @@ const tjClk=m=>{m=Math.floor(m);return String(Math.floor(m/60)%24).padStart(2,"0
 const tjFirst=k=>k==="shaz"?"Shaz":TJC[k].n.split(" ")[0];
 const TJVS=Object.keys(TJV).sort();
 const tjArtic=v=>TJV[v]&&TJV[v].t==="a";
-function tjNew(){const c={};for(const k in TJR)c[k]={v:TJR[k].v,st:"home",arr:TJR[k].arr,since:0};c.marek.arr=99999;
-return{v:1,t:TJDAY.start,ev:{},mk:{},f:{clive:0,nerve:0},c,veh:{},fx:{},mick:[],fired:{},log:[],post:{},missed:[],asked:{},shown:{},tom:{},relax:0,over:0,topics:0}}
+function tjNew(){tjReset0();const c={};for(const k in TJR)c[k]={v:TJR[k].v,st:"home",arr:TJR[k].arr,since:0};c.marek.arr=99999;
+return{v:1,t:TJDAY.start,ev:{},mk:{},f:{clive:0,nerve:0},c,veh:{},fx:{},mick:[],fired:{},log:[],post:{},missed:[],asked:{},shown:{},tom:{},relax:0,over:0,topics:0,day:1,g:tjGNew(),cash:[],res:[],carry:[]}}
 function tjSave(){if(TJ.s&&TJ.s.tut)return;try{localStorage.setItem(TJK,JSON.stringify(TJ.s))}catch(e){}}
-function tjLoad(){try{const s=JSON.parse(localStorage.getItem(TJK)||"null");return s&&s.v===1&&s.c&&s.c.marek?s:null}catch(e){return null}}
+function tjLoad(){try{const s=JSON.parse(localStorage.getItem(TJK)||"null");if(!(s&&s.v===1&&s.c))return null;if(!s.g){if(!s.c.marek)return null;s.g=tjGNew();s.day=1;s.cash=s.cash||[];s.res=[]}return s}catch(e){return null}}
 function tjLog(t,x){TJ.s.log.push([Math.floor(TJ.s.t),t,x||""]);if(TJ.s.log.length>80)TJ.s.log.shift()}
 // ---------- evidence: [text for the notebook, area v h l p c, lesson]
 const TJE={
@@ -90,27 +90,28 @@ function tjRonOk(){const c=TJ.s.c.ron;return c.st==="out"?!c.faults.includes("ty
 // who is carrying the run that started out as k's
 function tjDrvOf(k){const s=TJ.s;const d=Object.keys(s.c).find(x=>(s.c[x].run||x)===k);return d&&s.c[d].st!=="home"&&s.c[d].eta?s.c[d]:null}
 function tjStep(){const s=TJ.s;if(!s||s.over||s.tut)return;
-for(const k in s.c){const c=s.c[k];if(c.st==="home"&&c.arr<=s.t){c.st="wait";c.since=s.t;tjKnock(k);TJ.ui.stop=1}if(c.st==="out"&&s.t>=c.back){c.st="done";const v=c.v;if(s.veh[v]&&s.veh[v].drv===k)delete s.veh[v];tjLog(tjFirst(k)+" is back in with "+v+".")}
+for(const k in s.c){const c=s.c[k];if(c.st==="home"&&c.arr<=s.t){if(TJR[k].spare&&!c.run){c.st="hold";c.since=s.t;continue}c.st="wait";c.since=s.t;tjKnock(k);TJ.ui.stop=1}tjPaid(k);if(c.st==="out"&&s.t>=c.back){c.st="done";const v=c.v;if(s.veh[v]&&s.veh[v].drv===k)delete s.veh[v];tjLog(tjFirst(k)+" is back in with "+v+".")}
 if(c.st==="wait"&&s.t-c.since>25&&!c.nag&&s.t<480){c.nag=1;tjToast(tjFirst(k)+" is getting fed up","At the hatch since "+tjClk(c.since)+".","hatch")}}
 tjMickTick();
 if(TJ.ui.talk||TJ.ui.ring||TJ.ui.ins&&TJ.ui.ins.length)return;
-for(const x of TJX){if(s.fired[x.id])continue;if(x.w(s)){s.fired[x.id]=Math.floor(s.t)||1;TJ.ui.stop=1;x.d(s);tjSave();if(TJ.ui.talk||TJ.ui.ring)return}}}
+for(const x of tjXs()){if(s.fired[x.id])continue;if(x.w(s)){s.fired[x.id]=Math.floor(s.t)||1;TJ.ui.stop=1;x.d(s);tjSave();if(TJ.ui.talk||TJ.ui.ring)return}}}
 function tjPass(m){const s=TJ.s;if(!s||s.tut)return;for(let i=0;i<m;i++){s.t+=1;tjStep()}tjSave()}
 // answering, missing and returning calls
 function tjRing(id,n){if(!id)return;TJ.ui.ring={id,n:n||"a",t:TJ.s.t,at:Date.now()};tjSfx("ring");TJ.ui.stop=1;tjPaint()}
-function tjMiss(){const r=TJ.ui.ring;if(!r)return;TJ.ui.ring=null;tjSfx("off");const s=TJ.s;if(r.id==="bridge"){s.f.bridge="hit";s.f.bridgeMiss=1;tjLog("Bev rang and nobody answered. She went under the bridge.","");tjToast("Bev has hit the bridge","She rang you, and nobody picked up.","phone")}else if(r.id==="marek1"||r.id==="marek2"){s.f.marek="early"}else s.missed.push([r.id,r.n]);tjSave();tjPaint()}
+function tjMiss(){const r=TJ.ui.ring;if(!r)return;TJ.ui.ring=null;tjSfx("off");const s=TJ.s;if(s.gen&&tjMissG(r)){tjSave();tjPaint();return}if(r.id==="bridge"){s.f.bridge="hit";s.f.bridgeMiss=1;tjLog("Bev rang and nobody answered. She went under the bridge.","");tjToast("Bev has hit the bridge","She rang you, and nobody picked up.","phone")}else if(r.id==="marek1"||r.id==="marek2"){s.f.marek="early"}else s.missed.push([r.id,r.n]);tjSave();tjPaint()}
 function tjFlag(f){if(!f)return;const s=TJ.s;for(const k in f){if(k==="clive"||k==="nerve")s.f[k]=(s.f[k]||0)+f[k];else s.f[k]=f[k]}
 if(f.fakeAct==="stop"){for(const k in s.c){const c=s.c[k];if(c.st==="out"&&(c.faults||[]).includes("fake")){c.st="parked";c.pk=Math.floor(s.t);s.veh[c.v]={loc:"parked"}}}tjLog("You had the uninspected lorries parked up where they were.")}
 if(f.fakeAct==="finish"){for(const k in s.c){const c=s.c[k];if(c.st==="out"&&(c.faults||[]).includes("fake"))c.back=Math.min(c.back,Math.max(c.eta,s.t)+90)}}
-if(f.recall07){for(const k in s.c){const c=s.c[k];if(c.st==="out"&&c.v==="07"){c.back=s.t+Math.min(75,s.t-c.left+5);c.recalled=1;c.eta=99999}}s.f.avon=s.f.avon||"late"}
+if(f.recall07){for(const k in s.c){const c=s.c[k];if(c.st==="out"&&c.v===tjRo("07")){c.back=s.t+Math.min(75,s.t-c.left+5);c.recalled=1;c.eta=99999}}s.f.avon=s.f.avon||"late"}
 if(f.marekSafe&&s.c.marek.st==="out"){s.c.marek.st="parked";s.c.marek.pk=Math.floor(s.t);s.veh[s.c.marek.v]={loc:"parked"}}
-if(f.bridge==="hit"){tjLog("Bev hit the railway bridge at Shaw Road.");}
+if(f.stop==="tyre")tjCash(-420,"Roadside tyre call-out for 02");if(f.stop==="over")tjCash(-280,"Overweight lorry stopped on the A419");if(f.kyleStop)tjCash(-600,"Recovering a lorry from the M4");if(f.marekSafe)tjCash(-160,"Relief driver");if(f.avon==="bad")tjCash(-200,"Avonmead's charge for a missed slot");if(f.inspect&&!s.gen)tjCash(-380,"Two safety inspections");
+if(f.bridge==="hit"){tjCash(-13000,"The railway's bill for the bridge",1);tjLog("Bev hit the railway bridge at Shaw Road.");}
 if(f.kyleStop){s.c.kyle.st="parked";s.c.kyle.pk=Math.floor(s.t);s.veh[s.c.kyle.v]={loc:"parked"}}
 if(f.stop==="tyre"&&s.c.ron.st==="out"){s.c.ron.st="parked";s.c.ron.pk=Math.floor(s.t);s.veh[s.c.ron.v]={loc:"parked"}}
 if(f.stop==="tyre"||f.stop==="over")s.f.prohib=(s.f.prohib||0)+1;
 tjSave()}
 // ---------- tomorrow's board
-const TJTM=[{k:"a",to:"Avonmouth",cust:"Avonmead Foods",start:285,t:"a"},{k:"b",to:"Exeter",cust:"Bricks, second half",start:360,t:"a"},{k:"c",to:"Cardiff",cust:"Paper",start:390,t:"a"},{k:"d",to:"Reading",cust:"Roof tiles",start:405,t:"r"},{k:"e",to:"Bristol",cust:"Groceries",start:420,t:"r"}];
+let TJTM=[{k:"a",to:"Avonmouth",cust:"Avonmead Foods",start:285,t:"a"},{k:"b",to:"Exeter",cust:"Bricks, second half",start:360,t:"a"},{k:"c",to:"Cardiff",cust:"Paper",start:390,t:"a"},{k:"d",to:"Reading",cust:"Roof tiles",start:405,t:"r"},{k:"e",to:"Bristol",cust:"Groceries",start:420,t:"r"}];
 const TJFIN={imran:950,ron:905,gary:850,kyle:830,dean:760,shaz:845,bev:790,marek:1010};
 function tjFin(k){const s=TJ.s,c=s.c[k];if(c.st==="home"||c.st==="wait"||c.st==="hold")return 720;return Math.max(TJFIN[k],c.back&&c.back<9999?Math.round(c.back+20):0,s.f.marekSafe&&k==="marek"?700:0)}
 // "" = fine, else the reason it isn't

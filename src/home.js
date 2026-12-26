@@ -75,7 +75,7 @@ renderToday=function(){
  ${DGU.length?(()=>{const gT=CKEYS("dgsa"),gD=gT.filter(k=>tInfo(k).base===100).length;return crow("DGSA safety adviser",cPct(DGU),cSub(gD,gT),"#learn/dgsa")})():""}
  ${P2U.length?(()=>{const pT=CKEYS("p2"),pD=pT.filter(k=>tInfo(k).base===100).length;return crow("PRINCE2 Foundation",cPct(P2U),cSub(pD,pT),"#learn/p2")})():""}</section>
  ${ec}
- <a class="tjent" href="#job" style="background-image:url(job/title_l.webp?v=1)"><small>New</small><b>The Job</b><span>Your first day as a transport manager. Eight lorries, one desk, and paperwork that doesn't add up.</span></a>
+ <a class="tjent" href="#job" style="background-image:url(job/title_l.webp?v=1)"><small>New</small><b>The Job</b><span>Your first week as a transport manager. Then DVSA come to visit, and then there's the public inquiry.</span></a>
  <a class="card hrow hgame" href="#game"><span class="hri">${ic("truck")}</span><span class="hrt"><b>Put it into practice</b><span>Transport Boss: run your own haulage firm with what you've learned.</span></span>${ic("arrow")}</a>
  </div></div></div>`;
  const V=$("#v-today");

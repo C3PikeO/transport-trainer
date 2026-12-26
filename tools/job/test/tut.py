@@ -17,7 +17,7 @@ with sync_playwright() as p:
             if g.locator('#tjtalk [data-tj=endtalk]').count():tap('#tjtalk [data-tj=endtalk]');g.wait_for_timeout(100);return
             if g.locator('#tjtalk .tjtk').count():tap('#tjtalk .tjcap' if g.locator('#tjtalk .tjcap').count() else '#tjtalk .tjfon');g.wait_for_timeout(50)
             else:return
-    tap('[data-tj=new]');g.wait_for_timeout(300);print(er[:2],g.evaluate('__tj.TJ.ui.scr'));shot('caps',5200);tap('[data-tj=capsnext]');shot('text',900);[tap('#tjtalk .tjfon') for _ in range(5)];shot('text2',500);tap('[data-tj=endtalk]')
+    tap('[data-tj=newweek],[data-tj=newask]');g.wait_for_timeout(300);print(er[:2],g.evaluate('__tj.TJ.ui.scr'));shot('caps',5200);tap('[data-tj=capsnext]');shot('text',900);[tap('#tjtalk .tjfon') for _ in range(5)];shot('text2',500);tap('[data-tj=endtalk]')
     shot('dark',900);tap('[data-tj=lights]');shot('flick',420);shot('hello',1200);talk(['pitch' if 0 else 'sit in the dark','Where do I start','Go on, then'])
     shot('hatch1');tap('[data-tj="go:hatch"]');shot('dave',900);tap('[data-tj="doc:tutA"]');shot('sheet');tap('#tjdoc .tjl');shot('wrong',500);tap('#tjdoc .tjl >> nth=3');shot('right');tap('#tjdoc .tjx');shot('back');tap('#tjpan .tjbk');shot('files');tap('[data-tj="go:cab"]');shot('file');tap('[data-tj="doc:tutB"]');g.wait_for_timeout(500);tap('#tjdoc .tjl >> nth=2');shot('insight',900);tap('[data-tj=insok]');shot('tell')
     if W<800:g.mouse.click(W/2,H-30);g.wait_for_timeout(200);shot('nope',150)
