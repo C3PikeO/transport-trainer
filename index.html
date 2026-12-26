@@ -27017,7 +27017,7 @@ function tjUnlock(){if(TJAU)return;try{TJAU=new Audio();TJAU.preload="auto";TJAU
 function tjMouth(){const s=TJ.ui.say;if(!s)return 0;const t=s.snd&&TJAU?TJAU.currentTime:(performance.now()-s.t0)/1000;if(!s.v)return (performance.now()/140|0)%2*2;return +(s.v[1][Math.floor(t/.08)]||0)}
 
 // ===== The Job: screens. #tj is a full-screen layer over the app (route #job). Layers: room, panel, document, talk, ring, toasts. =====
-const TJVV="1";const tjQ=(s,r)=>(r||document).querySelector(s);
+const TJVV="2";const tjQ=(s,r)=>(r||document).querySelector(s);
 const tjImg=n=>`job/${n}.webp?v=${TJVV}`;
 const tjPort=()=>innerWidth/innerHeight<.95;
 const tjLight=()=>{const t=TJ.s?TJ.s.t:330;return t<450?"night":t<510?"dawn":"day"};
