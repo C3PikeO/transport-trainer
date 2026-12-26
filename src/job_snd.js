@@ -1,7 +1,7 @@
-// ===== The Job: sound. Made in the browser (rain, phone, keys, engine, pen, music); voices are job/v/<id>.mp3 with mouth levels in TJVO (src/job_voice.js, generated) =====
-let TJAC=null,TJRN=null,TJMU=null,TJAU=null;
+// ===== The Job: sound. Made in the browser (rain, phone, keys, engine, pen, music); no voices, lines are typed on screen =====
+let TJAC=null,TJRN=null,TJMU=null;
 const tjOpt=k=>{try{return localStorage.getItem("tt_job_"+k)}catch(e){return null}},tjSet=(k,v)=>{try{localStorage.setItem("tt_job_"+k,v)}catch(e){}};
-const tjSndOn=()=>tjOpt("snd")!=="0",tjVoxOn=()=>tjOpt("vox")!=="0",tjMusOn=()=>tjOpt("mus")!=="0";
+const tjSndOn=()=>tjOpt("snd")!=="0",tjMusOn=()=>tjOpt("mus")!=="0";
 function tjAc(){try{TJAC=TJAC||new (window.AudioContext||window.webkitAudioContext)();if(TJAC.state==="suspended")TJAC.resume();return TJAC}catch(e){return null}}
 const TJNB={};function tjNoise(sec){const A=TJAC;if(TJNB[sec])return TJNB[sec];const b=A.createBuffer(1,A.sampleRate*sec,A.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return TJNB[sec]=b}
 function tjTone(f,t,d,g,type,to){const A=TJAC,o=A.createOscillator(),v=A.createGain();o.type=type||"sine";o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+.012);v.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(v).connect(A.destination);o.start(t);o.stop(t+d+.03)}
@@ -19,6 +19,10 @@ if(k==="stamp"){tjTone(120,t,.16,.3,"sine",50);tjPuff(t,.07,.16,700,1)}
 if(k==="post"){tjPuff(t,.25,.09,1500,.6);tjTone(140,t+.22,.12,.18,"sine",70)}
 if(k==="ins"){[523,784,1046].forEach((f,i)=>tjTone(f,t+i*.11,.55,.05))}
 if(k==="bad"){tjTone(196,t,.5,.09,"sawtooth",98);tjTone(147,t+.12,.7,.08,"sawtooth",73)}
+if(k==="switch"){tjPuff(t,.05,.2,1800,1);tjTone(160,t,.06,.2,"square",80);[.12,.2,.34].forEach(o=>tjTone(120,t+o,.05,.03,"sawtooth"));tjTone(100,t+.45,1.4,.012,"sawtooth")}
+if(k==="pop"){tjTone(520,t,.12,.07,"sine",980)}
+if(k==="nope"){tjTone(210,t,.12,.07,"square",160)}
+if(k==="win"){[523,659,784,1046,784,1046].forEach((f,i)=>{tjTone(f,t+i*.12,i>4?.9:.22,.06,"triangle");tjTone(f/2,t+i*.12,.2,.03)})}
 if(k==="good"){[659,880].forEach((f,i)=>tjTone(f,t+i*.1,.3,.05))}
 if(k==="door"){tjPuff(t,.22,.1,300,1);tjTone(90,t+.14,.14,.2,"sine",55)}
 if(k==="boot"){for(let i=0;i<6;i++)tjPuff(t+i*.36,.1,.12,420,1.2)}
@@ -30,16 +34,13 @@ const A=tjAc();if(!A)return;if(!TJRN){const s=A.createBufferSource(),f=A.createB
 // slow piano-like music for the title, the letter and the end of the day
 const TJCH=[[146.8,220,261.6,349.2],[116.5,174.6,220,293.7],[130.8,196,246.9,329.6],[110,164.8,220,277.2]];
 function tjMusic(on){if(!on||!tjMusOn()||!tjSndOn()){if(TJMU){clearInterval(TJMU);TJMU=null}return}if(TJMU)return;const A=tjAc();if(!A)return;let b=0;const bar=()=>{if(A.state!=="running")return;const c=TJCH[b++%4],t=A.currentTime+.05;tjTone(c[0]/2,t,4.6,.05);c.forEach((f,i)=>{tjTone(f,t+i*.42,3.2,.026,"triangle");tjTone(f*2,t+i*.42,1.2,.008)});if(b%2)tjTone(c[2]*2,t+2.4,2.2,.018,"triangle")};bar();TJMU=setInterval(bar,3900)}
-// ---------- voices
+// ---------- reading, not listening: a line types itself out, the mouth moves while it does, then it waits for you
 const tjId=l=>{let h=5381;for(const c of l[0]+"|"+l[1])h=(h*33^c.charCodeAt(0))>>>0;return h.toString(36)};
-const tjVo=l=>typeof TJVO==="undefined"?null:TJVO[tjId(l)];
-function tjStopVoice(){if(TJAU){TJAU.onended=null;TJAU.onerror=null;try{TJAU.pause()}catch(e){}}clearTimeout(TJ.ui.vt);TJ.ui.say=null}
-// plays a line, then calls back. Works without sound: a timer about as long as reading it.
-function tjVoice(l,done){tjStopVoice();const v=tjVo(l),words=l[1].split(" ").length;const tok=TJ.ui.say={l,v,t0:performance.now(),snd:0};const end=()=>{if(TJ.ui.say!==tok)return;TJ.ui.say=null;done&&done()};
-const quiet=()=>{clearTimeout(TJ.ui.vt);TJ.ui.vt=setTimeout(end,(v?v[0]*1000:900+words*290)+350)};
-if(!v||!tjVoxOn())return quiet();
-if(!TJAU){TJAU=new Audio();TJAU.preload="auto"}const a=TJAU;a.onended=()=>{TJ.ui.vt=setTimeout(end,280)};a.onerror=quiet;a.src=`job/v/${tjId(l)}.mp3?v=${TJVV}`;tok.snd=1;const p=a.play();if(p&&p.catch)p.catch(()=>{if(TJ.ui.say===tok){tok.snd=0;quiet()}})}
-// phones only let sound start from a tap: open the voice player on the first one
-function tjUnlock(){if(TJAU)return;try{TJAU=new Audio();TJAU.preload="auto";TJAU.src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";const p=TJAU.play();p&&p.catch(()=>{})}catch(e){}}
-// 0 to 3: how open the mouth is right now
-function tjMouth(){const s=TJ.ui.say;if(!s)return 0;const t=s.snd&&TJAU?TJAU.currentTime:(performance.now()-s.t0)/1000;if(!s.v)return (performance.now()/140|0)%2*2;return +(s.v[1][Math.floor(t/.08)]||0)}
+const tjCalm=()=>{try{return matchMedia("(prefers-reduced-motion:reduce)").matches}catch(e){return false}};
+function tjHush(){clearTimeout(TJ.ui.vt);TJ.ui.say=null}
+function tjSay(l,done){tjHush();TJ.ui.say={l,t0:performance.now(),done};if(tjCalm())setTimeout(tjSaid,0)}
+function tjSaid(){const s=TJ.ui.say;if(!s)return false;TJ.ui.say=null;s.done&&s.done();return true}
+const tjReadMs=l=>Math.max(2400,900+l[1].split(" ").length*270);
+const tjTy=l=>TJ.ui.say&&TJ.ui.say.l===l?`<span class="tya"></span><span class="tyb">${esc(l[1])}</span>`:esc(l[1]);
+function tjType(){const s=TJ.ui.say;if(!s)return;const n=Math.floor((performance.now()-s.t0)/21),t=s.l[1];if(n>=t.length){tjSaid();return}document.querySelectorAll("#tj .tya").forEach(a=>{const b=a.nextSibling;if(b&&a.textContent.length+b.textContent.length===t.length){a.textContent=t.slice(0,n);b.textContent=t.slice(n)}})}
+function tjMouth(){const s=TJ.ui.say;return s?[1,3,2,0,3,1,2][Math.floor((performance.now()-s.t0)/95)%7]:0}

@@ -5,7 +5,7 @@ AUD="""()=>{const r=[];const T=document.querySelector('#tj');const vis=e=>{const
 with sync_playwright() as p:
     b=p.chromium.launch();g=b.new_page(viewport={'width':W,'height':H});er=[];n=[0]
     g.on('pageerror',lambda e:er.append(str(e)));g.on('response',lambda r:er.append(f'{r.status} {r.url}') if r.status>=400 else None)
-    g.add_init_script("localStorage.setItem('tt_job_vox','0');localStorage.setItem('tt_job_snd','0');localStorage.setItem('tt_job_relax','1')")
+    g.add_init_script("localStorage.setItem('tt_job_tut','1');localStorage.setItem('tt_job_snd','0');localStorage.setItem('tt_job_relax','1')")
     g.goto('http://localhost:8811/index.html#job');g.wait_for_timeout(600)
     def shot(x,ms=420):
         g.wait_for_timeout(ms);n[0]+=1;g.screenshot(path=f'/tmp/rv/s/{tag}_{n[0]:02d}_{x}.png');a=g.evaluate(AUD)
@@ -13,7 +13,7 @@ with sync_playwright() as p:
     def J(s):return g.evaluate(s)
     def tap(d):J("d=>{const e=document.querySelector('#tj [data-tj=\"'+d+'\"]');if(!e)console.error('no '+d);else e.click()}") if 0 else g.evaluate("d=>{const e=document.querySelector('#tj [data-tj=\"'+d+'\"]');if(e)e.click();else throw new Error('no '+d)}",d)
     def pas(m):J(f"for(let i=0;i<{m};i++){{__tj.tjPass(1);const u=__tj.TJ.ui;u.ring=null;u.talk=null;u.ins=[]}}__tj.TJ.s.f.marek='0850';__tj.TJ.ui.radio=null;__tj.TJ.s.missed=[];document.querySelector('#tjtoast').innerHTML='';__tj.tjPaint()")
-    shot('title');tap('new');g.wait_for_timeout(700);J("__tj.TJ.ui.talk=null;__tj.TJ.ui.scr='play';__tj.tjPaint()")
+    shot('title');tap('new');g.wait_for_timeout(200);tap('daygo');g.wait_for_timeout(100);J("__tj.TJ.ui.talk=null;__tj.TJ.ui.scr='play';__tj.tjPaint()")
     J("__tj.TJ.s.fired.hello=1;__tj.TJ.s.fired.mk1=1;__tj.TJ.s.f.marek='0850';__tj.TJ.s.c.marek.arr=530");pas(39);shot('desk')
     tap('go:hatch');shot('hatch');tap('who:kyle');shot('kyle');tap('swap:kyle');J("document.querySelector('.tjhat').scrollTop=9999;document.querySelector('.tjhc').scrollTop=9999");shot('swap')
     tap('give:kyle');shot('keys');tap('back');tap('back');tap('go:cab');tap('sub:d');shot('drivers');tap('doc:drv:kyle');shot('drv');tap('docx');tap('sub:g');tap('doc:gate');shot('gate');tap('docx');tap('back')

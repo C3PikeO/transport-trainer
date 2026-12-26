@@ -7,7 +7,7 @@ const TJVS=Object.keys(TJV).sort();
 const tjArtic=v=>TJV[v]&&TJV[v].t==="a";
 function tjNew(){const c={};for(const k in TJR)c[k]={v:TJR[k].v,st:"home",arr:TJR[k].arr,since:0};c.marek.arr=99999;
 return{v:1,t:TJDAY.start,ev:{},mk:{},f:{clive:0,nerve:0},c,veh:{},fx:{},mick:[],fired:{},log:[],post:{},missed:[],asked:{},shown:{},tom:{},relax:0,over:0,topics:0}}
-function tjSave(){try{localStorage.setItem(TJK,JSON.stringify(TJ.s))}catch(e){}}
+function tjSave(){if(TJ.s&&TJ.s.tut)return;try{localStorage.setItem(TJK,JSON.stringify(TJ.s))}catch(e){}}
 function tjLoad(){try{const s=JSON.parse(localStorage.getItem(TJK)||"null");return s&&s.v===1&&s.c&&s.c.marek?s:null}catch(e){return null}}
 function tjLog(t,x){TJ.s.log.push([Math.floor(TJ.s.t),t,x||""]);if(TJ.s.log.length>80)TJ.s.log.shift()}
 // ---------- evidence: [text for the notebook, area v h l p c, lesson]
@@ -65,14 +65,14 @@ function tjMick(v,k,n){const s=TJ.s,last=s.mick.length?s.mick[s.mick.length-1].e
 function tjMickTick(){const s=TJ.s;while(s.mick.length&&s.mick[0].end<=s.t){const j=s.mick.shift(),x=tjFx(j.v);let l;if(j.k==="tyre"&&j.v==="02"||j.k==="once"&&j.v==="02"&&!x.tyre){x.tyre=1;tjEv("tyre02",1);l="tyreDone";x.rep=1}else if(j.k==="abs"&&j.v==="03"||j.k==="once"&&j.v==="03"&&!x.abs){x.abs=1;l="absDone";x.rep=1}else if(j.k==="pal"){x.off=(x.off||0)+j.n;l="palDone"}else l="nothing";if(j.k==="once"&&l!=="nothing"){tjLog("Mick found a fault on "+j.v+" and fixed it.")}tjRadio(TJM[l]);tjLog("Workshop finished with "+j.v+".");TJ.ui.stop=1}}
 // ---------- events. w(): is it time? d(): do it. Every one stops a fast-forward.
 const TJX=[
-{id:"hello",w:s=>s.t>=330,d:()=>tjTalk("hello")},
+{id:"hello",w:s=>s.t>=330,d:s=>tjTalk("hello",s.did?"b":"a")},
 {id:"mk1",w:s=>s.t>=335,d:()=>tjRing("marek1")},
 {id:"mk2",w:s=>s.t>=346&&s.f.marek==="wait",d:()=>tjRing("marek2")},
 {id:"mkArr",w:s=>s.t>=345&&(!s.f.marek||s.f.marek==="wait")&&s.t>=356&&!TJ.ui.ring&&!TJ.ui.talk,d:s=>{s.f.marek="early";s.c.marek.arr=360}},
 {id:"mkSet",w:s=>s.f.marek&&s.f.marek!=="wait"&&s.c.marek.arr>9999,d:s=>{s.c.marek.arr={early:Math.max(360,s.t),"0650":410,"0850":530}[s.f.marek]}},
 {id:"ronBack",w:s=>s.c.ron.walk&&s.t>=s.c.ron.walk,d:s=>{const c=s.c.ron;c.walk=0;c.st="wait";c.since=s.t;c.re=1;c.sheet=1;tjEv("tyre02",1);tjFx("02").found=1;tjKnock("ron")}},
 {id:"clive1",w:s=>s.t>=445,d:()=>tjRing("clive1",TJ.s.veh["07"]&&TJ.s.veh["07"].loc==="out"?"out":"a")},
-{id:"post",w:s=>s.t>=490,d:()=>{tjRadio(TJP.post);tjSfx("post")}},
+{id:"post",w:s=>s.t>=490,d:s=>{if(s.open){s.open.tray=1;TJ.ui.pops={tray:1}}tjRadio(TJP.post);tjSfx("post")}},
 {id:"avon",w:s=>{const d=tjDrvOf("gary");return s.f.recall07?0:d&&s.t>=Math.max(d.eta,500)+4},d:s=>{const d=tjDrvOf("gary");tjRing(d.eta<=525?"helenOk":s.f.warned&&d.eta<=575?null:"helenLate");if(s.f.warned&&d.eta>525&&d.eta<=575){s.f.avon="moved";tjLog("Avonmead took the load in the slot you moved.");}}},
 {id:"avon0",w:s=>s.t>=545&&!tjDrvOf("gary")&&!s.f.avon,d:()=>tjRing("helenLate")},
 {id:"bevWeigh",w:s=>{const c=s.c.bev;return c.st==="out"&&s.t>=c.left+45&&(c.faults.includes("over")||tjRonOk()===null&&s.t>=600)},d:s=>tjRing(s.c.bev.faults.includes("over")?"bevStop":"cleanStop")},
@@ -89,13 +89,13 @@ const TJX=[
 function tjRonOk(){const c=TJ.s.c.ron;return c.st==="out"?!c.faults.includes("tyre"):null}
 // who is carrying the run that started out as k's
 function tjDrvOf(k){const s=TJ.s;const d=Object.keys(s.c).find(x=>(s.c[x].run||x)===k);return d&&s.c[d].st!=="home"&&s.c[d].eta?s.c[d]:null}
-function tjStep(){const s=TJ.s;if(!s||s.over)return;
+function tjStep(){const s=TJ.s;if(!s||s.over||s.tut)return;
 for(const k in s.c){const c=s.c[k];if(c.st==="home"&&c.arr<=s.t){c.st="wait";c.since=s.t;tjKnock(k);TJ.ui.stop=1}if(c.st==="out"&&s.t>=c.back){c.st="done";const v=c.v;if(s.veh[v]&&s.veh[v].drv===k)delete s.veh[v];tjLog(tjFirst(k)+" is back in with "+v+".")}
 if(c.st==="wait"&&s.t-c.since>25&&!c.nag&&s.t<480){c.nag=1;tjToast(tjFirst(k)+" is getting fed up","At the hatch since "+tjClk(c.since)+".","hatch")}}
 tjMickTick();
 if(TJ.ui.talk||TJ.ui.ring||TJ.ui.ins&&TJ.ui.ins.length)return;
 for(const x of TJX){if(s.fired[x.id])continue;if(x.w(s)){s.fired[x.id]=Math.floor(s.t)||1;TJ.ui.stop=1;x.d(s);tjSave();if(TJ.ui.talk||TJ.ui.ring)return}}}
-function tjPass(m){const s=TJ.s;if(!s)return;for(let i=0;i<m;i++){s.t+=1;tjStep()}tjSave()}
+function tjPass(m){const s=TJ.s;if(!s||s.tut)return;for(let i=0;i<m;i++){s.t+=1;tjStep()}tjSave()}
 // answering, missing and returning calls
 function tjRing(id,n){if(!id)return;TJ.ui.ring={id,n:n||"a",t:TJ.s.t,at:Date.now()};tjSfx("ring");TJ.ui.stop=1;tjPaint()}
 function tjMiss(){const r=TJ.ui.ring;if(!r)return;TJ.ui.ring=null;tjSfx("off");const s=TJ.s;if(r.id==="bridge"){s.f.bridge="hit";s.f.bridgeMiss=1;tjLog("Bev rang and nobody answered. She went under the bridge.","");tjToast("Bev has hit the bridge","She rang you, and nobody picked up.","phone")}else if(r.id==="marek1"||r.id==="marek2"){s.f.marek="early"}else s.missed.push([r.id,r.n]);tjSave();tjPaint()}
