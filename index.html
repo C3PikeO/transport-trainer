@@ -28506,10 +28506,10 @@ function gmOpen(from){document.querySelectorAll(".thmsh").forEach(x=>x.remove())
  el.innerHTML=`<div class="thmc" role="dialog" aria-modal="true" aria-label="Pick a game"><b class="thmh">Pick a game</b>${GMS.map(([h,p,n,d,t])=>`<a class="gmc" href="${h}" style="background-image:url(${p}?v=2)">${t?`<small>${t}</small>`:""}<b>${n}</b><span>${d}</span>${gmSub(h)?`<em>${esc(gmSub(h))}</em>`:""}</a>`).join("")}<button type="button" class="btn ghost wide" data-gmx="1">Not now</button></div>`;
  const shut=()=>{el.remove();if(from&&document.contains(from))from.focus({preventScroll:true})};
  el.addEventListener("click",e=>{if(e.target===el||e.target.closest("[data-gmx]"))shut();else if(e.target.closest("a.gmc"))setTimeout(()=>el.remove(),30)});
- el.addEventListener("keydown",e=>{e.stopPropagation();if(e.key==="Escape")shut()});document.body.appendChild(el);el.querySelector("a").focus({preventScroll:true})}
+ el.addEventListener("keydown",e=>{e.stopPropagation();if(e.key==="Escape")shut()});document.body.appendChild(el);const box=el.querySelector(".thmc");box.tabIndex=-1;box.style.outline="none";box.focus({preventScroll:true})}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".tgame");if(b){e.preventDefault();gmOpen(b)}});
 // An app kept open in the background never reloads by itself, so it can run an old copy for days. Look for a new one every time it comes back.
-const VERNOW="47cc69b01a";let verNew="",verAt=0;
+const VERNOW="7f62edb5bc";let verNew="",verAt=0;
 const verShown=q=>{const x=document.querySelector(q);return !!x&&!x.hidden&&x.getClientRects().length>0};
 /* never in the middle of a quiz, lesson, video, game or something you're typing: a bar asks instead */
 const verBusy=()=>{const h=location.hash.slice(1).split("/")[0]||"today";return h==="game"||h==="tools"||h==="scenarios"||(h==="job"&&!verShown(".tjti"))||/^#practise\/./.test(location.hash)||verShown("#v-session")||verShown("#vstage")||verShown(".thmsh")||h==="lesson"||/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||"")};
