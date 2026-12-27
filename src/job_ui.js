@@ -8,7 +8,7 @@ function tjOpen(){let r=tjQ("#tj");if(!r){r=document.createElement("div");r.id="
 document.documentElement.classList.add("tjon");r.hidden=false;TJLAST={};TJ.ui={scr:"title"};TJ.s=null;clearInterval(TJTK);TJTK=setInterval(tjBeat,250);cancelAnimationFrame(TJRAF);tjLip();tjPaint()}
 function tjClose(){const r=tjQ("#tj");document.documentElement.classList.remove("tjon");if(!r||r.hidden)return;if(TJ.s&&!TJ.s.over)tjSave();r.hidden=true;clearInterval(TJTK);cancelAnimationFrame(TJRAF);tjHush();tjRain(0);tjMusic(0);TJ.ui.ring=null;clearInterval(TJRG)}
 addEventListener("resize",()=>{if(document.documentElement.classList.contains("tjon")){TJLAST={};tjPaint()}});
-document.addEventListener("visibilitychange",()=>{if(!document.documentElement.classList.contains("tjon"))return;if(document.hidden){if(TJ.s)TJ.ui.pause=1;tjHush();tjRain(0);tjMusic(0);tjPaint()}});
+document.addEventListener("visibilitychange",()=>{if(!document.documentElement.classList.contains("tjon"))return;if(document.hidden){if(TJ.s&&!TJ.s.tut&&!TJ.s.over&&TJ.ui.scr==="play")TJ.ui.pause=1;tjHush();tjRain(0);tjMusic(0);tjPaint()}});
 document.addEventListener("keydown",e=>{if(!document.documentElement.classList.contains("tjon")||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
 if(e.key==="Escape"){e.preventDefault();if(TJ.ui.talk)return;tjBack()}else if(e.key===" "&&TJ.ui.talk&&!e.target.closest("button")){e.preventDefault();tjNext()}else if(/^[1-5]$/.test(e.key)&&TJ.ui.talk){const b=document.querySelectorAll("#tjtalk .tjopt")[+e.key-1];if(b)b.click()}});
 // ---------- clock
