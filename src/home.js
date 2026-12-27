@@ -2,7 +2,7 @@
 P.rev="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5";
 TABS.length=0;TABS.push(["today","Home","home"],["learn","Learn","book"],["practise","Practise","target"],["progress","Progress","chart"]);
 const TABOF={lesson:"learn",scenarios:"practise",tools:"practise",game:"practise"};
-tabs=function(){const due=dueList().length,v0=view(),v=TABOF[v0]||v0;const h=TABS.map(([k,l,i])=>`<a href="#${k}" aria-current="${v===k?"page":"false"}">${ic(i)}<span>${l}</span>${k==="today"&&due?`<span class="n">${due}</span>`:""}</a>`).join("");$("#tabs1").innerHTML=h;$("#tabs2").innerHTML=h};
+tabs=function(){const due=dueList().length,v0=view(),v=TABOF[v0]||v0;const h=TABS.map(([k,l,i])=>`<a href="#${k}" aria-current="${v===k?"page":"false"}">${ic(i)}<span>${l}</span>${k==="today"&&due?`<span class="n">${due}</span>`:""}</a>`),g=`<a class="tgame" href="#job" aria-label="Play the game, The Job"><i>${ic("truck")}</i><span>Game</span></a>`;$("#tabs1").innerHTML=h.join("")+g;$("#tabs2").innerHTML=h.slice(0,2).join("")+g+h.slice(2).join("")};
 const TMU=()=>CUS("tm");
 const cSub=(n,ks)=>n||ks.some(k=>tInfo(k).n)?`${n} of ${ks.length} topics complete`:"Not started";
 const cPct=us=>us.length?Math.round(us.reduce((a,mi)=>a+uProg(mi),0)/us.length):0;

@@ -3372,6 +3372,11 @@ body.gm .appbar .thmb{display:none}
 @media(max-width:380px){.pdi input{width:150px;flex-basis:150px}.p2d .ldia{overflow-x:auto;padding-left:8px;padding-right:8px}.p2d .ltab{font-size:12.5px}.p2d .ltab th,.p2d .ltab td{padding-left:4px;padding-right:4px;overflow-wrap:normal}.p2d .ltab th{font-size:10.5px;letter-spacing:0}}
 @media(max-width:340px){.end .tile b{font-size:19px}}
 @media(max-width:340px){.lscr .lp{overflow-wrap:anywhere}.lscr .ldia{overflow-x:auto;padding-left:8px;padding-right:8px}.lscr .ltab{font-size:13px}.lscr .ltab th,.lscr .ltab td{padding-left:4px;padding-right:4px}.lscr .ltab th{font-size:10.5px;letter-spacing:0}}
+/* the game button in the middle of the bottom menu, a little bigger than the rest */
+.tabs a.tgame i{display:grid;place-items:center;background:var(--ol);color:var(--onol)}.tabs a.tgame svg{stroke-width:2}
+body:not(.gm) .bottom .tabs a.tgame,body:not(.gm) .bottom .tabs a.tgame:hover{color:var(--ol);font-weight:750;position:relative}
+.bottom .tabs a.tgame i{width:56px;height:56px;border-radius:50%;margin:-31px 0 0;box-shadow:0 0 0 5px var(--card),0 5px 14px rgb(0 0 0/.2);transition:transform .12s}.bottom .tabs a.tgame svg{width:28px;height:28px}.bottom .tabs a.tgame:active i{transform:scale(.94)}
+body:not(.gm) .desk-tabs .tabs a.tgame,body:not(.gm) .desk-tabs .tabs a.tgame:hover{margin-left:10px;padding:8px 18px 8px 14px;border-radius:999px;background:var(--ol)!important;color:var(--onol)!important}.desk-tabs .tabs a.tgame i{background:none}
 </style>
 </head>
 <body>
