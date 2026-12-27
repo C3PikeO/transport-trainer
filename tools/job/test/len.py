@@ -2,7 +2,7 @@
 from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
     b=p.chromium.launch();g=b.new_page()
-    g.add_init_script("localStorage.setItem('tt_job_tut','1');localStorage.setItem('tt_job_done1','1');localStorage.setItem('tt_job_snd','0')")
+    g.add_init_script("localStorage.setItem('tt_job_tut','1');localStorage.setItem('tt_job_done1','1');localStorage.setItem('tt_job_snd','0');localStorage.setItem('tt_job_no3d','1')")
     g.goto('http://localhost:8811/index.html#job');g.wait_for_timeout(500);g.click('[data-tj=newweek]');g.wait_for_timeout(100)
     for l in g.evaluate(r"""()=>{const J=__tj;J.tjNewDay();const s=J.TJ.s,L=[],k='dean',v=Object.keys(J.TJV).find(v=>J.TJV[v].t==='r');s.c[k].v=v;s.c[k].eta=500;for(const kd of ['bd','hrs','scr','flt','ref','dash','jam','tfl','a12','qbk','fol','cld','hrt','cyc','adb','fcd','wnd'])L.push({kd,k,v,dn:250,hm:30});L.push({kd:'prc',p0:420,c0:365,q0:380});s.evq=L;for(const kd of ['tl','med','eye','drink','baby','kid'])s.pb.push({i:s.pb.length,kd,k,v:''});
 const ids=L.map((x,i)=>'ev:'+i).concat(s.pb.filter(p=>J.TJKD[p.kd].hp).map(p=>'pb:'+p.i),['cl2','cl2b','cl2c','bev2','bev2b','bev2c','col','colb','colc','tyl','tylb','tylc','cl4','cl4b','cl4c','mk5','mk5b','mk5c','cl5','cl5b','cl5c'].map(x=>x+':0'));const out=[];let n=0,m=0;

@@ -91,11 +91,13 @@ export function lorry(kind,tier){
   }else if(kind==='cont'){
     b.box(len/2,1.02,0,len,.24,.9,'#c0392b',{r:.03});for(const x of[.3,len-.4])b.box(x,1.1,0,.24,.18,2.3,'#c0392b',{r:.03});
     const C=L.old?['#8a6f56','#6f7f73']:['#ff8a1f','#1e9bd7'];[[.1,3.62,C[0]],[3.74,3.62,C[1]]].forEach(([x,l,c])=>{b.box(x+l/2,2.42,0,l,2.45,2.3,c,{r:.04});for(let i=0;i<9;i++)for(const s of[-1,1])b.box(x+.28+i*(l-.56)/8,2.42,s*1.16,.13,2.1,.05,c,{r:.01});for(const e of[x+.05,x+l-.05])for(const s of[-1,1])b.box(e,2.42,s*1.1,.12,2.48,.14,'#2b3038',{r:.01})})
+  }else if(kind==='curt'){ // curtainsider in the firm's colours
+    body(b,L,0,len,1.06,2.62,L.body,{trim:'#e4e8ec',straps:1,ribs:!L.old});b.box(len+.02,2.4,0,.06,2.4,2.2,'#eef0f2',{r:.02})
   }else{ // fridge
     body(b,L,0,len,1.06,2.62,'#f6f8fa',{gloss:1,trim:L.body});for(const s of[-1,1])b.box(len/2,1.62,s*1.19,len*.98,.34,.02,L.body,{m:'g',r:0});
     b.box(len+.16,3.0,0,.4,1.0,1.7,'#e9edf1',{r:.08});b.box(len+.38,2.95,0,.03,.6,1.2,'#59626d',{r:.02});b.cyl(len+.38,2.95,0,.27,.05,'#8f99a4',{rz:Math.PI/2,n:16})}
   for(let i=0;i<3;i++)for(const s of[-1,1])wheel(b,.95+i*1.02,s*.95,.44,.42);for(const s of[-1,1]){b.box(4.6,.78,s*1.1,1.7,.34,.05,'#c9ced4',{r:.02});b.box(5.55,.5,s*.62,.14,.9,.14,'#2b3038',{r:.02})}
-  const h=b.build();if(kind==='fridge')sign(h,len/2,2.68,'MARLPIT CHILLED',.74,2.36,L.old?L.txt:L.body);
+  const h=b.build();if(kind==='curt')sign(h,len/2,2.5,'MARLPIT',1.0);if(kind==='fridge')sign(h,len/2,2.68,'MARLPIT CHILLED',.74,2.36,L.old?L.txt:L.body);
   if(kind==='tank'&&!L.old)sign(h,len/2+.2,2.2,'MARLPIT',.5,2.32,L.body);
   out.body=h;out.tract=g;out.king=6.35;out.r=1.97;out.f=out.king+1.5;out.len=9;return out}
 export function man(vest,hat){const k=new Kit();k.box(0,.32,.12,.2,.62,.2,'#26334d',{r:.06});k.box(0,.32,-.12,.2,.62,.2,'#26334d',{r:.06});k.box(0,.9,0,.34,.62,.54,vest,{r:.12,s:3});k.box(0,.86,0,.36,.09,.56,'#f2f4f6',{r:.03});k.sph(0,1.42,0,.24,'#e6b08a',{d:2});k.sph(0,1.5,0,.25,hat,{d:2,sy:.8});for(const s of[-1,1])k.box(.02,.92,s*.34,.16,.5,.14,vest,{r:.05});return k.build()}

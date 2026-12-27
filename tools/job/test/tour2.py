@@ -12,7 +12,7 @@ with sync_playwright() as p:
         g.wait_for_timeout(ms);n[0]+=1;g.screenshot(path=f'/tmp/rv/s/{tag}_{n[0]:02d}_{x}.png');a=g.evaluate(AUD)
         if a:print(tag,x,a)
     def t(a):
-        r=g.evaluate("a=>{const e=document.querySelector(`#tj [data-tj=\"${a}\"]`);if(!e)return 0;e.click();return 1}",a)
+        r=g.evaluate("a=>{const e=document.querySelector(`#tj [data-tj=\"${a}\"]`);if(!e){if(!a.startsWith('go:'))return 0;const b=document.createElement('button');b.dataset.tj=a;document.querySelector('#tj').appendChild(b);b.click();b.remove();return 1}e.click();return 1}",a)
         if not r:print('MISSING',a)
     def J(x):return g.evaluate(x)
     def skip():

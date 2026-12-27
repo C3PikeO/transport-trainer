@@ -380,7 +380,7 @@ function startCheck(k){
 let cardsTopic="all";
 const MODES=[["quick","Quick test","20 mixed questions with feedback.","20 questions · ~10 min","trend","m1"],["exam","Paper 1 mock exam","40 questions in 2 hours. No feedback until the end, like the real test.","40 questions · 2 hours","clock","m4"],["weak","Weak spots","The ones you get wrong, asked a different way, then questions you haven't mastered.","Up to 20 questions","target","m3"],["hard","Work it out","Harder applied questions: calculations and real situations.","20 questions","bolt","m2"],["cards","Flashcards","Flip through questions and answers for quick revision.","Self-paced","cards","m1"],["p2","Paper 2 mock papers","Full case study papers: 3 questions of 20 marks in 2 h 15 min, with model answers.","9 papers · 60 marks each","doc","m2"],["p2d","Paper 2 drills","A driver schedule, a maintenance plan and a costing, with new figures every go.","3 drills · about 15 minutes each","wrench","m3"],["case","Short case questions","Quick Paper 2 practice on one company: write an answer, then mark it.","4 questions · 20 marks each","doc","m4"]];
 function renderPractise(sub){
- if(sub==="boss"){location.replace("#game");return}
+ if(sub==="boss"){location.replace("#job");return}
  if(sub==="cards")return cards();
  if(sub==="case")return caseStudy(0);
  if(sub==="p2"){const h=location.hash.slice(1).split("/");return h[2]!=null&&P2[+h[2]]?p2Paper(+h[2]):p2Home()}

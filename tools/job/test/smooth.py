@@ -14,7 +14,7 @@ WATCH="""()=>{const L=window.__sm={bad:[],n:0};const key=()=>{const t=document.q
   const r=document.querySelector('#tjroom img');if(r&&L.r&&L.r!==r&&L.r.isConnected)L.bad.push('room');L.r=r;
   pk=k;pt=t;ps=s;pc=c;requestAnimationFrame(f)};L.max=60;requestAnimationFrame(f)}"""
 with sync_playwright() as p:
-    b=p.chromium.launch();g=b.new_page(viewport={'width':W,'height':H});er=[];g.on('pageerror',lambda e:er.append(str(e)[:300]))
+    b=p.chromium.launch();g=b.new_page(viewport={'width':W,'height':H});er=[];g.add_init_script("localStorage.setItem('tt_job_no3d','1')");g.on('pageerror',lambda e:er.append(str(e)[:300]))
     g.goto(U);g.wait_for_timeout(700);g.evaluate(WATCH);fr=[]
     if CAST:
         c=g.context.new_cdp_session(g);c.on('Page.screencastFrame',lambda e:(fr.append((e['metadata']['timestamp'],e['data'])),c.send('Page.screencastFrameAck',{'sessionId':e['sessionId']})));c.send('Page.startScreencast',{'format':'jpeg','quality':60,'maxWidth':200,'everyNthFrame':1})

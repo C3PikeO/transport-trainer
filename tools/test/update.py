@@ -17,12 +17,14 @@ with sync_playwright() as p:
         if pre:g.evaluate(pre);g.wait_for_timeout(500)
         n=len(L);st['v']=new
         for i in range(3):
-            g.evaluate("()=>{const r=Date.now;Date.now=()=>r()+4e4*(window.__k=(window.__k||0)+1);document.dispatchEvent(new Event('visibilitychange'))}");g.wait_for_timeout(1500)
+            try:g.evaluate("()=>{const r=Date.now;Date.now=()=>r()+4e4*(window.__k=(window.__k||0)+1);document.dispatchEvent(new Event('visibilitychange'))}")
+            except Exception as e:pass  # it reloaded while being asked
+            g.wait_for_timeout(2500)
         r=(len(L)-n,g.locator('.verb').count(),er);c.close();return r
     r=go('index.html#today',None);ok('same version: left alone',r==(0,0,[]),r)
     r=go('index.html#today','newone');ok('Home: updates itself, once',r==(1,0,[]),r)
     r=go('index.html#job','newone');ok('The Job title: updates itself',r==(1,0,[]),r)
-    r=go('index.html#job','newone',"()=>{localStorage.tt_job_tut='1';localStorage.tt_job_tutd='1';document.querySelector('[data-tj=newweek]').click()}");ok('in the office: asks first',r==(0,1,[]),r)
+    r=go('index.html#job','newone',"()=>{localStorage.tt_job_tut='1';localStorage.tt_job_tutd='1';document.querySelector('[data-tj=newweek]').click()}");ok('in the yard, on shift: asks first',r==(0,1,[]),r)
     r=go('index.html#lesson/hours','newone');ok('in a lesson: asks first',r==(0,1,[]),r)
     r=go('index.html#game','newone');ok('in Transport Boss: asks first',r==(0,1,[]),r)
     r=go('idle/','newone',"()=>{document.querySelector('[data-a=start]').click()}");ok('The Yard: updates itself, once',r==(1,0,[]),r)

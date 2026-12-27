@@ -1,7 +1,7 @@
 import sys
 from playwright.sync_api import sync_playwright
 W,H,tag=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3]
-AUD="""()=>{const r=[];const T=document.querySelector('#tj');const vis=e=>{const b=e.getBoundingClientRect();return b.width>1&&b.height>1};T.querySelectorAll('button,p,b,span,h1,h2,small,td,dd,dt,select,label').forEach(e=>{if(!vis(e))return;const b=e.getBoundingClientRect();if(e.closest('.tjqu,.tjyd,.tjtw,.tjmap,.tjrm>img'))return;if(e.children.length===0&&e.scrollWidth>e.clientWidth+2&&getComputedStyle(e).display!=='inline'&&e.tagName!=='SELECT')r.push('clip '+e.tagName+'.'+e.className+' '+e.textContent.slice(0,30));if((b.left<-1||b.right>innerWidth+1)&&!e.closest('.tjhs'))r.push('off '+e.tagName+'.'+e.className+' '+e.textContent.slice(0,30)+' '+Math.round(b.left)+','+Math.round(b.right))});return r.slice(0,8)}"""
+AUD="""()=>{const r=[];const T=document.querySelector('#tj');const vis=e=>{const b=e.getBoundingClientRect();return b.width>1&&b.height>1};T.querySelectorAll('button,p,b,span,h1,h2,small,td,dd,dt,select,label').forEach(e=>{if(!vis(e))return;const b=e.getBoundingClientRect();if(e.matches('.ycall'))return;if(e.closest('.tjqu,.tjyd,.tjtw,.tjmap,.tjrm>img'))return;if(e.children.length===0&&e.scrollWidth>e.clientWidth+2&&getComputedStyle(e).display!=='inline'&&e.tagName!=='SELECT')r.push('clip '+e.tagName+'.'+e.className+' '+e.textContent.slice(0,30));if((b.left<-1||b.right>innerWidth+1)&&!e.closest('.tjhs'))r.push('off '+e.tagName+'.'+e.className+' '+e.textContent.slice(0,30)+' '+Math.round(b.left)+','+Math.round(b.right))});return r.slice(0,8)}"""
 with sync_playwright() as p:
     b=p.chromium.launch();g=b.new_page(viewport={'width':W,'height':H});er=[];n=[0]
     g.on('pageerror',lambda e:er.append(str(e)));g.on('response',lambda r:er.append(f'{r.status} {r.url}') if r.status>=400 else None)
@@ -11,7 +11,7 @@ with sync_playwright() as p:
         g.wait_for_timeout(ms);n[0]+=1;g.screenshot(path=f'/tmp/rv/s/{tag}_{n[0]:02d}_{x}.png');a=g.evaluate(AUD)
         if a:print(tag,x,a)
     def J(s):return g.evaluate(s)
-    def tap(d):J("d=>{const e=document.querySelector('#tj [data-tj=\"'+d+'\"]');if(!e)console.error('no '+d);else e.click()}") if 0 else g.evaluate("d=>{const e=document.querySelector('#tj [data-tj=\"'+d+'\"]');if(e)e.click();else throw new Error('no '+d)}",d)
+    def tap(d):J("d=>{const e=document.querySelector('#tj [data-tj=\"'+d+'\"]');if(!e)console.error('no '+d);else e.click()}") if 0 else g.evaluate("d=>{const e=document.querySelector('#tj [data-tj=\"'+d+'\"]');if(e)e.click();else if(d.startsWith('go:')){const b=document.createElement('button');b.dataset.tj=d;document.querySelector('#tj').appendChild(b);b.click();b.remove()}else throw new Error('no '+d)}",d)
     def pas(m):J(f"for(let i=0;i<{m};i++){{__tj.tjPass(1);const u=__tj.TJ.ui;u.ring=null;u.talk=null;u.ins=[]}}__tj.TJ.s.f.marek='0850';__tj.TJ.ui.radio=null;__tj.TJ.s.missed=[];document.querySelector('#tjtoast').innerHTML='';__tj.tjPaint()")
     shot('title');tap('new' if g.query_selector('#tj [data-tj=new]') else 'newweek');g.wait_for_timeout(200);tap('daygo');g.wait_for_timeout(100);J("__tj.TJ.ui.talk=null;__tj.TJ.ui.scr='play';__tj.tjPaint()")
     J("__tj.TJ.s.fired.hello=1;__tj.TJ.s.fired.mk1=1;__tj.TJ.s.f.marek='0850';__tj.TJ.s.c.marek.arr=530");pas(39);shot('desk')

@@ -20,6 +20,7 @@ if(k==="post"){tjPuff(t,.25,.09,1500,.6);tjTone(140,t+.22,.12,.18,"sine",70)}
 if(k==="ins"){[523,784,1046].forEach((f,i)=>tjTone(f,t+i*.11,.55,.05))}
 if(k==="bad"){tjTone(196,t,.5,.09,"sawtooth",98);tjTone(147,t+.12,.7,.08,"sawtooth",73)}
 if(k==="switch"){tjPuff(t,.05,.2,1800,1);tjTone(160,t,.06,.2,"square",80);[.12,.2,.34].forEach(o=>tjTone(120,t+o,.05,.03,"sawtooth"));tjTone(100,t+.45,1.4,.012,"sawtooth")}
+if(k==="coin"){tjTone(1318,t,.09,.02,"triangle");tjTone(1760,t+.06,.16,.018,"triangle")}
 if(k==="pop"){tjTone(520,t,.12,.07,"sine",980)}
 if(k==="nope"){tjTone(210,t,.12,.07,"square",160)}
 if(k==="win"){[523,659,784,1046,784,1046].forEach((f,i)=>{tjTone(f,t+i*.12,i>4?.9:.22,.06,"triangle");tjTone(f/2,t+i*.12,.2,.03)})}

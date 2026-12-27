@@ -10,11 +10,13 @@ def ok(n,c,x=''):
 with sync_playwright() as p:
     b=p.chromium.launch();er=[]
     def open_(c):
-        g=c.new_page();g.on('pageerror',lambda e:er.append(str(e)[:200]));g.goto(U);g.wait_for_timeout(400);g.click('.tgame:visible');g.click('.gmc[href=\"#job\"]');g.wait_for_timeout(350);return g
+        g=c.new_page();g.on('pageerror',lambda e:er.append(str(e)[:200]));g.goto(U);g.wait_for_timeout(400);g.click('.tgame:visible');g.wait_for_timeout(350);return g
     def btns(g):return g.evaluate("[...document.querySelectorAll('.tjti .tjb')].map(x=>[x.dataset.tj,x.classList.contains('pri'),x.innerText.replace(/\\n/g,' | ')])")
     def fit(g,n):
         r=g.evaluate("()=>{const o=[...document.querySelectorAll('.tjti .tjb,.tjlogo h1,.tjlogo p,.tjsh2 .tjb')].map(e=>e.getBoundingClientRect());const l=document.querySelector('.tjlogo'),m=document.querySelector('.tjtm');return [o.every(r=>r.left>=0&&r.right<=innerWidth+1&&r.top>=0),l&&m&&getComputedStyle(l).display!=='none'?m.getBoundingClientRect().top>=l.getBoundingClientRect().bottom-1||m.getBoundingClientRect().left>=l.getBoundingClientRect().right-1:true,document.querySelector('.tjti')?document.querySelector('.tjti').scrollHeight<=document.querySelector('.tjti').clientHeight+1||getComputedStyle(document.querySelector('.tjti')).overflowY:true]}")
         ok(n+' fits',r[0] and r[1] and r[2],r);g.screenshot(path=f'/tmp/rv/s/{tag}_{n}.png')
+    def more(g):
+        g.click('[data-tj=fmore]');g.wait_for_timeout(300);return g.locator('.tjsheet [data-tj=tutor]').count()==1
     def play(g):
         for i in range(140):
             d=tapall(g);g.wait_for_timeout(1700 if d=='lights' else 200)
@@ -35,9 +37,9 @@ with sync_playwright() as p:
     ok('only one tutorial button',sum(x[0]=='tutor' for x in B)==1,B)
     g.click('[data-tj=cont]');g.wait_for_timeout(400);ok('offered in the office too',g.evaluate("__tj.TJ.ui.over")=='tutq');fit(g,'offer');g.evaluate("()=>{__tj.TJ.ui.talk=null;__tj.TJ.ui.ring=null;__tj.TJ.ui.over=''}");g.evaluate("document.querySelector('[data-tj=menu]').click()");g.wait_for_timeout(350);ok('in the office menu',g.locator('.tjsheet [data-tj=tutor]').count()==1);fit(g,'menu');g.click('.tjsheet [data-tj=over]:not(.tjsheet)')
     g.wait_for_timeout(200);g.click('[data-tj=help]');g.wait_for_timeout(350);ok('under Ask Priya',g.locator('.tjsheet [data-tj=tutor]').count()==1);fit(g,'priya');g.click('.tjsheet [data-tj=tutor]');g.wait_for_timeout(300);ok('starts from there',g.evaluate("__tj.TJ.ui.scr")=='caps')
-    r=play(g);ok('finishes',r in('title','day'),r);wk=g.evaluate("localStorage.getItem('tt_job')");g.close();g=open_(c);B=btns(g);ok('after finishing: carry on first, tutorial still there',B[0][0]=='cont' and B[0][1] and any(x[0]=='tutor' for x in B),B);fit(g,'done')
+    r=play(g);ok('finishes',r in('title','day'),r);wk=g.evaluate("localStorage.getItem('tt_job')");g.close();g=open_(c);B=btns(g);ok('after finishing: carry on first, tutorial still there',B[0][0]=='cont' and B[0][1] and more(g),B);fit(g,'done')
     # a week well under way must come back exactly
-    g.evaluate("()=>{const s=JSON.parse(localStorage.getItem('tt_job'));s.t=560;localStorage.setItem('tt_job',JSON.stringify(s))}");g.close();g=open_(c);wk=g.evaluate("localStorage.getItem('tt_job')");g.click('[data-tj=tutor]');g.wait_for_timeout(300);r=play(g);ok('week under way: back to the title',r=='title',r);ok('week under way untouched',g.evaluate("localStorage.getItem('tt_job')")==wk)
+    g.evaluate("()=>{const s=JSON.parse(localStorage.getItem('tt_job'));s.t=560;localStorage.setItem('tt_job',JSON.stringify(s))}");g.close();g=open_(c);wk=g.evaluate("localStorage.getItem('tt_job')");more(g);g.click('.tjsheet [data-tj=tutor]');g.wait_for_timeout(300);r=play(g);ok('week under way: back to the title',r=='title',r);ok('week under way untouched',g.evaluate("localStorage.getItem('tt_job')")==wk)
     g.close();c.close()
     # an untouched Monday runs straight on
     c=b.new_context(viewport={'width':W,'height':H});g=open_(c);g.evaluate("localStorage.setItem('tt_job_tut','1')");g.close();g=open_(c);g.click('[data-tj=newweek]');g.wait_for_timeout(300);g.close();g=open_(c);g.click('[data-tj=tutor]');g.wait_for_timeout(300);r=play(g);ok('untouched Monday: tutorial leads into the day',r=='day',r)
