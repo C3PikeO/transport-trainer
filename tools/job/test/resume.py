@@ -10,7 +10,7 @@ with sync_playwright() as p:
         n=c.new_page();n.on('pageerror',lambda e:er.append(str(e)[:200]));n.goto(U);n.wait_for_timeout(350);n.click('.tgame:visible');n.wait_for_timeout(300);return n
     g=page();wk=None
     if WK:
-        g.evaluate("()=>{localStorage.setItem('tt_job_tut','1')}");g.click('[data-tj=newweek]');g.wait_for_timeout(200);g.click('[data-tj=daygo]');g.wait_for_timeout(300);g.close();g=page();wk=g.evaluate("localStorage.getItem('tt_job')");g.click('[data-tj=tutor]')
+        g.evaluate("()=>{localStorage.setItem('tt_job_tut','1')}");g.click('[data-tj=newweek]');g.wait_for_timeout(200);g.click('[data-tj=daygo]');g.wait_for_timeout(300);g.close();g=page();g.evaluate("()=>{const s=JSON.parse(localStorage.getItem('tt_job'));s.t=400;localStorage.setItem('tt_job',JSON.stringify(s))}");wk=g.evaluate("localStorage.getItem('tt_job')");g.click('[data-tj=tutor]')
     else:g.click('[data-tj=newweek]')
     g.wait_for_timeout(300);bad=[];n=0;done=0;log=[]
     for i in range(120):
