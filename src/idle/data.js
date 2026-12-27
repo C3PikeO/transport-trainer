@@ -1,3 +1,4 @@
+import {MORE} from './cards2.js';
 // Runs, people, yards, goals and the cards that come up. Facts are UK rules, all taught in the trainer.
 export const RUNS=[
  {k:'parcel',n:'Parcels',s:'Parcels',d:'kyle',dn:'Kyle',t:7,rev:3.5,c0:4,cf:1.1,tier:0},
@@ -38,13 +39,14 @@ export const CARDS=[
  ['tyler','Tyler','My mate says he\'ll lend us his operator licence disc. Handy, eh?','No. Discs can\'t be lent',['Great, how much?','Only for the weekend'],'Lending a licence is illegal. Both firms could lose theirs.'],
  ['mick','Mick','Tyre\'s got cords showing. You want it back out today?','Not until there\'s a new tyre on',['One more run, then change it','Swap it to the back'],'Cords showing means the lorry is stopped on the spot, with points for the driver.'],
  ['officer','DVSA stop','What does a driver do first thing, before pulling away?','A walkaround check',['Warm up the engine','Ring the customer'],'Every day, before the first journey. Write down any faults.'],
+ ...MORE
 ];
 export const GOALS=[
  {t:'Send the van out 3 times',f:s=>s.n.sent,g:3},{t:'Get Parcels to level 5',f:s=>s.r[0].l,g:5},{t:'Hire Kyle to drive for you',f:s=>s.r[0].d,g:1,go:'team'},{t:'Open bay 2',f:s=>s.r[1].l?1:0,g:1},
  {t:'Get Parcels to level 10',f:s=>s.r[0].l,g:10},{t:'Get a lorry inspected',f:s=>s.n.insp||s.mick,g:1},{t:'Hire Ron',f:s=>s.r[1].d,g:1,go:'team'},{t:'Take a contract',f:s=>s.n.con+(s.con?1:0),g:1,go:'jobs'},{t:'Answer someone in your yard',f:s=>s.n.right+s.n.wrong,g:1},
- {t:'Get Bricks to level 10',f:s=>s.r[1].l,g:10},{t:'Open bay 3',f:s=>s.r[2].l?1:0,g:1},{t:'Hire Mick the fitter',f:s=>s.mick,g:1,go:'team'},{t:'Tap ×1 to buy more levels at once',f:s=>s.n.buy||0,g:1},{t:'Get Parcels to level 25',f:s=>s.r[0].l,g:25},{t:'Concrete the yard',f:s=>s.tier,g:1,go:'yard'},
+ {t:'Get Bricks to level 10',f:s=>s.r[1].l,g:10},{t:'Open bay 3',f:s=>s.r[2].l?1:0,g:1},{t:'Hire Mick the fitter',f:s=>s.mick,g:1,go:'team'},{t:'Tap ×1 to buy more levels at once',f:s=>s.n.buy||0,g:1},{t:'Sort out trouble in the yard',f:s=>s.n.tb||0,g:1},{t:'Get Parcels to level 25',f:s=>s.r[0].l,g:25},{t:'Concrete the yard',f:s=>s.tier,g:1,go:'yard'},
  {t:'Open bay 4',f:s=>s.r[3].l?1:0,g:1},{t:'Get 5 answers right',f:s=>s.n.right,g:5},{t:'Hire Dean',f:s=>s.r[2].d,g:1,go:'team'},{t:'Swap two drivers over',f:s=>s.n.swap,g:1,go:'team'},{t:'Get Groceries to level 25',f:s=>s.r[2].l,g:25},{t:'Hire Priya for the night desk',f:s=>s.priya,g:1,go:'team'},
- {t:'Finish 5 contracts',f:s=>s.n.con,g:5,go:'jobs'},{t:'Open bay 5',f:s=>s.r[4].l?1:0,g:1},{t:'Get Chilled to level 25',f:s=>s.r[3].l,g:25},{t:'Hire Shaz',f:s=>s.r[4].d,g:1,go:'team'},{t:'Build a proper depot',f:s=>s.tier,g:2,go:'yard'},{t:'Get 10 answers right',f:s=>s.n.right,g:10},{t:'Open bay 6',f:s=>s.r[5].l?1:0,g:1},{t:'Hire Imran',f:s=>s.r[5].d,g:1,go:'team'},{t:'Get every lorry to level 25',f:s=>s.r.filter(r=>r.l>=25).length,g:6},{t:'Sell up and start a bigger yard',f:s=>0,g:1,go:'yard'}];
+ {t:'Finish 5 contracts',f:s=>s.n.con,g:5,go:'jobs'},{t:'Buy some kit for the yard',f:s=>Object.keys(s.kit||{}).length,g:1,go:'yard'},{t:'Open bay 5',f:s=>s.r[4].l?1:0,g:1},{t:'Get Chilled to level 25',f:s=>s.r[3].l,g:25},{t:'Hire Shaz',f:s=>s.r[4].d,g:1,go:'team'},{t:'Build a proper depot',f:s=>s.tier,g:2,go:'yard'},{t:'Get 10 answers right',f:s=>s.n.right,g:10},{t:'Open bay 6',f:s=>s.r[5].l?1:0,g:1},{t:'Hire Imran',f:s=>s.r[5].d,g:1,go:'team'},{t:'Get every lorry to level 25',f:s=>s.r.filter(r=>r.l>=25).length,g:6},{t:'Sell up and start a bigger yard',f:s=>0,g:1,go:'yard'}];
 
 // The drivers. sp = quick, ca = careful, both 1 to 5. lic: C drives bays 1 to 3, CE anything. adr: allowed on the fuel tanker.
 export const DR=[
@@ -62,9 +64,12 @@ export const LOADS=[
  ['Online orders','safe rush',[0,2],2],['Flat-pack furniture','safe',[0,2],2],['Machine parts','risky rush',[0,1],3],['Roof tiles','safe risky',[1],1],['Steel beams','risky',[1,4],3],['Scaffolding','safe risky',[1],1],
  ['Hospital supplies','rush',[0,2,3],2],['Bottled water','safe',[2,3],0],['Fresh milk','rush',[2,3],4],['Frozen chips','safe risky',[3],0],['Christmas turkeys','rush risky',[2,3],4],['Festival staging','rush risky',[0,1,4],5],
  ['Shipping containers','safe risky',[4],5],['Paper reels','safe',[2,4],5],['Heating oil','risky rush',[5],4],['Aviation fuel','risky',[5],5],['Vegetables','safe rush',[0,1,2,3],4],['Paving slabs','safe rush',[0,1],1]];
+// miles by road, one way, from Wiltshire, rounded
 export const PLACES=['Glasgow','Leeds','Hull','Norwich','Dover','Plymouth','Holyhead','Carlisle','Derby','Preston','Lincoln','Cardiff'];
-// secs = how many seconds of the whole yard's earnings it pays. st = [where a stop can happen, how likely]
+export const MILES={Glasgow:380,Leeds:210,Hull:220,Norwich:220,Dover:180,Plymouth:140,Holyhead:230,Carlisle:290,Derby:130,Preston:200,Lincoln:180,Cardiff:60};
+export const TONNES=[3,14,15,24,26,28];   // what each bay's lorry can carry
+// secs = how many seconds of the whole yard's earnings it pays. gap = seconds until the next jobs. st = [where a stop can happen, how likely]
 export const KIND={
- safe:{n:'Safe',d:'Steady money, and double trust.',D:100,secs:85,st:[[.5,.2]]},
- risky:{n:'Risky',d:'Heavy load. DVSA will be interested.',D:140,secs:190,st:[[.3,.8],[.65,.7]]},
- rush:{n:'Rush',d:'Late means less than half the money.',D:110,lim:115,secs:155,st:[[.5,.4]]}};
+ safe:{n:'Safe',d:'Steady money, double trust, and more work sooner.',D:90,secs:90,gap:40,st:[[.5,.2]]},
+ risky:{n:'Risky',d:'Heavy load on a busy road. DVSA will be interested.',D:135,secs:228,gap:110,st:[[.3,.8],[.65,.7]]},
+ rush:{n:'Rush',d:'Late means less than half the money.',D:95,lim:98,secs:132,gap:75,st:[[.5,.5]]}};
