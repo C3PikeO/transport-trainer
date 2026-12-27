@@ -7,7 +7,7 @@ for d in ('c','o','y','w'):os.makedirs(f'{O}/{d}',exist_ok=True)
 def sv(im,n,q=80):im.save(f'{O}/{n}.webp',quality=q,method=4)
 P='priya clive ron gary dean marek shaz bev kyle imran mick helen officer tc tyler colin'.split()
 for k in P:
-    for m in ('n','h','c','w','no','ho','co','b'):
+    for m in ('n','h','c','w','no','ho','co'): # blinks: tools/job/blink.py
         f=f'ch/{k}_{m}.png'
         if os.path.exists(f):sv(Image.open(f).convert('RGBA'),f'c/{k}_{m}',84)
     a=Image.open(f'ch/{k}_h.png').convert('RGBA');w,h=a.size;bb=a.getbbox();cy=bb[1];s=int(w*.56);x=(w-s)//2;y=max(0,cy-int(s*.06));sv(a.crop((x,y,x+s,y+s)).resize((132,132),Image.LANCZOS),f'c/{k}_f',86)

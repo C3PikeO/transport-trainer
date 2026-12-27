@@ -7,7 +7,7 @@ ST="()=>[...document.querySelectorAll('#tjover,#tjtalk,#tjtut,#tjpan,#tjdoc,#tjr
 def tapall(g):
     # what a person would tap next: the thing on top
     return g.evaluate("""()=>{const v=e=>{const r=e.getBoundingClientRect();if(r.width<4||r.height<4)return 0;const x=Math.min(innerWidth-2,Math.max(2,r.left+r.width/2)),y=Math.min(innerHeight-2,Math.max(2,r.top+r.height/2)),t=document.elementFromPoint(x,y);return t&&(e===t||e.contains(t))&&t.closest('[data-tj]')===e};
- const q=s=>[...document.querySelectorAll('#tj '+s)].find(v);const go=e=>{e.click();return e.dataset.tj};
+ const q=s=>[...document.querySelectorAll('#tj '+s)].find(v);const go=e=>{const d=e.dataset.tj;e.click();return d};
  const p=q('.tjpz');if(p)return go(p);
  const h=document.querySelector('#tjtut .tjhole');let e=q('[data-tj=insok],[data-tj=passok],[data-tj=daygo],[data-tj=endtalk],[data-tj^="pick:"],[data-tj=tutnext],[data-tj=capsnext],[data-tj=lights]');if(e)return go(e);
  e=q('#tjtalk [data-tj=next]')||document.querySelector('#tjtalk [data-tj=next]');if(e)return go(e);
