@@ -437,7 +437,7 @@ h1,.h2{letter-spacing:-.02em}
 .brand{font-weight:750;font-size:17px}
 .pill{font-size:14px;min-height:34px;box-shadow:none}
 .mode{box-shadow:var(--shadow);border-width:1px;transition:border-color .15s,box-shadow .15s,transform .15s}
-.mode:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgb(16 24 40 / .08)}
+@media(hover:hover){.mode:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgb(16 24 40 / .08)}}
 .mode:active{transform:none;box-shadow:var(--shadow)}
 .opt{box-shadow:none;border-width:1.5px;border-radius:14px}
 .opt:active:not([disabled]){transform:none;box-shadow:none}
@@ -3377,6 +3377,9 @@ body.gm .appbar .thmb{display:none}
 body:not(.gm) .bottom .tabs a.tgame,body:not(.gm) .bottom .tabs a.tgame:hover{color:var(--ol);font-weight:750;position:relative}
 .bottom .tabs a.tgame i{width:56px;height:56px;border-radius:50%;margin:-31px 0 0;box-shadow:0 0 0 5px var(--card),0 5px 14px rgb(0 0 0/.2);transition:transform .12s}.bottom .tabs a.tgame svg{width:28px;height:28px}.bottom .tabs a.tgame:active i{transform:scale(.94)}
 body:not(.gm) .desk-tabs .tabs a.tgame,body:not(.gm) .desk-tabs .tabs a.tgame:hover{margin-left:10px;padding:8px 18px 8px 14px;border-radius:999px;background:var(--ol)!important;color:var(--onol)!important}.desk-tabs .tabs a.tgame i{background:none}
+/* Refresher card on Home */
+.hfix .hch{display:flex;align-items:center;justify-content:space-between}.fxt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 0;font-size:14px}.fxt{justify-content:flex-start}.fxt>span{color:var(--olm);flex:0 0 100%}.fxt a{margin:0!important}.fxt a{display:inline-flex;align-items:center;min-height:36px;padding:4px 13px;border-radius:999px;border:1px solid var(--olln);color:var(--mcd,var(--ink));font-weight:650;text-decoration:none}
+.fxend{list-style:none;margin:18px auto 0;padding:0;max-width:420px;text-align:left;display:grid;gap:8px}.fxend li{padding:11px 14px;border-radius:12px;background:var(--ols)}
 </style>
 </head>
 <body>
@@ -7629,7 +7632,7 @@ function startCheck(k){
 
 // ---------- practise ----------
 let cardsTopic="all";
-const MODES=[["quick","Quick test","20 mixed questions with feedback.","20 questions · ~10 min","trend","m1"],["exam","Paper 1 mock exam","40 questions in 2 hours. No feedback until the end, like the real test.","40 questions · 2 hours","clock","m4"],["weak","Weak spots","Questions you haven't mastered yet, most-missed first.","Up to 20 questions","target","m3"],["hard","Work it out","Harder applied questions: calculations and real situations.","20 questions","bolt","m2"],["cards","Flashcards","Flip through questions and answers for quick revision.","Self-paced","cards","m1"],["p2","Paper 2 mock papers","Full case study papers: 3 questions of 20 marks in 2 h 15 min, with model answers.","9 papers · 60 marks each","doc","m2"],["p2d","Paper 2 drills","A driver schedule, a maintenance plan and a costing, with new figures every go.","3 drills · about 15 minutes each","wrench","m3"],["case","Short case questions","Quick Paper 2 practice on one company: write an answer, then mark it.","4 questions · 20 marks each","doc","m4"]];
+const MODES=[["quick","Quick test","20 mixed questions with feedback.","20 questions · ~10 min","trend","m1"],["exam","Paper 1 mock exam","40 questions in 2 hours. No feedback until the end, like the real test.","40 questions · 2 hours","clock","m4"],["weak","Weak spots","The ones you get wrong, asked a different way, then questions you haven't mastered.","Up to 20 questions","target","m3"],["hard","Work it out","Harder applied questions: calculations and real situations.","20 questions","bolt","m2"],["cards","Flashcards","Flip through questions and answers for quick revision.","Self-paced","cards","m1"],["p2","Paper 2 mock papers","Full case study papers: 3 questions of 20 marks in 2 h 15 min, with model answers.","9 papers · 60 marks each","doc","m2"],["p2d","Paper 2 drills","A driver schedule, a maintenance plan and a costing, with new figures every go.","3 drills · about 15 minutes each","wrench","m3"],["case","Short case questions","Quick Paper 2 practice on one company: write an answer, then mark it.","4 questions · 20 marks each","doc","m4"]];
 function renderPractise(sub){
  if(sub==="boss"){location.replace("#game");return}
  if(sub==="cards")return cards();
@@ -27085,6 +27088,59 @@ document.addEventListener("click",e=>{const o=e.target.closest&&e.target.closest
 window.addEventListener("hashchange",()=>document.querySelectorAll(".thmsh").forEach(x=>x.remove()));
 {const p=document.querySelector(".appbar .pills");if(p)p.insertAdjacentHTML("beforeend",thmBtn("pill"))}
 {const _rPt=renderProgress;renderProgress=function(sub){_rPt(sub);if(sub)return;const g=document.querySelector("#v-progress #goal"),c=g&&g.closest(".card");if(c)c.insertAdjacentHTML("beforebegin",`<div class="card"><h2 class="h3">Background</h2><p class="small mt8">Sepia and Dark are easier on your eyes at night.</p>${thmOpts()}</div>`)}}
+
+// ===================== Refresher: what you got wrong, asked a different way (27 Dec 2026) =====================
+// Every wrong answer or lucky guess, anywhere, goes on a list: st.ms[id] = {n times missed, d day last missed, k right answers since, nx day it comes back, w last wrong option, f forms already used}.
+// It comes back in another form: a sister question on the same rule (S), "someone says X, are they right?" with the wrong answer you picked (A), or the answer given and you find the question (B).
+// Two right answers on different days take it off the list. ids: bank question ids, or "l:<topic>:<hash of the question>" for lesson checks. Made-up questions have ids "rx:<form>:<id>" and never reach st.q.
+const fxS=()=>st.ms||(st.ms={}),fxNorm=s=>String(s).toLowerCase().replace(/[^a-z0-9£.%]+/g," ").trim(),fxNum=s=>(String(s).match(/\d[\d,.]*/g)||[]).map(x=>x.replace(/[,.]+$/,"").replace(/,/g,"")),fxPick=L=>L[Math.floor(Math.random()*L.length)];
+const fxHash=x=>{let a=5381;for(const c of String(x))a=(Math.imul(a,33)^c.charCodeAt(0))>>>0;return a.toString(36)};let FXI=null;const fxQ=id=>{if(!FXI){FXI={};Q.forEach(q=>FXI[q.id]=q)}if(FXI[id])return FXI[id];const m=/^l:([^:]+):(\w+)$/.exec(id),s=m&&LES[m[1]]&&LES[m[1]].s.find(x=>x.q&&fxHash(x.q[0])===m[2]);return s&&s.q?{id,t:m[1],q:s.q[0],o:s.q.slice(1,5),e:s.q[5]||"",s:(Q.find(x=>x.t===m[1])||{}).s,les:1}:null};
+function fxMiss(id,pick){const M=fxS(),e=M[id]||(M[id]={n:0,k:0,f:""});e.n++;e.k=0;e.d=today();e.nx=today()+1;if(pick>0)e.w=pick;if(!M[id].f)M[id].f=""}
+// ---------- the different ways to ask
+const FXY=[(q,x)=>`A colleague asks:\n“${q}”\n\nSomeone tells them: “${x}”\n\nWhat do you think?`,(q,x)=>`Two colleagues are talking.\n“${q}”\n“${x}”\n\nIs the second one right?`,(q,x)=>`Somebody new is revising. The question is:\n“${q}”\n\nThey answer: “${x}”\n\nWhat do you tell them?`];
+const FXA=[(q,x)=>`A colleague asks:\n“${q}”\n\nSomeone tells them: “${x}”\n\nIs that right?`,(q,x)=>`You overhear this at work.\n“${q}”\n“${x}”\n\nIs that the right answer?`,(q,x)=>`Somebody new is revising. The question is:\n“${q}”\n\nThey answer: “${x}”\n\nAre they right?`];
+const fxYN=o=>o.some(x=>/^(yes|no|true|false|never|always)\b/i.test(x)),fxMix=o=>o.some(x=>/\b(all|both|none|neither|any) of (these|them|the above)\b|^(both|neither)\b/i.test(x));
+function fxTwist(q,pick,ag){if(fxMix(q.o)||q.o.length!==4||q.q.length>420)return null;const yn=fxYN(q.o),no=x=>yn?`They're wrong. The answer is: “${x}”`:`No. It should be: ${x}`,yes=yn?"They're right":"Yes, that's right",j=pick>0&&pick<4&&Math.random()<.65?pick:1+Math.floor(Math.random()*3),oth=[1,2,3].filter(i=>i!==j),W=q.w||[];
+ if(Math.random()<(ag?.7:.25)){const say=q.o[0];return{q:fxPick(yn?FXY:FXA)(q.q,say),o:[yes,no(q.o[1]),no(q.o[2]),no(q.o[3])],w:[W[0]||"",W[1]||"",W[2]||""]}}
+ return{q:fxPick(yn?FXY:FXA)(q.q,q.o[j]),o:[no(q.o[0]),yes,no(q.o[oth[0]]),no(q.o[oth[1]])],w:[W[j-1]||"",W[oth[0]-1]||"",W[oth[1]-1]||""]}}
+const fxRS=q=>(/^(how (?:long|often|many|much|far|high|wide|soon|old|early)|when|who|at what|where|what (?:percentage|weight|age|temperature|speed|distance|length|width|height))\b/i.exec(q)||[""])[0].toLowerCase();
+const fxRev=q=>(fxRS(q.q)||fxNum(q.o[0]).length)&&/\?\s*$/.test(q.q)&&q.q.length<=120&&q.o[0].length<=70&&!fxYN(q.o)&&!fxMix(q.o)&&!/\b(which|following|these|not|never|except|true|false|best|first|most|this|least|it|they|he|she)\b|\n|\. /i.test(q.q);
+function fxBack(q){if(!fxRev(q))return null;const a=fxNorm(q.o[0]),n=fxNum(q.o[0]),nk=n.join();const ok=x=>{if(x.id===q.id||!fxRev(x))return false;const b=fxNorm(x.o[0]),m=fxNum(x.o[0]);if(a===b||a.includes(b)||b.includes(a)||(n.length>0)!==(m.length>0))return false;if(n.length&&m.some(y=>n.includes(y)))return false;/* a question that also lists this answer among its options is too close */return !x.o.some(y=>fxNorm(y)===a)&&!q.o.some(y=>fxNorm(y)===b)};
+ const near=shuffle(Q.filter(x=>x.t===q.t&&ok(x))),c=CK(MODI(q.t)),far=near.length<3?shuffle(Q.filter(x=>x.t!==q.t&&MODI(x.t)===MODI(q.t)&&ok(x))):[],L=[];const ks=fxRS(q.q);for(const x of near.concat(far).sort((x,y)=>(fxRS(y.q)===ks)-(fxRS(x.q)===ks))){if(L.length<3&&!L.some(y=>fxNorm(y.o[0])===fxNorm(x.o[0])||fxNorm(y.q)===fxNorm(x.q)))L.push(x)}
+ if(L.length<3)return null;return{q:`The answer is: “${q.o[0]}”\n\nWhich question is it the answer to?`,o:[q.q].concat(L.map(x=>x.q)),w:L.map(x=>`The answer to that one is: ${x.o[0]}`)}}
+// a different question that rests on the same paragraph of the lesson and shares its rare words or figures
+const FXP={};function fxPar(t){if(FXP[t])return FXP[t];const L=Q.filter(q=>q.t===t).concat(((LES[t]||{}).s||[]).map(s=>s.q?fxQ("l:"+t+":"+fxHash(s.q[0])):null).filter(Boolean)),df={};L.forEach(q=>{q._k=new Set(lrT(q.q+" "+q.o[0]));q._k.forEach(w=>df[w]=(df[w]||0)+1)});return FXP[t]={N:L.length,df,L:L.map(q=>({q,k:q._k,p:(()=>{try{const r=lRef(q);return r?r.p:""}catch(e){return ""}})()}))}}
+function fxSis(q){const P=fxPar(q.t),me=P.L.find(x=>x.q.id===q.id);if(!me||!me.p)return null;const an=new Set(lrT(q.o[0]));let tot=0;an.forEach(w=>{if(P.df[w])tot+=Math.log(1+P.N/P.df[w])});let b=null,bs=0;P.L.forEach(x=>{if(x===me||x.p!==me.p||fxNorm(x.q.q)===fxNorm(q.q))return;let s=0,a=0;x.k.forEach(w=>{if(me.k.has(w)){const v=Math.log(1+P.N/P.df[w]);s+=v;if(an.has(w))a+=v}});s=s+a;if(a>.9&&a>=tot*.55&&s>bs){bs=s;b=x.q}});return bs>=5?b:null}
+function fxMake(id,skip){const q=fxQ(id);if(!q)return null;const e=fxS()[id]||{f:"",w:0},used=(e.f||"")+(skip||"");const F={S:()=>{const x=fxSis(q);return x?{q:x.q,o:x.o,w:x.w,e:x.e,s:x.s,h:x.h,_sis:x.les?"":x.id,_ref:x}:null},A:()=>fxTwist(q,e.w,used.includes("A")),B:()=>fxBack(q)};
+ const order=["S","A","B"].sort((a,b)=>(used.split(a).length)-(used.split(b).length)||"SAB".indexOf(a)-"SAB".indexOf(b));for(const f of order){const r=F[f]();if(r)return Object.assign({id:`rx:${f}:${id}`,t:q.t,e:q.e,s:q.s,_of:id,_f:f,_ref:q},Object.fromEntries(Object.entries(r).filter(x=>x[1]!==undefined)))}
+ return Object.assign({},q,{id:`rx:O:${id}`,_of:id,_f:"O",_ref:q})}
+// ---------- keeping the list
+const fxAll=t=>Object.keys(fxS()).filter(id=>fxQ(id)&&(!t||t(fxQ(id).t))),fxDue=()=>{const d=today();return fxAll().filter(id=>(fxS()[id].nx||0)<=d)};
+function fxSort(L){const M=fxS();return shuffle(L).sort((a,b)=>M[b].n-M[a].n||(M[a].nx||0)-(M[b].nx||0))}
+{let PK=0;const _c=confR;confR=function(R,c){const p=R.pend;PK=p&&!p.ok?p.pick:0;if(!p||!p.q._of){_c(R,c);PK=0;return}
+  const x=p.q,M=fxS(),e=M[x._of],again=!!x._r;R.fx=R.fx||{ok:0,done:0,back:0};
+  if(e){if(!e.f.includes(x._f))e.f+=x._f;else if("SAB".split("").every(f=>e.f.includes(f)))e.f=x._f;if(c==="knew"&&p.ok){if(!again){e.k++;if(e.k>=2){delete M[x._of];R.fx.done++}else{e.nx=today()+3;R.fx.ok++}}}else{e.n++;e.k=0;e.d=today();e.nx=today()+1;R.fx.back++}}
+  if(!p.ok&&!again&&R.opt.fx){const y=fxMake(x._of,x._f);if(y){y._r=1;y.id+=":r";R.deck.push(y)}}_c(R,c);PK=0};
+ const _r=record;record=function(id,out){if(id.startsWith("rx:")){const m=/^rx:(.):(.+?)(:r)?$/.exec(id),o=m[2],real=!o.startsWith("l:");if(real)return _r(o,out);const d=today(),h=H(d).slice();h[0]++;if(out!=="wrong")h[1]++;h[2]=(h[2]||0)+XP[out];st.hist[d]=h;save();refresh();return XP[out]}
+  const M=fxS(),e=M[id];if(out!=="knew")fxMiss(id,PK);else if(e&&(e.nx||0)<=today()){e.k++;e.nx=today()+3;if(e.k>=2)delete M[id]}return _r(id,out)};
+ const _l=lAns;lAns=function(idx,j){const L=LCUR,first=L&&L.ans[idx]==null,x=L&&L.sc[idx];_l(idx,j);if(first&&j!==0&&x&&(x.t==="q"||x.t==="rq")&&x.s){if(x.s.q){fxMiss("l:"+L.k+":"+fxHash(x.s.q[0]),j);save()}}}}
+// the lesson paragraph under an answer always belongs to the question behind it
+{const _h=lRefHTML;lRefHTML=function(q,ok){return _h(q._ref||q,ok)}}
+// anything missed before today counts too: missed at least once and still in the first memory steps
+if(!st.ms){st.ms={};const d=today();for(const id in st.q){const e=st.q[id];if(e&&e[3]>0&&e[0]<3)st.ms[id]={n:e[3],k:0,d:d-1,nx:d,f:""}}save()}
+{const _m=merge;merge=function(r){_m(r);const M=fxS();for(const id in ((r&&r.ms)||{})){const a=M[id],b=r.ms[id];if(b&&(!a||(b.d||0)>(a.d||0)))M[id]=b}}}
+// ---------- the round
+const FXN=10;function fxStart(early){let L=fxSort(fxDue());if(!L.length&&early)L=fxSort(fxAll());L=L.slice(0,FXN);const d=shuffle(L.map(id=>fxMake(id)).filter(Boolean));if(!d.length)return;
+ session(d,{mode:"quiz",fx:1,label:"Refresher",back:"today",title:"Refresher done",again:fxDue().length>d.length?["Next round",()=>fxStart()]:null,after:R=>{const f=R.fx||{ok:0,done:0,back:0},n=fxDue().length,P=(x,t)=>x?`<li><b>${x}</b> ${t}</li>`:"";return `<ul class="fxend">${P(f.done,"fixed. "+(f.done===1?"It's":"They're")+" off your list")}${P(f.ok,"right this time. "+(f.ok===1?"It comes":"They come")+" back once more in 3 days, to be sure")}${P(f.back,"still to learn. "+(f.back===1?"It comes":"They come")+" back tomorrow")}${P(n,"more to do today")}</ul>`}})}
+{const _s=session;session=function(deck,opt){if(opt&&/weak spots$/i.test(opt.label||"")){const M=fxS();deck=deck.map(q=>M[q.id]&&fxMake(q.id)||q)}return _s(deck,opt)}}
+{const _r=renderR;renderR=function(R){_r(R);const q=R.deck[R.i],m=document.querySelector("#v-session .qmeta");if(q&&q._of&&m&&R.phase==="q"){m.querySelectorAll(".tag:not(.utag)").forEach(x=>x.remove());m.insertAdjacentHTML("beforeend",`<span class="tag">${q._r?"One more go":q._f==="O"?"You missed this":"You missed this. Asked differently"}</span>`)}}}
+// ---------- the card on Home
+function fxCard(){const M=fxS(),A=fxAll();if(!A.length)return "";const D=fxDue(),n=D.length,tp={};A.forEach(id=>{const t=fxQ(id).t;tp[t]=(tp[t]||0)+M[id].n});const top=Object.keys(tp).sort((a,b)=>tp[b]-tp[a]).slice(0,3),nx=Math.min(...A.map(id=>M[id].nx||0))-today(),k=Math.min(n,FXN);
+ return `<section class="card hfix" aria-label="Refresher"><div class="hch"><h2 class="h3">Fix what you got wrong</h2><span class="hcnt">${A.length}</span></div><p class="small mt8">${n?`${n===1?"One question":n+" questions"} to fix today, asked a different way.`:`Nothing to fix today. The next ${nx===1?"comes back tomorrow":`comes back in ${nx} days`}.`}</p>
+ <button class="btn wide mt${n?"":" line"}" type="button" id="fxgo">${ic("target")}${n?`Refresher · ${plS(k,"question")}`:"Practise them now anyway"}</button>
+ <p class="fxt"><span>You struggle most with</span>${top.map(t=>`<a class="${MC(t)}" href="#learn/${t}">${esc(T[t])}</a>`).join("")}</p></section>`}
+{const _rT=renderToday;renderToday=function(){_rT.apply(this,arguments);const V=$("#v-today");if(!V||V.querySelector(".hfix"))return;const a=V.querySelector(".hgoal")||V.querySelector(".hcont");if(!a)return;const h=fxCard();if(!h)return;a.insertAdjacentHTML("afterend",h);V.querySelector("#fxgo").addEventListener("click",()=>fxStart(1))}}
+window.__fx={fxMake,fxQ,fxSis,fxTwist,fxBack,fxMiss,fxS,fxDue,fxAll,Q,st:()=>st,today};
 
 /* Lesson steps that go with The Job (26 Dec 2026): everything the first shift tests is taught in the lesson it links to. */
 LES.road.s.push({h:"When the paperwork says stop",p:["**Overdue inspection:** a lorry that's past its safety inspection week stays off the road until it's been inspected. Six-weekly from **week 44** means the next one is due in **week 50**.","**Check the sheet is real:** compare its date and odometer with everything else in the file. An inspection dated when your garage wasn't working for you, or showing more kilometres than the lorry has done, is a **false record**. Park the lorry, get it inspected and keep the sheet.","**Check sheets filled in ahead:** a sheet ticked for days that haven't happened proves the walkaround wasn't done. Send the driver back round the lorry.","**Tyre cords:** cords showing on a tyre's sidewall mean an **immediate prohibition** at the roadside."],q:["A sheet shows a safety inspection at 412,806 km. The lorry has done 412,190 km today. What does that tell you?","The inspection can't have happened as recorded, so the lorry needs a real one","The lorry is ahead of schedule, so the next inspection can wait a week","The inspector has rounded the figure, so the sheet can stay in the file"]});

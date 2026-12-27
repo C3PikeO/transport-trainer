@@ -437,7 +437,7 @@ h1,.h2{letter-spacing:-.02em}
 .brand{font-weight:750;font-size:17px}
 .pill{font-size:14px;min-height:34px;box-shadow:none}
 .mode{box-shadow:var(--shadow);border-width:1px;transition:border-color .15s,box-shadow .15s,transform .15s}
-.mode:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgb(16 24 40 / .08)}
+@media(hover:hover){.mode:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgb(16 24 40 / .08)}}
 .mode:active{transform:none;box-shadow:var(--shadow)}
 .opt{box-shadow:none;border-width:1.5px;border-radius:14px}
 .opt:active:not([disabled]){transform:none;box-shadow:none}
@@ -3377,6 +3377,9 @@ body.gm .appbar .thmb{display:none}
 body:not(.gm) .bottom .tabs a.tgame,body:not(.gm) .bottom .tabs a.tgame:hover{color:var(--ol);font-weight:750;position:relative}
 .bottom .tabs a.tgame i{width:56px;height:56px;border-radius:50%;margin:-31px 0 0;box-shadow:0 0 0 5px var(--card),0 5px 14px rgb(0 0 0/.2);transition:transform .12s}.bottom .tabs a.tgame svg{width:28px;height:28px}.bottom .tabs a.tgame:active i{transform:scale(.94)}
 body:not(.gm) .desk-tabs .tabs a.tgame,body:not(.gm) .desk-tabs .tabs a.tgame:hover{margin-left:10px;padding:8px 18px 8px 14px;border-radius:999px;background:var(--ol)!important;color:var(--onol)!important}.desk-tabs .tabs a.tgame i{background:none}
+/* Refresher card on Home */
+.hfix .hch{display:flex;align-items:center;justify-content:space-between}.fxt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 0;font-size:14px}.fxt{justify-content:flex-start}.fxt>span{color:var(--olm);flex:0 0 100%}.fxt a{margin:0!important}.fxt a{display:inline-flex;align-items:center;min-height:36px;padding:4px 13px;border-radius:999px;border:1px solid var(--olln);color:var(--mcd,var(--ink));font-weight:650;text-decoration:none}
+.fxend{list-style:none;margin:18px auto 0;padding:0;max-width:420px;text-align:left;display:grid;gap:8px}.fxend li{padding:11px 14px;border-radius:12px;background:var(--ols)}
 </style>
 </head>
 <body>
