@@ -38,7 +38,7 @@ function exdCard(){const D=exdGet(),rows=CRSX.map(c=>[c[0],D[c[0]]||"",exdDays(D
 function exdWire(root){const b=root.querySelector("#cxexe");if(!b)return;b.addEventListener("click",()=>{const f=root.querySelector(".cxexf");f.hidden=!f.hidden;b.textContent=f.hidden?"Edit":"Done";if(f.hidden)refreshHome()});
  root.querySelectorAll("[data-exd]").forEach(i=>i.addEventListener("change",()=>exdSet(i.dataset.exd,i.value)))}
 function refreshHome(){if(view()==="today")renderToday()}
-{const _rT=renderToday;renderToday=function(){_rT.apply(this,arguments);const V=$("#v-today");if(!V||V.querySelector(".cxexd"))return;const hc=V.querySelector(".hcourses");if(!hc)return;hc.insertAdjacentHTML("afterend",exdCard());exdWire(V)}}
+/* Home shows the dates in the exam plan card (plan.js) */
 
 // ---------- Course pages: practise row ----------
 {const _rL=renderLearn;renderLearn=function(k){_rL(k);if(!["neb","adr","dgsa","p2"].includes(k)||!CUS(k).length)return;const V=$("#v-learn");if(!V||V.querySelector(".cxprac"))return;

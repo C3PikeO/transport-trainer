@@ -6,10 +6,10 @@ const dgSum=()=>TOPA.reduce((s,k)=>{try{return s+tInfo(k).n}catch(e){return s}},
 function dgSteps(){const d=today();let n=dgSum();
  if(!st.dg||st.dg.d!==d){st.dg={d,s0:n};save()}
  const v=Math.max(0,n-st.dg.s0);if((st.dgs[d]||0)!==v){st.dgs[d]=v;save()}return v}
-function dgState(){const d=today(),q=H(d)[0]||0,x=xpDay(d),s=dgSteps();
+function dgState(){const d=today(),q=H(d)[0]||0,x=xpDay(d),s=dgSteps(),pt=plToday(),ds=pt||st.set.ds;/* the exam plan sets the number of steps when it's on */
  const G=[
   {k:"q",t:`Answer ${st.set.dq} questions`,v:q,n:st.set.dq,i:"rev",sub:"Revision, warm-ups and checks all count"},
-  {k:"s",t:`Complete ${st.set.ds} topic step${st.set.ds>1?"s":""}`,v:s,n:st.set.ds,i:"book",sub:"A lesson, video, check or practical"},
+  {k:"s",t:`Complete ${ds} topic step${ds>1?"s":""}`,v:s,n:ds,i:"book",sub:pt?"Set by your exam plan":"A lesson, video, check or practical"},
   {k:"x",t:`Earn ${st.set.goal} XP`,v:x,n:st.set.goal,i:"bolt",sub:"Comes from questions and steps"}];
  G.forEach(g=>g.ok=g.v>=g.n);const done=G.filter(g=>g.ok).length;
  if(done===3&&!st.dgh[d]){st.dgh[d]=1;Object.keys(st.dgh).forEach(k=>{if(+k<d-90)delete st.dgh[k]});save()}
@@ -34,7 +34,7 @@ function dgCard(){
  <div class="hgw"><div class="hgd">${days.join("")}</div><p>${run?`<b>${run} day${run>1?"s":""}</b> in a row with all three goals hit`:done===3?"":"Hit all three today to start a run"}</p></div>
  <details class="hgs"><summary>Change goals</summary><div class="hgsf">
   ${sel("dgq",GLQ,st.set.dq,["Questions a day",v=>v+" questions"])}
-  ${sel("dgs",GLS,st.set.ds,["Topic steps a day",v=>v+" step"+(v>1?"s":"")])}
+  ${plToday()?`<div><span class="small">Topic steps a day</span><p class="small" style="margin:8px 0 0">${plToday()}, from your exam plan below</p></div>`:sel("dgs",GLS,st.set.ds,["Topic steps a day",v=>v+" step"+(v>1?"s":"")])}
   ${sel("dgx",GLX,st.set.goal,["XP a day",v=>v+" XP"])}
  </div></details>
 </section>`}

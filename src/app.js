@@ -95,7 +95,7 @@ function merge(r){
  const seen=new Set(st.ex.map(x=>x.t));(r.ex||[]).forEach(x=>{if(x&&!seen.has(x.t))st.ex.push(x)});st.ex.sort((a,b)=>a.t-b.t);st.ex=st.ex.slice(-40);
  for(const i in (r.cs||{}))st.cs[i]=Math.max(st.cs[i]||0,+r.cs[i]||0);
  st.ut=st.ut||{};for(const i in (r.ut||{}))st.ut[i]=Math.max(st.ut[i]||0,+r.ut[i]||0);
- st.p2=st.p2||{};for(const i in (r.p2||{}))st.p2[i]=Math.max(st.p2[i]||0,+r.p2[i]||0);
+ st.p2d=st.p2d||{};for(const i in (r.p2d||{})){const a=st.p2d[i],b=r.p2d[i];if(b&&(!a||b.n>a.n))st.p2d[i]=Object.assign({},b,{b:Math.max(b.b||0,a?a.b||0:0)});else if(a&&b)a.b=Math.max(a.b||0,b.b||0)}st.p2=st.p2||{};for(const i in (r.p2||{}))st.p2[i]=Math.max(st.p2[i]||0,+r.p2[i]||0);
  for(const k in (r.learn||{})){const a=st.learn[k]||{},b=r.learn[k]||{};st.learn[k]={r:Math.max(a.r||0,b.r||0),b:Math.max(a.b||0,b.b||0),d:Math.max(a.d||0,b.d||0)}}
  if(r.set&&(r.set.su||0)>(st.set.su||0))st.set=Object.assign({np:10,goal:50},r.set);
  if(r.fp&&(r.fpu||0)>(st.fpu||0)){st.fp=r.fp;st.fpu=r.fpu}
@@ -378,7 +378,7 @@ function startCheck(k){
 
 // ---------- practise ----------
 let cardsTopic="all";
-const MODES=[["quick","Quick test","20 mixed questions with feedback.","20 questions · ~10 min","trend","m1"],["exam","Paper 1 mock exam","40 questions in 2 hours. No feedback until the end, like the real test.","40 questions · 2 hours","clock","m4"],["weak","Weak spots","Questions you haven't mastered yet, most-missed first.","Up to 20 questions","target","m3"],["hard","Work it out","Harder applied questions: calculations and real situations.","20 questions","bolt","m2"],["cards","Flashcards","Flip through questions and answers for quick revision.","Self-paced","cards","m1"],["p2","Paper 2 mock papers","Full case study papers: 3 questions of 20 marks in 2 h 15 min, with model answers.","3 papers · 60 marks each","doc","m2"],["case","Short case questions","Quick Paper 2 practice on one company: write an answer, then mark it.","4 questions · 20 marks each","doc","m4"]];
+const MODES=[["quick","Quick test","20 mixed questions with feedback.","20 questions · ~10 min","trend","m1"],["exam","Paper 1 mock exam","40 questions in 2 hours. No feedback until the end, like the real test.","40 questions · 2 hours","clock","m4"],["weak","Weak spots","Questions you haven't mastered yet, most-missed first.","Up to 20 questions","target","m3"],["hard","Work it out","Harder applied questions: calculations and real situations.","20 questions","bolt","m2"],["cards","Flashcards","Flip through questions and answers for quick revision.","Self-paced","cards","m1"],["p2","Paper 2 mock papers","Full case study papers: 3 questions of 20 marks in 2 h 15 min, with model answers.","9 papers · 60 marks each","doc","m2"],["p2d","Paper 2 drills","A driver schedule, a maintenance plan and a costing, with new figures every go.","3 drills · about 15 minutes each","wrench","m3"],["case","Short case questions","Quick Paper 2 practice on one company: write an answer, then mark it.","4 questions · 20 marks each","doc","m4"]];
 function renderPractise(sub){
  if(sub==="boss"){location.replace("#game");return}
  if(sub==="cards")return cards();
@@ -396,6 +396,7 @@ function startP(m){
  if(m==="cards"){location.hash="practise/cards";return}
  if(m==="case"){location.hash="practise/case";return}
  if(m==="p2"){location.hash="practise/p2";return}
+ if(m==="p2d"){location.hash="practise/p2d";return}
  const again=["Go again",()=>startP(m)];
  if(m==="quick")return session(shuffle(TMQ()).slice(0,20),{mode:"quiz",label:"Quick test",back:"practise",title:"Quick test complete",again});
  if(m==="exam")return session(shuffle(EXQ()).slice(0,40),{mode:"exam",label:"Paper 1 mock exam",mins:120,pass:28,back:"practise",again:["Sit another",()=>startP(m)]});

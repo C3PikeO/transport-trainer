@@ -279,16 +279,20 @@ soft:{w:"Almost every operator runs its compliance and planning through software
 // ---------- lesson player (full-screen) ----------
 const LPK="trtL";let lpos={};try{lpos=JSON.parse(localStorage.getItem(LPK)||"{}")||{}}catch(e){lpos={}}
 const lsave=()=>{try{localStorage.setItem(LPK,JSON.stringify(lpos))}catch(e){}};
-function lessonScreens(k){const L=LES[k];if(!L)return null;const sc=[{t:"intro"}];L.s.forEach((s,i)=>{sc.push({t:"learn",s,i});if(s.x)sc.push({t:"ex",s,i});if(s.q)sc.push({t:"q",s,i})});if(L.job)sc.push({t:"job"},{t:"case"});sc.push({t:"traps"},{t:"facts"},{t:"end"});return sc}
-const lChecks=k=>LES[k].s.filter(s=>s.q).length+(LES[k].job?1:0);
+/* long lessons come in two parts: a stopping place in the middle, then two questions from part 1 before part 2 (lHalf = the step part 2 starts at) */
+const LHW={};
+function lHalf(k){if(LHW[k]!=null)return LHW[k];const L=LES[k];if(!L)return 0;const w=L.s.map(s=>s.p.join(" ").split(/\s+/).length+(s.x?s.x.l.join(" ").split(/\s+/).length:0)+(s.d?s.d().replace(/<[^>]*>/g," ").split(/\s+/).length:0)),tot=w.reduce((a,b)=>a+b,0);
+ if(tot<860||L.s.length<4)return LHW[k]=0;let a=0,best=0,bd=1e9;for(let i=1;i<L.s.length;i++){a+=w[i-1];const d=Math.abs(a-tot/2);if(d<bd&&L.s.slice(0,i).filter(s=>s.q).length>=2){bd=d;best=i}}return LHW[k]=best}
+function lessonScreens(k){const L=LES[k];if(!L)return null;const sc=[{t:"intro"}],hf=lHalf(k);L.s.forEach((s,i)=>{if(hf&&i===hf)sc.push({t:"half",i},{t:"rq",n:0},{t:"rq",n:1});sc.push({t:"learn",s,i});if(s.x)sc.push({t:"ex",s,i});if(s.q)sc.push({t:"q",s,i})});if(L.job)sc.push({t:"job"},{t:"case"});sc.push({t:"traps"},{t:"facts"},{t:"end"});return sc}
+const lChecks=k=>LES[k].s.filter(s=>s.q).length+(LES[k].job?1:0)+(lHalf(k)?2:0);
 function lessonMins(k){const L=LES[k];const w=L.s.reduce((t,s)=>t+s.p.join(" ").split(/\s+/).length+(s.x?s.x.l.join(" ").split(/\s+/).length:0),0)+L.t.join(" ").split(/\s+/).length+(L.job?[...L.job.d,...L.job.e,L.job.c[0]].join(" ").split(/\s+/).length:0);return Math.max(3,Math.round(w/170+lChecks(k)*0.4+1))}
 // topic page card
 function renderLesson(k){
  const box=$("#lesson");if(!box)return;const L=LES[k];if(!L){box.innerHTML="";return}
  const sc=lessonScreens(k),n=sc.length,pos=lpos[k]||0,l=st.learn[k]||{},nq=lChecks(k),resume=pos>0&&pos<n-1;
  box.innerHTML=`<div class="lhero"><span class="lhico">${ic("book")}</span><div><p class="eyebrow">Lesson${l.r?' · <span style="color:var(--green)">Read</span>':""}</p><h2 class="h2">${esc(T[k])}</h2><p class="small mt8">${esc(L.w)}</p>
- <div class="lmeta"><span>${ic("clock")}~${lessonMins(k)} min</span><span>${ic("list")}${L.s.length} short steps</span><span>${ic("target")}${nq} quick check${nq===1?"":"s"}</span></div></div></div>${lOut(k)}
- ${resume?`<div class="lres mt"><div class="bar"><i style="width:${pos/(n-1)*100}%;background:var(--mc)"></i></div><span class="small">Stopped at screen ${pos+1} of ${n}</span></div>`:""}
+ <div class="lmeta"><span>${ic("clock")}~${lessonMins(k)} min</span><span>${ic("list")}${L.s.length} short steps${lHalf(k)?", in 2 parts":""}</span><span>${ic("target")}${nq} quick check${nq===1?"":"s"}</span></div></div></div>${lOut(k)}
+ ${resume?`<div class="lres mt"><div class="bar"><i style="width:${pos/(n-1)*100}%;background:var(--mc)"></i></div><span class="small">${lHalf(k)&&sc[pos]&&sc[pos].t==="rq"&&!sc[pos].n?"Part 1 done. Part 2 is next":`Stopped at screen ${pos+1} of ${n}`}</span></div>`:""}
  <a class="btn wide mt lgo" href="#lesson/${k}">${ic("play")}${resume?"Continue lesson":l.r?"Go through the lesson again":"Start lesson"}</a>
  ${typeof VID!=="undefined"&&VID[k]?`<button class="btn line wide mt8" data-vid="${k}">${ic("film")}Watch the explainer · ~${vidMins(k)} min</button>`:""}
  <a class="btn ghost wide mt8" href="#lesson/${k}/all">${ic("book")}Read it as one page</a>${SUMBOX(k)}`;
@@ -303,11 +307,14 @@ function lPara(x){const m=x.match(/^(\*\*[^*]+:\*\*)\s+([^]+)$/);if(m){const it=
 let LCUR=null;
 function openLesson(k,all){
  const sc=lessonScreens(k);if(!sc)return;let i=all?0:(lpos[k]||0);if(i>=sc.length-1)i=0;
- LCUR={k,sc,i,ans:{},all,dir:1,ord:{}};document.body.classList.add("focus");$("#v-session").hidden=false;drawL();
+ LCUR={k,sc,i,ans:all?{}:lAnsGet(k,sc.length,i),all,dir:1,ord:{}};document.body.classList.add("focus");$("#v-session").hidden=false;drawL();
 }
 function lGo(d){const L=LCUR;if(!L)return;const ni=Math.max(0,Math.min(L.sc.length-1,L.i+d));if(ni===L.i)return;L.dir=d;L.i=ni;lpos[L.k]=ni>=L.sc.length-1?0:ni;lsave();drawL();scrollTo(0,0)}
 function lClose(){const k=LCUR&&LCUR.k;LCUR=null;location.hash=LFROM?LFROM:"learn/"+(k||"")}
-function lFinish(k){const first=!(st.learn[k]&&st.learn[k].r);if(first)addXP(20);st.learn[k]=Object.assign({},st.learn[k],{r:1});lpos[k]=0;lsave();save();refresh();return first}
+/* answers so far in an unfinished lesson, so a stop halfway keeps the score and the recall can bring back what was wrong */
+function lAnsGet(k,n,i){try{const o=JSON.parse(localStorage.getItem("tt_lans")||"{}")[k];return i&&o&&o.n===n?o.a:{}}catch(e){return{}}}
+function lAnsPut(L,clr){if(L.all)return;try{const o=JSON.parse(localStorage.getItem("tt_lans")||"{}");if(clr)delete o[L.k];else o[L.k]={n:L.sc.length,a:L.ans};localStorage.setItem("tt_lans",JSON.stringify(o))}catch(e){}}
+function lFinish(k){lAnsPut({k},1);const first=!(st.learn[k]&&st.learn[k].r);if(first)addXP(20);st.learn[k]=Object.assign({},st.learn[k],{r:1});lpos[k]=0;lsave();save();refresh();return first}
 function lQ(scr,idx){const q=scr.s.q,L=LCUR,a=L.ans[idx],opts=[q[1],q[2],q[3],q[4]],ord=L.ord[idx]||(L.ord[idx]=[0,1,2,3].sort(()=>Math.random()-.5));
  return `<div class="opts">${ord.map((j,n)=>`<button class="opt${a!=null?(j===0?" right":j===a?" wrong":" dim"):""}" type="button" data-lq="${idx}" data-j="${j}"${a!=null?" disabled":""}><span class="k">${n+1}</span><span>${esc(opts[j])}</span></button>`).join("")}</div>`}
 function lScreen(scr,idx){const L=LCUR,k=L.k,LE=LES[k],n=NOTES[k];
@@ -315,8 +322,12 @@ function lScreen(scr,idx){const L=LCUR,k=L.k,LE=LES[k],n=NOTES[k];
  switch(scr.t){
   case "intro":return `<div class="lintro"><span class="lbadge">${ic("book")}</span>${eb(esc(MODOF(k)))}<h1 class="lh1">${esc(T[k])}</h1><p class="lp">${esc(LE.w)}</p>
    <div class="lmeta big"><span>${ic("clock")}~${lessonMins(k)} min</span><span>${ic("target")}${lChecks(k)} quick checks</span></div>
-   ${lOut(k,1)}<p class="lsub">In this lesson</p><ol class="lol">${LE.s.map(s=>`<li>${esc(s.h)}</li>`).join("")}${LE.job?"<li>On the job, and one decision to make</li>":""}<li>Common traps and key facts</li></ol></div>`;
+   ${lOut(k,1)}${lHalf(k)?`<p class="lp">It's a longer one, so it comes in two parts with a stopping place in the middle.</p>`:""}<p class="lsub">In this lesson</p><ol class="lol">${LE.s.map(s=>`<li>${esc(s.h)}</li>`).join("")}${LE.job?"<li>On the job, and one decision to make</li>":""}<li>Common traps and key facts</li></ol></div>`;
   case "learn":return `${eb(`Learn · ${scr.i+1} of ${LE.s.length}`)}<h1 class="lh1">${esc(scr.s.h)}</h1>${scr.s.p.map(lPara).join("")}${scr.s.d?scr.s.d():""}`;
+  case "half":{const hf=lHalf(k);return `<div class="lhalf"><span class="lbadge">${ic("check")}</span>${eb("Halfway")}<h1 class="lh1">Part 1 done</h1><p class="lp">This is a good place to stop. Coming back tomorrow helps you remember more than reading it all in one go.</p>
+   <div class="lhp"><section><h2>${ic("check")}Covered</h2><ul>${LE.s.slice(0,hf).map(s=>`<li>${esc(s.h)}</li>`).join("")}</ul></section><section><h2>${ic("book")}Part 2</h2><ul>${LE.s.slice(hf).map(s=>`<li>${esc(s.h)}</li>`).join("")}</ul></section></div>
+   <button class="btn line wide mt" type="button" id="lstop">Stop here and keep my place</button><p class="small mt8">Part 2 starts with two questions about part 1.</p></div>`}
+  case "rq":return `${eb(`From part 1 · ${scr.n+1} of 2`)}<h1 class="lh1 q">${esc(scr.s.q[0])}</h1>${lQ(scr,idx)}`;
   case "ex":return `${eb("Worked example")}<h1 class="lh1">${esc(scr.s.h)}</h1><div class="lexb">${scr.s.x.l.map((x,j)=>`<div class="lexr"><span>${j+1}</span><p>${esc(x)}</p></div>`).join("")}</div>`;
   case "q":return `${eb("Quick check")}<h1 class="lh1 q">${esc(scr.s.q[0])}</h1>${lQ(scr,idx)}`;
   case "job":return `${eb("On the job")}<h1 class="lh1">What a transport manager does</h1><div class="ljob"><section><h2>${ic("list")}Do this</h2><ul>${LE.job.d.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section><section class="ev"><h2>${ic("doc")}Keep this as proof</h2><ul>${LE.job.e.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section></div>`;
@@ -329,31 +340,33 @@ function lScreen(scr,idx){const L=LCUR,k=L.k,LE=LES[k],n=NOTES[k];
    <div class="tiles"><div class="tile gold"><b>+${L.xp||0}</b><span>XP earned</span></div><div class="tile green"><b>${right}/${lChecks(k)}</b><span>quick checks right</span></div><div class="tile blue"><b>~${lessonMins(k)}</b><span>minutes</span></div></div>
    <div class="stack lendb"><button class="btn wide" type="button" id="lchk">${ic("play")}Take the topic check</button>${nk?`<a class="btn line wide" href="#lesson/${nk}">Next lesson: ${esc(T[nk])}${ic("arrow")}</a>`:""}${LFROM==="game"?`<a class="btn ghost wide" href="#game">Back to your firm</a>`:`<a class="btn ghost wide" href="#learn/${k}">Back to the topic</a>`}</div></div>`}
  }}
+// the two recall questions: anything you got wrong in part 1 first, then the earliest ones
+function lRecall(L,cur){const hf=lHalf(L.k),used=L.sc.filter(x=>x.t==="rq"&&x.s).map(x=>x.s);const C=L.sc.map((x,i)=>({x,i})).filter(o=>o.x.t==="q"&&o.x.i<hf&&!used.includes(o.x.s)).sort((a,b)=>(L.ans[b.i]!=null&&L.ans[b.i]!==0)-(L.ans[a.i]!=null&&L.ans[a.i]!==0)||a.i-b.i);cur.s=(C[0]||{x:L.sc.find(x=>x.t==="q")}).x.s}
 function drawL(){
  const L=LCUR;if(!L)return;const k=L.k,sc=L.sc,n=sc.length,V=$("#v-session");V.className=MC(k);
  if(L.all){
-  V.innerHTML=`<div class="wrap"><div class="stop"><button class="xbtn" id="lx" aria-label="Close lesson">${ic("x")}</button><div class="sbar"><i style="width:100%;background:var(--mc)"></i></div>${thmBtn()}</div><div class="lread ${MC(k)}">${sc.filter(x=>x.t!=="end").map((x,j)=>`<section class="lsec">${lScreen(x,j)}</section>`).join("")}<div class="row mt" style="padding-bottom:40px"><button class="btn wide" type="button" id="lfin">${ic("check")}${st.learn[k]&&st.learn[k].r?"Done":"Finish lesson +20 XP"}</button></div></div></div>`;
+  V.innerHTML=`<div class="wrap"><div class="stop"><button class="xbtn" id="lx" aria-label="Close lesson">${ic("x")}</button><div class="sbar"><i style="width:100%;background:var(--mc)"></i></div>${thmBtn()}</div><div class="lread ${MC(k)}">${sc.filter(x=>!["end","half","rq"].includes(x.t)).map((x,j)=>`<section class="lsec">${lScreen(x,j)}</section>`).join("")}<div class="row mt" style="padding-bottom:40px"><button class="btn wide" type="button" id="lfin">${ic("check")}${st.learn[k]&&st.learn[k].r?"Done":"Finish lesson +20 XP"}</button></div></div></div>`;
   V.className=MC(k);
  }else{
-  const cur=sc[L.i],isQ=cur.t==="q"||cur.t==="case",a=L.ans[L.i],need=isQ&&a==null,last=L.i===n-1;
+  const cur=sc[L.i];if(cur.t==="rq"&&!cur.s)lRecall(L,cur);const isQ=cur.t==="q"||cur.t==="rq"||cur.t==="case",a=L.ans[L.i],need=isQ&&a==null,last=L.i===n-1;
   if(cur.t==="end"&&L.xp==null){L.xp=(lFinish(k)?20:0)+(L.qxp||0);setTimeout(()=>confetti(),150)}
   const fb=isQ&&a!=null?(a===0?"ok":"no"):"";
   V.className=MC(k);
   V.innerHTML=`<div class="wrap"><div class="stop"><button class="xbtn" id="lx" aria-label="Close lesson">${ic("x")}</button><div class="sbar"><i style="width:${L.i/(n-1)*100}%;background:var(--mc)"></i></div><span class="lcount">${L.i+1}/${n}</span>${thmBtn()}</div>
    <div class="lbody"><div class="lscr ${L.dir<0?"rev":""}">${lScreen(cur,L.i)}</div></div></div>
-   ${last?"":`<div class="lfoot ${fb}"><div class="wrap">${fb?`<div class="lfb"><b>${fb==="ok"?ic("check")+"Correct":ic("x")+"Not quite"}</b><p>${esc(cur.t==="case"?LES[k].job.c[a+1][1]:cur.s.q[5])}</p></div>`:""}<div class="lbtns">${L.i?`<button class="btn ghost" type="button" id="lprev">${ic("left")}<span>Back</span></button>`:""}<button class="btn${fb==="no"?" bad":fb==="ok"?" ok":""}" type="button" id="lnext"${need?" disabled":""}>${need?"Choose an answer":cur.t==="intro"?"Start":L.i===n-2?"Finish lesson":"Continue"}${need?"":ic("arrow")}</button></div></div></div>`}`;
+   ${last?"":`<div class="lfoot ${fb}"><div class="wrap">${fb?`<div class="lfb"><b>${fb==="ok"?ic("check")+"Correct":ic("x")+"Not quite"}</b><p>${esc(cur.t==="case"?LES[k].job.c[a+1][1]:cur.s.q[5])}</p></div>`:""}<div class="lbtns">${L.i?`<button class="btn ghost" type="button" id="lprev">${ic("left")}<span>Back</span></button>`:""}<button class="btn${fb==="no"?" bad":fb==="ok"?" ok":""}" type="button" id="lnext"${need?" disabled":""}>${need?"Choose an answer":cur.t==="intro"?"Start":cur.t==="half"?"Carry on to part 2":L.i===n-2?"Finish lesson":"Continue"}${need?"":ic("arrow")}</button></div></div></div>`}`;
  }
  const on=(id,f)=>{const e=$("#"+id);if(e)e.addEventListener("click",f)};
- on("lx",lClose);on("lnext",()=>lGo(1));on("lprev",()=>lGo(-1));
+ on("lx",lClose);on("lstop",()=>{lpos[k]=L.i+1;lsave();lClose()});on("lnext",()=>lGo(1));on("lprev",()=>lGo(-1));
  on("lfin",()=>{lFinish(k);location.hash=LFROM?LFROM:"learn/"+k});
  on("lchk",()=>{LCUR=null;document.body.classList.remove("focus");location.hash="learn/"+k;setTimeout(()=>startCheck(k),60)});
  V.querySelectorAll("[data-lq]").forEach(b=>b.addEventListener("click",()=>lAns(+b.dataset.lq,+b.dataset.j)));
 }
-function lAns(idx,j){const L=LCUR;if(!L||L.ans[idx]!=null)return;L.ans[idx]=j;if(j===0){const key=L.k+":"+idx;if(!LST._xp)LST._xp=new Set();if(!LST._xp.has(key)){LST._xp.add(key);addXP(5);L.qxp=(L.qxp||0)+5;save();refresh()}}const y=scrollY;drawL();scrollTo(0,y)}
+function lAns(idx,j){const L=LCUR;if(!L||L.ans[idx]!=null)return;L.ans[idx]=j;lAnsPut(L);if(j===0){const key=L.k+":"+idx;if(!LST._xp)LST._xp=new Set();if(!LST._xp.has(key)){LST._xp.add(key);addXP(5);L.qxp=(L.qxp||0)+5;save();refresh()}}const y=scrollY;drawL();scrollTo(0,y)}
 const LST={};
 addEventListener("keydown",e=>{const L=LCUR;if(!L||L.all||!document.body.classList.contains("focus")||(SES&&SES.live))return;if(e.target.closest("input,select,textarea")||e.metaKey||e.ctrlKey||e.altKey)return;
  const cur=L.sc[L.i];
- if((cur.t==="q"||cur.t==="case")&&L.ans[L.i]==null&&/^[1-4]$/.test(e.key)){const b=document.querySelectorAll("#v-session .opt")[+e.key-1];if(b){e.preventDefault();lAns(+b.dataset.lq,+b.dataset.j)}return}
+ if((cur.t==="q"||cur.t==="rq"||cur.t==="case")&&L.ans[L.i]==null&&/^[1-4]$/.test(e.key)){const b=document.querySelectorAll("#v-session .opt")[+e.key-1];if(b){e.preventDefault();lAns(+b.dataset.lq,+b.dataset.j)}return}
  if((e.key==="Enter"||e.key==="ArrowRight")&&!e.target.closest("button,a")){const nb=$("#lnext");if(nb&&!nb.disabled){e.preventDefault();lGo(1)}return}
  if(e.key==="ArrowLeft"){e.preventDefault();lGo(-1);return}
  if(e.key==="Escape")lClose();
