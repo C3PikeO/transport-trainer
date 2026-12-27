@@ -5,7 +5,7 @@ B={'marek1/a':[1],'marek1/when':[0,1],'clive1/out':[1],'clive1/proof':[0,1],'cli
 with sync_playwright() as p:
     b=p.chromium.launch();g=b.new_page()
     g.add_init_script("localStorage.setItem('tt_job_tut','1');localStorage.setItem('tt_job_snd','0');localStorage.setItem('tt_job_no3d','1')")
-    g.goto('http://localhost:8811/index.html#job');g.wait_for_timeout(500);g.evaluate("document.querySelector('[data-tj=new],[data-tj=newask],[data-tj=newweek],[data-tj=start]')?.click()");g.wait_for_timeout(300)
+    g.goto('http://localhost:8811/index.html#job');g.wait_for_timeout(500);g.evaluate("__tj.story()");g.wait_for_timeout(300)
     n=lo=sh=0
     for k,v in B.items():
         i,a=k.split('/');L=g.evaluate("([i,a])=>__tj.TJT[i].n[a].o.map(o=>o.t.length)",[i,a]);w=[x for j,x in enumerate(L) if j not in v];r=[L[j] for j in v];n+=1

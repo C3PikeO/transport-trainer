@@ -16,7 +16,7 @@ def tapall(g):
  return ''}""")
 with sync_playwright() as p:
     b=p.chromium.launch();g=b.new_page(viewport={'width':W,'height':H});er=[];g.on('pageerror',lambda e:er.append(str(e)[:200]))
-    g.goto(U);g.wait_for_timeout(700);g.click('[data-tj=newweek]');g.wait_for_timeout(300);last='';same=0;n=0;ok=0;seen=[]
+    g.goto(U);g.wait_for_timeout(700);g.evaluate('__tj.story()');g.wait_for_timeout(300);last='';same=0;n=0;ok=0;seen=[]
     for i in range(400):
         g.evaluate(AWAY);g.wait_for_timeout(60);d=tapall(g);n+=1;g.wait_for_timeout(1500 if d=='lights' else 170);s=g.evaluate(ST)
         if d and (not seen or seen[-1]!=d):seen.append(d)

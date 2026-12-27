@@ -20,7 +20,7 @@ with sync_playwright() as p:
     def line():
         for _ in range(4):
             if J("!!(__tj.TJ.ui.talk&&!__tj.TJ.ui.talk.done)"):J("document.querySelector('#tjtalk .tjcap').click()");g.wait_for_timeout(30)
-    shot('title');t('newweek');shot('day1');t('daygo');skip();J("for(let i=0;i<40;i++)__tj.tjPass(1);__tj.tjPaint()");skip();J("__tj.TJ.ui.pan='';__tj.tjPaint()");shot('desk');t('go:hatch');skip();shot('hatch',900)
+    shot('title');g.evaluate('__tj.story()');shot('day1');t('daygo');skip();J("for(let i=0;i<40;i++)__tj.tjPass(1);__tj.tjPaint()");skip();J("__tj.TJ.ui.pan='';__tj.tjPaint()");shot('desk');t('go:hatch');skip();shot('hatch',900)
     v=J("(()=>{const s=__tj.TJ.s,p=s.pb.find(p=>p.kd==='wk');return p.v})()");J("v=>{__tj.TJ.ui.pan='yard';__tj.tjPaint()}") if 0 else None
     g.evaluate("v=>{__tj.TJ.ui.pan='yard';__tj.TJ.ui.doc=null;__tj.tjPaint()}",v);shot('yard');t('walkto:'+v);shot('walk_n',600)
     for a in 'rofbh':t('tab:'+a);shot('walk_'+a,350)

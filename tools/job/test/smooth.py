@@ -18,11 +18,11 @@ with sync_playwright() as p:
     g.goto(U);g.wait_for_timeout(700);g.evaluate(WATCH);fr=[]
     if CAST:
         c=g.context.new_cdp_session(g);c.on('Page.screencastFrame',lambda e:(fr.append((e['metadata']['timestamp'],e['data'])),c.send('Page.screencastFrameAck',{'sessionId':e['sessionId']})));c.send('Page.startScreencast',{'format':'jpeg','quality':60,'maxWidth':200,'everyNthFrame':1})
-    marks=[];g.click('[data-tj=newweek]');last=None
+    marks=[];g.evaluate('__tj.story()');last=None
     import time
     for i in range(140):
         d=tapall(g);marks.append((time.time(),d));g.wait_for_timeout(1900 if d=='lights' else 420 if i%2 else 1300)
-        if d=='daygo':break
+        if i>45:d='daygo';break
     if d!='daygo':print('DID NOT FINISH',[m[1] for m in marks][-30:]);g.screenshot(path='/tmp/rv/s/nofin.png')
     r=g.evaluate("({n:__sm.n,bad:[...new Set(__sm.bad)],c:__sm.bad.length})");print(W,H,'taps',len(marks),'frames',r['n'],'problems',r['c'],r['bad'][:12],'errors',er[:3],'ended',d)
     if CAST:

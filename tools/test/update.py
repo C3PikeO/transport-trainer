@@ -24,7 +24,7 @@ with sync_playwright() as p:
     r=go('index.html#today',None);ok('same version: left alone',r==(0,0,[]),r)
     r=go('index.html#today','newone');ok('Home: updates itself, once',r==(1,0,[]),r)
     r=go('index.html#job','newone');ok('The Job title: updates itself',r==(1,0,[]),r)
-    r=go('index.html#job','newone',"()=>{localStorage.tt_job_tut='1';localStorage.tt_job_tutd='1';document.querySelector('[data-tj=newweek]').click()}");ok('in the yard, on shift: asks first',r==(0,1,[]),r)
+    r=go('index.html#job','newone',"()=>{localStorage.tt_job_tut='1';localStorage.tt_job_tutd='1';__tj.story()}");ok('in the yard, on shift: asks first',r==(0,1,[]),r)
     r=go('index.html#lesson/hours','newone');ok('in a lesson: asks first',r==(0,1,[]),r)
     r=go('index.html#game','newone');ok('in Transport Boss: asks first',r==(0,1,[]),r)
     r=go('idle/','newone',"()=>{document.querySelector('[data-a=start]').click()}");ok('The Yard: updates itself, once',r==(1,0,[]),r)

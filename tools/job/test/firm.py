@@ -9,7 +9,7 @@ def ok(n,c,x=''):
 FIT="""()=>{const r=[];document.querySelectorAll('#tj button,#tj p,#tj b,#tj span,#tj small,#tj h2').forEach(e=>{const b=e.getBoundingClientRect();if(!b.width||e.closest('.yvis,.ytags,#tjfx,.tjsp'))return;if(b.left<-1||b.right>innerWidth+1)r.push('off '+e.className+' '+e.textContent.slice(0,40));if(!e.children.length&&e.scrollWidth>e.clientWidth+2&&getComputedStyle(e).display!=='inline')r.push('clip '+e.className+' '+e.textContent.slice(0,40))});const s=document.querySelector('#tjover .tjsh2');if(s){const b=s.getBoundingClientRect();if(b.top<0)r.push('sheet too tall')}return [...new Set(r)].slice(0,5)}"""
 with sync_playwright() as p:
     b=p.chromium.launch(args=GL);g=b.new_page(viewport={'width':W,'height':H});er=[];g.on('pageerror',lambda e:er.append(str(e)[:300]))
-    g.add_init_script("if(!localStorage.tt_job_tut){localStorage.setItem('tt_job_tut','1');localStorage.setItem('tt_job_tutd','1')}localStorage.setItem('tt_job_snd','0')")
+    g.add_init_script("if(!localStorage.tt_job_tut){localStorage.setItem('tt_job_tut','1');localStorage.setItem('tt_job_firm',JSON.stringify({v:1,b:0,tot:0,l:{},tier:0,kit:{},mul:1,stars:0,t:Date.now(),fin:{},seen:{},tbc:{},g:0,qn:1,n:{sh:1}}))}localStorage.setItem('tt_job_snd','0')")
     U='http://localhost:8811/index.html#job';g.goto(U);g.wait_for_function("window.TJ3D&&document.querySelector('.ytt')");g.wait_for_timeout(3500 if gl else 500)
     J=g.evaluate;shot=lambda n:(g.wait_for_timeout(700 if gl else 250),g.screenshot(path=f'/tmp/rv/s/{tag}_{n}.png'))
     tap=lambda a:J("a=>{const e=document.querySelector('#tj [data-tj=\"'+a+'\"]');if(!e)return 0;e.click();return 1}",a)

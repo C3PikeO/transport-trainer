@@ -1,5 +1,5 @@
 // ---------- One game, The Job (#job), and keeping the app up to date. Transport Boss (#game) and The Yard (/idle/) are still in the repo but nothing links to them. ----------
-function gmSub(){try{const nf=!localStorage.getItem("tt_job_tutd"),s=JSON.parse(localStorage.getItem("tt_job")||"null");return nf?"Starts with a 5-minute tutorial. Then it's Monday morning.":s&&!s.over&&typeof TJDY!=="undefined"?"Carry on from "+TJDY[s.day||1][2]+". Your yard has been earning.":""}catch(e){}return ""}
+function gmSub(){try{return FD.qn?`Shift ${FD.qn+1} is ready. About 2 minutes.`:""}catch(e){}return ""}
 // An app kept open in the background never reloads by itself, so it can run an old copy for days. Look for a new one every time it comes back.
 const VERNOW="__VER__";let verNew="",verAt=0;
 const verShown=q=>{const x=document.querySelector(q);return !!x&&!x.hidden&&x.getClientRects().length>0};
