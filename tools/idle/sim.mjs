@@ -7,6 +7,9 @@ while(s.t<end){G.tick(s,.1);if(s.evT<=0){const i=G.card(s);G.answer(s,i,Math.ran
  if(s.t<na)continue;na=s.t+1.1+Math.random()*.6;let did=0;
  for(let i=0;i<6;i++)if(s.r[i].due){G.inspect(s,i);did=1;break}if(did)continue;
  for(let i=0;i<6;i++)if(!s.r[i].on&&!s.r[i].d&&G.send(s,i)){did=1;break}if(did)continue;
+ // contracts: takes the best offer it can, answers 70% of stops right
+ if(!process.env.NOCON){if(s.con&&s.con.hold){G.answer(s,G.card(s,1),0);const ok=Math.random()<.7;if(ok){s.stars++;s.n.right++;s.boost=60}G.conAns(s,ok);continue}
+ if(!s.con&&G.board(s,'d'))continue;if(!s.con&&s.bd){let b=null;s.bd.forEach((o,n)=>G.conRuns(s,o).forEach(i=>{if(s.r[i].con||s.r[i].due)return;const e=G.est(s,o,i),x=e.v*(e.late?.4:1)-e.lose;if(!b||x>b.x)b={n,i,x,k:o.k}}));if(b&&G.take(s,b.n,b.i)){L('CONTRACT '+b.k+' '+G.money(b.x));continue}}}
  const v=G.claim(s);if(v){L('goal '+GOALS[s.goal-1].t);continue}
  if(G.pave(s)){L('YARD '+YARDS[s.tier].n);continue}
  for(let i=0;i<6;i++)if(G.hire(s,i)){L('hire '+RUNS[i].dn);did=1;break}if(did)continue;

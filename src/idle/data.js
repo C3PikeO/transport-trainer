@@ -1,11 +1,11 @@
 // Runs, people, yards, goals and the cards that come up. Facts are UK rules, all taught in the trainer.
 export const RUNS=[
- {k:'parcel',n:'Parcels',d:'kyle',dn:'Kyle',t:7,rev:3.5,c0:4,cf:1.1,tier:0},
- {k:'flat',n:'Bricks',d:'ron',dn:'Ron',t:11,rev:37,c0:120,cf:1.14,tier:0},
- {k:'box',n:'Groceries',d:'dean',dn:'Dean',t:15,rev:300,c0:2200,cf:1.14,tier:0},
- {k:'fridge',n:'Chilled food',d:'gary',dn:'Gary',t:21,rev:3300,c0:38000,cf:1.135,tier:1},
- {k:'cont',n:'Containers',d:'shaz',dn:'Shaz',t:29,rev:35500,c0:520000,cf:1.13,tier:1},
- {k:'tank',n:'Fuel tanker',d:'imran',dn:'Imran',t:40,rev:420000,c0:9e6,cf:1.125,tier:2}];
+ {k:'parcel',n:'Parcels',s:'Parcels',d:'kyle',dn:'Kyle',t:7,rev:3.5,c0:4,cf:1.1,tier:0},
+ {k:'flat',n:'Bricks',s:'Bricks',d:'ron',dn:'Ron',t:11,rev:37,c0:120,cf:1.14,tier:0},
+ {k:'box',n:'Groceries',s:'Groceries',d:'dean',dn:'Dean',t:15,rev:300,c0:2200,cf:1.14,tier:0},
+ {k:'fridge',n:'Chilled food',s:'Chilled',d:'gary',dn:'Gary',t:21,rev:3300,c0:38000,cf:1.135,tier:1},
+ {k:'cont',n:'Containers',s:'Containers',d:'shaz',dn:'Shaz',t:29,rev:35500,c0:520000,cf:1.13,tier:1},
+ {k:'tank',n:'Fuel tanker',s:'Fuel',d:'imran',dn:'Imran',t:40,rev:420000,c0:9e6,cf:1.125,tier:2}];
 export const DRV=[60,1400,20000,1.8e5,2.2e6,4e7];
 export const STEPS=[10,25,50,75,100,150,200,250,300,400,500];
 export const LOOK=[10,25,50,100];                      // levels where the lorry gets a new look
@@ -26,7 +26,7 @@ export const CARDS=[
  ['officer','DVSA stop','How much training keeps a Driver CPC card going?','35 hours every 5 years',['7 hours every 5 years','35 hours every year'],'35 hours in each 5-year period. No card, no driving for a living.'],
  ['officer','DVSA stop','What can a 6-axle artic weigh, fully loaded?','44 tonnes',['38 tonnes','50 tonnes'],'44 tonnes is the limit on 6 axles, if the lorry\'s plate allows it.'],
  ['tc','Traffic Commissioner','Your transport manager has left. How long have you got to tell me?','28 days',['3 months','Until the licence renewal'],'Changes like this must be reported within 28 days.'],
- ['ron','Ron','I\'ve done my walkaround check, boss. From the cab. With a brew.','Get out and walk round it',['Fair enough, it\'s raining','Do it when you get back'],'The check is done on foot, before the lorry goes on the road.'],
+ ['kyle','Kyle','I\'ve done my walkaround check, boss. From the cab. With a brew.','Get out and walk round it',['Fair enough, it\'s raining','Do it when you get back'],'The check is done on foot, before the lorry goes on the road.'],
  ['kyle','Kyle','The bridge says 12 foot 9. My cab says 13 foot. I reckon it\'ll go.','Stop. Find another way',['Go through slowly','Let some air out of the tyres'],'If your height is more than the sign, you don\'t fit.'],
  ['bev','Bev','They want 2 more pallets on. I\'m at 25.9 tonnes and my limit is 26.','No, leave them behind',['Squeeze one on','Load them over the front axle'],'A pallet is far more than 100 kg. Overloading is on you and the driver.'],
  ['dean','Dean','There\'s an orange light on the dash. It\'s probably nothing.','Report it. Mick checks it first',['Put some tape over it','See if it goes off by Bristol'],'A fault gets reported and looked at before the lorry leaves.'],
@@ -41,7 +41,30 @@ export const CARDS=[
 ];
 export const GOALS=[
  {t:'Send the van out 3 times',f:s=>s.n.sent,g:3},{t:'Get Parcels to level 5',f:s=>s.r[0].l,g:5},{t:'Hire Kyle to drive for you',f:s=>s.r[0].d,g:1,go:'team'},{t:'Open bay 2',f:s=>s.r[1].l?1:0,g:1},
- {t:'Get Parcels to level 10',f:s=>s.r[0].l,g:10},{t:'Do an inspection',f:s=>s.n.insp,g:1},{t:'Hire Ron',f:s=>s.r[1].d,g:1,go:'team'},{t:'Answer someone in your yard',f:s=>s.n.right+s.n.wrong,g:1},
+ {t:'Get Parcels to level 10',f:s=>s.r[0].l,g:10},{t:'Get a lorry inspected',f:s=>s.n.insp||s.mick,g:1},{t:'Hire Ron',f:s=>s.r[1].d,g:1,go:'team'},{t:'Take a contract',f:s=>s.n.con+(s.con?1:0),g:1,go:'jobs'},{t:'Answer someone in your yard',f:s=>s.n.right+s.n.wrong,g:1},
  {t:'Get Bricks to level 10',f:s=>s.r[1].l,g:10},{t:'Open bay 3',f:s=>s.r[2].l?1:0,g:1},{t:'Hire Mick the fitter',f:s=>s.mick,g:1,go:'team'},{t:'Tap ×1 to buy more levels at once',f:s=>s.n.buy||0,g:1},{t:'Get Parcels to level 25',f:s=>s.r[0].l,g:25},{t:'Concrete the yard',f:s=>s.tier,g:1,go:'yard'},
- {t:'Open bay 4',f:s=>s.r[3].l?1:0,g:1},{t:'Get 5 answers right',f:s=>s.n.right,g:5},{t:'Hire Dean',f:s=>s.r[2].d,g:1,go:'team'},{t:'Get Groceries to level 25',f:s=>s.r[2].l,g:25},{t:'Hire Priya for the night desk',f:s=>s.priya,g:1,go:'team'},
- {t:'Open bay 5',f:s=>s.r[4].l?1:0,g:1},{t:'Get Chilled to level 25',f:s=>s.r[3].l,g:25},{t:'Hire Shaz',f:s=>s.r[4].d,g:1,go:'team'},{t:'Build a proper depot',f:s=>s.tier,g:2,go:'yard'},{t:'Get 10 answers right',f:s=>s.n.right,g:10},{t:'Open bay 6',f:s=>s.r[5].l?1:0,g:1},{t:'Hire Imran',f:s=>s.r[5].d,g:1,go:'team'},{t:'Get every lorry to level 25',f:s=>s.r.filter(r=>r.l>=25).length,g:6},{t:'Sell up and start a bigger yard',f:s=>0,g:1,go:'yard'}];
+ {t:'Open bay 4',f:s=>s.r[3].l?1:0,g:1},{t:'Get 5 answers right',f:s=>s.n.right,g:5},{t:'Hire Dean',f:s=>s.r[2].d,g:1,go:'team'},{t:'Swap two drivers over',f:s=>s.n.swap,g:1,go:'team'},{t:'Get Groceries to level 25',f:s=>s.r[2].l,g:25},{t:'Hire Priya for the night desk',f:s=>s.priya,g:1,go:'team'},
+ {t:'Finish 5 contracts',f:s=>s.n.con,g:5,go:'jobs'},{t:'Open bay 5',f:s=>s.r[4].l?1:0,g:1},{t:'Get Chilled to level 25',f:s=>s.r[3].l,g:25},{t:'Hire Shaz',f:s=>s.r[4].d,g:1,go:'team'},{t:'Build a proper depot',f:s=>s.tier,g:2,go:'yard'},{t:'Get 10 answers right',f:s=>s.n.right,g:10},{t:'Open bay 6',f:s=>s.r[5].l?1:0,g:1},{t:'Hire Imran',f:s=>s.r[5].d,g:1,go:'team'},{t:'Get every lorry to level 25',f:s=>s.r.filter(r=>r.l>=25).length,g:6},{t:'Sell up and start a bigger yard',f:s=>0,g:1,go:'yard'}];
+
+// The drivers. sp = quick, ca = careful, both 1 to 5. lic: C drives bays 1 to 3, CE anything. adr: allowed on the fuel tanker.
+export const DR=[
+ {k:'kyle',n:'Kyle',sp:5,ca:1,lic:'C',p:'Quick, but DVSA stop him a lot'},
+ {k:'ron',n:'Ron',sp:1,ca:5,lic:'CE',p:'Slow and spotless'},
+ {k:'dean',n:'Dean',sp:3,ca:4,lic:'CE',p:'Reports every fault'},
+ {k:'gary',n:'Gary',sp:4,ca:2,lic:'CE',p:'Customers love him: double trust',tr:2},
+ {k:'shaz',n:'Shaz',sp:4,ca:4,lic:'CE',p:'Quick and tidy'},
+ {k:'imran',n:'Imran',sp:3,ca:5,lic:'CE',adr:1,p:'Never late, whatever happens',ot:1},
+ {k:'bev',n:'Bev',sp:3,ca:3,lic:'CE',p:'Gets 20% more for every contract',pay:1.2,need:4},
+ {k:'marek',n:'Marek',sp:5,ca:3,lic:'CE',adr:1,p:'Overnight jobs pay half as much again',nt:1.5,need:10}];
+export const CUST=['Avonmead Foods','Kennet Builders','Brightwater Stores','Severn Steel','Ridgeway Farms','Portway Freight'];
+// [what it is, which kinds of job, which bays can carry it, customer]
+export const LOADS=[
+ ['Online orders','safe rush',[0,2],2],['Flat-pack furniture','safe',[0,2],2],['Machine parts','risky rush',[0,1],3],['Roof tiles','safe risky',[1],1],['Steel beams','risky',[1,4],3],['Scaffolding','safe risky',[1],1],
+ ['Hospital supplies','rush',[0,2,3],2],['Bottled water','safe',[2,3],0],['Fresh milk','rush',[2,3],4],['Frozen chips','safe risky',[3],0],['Christmas turkeys','rush risky',[2,3],4],['Festival staging','rush risky',[0,1,4],5],
+ ['Shipping containers','safe risky',[4],5],['Paper reels','safe',[2,4],5],['Heating oil','risky rush',[5],4],['Aviation fuel','risky',[5],5],['Vegetables','safe rush',[0,1,2,3],4],['Paving slabs','safe rush',[0,1],1]];
+export const PLACES=['Glasgow','Leeds','Hull','Norwich','Dover','Plymouth','Holyhead','Carlisle','Derby','Preston','Lincoln','Cardiff'];
+// secs = how many seconds of the whole yard's earnings it pays. st = [where a stop can happen, how likely]
+export const KIND={
+ safe:{n:'Safe',d:'Steady money, and double trust.',D:100,secs:85,st:[[.5,.2]]},
+ risky:{n:'Risky',d:'Heavy load. DVSA will be interested.',D:140,secs:190,st:[[.3,.8],[.65,.7]]},
+ rush:{n:'Rush',d:'Late means less than half the money.',D:110,lim:115,secs:155,st:[[.5,.4]]}};
