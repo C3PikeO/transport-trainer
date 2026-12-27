@@ -56,7 +56,7 @@ export const sellMult=s=>Math.max(2,Math.floor(2+Math.log10(Math.max(1,s.life/2e
 export function sell(s){if(!canSell(s))return false;if(s.con)conEnd(s);const o=fresh(),m=sellMult(s);['all','stars','n','c','ev','snd','days','t','seen','last','tr','score','bdDay','bdT','bench','oc','ol','tbc'].forEach(k=>o[k]=s[k]);o.site=s.site+1;o.mult=s.mult*m;o.goal=GOALS.length-1;o.cash=60*o.mult;o.r[0].d=1;if(s.night&&!s.night.wait)o.night=Object.assign({},s.night,{i:-1,v:s.night.v*m});o.bench=s.bench.filter(d=>d>5);s.r.forEach(r=>{if(r.d&&r.w>5)o.bench.push(r.w)});Object.assign(s,o);return m}
 const U=['','k','m','bn','tn','aa','bb','cc','dd','ee'];
 export const price=v=>money(v<1000?Math.ceil(v-1e-6):v);
-export const money=v=>{if(v<1000)return'£'+(v<10&&v%1?v.toFixed(1):Math.floor(v+1e-6));let i=0;while(v>=999.5&&i<U.length-1){v/=1000;i++}return'£'+(v>=100?Math.round(v):v>=10?v.toFixed(1).replace(/\.0$/,''):v.toFixed(2).replace(/\.?0+$/,''))+U[i]};
+export const money=v=>{if(v<1000)return'£'+(v<10&&v%1>.04&&v%1<.96?v.toFixed(1):Math.floor(v+.04));let i=0;while(v>=999.5&&i<U.length-1){v/=1000;i++}return'£'+(v>=100?Math.round(v):v>=10?v.toFixed(1).replace(/\.0$/,''):v.toFixed(2).replace(/\.?0+$/,''))+U[i]};
 
 // ---------- drivers: who's in which lorry
 export const can=(d,i)=>(i<3||DR[d].lic==='CE')&&(i<5||!!DR[d].adr);

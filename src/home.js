@@ -2,7 +2,7 @@
 P.rev="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5";
 TABS.length=0;TABS.push(["today","Home","home"],["learn","Learn","book"],["practise","Practise","target"],["progress","Progress","chart"]);
 const TABOF={lesson:"learn",scenarios:"practise",tools:"practise",game:"practise"};
-tabs=function(){const due=dueList().length,v0=view(),v=TABOF[v0]||v0;const h=TABS.map(([k,l,i])=>`<a href="#${k}" aria-current="${v===k?"page":"false"}">${ic(i)}<span>${l}</span>${k==="today"&&due?`<span class="n">${due}</span>`:""}</a>`),g=`<a class="tgame" href="#job" aria-label="Play the game, The Job"><i>${ic("truck")}</i><span>Game</span></a>`;$("#tabs1").innerHTML=h.join("")+g;$("#tabs2").innerHTML=h.slice(0,2).join("")+g+h.slice(2).join("")};
+tabs=function(){const due=dueList().length,v0=view(),v=TABOF[v0]||v0;const h=TABS.map(([k,l,i])=>`<a href="#${k}" aria-current="${v===k?"page":"false"}">${ic(i)}<span>${l}</span>${k==="today"&&due?`<span class="n">${due}</span>`:""}</a>`),g=`<a class="tgame" href="#job" aria-label="Pick a game"><i>${ic("truck")}</i><span>Game</span></a>`;$("#tabs1").innerHTML=h.join("")+g;$("#tabs2").innerHTML=h.slice(0,2).join("")+g+h.slice(2).join("")};
 const TMU=()=>CUS("tm");
 const cSub=(n,ks)=>n||ks.some(k=>tInfo(k).n)?`${n} of ${ks.length} topics complete`:"Not started";
 const cPct=us=>us.length?Math.round(us.reduce((a,mi)=>a+uProg(mi),0)/us.length):0;
@@ -73,7 +73,8 @@ renderToday=function(){
  ${ADRU.length?(()=>{const aT=CKEYS("adr"),aD=aT.filter(k=>tInfo(k).base===100).length;return crow("ADR dangerous goods driver",cPct(ADRU),cSub(aD,aT),"#learn/adr")})():""}
  ${DGU.length?(()=>{const gT=CKEYS("dgsa"),gD=gT.filter(k=>tInfo(k).base===100).length;return crow("DGSA safety adviser",cPct(DGU),cSub(gD,gT),"#learn/dgsa")})():""}
  ${P2U.length?(()=>{const pT=CKEYS("p2"),pD=pT.filter(k=>tInfo(k).base===100).length;return crow("PRINCE2 Foundation",cPct(P2U),cSub(pD,pT),"#learn/p2")})():""}</section>
- <a class="tjent" href="#job" style="background-image:url(job/title_l.webp?v=1)"><small>New</small><b>The Job</b><span>Your first week as a transport manager. Then DVSA come to visit, and then there's the public inquiry.</span></a>
+ <a class="tjent" href="idle/" style="background-image:url(job/yard_l.webp?v=2)"><small>New</small><b>The Yard</b><span>Start with one van and build a haulage firm. It keeps earning while you're away.</span></a>
+ <a class="tjent" href="#job" style="background-image:url(job/title_l.webp?v=1)"><b>The Job</b><span>Your first week as a transport manager. Then DVSA come to visit, and then there's the public inquiry.</span></a>
  <a class="card hrow hgame" href="#game"><span class="hri">${ic("truck")}</span><span class="hrt"><b>Put it into practice</b><span>Transport Boss: run your own haulage firm with what you've learned.</span></span>${ic("arrow")}</a>
  </div></div></div>`;
  const V=$("#v-today");
