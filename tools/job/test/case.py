@@ -51,7 +51,7 @@ with sync_playwright() as p:
                 tap('gcn')
             if good:ok('full marks '+k,abs(J("__tj.gcAuto(__tj.FD.cs)")-12)<.01,(J("__tj.FD.cs.m"),[x['t'] for x in c['g']['qs']]))
             # the model answer, typed in, should be seen as making most of the points; a blank answer none; nonsense none
-            t=['',c['g']['wr']['a'],'the weather was nice and we had a good day out in the van'][r%3]
+            full='\n'.join(f'{a} to {z} {x}' for a,z,x in re.findall(r'<tr><td>(\d\d:\d\d)</td><td>(\d\d:\d\d)</td><td>([^<]*)',c['g']['wr'].get('m') or ''))+'\n'+c['g']['wr']['a'];t=['',full,'the weather was nice and we had a good day out in the van'][r%3]
             J("t=>{const e=document.querySelector('#tjover #gcw');e.value=t;e.dispatchEvent(new Event('input',{bubbles:true}))}",t)
             if first:fit(k+' write')
             tap('gcm');n=J("Object.values(__tj.FD.cs.sm).filter(Boolean).length")
