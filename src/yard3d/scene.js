@@ -2,7 +2,7 @@
 // The yard. Bays step away from the camera in a straight line up the screen; every bay is the same shape, moved.
 import * as T from 'three';
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
-import {Kit,MATS,label,lorry,man,forklift,tree,car,carton} from '../idle/models.js';
+import {Kit,MATS,BRAND,label,lorry,man,forklift,tree,car,carton,plane} from '../idle/models.js';
 export const BAYS=['02','03','04','05','06','07','08','09','10','11','12'],N=BAYS.length;
 const TH=28*Math.PI/180,PITCH=44*Math.PI/180,D=5.5,STEP=D/Math.cos(TH);
 const dv=new T.Vector3(Math.sin(TH),0,Math.cos(TH)),rv=new T.Vector3(Math.cos(TH),0,-Math.sin(TH));   // towards the camera, and right
@@ -60,7 +60,7 @@ export class Yard{
     [[24,-8],[31,-22],[-24,-20],[-30,2],[27,8],[29,-44],[-26,-52],[25,-66]].forEach(([u,v],i)=>{const p=uv(u,v),w=['#f1e6d2','#d9b49a','#e6e0d6'][i%3];k.box(p.x,1.4,p.z,4,2.8,3.4,w,{r:.05});k.add(new T.CylinderGeometry(.1,2.9,1.8,4),p.x,3.6,p.z,'#a8543c',{ry:Math.PI/4});k.box(p.x+.6,1.6,p.z+1.72,.8,.8,.05,S.lit?'#ffe9a8':'#6d8296',{r:0,m:S.lit?'e':'g',flat:S.lit})});
     this.office(k,G,t);this.shop(k,G,t,st.mick);
     if(S.lit||t===2)for(const[u,v]of[[ROADU+3.7,.9],[ROADU+3.7,-1.9],[ROADU+3.7,-4.7],[ROADU+3.7,-8.4]]){const p=uv(u,v*STEP);k.cyl(p.x,3,p.z,.09,6,'#5d6670',{n:8});const q=uv(u-.7,v*STEP);k.box(q.x,6,q.z,1.7,.16,.4,'#5d6670',{ry:TH,r:.04});k.box(q.x,5.9,q.z,1.2,.06,.32,'#fff3c4',{ry:TH,r:0,m:S.lit?'e':'m',flat:1});if(S.lit){const l=new T.PointLight('#ffd99a',60,16,1.8);const w=uv(u-1.6,v*STEP);l.position.set(w.x,5,w.z);G.add(l)}}
-    this.kit(k,G,st.kit||{},t);
+    this.kit(k,G,st.kit||{},t);if(st.port)this.port(k,G);
     const m=k.build();m.children.forEach(x=>{x.receiveShadow=true});G.add(m);
   }
   // things you buy for the yard, where you can see them
@@ -90,11 +90,18 @@ export class Yard{
   boxSkip(n){const g=this.props.boxes;if(g)g.children.forEach((m,j)=>{if(j<n)m.visible=false})}
   drift(dt){const w=this.wx,A=this.air;if(!w||this.calm){A.count=0;return}const sn=w==='snow',rn=w==='rain',n=sn?260:rn?190:70,W=this.view.w||24,c=uv(6,this.view.cv||0),m=new T.Matrix4(),q=new T.Quaternion(),e=new T.Euler(),R=W*1.5;A.count=n;const col=new T.Color();
     for(let i=0;i<n;i++){const p=this.airP[i];if(sn){p[1]-=dt*.16*p[3];p[0]+=dt*.018}else if(rn){p[1]-=dt*1.5*p[3];p[0]+=dt*.03}else{p[0]+=dt*.62*p[3];p[1]-=dt*.05;p[4]+=dt*7}p[0]-=Math.floor(p[0]);p[1]-=Math.floor(p[1]);const x=c.x+(p[0]-.5)*R+Math.sin(this.T*1.3+p[4])*.3,y=p[1]*(sn||rn?13:7)+.2,z=c.z+(p[2]-.5)*R*1.5,s=sn?.16+.13*p[3]:.2;rn?e.set(0,0,.12):e.set(p[4],p[4]*.7,0);q.setFromEuler(e);m.compose(new T.Vector3(x,y,z),q,sn?new T.Vector3(s,s,s):rn?new T.Vector3(.035,1.25,.035):new T.Vector3(s*2,s*.35,s*1.2));A.setMatrixAt(i,m);A.setColorAt(i,col.set(sn?'#ffffff':rn?'#c9d8f2':['#d8892f','#8a9a3c','#c4602e'][i%3]))}A.instanceMatrix.needsUpdate=true;if(A.instanceColor)A.instanceColor.needsUpdate=true}
+  // a container stack and a crane behind the road, once you trade abroad
+  port(k,G){const c=BRAND.col||'#1f5fd0',C=[c,'#f4f6f8',c,'#ffcc00','#c0392b'];for(let i=0;i<4;i++)for(let j=0;j<(i%2?2:3);j++){const p=uv(ROADU+8.2,(-1.2-i*1.35)*STEP);k.box(p.x,1.15+j*2.35,p.z,2.3,2.3,6.6,C[(i*2+j)%5],{ry:TH,r:.05});if(C[(i*2+j)%5]===c){const s=label(BRAND.name,{c:'#ffffff',h:.8});const W=s.geometry.parameters.width;if(W>5.6)s.scale.setScalar(5.6/W);s.rotation.y=TH-Math.PI/2;const q=uv(ROADU+8.2-1.18,(-1.2-i*1.35)*STEP);s.position.set(q.x,1.2+j*2.35,q.z);G.add(s)}}
+    for(const v of[-.2,-6.4]){for(const u of[6.4,10.4]){const p=uv(ROADU+u,v*STEP);k.box(p.x,5.2,p.z,.4,10.4,.4,'#ffb800',{ry:TH,r:.04})}const q=uv(ROADU+8.4,v*STEP);k.box(q.x,10.2,q.z,5.2,.6,.6,'#ffb800',{ry:TH,r:.05})}const a=uv(ROADU+8.4,-3.3*STEP);k.box(a.x,10.6,a.z,.9,.7,6.4*STEP,'#ffb800',{ry:TH,r:.05});const h=uv(ROADU+8.4,-2.4*STEP);k.box(h.x,9.9,h.z,2.2,.5,1.6,'#2b3038',{ry:TH,r:.05});k.box(h.x,8.6,h.z,.06,2.4,.06,'#2b3038',{r:0})}
+  // the firm's own plane goes over now and then
+  fly(on){this.flyOn=on;if(!on&&this.pl){this.clear(this.pl);this.pl=null}this.plT=6}
+  flyStep(dt){if(!this.flyOn||this.calm)return;if(!this.pl){this.plT-=dt;if(this.plT>0)return;this.pl=plane();this.pl.scale.setScalar(.62);this.pl.traverse(o=>{o.castShadow=false});this.world.add(this.pl);this.plS=0;this.plV=this.view.cv||0}
+    this.plS+=dt/9;const u=this.plS,p=uv(-16+u*46,this.plV+7-u*22,11);this.pl.position.copy(p);this.pl.rotation.set(0,TH+.46,0);this.pl.rotation.z=Math.sin(this.T*.8)*.02;if(u>=1){this.clear(this.pl);this.pl=null;this.plT=26}}
   office(k,G,t){const p=uv(1.2,1.5*STEP);const X=p.x,Z=p.z,lit=this.S.lit,win=lit?'#ffe9a8':'#7fb4d8',wm=lit?'e':'g';
     if(t===0){k.box(X,1.45,Z,6.4,2.5,3,'#d8d2c2',{r:.08});k.box(X,2.78,Z,6.7,.2,3.3,'#8b8f8c',{r:.04});for(const x of[-1.9,.2])k.box(X+x,1.75,Z+1.52,1.3,.9,.06,win,{m:wm,r:.02,flat:lit});k.box(X+2.2,1.3,Z+1.52,.95,1.9,.07,'#4f6f8f',{r:.03});k.box(X+2.2,.2,Z+2.0,1.4,.35,.9,'#8a6a48',{r:.02});for(const x of[-2.8,2.8])k.box(X+x,.15,Z,.4,.4,2.8,'#8d8d88',{r:.02})}
     else if(t===1){k.box(X,2.6,Z,8,5.2,4,'#b5654a',{r:.06});k.box(X,5.3,Z,8.4,.35,4.4,'#e8e4da',{r:.05});for(const y of[1.6,3.9])for(const x of[-2.8,-.95,.95,2.8]){if(y<2&&x===.95)continue;k.box(X+x,y,Z+2.02,1.2,1.15,.06,win,{m:wm,r:.02,flat:lit});k.box(X+x,y-.68,Z+2.06,1.4,.14,.16,'#e8e4da',{r:.02})}k.box(X+.95,1.15,Z+2.02,1.2,2.2,.08,'#1f3a5f',{r:.03});k.box(X+.95,2.45,Z+2.5,1.9,.14,1.1,'#ffcc00',{r:.03})}
     else{k.box(X,2.9,Z,9,5.8,4.4,'#27466e',{m:'g',r:.08});for(let y=0;y<2;y++)for(let x=0;x<6;x++)k.box(X-3.6+x*1.44,1.5+y*2.6,Z+2.22,1.28,2.2,.08,lit&&(x*3+y)%4?'#ffe9a8':'#9fd0ee',{m:lit&&(x*3+y)%4?'e':'g',r:.03,flat:lit});k.box(X,5.95,Z,9.4,.34,4.8,'#f4f6f8',{r:.06});k.box(X,.0+2.45,Z+2.9,3.4,.18,1.5,'#ffcc00',{r:.04});for(let i=0;i<3;i++)k.box(X-2.8+i*2.8,6.3,Z,2.2,.1,2.6,'#1c3557',{rx:.25,m:'g',r:.02})}
-    const h=[3.3,6.0,6.9][t],s=label('MARLPIT HAULAGE',{c:'#0d1b38',bg:'#ffcc00',h:[.95,1.15,1.35][t],pad:.7});s.position.set(X-(t?0:.7),h+.1,Z+(t?2.1:1.3));G.add(s);k.box(X-(t?0:.7),h-.5,Z+(t?2.0:1.2),.1,.8,.08,'#5d6670',{r:0})}
+    const h=[3.3,6.0,6.9][t],s=label(BRAND.sign,{c:'#0d1b38',bg:'#ffcc00',h:[.95,1.15,1.35][t],pad:.7});{const W=s.geometry.parameters.width,mx=[7.4,9.6,11.6][t];if(W>mx)s.scale.setScalar(mx/W)}s.position.set(X-(t?0:.7),h+.1,Z+(t?2.1:1.3));G.add(s);k.box(X-(t?0:.7),h-.5,Z+(t?2.0:1.2),.1,.8,.08,'#5d6670',{r:0})}
   shop(k,G,t,mick){const p=uv(2.2,-(N+.45)*STEP),X=p.x,Z=p.z,c=['#8f7358','#8fa3b3','#f2f4f6'][t];
     k.box(X-1.6,1.9,Z,5.4,3.8,4.2,c,{r:.05});k.box(X-1.6,3.9,Z,5.8,.26,4.6,['#6f4b38','#5b7186','#1d3a63'][t],{r:.05});k.box(X+1.12,1.5,Z,.08,2.8,2.9,'#2c323a',{r:.02});k.box(X+1.15,3.05,Z,.12,.3,3.1,'#ffcc00',{r:.02});
     if(t)for(let i=0;i<8;i++)k.box(X-4+i*.68,1.9,Z+2.12,.06,3.5,.04,t===1?'#7e93a4':'#dfe4e9',{r:0});
@@ -167,7 +174,7 @@ export class Yard{
       if(a.m===1&&!V.was&&a.s<2){this.poof(bayPos(i).add(new T.Vector3(1,0,0)),4,this.dust||'#d9c3a2',.7)}V.was=a.m===1&&a.s<8}
     const bl=Math.floor(this.T*2.4)%2;for(const V of this.v){if(V&&V.fl)V.fl.visible=!!bl}for(const k of['police','dvsa']){const P=this.props[k];if(P)P.userData.fl.forEach((m,j)=>m.visible=(Math.floor(this.T*5)%2)===j)}
     this.smk-=dt;if(this.smk<=0){this.smk=.16;for(let i=0;i<N;i++){const V=this.v[i];if(V&&V.mk==='brk'&&V.home&&!this.calm&&this.poofs.length<60){const o=bayPos(i);this.poofs.push({p:new T.Vector3(o.x+V.len-.2,2.2,o.z+(Math.random()-.5)),v:new T.Vector3((Math.random()-.3)*.8,2.6,(Math.random()-.5)*.8),t:0,l:1.3,s:1.1+Math.random()*.7,c:new T.Color(Math.random()<.5?'#d7dce1':'#aeb6be')})}}}
-    this.drift(dt);this.walk(dt);const m=new T.Matrix4(),q=new T.Quaternion();this.poofs=this.poofs.filter(p=>(p.t+=dt)<p.l);this.poofM.count=this.poofs.length;this.poofs.forEach((p,i)=>{p.p.addScaledVector(p.v,dt);p.v.multiplyScalar(Math.max(0,1-2.4*dt*(p.l>1.2?.3:1)));const u=p.t/p.l,s=p.s*Math.sin(Math.min(1,u*1.15+.12)*Math.PI*.95);m.compose(p.p,q,new T.Vector3(s,s,s));this.poofM.setMatrixAt(i,m);this.poofM.setColorAt(i,p.c)});this.poofM.instanceMatrix.needsUpdate=true;if(this.poofM.instanceColor)this.poofM.instanceColor.needsUpdate=true}
+    this.drift(dt);this.walk(dt);this.flyStep(dt);const m=new T.Matrix4(),q=new T.Quaternion();this.poofs=this.poofs.filter(p=>(p.t+=dt)<p.l);this.poofM.count=this.poofs.length;this.poofs.forEach((p,i)=>{p.p.addScaledVector(p.v,dt);p.v.multiplyScalar(Math.max(0,1-2.4*dt*(p.l>1.2?.3:1)));const u=p.t/p.l,s=p.s*Math.sin(Math.min(1,u*1.15+.12)*Math.PI*.95);m.compose(p.p,q,new T.Vector3(s,s,s));this.poofM.setMatrixAt(i,m);this.poofM.setColorAt(i,p.c)});this.poofM.instanceMatrix.needsUpdate=true;if(this.poofM.instanceColor)this.poofM.instanceColor.needsUpdate=true}
   size(w,h){this.W=w;this.H=h;this.r.setSize(w,h,false);this.cam.aspect=w/h;this.cam.updateProjectionMatrix();this.look(0,1)}
   // frame the open bays between the top bar and the bottom buttons; pan moves up and down the yard
   look(dt,snap){const W=this.W,H=this.H,wide=W>H*.9,free=H-this.pads.t-this.pads.b,n=this.view.n;const need=wide?Math.max(20,(n+1.6)*STEP*Math.sin(PITCH)*W/free*.98):Math.max(n<3?19:21,Math.min(27,(n+.6)*STEP*Math.sin(PITCH)*W/free));

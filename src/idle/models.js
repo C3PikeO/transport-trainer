@@ -38,6 +38,13 @@ const LIV=[ // the look of a lorry goes up with its level
   {cab:'#e2362b',body:'#e2362b',tr:'#a81f17',txt:'#ffffff',bar:1,ch:1},
   {cab:'#1a1d25',body:'#1a1d25',tr:'#e7b10a',txt:'#ffcc00',bar:1,ch:1,gold:1}];
 export const TIERS=LIV.length;
+// your own firm: name, sign and colour. col null = Marlpit, with the colours above
+export const BRAND={name:'MARLPIT',sign:'MARLPIT HAULAGE',col:null};
+const mix=(a,b,k)=>'#'+new T.Color(a).lerp(new T.Color(b),k).getHexString(),lum=c=>{const x=new T.Color(c).getHSL({});const y=new T.Color(c).convertLinearToSRGB();return .3*y.r+.59*y.g+.11*y.b};
+function livery(tier){const L=LIV[Math.min(tier,LIV.length-1)],c=BRAND.col;if(!c)return L;const t=lum(c)>.62?'#0d1b38':'#ffffff';
+  if(tier<=0)return{cab:mix(c,'#8b959c',.55),body:mix(c,'#a9b0b3',.62),tr:mix(c,'#5d666b',.6),txt:mix(c,'#3f474c',.55),old:1,col:c};
+  if(tier>=4)return{...L,cab:mix(c,'#0b0d12',.35),body:mix(c,'#0b0d12',.35),tr:'#e7b10a',txt:'#ffcc00',col:c};
+  return{...L,cab:c,body:c,tr:mix(c,'#000000',.28),txt:t,col:c}}
 function cab(k,x,L,hi){ // x = back of cab
   const c=L.cab,w=2.3,H=hi?2.75:2.15,b=.62,len=1.85;
   k.box(x+len/2,b+H/2,0,len,H,w,c,{m:'g',r:.2,s:4});
@@ -68,8 +75,8 @@ function body(k,L,x0,x1,y0,h,color,o={}){const w=2.34,xm=(x0+x1)/2,l=x1-x0;
 }
 // kind -> {tractor,trailer,king,ax:[rear reference points]}; a rigid has one part
 export function lorry(kind,tier){
-  const L=LIV[Math.min(tier,LIV.length-1)],out={kind};
-  const sign=(g,x,y,t,h,w=2.36,c=L.txt)=>{for(const s of[-1,1]){const m=label(t,{c,h});m.position.set(x,y,s*(w/2+.035));if(s<0)m.rotation.y=Math.PI;g.add(m)}};
+  const L=livery(tier),out={kind},N=BRAND.name;
+  const sign=(g,x,y,t,h,w=2.36,c=L.txt,mx=6.6)=>{for(const s of[-1,1]){let m=label(t,{c,h});const W=m.geometry.parameters.width;if(W>mx)m.scale.setScalar(mx/W);m.position.set(x,y,s*(w/2+.035));if(s<0)m.rotation.y=Math.PI;g.add(m)}};
   if(['parcel','flat','box'].includes(kind)){
     const k=new Kit(),len={parcel:3.5,flat:5.1,box:4.9}[kind];chassis(k,0,len+1.6);cab(k,len+.12,L,0);tail(k);
     if(kind==='flat'){ // builders' merchant: open flatbed with bricks and a crane
@@ -78,11 +85,11 @@ export function lorry(kind,tier){
       k.box(len-.55,1.7,0,.42,1.4,.5,'#ffcc00',{m:'g',r:.06});k.box(len-1.5,2.45,0,2.3,.24,.26,'#ffcc00',{m:'g',r:.05,rz:-.08});
     }else body(k,L,0,len,1.0,kind==='box'?2.35:1.95,kind==='box'?'#f4f6f8':L.body,{gloss:kind==='box',trim:kind==='box'?L.body:undefined,ribs:kind==='parcel'&&!L.old});
     const r=kind==='parcel'?.42:.46;for(const s of[-1,1]){wheel(k,len*.27,s*.95,r,.46);if(kind!=='parcel')wheel(k,len*.27+1.0,s*.95,r,.46);wheel(k,len+1.05,s*.98,r)}
-    const g=k.build();if(kind==='parcel')sign(g,len/2,2.02,'PARCELS',.62);if(kind==='box'){sign(g,len/2,2.42,'FRESH FOOD',.72,2.36,L.old?L.txt:L.body);if(!L.old){const c=new Kit();for(const s of[-1,1])c.box(len/2,1.5,s*1.19,len*.96,.28,.02,L.body,{m:'g',r:0});g.add(c.build())}}
+    const g=k.build();if(kind==='parcel')sign(g,len/2,2.02,'PARCELS',.62);if(kind==='box'){const bc=L.old?L.txt:lum(L.body)>.72?'#0d1b38':L.body;if(BRAND.col){sign(g,len/2,2.72,N,.74,2.36,bc,4.3);sign(g,len/2,2.12,'FRESH FOOD',.42,2.36,bc,4.3)}else sign(g,len/2,2.42,'FRESH FOOD',.72,2.36,bc);if(!L.old){const c=new Kit();for(const s of[-1,1])c.box(len/2,1.5,s*1.19,len*.96,.28,.02,L.body,{m:'g',r:0});g.add(c.build())}}
     out.body=g;out.len=len+2;out.f=len+1.05;out.r=len*.27+(kind==='parcel'?0:.5);return out}
   // artics: tractor pivots on the kingpin
   const a=new Kit();chassis(a,-1.4,1.6);cab(a,.45,L,1);for(const s of[-1,1]){wheel(a,-.86,s*.95,.44,.46);wheel(a,.08,s*.95,.44,.4);wheel(a,1.5,s*.98);a.box(.82,.62,s*.98,.42,.44,.3,'#dfe3e8',{m:'c',r:.08})}a.cyl(-.4,.98,0,.5,.12,'#23272e',{n:18});
-  const g=a.build();for(const s of[-1,1]){const m=label('MARLPIT',{c:L.txt,h:.26});m.position.set(1.05,1.32,s*1.18);if(s<0)m.rotation.y=Math.PI;g.add(m)}
+  const g=a.build();for(const s of[-1,1]){const m=label(N,{c:L.txt,h:.26});if(m.geometry.parameters.width>1.5)m.scale.setScalar(1.5/m.geometry.parameters.width);m.position.set(1.05,1.32,s*1.18);if(s<0)m.rotation.y=Math.PI;g.add(m)}
   const b=new Kit(),len=7.4;tail(b);
   if(kind==='tank'){
     const c=L.old?'#b9c0c6':'#eef1f4';b.cyl(len/2,2.18,0,1.12,len-.5,c,{rz:Math.PI/2,n:28,m:L.old?'m':'c'});for(const x of[.27,len-.27])b.sph(x,2.18,0,1.1,c,{d:3,m:L.old?'m':'c'});
@@ -97,8 +104,8 @@ export function lorry(kind,tier){
     body(b,L,0,len,1.06,2.62,'#f6f8fa',{gloss:1,trim:L.body});for(const s of[-1,1])b.box(len/2,1.62,s*1.19,len*.98,.34,.02,L.body,{m:'g',r:0});
     b.box(len+.16,3.0,0,.4,1.0,1.7,'#e9edf1',{r:.08});b.box(len+.38,2.95,0,.03,.6,1.2,'#59626d',{r:.02});b.cyl(len+.38,2.95,0,.27,.05,'#8f99a4',{rz:Math.PI/2,n:16})}
   for(let i=0;i<3;i++)for(const s of[-1,1])wheel(b,.95+i*1.02,s*.95,.44,.42);for(const s of[-1,1]){b.box(4.0,.78,s*1.1,1.0,.34,.05,'#c9ced4',{r:.02});b.box(4.72,.5,s*.62,.14,.9,.14,'#2b3038',{r:.02})}
-  const h=b.build();if(kind==='curt')sign(h,len/2,2.5,'MARLPIT',1.0);if(kind==='fridge')sign(h,len/2,2.68,'MARLPIT CHILLED',.74,2.36,L.old?L.txt:L.body);
-  if(kind==='tank'&&!L.old)sign(h,len/2+.2,2.2,'MARLPIT',.5,2.32,L.body);
+  const h=b.build();if(kind==='curt')sign(h,len/2,2.5,N,1.0);if(kind==='fridge')sign(h,len/2,2.68,N+' CHILLED',.74,2.36,L.old?L.txt:lum(L.body)>.72?'#0d1b38':L.body);
+  if(kind==='tank'&&!L.old)sign(h,len/2+.2,2.2,N,.5,2.32,L.body);
   out.body=h;out.tract=g;out.king=6.35;out.r=1.97;out.f=out.king+1.5;out.len=9;return out}
 export function man(vest,hat){const k=new Kit();k.box(0,.32,.12,.2,.62,.2,'#26334d',{r:.06});k.box(0,.32,-.12,.2,.62,.2,'#26334d',{r:.06});k.box(0,.9,0,.34,.62,.54,vest,{r:.12,s:3});k.box(0,.86,0,.36,.09,.56,'#f2f4f6',{r:.03});k.sph(0,1.42,0,.24,'#e6b08a',{d:2});k.sph(0,1.5,0,.25,hat,{d:2,sy:.8});for(const s of[-1,1])k.box(.02,.92,s*.34,.16,.5,.14,vest,{r:.05});return k.build()}
 export function forklift(){const k=new Kit();k.box(0,.62,0,1.3,.6,.95,'#ffb800',{m:'g',r:.1});k.box(-.5,.75,0,.4,.8,.95,'#3a404a',{r:.1});for(const x of[-.35,.4])for(const s of[-1,1])k.box(x,1.45,s*.4,.07,1.2,.07,'#2a2f38',{r:.02});k.box(.02,2.06,0,.95,.08,.95,'#2a2f38',{r:.03});for(const s of[-1,1]){k.box(.74,1.1,s*.28,.08,2.0,.09,'#3a404a',{r:.02});k.box(1.15,.18,s*.26,.8,.06,.13,'#6b737d',{r:.01});wheel(k,.38,s*.45,.26,.2);wheel(k,-.42,s*.45,.22,.2)}k.sph(-.02,1.75,0,.18,'#e6b08a',{d:1});k.box(-.05,1.3,0,.3,.5,.4,'#ff7a1a',{r:.08});k.box(1.2,.55,0,.8,.66,.8,'#c99a62',{r:.04});return k.build()}
@@ -111,3 +118,9 @@ export function car(k){const c=new Kit(),pol=k==='police';c.box(2,.72,0,4.1,.62,
   for(const s of[-1,1]){c.box(4.04,.78,s*.62,.06,.16,.36,'#fff6da',{m:'e',r:.02,flat:1});c.box(-.04,.78,s*.62,.06,.16,.36,'#ff3b30',{m:'e',r:.02,flat:1})}
   const g=c.build(),L=[];for(const s of[-1,1]){const b=new Kit();b.box(1.75,1.62,s*.36,.24,.16,.6,pol?'#2f7dff':'#ffab1c',{m:'e',r:.04,flat:1});const m=b.build();g.add(m);L.push(m)}g.userData.fl=L;const t=label(pol?'POLICE':'DVSA',{c:'#0d1b38',h:.42});t.rotation.x=-Math.PI/2;t.rotation.z=Math.PI/2;t.rotation.order='YXZ';t.rotation.set(-Math.PI/2,-Math.PI/2,0);t.position.set(3.35,1.05,0);g.add(t);return g}
 export function carton(){const k=new Kit();k.box(0,.5,0,1.15,1,1.0,'#d9a25f',{r:.05});k.box(0,.5,0,1.17,.2,1.02,'#f3e3c4',{r:.02});k.box(0,1.0,0,1.1,.03,.2,'#f3e3c4',{r:0});return k.build()}
+
+// a cargo plane in the firm's colours, nose towards +x
+export function plane(){const k=new Kit(),c=BRAND.col||'#1f5fd0',w='#f7f9fb';k.cyl(0,0,0,1.15,11,w,{rz:Math.PI/2,n:20,m:'g',flat:1});k.sph(5.5,0,0,1.15,w,{d:3,m:'g',flat:1});k.add(new T.CylinderGeometry(1.15,.25,3,20),-7,.35,0,w,{rz:-Math.PI/2+.12,m:'g',flat:1});
+  k.box(5.9,.45,0,.7,.35,1.3,'#16202e',{m:'g',r:.1});for(const s of[-1,1]){k.box(-.6,-.45,s*4.6,2.1,.16,8,c,{m:'g',r:.06,ry:s*.42});k.cyl(1.0,-1.1,s*3.1,.46,1.7,'#dfe4ea',{rz:Math.PI/2,n:16,m:'g',flat:1});k.cyl(1.88,-1.1,s*3.1,.36,.06,'#20242b',{rz:Math.PI/2,n:16,flat:1});k.box(-7.6,.6,s*1.6,1.1,.12,2.8,c,{m:'g',r:.04,ry:s*.4})}k.box(-7.7,1.9,0,1.5,2.8,.16,c,{m:'g',r:.05,rz:.35});k.box(0,-.62,0,10.6,.5,2.0,c,{m:'g',r:.2});
+  const g=k.build();for(const s of[-1,1]){const m=label(BRAND.name,{c:lum(c)>.72?'#0d1b38':c,h:.95});const W=m.geometry.parameters.width;if(W>7.5)m.scale.setScalar(7.5/W);m.position.set(.3,.28,s*1.17);if(s<0)m.rotation.y=Math.PI;g.add(m)}
+  const t=label(BRAND.name,{c:lum(c)>.72?'#0d1b38':c,h:1.05}),W=t.geometry.parameters.width;if(W>8)t.scale.setScalar(8/W);t.rotation.x=-Math.PI/2;t.position.set(.2,1.17,0);g.add(t);return g}

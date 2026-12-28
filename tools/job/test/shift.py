@@ -25,21 +25,43 @@ def wrong(k,t,a):  # is this fact a reason to stop? worked out from the words al
     if k in('mot','cpc'):return 'an out' in t
     if k=='strap':return not t.startswith(('Strapped','2 straps a row','Twist locks all','Bricks strapped'))
     if k=='adr':return t.endswith('no')
+    if k=='wkd':return int(re.match(r'(\d+) h',t)[1])>56
+    if k=='wrk':return int(re.match(r'(\d+) h',t)[1])>60
+    if k=='frt':return int(re.match(r'(\d+) h',t)[1])>90
+    if k=='wkr':return t.startswith('Day 8')
+    if k=='pas':return t in('Issued 11 years ago','Runs out in 6 weeks')
+    if k=='gmr':return not t.startswith(('On his','Sent'))
+    if k=='cln':return not t.startswith(('In the cab','Filled'))
+    if k=='ninety':return int(re.match(r'\d+',t)[0])+int(re.search(r'is (\d+)',t)[1])>90
+    if k=='cnote':return not t.startswith(('3 originals','Signed'))
 FIT="""()=>{document.getAnimations().forEach(a=>{try{a.finish()}catch(e){}});const r=[];document.querySelectorAll('.qkc,.qkc *,#tjhud *,.qkh').forEach(e=>{const b=e.getBoundingClientRect();if(!b.width||e.closest('.yhand,svg')||e.matches('.yhand'))return;if(b.left<-1||b.right>innerWidth+1||b.bottom>innerHeight+1)r.push('off '+(e.className||e.tagName)+' '+e.textContent.slice(0,30));if(!e.children.length&&e.scrollWidth>e.clientWidth+2&&getComputedStyle(e).display!=='inline')r.push('clip '+e.textContent.slice(0,30))});const c=document.querySelector('.qkc');if(c&&c.getBoundingClientRect().top<(innerHeight<500?0:58))r.push('card too tall '+Math.round(c.getBoundingClientRect().top));return [...new Set(r)].slice(0,4)}"""
 with sync_playwright() as p:
     b=p.chromium.launch();g=b.new_page(viewport={'width':W,'height':H});er=[];g.on('pageerror',lambda e:er.append(str(e)[:300]))
     g.add_init_script("localStorage.setItem('tt_job_snd','0');localStorage.setItem('tt_job_no3d','1')");g.goto('http://localhost:8811/index.html#job');g.wait_for_timeout(900);J=g.evaluate
-    D=J("()=>{const o=[];for(let n=1;n<=18;n++)for(let r=0;r<150;r++)o.push([n,__tj.qk.deal(n).map(c=>[c.v,c.b,c.f.map(f=>[f.k,f.t,f.bad||0]),c.k])]);return o}");n=0;cnt={}
-    ART={v:J("v=>['02','04','05','07','08','11'].includes(v)",v) for v in['02','03','04','05','07','08','09','11','12']}
+    OWN=['03','09','02','04','07','05','12','08','11'];DRV=['ron','imran','kyle','shaz','bev','dean','gary','marek'];D=[]
+    for stg,own,xk,ns in [(1,1,0,(1,2,3,9,14)),(2,2,0,(4,9)),(2,3,0,(5,12)),(2,4,0,(6,11)),(3,5,1,(12,13)),(3,7,2,(14,15)),(4,8,3,(16,17)),(5,9,6,(20,21)),(5,9,9,(26,27)),(6,9,9,(30,31))]:
+        J("([s,o,d,x])=>{const F=__tj.FD;F.stg=s;F.own=o;F.dr=d;F.xk=x;F.run=[]}",[stg,OWN[:own],DRV[:min(8,own)],xk])
+        for sh in ns:D+=[[f'{stg}/{own}/{sh}',L] for L in J("n=>{const o=[];for(let r=0;r<130;r++)o.push(__tj.qk.deal(n).map(c=>[c.v,c.b,c.f.map(f=>[f.k,f.t,f.bad||0]),c.k,c.dy,c.to]));return o}",sh)]
+    n=0;cnt={}
+    J("()=>{const F=__tj.FD;F.stg=1;F.own=['03'];F.dr=['ron'];F.xk=0}")
+    ART={v:v in('02','04','05','07','08','11') for v in OWN}
     for sh,L in D:
-        ok('a mix',0<sum(c[1]>=0 for c in L)<len(L));ok('drivers once',len({c[3] for c in L[:8]})==len(L[:8]))
-        for v,bi,F,k in L:
+        ok('a mix',0<sum(c[1]>=0 for c in L)<len(L));ok('driver once a day',len({(c[3],c[4]) for c in L})==len(L),(sh,[c[3:5] for c in L]));ok('lorry once a day',len({(c[0],c[4]) for c in L})==len(L));mem={}
+        for v,bi,F,k,dy,to in L:
             n+=1;w=[wrong(f[0],f[1],ART[v]) for f in F];ok('one wrong at most',sum(w)==(bi>=0),(sh,F));ok('the right one',bi<0 or w[bi],(sh,F))
             fk={f[0]:f[1] for f in F}
             # every fact has to suit the lorry you can see in the yard
             KD={'02':'curt','04':'curt','08':'curt','05':'cont','07':'fridge','11':'fridge','03':'box','09':'box','12':'flat'}[v]
             for t in fk.values():
                 ok('suits the lorry',not('urtain' in t and KD!='curt' or 'wist lock' in t and KD!='cont' or 'rick' in t and KD!='flat' or 'ridge unit' in t and KD!='fridge' or 'ack door' in t and KD=='flat' or 'ide board' in t and KD!='flat' or 'acid' in t and KD not in('curt','cont') or 'trap' in t and KD=='cont'),(v,KD,t))
+            EU={'Rotterdam','Lyon','Lille','Ghent','Cologne','Milan','Bilbao','Warsaw'}
+            if set(fk)&{'pas','gmr','cln','ninety','cnote'}:ok('abroad',to in EU,(to,fk))
+            ok('something to read',len(F)>=1)
+            # what can't change overnight stays the same all shift
+            for q in('insp','lic','mot','cpc'):
+                if q in fk:ok('same all week',mem.get((v,q),fk[q])==fk[q] and mem.get((v,q))!='bad',(sh,v,q,mem.get((v,q)),fk[q]));mem[v,q]='bad' if bi>=0 and F[bi][0]==q else fk[q]
+            if 'ht' in fk:
+                z=fk['ht'].split('.')[0];ok('one height',mem.get((v,'ht'),z)==z);mem[v,'ht']=z
             if 'ht' in fk:
                 hh=inch(fk['ht'].split('.')[0]);ok('height suits it',(156<=hh<=170) if KD in('curt','cont','fridge') else (150<=hh<=158) if KD=='box' else hh<=130,(KD,fk['ht']))
             if 'drv' in fk and 'brk' in fk:ok('drives add up',mins(fk['brk'])<=mins(fk['drv']),fk)
@@ -48,7 +70,7 @@ with sync_playwright() as p:
     print('cards',n,'faults',cnt)
     # play 13 shifts, right two times in three
     J("()=>{document.querySelector('[data-tj=fkstart]').click()}");x=0
-    for s in range(13):
+    for s in range(18):
         if J("__tj.TJ.ui.q.st")=='new':
             f=J(FIT);ok('new check fits',not f,f);J("document.querySelector('[data-tj=fknext]').click()")
         while J("__tj.TJ.ui.q.st")=='go':
@@ -57,8 +79,8 @@ with sync_playwright() as p:
             J("a=>document.querySelector('[data-tj=\"'+a+'\"]').click()",a);f=J(FIT);ok('answer fits',not f,(s,f))
             if x in(3,40,90):g.screenshot(path=f'/tmp/rv/s/{tag}_{x}.png')
             J("()=>{const b=document.querySelector('[data-tj=fknext]');b&&b.click()}");ok('moves on',J("__tj.TJ.ui.q.st")=='end' or J("__tj.TJ.ui.q.i")==i+1)
-        f=J(FIT);ok('end fits',not f,f);ok('counted',J("__tj.FD.qn")==s+1)
-        if s==12:g.screenshot(path=f'/tmp/rv/s/{tag}_end.png')
+        f=J(FIT);ok('end fits',not f,f);ok('counted',J("__tj.FD.qn")==s+1);J("s=>{const F=__tj.FD;F.nm='Test';if(s===3){F.stg=2;F.own=['03','09','02'];F.dr=['ron','imran','kyle']}if(s===6){F.stg=5;F.xk=3;F.own=['03','09','02','04','07','05','12','08','11'];F.dr=['ron','imran','kyle','shaz','bev','dean','gary','marek']}}",s)
+        if s==17:g.screenshot(path=f'/tmp/rv/s/{tag}_end.png')
         J("document.querySelector('[data-tj=fkstart]').click()")
     J("()=>document.querySelector('[data-tj=fkquit]').click()");ok('back to the yard',J("!__tj.TJ.ui.q&&!!document.querySelector('.ynav')"))
     ok('no way into a tutorial',J("!/tutorial/i.test(document.querySelector('#tj').innerText)"))
