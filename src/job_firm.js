@@ -25,7 +25,7 @@ const fmDrvs=()=>Math.min(FD.own.length,FD.dr.length+(FD.own.length>8?1:0)),fmWo
 const fmGone=v=>FD.run.some(r=>r.k==="run"&&r.v===v),fmHome=()=>fmWork().filter(v=>!fmGone(v));
 const fmOc=()=>FD.oc<=10?["Green",1.1,"g"]:FD.oc<=25?["Amber",1,"a"]:["Red",.8,"r"];
 const fmDepF=()=>1+FD.dep.reduce((a,k)=>a+dpF(k),0);
-const fmAll=()=>fmStg().m*FMY[FD.tier][2]*FD.mul*(1+FD.stars*.01)*fmDepF()*fmOc()[1]*(1+FD.cu*.02)*(1+.15*FD.rv.length)*(1+.03*Object.values(FD.crs).reduce((a,x)=>a+x,0))*(FD.kit.tea?1.05:1)*(1+.1*fpN())*azMul();
+const fmAll=()=>fmStg().m*FMY[FD.tier][2]*FD.mul*(1+FD.stars*.01)*fmDepF()*fmOc()[1]*(1+FD.cu*.02)*(1+.15*FD.rv.length)*(1+.03*Object.values(FD.crs).reduce((a,x)=>a+x,0))*(FD.kit.tea?1.05:1)*(1+.1*fpN())*azMul()*gdMul();
 const fmRate1=v=>.2*fmLv(v)*Math.pow(1.25,fmLook(v))*(FD.fr[v]>(FD.qn||0)?1.25:1)*fmAll();
 const fmRate=()=>fmHome().reduce((a,v)=>a+fmRate1(v),0);
 const fmDrv=v=>{const i=FD.own.indexOf(v);return i>=0&&TJ.ui.scr==="title"?FD.dr[Math.min(i,FD.dr.length-1)]:Object.keys(TJ0.R).find(k=>TJ0.R[k].v===v)||"marek"};
@@ -35,7 +35,7 @@ function fmPay(n,v){FD.b+=n;FD.tot+=n;if(v){const[x,y]=yBayAt(v);if(y>90&&y<inne
 const fmTopic=(k,ok)=>{const t=FD.tp[k]||(FD.tp[k]=[0,0,1]);t[ok?0:1]++;t[2]=ok?1:0};
 // a topic is known once it's been right KNOW times and the last answer was right. Every topic of a stage has to be known before its test counts
 const KNOW=3,fmKnow=k=>{const t=FD.tp[k];return !!(t&&t[0]>=KNOW&&t[2])},fmGot=k=>{const t=FD.tp[k];return !t?0:t[2]?Math.min(KNOW,t[0]):Math.min(KNOW-1,t[0])};
-const fmTpS=k=>{const t=FD.tp[k];return !t?"":!t[2]?"w":fmKnow(k)?"g":"s"},fmTpN=()=>TOP.filter(fmKnow).length;
+const fmTpS=k=>{const t=FD.tp[k];return !t?"":!t[2]?"w":fmKnow(k)?gdIs(k)?"a":"g":"s"},fmTpN=()=>TOP.filter(fmKnow).length;
 const fmStTk=()=>FD.stg===6?TOP:fmStg().tk,fmToDo=()=>fmStTk().filter(k=>!fmKnow(k));
 // questions from the course answered at least once, in the game or the training
 const fmQs=k=>Q.filter(q=>q.o.length===4&&(k?q.t===k:TOP.includes(q.t))),fmMet=k=>fmQs(k).filter(q=>st.q[q.id]).length;

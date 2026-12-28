@@ -30,6 +30,7 @@ const MVK={trt2:mvSt,tt_job_firm:mvFirm,
  tt_fc(a,b){const o=Object.assign({},mvObj(a));b=mvObj(b);for(const k in b){const x=o[k],y=b[k];if(Array.isArray(y)&&(!x||y[1]>x[1]||(y[1]===x[1]&&y[0]>x[0])))o[k]=y}return o},
  tt_exd:(a,b,n)=>n?mvFill(b,a):mvFill(a,b),tt_pxd:(a,b,n)=>n?mvFill(b,a):mvFill(a,b),tt_plan:(a,b)=>{const o=Object.assign({},mvObj(a).b?mvObj(a):mvObj(b));delete o.s;delete o.d;return o},
  tt_diary(a,b){const o={};[b,a].forEach(L=>(Array.isArray(L)?L:[]).forEach(x=>{if(x&&x.id!=null)o[x.id]=Object.assign({},x,o[x.id]&&o[x.id].done?{done:o[x.id].done}:{})}));return Object.values(o)},
+ tt_gold(a,b){a=mvObj(a);b=mvObj(b);const d=mvMax(a.d,b.d),m=Object.assign({},mvObj(a.m),mvObj(b.m));for(const k in d)delete m[k];return{d,m,g:Object.assign({},mvObj(b.g),mvObj(a.g)),k:a.k||b.k||"",s:a.s||b.s||0}},
  tt_nbra:(a,b)=>JSON.stringify(b||"").length>JSON.stringify(a||"").length?b:a};
 // the story week travels as one piece: the save, the copy of this morning and the scores
 const MVS=["tt_job","tt_job_day","tt_job_done1","tt_job_best","tt_job_bestw","tt_job_diff","tt_job_last"];

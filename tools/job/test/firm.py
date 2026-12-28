@@ -78,7 +78,7 @@ with sync_playwright() as p:
             fit(g,'test end');shot(g,f'te{s}{good}');ok('pass or fail',J("s=>!!__tj.FD.ts[s]",s)==bool(good));go(g,'fover')
         if s<6:
             J("()=>{__tj.FD.b=0}");go(g,'fup2');ok('needs the money',J("__tj.FD.stg")==s);J("()=>{__tj.FD.b=1e13}");go(g,'fup2');ok('moved up',J("__tj.FD.stg")==s+1);fit(g,f'up {s+1}');shot(g,f'up{s+1}')
-        else:ok('paper 2 comes after the last test',J("__tj.fmStep().k")=='paper');J("()=>{__tj.paper.st().p2={a0:10,a1:10,a2:10}}");ok('finished',J("__tj.fmStep().k")=='end');go(g,'fover');fit(g,'finished');go(g,'fgrow:st');fit(g,'finished sheet');shot(g,'done')
+        else:ok('gold comes after the last test',J("__tj.fmStep().k")=='gold');J("()=>{__gd.TOP.forEach(k=>__gd.gdItems(k).forEach(x=>__gd.GD().d[x.id]=99999))}");ok('then paper 2',J("__tj.fmStep().k")=='paper');J("()=>{__tj.paper.st().p2={a0:10,a1:10,a2:10}}");ok('finished',J("__tj.fmStep().k")=='end');go(g,'fover');fit(g,'finished');go(g,'fgrow:st');fit(g,'finished sheet');shot(g,'done')
     ok('all 53 topics shared out',J("(()=>{const L=__tj.GST.slice(1).flatMap(s=>s.tk);return L.length===__tj.TOP.length&&new Set(L).size===L.length&&__tj.TOP.every(k=>L.includes(k))})()"))
     # questions from people: the longest ones have to fit too
     L=J("__tj.Q.filter(q=>__tj.TOP.includes(q.t)&&q.o.length===4).sort((a,b)=>(b.q+b.o.join('')).length-(a.q+a.o.join('')).length).slice(0,25).concat(__tj.Q.filter(q=>__tj.TOP.includes(q.t)).slice(0,15)).map(q=>q.id)")
