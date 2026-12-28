@@ -205,3 +205,10 @@
   Class `fpz` on the sheet, not `fp` (the training already uses .fp).
   Pace: about 9 hours in all at 85% right (6 as before, 45 min for the Stage 5 question, 2 h 15 for the paper).
   Tests: paper.py W H tag [shots] (every screen of every firm, both ways, reload, clock, order of the last steps, fit), papermonkey.py seeds taps.
+- **Play feedback (28 Dec 2026, evening, Mitchell playing on his iPhone):**
+  Taps inside a sheet (`data-tj="stay"`) must never call preventDefault: it stopped every fold-open section (`<details>`) and every link in the game from working. Opening a fold-out scrolls it into view (toggle listener in job_run.js).
+  Nothing moves on by itself after an answer ("closes when I'm still reading"): every round waits for Next (qkNb), right or wrong. Never bring back a timer. Next ignores taps for 0.4 s after an answer (q.ta), so a double tap can't skip it.
+  Every red number on the menu must be findable inside its sheet: tabs get a red dot (class `nt` on tjSeg), and Set going lists finished courses and trips at the top of every tab (fmReady). A new badge needs both.
+  "Open the whole lesson" and coming back puts him where he was (FX.ret in job_learn.js); going anywhere else first forgets it.
+  Test: folds.py W H tag [shots] really taps each fold-out, link and red number. Tests that only call .click() or fmClick don't catch blocked taps.
+  Reopening the game rebuilds the 3D yard (tjOpen clears Y3K). y3World must only make lorries the firm owns and set FX.st to null so fmStage() stages them again; otherwise every lorry in the game appears. owned.py W H tag [shots] checks this in the real 3D yard (the other tests run with 3D off and can't see it).

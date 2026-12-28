@@ -112,7 +112,8 @@ with sync_playwright() as p:
                 fit(name+' call');r=J(Qs+".call.O");gi=[i for i,o in enumerate(r) if o[1]==2][0];b0=J("__tj.FD.b");tap(f'fkcall:{gi if n%2 else (gi+1)%3}');fit(name+' call answered');ok('call money',(J("__tj.FD.b")>b0)==bool(n%2),(b0,J("__tj.FD.b")));cnt['calls']=cnt.get('calls',0)+1;tap('fkcok');continue
             i=J(Qs+".i");fit(name+' card');good=(n*7%10)/10<skill;c=answer(good);w=J(Qs+".L["+Qs+".i]");ok('marked '+name,J("__tj.qk.ok("+Qs+".L["+Qs+".i])")==good,(c.get('ty'),good));fit(name+' answered')
             if shot and c.get('ty') not in seen:seen.add(c.get('ty'));g.screenshot(path=f'/tmp/rv/s/{tag}_{name}_{c.get("ty") or "gate"}.png')
-            tap('fknext');ok('moves on',J(Qs+".st")!='go' or J(Qs+".i")==i+1,(name,i,J(Qs+".st")))
+            if i==1:g.wait_for_timeout(4000)
+            ok('waits for Next',J(Qs+".i")==i and J(Qs+".st")=='go');J(Qs+".ta=0");tap('fknext');ok('moves on',J(Qs+".st")!='go' or J(Qs+".i")==i+1,(name,i,J(Qs+".st")))
         fit(name+' end');g.screenshot(path=f'/tmp/rv/s/{tag}_{name}_end.png') if shot else 0
     for r in range(3):
         for k in('plan','stop','night','dover'):

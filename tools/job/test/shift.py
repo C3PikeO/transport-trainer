@@ -81,7 +81,7 @@ with sync_playwright() as p:
             a='fkgo' if (bi<0)==bool(good) else f'fkbad:{max(bi,0)}'
             J("a=>document.querySelector('[data-tj=\"'+a+'\"]').click()",a);f=J(FIT);ok('answer fits',not f,(s,f))
             if x in(3,40,90):g.screenshot(path=f'/tmp/rv/s/{tag}_{x}.png')
-            J("()=>{const b=document.querySelector('[data-tj=fknext]');b&&b.click()}");ok('moves on',J("__tj.TJ.ui.q.st")in('end','call') or J("__tj.TJ.ui.q.i")==i+1)
+            stay=J("__tj.TJ.ui.q.i");x in(4,41) and g.wait_for_timeout(5500);ok('waits for Next',J("__tj.TJ.ui.q.i")==stay and J("!!document.querySelector('[data-tj=fknext]')"));J("()=>document.querySelector('[data-tj=fknext]').click()");x%9 or ok('a double tap does not skip it',J("__tj.TJ.ui.q.i")==stay);J("()=>{__tj.TJ.ui.q.ta=0;const b=document.querySelector('[data-tj=fknext]');b&&b.click()}");ok('moves on',J("__tj.TJ.ui.q.st")in('end','call') or J("__tj.TJ.ui.q.i")==i+1)
         f=J(FIT);ok('end fits',not f,f);ok('counted',J("__tj.FD.qn")==s+1);J("s=>{const F=__tj.FD;F.nm='Test';if(s===3){F.stg=2;F.own=['03','09','02'];F.dr=['ron','imran','kyle']}if(s===6){F.stg=5;F.xk=3;F.own=['03','09','02','04','07','05','12','08','11'];F.dr=['ron','imran','kyle','shaz','bev','dean','gary','marek']}}",s)
         if s==17:g.screenshot(path=f'/tmp/rv/s/{tag}_end.png')
         J("document.querySelector('[data-tj=fkstart]').click()")

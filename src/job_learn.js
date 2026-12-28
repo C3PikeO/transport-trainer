@@ -121,3 +121,7 @@ function lrnShut(){if(!FX.lrn)return false;FX.lrn=null;lrnPaint();const b=FX.lrf
 {const _b=tjBack;tjBack=function(){if(!lrnShut())_b()}}
 {const _o=tjOpen;tjOpen=function(){FX.lrn=null;_o()}}
 {const _c=tjClose;tjClose=function(){FX.lrn=null;const e=tjQ("#tjlrn");if(e)e.textContent="";_c()}}
+// going off to read a whole lesson and coming back puts you where you were: the same question, sheet or end of a shift. Going anywhere else first forgets it
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('#tj a[href^="#lesson/"]');if(a)FX.ret=TJ.s?null:Object.assign({},TJ.ui)},true);
+addEventListener("hashchange",()=>{if(!/^#(lesson|job)/.test(location.hash))FX.ret=null});
+{const _o=fmOpen;fmOpen=function(){_o();const r=FX.ret;FX.ret=null;if(!r||TJ.s||r.scr!=="title")return;if(FX.aw){FD.b+=FX.aw.n;FD.tot+=FX.aw.n;FX.aw=null}TJ.ui=r}}
