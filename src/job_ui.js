@@ -1,5 +1,5 @@
 // ===== The Job: screens. #tj is a full-screen layer over the app (route #job). Layers: room, panel, document, talk, ring, toasts. =====
-const TJVV="6";const tjQ=(s,r)=>(r||document).querySelector(s);
+const TJVV="7";const tjQ=(s,r)=>(r||document).querySelector(s);
 const tjImg=n=>`job/${n}.webp?v=${TJVV}`;
 const tjPort=()=>innerWidth/innerHeight<.95;
 const tjLight=()=>{const t=TJ.s?TJ.s.t:330;return t<450?"night":t<510?"dawn":"day"};

@@ -44,7 +44,7 @@ with sync_playwright() as p:
         # one question that comes with a decision, right and wrong
         for a in (['frun:0'] if s>1 else [])+[f'fdep:{k}' for k in J("s=>__tj.GDP.filter(d=>d.s===s).map(d=>d.k)",s)]+(['friv'] if s>1 else []):
             if a=='friv':J("()=>{const F=__tj.FD;F.cu=1e7}")
-            go(g,a);ok('question first '+a,J("__tj.TJ.ui.over")=='fone',J("__tj.TJ.ui.over"));fit(g,a);J("w=>{const q=__tj.FX.q;__tj.fmClick('foa',''+q.o.findIndex(o=>!!o[1]===w),document.body)}",len(a)%2==0);fit(g,a+' after');go(g,'fod');J("()=>{__tj.FD.stars=20;__tj.FD.cu=__tj.FD.s0.cu||0}")
+            go(g,a);ok('question first '+a,J("__tj.TJ.ui.over")=='fone',J("__tj.TJ.ui.over"));fit(g,a);J("w=>{const q=__tj.FX.q;__tj.fmClick('foa',''+q.o.findIndex(o=>!!o[1]===w),document.body)}",len(a)%2==0);fit(g,a+' after');go(g,'fod');ok('goes to see it',a[:4]!='fdep' or J("__tj.TJ.ui.dp")==a[5:]);g.wait_for_timeout(30);J("()=>{if(__tj.TJ.ui.dp){__tj.fmClick('fvok','',document.body)}}");J("()=>{__tj.FD.stars=20;__tj.FD.cu=__tj.FD.s0.cu||0}")
         for k in('clerk','plan','comp','euro'):go(g,'fstf:'+k)
         if s>1:ok('rival bought',J("s=>__tj.FD.rv.includes(s)",s));ok('lorry away',J("__tj.FD.run.some(r=>r.k==='run')"));fit(g,f'runs {s}')
         ok('depots open',J("s=>__tj.GDP.filter(d=>d.s===s).every(d=>__tj.FD.dep.includes(d.k))",s));go(g,'fgrow:map');fit(g,f'map full {s}');shot(g,f'm{s}')
@@ -57,8 +57,8 @@ with sync_playwright() as p:
             else:ok('run paid',J("__tj.FD.b")>m)
         ok('nothing left running',J("!__tj.FD.run.some(r=>r.k!=='owe')"),J("__tj.FD.run"));go(g,'fover')
         # goals can all be collected, the test failed and then passed, and on to the next stage
-        J("s=>{const F=__tj.FD;for(const k in F.n)F.n[k]+=60;F.cu+=5;F.oc=5}",s);k=0
-        while J("__tj.fmStep().k")=='goal' and k<14:
+        J("s=>{const F=__tj.FD;for(const k in F.n)F.n[k]+=60;F.kd={plan:1,stop:1,night:1,dover:1};F.cu+=5;F.oc=5}",s);k=0
+        while J("__tj.fmStep().k")=='goal' and k<20:
             x=J("(()=>{const s=__tj.fmStep();return [s.t,s.ok]})()")
             if not x[1]:ok('goal can be done',False,(s,x));J("__tj.FD.g++")
             else:go(g,'fgoal')

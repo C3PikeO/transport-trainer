@@ -2,7 +2,7 @@
 import sys,json
 from playwright.sync_api import sync_playwright
 JS="""([sk,log])=>{const G=__tj,FD=G.FD,fm=G.fm;let clk=Date.now(),act=0;Date.now=()=>clk;const go=a=>G.fmClick(a.split(':')[0],a.includes(':')?a.slice(a.indexOf(':')+1):'',document.body),R=()=>Math.random();
-const rows=[],out=[];let idle=0;const adv=(s,on=1)=>{for(let i=0;i<s;i+=5){clk+=5000;FD.b+=fm.fmRate()*5;fm.fmIdle(clk,5)}if(on)act+=s};
+const rows=[],out=[],kd={};let idle=0;const adv=(s,on=1)=>{for(let i=0;i<s;i+=5){clk+=5000;FD.b+=fm.fmRate()*5;fm.fmIdle(clk,5)}if(on)act+=s};
 const say=t=>out.push([Math.round(act/60),FD.stg,t]);let st=FD.stg,t0=0,sh0=0,jb0=0;FD.nm='Test';delete FD.was;G.TJ.ui.over='';
 const one=()=>{/* answers any single question that came up */if(G.TJ.ui.over==='fone'){const q=G.FX.q,i=q.o.findIndex(o=>o[1]),w=q.o.findIndex(o=>!o[1]);go('foa:'+(R()<sk?i:w));go('fod');adv(12)}};
 const test=()=>{for(let k=0;k<6;k++){go('ftest');const t=G.FX.ts;while(!t.done){const x=t.L[t.i];go('fta:'+(R()<sk?0:1));go('ftn');adv(11)}go('fover');if(FD.ts[FD.stg])return 1}return 0};
@@ -15,9 +15,11 @@ for(let n=0;n<900&&act<3600*40;n++){let s=G.fmStep(),k=0;while(s.k==='goal'&&s.o
  let j=0;while(FD.jb.length&&j++<3){go('fjob:0');const J=G.fmJob();const right=J.fm==='rows'?(J.bad<0?'ok':J.bad):J.O.findIndex(o=>o[2]),wrong=J.fm==='rows'?(J.bad<0?0:'ok'):J.O.findIndex(o=>!o[2]);go('fjt:'+(R()<sk?right:wrong));adv(15);G.TJ.ui.over=''}
  if(s.k==='goal'&&/case file/.test(s.t)){FD.n.cf++;FD.b+=fm.fmRate()*170;adv(420)}
  if(R()<.8){const q=fm.fmPickQ(G.GST[FD.stg].tk);if(q){FD.n.q++;if(R()<sk){FD.stars++;FD.n.ok++;FD.b+=fm.fmRate()*60}adv(14)}}
- G.qk.start();const q=G.TJ.ui.q;while(G.TJ.ui.q&&G.TJ.ui.q.st!=='end'){const u=G.TJ.ui.q;if(u.st==='new'){G.qk.next();continue}const c=u.L[u.i];if(R()<sk)c.b<0?G.qk.go():G.qk.bad(c.b);else c.b<0?G.qk.bad(0):G.qk.go();u.tok++;G.qk.next();adv(9)}go('fkquit');G.TJ.ui.over='';adv(20);
+ const SEC={plan:42,stop:14,night:14,call2:12,dover:18,ask:11};const playS=()=>{while(G.TJ.ui.q&&G.TJ.ui.q.st!=='end'){const u=G.TJ.ui.q;if(u.st==='new'){G.qk.next();adv(3);continue}if(u.st==='call'){const i=u.call.O.findIndex(o=>o[1]===2);go('fkcall:'+(R()<sk?i:(i+1)%3));G.qk.next();adv(12);continue}const c=u.L[u.i],y=R()<sk;if(c.ty){if(c.ty==='plan'){c.sol.forEach((d,i)=>c.m0[i]=d);c.bad=c.J.map(()=>y?null:['wt','x'])}G.qk.mark(c,0,y,{share:.3,ms:0});if(c.ty==='ask'){FD.n.q++;if(y)FD.stars++}}else if(y)c.b<0?G.qk.go():G.qk.bad(c.b);else c.b<0?G.qk.bad(0):G.qk.go();u.tok++;G.qk.next();adv(c.ty?SEC[c.ty]:9)}};
+ for(const k of FD.dep){const L=FD.dl[k]||{s:0,n:0};if(L.s<3&&L.n<=FD.qn&&R()<.5){go('fvis:'+k);go('fvgo');playS();go('fkquit');go('fvok')}}
+ G.qk.start();kd[G.TJ.ui.q.kind]=(kd[G.TJ.ui.q.kind]||0)+1;playS();go('fkquit');G.TJ.ui.over='';adv(20);
  if(log&&n%8===0)say(JSON.stringify([Math.round(FD.b),Math.round(fm.fmRate()*60),G.fmStep().t,FD.own.length,FD.dep.length,FD.oc]))}
-return{rows,out,end:[FD.stg,Math.round(act/60),G.fmStep().t,Math.round(FD.b),Math.round(fm.fmRate()*60)],tp:Object.keys(FD.tp).length,best:FD.jok}}"""
+return{rows,out,end:[FD.stg,Math.round(act/60),G.fmStep().t,Math.round(FD.b),Math.round(fm.fmRate()*60)],tp:Object.keys(FD.tp).length,best:FD.jok,kd}}"""
 with sync_playwright() as p:
     b=p.chromium.launch();g=b.new_page(viewport={'width':393,'height':852});er=[];g.on('pageerror',lambda e:er.append(str(e)[:300]))
     g.add_init_script("localStorage.setItem('tt_job_snd','0');localStorage.setItem('tt_job_no3d','1')")
@@ -25,4 +27,4 @@ with sync_playwright() as p:
     r=g.evaluate(JS,[float(sys.argv[1]),len(sys.argv)>3])
     for x in r['rows']:print(x)
     for x in r['out']:print(*x)
-    print(r['end'],'topics met',r['tp'],r['best'],'errors',er[:3]);b.close()
+    print(r['end'],'topics met',r['tp'],r['best'],r['kd'],'errors',er[:3]);b.close()

@@ -64,24 +64,27 @@ with sync_playwright() as p:
                 z=fk['ht'].split('.')[0];ok('one height',mem.get((v,'ht'),z)==z);mem[v,'ht']=z
             if 'ht' in fk:
                 hh=inch(fk['ht'].split('.')[0]);ok('height suits it',(156<=hh<=170) if KD in('curt','cont','fridge') else (150<=hh<=158) if KD=='box' else hh<=130,(KD,fk['ht']))
+            ok('hours driven and worked not on one card',not('wkd' in fk and 'wrk' in fk),fk)
             if 'drv' in fk and 'brk' in fk:ok('drives add up',mins(fk['brk'])<=mins(fk['drv']),fk)
             if bi>=0:cnt[F[bi][0]]=cnt.get(F[bi][0],0)+1
             if len(bad)>6:break
     print('cards',n,'faults',cnt)
     # play 13 shifts, right two times in three
-    J("()=>{document.querySelector('[data-tj=fkstart]').click()}");x=0
+    J("()=>{Object.defineProperty(__tj.FD,'ls',{get:()=>-9,set(){}});__tj.FD.kd={plan:1,stop:1,night:1,dover:1};document.querySelector('[data-tj=fkstart]').click()}");x=0;calls=0
     for s in range(18):
         if J("__tj.TJ.ui.q.st")=='new':
             f=J(FIT);ok('new check fits',not f,f);J("document.querySelector('[data-tj=fknext]').click()")
-        while J("__tj.TJ.ui.q.st")=='go':
+        while J("__tj.TJ.ui.q.st")!='end':
+            if J("__tj.TJ.ui.q.st")=='call':
+                calls+=1;f=J(FIT);ok('call fits',not f,f);J("()=>{document.querySelector('[data-tj^=\"fkcall:\"]').click();document.querySelector('[data-tj=fkcok]').click()}");continue
             x+=1;f=J(FIT);ok('card fits',not f,(s,f));bi=J("()=>{const q=__tj.TJ.ui.q;return q.L[q.i].b}");i=J("__tj.TJ.ui.q.i");good=x%3
             a='fkgo' if (bi<0)==bool(good) else f'fkbad:{max(bi,0)}'
             J("a=>document.querySelector('[data-tj=\"'+a+'\"]').click()",a);f=J(FIT);ok('answer fits',not f,(s,f))
             if x in(3,40,90):g.screenshot(path=f'/tmp/rv/s/{tag}_{x}.png')
-            J("()=>{const b=document.querySelector('[data-tj=fknext]');b&&b.click()}");ok('moves on',J("__tj.TJ.ui.q.st")=='end' or J("__tj.TJ.ui.q.i")==i+1)
+            J("()=>{const b=document.querySelector('[data-tj=fknext]');b&&b.click()}");ok('moves on',J("__tj.TJ.ui.q.st")in('end','call') or J("__tj.TJ.ui.q.i")==i+1)
         f=J(FIT);ok('end fits',not f,f);ok('counted',J("__tj.FD.qn")==s+1);J("s=>{const F=__tj.FD;F.nm='Test';if(s===3){F.stg=2;F.own=['03','09','02'];F.dr=['ron','imran','kyle']}if(s===6){F.stg=5;F.xk=3;F.own=['03','09','02','04','07','05','12','08','11'];F.dr=['ron','imran','kyle','shaz','bev','dean','gary','marek']}}",s)
         if s==17:g.screenshot(path=f'/tmp/rv/s/{tag}_end.png')
         J("document.querySelector('[data-tj=fkstart]').click()")
     J("()=>document.querySelector('[data-tj=fkquit]').click()");ok('back to the yard',J("!__tj.TJ.ui.q&&!!document.querySelector('.ynav')"))
     ok('no way into a tutorial',J("!/tutorial/i.test(document.querySelector('#tj').innerText)"))
-    print(W,H,'played',x,'ALL PASS' if not bad and not er else 'PROBLEMS',sorted(set(bad)),'errors',er[:3]);b.close()
+    print(W,H,'played',x,'calls',calls,'ALL PASS' if not bad and not er else 'PROBLEMS',sorted(set(bad)),'errors',er[:3]);b.close()

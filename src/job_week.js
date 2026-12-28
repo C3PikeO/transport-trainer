@@ -3,7 +3,7 @@
 const TJDY=[null,["Mon 11 Jan","Monday 11 January 2027","Monday"],["Tue 12 Jan","Tuesday 12 January 2027","Tuesday"],["Wed 13 Jan","Wednesday 13 January 2027","Wednesday"],["Thu 14 Jan","Thursday 14 January 2027","Thursday"],["Fri 15 Jan","Friday 15 January 2027","Friday"],["Mon 25 Jan","Monday 25 January 2027","Monday 25 January"],["Thu 18 Feb","Thursday 18 February 2027","Thursday 18 February"],["Thu 8 Apr","Thursday 8 April 2027","Thursday 8 April"]];
 const TJNTH=[0,1,2,3,4,5,15,39,88];
 const tjDay=()=>TJ.s?TJ.s.day||1:1;
-const tjShe=k=>["shaz","bev","priya","helen","sue","tc"].includes(k);
+const tjShe=k=>["shaz","bev","priya","helen","sue","tc"].includes(k)||k&&k[0]==="@"&&k[1]==="f";
 const tjPr=k=>tjShe(k)?{he:"she",him:"her",his:"her",He:"She"}:{he:"he",him:"him",his:"his",He:"He"};
 const tjGb=n=>(n<0?"-£":"£")+Math.abs(Math.round(n)).toLocaleString("en-GB");
 const tjHm=m=>`${Math.floor(m/60)} h${m%60?" "+m%60+" min":""}`;

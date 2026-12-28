@@ -1,0 +1,3 @@
+// test hooks, last of the job_* files
+try{Object.assign(window.__tj,{step:y3Step,GJB,GCF,gcTot,gcAuto,pdMark,GLR,GDP,GST,GOL,GRV,FBC,Q,TOP,T,LES,fmDeal,fmStep,fmClick,fmJob:()=>FX.j,qk:{QKX,deal:qkDeal,QKC,start:qkStart,go:qkGo,bad:qkBad,next:qkNext,QKK,QTY,QCAL,mark:qkDone,ok:qkOk,open:qkOpenQ,nextK:qkNextK,Q:qkQ},tjPaint,story:()=>{const b=document.createElement('button');b.dataset.tj='newweek';tjQ('#tj').appendChild(b);b.click();b.remove()}})}catch(e){}
+try{Object.assign(window.__tj,{tjPaint,tjNewDay,tjSpecial,tjTx,tjVeh,FX,FD,fm:{fmTick,fmIdle,fmDone,fmCanB,fmNextV,fmDue,fmWork,fmStaffDoes,fmVisit,fmTrouble,fmOpen,fmRate,fmSave,fmCost,fmLv,fmHome,fmPay,fmPickQ,FV,FMT,FMY},Y3:()=>Y3,yNext})}catch(e){}

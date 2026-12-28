@@ -73,7 +73,7 @@ renderToday=function(){
  ${ADRU.length?(()=>{const aT=CKEYS("adr"),aD=aT.filter(k=>tInfo(k).base===100).length;return crow("ADR dangerous goods driver",cPct(ADRU),cSub(aD,aT),"#learn/adr")})():""}
  ${DGU.length?(()=>{const gT=CKEYS("dgsa"),gD=gT.filter(k=>tInfo(k).base===100).length;return crow("DGSA safety adviser",cPct(DGU),cSub(gD,gT),"#learn/dgsa")})():""}
  ${P2U.length?(()=>{const pT=CKEYS("p2"),pD=pT.filter(k=>tInfo(k).base===100).length;return crow("PRINCE2 Foundation",cPct(P2U),cSub(pD,pT),"#learn/p2")})():""}</section>
- <a class="tjent" href="#job" style="background-image:url(job/job_l.webp?v=1)"><b>The Job</b><span>${esc(gmSub()||"Run the yard, check the lorries, keep DVSA happy. It earns while you're away.")}</span></a>
+ <a class="tjent" href="#job" style="background-image:url(job/job_l.webp?v=1)"><b>The Job</b><span>${esc((typeof qdOpen==="function"&&qdOpen()?`Today's shift is waiting${qdRun()?`. ${qdRun()} ${qdRun()>1?"days":"day"} in a row so far`:""}.`:"")||gmSub()||"Run the yard, check the lorries, keep DVSA happy. It earns while you're away.")}</span></a>
  </div></div></div>`;
  const V=$("#v-today");
  const tg=$("#tgo");if(tg)tg.addEventListener("click",startToday);
