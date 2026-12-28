@@ -121,7 +121,7 @@ const VT={
   ${vc(2,"tyl","Then every year from 65","p")}<p class="vagel">Driver's age</p>${vNotes({warn:["Late D4 = lorry entitlement lapses",3]})}</div>`},
  list:(v,hd)=>`<div class="vli">${hd}${v.items.map(t=>vc(t[1],"",`<span>${ic(t[2]||"check")}</span>${esc(t[0])}`)).join("")}${vNotes(v)}</div>`,
  end:(v,hd)=>`<div class="vli vend">${hd}${v.items.map(t=>vc(t[1],"",`<span>${ic("check")}</span>${esc(t[0])}`)).join("")}
-  ${vc(v.btn,"vbtns",`<button class="btn" data-vact="lesson">${ic("play")}Start the lesson</button><button class="btn ghost" data-vact="again">${ic("again")}Watch again</button>`)}</div>`,
+  ${vc(v.btn,"vbtns",`<button class="btn" data-vact="lesson">${typeof FX!=="undefined"&&FX.schw?"Carry on":ic("play")+"Start the lesson"}</button><button class="btn ghost" data-vact="again">${ic("again")}Watch again</button>`)}</div>`,
  // ---- new templates ----
  stats:(v,hd)=>{const rw=!v.cols&&(v.rowl||v.tiles.length%2),noI=rw&&!v.tiles.every(t=>t[4]);return `<div class="vst">${hd}<div class="vtl2 n${v.tiles.length}${v.cols?" cols":rw?" rows"+(v.tiles.some(t=>t[0].length>7)?" lng":""):""}">${v.tiles.map(t=>vc(t[2],"t "+(t[3]||"blue"),`${t[4]&&!noI?`<span class="ti">${t[4].startsWith("tg:")?tg(t[4].slice(3)):ic(t[4])}</span>`:""}<b>${esc(t[0])}</b><small>${esc(t[1])}</small>`)).join("")}</div>${vNotes(v)}</div>`},
  vs:(v,hd)=>{const card=(c,b)=>vc(c[3],"vcard"+(b?" b":""),`<h3>${esc(c[0])}</h3><p>${esc(c[1])}</p>${vc(c[4]??c[3],"vfoot",esc(c[2]),"small")}`);
@@ -199,7 +199,7 @@ function vOpen(k){
  el.addEventListener("click",e=>{
   const q=e.target.closest("[data-vq]");if(q){vAnswer(+q.dataset.vq);return}
   const a=e.target.closest("[data-vact]");if(!a)return;const act=a.dataset.vact;
-  if(act==="lesson"){vClose();location.hash="lesson/"+k}else if(act==="cont"){VS.playing=true;vGo(VS.i+1)}else{VS.playing=true;VS.ans={};vGo(0)}});
+  if(act==="lesson"){const g=typeof FX!=="undefined"&&FX.schw;vClose();if(!g)location.hash="lesson/"+k}else if(act==="cont"){VS.playing=true;vGo(VS.i+1)}else{VS.playing=true;VS.ans={};vGo(0)}});
  VS.onrs=()=>vFit();addEventListener("resize",VS.onrs);
  vGo(0);
 }

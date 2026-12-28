@@ -41,14 +41,8 @@ with sync_playwright() as p:
             g.wait_for_timeout(300);folds('case '+str(s)+' start');J("()=>{const e=document.querySelector('#tjover .tjb.pri,#tjover button.pri');e&&e.click()}");g.wait_for_timeout(300);folds('case '+str(s))
     # "Open the whole lesson" goes there, and closing the lesson comes back to the same question
     fresh();ok('customer question',J("()=>{for(let i=0;i<60&&!(__tj.FX.vis&&__tj.FX.vis.q);i++)__tj.fm.fmVisit();return !!__tj.FX.vis}"));act('fq');g.wait_for_timeout(400);was=J("document.querySelector('#tjover').innerText");ok('question open',len(was)>30,was)
-    act('lrn');g.wait_for_timeout(400);A=g.locator('#tjlrn a.fmles');ok('link in the quick lesson',A.count()==1)
-    if A.count():
-        h=A.get_attribute('href');A.tap();g.wait_for_timeout(700);ok('whole lesson opens',J('location.hash')==h and J("!document.querySelector('#v-session').hidden") and J("document.querySelector('#tj').hidden"),J('location.hash'))
-        if pics:g.screenshot(path=f'/tmp/rv/s/{tag}_lesson.png')
-        J("()=>lCloseT()") if False else J("()=>{const b=document.querySelector('#v-session #lx,#v-session [aria-label*=lose],#v-session .lclose');b?b.click():location.hash='job'}");g.wait_for_timeout(900);ok('back in the game',J('location.hash')=='#job',J('location.hash'));ok('same question',J("document.querySelector('#tjover').innerText")==was,J("document.querySelector('#tjover').innerText")[:200])
-        act('lrn');g.wait_for_timeout(300);g.locator('#tjlrn a.fmles').tap();g.wait_for_timeout(500);J("location.hash='learn'");g.wait_for_timeout(300);J("location.hash='job'");g.wait_for_timeout(700);ok('forgotten after going elsewhere',J("!__tj.TJ.ui.over"),J("__tj.TJ.ui.over"))
-    fresh();J("()=>{__tj.TJ.ui.gt='tp';__tj.TJ.ui.over='fgrow';__tj.tjPaint()}");A=g.locator('#tjover a[href^="#"]');ok('links in Topics',A.count()>0)
-    if A.count():h=A.first.get_attribute('href');A.first.tap();g.wait_for_timeout(700);ok('a topic opens its page',J('location.hash')==h,(h,J('location.hash')))
+    act('lrn');g.wait_for_timeout(400);A=g.locator('#tjlrn .fmles');ok('link in the quick lesson',A.count()==1)
+    if A.count():A.tap();g.wait_for_timeout(500);ok('whole lesson opens in the game',J('location.hash')=='#job' and g.locator('#tjsch .sclb').count()==1);g.locator('#tjsch [data-tj=sback]').tap();g.wait_for_timeout(400);ok('same question',J("document.querySelector('#tjover').innerText")==was)
     # every red number on the menu can be found inside the sheet it's on
     fresh();J("()=>{const F=__tj.FD,n=Date.now();F.stg=3;F.b=0;F.own=['03','09','02'];F.dr=['ron','shaz','kyle'];F.run=[{id:1,k:'crs',d:'ron',c:0,t0:n-9e4,end:n-1e3},{id:2,k:'crs',d:'shaz',c:0,t0:n,end:n+9e4},{id:3,k:'run',v:'09',n:'Norwich',p:500,t0:n-9e5,end:n-1e3}];F.rid=9;__tj.TJ.ui.over='';__tj.tjPaint()}");C=J("()=>{const c=__tj.GCR;return c[0][0]}")
     J("c=>{__tj.FD.run.forEach(r=>{if(r.k==='crs')r.c=c});__tj.tjPaint()}",C);ok('Set going says 2',J("document.querySelector('[data-tj=fgo] em').textContent")=='2')

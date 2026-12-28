@@ -109,11 +109,11 @@ if(q&&q.st==="call"&&q.call)return lrnL(QLK[q.call.key]);return q?lrnRound(qkC()
 const lrnB=(d,ok)=>d&&ok?"":`<button type="button" class="lrnb" data-tj="lrn">${ic("book")}${d?"Learn this one":"Not sure? Learn it here"}</button>`;
 const lrnA=(v,t)=>`<button type="button" class="lrnl" data-tj="lrn:${v}">${t||"Learn this"}</button>`;
 // ---------- the box
-function lrnHTML(){const x=FX.lrn;if(!x)return "";const q=qkQ(),mid=q&&q.st!=="end",S=x.p?x.rest:(s=>s?s.p:null)(lrnStep(x.k,x.s)),fig=t=>esc(t).replace(/(\d) (h|min|ft|in|kg|km|mm|t)\b/g,"$1\u00a0$2");
+function lrnHTML(){const x=FX.lrn;if(!x)return "";const S=x.p?x.rest:(s=>s?s.p:null)(lrnStep(x.k,x.s)),fig=t=>esc(t).replace(/(\d) (h|min|ft|in|kg|km|mm|t)\b/g,"$1\u00a0$2");
 return `<div class="tjsheet lrns" data-k="lrn${x.key}" data-tj="lrnx"><div class="tjsh2 lrn" role="dialog" aria-modal="true" aria-label="Quick lesson" data-tj="stay"><div class="fmjh"><i class="ygi">${ic("book")}</i><div><p>Quick lesson</p><h2>${esc(x.h)}</h2></div><button type="button" class="tjx" data-tj="lrnx" aria-label="Close the lesson">${ic("x")}</button></div>
 ${x.p?`<div class="lrnm">${lPara(x.p)}</div>`:`<p class="lrnm">${fig(x.b)}</p>`}${x.r?`<div class="lrnr">${x.r.map(r=>`<div><b>${esc(r[0])}</b><span>${fig(r[1])}</span></div>`).join("")}</div>`:""}${x.x?`<div class="lrne"><b>For example</b><p>${fig(x.x)}</p></div>`:x.eg?`<div class="lrne"><b>For example</b><p>${lmd(x.eg.replace(/^\*\*Example:\*\*\s*/,"").replace(/^./,m=>m.toUpperCase()))}</p></div>`:""}
 ${S&&S.length?`<details class="lrnd"><summary>${x.p?"The rest of this page":"More from the lesson"}</summary><div>${x.p?"":`<h3>${esc(x.s)}</h3>`}${S.map(lPara).join("")}</div></details>`:""}
-${mid||!x.k||!LES[x.k]?"":`<a class="fmles" href="#lesson/${x.k}">Open the whole lesson: ${esc(T[x.k])}</a>`}<div class="lrnf">${tjBtn("lrnx",x.back||"Back to the question","pri wide")}</div></div></div>`}
+${FX.sch||!x.k||!LES[x.k]?"":`<button type="button" class="fmles" data-tj="sread:${x.k}|${esc(x.s||"")}">Open the whole lesson: ${esc(T[x.k])}</button>`}<div class="lrnf">${tjBtn("lrnx",x.back||"Back to the question","pri wide")}</div></div></div>`}
 function lrnPaint(){const r=tjQ("#tj");if(!r)return;if(!tjQ("#tjlrn")){if(!FX.lrn)return;const e=document.createElement("div");e.id="tjlrn";r.appendChild(e);TJLAST.tjlrn=""}tjSetH("tjlrn",lrnHTML())}
 function lrnShut(){if(!FX.lrn)return false;FX.lrn=null;lrnPaint();const b=FX.lrf;FX.lrf=null;if(b&&b.isConnected)b.focus({preventScroll:true});return true}
 {const _p=tjPaint;tjPaint=function(){_p();lrnPaint()}}
@@ -121,7 +121,3 @@ function lrnShut(){if(!FX.lrn)return false;FX.lrn=null;lrnPaint();const b=FX.lrf
 {const _b=tjBack;tjBack=function(){if(!lrnShut())_b()}}
 {const _o=tjOpen;tjOpen=function(){FX.lrn=null;_o()}}
 {const _c=tjClose;tjClose=function(){FX.lrn=null;const e=tjQ("#tjlrn");if(e)e.textContent="";_c()}}
-// going off to read a whole lesson and coming back puts you where you were: the same question, sheet or end of a shift. Going anywhere else first forgets it
-document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('#tj a[href^="#lesson/"]');if(a)FX.ret=TJ.s?null:Object.assign({},TJ.ui)},true);
-addEventListener("hashchange",()=>{if(!/^#(lesson|job)/.test(location.hash))FX.ret=null});
-{const _o=fmOpen;fmOpen=function(){_o();const r=FX.ret;FX.ret=null;if(!r||TJ.s||r.scr!=="title")return;if(FX.aw){FD.b+=FX.aw.n;FD.tot+=FX.aw.n;FX.aw=null}TJ.ui=r}}
