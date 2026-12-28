@@ -81,7 +81,7 @@ export function lorry(kind,tier){
     const g=k.build();if(kind==='parcel')sign(g,len/2,2.02,'PARCELS',.62);if(kind==='box'){sign(g,len/2,2.42,'FRESH FOOD',.72,2.36,L.old?L.txt:L.body);if(!L.old){const c=new Kit();for(const s of[-1,1])c.box(len/2,1.5,s*1.19,len*.96,.28,.02,L.body,{m:'g',r:0});g.add(c.build())}}
     out.body=g;out.len=len+2;out.f=len+1.05;out.r=len*.27+(kind==='parcel'?0:.5);return out}
   // artics: tractor pivots on the kingpin
-  const a=new Kit();chassis(a,-1.35,1.6);cab(a,.45,L,1);for(const s of[-1,1]){wheel(a,-.5,s*.95,.46,.46);wheel(a,1.5,s*.98);a.cyl(.35,.72,s*.95,.24,.8,'#dfe3e8',{rz:Math.PI/2,m:'c',n:14})}a.cyl(-.5,.98,0,.5,.12,'#23272e',{n:18});
+  const a=new Kit();chassis(a,-1.4,1.6);cab(a,.45,L,1);for(const s of[-1,1]){wheel(a,-.86,s*.95,.44,.46);wheel(a,.08,s*.95,.44,.4);wheel(a,1.5,s*.98);a.box(.82,.62,s*.98,.42,.44,.3,'#dfe3e8',{m:'c',r:.08})}a.cyl(-.4,.98,0,.5,.12,'#23272e',{n:18});
   const g=a.build();for(const s of[-1,1]){const m=label('MARLPIT',{c:L.txt,h:.26});m.position.set(1.05,1.32,s*1.18);if(s<0)m.rotation.y=Math.PI;g.add(m)}
   const b=new Kit(),len=7.4;tail(b);
   if(kind==='tank'){
@@ -96,7 +96,7 @@ export function lorry(kind,tier){
   }else{ // fridge
     body(b,L,0,len,1.06,2.62,'#f6f8fa',{gloss:1,trim:L.body});for(const s of[-1,1])b.box(len/2,1.62,s*1.19,len*.98,.34,.02,L.body,{m:'g',r:0});
     b.box(len+.16,3.0,0,.4,1.0,1.7,'#e9edf1',{r:.08});b.box(len+.38,2.95,0,.03,.6,1.2,'#59626d',{r:.02});b.cyl(len+.38,2.95,0,.27,.05,'#8f99a4',{rz:Math.PI/2,n:16})}
-  for(let i=0;i<3;i++)for(const s of[-1,1])wheel(b,.95+i*1.02,s*.95,.44,.42);for(const s of[-1,1]){b.box(4.6,.78,s*1.1,1.7,.34,.05,'#c9ced4',{r:.02});b.box(5.55,.5,s*.62,.14,.9,.14,'#2b3038',{r:.02})}
+  for(let i=0;i<3;i++)for(const s of[-1,1])wheel(b,.95+i*1.02,s*.95,.44,.42);for(const s of[-1,1]){b.box(4.0,.78,s*1.1,1.0,.34,.05,'#c9ced4',{r:.02});b.box(4.72,.5,s*.62,.14,.9,.14,'#2b3038',{r:.02})}
   const h=b.build();if(kind==='curt')sign(h,len/2,2.5,'MARLPIT',1.0);if(kind==='fridge')sign(h,len/2,2.68,'MARLPIT CHILLED',.74,2.36,L.old?L.txt:L.body);
   if(kind==='tank'&&!L.old)sign(h,len/2+.2,2.2,'MARLPIT',.5,2.32,L.body);
   out.body=h;out.tract=g;out.king=6.35;out.r=1.97;out.f=out.king+1.5;out.len=9;return out}

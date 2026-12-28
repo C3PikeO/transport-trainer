@@ -23,7 +23,7 @@ def wrong(k,t,a):  # is this fact a reason to stop? worked out from the words al
         m=mins(t);s=re.search(r'no\. (\d)',t);return m>600 or (m>540 and (not s or int(s[1])>2))
     if k=='brk':return mins(t)>270
     if k in('mot','cpc'):return 'an out' in t
-    if k=='strap':return not t.startswith(('Strapped','2 straps a row'))
+    if k=='strap':return not t.startswith(('Strapped','2 straps a row','Twist locks all','Bricks strapped'))
     if k=='adr':return t.endswith('no')
 FIT="""()=>{document.getAnimations().forEach(a=>{try{a.finish()}catch(e){}});const r=[];document.querySelectorAll('.qkc,.qkc *,#tjhud *,.qkh').forEach(e=>{const b=e.getBoundingClientRect();if(!b.width||e.closest('.yhand,svg')||e.matches('.yhand'))return;if(b.left<-1||b.right>innerWidth+1||b.bottom>innerHeight+1)r.push('off '+(e.className||e.tagName)+' '+e.textContent.slice(0,30));if(!e.children.length&&e.scrollWidth>e.clientWidth+2&&getComputedStyle(e).display!=='inline')r.push('clip '+e.textContent.slice(0,30))});const c=document.querySelector('.qkc');if(c&&c.getBoundingClientRect().top<(innerHeight<500?0:58))r.push('card too tall '+Math.round(c.getBoundingClientRect().top));return [...new Set(r)].slice(0,4)}"""
 with sync_playwright() as p:
@@ -36,6 +36,12 @@ with sync_playwright() as p:
         for v,bi,F,k in L:
             n+=1;w=[wrong(f[0],f[1],ART[v]) for f in F];ok('one wrong at most',sum(w)==(bi>=0),(sh,F));ok('the right one',bi<0 or w[bi],(sh,F))
             fk={f[0]:f[1] for f in F}
+            # every fact has to suit the lorry you can see in the yard
+            KD={'02':'curt','04':'curt','08':'curt','05':'cont','07':'fridge','11':'fridge','03':'box','09':'box','12':'flat'}[v]
+            for t in fk.values():
+                ok('suits the lorry',not('urtain' in t and KD!='curt' or 'wist lock' in t and KD!='cont' or 'rick' in t and KD!='flat' or 'ridge unit' in t and KD!='fridge' or 'ack door' in t and KD=='flat' or 'ide board' in t and KD!='flat' or 'acid' in t and KD not in('curt','cont') or 'trap' in t and KD=='cont'),(v,KD,t))
+            if 'ht' in fk:
+                hh=inch(fk['ht'].split('.')[0]);ok('height suits it',(156<=hh<=170) if KD in('curt','cont','fridge') else (150<=hh<=158) if KD=='box' else hh<=130,(KD,fk['ht']))
             if 'drv' in fk and 'brk' in fk:ok('drives add up',mins(fk['brk'])<=mins(fk['drv']),fk)
             if bi>=0:cnt[F[bi][0]]=cnt.get(F[bi][0],0)+1
             if len(bad)>6:break

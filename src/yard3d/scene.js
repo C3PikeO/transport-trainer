@@ -18,18 +18,24 @@ const SITE={
  eve:{sun:'#ffb35c',si:3.1,sky:'#c9b2c4',gr:'#a07a48',hi:.6,pos:[-24,15,12],grass:'#a3a64b',g2:'#959a42',bg:'#a3a64b',tr:['#c9822f','#b5662c','#8f9a3c'],exp:1.0},
  night:{sun:'#a9c0ff',si:1.7,sky:'#86a0e6',gr:'#3b4a6b',hi:1.15,pos:[-12,26,8],grass:'#3d7068',g2:'#376760',bg:'#3d7068',tr:['#2f6258','#387063','#2a574e'],exp:1.12,lit:1}};
 const TAR=[{y:'#9c7548',y2:'#85613a',road:'#8a673f',line:null},{y:'#a3a8a9',y2:'#959a9c',road:'#646b73',line:'#ffffff'},{y:'#4d545e',y2:'#59616b',road:'#3a414b',line:'#ffd21f'}];
+// seconds to slow down and to back into the bay, the speed round the corner out of the bay, and the usual speed on the road, in metres a second
+const TD=2.6,VC=4.2,VN=10,RV=[4.6,6];
+// distance covered t seconds into a smooth start that reaches speed 1 after d seconds (and nothing jumps at either end)
+const run=(t,d)=>{if(t<=0)return 0;if(t>=d)return t-d/2;const u=t/d;return d*(u*u*u-u*u*u*u/2)};
+// pulling out: up to walking-round-the-corner speed, hold it through the bend, then on up to v. And how long that takes to cover a distance
+const goes=(t,v)=>VC*run(t,1.6)+(v-VC)*run(t-3.2,4),goesT=(d,v)=>(d+VC*.8+(v-VC)*5.2)/v;
 export class Yard{
   constructor(cv){
     this.r=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});this.pr=Math.min(2,window.devicePixelRatio||1);this.r.setPixelRatio(this.pr);
     this.r.shadowMap.enabled=true;this.r.shadowMap.type=T.PCFSoftShadowMap;this.r.toneMapping=T.ACESFilmicToneMapping;
     this.s=new T.Scene();const pm=new T.PMREMGenerator(this.r);this.s.environment=pm.fromScene(new RoomEnvironment(),.04).texture;this.s.environmentIntensity=.28;
     this.cam=new T.PerspectiveCamera(16,1,10,400);this.hemi=new T.HemisphereLight('#fff','#888',1);this.sun=new T.DirectionalLight('#fff',3);this.sun.castShadow=true;this.sun.shadow.mapSize.set(2048,2048);this.sun.shadow.bias=-.0006;this.sun.shadow.normalBias=.05;this.s.add(this.hemi,this.sun,this.sun.target);
-    this.world=new T.Group();this.s.add(this.world);this.v=[];this.bays=[];this.sched=[];this.T=0;this.view={n:2,pan:0,w:0,cv:null};this.pads={t:110,b:150};this.poofs=[];this.ray=new T.Raycaster();this.calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.world=new T.Group();this.s.add(this.world);this.v=[];this.bays=[];this.sched=[];this.T=0;this.view={n:2,pan:0,w:0,cv:null,sw:0,sv:0};this.pads={t:110,b:150};this.poofs=[];this.ray=new T.Raycaster();this.calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
     const pg=new T.IcosahedronGeometry(.5,1);this.poofM=new T.InstancedMesh(pg,new T.MeshStandardMaterial({color:'#fff',roughness:1,transparent:true,opacity:.9}),70);this.poofM.count=0;this.poofM.frustumCulled=false;this.s.add(this.poofM);
     this.air=new T.InstancedMesh(new T.IcosahedronGeometry(.5,0),new T.MeshBasicMaterial({color:'#fff'}),260);this.air.count=0;this.air.frustumCulled=false;this.s.add(this.air);this.airP=Array.from({length:260},()=>[Math.random(),Math.random(),Math.random(),.6+Math.random()*.8,Math.random()*6.28]);this.props={};this.wx='';this.smk=0;
   }
   site(k){this.sk=k;const B=SITE[k];const S=this.S=this.wx==='snow'?{...B,...(k==='night'?{grass:'#8fa3c4',g2:'#8297b8',bg:'#8fa3c4',tr:['#9fb2cf','#7d93b5','#6f87a8'],exp:1}:{grass:'#e6edf3',g2:'#dbe5ee',bg:'#e6edf3',tr:['#dfe9ee','#c3d6d8','#a9c4bf'],sun:'#fff3e4',si:2.1,exp:.86}),snow:1}:B;this.s.background=new T.Color(S.bg);this.sun.color.set(S.sun);this.sun.intensity=S.si;this.hemi.color.set(S.sky);this.hemi.groundColor.set(S.gr);this.hemi.intensity=S.hi;this.r.toneMappingExposure=S.exp}
-  clear(g){g.traverse(o=>{if(o.isMesh){o.geometry.dispose();if(o.material.map)o.material.dispose()}});g.removeFromParent()}
+  clear(g){g.traverse(o=>{if(o.isMesh){o.geometry.dispose();if(o.material.map&&o.material!==this.bmM)o.material.dispose()}});g.removeFromParent()}
   // everything that doesn't move
   build(st){
     if(this.stat)this.clear(this.stat);const G=this.stat=new T.Group();this.world.add(G);const S=this.S,t=st.tier,C=S.snow?{y:t?'#cfd7de':'#ded9d2',y2:t?'#c3ccd4':'#c4b7a6',road:t?'#98a2ac':'#a8998a',line:TAR[t].line&&'#f4f7fa'}:TAR[t],k=new Kit();
@@ -105,26 +111,30 @@ export class Yard{
       k.box(-.06,1.65,0,.14,3.0,3.1,'#2a313b',{r:.04});for(let j=0;j<7;j++)k.box(.0,.5+j*.4,0,.05,.32,2.8,t===1?'#dfe5ea':'#ffcc00',{r:.01,m:'g'});for(const z of[-1.75,1.75])k.box(.02,.55,z,.2,.8,.3,'#1b1f26',{r:.05});for(const z of[-1.75,1.75])k.box(.0,3.0,z,.12,.24,.3,'#3ddc84',{m:'e',r:.04,flat:1})}
     G.add(k.build());return G}
   bay(i,st){if(this.bays[i])this.clear(this.bays[i]);const g=this.shed(i,st);g.position.copy(bayPos(i));this.world.add(g);this.bays[i]=g}
-  veh(i,tier,kind){const o=this.v[i];if(o)this.clear(o.g);const m=lorry(kind||(o&&o.kind)||'curt',tier),g=new T.Group();g.add(m.body);if(m.tract)g.add(m.tract);this.world.add(g);if(this.S.lit){const b=this.beam();(m.tract||m.body).add(b);b.position.set(m.tract?2.35:m.len,.85,0)}this.v[i]={...m,g,i,hop:0,lag:o?o.lag:0,next:o?o.next:null};g.traverse(x=>x.userData.v=i);this.pose(i,.15,0);if(o&&o.mk)this.mark(i,o.mk)}
-  beam(){const g=new T.Group();for(const s of[-1,1]){const c=new T.Mesh(new T.ConeGeometry(1.1,5,16,1,true),new T.MeshBasicMaterial({color:'#fff0b8',transparent:true,opacity:.16,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide}));c.rotation.z=Math.PI/2;c.position.set(2.5,-.1,s*.84);g.add(c)}return g}
+  veh(i,tier,kind){const o=this.v[i];if(o)this.clear(o.g);const m=lorry(kind||(o&&o.kind)||'curt',tier),g=new T.Group();g.add(m.body);if(m.tract)g.add(m.tract);this.world.add(g);if(this.S.lit){const b=this.beam();(m.tract||m.body).add(b);b.position.set(m.tract?2.35:m.len,.85,0)}this.v[i]={...m,g,i,hop:0,lag:o?o.lag:0,rate:o?o.rate:1,next:o?o.next:null,fw:o?o.fw:0,fs:0,ft:o?o.ft:0};g.traverse(x=>x.userData.v=i);this.pose(i,.15+this.v[i].fw,0);if(o&&o.mk)this.mark(i,o.mk)}
+  // two soft pools of light on the ground in front of the lamps
+  beam(){if(!this.bmT){const c=document.createElement('canvas');c.width=256;c.height=128;const x=c.getContext('2d'),d=x.createImageData(256,128);for(let v=0;v<128;v++)for(let u=0;u<256;u++){const a=u/255,y=(v/127-.5)*2;let k=0;for(const s of[-.36,.36]){const w=.16+.42*a,q=(y-s*(1-.25*a))/w;k+=Math.exp(-q*q*2.2)}k*=Math.min(1,a*7)*Math.pow(1-a,1.5);const o=(v*256+u)*4;d.data[o]=d.data[o+1]=d.data[o+2]=255;d.data[o+3]=Math.min(255,k*255)}x.putImageData(d,0,0);this.bmT=new T.CanvasTexture(c);this.bmM=new T.MeshBasicMaterial({map:this.bmT,color:'#ffe7ae',transparent:true,opacity:.5,depthWrite:false,blending:T.AdditiveBlending,toneMapped:false,polygonOffset:true,polygonOffsetFactor:-4})}
+    const g=new T.Group(),m=new T.Mesh(new T.PlaneGeometry(6.4,4.2).rotateX(-Math.PI/2).translate(3.15,-.74,0),this.bmM);m.raycast=()=>{};g.add(m);return g}
   drop(i){if(this.v[i]){this.clear(this.v[i].g);this.v[i]=null}}
-  pose(i,s,road,go){const V=this.v[i],out=go?LO:home(i),o=bayPos(i),a={},b={};pt(s+V.r,road,a,out);pt(s+(V.tract?V.king:V.f),road,b,out);let an=Math.atan2(b.z-a.z,b.x-a.x);V.body.rotation.y=-an;V.body.position.set(o.x+a.x-Math.cos(an)*V.r,0,o.z+a.z-Math.sin(an)*V.r);
-    if(V.tract){const c=pt(s+V.f,road,{},out);const n=Math.atan2(c.z-b.z,c.x-b.x);V.tract.rotation.y=-n;V.tract.position.set(o.x+b.x,0,o.z+b.z)}V.ax=o.x+(a.x+b.x)/2;V.az=o.z+(a.z+b.z)/2;V.sx=s}
+  pose(i,s,road,go){const V=this.v[i],H=home(i),o=bayPos(i),k=go||road?0:Math.max(0,Math.min(1,(5-s)/4.8)),w=k*k*(3-2*k)/* straighten up over the last few metres of reversing */,P=d=>{const p=pt(d,road,{},go?LO:H);if(w){const q=pt(d,road,{},LO);p.x+=(q.x-p.x)*w;p.z+=(q.z-p.z)*w}return p},a=P(s+V.r),b=P(s+(V.tract?V.king:V.f));let an=Math.atan2(b.z-a.z,b.x-a.x);V.body.rotation.y=-an;V.body.position.set(o.x+a.x-Math.cos(an)*V.r,0,o.z+a.z-Math.sin(an)*V.r);
+    if(V.tract){const c=P(s+V.f);const n=Math.atan2(c.z-b.z,c.x-b.x);V.tract.rotation.y=-n;V.tract.position.set(o.x+b.x,0,o.z+b.z)}V.ax=o.x+(a.x+b.x)/2;V.az=o.z+(a.z+b.z)/2;V.sx=s}
   // a trip: load, drive off, come back down the road, reverse in. Times fit inside the run's length.
-  trip(i,Tt,p){const V0=this.v[i];if(p===0&&this.sched[i]&&!V0.home&&V0.lag>0){V0.next=[Tt,this.T];return}V0.next=null;if(p>0)V0.lag=0;const n=Math.max(this.view.n,i+1),V=this.v[i],H=home(i),top=H.A1-(i<SPL?i*STEP+20:(N-i)*STEP+15),end=LO.A1+i*STEP+18,stop=H.A1-V.r+.5;const rv_=V.tract?2.1:1.5,ld=p>0?0:.65,fix=ld+rv_+.25+.9;let v=15;const room=Tt-fix-.15,need=(end+stop-top)/v;if(need>room)v=Math.min(46,(end+stop-top)/room);
-    const q={t0:this.T-p,Tt,ld,ta:.9,v,end,top,stop,rv:rv_,d:0,b:0};q.to=q.ta/2+end/v;q.ti=(stop-top)/v+.45;const slack=Math.max(0,Tt-(ld+q.to+q.ti+.25+rv_));
+  trip(i,Tt,p){const V0=this.v[i];if(p===0&&this.sched[i]&&!V0.home){V0.next=[Tt,this.T];return}V0.next=null;if(p>0)V0.lag=0;const n=Math.max(this.view.n,i+1),V=this.v[i],H=home(i),top=H.A1-(i<SPL?i*STEP+20:(N-i)*STEP+15),end=LO.A1+i*STEP+18,stop=H.A1-V.r+.5;const rv_=RV[V.tract?1:0],ld=p>0?0:.05,fix=ld+rv_+.35+3.6+TD/2;let v=VN;const room=Tt-fix-.15,need=(end+stop-top)/v;if(need>room)v=Math.min(16,(end+stop-top)/room);
+    const q={t0:this.T-p,Tt,ld,v,end,top,stop,rv:rv_,d:0,b:0};q.to=goesT(end,v);q.ti=(stop-top)/v+TD/2;const slack=Math.max(0,Tt-(ld+q.to+q.ti+.35+rv_));
     this.sched[i]=q;V.lag=0;const free=(f,a,b)=>{for(let t=a;t<b;t+=.17){const A=this.at(i,t);if(!A)continue;for(let j=0;j<N;j++){if(j===i||!this.v[j])continue;const B=this.at(j,t);if(!B)continue;if((A.r||B.r)&&this.close(A,B))return false}}return true};
-    if(p===0){for(let k=0;k<16&&k*.3<=slack*.6;k++){q.d=k*.3;if(free(0,q.t0+ld+q.d,q.t0+ld+q.d+q.to))break}for(let k=0;k<30&&k*.3<=slack-q.d;k++){q.b=k*.3;const e=q.t0+Tt-q.b;if(free(1,e-q.ti-q.rv-.25,e))break}}}
+    if(p===0){for(let k=0;k<16&&k*.3<=slack*.6;k++){q.d=k*.3;if(free(0,q.t0+ld+q.d,q.t0+ld+q.d+q.to))break}for(let k=0;k<30&&k*.3<=slack-q.d;k++){q.b=k*.3;const e=q.t0+Tt-q.b;if(free(1,e-q.ti-q.rv-.35,e))break}}}
   // off for hours, and home again
-  leave(i){if(this.v[i]){this.trip(i,1e7,0)}}
+  leave(i){if(this.v[i]){this.trip(i,1e7,0);if(this.sched[i])this.sched[i].d=0}}
   gone(i){if(this.v[i])this.trip(i,1e7,5e3)}
-  stay(i){this.sched[i]=null;if(this.v[i]){this.v[i].lag=0;this.v[i].next=null}}
-  comeIn(i){const V=this.v[i];if(!V)return;const T_=60;this.trip(i,T_,1);const q=this.sched[i];q.v=17;q.ti=(q.stop-q.top)/q.v+.45;q.b=0;q.t0=this.T-(T_-(q.ti+q.rv+.25)-.02);V.lag=0}
+  stay(i){this.sched[i]=null;if(this.v[i]){this.v[i].lag=0;this.v[i].rate=1;this.v[i].next=null}}
+  // roll the chosen lorry out in front of the others, so there's no doubt which one it is (-1 = none)
+  front(i){this.fr=i}
+  comeIn(i){const V=this.v[i];if(!V)return;const T_=60;this.trip(i,T_,1);const q=this.sched[i];q.v=VN;q.ti=(q.stop-q.top)/q.v+TD/2;q.b=0;q.t0=this.T-(T_-(q.ti+q.rv+.35)-.02);V.lag=0}
   // position of lorry j at time t: {s along the way, r on the road}
-  st(j,t){const q=this.sched[j];if(!q)return{s:.15,r:0};const x=t-q.t0;if(x>=q.Tt)return{s:.15,r:0};const o=x-q.ld-q.d;if(o<0)return{s:.15,r:0,l:1};if(o<q.to)return{s:.15+(o<q.ta?.5*q.v/q.ta*o*o:q.v*(o-q.ta/2)),r:0,m:1,o:1};
-    const e=q.Tt-q.b-x;if(e<=0)return{s:.15,r:0};if(e<=q.rv){const u=1-e/q.rv,w=u*u*(3-2*u);return{s:q.stop+(.15-q.stop)*w,r:0,m:-1}}const f=e-q.rv-.25;if(f<=0)return{s:q.stop,r:1};if(f<q.ti)return{s:q.stop-(f<.9?.5*q.v/.9*f*f:q.v*(f-.45)),r:1,m:1};return{s:0,off:1}}
+  st(j,t){const q=this.sched[j];if(!q)return{s:.15,r:0};const x=t-q.t0;if(x>=q.Tt)return{s:.15,r:0};const o=x-q.ld-q.d;if(o<0)return{s:.15,r:0};if(o<q.to)return{s:.15+goes(o,q.v),r:0,m:1,o:1};
+    const e=q.Tt-q.b-x;if(e<=0)return{s:.15,r:0};if(e<=q.rv){const u=1-e/q.rv,w=u*u*u*(u*(u*6-15)+10);return{s:q.stop+(.15-q.stop)*w,r:0,m:-1}}const f=e-q.rv-.35;if(f<=0)return{s:q.stop,r:1};if(f<q.ti)return{s:q.stop-q.v*run(f,TD),r:1,m:1};return{s:0,off:1}}
   // where lorry j's rear, middle and front are at time t
-  at(j,t){const a=this.st(j,t-(this.v[j].lag||0));if(a.off)return null;const V=this.v[j],o=bayPos(j),P=[];for(let k=0;k<4;k++){const p=pt(a.s+V.r-1+(V.f-V.r+1.4)*k/3,a.r,{},a.o?LO:home(j));P.push([o.x+p.x,o.z+p.z])}return{P,r:a.s>1||a.r}}
+  at(j,t){const a=this.st(j,t-(this.v[j].lag||0));if(a.off)return null;const V=this.v[j],o=bayPos(j),P=[],fw=a.r||a.m===-1?0:V.fw;for(let k=0;k<4;k++){const p=pt(a.s+fw+V.r-1+(V.f-V.r+1.4)*k/3,a.r,{},a.r||a.m===-1?home(j):LO);P.push([o.x+p.x,o.z+p.z])}return{P,r:a.s>1||a.r}}
   close(A,B,d=2.75){if(Math.hypot(A.P[1][0]-B.P[1][0],A.P[1][1]-B.P[1][1])>14)return false;for(const a of A.P)for(const b of B.P)if(Math.hypot(a[0]-b[0],a[1]-b[1])<d)return true;return false}
   people(st){if(this.ppl)this.ppl.forEach(p=>this.clear(p.g));this.ppl=[];const add=(g,path,sp,off)=>{this.world.add(g);this.ppl.push({g,path,sp,off})};
     add(man('#ff7a1a','#ffcc00'),[uv(5.6,-(N+.6)*STEP),uv(6.6,-(N+.2)*STEP),uv(4.7,-(N+.25)*STEP)],.9,0);if(st.tier>0)add(forklift(),[uv(8.2,2.35*STEP),uv(9.1,2.3*STEP),uv(9.1,3.0*STEP),uv(7.4,2.9*STEP)],2.0,0);if(st.tier>1)add(man('#ffcc00','#2f7dd1'),[uv(9.4,-(N-1.4)*STEP),uv(9.5,-(N-.9)*STEP)],.8,1)}
@@ -136,11 +146,24 @@ export class Yard{
   poof(pos,n=9,c='#ffffff',sz=1){if(this.calm)return;for(let i=0;i<n&&this.poofs.length<70;i++){const a=Math.random()*6.28;this.poofs.push({p:pos.clone().add(new T.Vector3((Math.random()-.5)*3,.3,(Math.random()-.5)*2)),v:new T.Vector3(Math.cos(a)*2.2,1.4+Math.random()*1.4,Math.sin(a)*2.2),t:0,l:.55+Math.random()*.4,s:(.6+Math.random()*.7)*sz,c:new T.Color(c)})}}
   now(i){return this.T-(this.v[i]?this.v[i].lag||0:0)}
   // lorries coming in, or about to pull out, wait for one that's in the way
-  give(i,dt){const V=this.v[i],q=this.sched[i];if(!q){V.lag=0;return}const x=this.now(i)-q.t0;V.lag=V.lag||0;const a=this.st(i,this.now(i));const f=V.lag>0?Math.min(V.lag,dt*1.4):0;let wait=0;
-    if(!a.off&&V.lag<3.2){const pull=a.m===1&&a.o&&a.s<2.2,inn=a.r&&a.m===1,same=a.o&&!pull;if(pull||inn||same){const A=this.at(i,this.T+dt+f+.12);if(A)for(let j=0;j<N&&!wait;j++){if(j===i||!this.v[j]||!this.sched[j])continue;const b=this.st(j,this.now(j));if(b.off||(b.s<1&&!b.r&&!b.m))continue;const B=this.at(j,this.T);if(!B)continue;if(this.close(A,B,2.7)){if(inn&&b.r&&b.m===1&&j>i&&(i<SPL)===(j<SPL)&&Math.abs(b.s-a.s)<.1)continue;if(same){if(b.o&&b.s-LO.A1-j*STEP>a.s-LO.A1-i*STEP)wait=1}else if(inn&&b.r&&b.m===1){const g=i<SPL?(b.s-LU.A1+j*STEP)-(a.s-LU.A1+i*STEP):(b.s-LI.A1-j*STEP)-(a.s-LI.A1-i*STEP);if(g>0)wait=1}else if(!(inn&&b.o&&b.s<2.2))wait=1}}}}
-    if(wait)V.lag+=dt;else if(V.lag>0)V.lag=Math.max(0,V.lag-f);if(V.next&&this.now(i)-q.t0>=q.Tt){const[Tt,t0]=V.next,L=this.T-t0;V.next=null;V.home=true;this.sched[i]=null;V.lag=0;this.trip(i,Tt,0);this.sched[i].t0=t0;V.lag=L}}
-  step(dt){this.T+=dt;for(let i=0;i<N;i++){const V=this.v[i];if(!V)continue;this.give(i,dt);const a=this.st(i,this.now(i));V.g.visible=!a.off;V.away=!!a.off;V.home=a.s<=.2&&!a.r&&!a.off;if(!a.off)this.pose(i,a.s,a.r,a.o);
-      let y=0;if(a.l)y=Math.abs(Math.sin(this.T*16))*.05;if(V.hop>0){V.hop=Math.max(0,V.hop-dt*2.6);y+=Math.sin(V.hop*Math.PI)*.45}V.g.position.y=y;
+  give(i,dt){const V=this.v[i],q=this.sched[i];if(!q){V.lag=0;V.rate=1;return}V.lag=V.lag||0;const a=this.st(i,this.now(i));let wait=0;
+    if(!a.off&&V.lag<60){const inn=a.r&&a.m===1,same=a.o;if(inn||same)for(const h of[.1,.5,1,1.5,2]){if(wait)break;const A=this.at(i,this.T+h);if(!A)break;for(let j=0;j<N&&!wait;j++){if(j===i||!this.v[j]||!this.sched[j])continue;const W=this.v[j],b=this.st(j,this.now(j));if(b.off||(b.s<1&&!b.r&&!b.m))continue;const B=this.at(j,this.T+h*W.rate);if(!B)continue;if(this.close(A,B,2.75)){
+          if(inn&&b.r&&b.m===1&&j>i&&(i<SPL)===(j<SPL)&&Math.abs(b.s-a.s)<.1)continue;
+          if(same){if(b.o&&b.s-LO.A1-j*STEP>a.s-LO.A1-i*STEP)wait=1}
+          else if(inn&&b.r&&b.m===1){const g=i<SPL?(b.s-LU.A1+j*STEP)-(a.s-LU.A1+i*STEP):(b.s-LI.A1-j*STEP)-(a.s-LI.A1-i*STEP);if(g>0)wait=1}
+          else if(inn&&b.o){const Z=this.at(i,this.T+.4);let hit=0;for(let e=.3;e<5&&!hit;e+=.4){const F=this.at(j,this.T+e);if(F&&Z&&this.close(Z,F,3.2))hit=1}if(!hit)wait=1/* stopping here would put it in his way: keep going instead */}
+          else wait=1}}}}
+    // about to pull out: look at the whole way across the near lane before moving at all
+    if(!a.o&&!a.off&&!a.r&&a.m!==-1&&this.st(i,this.now(i)+dt*1.5).o&&!this.clearOut(i)){V.lag+=dt;V.rate=1;return}
+    // about to come in at the gate: hold back out of sight until the lane is clear
+    if(a.off&&!this.st(i,this.now(i)+dt*3).off&&this.busy(i)){V.lag+=dt;return}if(a.off&&!this.st(i,this.now(i)+dt*3).off)V.ok=this.T+.2;
+    const want=wait?0:1+Math.min(.22,V.lag*.25);V.rate+=Math.max(-1.7*dt,Math.min(1.1*dt,want-V.rate));if(V.rate<0)V.rate=0;V.lag=Math.max(0,V.lag+dt*(1-V.rate));
+    if(V.next&&this.now(i)-q.t0>=q.Tt){const[Tt]=V.next;V.next=null;V.home=true;this.sched[i]=null;V.lag=0;V.rate=1;this.trip(i,Tt,0)}}
+  // is somebody in the way of lorry i coming in? Bays 02 to 07 use the near lane from the bottom gate, the rest from the top one, so two coming towards each other must not meet
+  busy(i){const up=i<SPL;for(let j=0;j<N;j++){if(j===i||!this.v[j]||!this.sched[j])continue;const b=this.st(j,this.now(j));if(this.v[j].ok>this.T)return true;if(b.o&&!b.off)for(let h=0;h<7;h+=.5){const A=this.at(i,this.T+h+.1),B=this.at(j,this.T+h);if(A&&B&&this.close(A,B,2.9))return true}if(b.off||b.o||!(b.r||b.m===-1))continue;if(up===(j<SPL)){const H=home(j),k=b.s-(H.A1-(up?j*STEP+20:(N-j)*STEP+15));if(b.r&&b.m===1&&k<13)return true}else if((up?j-i:i-j)<=4)return true}return false}
+  clearOut(i){for(let h=.2;h<7.5;h+=.55){const A=this.at(i,this.T+h);if(!A)break;for(let j=0;j<N;j++){const W=this.v[j];if(j===i||!W||!this.sched[j])continue;const b=this.st(j,this.now(j));if(b.off||(b.s<=.15&&!b.r&&!b.m))continue;for(const r of b.o?[1]:[1,.7,.4,.15,0]){const B=this.at(j,this.T+h*r);if(B&&this.close(A,B,2.75))return false}}}return true}
+  step(dt){this.T+=dt;for(let i=0;i<N;i++){const V=this.v[i];if(!V)continue;this.give(i,dt);const a=this.st(i,this.now(i));V.g.visible=!a.off;V.away=!!a.off;V.home=a.s<=.2&&!a.r&&!a.off;if(a.off||a.r||a.m===-1){V.fw=V.fs=0;if(a.off)V.ft=0}else{if(!a.o)V.ft=this.fr===i?10.2-V.len:0;const k=2.4,e=V.fw-V.ft,g=(V.fs+k*e)*dt,x=Math.exp(-k*dt);V.fw=V.ft+(e+g)*x;V.fs=(V.fs-k*g)*x}if(!a.off)this.pose(i,a.s+V.fw,a.r,!a.r&&a.m!==-1);
+      let y=0;if(V.hop>0){V.hop=Math.max(0,V.hop-dt*2.2);y+=Math.pow(Math.sin(V.hop*Math.PI),2)*.3}V.g.position.y=y;
       if(a.m===1&&!V.was&&a.s<2){this.poof(bayPos(i).add(new T.Vector3(1,0,0)),4,this.dust||'#d9c3a2',.7)}V.was=a.m===1&&a.s<8}
     const bl=Math.floor(this.T*2.4)%2;for(const V of this.v){if(V&&V.fl)V.fl.visible=!!bl}for(const k of['police','dvsa']){const P=this.props[k];if(P)P.userData.fl.forEach((m,j)=>m.visible=(Math.floor(this.T*5)%2)===j)}
     this.smk-=dt;if(this.smk<=0){this.smk=.16;for(let i=0;i<N;i++){const V=this.v[i];if(V&&V.mk==='brk'&&V.home&&!this.calm&&this.poofs.length<60){const o=bayPos(i);this.poofs.push({p:new T.Vector3(o.x+V.len-.2,2.2,o.z+(Math.random()-.5)),v:new T.Vector3((Math.random()-.3)*.8,2.6,(Math.random()-.5)*.8),t:0,l:1.3,s:1.1+Math.random()*.7,c:new T.Color(Math.random()<.5?'#d7dce1':'#aeb6be')})}}}
@@ -149,14 +172,15 @@ export class Yard{
   // frame the open bays between the top bar and the bottom buttons; pan moves up and down the yard
   look(dt,snap){const W=this.W,H=this.H,wide=W>H*.9,free=H-this.pads.t-this.pads.b,n=this.view.n;const need=wide?Math.max(20,(n+1.6)*STEP*Math.sin(PITCH)*W/free*.98):Math.max(n<3?19:21,Math.min(27,(n+.6)*STEP*Math.sin(PITCH)*W/free));
     const upp=need/W,midPx=(this.pads.t-this.pads.b)/2,span=free*upp/Math.sin(PITCH);const c0=n<3&&!wide?1.1*STEP-span*.5+ .55*STEP:-(n-1)/2*STEP+.35*STEP;this.c0=c0;const lo=-(N+.9)*STEP+span*.36,hi=2.3*STEP-span*.40;this.lim=[Math.min(lo,hi)-c0,Math.max(lo,hi)-c0];this.view.pan=Math.max(this.lim[0],Math.min(this.lim[1],this.view.pan));
-    const v=c0+this.view.pan,k=snap?1:1-Math.exp(-dt*(this.drag?30:4));this.view.w=this.view.w?this.view.w+(need-this.view.w)*k:need;this.view.cv=this.view.cv===null?v:this.view.cv+(v-this.view.cv)*k;
-    const u2=this.view.w/W;const tg=uv(wide?6.4:5.75,this.view.cv+midPx*u2/Math.sin(PITCH)*-1);const f=this.cam.fov*Math.PI/180,dist=(H*u2/2)/Math.tan(f/2);this.cam.position.set(tg.x+dv.x*Math.cos(PITCH)*dist,Math.sin(PITCH)*dist,tg.z+dv.z*Math.cos(PITCH)*dist);this.cam.lookAt(tg);this.cam.near=dist-70;this.cam.far=dist+110;if(this.cam.near<1)this.cam.near=1;this.cam.updateProjectionMatrix();this.cam.updateMatrixWorld();
-    const c=uv(6,this.view.cv),S=this.S;this.sun.target.position.copy(c);this.sun.position.set(c.x+S.pos[0]*1.4,S.pos[1]*1.4,c.z+S.pos[2]*1.4);const sh=this.sun.shadow.camera,r=Math.min(46,Math.max(22,span*.62));if(sh.right!==r){sh.left=-r;sh.right=r;sh.top=r;sh.bottom=-r;sh.near=1;sh.far=120;sh.updateProjectionMatrix()}this.upp=u2}
+    const v=c0+this.view.pan,Q=this.view,ease=(x,to,sp,w)=>{const e=x-to,g=(Q[sp]+w*e)*dt,k=Math.exp(-w*dt);Q[sp]=(Q[sp]-w*g)*k;return to+(e+g)*k};if(!Q.w||snap){Q.w=need;Q.sw=0}else Q.w=ease(Q.w,need,'sw',3.6);if(Q.cv===null||snap){Q.cv=v;Q.sv=0}else if(this.drag){const k=1-Math.exp(-dt*30);Q.cv+=(v-Q.cv)*k;Q.sv=0}else Q.cv=ease(Q.cv,v,'sv',4.6);
+    if(Q.mid===undefined||snap){Q.mid=midPx;Q.sm=0}else Q.mid=ease(Q.mid,midPx,'sm',4.2);const u2=this.view.w/W;const tg=uv(wide?6.4:5.75,this.view.cv+Q.mid*u2/Math.sin(PITCH)*-1);const f=this.cam.fov*Math.PI/180,dist=(H*u2/2)/Math.tan(f/2);this.cam.position.set(tg.x+dv.x*Math.cos(PITCH)*dist,Math.sin(PITCH)*dist,tg.z+dv.z*Math.cos(PITCH)*dist);this.cam.lookAt(tg);this.cam.near=dist-70;this.cam.far=dist+110;if(this.cam.near<1)this.cam.near=1;this.cam.updateProjectionMatrix();this.cam.updateMatrixWorld();
+    const c=uv(6,this.view.cv),S=this.S,L=new T.Vector3(...S.pos).normalize(),X=new T.Vector3(0,1,0).cross(L).normalize(),Y=L.clone().cross(X),px=2*Math.min(46,Math.max(22,span*.62))/this.sun.shadow.mapSize.x;c.addScaledVector(X,-(c.dot(X)-Math.round(c.dot(X)/px)*px)).addScaledVector(Y,-(c.dot(Y)-Math.round(c.dot(Y)/px)*px));this.sun.target.position.copy(c);this.sun.position.set(c.x+S.pos[0]*1.4,S.pos[1]*1.4,c.z+S.pos[2]*1.4);const sh=this.sun.shadow.camera,r=Math.min(46,Math.max(22,span*.62));if(sh.right!==r){sh.left=-r;sh.right=r;sh.top=r;sh.bottom=-r;sh.near=1;sh.far=120;sh.updateProjectionMatrix()}this.upp=u2}
   scr(x,y,z){const p=new T.Vector3(x,y,z).project(this.cam);return[(p.x+1)/2*this.W,(1-p.y)/2*this.H]}
+  cabScr(i){const V=this.v[i];return this.bayScr(i,V.fw+(V.tract?7.3:V.len-1.1),V.tract?3.9:3.2)}
   bayScr(i,x,y,z=0){const o=bayPos(i);return this.scr(o.x+x,y,o.z+z)}
   hit(px,py){this.ray.setFromCamera(new T.Vector2(px/this.W*2-1,1-py/this.H*2),this.cam);const h=this.ray.intersectObjects(this.v.filter(v=>v&&v.g.visible).map(v=>v.g),true)[0];return h?h.object.userData.v:-1}
-  near(px,py){let b=-1,d=70;this.v.forEach((v,i)=>{if(!v||!v.home)return;const[x,y]=this.bayScr(i,4,1.2);const e=Math.hypot(x-px,(y-py)*1.4);if(e<d){d=e;b=i}});return b}
+  near(px,py){let b=-1,d=70;this.v.forEach((v,i)=>{if(!v||!v.home)return;const[x,y]=this.bayScr(i,4+v.fw,1.2);const e=Math.hypot(x-px,(y-py)*1.4);if(e<d){d=e;b=i}});return b}
   draw(){this.r.render(this.s,this.cam)}
-  lower(){if(this.pr>1.3){this.pr=1.25;this.r.setPixelRatio(this.pr);this.size(this.W,this.H)}else if(this.sun.shadow.mapSize.x>1024){this.sun.shadow.mapSize.set(1024,1024);this.sun.shadow.map&&this.sun.shadow.map.dispose();this.sun.shadow.map=null}}
+  lower(){if(this.pr>1.3){this.pr=this.pr>1.7?1.6:1.25;this.r.setPixelRatio(this.pr);this.size(this.W,this.H)}else if(this.sun.shadow.mapSize.x>1024){this.sun.shadow.mapSize.set(1024,1024);this.sun.shadow.map&&this.sun.shadow.map.dispose();this.sun.shadow.map=null}}
 }
 export{bayPos as pos,T};
