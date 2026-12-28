@@ -31,10 +31,10 @@ with sync_playwright() as p:
     J("()=>{const F=__tj.FD;F.jb=[__tj.GJB.acc.gen()];__tj.fmClick('fjob','0',document.body);__tj.fmClick('fjs','0.1',document.body);__tj.fmClick('fjs','2.2',document.body);__tj.fm.fmSave()}");g.reload();g.wait_for_timeout(900)
     J("()=>{__tj.TJ.ui.over='';__tj.fmClick('fjob','0',document.body)}");ck(J("()=>__tj.fmJob().A")=={'0':1,'2':2},'sort after a reload',J("()=>__tj.fmJob().A"));ck('2 to go' in g.inner_text('#tjover'),'2 to go');J("()=>{__tj.TJ.ui.over='';__tj.tjPaint()}")
     # the end of the game: rounds until every question has been met, nothing twice before that
-    J("()=>{const F=__tj.FD;F.stg=6;F.g=__tj.GOL[6].length;for(let i=1;i<7;i++)F.ts[i]=16;__tj.paper.st().p2={a0:10,a1:10,a2:10};__tj.tjPaint()}");S=J("()=>__tj.fmStep()");ck(S['k']=='end' and S['of']==804,'end step',S);shot('endgoal')
+    J("()=>{const F=__tj.FD;F.stg=6;F.g=__tj.GOL[6].length;for(let i=1;i<7;i++)F.ts[i]=16;__tj.paper.st().p2={a0:10,a1:10,a2:10};__tj.tjPaint()}");S=J("()=>__tj.fmStep()");ck(S['k']=='end' and S["of"]==J("()=>__trt.Q.filter(q=>__trt.TOP.includes(q.t)).length"),'end step',S);shot('endgoal')
     m0=J("()=>__tj.know.fmMet()");n=0;seen=set();rep=0
-    while J("()=>__tj.know.fmMet()")<804 and n<140:
+    while J("()=>__tj.know.fmMet()")<J("()=>__trt.Q.filter(q=>__trt.TOP.includes(q.t)).length") and n<140:
         old=set(J("()=>Object.keys(__tj.know.st().q)"));J("()=>__tj.fmClick('fround','',document.body)");r=J(PLAY,.12);n+=1;rep+=sum(x[0] in old for x in r['ids'])
-    print('met',m0,'then',n,'rounds to meet all 804; answered before:',rep);ck(J("()=>__tj.know.fmMet()")==804,'never got through them');ck(rep<n*2.2,'too many repeats',rep);shot('all')
+    print('met',m0,'then',n,'rounds to meet every question; answered before:',rep);ck(J("()=>__tj.know.fmMet()")==J("()=>__trt.Q.filter(q=>__trt.TOP.includes(q.t)).length"),'never got through them');ck(rep<n*2.2,'too many repeats',rep);shot('all')
     J("()=>__tj.fmClick('fkquit','',document.body)");shot('finished');J("()=>__tj.paper.P2.forEach(p=>[0,1,2].forEach(i=>__tj.paper.st().p2[p.id+i]=10))");ck('global brand' in J("()=>__tj.fmStep().t"),'last step')
     print(W,H,'ALL PASS' if not bad and not er else 'PROBLEMS',bad[:12],'errors',er[:3]);b.close()

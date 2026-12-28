@@ -116,7 +116,7 @@ KF.push(
 ["fat","Highway Code: avoid long journeys between","Midnight and 6am",["10pm and 4am","2am and 8am","Midnight and 4am"]],
 ["emp","Wider written statement details (such as pensions) can follow within","2 months",["1 month","3 months","6 months"]],
 ["emp","Statutory Sick Pay is paid from (since 6 April 2026)","The first day off",["The fourth day off","The second week","The eighth day off"]],
-["emp","Steps in the Acas disciplinary process","4",["3","5","6"]],
+["emp","Last step of a fair disciplinary process","The chance to appeal",["A final warning","A letter to Acas","A new contract"]],
 // Unit 6
 ["cos","Fewest directors a private limited company can have","1",["2","3","0"]],
 ["cos","Directors must verify their identity with Companies House since","18 November 2025",["1 April 2024","6 April 2026","1 January 2025"]],
