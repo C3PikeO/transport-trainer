@@ -567,7 +567,7 @@ function renderProgress(sub){
   {h:"progress/tests",c:"var(--purple)",i:"clock",t:"Tests and case studies",d:"Mock exam and quick test scores",m:`${st.ex.length} tests · ${cases} of ${CS.length} case studies`},
   {h:"progress/achievements",c:"var(--gold)",i:"trophy",t:"Achievements",d:"Badges for streaks, topics and exams",p:got/A.length*100,m:`${got} of ${A.length} unlocked`},
   {h:"progress/activity",c:"var(--flame)",i:"chart",t:"Activity",d:"XP earned each day over the last 28 days",m:`${xp28} XP in 28 days`},
-  {h:"progress/data",c:"var(--rest)",i:"doc",t:"Your data",d:"Where progress is saved, and reset"}])}
+  {h:"progress/data",c:"var(--rest)",i:"doc",t:"Your data",d:"Move it to another device, or reset it"}])}
  </div>`;
 }
 function drawChart(){

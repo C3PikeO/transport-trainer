@@ -38,7 +38,7 @@ home(S){const c=schCur(),G=schG(c),A=G.flatMap(g=>g.tk),nk=schNext("",c),dn=A.fi
 ${tjBtn("sround","8 quick questions","wide")}${gyTiles(c)}</div>
 <div class="sclR" data-k="R${c}"><h3 class="sclh">Topics</h3>${tjSeg("sg",G.map((_,i)=>[String(i+1),String(i+1)]),String(g))}<p class="fmst">${esc(x.n)}, ${x.tk.filter(schF).length} of ${x.tk.length} finished</p>
 <div class="scll">${x.tk.map(k=>`<button type="button" data-tj="sopen:${k}" class="${schF(k)?"on":""}"><b>${esc(T[k])}</b>${schSt(k)}</button>`).join("")}</div></div>
-<button type="button" class="lrnb" data-tj="leave">Open the full study app</button>`,"sclhm","sx")},
+<div class="sclft"><button type="button" class="lrnb" data-mvopen="1">Move to another device</button><button type="button" class="lrnb" data-tj="leave">Open the full study app</button></div>`,"sclhm","sx")},
 topic(S){const k=S.k,s=schS(k),f=schFace(k);return schBox("st"+k,`<div class="sclt"><button type="button" class="tjx" data-tj="sback" aria-label="Back">${ic("left")}</button><h2>${esc(T[k])}</h2><button type="button" class="tjx" data-tj="sx" aria-label="Back to the yard">${ic("x")}</button></div>
 <div class="yqh">${tjSprite(f,"n")}<p><b>${tjFirst(f)}</b>${esc(LES[k].w)}</p></div>
 <div class="sclk">${SCB.slice(0,s.length).map((x,i)=>`<button type="button" data-tj="${SCA[i]}:${k}" class="${s[i]?"on":i===s.indexOf(false)?"nx":""}"><i class="ygi">${ic(x[0])}</i><span><b>${x[1]}</b><small>${i===0&&schPos(k)?`Part ${(schCards(k)[schPos(k)]||{i:0}).i+1} of ${LES[k].s.length+1}`:x[2](k)}</small></span>${s[i]?`<em class="ok">${SCSV}</em>`:`<em>+${fmGb(schPay(SCM[i]))}</em>`}</button>`).join("")}</div>
