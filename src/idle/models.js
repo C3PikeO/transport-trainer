@@ -75,6 +75,7 @@ function body(k,L,x0,x1,y0,h,color,o={}){const w=2.34,xm=(x0+x1)/2,l=x1-x0;
 }
 // kind -> {tractor,trailer,king,ax:[rear reference points]}; a rigid has one part
 export function lorry(kind,tier){
+  const haz=kind==='haz';if(haz)kind='curt'; // a curtainsider for dangerous goods: orange plates front and back
   const L=livery(tier),out={kind},N=BRAND.name;
   const sign=(g,x,y,t,h,w=2.36,c=L.txt,mx=6.6)=>{for(const s of[-1,1]){let m=label(t,{c,h});const W=m.geometry.parameters.width;if(W>mx)m.scale.setScalar(mx/W);m.position.set(x,y,s*(w/2+.035));if(s<0)m.rotation.y=Math.PI;g.add(m)}};
   if(['parcel','flat','box'].includes(kind)){
@@ -89,6 +90,7 @@ export function lorry(kind,tier){
     out.body=g;out.len=len+2;out.f=len+1.05;out.r=len*.27+(kind==='parcel'?0:.5);return out}
   // artics: tractor pivots on the kingpin
   const a=new Kit();chassis(a,-1.4,1.6);cab(a,.45,L,1);for(const s of[-1,1]){wheel(a,-.86,s*.95,.44,.46);wheel(a,.08,s*.95,.44,.4);wheel(a,1.5,s*.98);a.box(.82,.62,s*.98,.42,.44,.3,'#dfe3e8',{m:'c',r:.08})}a.cyl(-.4,.98,0,.5,.12,'#23272e',{n:18});
+  if(haz||kind==='tank'){a.box(2.49,1.12,-.5,.04,.38,.5,'#111',{r:0,flat:1});a.box(2.515,1.12,-.5,.03,.33,.45,'#ff7a00',{r:0,flat:1})}
   const g=a.build();for(const s of[-1,1]){const m=label(N,{c:L.txt,h:.26});if(m.geometry.parameters.width>1.5)m.scale.setScalar(1.5/m.geometry.parameters.width);m.position.set(1.05,1.32,s*1.18);if(s<0)m.rotation.y=Math.PI;g.add(m)}
   const b=new Kit(),len=7.4;tail(b);
   if(kind==='tank'){
@@ -104,6 +106,8 @@ export function lorry(kind,tier){
     body(b,L,0,len,1.06,2.62,'#f6f8fa',{gloss:1,trim:L.body});for(const s of[-1,1])b.box(len/2,1.62,s*1.19,len*.98,.34,.02,L.body,{m:'g',r:0});
     b.box(len+.16,3.0,0,.4,1.0,1.7,'#e9edf1',{r:.08});b.box(len+.38,2.95,0,.03,.6,1.2,'#59626d',{r:.02});b.cyl(len+.38,2.95,0,.27,.05,'#8f99a4',{rz:Math.PI/2,n:16})}
   for(let i=0;i<3;i++)for(const s of[-1,1])wheel(b,.95+i*1.02,s*.95,.44,.42);for(const s of[-1,1]){b.box(4.0,.78,s*1.1,1.0,.34,.05,'#c9ced4',{r:.02});b.box(4.72,.5,s*.62,.14,.9,.14,'#2b3038',{r:.02})}
+  if(haz||kind==='tank'){b.box(-.1,1.42,.7,.04,.42,.55,'#111',{r:0,flat:1});b.box(-.13,1.42,.7,.03,.36,.49,'#ff7a00',{r:0,flat:1})}
+  if(kind==='tank')for(const s of[-1,1]){b.box(len*.8,2.18,s*1.19,.62,.62,.05,'#ffffff',{r:0,flat:1,rz:Math.PI/4});b.box(len*.8,2.18,s*1.215,.54,.54,.03,'#d7261e',{r:0,flat:1,rz:Math.PI/4})} // placards
   const h=b.build();if(kind==='curt')sign(h,len/2,2.5,N,1.0);if(kind==='fridge')sign(h,len/2,2.68,N+' CHILLED',.74,2.36,L.old?L.txt:lum(L.body)>.72?'#0d1b38':L.body);
   if(kind==='tank'&&!L.old)sign(h,len/2+.2,2.2,N,.5,2.32,L.body);
   out.body=h;out.tract=g;out.king=6.35;out.r=1.97;out.f=out.king+1.5;out.len=9;return out}

@@ -23,7 +23,7 @@ function mvSt(a,b){
 const mvFr=f=>[f.stg||1,f.g||0,(f.n||{}).sh||0,f.tot||0],mvCmp=(p,q)=>{for(let i=0;i<p.length;i++)if((p[i]||0)!==(q[i]||0))return(p[i]||0)-(q[i]||0);return 0};
 function mvFirm(a,b){a=mvObj(a);b=mvObj(b);if(b.v!==2)return a;if(a.v!==2)return b;const[f,o]=mvCmp(mvFr(b),mvFr(a))>0?[b,a]:[a,b],r=JSON.parse(JSON.stringify(f));
  r.tp=mvObj(r.tp);for(const k in mvObj(o.tp)){const x=r.tp[k],y=o.tp[k];if(Array.isArray(y)&&(!x||y[0]>x[0]))r.tp[k]=y}
- ["stars","qn","ng"].forEach(k=>r[k]=Math.max(r[k]||0,o[k]||0));r.cf=mvMax(r.cf,o.cf);r.t=Date.now();return r}
+ ["stars","qn","ng"].forEach(k=>r[k]=Math.max(r[k]||0,o[k]||0));r.cf=mvMax(r.cf,o.cf);const zf=x=>{const z=mvObj(x.ad);return[z.st||0,z.g||0,(z.n||{}).sh||0]};/* the dangerous goods chapter: whichever is further on */if(o.ad&&mvCmp(zf(o),zf(r))>0)r.ad=JSON.parse(JSON.stringify(o.ad));r.t=Date.now();return r}
 const MVK={trt2:mvSt,tt_job_firm:mvFirm,
  trt2d(a,b){const o=Object.assign({},mvObj(a));b=mvObj(b);for(const k in b)if(String(b[k]||"").length>String(o[k]||"").length)o[k]=b[k];return o},
  tt_vw:mvUni,tt_ls:mvUni,tt_kfb:mvMax,tt_sch:mvMax,tt_job_seen2:mvMax,tt_uth:mvFill,tt_lans:mvFill,

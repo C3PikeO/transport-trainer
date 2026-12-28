@@ -2,7 +2,7 @@
 // A round type in QTY: card(c, answered, right) -> html inside the card, tap(c, v, q), miss(c) -> [title, why, lesson], stage(c, q) = where the 3D view looks, nt = no tag over the lorry.
 // c.ck = the check it practises (shares FD.ck with the gate), c.l = lesson, c.re = picks the question for the refresher, c.w = how much the round pays compared with one driver at the gate.
 const qkEm=(v,r)=>`<em aria-label="Lorry ${qkNo(v)}, ${r?"a rigid":"an artic"}">${qkLor(r)}<span>${qkNo(v)}<small>${r?"Rigid":"Artic"}</small></span></em>`;
-const qkHd=(k,t,to,say,v,dy)=>`<div class="qkt">${k?tjFace(k):""}<div><b>${esc(t)}${to?`<u>${esc(to)}</u>`:""}</b><span>${dy?`<i class="qkdy">${dy}</i>`:""}${esc(say||"")}</span></div>${v?qkEm(v,TJ0.V[v].t!=="a"):""}</div>`;
+const qkHd=(k,t,to,say,v,dy)=>`<div class="qkt">${k?tjFace(k):""}<div><b>${esc(t)}${to?`<u>${esc(to)}</u>`:""}</b><span>${dy?`<i class="qkdy">${dy}</i>`:""}${esc(say||"")}</span></div>${v?qkEm(v,(TJ0.V[v]||{t:"a"}).t!=="a"):""}</div>`;
 const qkVd=(ok,t,w)=>`<div class="qkv ${ok?"ok":"no"}"><b>${esc(t)}</b>${w?`<span>${esc(w)}</span>`:""}</div>`;
 const qkNxt=c=>qkNb(qkOk(c)?c.m:0)+(!qkOk(c)&&c.m?`<p class="qkpt">${fmGb(c.m)} for the ones that were right</p>`:"");
 const qkSp=t=>esc(t).replace(/(\d) (ft|in|h|min|t|kg)\b/g,"$1\u00a0$2");

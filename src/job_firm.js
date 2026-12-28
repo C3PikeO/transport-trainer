@@ -18,14 +18,14 @@ let FD=(()=>{try{const x=JSON.parse(localStorage.getItem(FMK)||"null"),f=fmNew()
 if(x&&x.v===1){/* the firm from before the stages: keep what was learnt, start again with one lorry */try{localStorage.setItem(FMK+"_v1",JSON.stringify(x))}catch(e){}return Object.assign(f,{stars:x.stars||0,qn:x.qn||0,ng:x.qn||0,qs:x.qs||0,seen:x.seen||{},tbc:x.tbc||{},was:1})}}catch(e){}return fmNew()})();
 let FX={cy:{},vis:null,bst:0,nv:0,nt:0,tb:null,slow:0,sf:1,last:0,sv:0,q:null,aw:null};
 const fmSave=()=>{FD.t=Date.now();try{localStorage.setItem(FMK,JSON.stringify(FD))}catch(e){}};
-const fmStg=()=>GST[FD.stg],fmTier=()=>FD.tier,fmKit=()=>FD.kit,fmB=()=>Math.floor(FD.b),fmLv=v=>FD.l[v]||1,fmLook=v=>{const l=fmLv(v);return l>=15?4:l>=10?3:l>=5?2:l>=2?1:0};
+const fmStg=()=>GST[FD.stg],fmTier=()=>FD.tier,fmKit=()=>FD.kit,fmB=()=>Math.floor(FD.b),fmLv=v=>FD.l[v]||1,fmLook=v=>{if(azIs(v))return azLook();const l=fmLv(v);return l>=15?4:l>=10?3:l>=5?2:l>=2?1:0};
 const fmGb=n=>{n=Math.floor(n);const s=(d,u)=>{const x=n/d;return "£"+(x<10?x.toFixed(2):x<100?x.toFixed(1):Math.floor(x))+u};return n<1e5?"£"+n.toLocaleString("en-GB"):n<1e6?"£"+Math.floor(n/1e3)+"k":n<1e9?s(1e6,"m"):s(1e9,"bn")};
 const FMAX=()=>fmStg().lv,fmCost=v=>Math.round(45*Math.pow(1.78,fmLv(v)-1)/5)*5;
 const fmDrvs=()=>Math.min(FD.own.length,FD.dr.length+(FD.own.length>8?1:0)),fmWork=()=>FV.filter(v=>FD.own.indexOf(v)>=0&&FD.own.indexOf(v)<fmDrvs());/* lorries with somebody to drive them */
 const fmGone=v=>FD.run.some(r=>r.k==="run"&&r.v===v),fmHome=()=>fmWork().filter(v=>!fmGone(v));
 const fmOc=()=>FD.oc<=10?["Green",1.1,"g"]:FD.oc<=25?["Amber",1,"a"]:["Red",.8,"r"];
 const fmDepF=()=>1+FD.dep.reduce((a,k)=>a+dpF(k),0);
-const fmAll=()=>fmStg().m*FMY[FD.tier][2]*FD.mul*(1+FD.stars*.01)*fmDepF()*fmOc()[1]*(1+FD.cu*.02)*(1+.15*FD.rv.length)*(1+.03*Object.values(FD.crs).reduce((a,x)=>a+x,0))*(FD.kit.tea?1.05:1)*(1+.1*fpN());
+const fmAll=()=>fmStg().m*FMY[FD.tier][2]*FD.mul*(1+FD.stars*.01)*fmDepF()*fmOc()[1]*(1+FD.cu*.02)*(1+.15*FD.rv.length)*(1+.03*Object.values(FD.crs).reduce((a,x)=>a+x,0))*(FD.kit.tea?1.05:1)*(1+.1*fpN())*azMul();
 const fmRate1=v=>.2*fmLv(v)*Math.pow(1.25,fmLook(v))*(FD.fr[v]>(FD.qn||0)?1.25:1)*fmAll();
 const fmRate=()=>fmHome().reduce((a,v)=>a+fmRate1(v),0);
 const fmDrv=v=>{const i=FD.own.indexOf(v);return i>=0&&TJ.ui.scr==="title"?FD.dr[Math.min(i,FD.dr.length-1)]:Object.keys(TJ0.R).find(k=>TJ0.R[k].v===v)||"marek"};
