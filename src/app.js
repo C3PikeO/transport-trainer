@@ -406,15 +406,17 @@ function startP(m){
 
 // flashcards
 let cdeck=[],ci=0,flip=false;
-function cards(){
- const el=$("#v-practise");
- const um=/^u(\d+)$/.exec(cardsTopic),pool=k=>k==="all"?TMQ():k==="weak"?TMQ().filter(q=>!isM(q.id)):k==="neb"?Q.filter(q=>NEB.has(q.t)):k==="adr"?Q.filter(q=>ADR.has(q.t)):k==="dgsa"?Q.filter(q=>DGS.has(q.t)):k==="p2"?Q.filter(q=>P2S.has(q.t)):um?Q.filter(q=>PATH[um[1]-1].k.includes(q.t)):Q.filter(q=>q.t===k);
+function fcDeal(topic,n){
+ const um=/^u(\d+)$/.exec(topic),pool=k=>k==="all"?TMQ():k==="weak"?TMQ().filter(q=>!isM(q.id)):k==="neb"?Q.filter(q=>NEB.has(q.t)):k==="adr"?Q.filter(q=>ADR.has(q.t)):k==="dgsa"?Q.filter(q=>DGS.has(q.t)):k==="p2"?Q.filter(q=>P2S.has(q.t)):um?Q.filter(q=>PATH[um[1]-1].k.includes(q.t)):Q.filter(q=>q.t===k);
  /* cards that only make sense with the options showing are left out; key figures are added as quick recall cards */
  const opt=/which (?:of|one|two|statement)|\blooks? like\b|:$|\bcorrect\?|\bmatch|\bNOT\b|\n1\. |missing word|\.\.\.|which (?:document|term|role|approach|response|report|process|driver|firm|job|change|label|entry|finding|check|control|system)s?\b.*(?:is|are|fits?|best|shows?)\b/i;
- const base=pool(cardsTopic),ts=new Set(base.map(q=>q.t)),kf=cardsTopic!=="weak"&&typeof KF!=="undefined"?KF.filter(x=>ts.has(x[0])).map(x=>({id:"k:"+x[0]+":"+x[1],t:x[0],q:x[1],o:[x[2]],e:"",kf:1})):[];
+ const base=pool(topic),ts=new Set(base.map(q=>q.t)),kf=topic!=="weak"&&typeof KF!=="undefined"?KF.filter(x=>ts.has(x[0])).map(x=>({id:"k:"+x[0]+":"+x[1],t:x[0],q:x[1],o:[x[2]],e:"",kf:1})):[];
  let all=base.filter(q=>!opt.test(q.q)).concat(kf);if(!all.length)all=TMQ().filter(q=>!opt.test(q.q));
  const F=fcAll(),d=today(),rank=q=>{const f=F[q.id];return !f?1:f[0]===0?0:d-f[1]>=[1,3,7,14,30][Math.min(4,f[0]-1)]?.5:2+f[0]};
- cdeck=shuffle(all).sort((a,b)=>rank(a)-rank(b)).slice(0,20);cdeck=shuffle(cdeck);ci=0;flip=false;FC={n:cdeck.length,ok:0,first:0,again:{},left:all.length};
+ return shuffle(shuffle(all).sort((a,b)=>rank(a)-rank(b)).slice(0,n))}
+function cards(){
+ const el=$("#v-practise"),um=/^u(\d+)$/.exec(cardsTopic);
+ cdeck=fcDeal(cardsTopic,20);ci=0;flip=false;FC={n:cdeck.length,ok:0,first:0,again:{}};
  el.innerHTML=`${um?BACK("learn/u"+um[1],ULAB(um[1]-1)):T[cardsTopic]?BACK("learn/"+cardsTopic,T[cardsTopic]):BACK("practise","Practise")}<div class="card mt8" style="max-width:760px"><div class="row" style="justify-content:space-between"><h1 class="h2">Flashcards</h1><span class="small" id="cpos"></span></div><div class="row mt"><select id="ctopic" aria-label="Flashcard topic"><option value="all">All TM CPC topics</option><option value="weak">TM CPC: not yet mastered</option>${NEBU.length?`<option value="neb">All NEBOSH topics</option>`:""}${ADRU.length?`<option value="adr">All ADR topics</option>`:""}${DGU.length?`<option value="dgsa">All DGSA topics</option>`:""}${P2U.length?`<option value="p2">All PRINCE2 topics</option>`:""}${PATH.map((p,mi)=>`<optgroup label="${CRSS[CK(mi)]?CRSS[CK(mi)]+": ":""}${esc(p.m)}"><option value="u${mi+1}">Whole of ${ULAB(mi).replace(/^Unit/,"unit")}</option>${p.k.map(k=>`<option value="${k}">${esc(T[k])}</option>`).join("")}</optgroup>`).join("")}</select></div>
  <div class="fcbar mt" aria-hidden="true"><i id="fcb"></i></div><div class="flash mt" id="flash" role="button" tabindex="0" aria-label="Flip card"></div><div class="fcact mt" id="fcact"></div><p class="kbd">Keys: space flips, 1 = not yet, 2 = got it.</p></div>`;
  $("#ctopic").value=cardsTopic;
@@ -423,15 +425,17 @@ function cards(){
  renderC();
 }
 /* flashcard memory: tt_fc {id:[times known in a row, day]}; missed cards come first next time */
-let FC={n:0,ok:0,first:0,again:{},left:0};
+let FC={n:0,ok:0,first:0,again:{}};
 const fcAll=()=>{try{return JSON.parse(localStorage.getItem("tt_fc")||"{}")||{}}catch(e){return {}}};
-function fcRate(ok){const q=cdeck[ci];if(!q||!flip)return;const F=fcAll(),o=F[q.id]||[0,0];F[q.id]=[ok?Math.min(5,(FC.again[q.id]?0:o[0])+1):0,today()];try{localStorage.setItem("tt_fc",JSON.stringify(F))}catch(e){}
+function fcKeep(q,ok,again){const F=fcAll(),o=F[q.id]||[0,0];F[q.id]=[ok?Math.min(5,(again?0:o[0])+1):0,today()];try{localStorage.setItem("tt_fc",JSON.stringify(F))}catch(e){}}
+const fcWhy=q=>{let e=String(q.e||"");const a=String(q.o[0]).toLowerCase().replace(/[.:]+$/,"");if(e.toLowerCase().startsWith(a))e=e.slice(a.length).replace(/^[.:,;\s]+/,"");return e.charAt(0).toUpperCase()+e.slice(1)};
+function fcRate(ok){const q=cdeck[ci];if(!q||!flip)return;fcKeep(q,ok,FC.again[q.id]);
  cdeck.splice(ci,1);if(ok){FC.ok++;if(!FC.again[q.id])FC.first++}else{FC.again[q.id]=1;cdeck.splice(Math.min(cdeck.length,4),0,q)}
  ci=0;flip=false;if(!cdeck.length&&FC.n)addXP(10),refresh();renderC()}
 function renderC(){const q=cdeck[ci],f=$("#flash");if(!f)return;const A=$("#fcact"),bar=$("#fcb");f.classList.toggle("back",flip);if(bar)bar.style.width=(FC.n?FC.ok/FC.n*100:0)+"%";
  if(!q){f.className="flash fcend";f.innerHTML=`<div class="lab ok">Round done</div><div class="ft">${FC.first} of ${FC.n} first time</div><div class="fe">${FC.first===FC.n?"Every card right first time.":"The ones you missed will come up first next time."}</div>`;$("#cpos").textContent="Finished · +10 XP";
   A.innerHTML=`<button class="btn wide" type="button" id="fcnew">Another round${ic("arrow")}</button>`;$("#fcnew").addEventListener("click",()=>cards());return}
- f.innerHTML=flip?`<div class="fq">${esc(q.q)}</div><div class="lab ok">Answer</div><div class="ft">${esc(q.o[0])}</div>${(()=>{let e=String(q.e||"");const a=String(q.o[0]).toLowerCase().replace(/[.:]+$/,"");if(e.toLowerCase().startsWith(a)){e=e.slice(a.length).replace(/^[.:,;\s]+/,"")}e=e.charAt(0).toUpperCase()+e.slice(1);return e?`<div class="fe fwhy"><b>Why</b>${esc(e)}</div>`:""})()}`:`<div class="lab">${esc(T[q.t])}${q.kf?" · Key figure":""}</div><div class="ft">${esc(q.q)}</div><div class="fe">Say the answer out loud, then tap to check</div>`;
+ f.innerHTML=flip?`<div class="fq">${esc(q.q)}</div><div class="lab ok">Answer</div><div class="ft">${esc(q.o[0])}</div>${(()=>{const e=fcWhy(q);return e?`<div class="fe fwhy"><b>Why</b>${esc(e)}</div>`:""})()}`:`<div class="lab">${esc(T[q.t])}${q.kf?" · Key figure":""}</div><div class="ft">${esc(q.q)}</div><div class="fe">Say the answer out loud, then tap to check</div>`;
  $("#cpos").textContent=`${cdeck.length} left`;
  A.innerHTML=flip?`<button class="btn line" type="button" data-fc="0">${ic("again")}Not yet</button><button class="btn" type="button" data-fc="1">${ic("check")}Got it</button>`:`<button class="btn line" type="button" data-fcs>Skip</button><button class="btn" type="button" data-fcf>Show answer</button>`;
  A.querySelectorAll("[data-fc]").forEach(b=>b.addEventListener("click",()=>fcRate(b.dataset.fc==="1")));const s1=A.querySelector("[data-fcs]"),s2=A.querySelector("[data-fcf]");if(s1)s1.addEventListener("click",()=>moveC(1));if(s2)s2.addEventListener("click",flipC)}

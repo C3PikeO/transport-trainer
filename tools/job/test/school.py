@@ -16,11 +16,11 @@ with sync_playwright() as p:
     load();firm()
     r=J("""()=>{const X=__tj.sch,o=[];const e=document.createElement('style');e.textContent='#tjsch *{animation:none!important;transition:none!important}';document.head.append(e);const need={};let n=0;
      const look=(w)=>{const B=document.querySelector('#tjsch .tjsh2'),t=B.innerText;n++;if(/undefined|\\bnull\\b(?! and void)|\\*\\*|NaN/.test(t))o.push([w,'text',t.slice(0,80)]);B.querySelectorAll('*').forEach(e=>{const q=e.getBoundingClientRect();if(q.width&&(q.right>innerWidth+1||q.left<-1)&&!e.closest('.ldia'))o.push([w,'wide',e.className||e.tagName]);if(e.matches('button,.sclg')&&e.scrollWidth>e.clientWidth+2)o.push([w,'cut',e.className])})};
-     for(const k of __tj.TOP){const C=X.cards(k),L=__tj.LES[k],words=C.map(c=>c.p?c.p.join(' '):'').join(' ');
+     for(const k of X.CS.flatMap(c=>X.CKEYS(c[0]))){const C=X.cards(k),L=__tj.LES[k],words=C.map(c=>c.p?c.p.join(' '):'').join(' ');
       L.s.forEach(s=>s.p.forEach(p=>{if(!words.includes(p)&&!s.x)o.push([k,'left out',p.slice(0,60)])}));if(C.filter(c=>c.t==='q').length!==L.s.filter(s=>s.q).length+(L.job?1:0))o.push([k,'questions']);
       for(let i=0;i<C.length;i++)for(const a of C[i].t==='q'?[null,0,1]:[null]){X.set({v:'read',k,C,i,a:a===null?{}:{[i]:a},o:{}});look(k+i);if(C[i].t==='q'&&document.querySelectorAll('#tjsch .yan').length<3)o.push([k+i,'too few answers']);const nx=document.querySelector('#tjsch [data-tj=snext]').getBoundingClientRect();if(nx.bottom>innerHeight+1||nx.top<0)o.push([k+i,'Next off screen'])}
       X.set({v:'topic',k});look(k)}
-     for(let s=1;s<7;s++){X.set({v:'home',g:s});look('home'+s)}X.set(null);e.remove();return{o:o.slice(0,12),n,bad:o.length}}""")
+     for(const [c] of X.CS){X.G(c).forEach((_,i)=>{X.set({v:'home',c,g:i+1});look('home '+c+(i+1))});for(const l in X.lists){X.set({v:'list',l,c});look(l+' '+c)}}X.set(null);e.remove();return{o:o.slice(0,12),n,bad:o.length}}""")
     ok('cards',r['bad']==0,r['o']);print('screens looked at',r['n'])
     # in from the menu, one topic from start to three stars
     tap('.ynav [data-tj=sch]');ok('training opens over the yard',S()=='home' and J('location.hash')=='#job');pic('home');tap('.scln .tjb.pri');ok('starts the lesson',S()=='read');k=S('k');n=J("()=>__tj.sch.S().C.length")
@@ -65,6 +65,6 @@ with sync_playwright() as p:
     while not g.locator('#tjsch [data-tj^=sans]').count():g.keyboard.press('Enter');g.wait_for_timeout(40)
     i=S('i');g.keyboard.press('2');ok('number keys answer',J("()=>{const s=__tj.sch.S();return s.a[s.i]!=null}"));g.wait_for_timeout(450);g.keyboard.press('Enter');ok('Enter goes on',S('i')==i+1);g.keyboard.press('Escape');ok('Escape steps back',S()=='topic');g.keyboard.press('Escape');g.keyboard.press('Escape');ok('and out',S() is None and J('location.hash')=='#job')
     # questions from the training sheet, and the way out to the other courses
-    tap('.ynav [data-tj=sch]');tap('[data-tj=sround]');ok('8 quick questions',S() is None and J("()=>!!__tj.qk.Q()"));J("()=>__tj.fmClick('fkquit','',document.body)");g.wait_for_timeout(300);tap('.ynav [data-tj=sch]');tap('[data-tj=leave]',700);ok('the full training is still there',J('location.hash')!='#job' and J("()=>document.querySelector('#tj').hidden"));J("()=>{location.hash='job'}");g.wait_for_timeout(700);ok('and back to a clean yard',S() is None and g.locator('.ynav').count()==1)
+    tap('.ynav [data-tj=sch]');tap('[data-tj=sround]');ok('8 quick questions',S()=='quiz' and J("()=>__tj.sch.S().L.length")==8);tap('[data-tj=sback]');ok('back to the list again',S()=='home');tap('[data-tj=leave]',700);ok('the full training is still there',J('location.hash')!='#job' and J("()=>document.querySelector('#tj').hidden"));J("()=>{location.hash='job'}");g.wait_for_timeout(700);ok('and back to a clean yard',S() is None and g.locator('.ynav').count()==1)
     J("()=>__tj.fmClick('fmore','',document.body)");g.wait_for_timeout(300);ok('More has a way out',g.locator('#tjover [data-tj=leave]').count()==1)
     print(W,H,'ALL PASS' if not bad and not er else 'PROBLEMS',bad,'errors',er[:3]);b.close()

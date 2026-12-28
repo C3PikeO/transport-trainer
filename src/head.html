@@ -15,10 +15,10 @@
 <script>
 /* background choice (src/theme.js): set before the first paint so the page never flashes white */
 (function(){var m=window.matchMedia?matchMedia("(prefers-color-scheme:dark)"):null,cur="auto";
-function set(t){cur=t;var r=document.documentElement,dk=t==="dark"||(t==="auto"&&m&&m.matches);
+function set(t){cur=t;var gl=null;try{gl=sessionStorage.getItem("tt_gl")}catch(e){}if(gl)t="light";/* exercises opened from the game are always light (job_gym.js) */var r=document.documentElement,dk=t==="dark"||(t==="auto"&&m&&m.matches);
 if(t==="light"||t==="sepia"||t==="dark")r.setAttribute("data-theme",t);else r.removeAttribute("data-theme");
 if(dk)r.setAttribute("data-dk","");else r.removeAttribute("data-dk");
-var c=document.querySelector("meta[name=theme-color]");if(c)c.content=dk?"#111310":t==="sepia"?"#f8efdb":"#ffffff"}
+var c=document.querySelector("meta[name=theme-color]");if(c)c.content=gl?"#0d1b38":dk?"#111310":t==="sepia"?"#f8efdb":"#ffffff"}
 window.__thm=set;var t="auto";try{t=localStorage.getItem("tt_theme")||"auto"}catch(e){}set(t);
 if(m&&m.addEventListener)m.addEventListener("change",function(){if(cur==="auto")set("auto")})})()
 </script>
@@ -3594,6 +3594,24 @@ body:not(.gm) .desk-tabs .tabs a.tgame,body:not(.gm) .desk-tabs .tabs a.tgame:ho
 @media(min-width:1000px) and (min-height:600px){#tj .ydock{transition:opacity .18s}#tj:has(#tjover .tjsheet,#tjsch .tjsheet) .ydock{opacity:0}
 .tjsh2{width:min(640px,100%)}.tjsh2.sclr{width:660px;height:min(660px,calc(100dvh - 80px));padding:20px 24px 24px!important}.sclr .sclb{margin:0 -24px;padding-left:24px;padding-right:24px}
 .tjsh2.sclhm{width:min(1020px,calc(100% - 60px));grid-template-columns:330px minmax(0,1fr);gap:16px 24px;align-items:start;padding:22px 24px 16px}.sclhm .sclhd,.sclhm>.lrnb{grid-column:1/-1}.sclL,.sclR{display:grid;gap:12px;align-content:start}.sclhm .scln{padding:26px 18px 18px}.sclhm .sclh{margin-top:0!important}.sclhm .scll{grid-template-columns:1fr 1fr;gap:9px}.sclhm .scll svg{width:18px;height:18px}.sclhm .scll b{font-size:15.5px}}
+/* the other exercises in Training (job_gym.js) */
+.sclcs .tjseg button{font-size:14.5px;padding-left:4px;padding-right:4px}.sclhm .sclcs{grid-column:1/-1}
+.gytl{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.gytl button{position:relative;display:grid;justify-items:center;align-content:center;gap:5px;min-height:78px;border:0;border-radius:16px;background:#fff;color:var(--ik)!important;padding:9px 3px 8px;box-shadow:0 3px 0 #d3dae6}.gytl button:active{transform:translateY(2px);box-shadow:0 1px 0 #d3dae6}.gytl i{width:34px;height:34px;border-radius:11px;background:#0d1b38;color:#ffcc00;display:grid;place-items:center}.gytl i svg{width:20px;height:20px}.gytl span{font-size:13px;font-weight:700;line-height:1.1;text-align:center}.gytl button:disabled{opacity:.45;box-shadow:none;cursor:default}.gytl em{position:absolute;top:4px;right:calc(50% - 30px);min-width:21px;height:21px;border-radius:11px;background:#e2362b;color:#fff;font-style:normal;font-size:12.5px;font-weight:800;display:grid;place-items:center;padding:0 5px}
+.sclq{white-space:pre-line}.gyls{margin:-4px 0 2px!important;text-align:center;font-size:15px!important;color:var(--mu)!important}.gylk button{min-height:60px}.gylk .on{background:#dcf6e6;box-shadow:0 3px 0 #b5e2c6}.gylk small{display:block;line-height:1.3;margin-top:1px}.gylk b{line-height:1.2;font-size:16px}.gylk em{font-size:14px}
+.gycd{padding-top:8px}.gyfc{flex:1 0 auto!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:100%;border:0;border-radius:22px;background:#fff;color:var(--ik)!important;box-shadow:0 4px 0 #d3dae6;padding:22px 20px;text-align:center;white-space:pre-line;animation:gyfl .28s ease-out}@keyframes gyfl{from{transform:rotateX(70deg);opacity:.2}}.gyfc small{font-size:14px;font-weight:700;color:var(--mu)}.gyfc b{font-size:23px;font-weight:750;line-height:1.28;text-wrap:balance}.gyfc span{font-size:15.5px;line-height:1.42;color:#3c465c}.gyfc p{margin:0!important;font-size:16px!important;line-height:1.35!important;color:#3c465c!important}.gyfc.bk{background:#e9f8ef;box-shadow:0 4px 0 #bfe5cd}.gyfc.bk b{color:#0f5a2d}.gyrt{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:350px){.sclcs .tjseg button{font-size:12px;padding-left:0;padding-right:0;flex:1 1 auto}.sclcs .tjseg{grid-template-columns:repeat(5,auto)}.gytl{gap:6px}.gytl span{font-size:12px}.gyfc b{font-size:19px}}
+@media(max-height:500px) and (orientation:landscape){.gytl{grid-template-columns:repeat(8,1fr)}.gyfc{padding:10px 16px;gap:7px}.gyfc b{font-size:18px}}
+@media(min-width:1000px) and (min-height:600px){.sclhm .gytl button{min-height:74px}.tjsh2.gyli{width:min(960px,calc(100% - 60px))}.gylk{grid-template-columns:1fr 1fr;align-items:stretch}.sclcs{max-width:620px}}
+@media(prefers-reduced-motion:reduce){.gyfc{animation:none}}
+/* the bigger exercises: pages of the full app in the game's colours, whatever the background setting */
+#glb{display:none}:root.gypg{color-scheme:light;background:#f3f5f9}
+:root.gypg #glb{display:block;position:sticky;top:0;z-index:25;background:#0d1b38;padding:calc(8px + env(safe-area-inset-top,0px)) max(12px,calc((100vw - 1100px)/2)) 8px}:root.gypg body.focus #glb{display:none}#glb button{display:inline-flex;align-items:center;gap:8px;min-height:44px;border:0;border-radius:13px;background:#ffcc00;color:#0d1b38;font:800 16px/1 Rubik,system-ui,sans-serif;padding:0 16px 0 12px;box-shadow:0 3px 0 #c79f00;cursor:pointer}#glb button:active{transform:translateY(2px);box-shadow:0 1px 0 #c79f00}#glb svg{width:20px;height:20px}
+:root.gypg :is(.appbar,.desk-tabs,.bottom,.asof,.disc,.thmb){display:none!important}:root.gypg :is(.back[href="#practise"],.back[href="#practise/pr"],.back[href^="#learn"],.back[href="#today"]){display:none}
+:root.gypg body:not(.gm){--ol:#1f56b0;--onol:#fff;--old:#17448d;--ols:#e2edfb;--olb:#c5d9f5;--olt:#14203a;--olm:#5a6579;--olln:#e2e6ee;--pg:#f3f5f9;--bg:#f3f5f9;--soft:#edf0f6;--card:#fff;--blue:#1f56b0;--ink:#14203a;--mute:#5a6579;--line:#e2e6ee;--green:#13803f;--red:#c62a20;--amber:#a85a00;--gold:#b87d00;--u1:#2f6fc6;--u2:#c8622e;--u3:#0e8584;--u4:#7a55c7;--u5:#9a7008;--u6:#c0397a;--sh:0 3px 0 #dfe4ee;color:#14203a;background:#f3f5f9}
+:root.gypg body :is(*,button,input,select,textarea){font-family:Rubik,system-ui,-apple-system,"Segoe UI",sans-serif}
+:root.gypg body:not(.gm) :is(.card,.hcard,.mode){border-color:transparent;border-radius:20px;box-shadow:0 3px 0 #dfe4ee}
+:root.gypg body:not(.gm) :is(h1.h2,h1.lh1)::before{display:none}:root.gypg body:not(.gm) h1.h2{font-weight:800;padding-left:0}
+:root.gypg body:not(.gm) .btn:not(.line,.ghost,.ok,.bad,:disabled){background:#ffcc00;color:#0d1b38;border-color:#ffcc00;box-shadow:0 4px 0 #c79f00;font-weight:800;border-radius:14px}:root.gypg body:not(.gm) .btn:is(.line,.ghost){background:#e9edf4;border-color:#e9edf4;color:#14203a;font-weight:700;border-radius:14px}:root.gypg main.wrap{padding-bottom:28px}
 </style>
 </head>
 <body>

@@ -26,9 +26,10 @@ function fxMake(id,skip){const q=fxQ(id);if(!q)return null;const e=fxS()[id]||{f
 // ---------- keeping the list
 const fxAll=t=>Object.keys(fxS()).filter(id=>fxQ(id)&&(!t||t(fxQ(id).t))),fxDue=()=>{const d=today();return fxAll().filter(id=>(fxS()[id].nx||0)<=d)};
 function fxSort(L){const M=fxS();return shuffle(L).sort((a,b)=>M[b].n-M[a].n||(M[a].nx||0)-(M[b].nx||0))}
+function fxMark(x,ok){const M=fxS(),e=M[x._of];if(!e)return "";if(!e.f.includes(x._f))e.f+=x._f;else if("SAB".split("").every(f=>e.f.includes(f)))e.f=x._f;if(!ok){e.n++;e.k=0;e.d=today();e.nx=today()+1;return "back"}if(x._r)return "";e.k++;if(e.k>=2){delete M[x._of];return "done"}e.nx=today()+3;return "ok"}
 {let PK=0;const _c=confR;confR=function(R,c){const p=R.pend;PK=p&&!p.ok?p.pick:0;if(!p||!p.q._of){_c(R,c);PK=0;return}
-  const x=p.q,M=fxS(),e=M[x._of],again=!!x._r;R.fx=R.fx||{ok:0,done:0,back:0};
-  if(e){if(!e.f.includes(x._f))e.f+=x._f;else if("SAB".split("").every(f=>e.f.includes(f)))e.f=x._f;if(c==="knew"&&p.ok){if(!again){e.k++;if(e.k>=2){delete M[x._of];R.fx.done++}else{e.nx=today()+3;R.fx.ok++}}}else{e.n++;e.k=0;e.d=today();e.nx=today()+1;R.fx.back++}}
+  const x=p.q,again=!!x._r;R.fx=R.fx||{ok:0,done:0,back:0};
+  const w=fxMark(x,c==="knew"&&p.ok);if(w)R.fx[w]++;
   if(!p.ok&&!again&&R.opt.fx){const y=fxMake(x._of,x._f);if(y){y._r=1;y.id+=":r";R.deck.push(y)}}_c(R,c);PK=0};
  const _r=record;record=function(id,out){if(id.startsWith("rx:")){const m=/^rx:(.):(.+?)(:r)?$/.exec(id),o=m[2],real=!o.startsWith("l:");if(real)return _r(o,out);const d=today(),h=H(d).slice();h[0]++;if(out!=="wrong")h[1]++;h[2]=(h[2]||0)+XP[out];st.hist[d]=h;save();refresh();return XP[out]}
   const M=fxS(),e=M[id];if(out!=="knew")fxMiss(id,PK);else if(e&&(e.nx||0)<=today()){e.k++;e.nx=today()+3;if(e.k>=2)delete M[id]}return _r(id,out)};

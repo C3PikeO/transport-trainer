@@ -5,7 +5,7 @@ const tjPort=()=>innerWidth/innerHeight<.95;
 const tjLight=()=>{const t=TJ.s?TJ.s.t:330;return t<450?"night":t<510?"dawn":"day"};
 let TJTK=0,TJRAF=0,TJLAST={};
 // where you came from, so leaving the game takes you back there
-let TJFROM="today";addEventListener("hashchange",e=>{if(location.hash==="#job"){const h=(String(e.oldURL).split("#")[1]||"").trim();TJFROM=/^(today|learn|practise|progress|tools|scenarios)/.test(h)?h:"today"}});
+let TJFROM="today";addEventListener("hashchange",e=>{if(location.hash==="#job"&&!glOn()){const h=(String(e.oldURL).split("#")[1]||"").trim();TJFROM=/^(today|learn|practise|progress|tools|scenarios)/.test(h)?h:"today"}});
 function tjOpen(){let r=tjQ("#tj");if(!r){r=document.createElement("div");r.id="tj";r.className="tj";r.innerHTML=`<div id="tjroom"></div><div id="tjpan"></div><div id="tjgo"></div><div id="tjdoc"></div><div id="tjhud"></div><div id="tjtalk"></div><div id="tjtoast" aria-live="polite"></div><div id="tjring"></div><div id="tjtut"></div><div id="tjover"></div>`;document.body.appendChild(r);r.addEventListener("click",tjClick);r.addEventListener("change",tjChange)}
 document.documentElement.classList.add("tjon");tjBar(1);r.hidden=false;TJLAST={};TJ.ui={scr:"title"};TJ.s=null;clearInterval(TJTK);TJTK=setInterval(tjBeat,250);cancelAnimationFrame(TJRAF);tjLip();tjPaint()}
 // the phone's own bar at the top goes dark with the game
