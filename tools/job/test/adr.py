@@ -39,6 +39,10 @@ def fact_ok(k,t,un,tank,who,yr):
     if k=='zcert':return (t.startswith('FL') if un=='1203' else t.startswith('AT')) and int(re.search(r'(\d+) months',t).group(1))<=12
     if k=='zvalv':return not re.search('open|still on',t)
     raise Exception(k)
+KN=set();NAME={'3':'Flammable liquid','4.1':'Flammable solid','4.2':'Spontaneously combustible','4.3':'Flammable gas when wet','5.1':'Oxidiser','6.1':'Toxic','8':'Corrosive'};ADJ={'3':'flammable','5.1':'an oxidiser','6.1':'toxic','8':'corrosive'}
+TA={'1230':('3','6.1','II'),'2014':('5.1','8','II'),'1203':('3','','II'),'1202':('3','','III'),'1428':('4.3','','I'),'1830':('8','','II'),'1831':('8','6.1','I'),'1092':('6.1','3','I'),'1296':('3','8','II'),'2790':('8','','III'),'1944':('4.1','','III'),'1381':('4.2','6.1','I'),'2067':('5.1','','III')}
+VEH={'paint, well over':'Plain plates, no placards','fireworks':'Plain plates, placards on the sides and back','class 7 packages':'Plain plates, placards on the sides and back','petrol tanker':'Numbered plates, placards on the sides and back','freight container of packaged':'Plain plates, placards on all 4 sides','600 points':'Nothing at all','emptied, cleaned':'Nothing at all','not cleaned':'Numbered plates, placards on the sides and back','bulk tipper':'Numbered plates, placards on the sides and back','tank container':'Numbered plates, placards on all 4 sides'}
+DUTY=[('Consignor','classified|never told|own choice of drum|address was missing'),('Packer or filler','react together were packed|no hazard labels|to the brim|no UN number'),('Loader','leaking drum was put|animal feed|no straps|travel together'),('Carrier','no instructions in writing|inspection date|over its maximum|sent out with no orange'),('Driver','vaped|opened in the lay-by|lift in the cab|engine was left'),('Unloader','stayed on the container|turned away|residue|before taking them off')]
 def check(c,yr,mon):
     if c.get('ty') is None:
         un=c['ld']['un'];tank=c['v']=='10';r=[fact_ok(f['k'],f['t'],un,tank,c['k'],yr) for f in c['f']];nb=[i for i,x in enumerate(r) if not x]
@@ -74,6 +78,31 @@ def check(c,yr,mon):
         if P['lang'] not in('English',) and not(P['lang']=='Polish' and c['k']=='marek'):F.append('lang')
         if 'trailer' in P['kept']:F.append('kept')
         ok('papers',F==([c['f']] if c['f'] else []),[c['f'],F,P])
+    elif t=='azc':
+        I=dict((a,b) for a,b in c.get('I') or []);O=[o[0] for o in c['O']];R=O[g] if c.get('gr')!='pic' else c['O'][g][2];z=c['zl'];h=c['hd']
+        ok('azc: one right answer',[o[1] for o in c['O']].count(1)==1 and c['O'][g][1]==1 and len(set(O))==len(O) and len(O)>=3,O);KN.add((z,R if z!='grp' else c['l']))
+        if z=='lq' and 'Mark' in I:
+            kg=int(re.search(r'\d+',list(I.values())[0]).group(0));lim=20 if 'tray' in h else 30;ok('LQ pack',R.startswith('No, it needs' if I['Mark']=='None' else 'Yes' if kg<=lim else 'No, it\'s too heavy') and not(I['Mark']=='None' and kg>lim),[I,R])
+        elif z=='lq':
+            m=float(I["The lorry's limit"].split()[0]);l=float(I['LQ boxes on board'].split()[0]);ok('LQ lorry',R==('The LQ mark, front and back' if m>12 and l>8 else 'Nothing at all'),[I,R]);ok('LQ load fits',l<m*.65,I)
+        elif z=='eq':
+            ml=int(I['Bottles'].split()[0]);e0=I['Code in the list']=='E0';ok('EQ',R.startswith("No, the list" if e0 else 'Yes' if ml<=30 else 'No, the bottles') and not(e0 and ml>30),[I,R])
+        elif z=='grp' and c.get('gr'):ok('groups',R=='Packing group '+('I' if 'most' in c['tx'] else 'III'),[c['tx'],R])
+        elif z=='grp':
+            m=re.match(r'UN (\d{4}) .*, ([\d.]+)(?: \(([\d.]+)\))?, (I+)$',I['The line reads']);cl,sb,pg=m.group(2),m.group(3),m.group(4);ok('line in the list',TA[m.group(1)]==(cl,sb or '',pg),I)
+            w=NAME[cl]+(', and '+ADJ[sb] if sb else '')+'. '+{'I':'High','II':'Medium','III':'Low'}[pg]+' danger';ok('line read right',R.lower()==w.lower(),[I,R,w])
+        elif z=='xyz':
+            pg=I["What's going in"].split()[-1];ok('drum letter',R=='Marked '+{'I':'X','II':'Y','III':'Z'}[pg],[I,R])
+        elif z=='bulk':
+            code=I['Bulk code'];lo=I['Lorry'];w='Not loose at all' if code=='None' else 'Load it' if lo in('Tipper, sheeted over','Closed lorry') else 'Not in that lorry';u=[k for k in I if k.startswith('UN')][0][3:];ok('loose',R==w and (u in('3077','2794','2067','1350'))==(code!='None'),[I,R])
+        elif z=='ibc':
+            mo=lambda x:sum(int(n)*(12 if y.startswith('year') else 1) for n,y in re.findall(r'(\d+) (years?|months?)',x));md,ins=mo(I['How old']),mo(I['Since its inspection']);F=(['It\'s too old'] if I['Type']=='Plastic' and md>60 else [])+(['Its inspection is late'] if ins>30 else [])+(["It's damaged"] if I['Condition']!='Good' else [])
+            ok('container',F==([] if R=='Fill it' else [R]),[I,R]);ok('container: made before it was inspected',ins<md,I)
+        elif z=='mrk':
+            q=c['tx'].lower();ok('marks known',any(k in q for k in VEH),q);w=[v for k,v in VEH.items() if k in q];ok('marks',w and R==w[0],[q,R])
+        elif z=='who':
+            if c.get('gr'):ok('whose job',[r for r,x in DUTY if re.search(x,c['tx'])]==[R],[c['tx'],R])
+        else:ok('azc type known',0,z)
     elif t in('sit','ord','lab','mix'):
         if t!='mix':ok(t+': one right answer',[o[1] for o in c['O']].count(1)==1 and c['O'][g][1]==1 and len(set(str(o[0]) for o in c['O']))==len(c['O']),c['O'])
 with sync_playwright() as p:
@@ -83,8 +112,11 @@ with sync_playwright() as p:
     J("()=>{const F=__tj.FD;Object.assign(F,{nm:'Kestrel',qn:4,b:500,own:['03'],dr:['ron']});F.n.up=1;F.n.sh=3;__tj.TJ.ui.over='';__tj.tjPaint()}")
     def shot(n):
         if pics:g.wait_for_timeout(250);g.screenshot(path=f'/tmp/rv/s/{tag}_{n}.png')
+    FIT="""()=>{const o=[],V=[...document.querySelectorAll('#tjpan .ydk,#tjover .tjsh2,#tjlrn .tjsh2')].filter(e=>e.getBoundingClientRect().width);for(const v of V){const R=v.getBoundingClientRect();if(R.right>innerWidth+1||R.left<-1)o.push('box '+v.className);v.querySelectorAll('button,b,p,span,h2,h3,small,em').forEach(e=>{const r=e.getBoundingClientRect();if(!r.width||e.closest('svg,.fmdk'))return;if(r.right>R.right+1||r.left<R.left-1)o.push('out '+e.textContent.slice(0,40));if(e.scrollWidth>e.clientWidth+2&&getComputedStyle(e).display!=='inline')o.push('wide '+e.textContent.slice(0,40))})}const q=document.querySelector('#tjpan .qkc');if(q){const r=q.getBoundingClientRect();if(r.top<48)o.push('under the top bar '+Math.round(r.top));if(r.bottom>innerHeight+1)o.push('off the bottom')}return[...new Set(o)].slice(0,5)}"""
     def fit(n):
-        r=J("""()=>{const o=[],V=[...document.querySelectorAll('#tjpan .ydk,#tjover .tjsh2,#tjlrn .tjsh2')].filter(e=>e.getBoundingClientRect().width);for(const v of V){const R=v.getBoundingClientRect();if(R.right>innerWidth+1||R.left<-1)o.push('box '+v.className);v.querySelectorAll('button,b,p,span,h2,h3,small,em').forEach(e=>{const r=e.getBoundingClientRect();if(!r.width||e.closest('svg,.fmdk'))return;if(r.right>R.right+1||r.left<R.left-1)o.push('out '+e.textContent.slice(0,40));if(e.scrollWidth>e.clientWidth+2&&getComputedStyle(e).display!=='inline')o.push('wide '+e.textContent.slice(0,40))})}const q=document.querySelector('#tjpan .qkc');if(q){const r=q.getBoundingClientRect();if(r.top<48)o.push('under the top bar '+Math.round(r.top));if(r.bottom>innerHeight+1)o.push('off the bottom')}return[...new Set(o)].slice(0,5)}""");ok('fits '+n.split(' ')[0],not r,[n,r]);ok('no broken words',not J("()=>/undefined|NaN|\\[object|null/.test(document.querySelector('#tj').innerText)"),n)
+        r=J(FIT)
+        if r:g.wait_for_timeout(500);r=J(FIT)  # not while it slides in
+        ok('fits '+n.split(' ')[0],not r,[n,r]);ok('no broken words',not J("()=>/undefined|NaN|\\[object|null/.test(document.querySelector('#tj').innerText)"),n)
     def tap(s,w=120):g.locator(s).first.tap();g.wait_for_timeout(w)
     # not opened yet: the switch, the offer, the contract
     ok('haulage first',J("!__az.AZ().st&&!!document.querySelector('.azsw .on[data-tj=\"fazm:0\"]')"));fit('front');shot('front0');tap('[data-tj="fazm:1"]',400);fit('offer');shot('offer');tap('#tjover [data-tj=fazo]',500);ok('contract signed',J("__az.AZ().st===1&&__az.AZ().on===1"));fit('front adr');shot('front1')
@@ -108,17 +140,17 @@ with sync_playwright() as p:
     def play(right=.9,name=''):
         import random
         for _ in range(60):
-            s=J("()=>{const q=__tj.qk.Q();if(!q)return null;const c=q.L[q.i];return{st:q.st,ty:c.ty||'gate',a:c.a===null||c.a===undefined?null:1,b:c.b,g:c.g,n:(c.f||c.O||[]).length,m:c.lm,call:q.st==='call'?[q.call.a,q.call.O.findIndex(o=>o[1]===2)]:0,kind:q.az||q.kind}}")
+            s=J("()=>{const q=__tj.qk.Q();if(!q)return null;const c=q.L[q.i];return{st:q.st,ty:c.ty||'gate',a:c.a===null||c.a===undefined?null:1,b:c.b,g:c.g,n:(c.f||c.O||[]).length,m:c.lm,z:(c.zl||'')+(c.gr||''),call:q.st==='call'?[q.call.a,q.call.O.findIndex(o=>o[1]===2)]:0,kind:q.az||q.kind}}")
             if not s:return
             if s['st']=='end':fit('end');(shot('end') if 'end' not in seen else 0);seen.add('end');return True
-            key=s['st']+(s['ty']+str(s['m'] or '') if s['st']=='go' else '')+('a' if s['a'] else '');new=key not in seen;seen.add(key)
+            key=s['st']+(s['ty']+str(s['m'] or '')+s['z'] if s['st']=='go' else '')+('a' if s['a'] else '');new=key not in seen;seen.add(key)
             if s['st']=='new':fit('new '+s['kind']);(shot('new_'+s['kind']));tap('#tjpan [data-tj=fknext]');continue
             if s['st']=='call':
                 if s['call'][0] is None:
                     fit('call');new and shot('call');tap('#tjpan [data-tj=lrn]',150);ok('lesson with a call',J("!!document.querySelector('#tjlrn .lrn')"),name);tap('#tjlrn .lrnf button',150);J("i=>__tj.fmClick('fkcall',String(i),document.body)",s['call'][1]);g.wait_for_timeout(60);continue
                 g.wait_for_timeout(420);tap('#tjpan [data-tj=fkcok]');continue
             if s['a'] is None:
-                fit(s['ty']);new and shot(s['ty']+str(s['m'] or ''));
+                fit(s['ty']);new and shot(s['ty']+str(s['m'] or '')+s['z']);
                 if new and s['ty']!='ask':
                     tap('#tjpan [data-tj=lrn]',200);ok('lesson with '+s['ty'],J("!!document.querySelector('#tjlrn .lrn')"));fit('lesson '+s['ty']);shot('les_'+s['ty']);tap('#tjlrn .lrnf button',200)
                 good=random.random()<right
@@ -128,7 +160,7 @@ with sync_playwright() as p:
                 elif s['ty']=='pap':tap(f'#tjpan [data-tj="fkt:{"go" if s["g"]=="go" else J("()=>__az.AZPF[__tj.qk.Q().L[__tj.qk.Q().i].f][0][0]")}"]') if good else tap('#tjpan [data-tj="fkt:lang"]')
                 else:
                     a=0 if s['ty']=='ask' else s['g'];a=a if good else (a+1)%3;tap(f'#tjpan [data-tj="fkt:{a}"]')
-                fit(s['ty']+' answered');new and shot(s['ty']+str(s['m'] or '')+'_a');continue
+                fit(s['ty']+' answered');new and shot(s['ty']+str(s['m'] or '')+s['z']+'_a');continue
             g.wait_for_timeout(420);tap('#tjpan [data-tj=fknext]')
     steps=0
     for turn in range(260):
@@ -161,7 +193,7 @@ with sync_playwright() as p:
             if fail:ok('a failed test stays put',now==2);tap('#tjover [data-tj=fover]',200);J("()=>{for(const k of __az.AZS[2].tk)__tj.FD.tp[k]=[3,0,1];__tj.tjPaint()}");continue
             if a['st']<7:ok('test opens the next step',now==a['st']+1,now);tap('#tjover [data-tj=fazup]',250);fit('step up');shot(f'up{now}')
             tap('#tjover .tjb',250);continue
-    ok('finished',J("__az.AZ().st")==8,J("JSON.stringify(__az.AZ())"));ok('every kind played',len(kinds)==8,kinds);print('shifts',kinds,'earns',J("__az.azMul()"))
+    ok('finished',J("__az.AZ().st")==8,J("JSON.stringify(__az.AZ())"));ok('every kind played',len(kinds)==12,kinds);print('shifts',kinds,'earns',J("__az.azMul()"))
     ok('papers count in the training too',J("()=>__tj.know.st().ex.filter(x=>/^ADR .* practice test/.test(x.m)).length>=4"))
     ok('CPC shifts not touched',J("__tj.FD.qn===4&&__tj.FD.n.sh===3"),J("[__tj.FD.qn,__tj.FD.n.sh]"))
     # back to haulage and a normal shift, then a reload
