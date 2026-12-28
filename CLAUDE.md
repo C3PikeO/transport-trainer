@@ -189,3 +189,4 @@
   Pace now: about 5.5 hours at 85% right, 6.5 to 8 at 70%; stages 5 and 6 take about half as long as before.
   Rules: the right answer mustn't stand out by length (kinds.py checks the calls); hours driven and hours worked never on one card; a lorry that's still backing in must not be sent off in one step (leave() waits).
   Tests: tools/job/test/kinds.py W H tag [N] (works every round out again, plays all kinds right and wrong, calls, today's shift, depots, fit), monkey3.py seeds taps (random taps on the firm with reloads), motion.py [front shift plan night dover depot], pace.py, shift.py, firm.py.
+- Shift number on screen (28 Dec 2026, Mitchell: "How come I go straight into shift 8"): fmSh() = FD.n.sh + 1, counted since this firm started. FD.qn keeps every shift ever (his 7 from before the reset) and still decides checks and timers, so never show it.
