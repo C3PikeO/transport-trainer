@@ -3588,6 +3588,12 @@ body:not(.gm) .desk-tabs .tabs a.tgame,body:not(.gm) .desk-tabs .tabs a.tgame:ho
 /* the video when it's opened from the game: the game's colours, whatever the background setting */
 .vid.gv{--mc:#1f56b0;--mcd:#1f56b0;--blue:#1f56b0;--ol:#1f56b0;--old:#17448d;--ols:#e2edfb;--olln:#d3dae6;--bg:#f3f5f9;--card:#fff;--ink:#14203a;--mute:#5a6579;--line:#e2e6ee;color:#14203a;color-scheme:light;font-family:Rubik,system-ui,-apple-system,"Segoe UI",sans-serif}
 .vid.gv .thmb{display:none}.vid.gv .btn:not(.ghost){background:#ffcc00!important;color:#0d1b38!important;border-color:#ffcc00!important;box-shadow:0 4px 0 #c79f00;font-weight:800}
+/* a big window: wider sheets, Training in two columns, and the menu fades out behind an open sheet */
+.sclL,.sclR{display:contents}
+@media(hover:hover){.tj .tjb:hover,.tj .yan:hover:not(.yes,.no,.dim),.tj .ynav button:hover,.scll button:hover,.sclk button:hover,.fmtp button:hover,.tj .tjx:hover{filter:brightness(.96)}}
+@media(min-width:1000px) and (min-height:600px){#tj .ydock{transition:opacity .18s}#tj:has(#tjover .tjsheet,#tjsch .tjsheet) .ydock{opacity:0}
+.tjsh2{width:min(640px,100%)}.tjsh2.sclr{width:660px;height:min(660px,calc(100dvh - 80px));padding:20px 24px 24px!important}.sclr .sclb{margin:0 -24px;padding-left:24px;padding-right:24px}
+.tjsh2.sclhm{width:min(1020px,calc(100% - 60px));grid-template-columns:330px minmax(0,1fr);gap:16px 24px;align-items:start;padding:22px 24px 16px}.sclhm .sclhd,.sclhm>.lrnb{grid-column:1/-1}.sclL,.sclR{display:grid;gap:12px;align-content:start}.sclhm .scln{padding:26px 18px 18px}.sclhm .sclh{margin-top:0!important}.sclhm .scll{grid-template-columns:1fr 1fr;gap:9px}.sclhm .scll svg{width:18px;height:18px}.sclhm .scll b{font-size:15.5px}}
 </style>
 </head>
 <body>

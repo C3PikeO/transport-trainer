@@ -3588,6 +3588,12 @@ body:not(.gm) .desk-tabs .tabs a.tgame,body:not(.gm) .desk-tabs .tabs a.tgame:ho
 /* the video when it's opened from the game: the game's colours, whatever the background setting */
 .vid.gv{--mc:#1f56b0;--mcd:#1f56b0;--blue:#1f56b0;--ol:#1f56b0;--old:#17448d;--ols:#e2edfb;--olln:#d3dae6;--bg:#f3f5f9;--card:#fff;--ink:#14203a;--mute:#5a6579;--line:#e2e6ee;color:#14203a;color-scheme:light;font-family:Rubik,system-ui,-apple-system,"Segoe UI",sans-serif}
 .vid.gv .thmb{display:none}.vid.gv .btn:not(.ghost){background:#ffcc00!important;color:#0d1b38!important;border-color:#ffcc00!important;box-shadow:0 4px 0 #c79f00;font-weight:800}
+/* a big window: wider sheets, Training in two columns, and the menu fades out behind an open sheet */
+.sclL,.sclR{display:contents}
+@media(hover:hover){.tj .tjb:hover,.tj .yan:hover:not(.yes,.no,.dim),.tj .ynav button:hover,.scll button:hover,.sclk button:hover,.fmtp button:hover,.tj .tjx:hover{filter:brightness(.96)}}
+@media(min-width:1000px) and (min-height:600px){#tj .ydock{transition:opacity .18s}#tj:has(#tjover .tjsheet,#tjsch .tjsheet) .ydock{opacity:0}
+.tjsh2{width:min(640px,100%)}.tjsh2.sclr{width:660px;height:min(660px,calc(100dvh - 80px));padding:20px 24px 24px!important}.sclr .sclb{margin:0 -24px;padding-left:24px;padding-right:24px}
+.tjsh2.sclhm{width:min(1020px,calc(100% - 60px));grid-template-columns:330px minmax(0,1fr);gap:16px 24px;align-items:start;padding:22px 24px 16px}.sclhm .sclhd,.sclhm>.lrnb{grid-column:1/-1}.sclL,.sclR{display:grid;gap:12px;align-content:start}.sclhm .scln{padding:26px 18px 18px}.sclhm .sclh{margin-top:0!important}.sclhm .scll{grid-template-columns:1fr 1fr;gap:9px}.sclhm .scll svg{width:18px;height:18px}.sclhm .scll b{font-size:15.5px}}
 </style>
 </head>
 <body>
@@ -29871,12 +29877,12 @@ const schBox=(key,h,cls,out)=>`<div class="tjsheet" data-k="${key}" data-tj="${o
 const SCB=[["book","Learn it",k=>`${LES[k].s.length+1} short parts`],["play","Watch it",k=>`${vidMins(k)} minute${vidMins(k)===1?"":"s"}`],["target","Take the quiz",()=>`${SCQ} questions, ${SCP} to pass`]],SCA=["sread","svid","squiz"];
 const schGo=(k,c)=>{const s=schS(k),i=s.indexOf(false);return i<0?"":tjBtn(SCA[i]+":"+k,i===0&&schPos(k)?"Carry on with the lesson":SCB[i][1],c||"pri wide")};
 const SCV={
-home(S){const nk=schNext(),dn=TOP.filter(k=>schN(k)===3).length,g=S.g||FD.stg;return schBox("sh",`<div class="fmjh"><i class="ygi">${ic("book")}</i><div><p>${dn} of ${TOP.length} topics finished</p><h2>Training</h2></div><button type="button" class="tjx" data-tj="sx" aria-label="Back to the yard">${ic("x")}</button></div>
-${nk?`<div class="scln"><small>${schN(nk)||schPos(nk)?"Carry on":"Next lesson"}</small><h3>${esc(T[nk])}</h3>${schSt(nk)}${schGo(nk)}</div>`:`<div class="scln"><h3>Every topic finished</h3><p>Keep it fresh with a few questions a day.</p></div>`}
-${FD.qn&&!TJ.s&&!TJ.ui.dp&&!qkQ()?tjBtn("sround","8 quick questions","wide"):""}
-<h3 class="sclh">Topics</h3>${tjSeg("sg",[1,2,3,4,5,6].map(i=>[String(i),String(i)]),String(g))}<p class="fmst">${esc(GST[g].n)}, ${GST[g].tk.filter(k=>schN(k)===3).length} of ${GST[g].tk.length} finished</p>
-<div class="scll">${GST[g].tk.map(k=>`<button type="button" data-tj="sopen:${k}" class="${schN(k)===3?"on":""}"><b>${esc(T[k])}</b>${schSt(k)}</button>`).join("")}</div>
-<button type="button" class="lrnb" data-tj="leave">Other courses and mock exams</button>`,"","sx")},
+home(S){const nk=schNext(),dn=TOP.filter(k=>schN(k)===3).length,g=S.g||FD.stg;return schBox("sh",`<div class="fmjh sclhd"><i class="ygi">${ic("book")}</i><div><p>${dn} of ${TOP.length} topics finished</p><h2>Training</h2></div><button type="button" class="tjx" data-tj="sx" aria-label="Back to the yard">${ic("x")}</button></div>
+<div class="sclL">${nk?`<div class="scln"><small>${schN(nk)||schPos(nk)?"Carry on":"Next lesson"}</small><h3>${esc(T[nk])}</h3>${schSt(nk)}${schGo(nk)}</div>`:`<div class="scln"><h3>Every topic finished</h3><p>Keep it fresh with a few questions a day.</p></div>`}
+${FD.qn&&!TJ.s&&!TJ.ui.dp&&!qkQ()?tjBtn("sround","8 quick questions","wide"):""}</div>
+<div class="sclR"><h3 class="sclh">Topics</h3>${tjSeg("sg",[1,2,3,4,5,6].map(i=>[String(i),String(i)]),String(g))}<p class="fmst">${esc(GST[g].n)}, ${GST[g].tk.filter(k=>schN(k)===3).length} of ${GST[g].tk.length} finished</p>
+<div class="scll">${GST[g].tk.map(k=>`<button type="button" data-tj="sopen:${k}" class="${schN(k)===3?"on":""}"><b>${esc(T[k])}</b>${schSt(k)}</button>`).join("")}</div></div>
+<button type="button" class="lrnb" data-tj="leave">Other courses and mock exams</button>`,"sclhm","sx")},
 topic(S){const k=S.k,s=schS(k),f=schFace(k);return schBox("st"+k,`<div class="sclt"><button type="button" class="tjx" data-tj="sback" aria-label="Back">${ic("left")}</button><h2>${esc(T[k])}</h2><button type="button" class="tjx" data-tj="sx" aria-label="Back to the yard">${ic("x")}</button></div>
 <div class="yqh">${tjSprite(f,"n")}<p><b>${tjFirst(f)}</b>${esc(LES[k].w)}</p></div>
 <div class="sclk">${SCB.map((x,i)=>`<button type="button" data-tj="${SCA[i]}:${k}" class="${s[i]?"on":i===s.indexOf(false)?"nx":""}"><i class="ygi">${ic(x[0])}</i><span><b>${x[1]}</b><small>${i===0&&schPos(k)?`Part ${(schCards(k)[schPos(k)]||{i:0}).i+1} of ${LES[k].s.length+1}`:x[2](k)}</small></span>${s[i]?`<em class="ok">${SCSV}</em>`:`<em>+${fmGb(schPay(SCM[i]))}</em>`}</button>`).join("")}</div>
@@ -29923,6 +29929,8 @@ sans(v){schAns(+v)},snext(){schStep()},sprev(){const S=FX.sch;if(S&&S.v==="read"
 {const _g=lrnGet;lrnGet=function(v){const S=FX.sch;return S&&S.v==="quiz"?lrnQ(S.L[S.i].q):_g(v)}}
 // on a keyboard: 1 to 4 answers, Enter or the right arrow goes on, the left arrow goes back
 document.addEventListener("keydown",e=>{const S=FX.sch;if(!S||VS.on||FX.lrn||!schIn()||!/^(read|quiz)$/.test(S.v)||e.metaKey||e.ctrlKey||e.altKey)return;const O=tjQ("#tjsch")?[...document.querySelectorAll('#tjsch [data-tj^="sans:"]')]:[];if(/^[1-4]$/.test(e.key)){const b=O[+e.key-1];if(b)b.click()}else if(e.key==="ArrowRight"||e.key==="Enter"&&!(e.target.closest&&e.target.closest("button")))schStep();else if(e.key==="ArrowLeft")SCT.sprev();else return;e.preventDefault();e.stopPropagation()},true);
+// the same keys for the questions in a shift, a test or from a customer (not in the story, which has its own)
+document.addEventListener("keydown",e=>{if(TJ.s||FX.sch||FX.lrn||VS.on||!schIn()||e.metaKey||e.ctrlKey||e.altKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;const R=tjQ(TJ.ui.over?"#tjover":"#tjpan");if(!R)return;let b=null;if(/^[1-4]$/.test(e.key))b=[...R.querySelectorAll('.yan:not([data-tj="stay"])')][+e.key-1];else if(e.key==="Enter"&&!(e.target.closest&&e.target.closest("button")))b=R.querySelector('[data-tj="fknext"]');if(b&&!b.disabled){e.preventDefault();e.stopPropagation();b.click()}},true);
 
 // test hooks, last of the job_* files
 try{Object.assign(window.__tj,{sch:{cards:schCards,S:()=>FX.sch,set:schSet,S3:schS,N:schN,next:schNext,VS,SUM,VID}});}catch(e){}
@@ -29932,7 +29940,7 @@ try{Object.assign(window.__tj,{tjPaint,tjNewDay,tjSpecial,tjTx,tjVeh,FX,FD,fm:{f
 // ---------- One game, The Job (#job), and keeping the app up to date. Transport Boss (#game) and The Yard (/idle/) are still in the repo but nothing links to them. ----------
 function gmSub(){try{return FD.qn?`Shift ${FD.qn+1} is ready. About 2 minutes.`:""}catch(e){}return ""}
 // An app kept open in the background never reloads by itself, so it can run an old copy for days. Look for a new one every time it comes back.
-const VERNOW="472721022f";let verNew="",verAt=0;
+const VERNOW="d585fc5915";let verNew="",verAt=0;
 const verShown=q=>{const x=document.querySelector(q);return !!x&&!x.hidden&&x.getClientRects().length>0};
 /* never in the middle of a quiz, lesson, video, game or something you're typing: a bar asks instead */
 const verBusy=()=>{const h=location.hash.slice(1).split("/")[0]||"today";return h==="game"||h==="tools"||h==="scenarios"||(h==="job"&&(!verShown(".tjti:not(.qk)")||verShown("#tjsch .tjsh2")))||/^#practise\/./.test(location.hash)||verShown("#v-session")||verShown("#vstage")||verShown("#vid")||verShown(".thmsh")||h==="lesson"||/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||"")};
