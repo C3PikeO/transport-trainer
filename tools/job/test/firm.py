@@ -63,6 +63,7 @@ with sync_playwright() as p:
             if not x[1]:ok('goal can be done',False,(s,x));J("__tj.FD.g++")
             else:go(g,'fgoal')
             k+=1
+        ok('then the topics',J("__tj.fmStep().k")=='know');fit(g,'topics next');J("()=>{__tj.know.fmStTk().forEach(k=>__tj.FD.tp[k]=[3,0,1])}")
         ok('then the test',J("__tj.fmStep().k")=='test');fit(g,'test next')
         for good in(0,1):
             go(g,'ftest');N=J("__tj.FX.ts.L.length");ok('test size',N==(20 if s==6 else 10));ok('no question twice',J("new Set(__tj.FX.ts.L.map(x=>x.q.id)).size")==N);ok('right topics',s==6 or J("s=>__tj.FX.ts.L.every(x=>__tj.GST[s].tk.includes(x.q.t))",s))
@@ -72,6 +73,8 @@ with sync_playwright() as p:
                 if i<3 or s==6:fit(g,'test a')
                 if i==1:shot(g,f't{s}')
                 go(g,'ftn')
+            if not good:ok('back to the topics',J("__tj.fmStep().k")=='know' and 'Practise what you missed' in g.inner_text('#tjover'))
+            J("()=>{__tj.know.fmStTk().forEach(k=>__tj.FD.tp[k]=[3,0,1])}")
             fit(g,'test end');shot(g,f'te{s}{good}');ok('pass or fail',J("s=>!!__tj.FD.ts[s]",s)==bool(good));go(g,'fover')
         if s<6:
             J("()=>{__tj.FD.b=0}");go(g,'fup2');ok('needs the money',J("__tj.FD.stg")==s);J("()=>{__tj.FD.b=1e13}");go(g,'fup2');ok('moved up',J("__tj.FD.stg")==s+1);fit(g,f'up {s+1}');shot(g,f'up{s+1}')

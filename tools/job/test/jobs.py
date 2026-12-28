@@ -46,6 +46,11 @@ def rows(j):
            'rec':lambda n,t:(n=='Inspection sheets' and '6 months' in t or n=='Driver card downloads' and '6 weeks' in t or n=='Lorry unit downloads' and '6 months' in t or n=='Tachograph records' and '3 months' in t or n=='Working time records' and '6 months' in t or n=='Driver defect reports' and 'Thrown' in t or n=='Lorries on the licence' and int(t.split()[0])>int(re.search(r'(\d+) allowed',t)[1]) or n=='Safety inspections' and 'except' in t),
            'vat':lambda n,t:n in('Dinner for a customer','Company car, also used at home','Lorry insurance','Parking fine',"Drivers' wages"),
            'cmr':lambda n,t:(n in('Sender',) and ',' not in t or n=='Going to' and t.startswith('"') or n=='Picked up' and 'no date' in t or n in('Goods','Weight','Special terms') and t.startswith('"') or n=='Originals' and not t.startswith('3')),
+           'ppr':lambda n,t:(n=='Vehicle tax' and not t.startswith('Paid') or n=='Annual test' and 'Never' in t and int(re.search(r'(\d+) months',t)[1])>12 or n=='Ministry plate' and (lambda a:int(a[1].replace(',',''))>int(a[0].replace(',','')))(re.findall(r'[\d,]{5,}',t)) or n=='Changes' and 'told' in t or n.startswith('Keeper') and t!='Your firm' or n=='Number plates' and 'Trade' in t),
+           'slip':lambda n,t:(n=='Pay' and float(re.search(r'£([\d.]+)',t)[1])<12.71 or n=='Holiday' and int(t.split()[0])<28 or n=='Pension' and 'Only' in t or n=='Weekly hours' and 'opt out' in t or n=='Right to work' and 'first week' in t or n=='Insurance for staff' and not t.startswith('£5') or n=='Payslip' and t.startswith('A text')),
+           'agd':lambda n,t:(t.startswith('"') or t.startswith('After his') or t.startswith('Nobody') or n=='His pay' and int(re.search(r'Week (\d+)',t)[1])>12 and 'less' in t),
+           'trm':lambda n,t:(n=='Price' and 'fixed' in t or n=='Waiting' and 'as long' in t or n=='Damage' and 'full value' in t or n=='The run' and 'Aberdeen' in t or n in('Payment','Service') and t.startswith('"') or n=='Weight' and '30' in t),
+           'coy':lambda n,t:(t=='None yet' or "hasn't" in t or "isn't listed" in t or 'sole trader' in t or 'after 3 months' in t or 'anybody' in t),
            'gmr':lambda n,t:(n=='Passport' and ('11 years' in t or 'in 2 months' in t) or n=='Days in the EU' and int(t.split()[0])+int(re.search(r'trip is (\d+)',t)[1])>90 or n=='GMR' and t.startswith('"') or n=='Security checklist' and 'Blank' in t or n=="Operator's licence" and 'drawer' in t or n=='Trailer' and 'Never' in t)}[k]
         w=[i for i,r in enumerate(L) if B(r[0],r[1])]
     want=[] if b<0 else [b]
@@ -82,6 +87,48 @@ def pick(j):
             kg=m(re.match(r'([\d,]+) kg',q)[1]);v=8.33*kg*1.05
         else:v=float(re.match(r'([\d.]+) tonnes',q)[1])*1300
         if abs(m(r[0])-v)>1:no(k,'claim',(v,j))
+    if k=='pts':
+        new=re.search(r'test (\d+) months ago',q);L=[(int(a),int(b)) for a,b in re.findall(r'(\d+) from (\d+) months ago',q)];n=sum(a for a,b in L if b<=36)+int(re.search(r': (\d) points',j['s'])[1]);w='loses' if new and int(new[1])<24 and n>=6 else 'facing' if n>=12 else 'can still'
+        if w not in r[0]:no(k,'points',(w,j))
+    if k=='spd':
+        v=int(j['t'].split()[0]);small='7.5' in j['t'];S='Scotland' in q;D='dual' in q;l=(60 if D else 50) if small or not S else (50 if D else 40)
+        if r[0]!=f"{'Over' if v>l else 'Inside'} the limit of {l}":no(k,'speed',(l,j))
+    if k=='late':
+        a,d=re.search(r'bill was £([\d,.]+), and it.s (\d+) days',q).groups();a=m(a);v=a*.12*int(d)/365+(40 if a<1000 else 70 if a<10000 else 100)
+        if abs(m(r[0])-v)>.51:no(k,'interest',(v,j))
+    if k=='room':
+        A,S=[int(x) for x in re.findall(r'\d+',j['s'])];n=S+int(re.search(r'buying (\d+)',q)[1]);h=re.search(r'hiring (\d+)',q);s=re.search(r'month\. (\d+) lorr|buying \d+ lorr\w+\. (\d+) lorr',q);n+=int(h[1]) if h else 0;n-=int(s[1] or s[2]) if s else 0
+        if ('bigger' in r[0])!=(n>A) or f'is {n}.' not in r[3]:no(k,'room',(A,n,j))
+    if k=='wide':
+        if 'metre-wide' in j['t']:
+            D=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];i=D.index(j['t'].split()[-1])+7;c=0
+            while c<2:
+                i-=1;c+=i%7<5
+            i-=1
+            while i%7>4:i-=1
+            if D[i%7]!=r[0]:no(k,'notice',(D[i%7],j))
+        else:
+            w,l=[float(x) for x in re.search(r'([\d.]+) m wide and ([\d.]+) m long',q).groups()];x='special' if w>6.1 else 'VR1' if w>5 else 'clear' if w>3 or l>18.75 else 'No police'
+            if x not in r[0]:no(k,'wide',(x,j))
+    if k=='gbh':
+        d,D=[hm(x) for x in re.search(r'^(.*?) of driving, (.*?) on duty',q).groups()];x='driving' if d>600 else 'duty' if D>660 and 'never drives' not in q.lower() else 'legal'
+        if D<d or x not in r[0]:no(k,'gb',(x,j))
+    if k=='bid':
+        lv={'Bronze':1,'Silver':2,'Gold':3}[re.search(r'FORS (\w+)',q)[1]];st=int(re.search(r'(\d) star',q)[1]);kit='full safety kit' in q
+        for o in O:
+            t=o[0];ok=lv>=3 if 'Gold' in t else lv>=2 if 'Silver' in t or 'CLOCS' in t else True if 'Bronze' in t else st>=3 or kit
+            if ok!=bool(o[2]):no(k,'bid',(o,j))
+    if k=='ban':
+        F=any(x in j['t'] for x in('Lyon','Lille','Reims'));t=re.match(r'(\d\d):(\d\d) on (\w+)',j['t']);s=int(t[1])+int(t[2])/60+(24 if t[3]=='Sunday' else 0);h=hm(re.search(r'There.s (.*) of driving',q)[1])/60;b=22 if F else 24;x='wait' if b<=s<46 else 'all the way' if s>=46 or s+h<=b else 'only until'
+        if x not in r[0] or 'only' in r[0] and ('22:00' in r[0])!=F:no(k,'ban',(x,j))
+    if k=='dat':
+        D=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday']
+        if 'laptop' in j['t']:
+            d,h=re.search(r'on (\w+) at (\S+)\. ',q).groups()
+            if r[0]!=f'{D[(D.index(d)+3)%7]}, {h}':no(k,'72 h',j)
+        else:
+            M='January February March April May June July August September October November December'.split();d,mo=re.search(r'came on (\d+) (\w+)',q).groups()
+            if r[0]!=f'{d} {M[(M.index(mo)+1)%12]}':no(k,'month',j)
     if k=='hire':
         for o in O:
             t=' '.join(z[1] for z in o[1]);a='artic' in j['s'];b='C only' in t or 'C1' in t or "Won't" in t or 'Ran out' in t or 'Never' in t or 'Lost' in t or "bring it" in t or (a and 'C+E' not in t)
@@ -91,7 +138,7 @@ with sync_playwright() as p:
     b=p.chromium.launch();W,H=(int(sys.argv[2]),int(sys.argv[3])) if len(sys.argv)>3 else (393,852);g=b.new_page(viewport={'width':W,'height':H});er=[];g.on('pageerror',lambda e:er.append(str(e)[:300]))
     g.add_init_script("localStorage.setItem('tt_job_snd','0');localStorage.setItem('tt_job_no3d','1')");g.goto('http://localhost:8811/index.html#job');g.wait_for_timeout(1200);J=g.evaluate
     J("()=>{const F=__tj.FD;F.nm='Test';F.qn=20;F.n.up=1;F.stg=6;F.own=['03','09','02','04','07','05','12','08','11'];F.dr=['ron','imran','kyle','shaz','bev','dean','gary','marek'];__tj.TJ.ui.over=''}")
-    ks=J("Object.keys(__tj.GJB)");tot=0;lens=[0,0,0];odds={}
+    ks=J("Object.keys(__tj.GJB)");tot=0;lens=[0,0,0];odds={};sorts={}
     for k in ks:
         if k=='hire':J("__tj.FD.dr=['ron','imran','kyle']")
         D=J("([k,n])=>{const o=[];for(let i=0;i<n;i++)o.push(__tj.GJB[k].gen());return o}",[k,N])
@@ -100,9 +147,12 @@ with sync_playwright() as p:
             if j['fm']=='rows':
                 rows(j);odds.setdefault(k,[0,0]);odds[k][0 if j['bad']<0 else 1]+=1
                 if j['bad']>=0 and not j['why']:no(k,'no reason',j)
+            elif j['fm']=='sort':
+                S=j['S'];sorts[k]=sorts.get(k,set())|{x[0] for x in S}
+                if len(S)!=4 or len({x[0] for x in S})!=4 or len({x[1] for x in S})<2 or any(not x[2] or not 0<=x[1]<len(j['B']) for x in S):no(k,'sort',j)
             else:
                 pick(j)
-                if k not in('hire','price','load','fs','clm','rota','route'):
+                if k not in('hire','price','load','fs','clm','rota','route','pts','spd','late','room','wide','gbh','bid','ban'):
                     L=sorted(len(o[0]) for o in j['O']);r=[len(o[0]) for o in j['O'] if o[2]][0];lens[0]+=1;lens[1]+=r==L[-1];lens[2]+=r==L[0]
         if k=='hire':J("__tj.FD.dr=['ron','imran','kyle','shaz','bev','dean','gary','marek']")
         if len(sys.argv)>3:  # on screen, before and after
@@ -110,9 +160,10 @@ with sync_playwright() as p:
                 J("([k,n])=>{const F=__tj.FD;if(k==='hire')F.dr=['ron','imran','kyle'];F.jb=[__tj.GJB[k].gen()];__tj.fmClick('fjob','0',document.body)}",[k,t]);f=J(FIT)
                 if f:no(k,'fit',f)
                 if t<1:g.wait_for_timeout(80);g.screenshot(path=f'/tmp/rv/s/{sys.argv[4]}_{k}.png')
-                J("t=>{const j=__tj.fmJob(),r=j.fm==='rows'?(j.bad<0?'ok':j.bad):j.O.findIndex(o=>o[2]),w=j.fm==='rows'?(j.bad<0?0:'ok'):j.O.findIndex(o=>!o[2]);__tj.fmClick('fjt',''+(t%2?w:r),document.body)}",t);f=J(FIT)
+                J("t=>{const j=__tj.fmJob(),r=j.fm==='rows'?(j.bad<0?'ok':j.bad):j.fm==='sort'?0:j.O.findIndex(o=>o[2]),w=j.fm==='rows'?(j.bad<0?0:'ok'):j.fm==='sort'?0:j.O.findIndex(o=>!o[2]);if(j.fm==='sort'){j.S.forEach((x,i)=>__tj.fmClick('fjs',i+'.'+(t%2&&i<2?(x[1]+1)%j.B.length:x[1]),document.body));__tj.fmClick('fjt','go',document.body);return}__tj.fmClick('fjt',''+(t%2?w:r),document.body)}",t);f=J(FIT)
                 if f:no(k,'fit after',f)
                 if t==1:g.wait_for_timeout(80);g.screenshot(path=f'/tmp/rv/s/{sys.argv[4]}_{k}x.png')
+    print('sorts, lines each:',{k:len(v) for k,v in sorts.items()})
     print('dealt',tot,'nothing wrong with it:',{k:round(v[0]/sum(v),2) for k,v in odds.items()},'right one longest %d%% shortest %d%%'%(100*lens[1]/lens[0],100*lens[2]/lens[0]))
     for k,v in list(bad.items())[:12]:print('FAIL',k,str(v)[:420])
     print('ALL PASS' if not bad and not er else 'PROBLEMS','errors',er[:3]);b.close()
