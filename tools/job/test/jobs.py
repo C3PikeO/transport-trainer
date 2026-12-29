@@ -50,7 +50,7 @@ def rows(j):
            'slip':lambda n,t:(n=='Pay' and float(re.search(r'£([\d.]+)',t)[1])<12.71 or n=='Holiday' and int(t.split()[0])<28 or n=='Pension' and 'Only' in t or n=='Weekly hours' and 'opt out' in t or n=='Right to work' and 'first week' in t or n=='Insurance for staff' and not t.startswith('£5') or n=='Payslip' and t.startswith('A text')),
            'agd':lambda n,t:(t.startswith('"') or t.startswith('After his') or t.startswith('Nobody') or n=='His pay' and int(re.search(r'Week (\d+)',t)[1])>12 and 'less' in t),
            'trm':lambda n,t:(n=='Price' and 'fixed' in t or n=='Waiting' and 'as long' in t or n=='Damage' and 'full value' in t or n=='The run' and 'Aberdeen' in t or n in('Payment','Service') and t.startswith('"') or n=='Weight' and '30' in t),
-           'coy':lambda n,t:(t=='None yet' or "hasn't" in t or "isn't listed" in t or 'sole trader' in t or 'after 3 months' in t or 'anybody' in t),
+           'coy':lambda n,t:(t=='None yet' or "hasn't" in t or "Nobody's told" in t or 'sole trader' in t or 'after 3 months' in t or 'anybody' in t),
            'gmr':lambda n,t:(n=='Passport' and ('11 years' in t or 'in 2 months' in t) or n=='Days in the EU' and int(t.split()[0])+int(re.search(r'trip is (\d+)',t)[1])>90 or n=='GMR' and t.startswith('"') or n=='Security checklist' and 'Blank' in t or n=="Operator's licence" and 'drawer' in t or n=='Trailer' and 'Never' in t)}[k]
         w=[i for i,r in enumerate(L) if B(r[0],r[1])]
     want=[] if b<0 else [b]

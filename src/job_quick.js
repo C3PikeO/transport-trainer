@@ -98,7 +98,7 @@ function qkDawn(t,f){const r=tjQ("#tj");let e=tjQ("#qkdn");if(e)e.remove();e=doc
 // ---------- into the front page
 // the shift number people see: counted since this firm started. FD.qn also has the ones from before the yard was reset
 const fmSh=()=>(FD.n.sh||0)+1;
-const QKCTA=()=>{if(cpOn())return cpCTA();if(azOn())return azCTA();const k=qkNextK(),B=tjBtn("fkstart",`${FD.qn?`Start shift ${fmSh()}`:"Start"}<small>${!FD.qn?"Drivers are waiting for their keys":(k==="gate"?"At the gate":(FD.kd[k]?"":"New: ")+QKK[k].n)+(qdOpen()?"":". 2 minutes")}</small>`,"pri wide");return qdOpen()?`<div class="qk2">${B}${tjBtn("fkday",`Today's shift<small>${qdExam()!==null?"Exam in "+qdExam()+" days":"Pays 3 times as much"}</small>`,"wide zday")}</div>`:B};
+const QKCTA=()=>{if(cpOn())return cpCTA();if(azOn())return azCTA();const k=qkNextK(),B=tjBtn("fkstart",`${FD.qn?`Start shift ${fmSh()}`:"Start"}<small>${!FD.qn?"Drivers are waiting for their keys":(k==="gate"?"At the gate":(FD.kd[k]?"":"New: ")+QKK[k].n)+(qdOpen()?"":". 2 minutes")}</small>`,"pri wide");return qdOpen()?`<div class="qk2">${B}${qdBtn()}</div>`:B};
 {const _t=tjTitle;tjTitle=function(){return qkQ()?qkHTML():_t()}}
 {const _b=tjBg0;tjBg0=()=>{const q=qkQ();if(!q||!Y3)return _b();const c=q.st==="go"&&qkC();return `<div class="ytags">${c&&c.v&&c.a!=="go"&&!(c.ty&&QTY[c.ty].nt)?`<button type="button" class="yt qkn" data-i="${qkYI(c.v)}" data-tj="stay"><b>${qkNo(c.v)}</b></button>`:""}</div>`}}
 {const _h=fmHud;fmHud=function(){return qkQ()?qkHud():_h()}}

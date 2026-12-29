@@ -83,3 +83,9 @@ ED.para("biz","Types of business","**Limited liability partnership (LLP):** a pa
 ED.para("adplt","Hazard identification numbers and GB codes","**Three digits:** read them one at a time. **268** is a gas (2) that's toxic (6) and corrosive (8), such as ammonia. **23** is a gas that burns.");
 ED.para("adcard","The modules","**In units:** the core module on the initial course is **12** units of 45 minutes, which is **9 hours**. On a refresher course the core is **6** units.");
 ED.para("tmsys","The compliance calendar","**Give it enough time.** The traffic commissioners' starting point is **4 to 8** hours a week for 3 to 5 vehicles, and **12 to 20** for 11 to 14. Trailers can add to it.");
+// ---------- 29 Dec 2026 sweep: tested (or wrong) until now
+ED.para("cost","Costing a job","**Markup or margin?** Markup is added to the **cost**: £400 + 20% = £480. Margin is a share of the **price**, so divide: £400 ÷ (1 - 0.20) = **£500**. The £100 profit is 20% of £500.");
+ED.para("cust","Pricing a job","**Asked for a 20% margin?** Divide the cost by 0.80, don't add 20%. £400 ÷ 0.80 = **£500**. See the vehicle costs lesson.");
+ED.para("border","Clandestine entrants","**The Civil Penalty Accreditation Scheme** is free. Hauliers who show they have good security systems can join, and members may get up to **50%** off the starting point of a penalty.");
+ED.para("data","The ICO fee","**How much:** **£52** a year up to 10 staff or £632,000 turnover, **£78** up to 250 staff or £36 million, and **£3,763** above that.");
+ED.para("dgpi","Using a packing instruction","**Leave room (4.1.1.4):** whichever instruction you use, liquid mustn't completely fill a packaging at **55°C**. An IBC takes no more than **98%** at **50°C**.");
