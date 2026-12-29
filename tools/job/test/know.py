@@ -14,7 +14,7 @@ with sync_playwright() as p:
     J("""()=>{const F=__tj.FD;F.nm='Test';F.qn=9;F.ng=9;F.n.sh=3;F.n.up=2;F.b=50000;F.g=__tj.GOL[1].length;__tj.TJ.ui.over='';__tj.tjPaint()}""")
     S=J("()=>__tj.fmStep()");ck(S['k']=='know' and S['of']==8 and S['n']==0,'step',S);shot('front')
     J("()=>__tj.fmClick('fup2','',document.body)");ck(J("()=>__tj.FD.stg")==1,'moved up without the topics')
-    J("()=>__tj.fmClick('ftest','',document.body)");ck(J("()=>!__tj.FX.ts.real"),'test counts too early');J("()=>{__tj.TJ.ui.over='';__tj.tjPaint()}")
+    J("()=>__tj.fmClick('ftest','',document.body)");ck(J("()=>!__tj.FX.ts"),'a test before anything was taught');J("()=>{__tj.TJ.ui.over='';__tj.tjPaint()}")
     J("()=>__tj.fmClick('fgrow','st',document.body)");shot('stage');J("()=>__tj.fmClick('fgrow','tp',document.body)");shot('topics')
     g.click('#tjover [data-tj=fround]') if g.query_selector('#tjover [data-tj=fround]') else bad.append('no button on Topics')
     PLAY="""miss=>{const Q=__tj.qk.Q(),ids=[],n0=__tj.FD.n.sh;while(Q.st==='go'){const c=Q.L[Q.i];if(c.ty!=='ask')throw 'not a question';ids.push([c.q.id,c.q.t]);__tj.fmClick('fkt',String(Math.random()<miss?1:0),document.body);__tj.qk.next()}return{ids,sh:__tj.FD.n.sh-n0,st:Q.st}}"""
@@ -23,7 +23,7 @@ with sync_playwright() as p:
     while J("()=>__tj.fmStep().k")=='know' and n<40:
         J("()=>__tj.fmClick('fround','',document.body)");J(PLAY,.1);n+=1
     ck(n<12,'too many rounds',n);ck(J("()=>[__tj.FD.qn,__tj.FD.n.sh]")==sh,'a round counted as a shift');shot('done')
-    J("()=>__tj.fmClick('fkquit','',document.body)");ck(J("()=>__tj.fmStep().k")=='test','not the test next');J("()=>__tj.fmClick('ftest','',document.body)");ck(J("()=>__tj.FX.ts.real"),'test should count')
+    J("()=>__tj.fmClick('fkquit','',document.body)");ck(J("()=>__tj.fmStep().k")=='test','not the test next');J("()=>__tj.fmClick('ftest','',document.body)");ck(J("()=>__tj.FX.ts.real&&__tj.FX.ts.L.length===10"),'test should count');ck(J("()=>__tj.FX.ts.L.every(x=>__tj.know.taught(x.q)&&__tj.GST[1].tk.includes(x.q.t))"),'untaught question in the test')
     J("()=>{__tj.TJ.ui.over='';__tj.FX.ts=null;__tj.tjPaint()}")
     # a topic that goes wrong drops back, and comes back with one right answer
     r=J("()=>{const K=__tj.know,k='olic',t=__tj.FD.tp[k];t[0]=5;t[2]=0;const a=K.fmKnow(k),b=K.fmGot(k);t[0]++;t[2]=1;return[a,b,K.fmKnow(k)]}");ck(r==[False,2,True],'a miss',r)

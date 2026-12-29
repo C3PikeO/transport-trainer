@@ -155,7 +155,7 @@ with sync_playwright() as p:
                 kinds[a['n']]=kinds.get(a['n'],0)+1;tap('#tjpan [data-tj=fzs]',250);play(.9 if turn%5 else .4);continue
             if s['k']=='know':
                 if J("()=>(window.__r=(window.__r||0)+1)")%7<2:tap('#tjpan [data-tj=fzq]',250);play(1)
-                else:J("c=>{for(const k of __gd.CPD[c].S[__gd.cp.A(c).st].tk)__tj.FD.tp[k]=[3,0,1];__tj.tjPaint()}",c)
+                else:J("c=>{__tj.know.teach(__gd.CPD[c].S[__gd.cp.A(c).st].tk);__tj.tjPaint()}",c)
                 continue
             if s['k']=='test':
                 tap('#tjpan [data-tj=fzt]',250);fail=st==2 and not fails
@@ -165,7 +165,7 @@ with sync_playwright() as p:
                     if t['i']==0:fit('test');ok('10 questions on this step',t['n']==10 and set(t['k'])<=set(J("c=>__gd.CPD[c].S[__gd.cp.A(c).st].tk",c)),t['k'])
                     J("v=>__tj.fmClick('fta',String(v),document.body)",1 if fail else 0);J("()=>__tj.fmClick('ftn','',document.body)")
                 g.wait_for_timeout(200);fit('testend');now=J("c=>__gd.cp.A(c).st",c)
-                if fail:fails=1;ok('a failed test stays put',now==st,now);shot('fail_'+c);tap('#tjover [data-tj=fover]',200);J("c=>{for(const k of __gd.CPD[c].S[2].tk)__tj.FD.tp[k]=[3,0,1];__tj.tjPaint()}",c);continue
+                if fail:fails=1;ok('a failed test stays put',now==st,now);shot('fail_'+c);tap('#tjover [data-tj=fover]',200);J("c=>{__tj.know.teach(__gd.CPD[c].S[2].tk);__tj.tjPaint()}",c);continue
                 ok('test opens the next step',now==st+1,now);tap('#tjover [data-tj=fzup]',250);fit('stepup');shot(f'up_{c}{now}');tap('#tjover .tjb',250)
         ok('through the steps',J("c=>__gd.cp.A(c).st",c)==ns+1,c);ok('every kind played',len(kinds)==J("c=>Object.keys(__gd.CPD[c].K).length",c),kinds);ok('earns more',J("__gd.cp.mul()")>mul*1.6,[mul,J("__gd.cp.mul()")]);print(c,'shifts',kinds)
         # ---- gold opens, and each practice paper opens and comes back

@@ -112,7 +112,7 @@ with sync_playwright() as p:
     J("()=>{const F=__tj.FD;Object.assign(F,{nm:'Kestrel',qn:4,b:500,own:['03'],dr:['ron']});F.n.up=1;F.n.sh=3;__tj.TJ.ui.over='';__tj.tjPaint()}")
     def shot(n):
         if pics:g.wait_for_timeout(250);g.screenshot(path=f'/tmp/rv/s/{tag}_{n}.png')
-    FIT="""()=>{const o=[],V=[...document.querySelectorAll('#tjpan .ydk,#tjover .tjsh2,#tjlrn .tjsh2')].filter(e=>e.getBoundingClientRect().width);for(const v of V){const R=v.getBoundingClientRect();if(R.right>innerWidth+1||R.left<-1)o.push('box '+v.className);v.querySelectorAll('button,b,p,span,h2,h3,small,em').forEach(e=>{const r=e.getBoundingClientRect();if(!r.width||e.closest('svg,.fmdk'))return;if(r.right>R.right+1||r.left<R.left-1)o.push('out '+e.textContent.slice(0,40));if(e.scrollWidth>e.clientWidth+2&&getComputedStyle(e).display!=='inline')o.push('wide '+e.textContent.slice(0,40))})}const q=document.querySelector('#tjpan .qkc');if(q){const r=q.getBoundingClientRect();if(r.top<48)o.push('under the top bar '+Math.round(r.top));if(r.bottom>innerHeight+1)o.push('off the bottom')}return[...new Set(o)].slice(0,5)}"""
+    FIT="""()=>{const o=[],V=[...document.querySelectorAll('#tjpan .ydk,#tjover .tjsh2,#tjlrn .tjsh2')].filter(e=>e.getBoundingClientRect().width);for(const v of V){const R=v.getBoundingClientRect();if(R.right>innerWidth+1||R.left<-1)o.push('box '+v.className);v.querySelectorAll('button,b,p,span,h2,h3,small,em').forEach(e=>{const r=e.getBoundingClientRect();if(!r.width||e.closest('svg,.fmdk'))return;if(r.right>R.right+1||r.left<R.left-1)o.push('out '+e.textContent.slice(0,40));if(e.scrollWidth>e.clientWidth+2&&getComputedStyle(e).display!=='inline')o.push('wide '+e.textContent.slice(0,40))})}const q=document.querySelector('#tjpan .qkc');if(q){const r=q.getBoundingClientRect();if(r.top<(document.querySelector('#tj.dk')?0:48))o.push('under the top bar '+Math.round(r.top));if(r.bottom>innerHeight+1)o.push('off the bottom')}return[...new Set(o)].slice(0,5)}"""
     def fit(n):
         r=J(FIT)
         if r:g.wait_for_timeout(500);r=J(FIT)  # not while it slides in
@@ -177,7 +177,7 @@ with sync_playwright() as p:
             if turn%2 or True:
                 # finish the topics off quickly after two real rounds
                 if J("()=>(window.__r=(window.__r||0)+1)")%6<2:tap('#tjpan [data-tj=fazq]',250);play(1)
-                else:J("()=>{for(const k of __az.AZS[__az.AZ().st].tk)__tj.FD.tp[k]=[3,0,1];__tj.tjPaint()}")
+                else:J("()=>{__tj.know.teach(__az.AZS[__az.AZ().st].tk);__tj.tjPaint()}")
             continue
         if s['k']=='test' or a['st']==7:
             if a['st']==7:J("()=>{const m=['core','pkg','tnk','cls'].find(k=>!((__az.AZ().ex[k]||0)>=11));__tj.fmClick('fazx',m,document.body)}")
@@ -190,7 +190,7 @@ with sync_playwright() as p:
                 if t['i']==0:fit('test');shot(f'test{a["st"]}')
                 J("v=>__tj.fmClick('fta',String(v),document.body)",1 if fail else 0);J("()=>__tj.fmClick('ftn','',document.body)")
             g.wait_for_timeout(200);fit('test end');shot(f'testend{a["st"]}');now=J("__az.AZ().st")
-            if fail:ok('a failed test stays put',now==2);tap('#tjover [data-tj=fover]',200);J("()=>{for(const k of __az.AZS[2].tk)__tj.FD.tp[k]=[3,0,1];__tj.tjPaint()}");continue
+            if fail:ok('a failed test stays put',now==2);tap('#tjover [data-tj=fover]',200);J("()=>{__tj.know.teach(__az.AZS[2].tk);__tj.tjPaint()}");continue
             if a['st']<7:ok('test opens the next step',now==a['st']+1,now);tap('#tjover [data-tj=fazup]',250);fit('step up');shot(f'up{now}')
             tap('#tjover .tjb',250);continue
     ok('finished',J("__az.AZ().st")==8,J("JSON.stringify(__az.AZ())"));ok('every kind played',len(kinds)==12,kinds);print('shifts',kinds,'earns',J("__az.azMul()"))

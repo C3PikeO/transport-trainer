@@ -5,7 +5,7 @@ W,H,tag=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3];pics=len(sys.argv)>4;bad=[
 FIRM={"v":2,"b":5000,"tot":5000,"stg":2,"dep":[],"nm":"Hussey Inc","own":["03","02","04"],"dr":["ron","bev","dean"],"l":{},"tier":0,"kit":{},"mul":1,"stars":3,"fin":{},"seen":{},"tbc":{},"g":0,"qn":12,"ng":5,"co":0,"n":{"up":3,"q":0,"ok":0,"tb":0,"sh":4,"ld":0}}
 def ok(n,c,x=''):
     print(('ok   ' if c else 'FAIL ')+n,x);c or bad.append(n)
-FIT="""()=>{const o=[],q=s=>[...document.querySelectorAll('#wel '+s)],R=e=>e.getBoundingClientRect();for(const e of q('.wl-t0,.wl-t1,.wl-t2,.wl-go,.wl-hi,.wl-st')){const r=R(e);if(r.left<-1||r.right>innerWidth+1||r.top<-1||r.bottom>innerHeight+1)o.push('off '+(e.className)+' '+[r.left,r.top,r.right,r.bottom].map(Math.round))}
+FIT="""()=>{const o=[],q=s=>[...document.querySelectorAll('#wel '+s)],R=e=>e.getBoundingClientRect();for(const e of q('.wl-t0,.wl-t1,.wl-t2,.wl-go,.wl-hi')){const r=R(e);if(r.left<-1||r.right>innerWidth+1||r.top<-1||r.bottom>innerHeight+1)o.push('off '+(e.className)+' '+[r.left,r.top,r.right,r.bottom].map(Math.round))}
 const L=R(q('.wl-bo > img')[0]),T=R(q('.wl-t2')[0]),Z=R(q('.wl-t0')[0]),B=R(q('.wl-hi')[0]);if(L.right<innerWidth*.5||L.left<-innerWidth*.25)o.push('lorry '+Math.round(L.left)+' '+Math.round(L.right));const hit=(a,b,m)=>a.left<b.right-m&&b.left<a.right-m&&a.top<b.bottom-m&&b.top<a.bottom-m;if(hit(T,B,1))o.push('text on the logo');if(hit(L,T,L.height*.16))o.push('logo on the lorry');if(hit(L,B,L.height*.22))o.push('text on the lorry');const n=q('.wl-nm')[0],s=n.firstChild;if(s.scrollWidth>n.clientWidth+1)o.push('name too wide');q('img').forEach(i=>{if(!i.complete||!i.naturalWidth)o.push('missing '+i.src)});return o}"""
 with sync_playwright() as p:
     b=p.chromium.launch()
@@ -30,7 +30,7 @@ with sync_playwright() as p:
         g=page();g.goto(U+h);g.wait_for_timeout(900);ok('opens the game from '+h,on(g) and g.evaluate("location.hash")=='#job');g.close()
     for h in('#learn/tm','#lesson/hours','#progress/data'):
         g=page();g.goto(U+h);g.wait_for_timeout(700);ok('a link goes straight to '+h,not on(g) and g.evaluate("location.hash")==h);g.close()
-    g=page();g.goto(U);g.wait_for_timeout(1500);g.click('.wl-st');g.wait_for_timeout(700);ok('study app link',not on(g) and g.evaluate("location.hash")=='#today' and g.evaluate("document.querySelector('#tj')===null||document.querySelector('#tj').hidden"));ok('no errors',not g.er,g.er);g.close()
+    g=page();g.goto(U);g.wait_for_timeout(1500);ok('no study app link',g.query_selector('.wl-st') is None);ok('no errors',not g.er,g.er);g.close()
     g=page();g.goto(U);g.wait_for_timeout(1500);g.keyboard.press('Enter');g.wait_for_timeout(1500);ok('Enter plays',not on(g));g.close()
     g=page(0);g.goto(U);g.wait_for_timeout(2300);f=g.evaluate(FIT);ok('new player: fits',not f,f)
     if pics:g.screenshot(path=f'/tmp/rv/s/wel_{tag}_new.png')

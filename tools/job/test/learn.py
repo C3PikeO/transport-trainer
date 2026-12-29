@@ -59,7 +59,7 @@ with sync_playwright() as p:
         for i in range(n):
             J("([k,i])=>{__tj.FX.tb={k,i,v:'02',L:TJ3D.TRB[k].v[i].o};__tj.TJ.ui.over='ftb';__tj.tjPaint()}",[k,i]);use(f'tb_{k}{i}')
     J("()=>{__tj.FX.tb=null;__tj.TJ.ui.over='';__tj.tjPaint()}")
-    J("()=>{__tj.fmClick('ftest','')}");ck((g.query_selector('.lrnb') is None)==J("()=>__tj.FX.ts.real"),'test button')
+    J("()=>{__tj.know.teach(__tj.know.fmStTk());__tj.fmClick('ftest','')}");ck((g.query_selector('.lrnb') is None)==J("()=>__tj.FX.ts.real"),'test button')
     if g.query_selector('.lrnb'):use('test')
     J("()=>{__tj.FX.ts=null;__tj.TJ.ui.over='';__tj.tjPaint()}")
     for s in range(1,7):

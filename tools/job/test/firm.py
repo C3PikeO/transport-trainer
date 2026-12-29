@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 W,H,tag=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3];pics=len(sys.argv)>4;bad=[]
 def ok(n,c,x=''):
     if not c:bad.append(n);print('FAIL',n,str(x)[:300])
-FIT="""()=>{document.getAnimations().forEach(a=>{try{if(a.effect.getTiming().iterations!==Infinity)a.finish()}catch(e){}});const r=[];document.querySelectorAll('#tjover *,#tjpan *,#tjhud *').forEach(e=>{if(e.closest('svg'))return;const b=e.getBoundingClientRect();if(!b.width||e.closest('.yhand')||e.matches('.yhand'))return;if(b.left<-1||b.right>innerWidth+1)r.push('off '+(e.className||e.tagName)+' '+e.textContent.slice(0,30));const c=getComputedStyle(e);if(!e.children.length&&e.scrollWidth>e.clientWidth+2&&c.display!=='inline')r.push('clip '+e.textContent.slice(0,40));if(!e.children.length&&e.textContent.trim()&&parseFloat(c.fontSize)<11)r.push('tiny '+e.textContent.slice(0,20))});const t=document.querySelector('#tj').innerText;if(/undefined|NaN|\\bnull\\b(?! and void)|\\[object/.test(t))r.push('bad text '+t.match(/.{20}(undefined|NaN|null|\\[object).{10}/)?.[0]);const d=document.querySelector('#tjpan .ydock');if(d&&!document.querySelector('#tjover').textContent&&d.getBoundingClientRect().top<(innerHeight<500?50:innerHeight*.36))r.push('dock too tall '+Math.round(d.getBoundingClientRect().top));return [...new Set(r)].slice(0,4)}"""
+FIT="""()=>{document.getAnimations().forEach(a=>{try{if(a.effect.getTiming().iterations!==Infinity)a.finish()}catch(e){}});const r=[];document.querySelectorAll('#tjover *,#tjpan *,#tjhud *').forEach(e=>{if(e.closest('svg'))return;const b=e.getBoundingClientRect();if(!b.width||e.closest('.yhand')||e.matches('.yhand'))return;if(b.left<-1||b.right>innerWidth+1)r.push('off '+(e.className||e.tagName)+' '+e.textContent.slice(0,30));const c=getComputedStyle(e);if(!e.children.length&&e.scrollWidth>e.clientWidth+2&&c.display!=='inline')r.push('clip '+e.textContent.slice(0,40));if(!e.children.length&&e.textContent.trim()&&parseFloat(c.fontSize)<11)r.push('tiny '+e.textContent.slice(0,20))});const t=document.querySelector('#tj').innerText;if(/undefined|NaN|\\bnull\\b(?! and void)|\\[object/.test(t))r.push('bad text '+t.match(/.{20}(undefined|NaN|null|\\[object).{10}/)?.[0]);const d=document.querySelector('#tjpan .ydock'),dk=document.querySelector('#tj.dk');if(d&&dk&&d.scrollHeight>d.clientHeight+3)r.push('panel scrolls '+(d.scrollHeight-d.clientHeight));if(d&&!dk&&!document.querySelector('#tjover').textContent&&d.getBoundingClientRect().top<(innerHeight<500?50:innerHeight*.36))r.push('dock too tall '+Math.round(d.getBoundingClientRect().top));return [...new Set(r)].slice(0,4)}"""
 OWN=['03','09','02','04','07','05','12','08','11'];DRV=['ron','imran','kyle','shaz','bev','dean','gary','marek'];CAP=[0,1,4,9,9,9,9]
 with sync_playwright() as p:
     b=p.chromium.launch();er=[]
@@ -63,10 +63,10 @@ with sync_playwright() as p:
             if not x[1]:ok('goal can be done',False,(s,x));J("__tj.FD.g++")
             else:go(g,'fgoal')
             k+=1
-        ok('then the topics',J("__tj.fmStep().k")=='know');fit(g,'topics next');J("()=>{__tj.know.fmStTk().forEach(k=>__tj.FD.tp[k]=[3,0,1])}")
+        ok('then the topics',J("__tj.fmStep().k")=='know');fit(g,'topics next');J("()=>{__tj.know.teach(__tj.know.fmStTk())}")
         ok('then the test',J("__tj.fmStep().k")=='test');fit(g,'test next')
         for good in(0,1):
-            go(g,'ftest');N=J("__tj.FX.ts.L.length");ok('test size',N==(20 if s==6 else 10));ok('no question twice',J("new Set(__tj.FX.ts.L.map(x=>x.q.id)).size")==N);ok('right topics',s==6 or J("s=>__tj.FX.ts.L.every(x=>__tj.GST[s].tk.includes(x.q.t))",s))
+            go(g,'ftest');N=J("__tj.FX.ts.L.length");ok('test size',N==(20 if s==6 else 10));ok('only taught questions',J("__tj.FX.ts.L.every(x=>__tj.know.taught(x.q))"));ok('no question twice',J("new Set(__tj.FX.ts.L.map(x=>x.q.id)).size")==N);ok('right topics',s==6 or J("s=>__tj.FX.ts.L.every(x=>__tj.GST[s].tk.includes(x.q.t))",s))
             for i in range(N):
                 if i<3 or s==6:fit(g,'test q')
                 go(g,'fta:'+('0' if good or i%3==0 else '1'))
@@ -74,7 +74,7 @@ with sync_playwright() as p:
                 if i==1:shot(g,f't{s}')
                 go(g,'ftn')
             if not good:ok('back to the topics',J("__tj.fmStep().k")=='know' and 'Practise what you missed' in g.inner_text('#tjover'))
-            J("()=>{__tj.know.fmStTk().forEach(k=>__tj.FD.tp[k]=[3,0,1])}")
+            J("()=>{__tj.know.teach(__tj.know.fmStTk())}")
             fit(g,'test end');shot(g,f'te{s}{good}');ok('pass or fail',J("s=>!!__tj.FD.ts[s]",s)==bool(good));go(g,'fover')
         if s<6:
             J("()=>{__tj.FD.b=0}");go(g,'fup2');ok('needs the money',J("__tj.FD.stg")==s);J("()=>{__tj.FD.b=1e13}");go(g,'fup2');ok('moved up',J("__tj.FD.stg")==s+1);fit(g,f'up {s+1}');shot(g,f'up{s+1}')

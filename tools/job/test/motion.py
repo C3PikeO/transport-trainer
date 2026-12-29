@@ -16,10 +16,12 @@ while(idle?n<secs*60:shifts<14&&n<60*900){n++;clk+=1000/60;for(let k=TQ.length-1
  // do two moving lorries ever overlap?
  for(let i=0;i<s.length;i++)if(s[i])for(let j=i+1;j<s.length;j++)if(s[j]){const A=Y.at(i,Y.T),B=Y.at(j,Y.T);if(A&&B&&(A.r||B.r)&&Y.close(A,B,1.7)){R.hits++;const a=Y.st(i,Y.now(i)),b=Y.st(j,Y.now(j)),k=(a.o?'out':a.r?'in':'rev')+(a.m||0)+'/'+(b.o?'out':b.r?'in':'rev')+(b.m||0);R.hw=R.hw||{};R.hw[k]=(R.hw[k]||0)+1;R.he=R.he||{};R.he[k]=R.he[k]||[n,i,j,a.s.toFixed(1),b.s.toFixed(1),Y.v[i].lag.toFixed(1),Y.v[j].lag.toFixed(1)]}}}
 Date.now=real;R.frames=n;R.when=R.when.slice(-4);return R}"""
+import os
+VW,VH=map(int,os.environ.get('VP','393x852').split('x'))  # VP=1190x670 for the desktop layout
 with sync_playwright() as p:
     b=p.chromium.launch(args=GL)
     for mode in (sys.argv[1:] or ['front','shift']):
-        g=b.new_page(viewport={'width':393,'height':852});er=[];g.on('pageerror',lambda e:er.append(str(e)[:300]))
+        g=b.new_page(viewport={'width':VW,'height':VH});er=[];g.on('pageerror',lambda e:er.append(str(e)[:300]))
         g.add_init_script("localStorage.setItem('tt_job_snd','0');localStorage.setItem('tt_job_firm',JSON.stringify({v:2,b:5000,tot:5000,stg:3,dep:['rtm'],nm:'Test',own:['03','09','02','04','07','05','12','08','11'],dr:['ron','imran','kyle','shaz','bev','dean','gary','marek'],l:{},tier:1,kit:{},mul:1,stars:0,t:Date.now(),fin:{},seen:{},tbc:{},g:0,qn:12,n:{up:3,q:0,ok:0,tb:0,sh:4,ld:0}}))")
         g.goto('http://localhost:8811/index.html?nw#job');g.wait_for_function("window.__tj&&__tj.Y3&&__tj.Y3()",timeout=60000)
         g.evaluate("window.requestAnimationFrame=()=>0");g.wait_for_timeout(1500)
