@@ -6,7 +6,10 @@ import hashlib,json,re
 # the welcome screen goes first in the page, so it shows while the rest is still arriving. WELV: bump when a picture in job/wel changes
 WELV='2'
 gco=re.search(r'GCO=(\[\[.*?\]\]);',r('job_firm.js')).group(1)
-html=html.replace('__WELCOME__',r('welcome.html').replace('__WELM__',r('welcome_man.json').strip()).replace('__WELV__',WELV).replace('__WELC__',json.dumps([c[0] if c[0]!='#ffc400' else '#b97f00' for c in json.loads(gco)])),1)
+import base64,glob
+# the lorry, its wheels and the name travel inside the page itself, so they can't turn up one at a time on a slow connection
+weli=json.dumps({os.path.basename(f)[:-5]:'data:image/webp;base64,'+base64.b64encode(open(f,'rb').read()).decode() for f in sorted(glob.glob(os.path.join(d,'../job/wel/*.webp'))) if re.match(r'(lorry|wh\d|t\d)\.',os.path.basename(f))})
+html=html.replace('__WELCOME__',r('welcome.html').replace('__WELM__',r('welcome_man.json').strip()).replace('__WELV__',WELV).replace('__WELI__',weli).replace('__WELC__',json.dumps([c[0] if c[0]!='#ffc400' else '#b97f00' for c in json.loads(gco)])),1)
 ver=hashlib.md5(html.encode()).hexdigest()[:10]
 html=html.replace('__VER__',ver)
 open(os.path.join(d,'..','index.html'),'w').write(html)
