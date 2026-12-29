@@ -1,7 +1,7 @@
 # The NEBOSH, DGSA and PRINCE2 chapters: works every kind of round out again with its own rules, checks every lesson, then plays each chapter from the offer to gold with real taps. chap.py W H tag [N] [shots]
 import sys,re,json,random
 from playwright.sync_api import sync_playwright
-W,H,tag=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3];N=int(sys.argv[4]) if len(sys.argv)>4 else 60;pics=len(sys.argv)>5;bad={};U='http://localhost:8811/index.html#job';cnt={}
+W,H,tag=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3];N=int(sys.argv[4]) if len(sys.argv)>4 else 60;pics=len(sys.argv)>5;bad={};U='http://localhost:8811/index.html?nw#job';cnt={}
 def ok(m,c,x=''):
     cnt[m]=cnt.get(m,0)+1
     if not c:

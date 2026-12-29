@@ -23,7 +23,7 @@ return{rows,out,end:[FD.stg,Math.round(act/60),G.fmStep().t,Math.round(FD.b),Mat
 with sync_playwright() as p:
     b=p.chromium.launch();g=b.new_page(viewport={'width':393,'height':852});er=[];g.on('pageerror',lambda e:er.append(str(e)[:300]))
     g.add_init_script("localStorage.setItem('tt_job_snd','0');localStorage.setItem('tt_job_no3d','1')")
-    g.goto('http://localhost:8811/index.html#job');g.wait_for_timeout(1200);g.set_default_timeout(600000)
+    g.goto('http://localhost:8811/index.html?nw#job');g.wait_for_timeout(1200);g.set_default_timeout(600000)
     r=g.evaluate(JS,[float(sys.argv[1]),len(sys.argv)>3])
     for x in r['rows']:print(x)
     for x in r['out']:print(*x)

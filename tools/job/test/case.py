@@ -25,7 +25,7 @@ def recalc(k,g):
 FIT=re.search(r'FIT="""(.*?)"""',open('/home/claude/transport-trainer/tools/job/test/firm.py').read(),re.S)[1].replace('\\\\','\\')
 with sync_playwright() as p:
     b=p.chromium.launch();g=b.new_page(viewport={'width':W,'height':H});er=[];g.on('pageerror',lambda e:er.append(str(e)[:300]))
-    g.add_init_script("localStorage.setItem('tt_job_snd','0');localStorage.setItem('tt_job_no3d','1')");g.goto('http://localhost:8811/index.html#job');g.wait_for_timeout(1000);J=g.evaluate
+    g.add_init_script("localStorage.setItem('tt_job_snd','0');localStorage.setItem('tt_job_no3d','1')");g.goto('http://localhost:8811/index.html?nw#job');g.wait_for_timeout(1000);J=g.evaluate
     J("()=>{const F=__tj.FD;Object.assign(F,{nm:'Kestrel',qn:20,own:['03','09'],dr:['ron','shaz']});F.n.up=1;__tj.TJ.ui.over='';__tj.tjPaint()}")
     tap=lambda a:J("a=>{let e=document.querySelector('[data-tj=\"'+a+'\"]'),n=0;if(!e){e=document.createElement('button');e.dataset.tj=a;document.querySelector('#tj').appendChild(e);n=1}e.click();if(n)e.remove()}",a)
     fit=lambda n:(lambda f:ok('fit '+n,not f,f))(J(FIT));seen={}

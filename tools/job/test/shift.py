@@ -37,7 +37,7 @@ def wrong(k,t,a):  # is this fact a reason to stop? worked out from the words al
 FIT="""()=>{document.getAnimations().forEach(a=>{try{a.finish()}catch(e){}});const r=[];document.querySelectorAll('.qkc,.qkc *,#tjhud *,.qkh').forEach(e=>{const b=e.getBoundingClientRect();if(!b.width||e.closest('.yhand,svg')||e.matches('.yhand'))return;if(b.left<-1||b.right>innerWidth+1||b.bottom>innerHeight+1)r.push('off '+(e.className||e.tagName)+' '+e.textContent.slice(0,30));if(!e.children.length&&e.scrollWidth>e.clientWidth+2&&getComputedStyle(e).display!=='inline')r.push('clip '+e.textContent.slice(0,30))});const c=document.querySelector('.qkc');if(c&&c.getBoundingClientRect().top<(innerHeight<500?0:58))r.push('card too tall '+Math.round(c.getBoundingClientRect().top));return [...new Set(r)].slice(0,4)}"""
 with sync_playwright() as p:
     b=p.chromium.launch();g=b.new_page(viewport={'width':W,'height':H});er=[];g.on('pageerror',lambda e:er.append(str(e)[:300]))
-    g.add_init_script("localStorage.setItem('tt_job_snd','0');localStorage.setItem('tt_job_no3d','1')");g.goto('http://localhost:8811/index.html#job');g.wait_for_timeout(900);J=g.evaluate
+    g.add_init_script("localStorage.setItem('tt_job_snd','0');localStorage.setItem('tt_job_no3d','1')");g.goto('http://localhost:8811/index.html?nw#job');g.wait_for_timeout(900);J=g.evaluate
     OWN=['03','09','02','04','07','05','12','08','11'];DRV=['ron','imran','kyle','shaz','bev','dean','gary','marek'];D=[]
     for stg,own,xk,ns in [(1,1,0,(1,2,3,9,14)),(2,2,0,(4,9)),(2,3,0,(5,12)),(2,4,0,(6,11)),(3,5,1,(12,13)),(3,7,2,(14,15)),(4,8,3,(16,17)),(5,9,6,(20,21)),(5,9,9,(26,27)),(6,9,9,(30,31))]:
         J("([s,o,d,x])=>{const F=__tj.FD;F.stg=s;F.own=o;F.dr=d;F.xk=x;F.run=[]}",[stg,OWN[:own],DRV[:min(8,own)],xk])

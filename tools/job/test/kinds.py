@@ -45,7 +45,7 @@ def proof(kk,v,q,doc):  # does this paper prove it? from its words
     if kk=='olic':return h=='Licence record online' and same()
 with sync_playwright() as p:
     b=p.chromium.launch();g=b.new_page(viewport={'width':W,'height':H});er=[];g.on('pageerror',lambda e:er.append(str(e)[:300]+(e.stack or '')[:300]))
-    g.add_init_script("localStorage.setItem('tt_job_snd','0');localStorage.setItem('tt_job_no3d','1')");g.goto('http://localhost:8811/index.html#job');g.wait_for_timeout(900);J=g.evaluate
+    g.add_init_script("localStorage.setItem('tt_job_snd','0');localStorage.setItem('tt_job_no3d','1')");g.goto('http://localhost:8811/index.html?nw#job');g.wait_for_timeout(900);J=g.evaluate
     J("""()=>{const F=__tj.FD;Object.assign(F,{nm:'Kestrel',stg:5,qn:30,ng:30,xk:9,own:['03','09','02','04','07','05','12','08','11'],dr:['ron','imran','kyle','shaz','bev','dean','gary','marek'],dep:['brm','man','rtm','dub']});F.n.up=1;__tj.TJ.ui.over='';__tj.tjPaint()}""")
     cnt={};best={'len':0,'n':0,'short':0}
     # plan

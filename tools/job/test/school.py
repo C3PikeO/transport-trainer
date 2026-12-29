@@ -7,7 +7,7 @@ def ok(m,c,x=''):
 with sync_playwright() as p:
     b=p.chromium.launch();c=b.new_context(viewport={'width':W,'height':H},has_touch=True,is_mobile=W<800);g=c.new_page();er=[];g.on('pageerror',lambda e:er.append(str(e)[:300]));J=g.evaluate
     g.add_init_script("localStorage.setItem('tt_job_snd','0');localStorage.setItem('tt_job_no3d','1')")
-    def load(h='#job'):g.goto('http://localhost:8811/index.html'+h);g.reload();g.wait_for_timeout(900)
+    def load(h='#job'):g.goto('http://localhost:8811/index.html?nw'+h);g.reload();g.wait_for_timeout(900)
     def firm():J("()=>{const F=__tj.FD;Object.assign(F,{nm:'Kestrel',qn:40,ng:40,stg:2,own:['03','09'],dr:['ron','shaz']});__tj.TJ.ui.over='';__tj.tjPaint()}")
     def tap(s,w=450):g.locator('#tj '+s).first.tap();g.wait_for_timeout(w)
     def S(k='v'):return J("k=>{const s=__tj.sch.S();return s?s[k]:null}",k)

@@ -7,7 +7,7 @@ with sync_playwright() as p:
     b=p.chromium.launch();g=b.new_page(viewport={'width':W,'height':H});er=[];n=c=0;first=0;tot=0
     g.on('pageerror',lambda e:er.append(str(e)+str(e.stack)[:300]))
     g.add_init_script("localStorage.setItem('tt_job_tut','1');localStorage.setItem('tt_job_snd','0');localStorage.setItem('tt_job_no3d','1');localStorage.setItem('tt_job_relax','1')")
-    g.goto('http://localhost:8811/index.html#job');g.wait_for_timeout(500);g.evaluate("__tj.story()");g.wait_for_timeout(300);g.evaluate("__tj.TJ.ui.scr='play';__tj.TJ.ui.over='';for(const e of ['cm','h12','pmi07','fake'])__tj.tjEv(e,1)")
+    g.goto('http://localhost:8811/index.html?nw#job');g.wait_for_timeout(500);g.evaluate("__tj.story()");g.wait_for_timeout(300);g.evaluate("__tj.TJ.ui.scr='play';__tj.TJ.ui.over='';for(const e of ['cm','h12','pmi07','fake'])__tj.tjEv(e,1)")
     for id in g.evaluate("Object.keys(__tj.TJT).filter(i=>!/^tut|voicemail/.test(i))"):
         for a in g.evaluate("id=>Object.keys(__tj.TJT[id].n)",id):
             g.evaluate("([id,a])=>{const J=__tj;window.__k=JSON.stringify(J.TJ.s);J.TJ.ui.pan='';J.TJ.ui.doc=null;J.TJ.ui.over='';J.TJ.ui.ins=[];J.tjTalk(id,a)}",[id,a])

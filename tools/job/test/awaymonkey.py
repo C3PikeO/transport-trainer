@@ -10,7 +10,7 @@ with sync_playwright() as p:
     for sd in range(1,int(sys.argv[1])+1):
         g=b.new_page(viewport={'width':[393,320,844,1280][sd%4],'height':[852,568,390,800][sd%4]});er=[];g.on('pageerror',lambda e:er.append(str(e)[:200]))
         g.add_init_script("localStorage.setItem('tt_job_snd','0');localStorage.setItem('tt_job_no3d','1');"+("localStorage.setItem('tt_job_tut','1');" if sd%2 else "")+("localStorage.setItem('tt_job_done1','1');" if sd%3==0 else ""))
-        g.goto('http://localhost:8811/index.html#job');g.wait_for_timeout(500);g.evaluate(WATCH);g.evaluate('__tj.story()');r=g.evaluate(R,[sd,int(sys.argv[2]),AWAY]);w=g.evaluate("[...new Set(__sm.bad)].filter(x=>!/jumped/.test(x))");print(sd,r,'rebuilt or flashed:',w[:6],'errors',er[:2],flush=True)
+        g.goto('http://localhost:8811/index.html?nw#job');g.wait_for_timeout(500);g.evaluate(WATCH);g.evaluate('__tj.story()');r=g.evaluate(R,[sd,int(sys.argv[2]),AWAY]);w=g.evaluate("[...new Set(__sm.bad)].filter(x=>!/jumped/.test(x))");print(sd,r,'rebuilt or flashed:',w[:6],'errors',er[:2],flush=True)
         if 'stuck' in r:g.screenshot(path='/tmp/rv/s/aw%d.png'%sd)
         g.close()
     b.close()

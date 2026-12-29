@@ -8,7 +8,7 @@ with sync_playwright() as p:
     b=p.chromium.launch();c=b.new_context(viewport={'width':W,'height':H},has_touch=True,is_mobile=W<800);g=c.new_page();er=[];g.on('pageerror',lambda e:er.append(str(e)[:300]));J=g.evaluate
     g.add_init_script("localStorage.setItem('tt_job_snd','0');localStorage.setItem('tt_job_no3d','1')")
     def fresh():
-        g.goto('http://localhost:8811/index.html#job');g.reload();g.wait_for_timeout(900);J("()=>{const F=__tj.FD;Object.assign(F,{nm:'Kestrel',qn:40,stg:6,own:['03','09'],dr:['ron','shaz'],pa:null,cs:null});F.n.up=1;__tj.TJ.ui.over='';__tj.tjPaint()}")
+        g.goto('http://localhost:8811/index.html?nw#job');g.reload();g.wait_for_timeout(900);J("()=>{const F=__tj.FD;Object.assign(F,{nm:'Kestrel',qn:40,stg:6,own:['03','09'],dr:['ron','shaz'],pa:null,cs:null});F.n.up=1;__tj.TJ.ui.over='';__tj.tjPaint()}")
     def act(a):J("a=>{const[x,...v]=a.split(':');__tj.fmClick(x,v.join(':'),document.body)}",a)
     def folds(where):
         global n

@@ -5,7 +5,7 @@ W,H,tag=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3];pics=len(sys.argv)>4;bad=[
 GL=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']
 with sync_playwright() as p:
     b=p.chromium.launch(args=GL);g=b.new_page(viewport={'width':W,'height':H});er=[];g.on('pageerror',lambda e:er.append(str(e)[:300]));J=g.evaluate
-    g.add_init_script("localStorage.setItem('tt_job_snd','0')");g.goto('http://localhost:8811/index.html#job');g.wait_for_function("()=>window.__tj&&__tj.Y3&&__tj.Y3()",timeout=60000)
+    g.add_init_script("localStorage.setItem('tt_job_snd','0')");g.goto('http://localhost:8811/index.html?nw#job');g.wait_for_function("()=>window.__tj&&__tj.Y3&&__tj.Y3()",timeout=60000)
     J("()=>{const F=__tj.FD;Object.assign(F,{nm:'Hussey Inc',qn:40,ng:9,stg:1,own:['03'],dr:['ron'],run:[]});F.n.up=1;__tj.TJ.ui.over='';__tj.fm.fmSave()}");g.reload();g.wait_for_function("()=>window.__tj&&__tj.Y3&&__tj.Y3()",timeout=60000)
     YN=['02','03','04','05','07','08','09','11','12']
     def chk(where,own):

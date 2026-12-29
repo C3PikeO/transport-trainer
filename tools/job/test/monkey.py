@@ -5,7 +5,7 @@ with sync_playwright() as p:
     for seed in range(int(sys.argv[1]),int(sys.argv[2])):
         g=b.new_page(viewport={'width':[390,1280,844][seed%3],'height':[844,800,390][seed%3]});er=[];g.on('pageerror',lambda e:er.append(str(e)+(e.stack or '')[:200]))
         g.add_init_script("if(!localStorage.tt_job_seen){localStorage.tt_job_seen=1;if(%d)localStorage.setItem('tt_job_tut','1');localStorage.setItem('tt_job_done1','1')};localStorage.setItem('tt_job_snd','0');localStorage.setItem('tt_job_no3d','1')"%(seed%2))
-        g.goto('http://localhost:8811/index.html#job');g.wait_for_timeout(400)
+        g.goto('http://localhost:8811/index.html?nw#job');g.wait_for_timeout(400)
         r=g.evaluate("""async seed=>{let x=seed*7919+1;const R=()=>(x=(x*16807)%2147483647)/2147483647;const zz=ms=>new Promise(r=>setTimeout(r,ms));const T=__tj.TJ;let ends=0,stuck=0;__tj.story();await zz(650);
         for(let i=0;i<(window.__n||2200);i++){if(location.hash!=='#job'){location.hash='job';await zz(60);const c=document.querySelector('[data-tj=cont]');c?c.click():__tj.story();await zz(20)}
         const L=[...document.querySelectorAll('#tj [data-tj]')].filter(e=>{const d=e.dataset.tj;if(/^(leave|restart|title|tutor|stay|set:|menu|how|weak)/.test(d)&&R()>.03)return false;const b=e.getBoundingClientRect();if(!b.width)return false;const h=document.elementFromPoint(Math.max(1,Math.min(innerWidth-2,b.left+b.width/2)),Math.max(1,Math.min(innerHeight-2,b.top+b.height/2)));return h&&(e===h||e.contains(h))});

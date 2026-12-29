@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 W,H,tag=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3];only=sys.argv[4].split(',') if len(sys.argv)>4 else None
 with sync_playwright() as p:
     b=p.chromium.launch();g=b.new_page(viewport={'width':W,'height':H});er=[];g.on('pageerror',lambda e:er.append(str(e)[:200]))
-    U='http://localhost:8811/index.html';g.goto(U);g.wait_for_timeout(400)
+    U='http://localhost:8811/index.html?nw';g.goto(U);g.wait_for_timeout(400)
     ks=only or g.evaluate("__les2()");print(len(ks),ks)
     ov=lambda w:(lambda x:x and print('OVERFLOW',w,x))(g.evaluate("(()=>{const o=[...document.querySelectorAll('#v-session *')].filter(e=>e.clientWidth>0&&e.scrollWidth>e.clientWidth+2&&getComputedStyle(e).display!=='inline'&&!/auto|scroll/.test(getComputedStyle(e).overflowX)&&!e.closest('svg')&&!e.matches('.stop,.wrap,.lbody')).map(e=>e.tagName+'.'+e.className+':'+e.innerText.slice(0,40)).slice(0,3);if(document.documentElement.scrollWidth>innerWidth)o.push('PAGE');return o.length?o:null})()"))
     def step():

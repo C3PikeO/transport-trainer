@@ -1,7 +1,7 @@
 # Watches every frame while the game is played: python3 tools/job/test/smooth.py W H [cast]. Flags screens that fade in twice, people who are rebuilt mid-talk, and jumps. cast = also records real frames and checks brightness never dips.
 import sys,base64,io
 from playwright.sync_api import sync_playwright
-sys.argv=[a for a in sys.argv];W,H=int(sys.argv[1]),int(sys.argv[2]);CAST=len(sys.argv)>3;U='http://localhost:8811/index.html#job'
+sys.argv=[a for a in sys.argv];W,H=int(sys.argv[1]),int(sys.argv[2]);CAST=len(sys.argv)>3;U='http://localhost:8811/index.html?nw#job'
 src=open('tools/job/test/away.py').read();exec(src[src.index('def tapall'):src.index('with sync')])
 WATCH="""()=>{const L=window.__sm={bad:[],n:0};const key=()=>{const t=document.querySelector('#tjtalk .tjtk');return t?t._a&&t._a['data-k']||'x':''};let pk='',pt=null,ps=null,py=null,pc=null,pd=null,pdk='',pp=null,ppk='';
  document.addEventListener('animationstart',e=>{const t=e.target;if(!t.closest||!t.closest('#tj'))return;if(t.matches('.tjtk,.tjdw,.tjpn,.tjsheet')&&!t.matches('.tjbye')){const k=t.className.split(' ')[0]+':'+(t._a&&t._a['data-k']||'');const now=performance.now();if(L.last&&L.last[0]===k&&k!=='tjdw:'&&k!=='tjpn:'&&now-L.last[1]<400)L.bad.push('faded in twice '+k);L.last=[k,now]}},true);

@@ -1,7 +1,7 @@
 # Refresher loop: python3 tools/test/refix.py W H tag [theme]  (server on 8811). Misses in a quiz and a lesson, the Home card, a round with rights and wrongs, days passing, weak spots, old progress moved over.
 import sys,io
 from playwright.sync_api import sync_playwright
-W,H,tag=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3];TH=sys.argv[4] if len(sys.argv)>4 else 'light';U='http://localhost:8811/index.html';bad=[]
+W,H,tag=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3];TH=sys.argv[4] if len(sys.argv)>4 else 'light';U='http://localhost:8811/index.html?nw';bad=[]
 def ok(n,c,x=''):print('PASS' if c else 'FAIL',n,x if not c else '');c or bad.append(n)
 with sync_playwright() as p:
     b=p.chromium.launch();c=b.new_context(viewport={'width':W,'height':H});g=c.new_page();er=[];g.on('pageerror',lambda e:er.append(str(e)[:200]))

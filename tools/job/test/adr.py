@@ -1,7 +1,7 @@
 # The dangerous goods chapter: works every kind of round out again from what's on the screen, plays the chapter from the contract to the four papers, checks lessons, fit and the way back. adr.py W H tag [N] [shots]
 import sys,re,json
 from playwright.sync_api import sync_playwright
-W,H,tag=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3];N=int(sys.argv[4]) if len(sys.argv)>4 else 60;pics=len(sys.argv)>5;bad={};U='http://localhost:8811/index.html#job'
+W,H,tag=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3];N=int(sys.argv[4]) if len(sys.argv)>4 else 60;pics=len(sys.argv)>5;bad={};U='http://localhost:8811/index.html?nw#job'
 def ok(m,c,x=''):
     if not c:
         bad[m]=bad.get(m,0)+1

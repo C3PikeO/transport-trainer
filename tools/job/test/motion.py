@@ -21,7 +21,7 @@ with sync_playwright() as p:
     for mode in (sys.argv[1:] or ['front','shift']):
         g=b.new_page(viewport={'width':393,'height':852});er=[];g.on('pageerror',lambda e:er.append(str(e)[:300]))
         g.add_init_script("localStorage.setItem('tt_job_snd','0');localStorage.setItem('tt_job_firm',JSON.stringify({v:2,b:5000,tot:5000,stg:3,dep:['rtm'],nm:'Test',own:['03','09','02','04','07','05','12','08','11'],dr:['ron','imran','kyle','shaz','bev','dean','gary','marek'],l:{},tier:1,kit:{},mul:1,stars:0,t:Date.now(),fin:{},seen:{},tbc:{},g:0,qn:12,n:{up:3,q:0,ok:0,tb:0,sh:4,ld:0}}))")
-        g.goto('http://localhost:8811/index.html#job');g.wait_for_function("window.__tj&&__tj.Y3&&__tj.Y3()",timeout=60000)
+        g.goto('http://localhost:8811/index.html?nw#job');g.wait_for_function("window.__tj&&__tj.Y3&&__tj.Y3()",timeout=60000)
         g.evaluate("window.requestAnimationFrame=()=>0");g.wait_for_timeout(1500)
         print(mode,g.evaluate("()=>{const Y=__tj.Y3();Y.r.info.reset();const d=Y.draw.bind(Y);Y.draw();return [Y.r.info.render.calls,Y.r.info.render.triangles]}"))
         print(mode,g.evaluate(JS,mode),er[:2]);g.close()

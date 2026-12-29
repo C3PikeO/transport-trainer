@@ -1,7 +1,7 @@
 # The gold level: every card of every topic checked, then played with real taps in both courses. gold.py W H tag [shots]
 import sys,re,json
 from playwright.sync_api import sync_playwright
-W,H,tag=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3];pics=len(sys.argv)>4;bad={};U='http://localhost:8811/index.html#job'
+W,H,tag=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3];pics=len(sys.argv)>4;bad={};U='http://localhost:8811/index.html?nw#job'
 def ok(m,c,x=''):
     if not c:
         bad[m]=bad.get(m,0)+1

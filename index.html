@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Transport Boss</title>
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" type="image/png" href="favicon-64.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="icon" type="image/png" href="favicon-64.png?v=2">
+<link rel="preload" href="job/rubik.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -24,7 +25,7 @@ if(m&&m.addEventListener)m.addEventListener("change",function(){if(cur==="auto")
 </script>
 <meta name="claude:search" content="A friendly daily study app for the UK Transport Manager CPC and transport planner roles. Daily XP goal and streak, a winding learning path through the CILT syllabus, focused question sessions with instant feedback, spaced-repetition reviews, timed Paper 1 mock exams, case study practice, shift scenarios, a shift checker, a fortnight planner, achievements and exam readiness. Covers drivers' hours, tachographs, maintenance, operator licensing, weights, dangerous goods, CMR and international haulage, costing, finance and employment. Clean white app layout with blue, green, amber and purple accents. Like Duolingo or Anki for transport compliance.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#f6f7f9,#0f1012);--card:light-dark(#ffffff,#17191c);--ink:light-dark(#111214,#f1f2f4);--mute:light-dark(#5b6068,#a3a8b0);--soft:light-dark(#f0f1f4,#1f2226);--line:light-dark(#e3e5e9,#2b2e33);
@@ -3674,6 +3675,129 @@ body:not(.gm) .desk-tabs .tabs a.tgame,body:not(.gm) .desk-tabs .tabs a.tgame:ho
 </style>
 </head>
 <body>
+<!-- Welcome screen: shown when the app opens, on top of the game while it loads. Pictures: tools/brand/welcome.py, then welcome_cut.py. Everything is measured in metres; U = pixels per metre -->
+<div id="wel" hidden>
+<style>
+#wel{position:fixed;inset:0;z-index:2000;overflow:hidden;background:#86c25b;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;font-family:Rubik,-apple-system,system-ui,sans-serif;color:#0d1b38}
+#wel *{box-sizing:border-box}#wel img{position:absolute;display:block;max-width:none;pointer-events:none}
+#wel .wl-sh{position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(9,22,52,.80),rgba(9,22,52,.52) 20%,rgba(9,22,52,0) 40%),linear-gradient(0deg,rgba(9,22,52,.66),rgba(9,22,52,.30) 17%,rgba(9,22,52,0) 33%)}
+#wel.wide .wl-sh{background:linear-gradient(90deg,rgba(9,22,52,.80),rgba(9,22,52,.50) 30%,rgba(9,22,52,0) 56%)}
+#wel svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+#wel .wl-mv{animation:wlmv linear infinite}
+#wel .wl-pp{position:absolute;left:0;top:0;animation:wlpp linear infinite}
+#wel .wl-lo{position:absolute;left:0;top:0;animation:wlin 1.25s cubic-bezier(.16,.84,.3,1) both}
+#wel.out .wl-lo{animation:wlout .75s cubic-bezier(.55,0,.9,.5) both}
+#wel .wl-bo{position:absolute;left:0;top:0;animation:wlbo .34s ease-in-out infinite alternate}
+#wel .wl-wh{position:absolute;overflow:hidden}#wel .wl-wh img{left:0;top:0;height:100%;width:500%;animation:wlwh .11s steps(5) infinite}
+#wel .wl-hb{position:absolute;border-radius:50%;background:radial-gradient(rgba(255,250,225,.95),rgba(255,226,140,.45) 28%,rgba(255,214,110,0) 68%);animation:wlhb 2.4s ease-in-out infinite}
+#wel.out .wl-hb{animation:wlfl .5s linear both}
+#wel .wl-nm{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;line-height:1;letter-spacing:.01em;transform-origin:50% 50%;overflow:hidden}
+#wel .wl-pf{position:absolute;border-radius:50%;background:#fff;opacity:0;animation:wlpf 1.2s ease-out infinite}
+#wel .wl-lg{position:absolute;left:var(--lx);top:var(--lt);width:0;height:0;pointer-events:none}
+#wel .wl-t1{animation:wlt1 .55s .1s cubic-bezier(.2,.8,.2,1) both}#wel .wl-t2{animation:wlt2 .55s .2s cubic-bezier(.2,.8,.2,1) both}
+#wel .wl-ft{position:absolute;left:var(--lx);bottom:var(--fb);width:min(88vw,380px);transform:translateX(-50%);display:grid;gap:10px;justify-items:center;text-align:center;animation:wlft .5s .75s ease-out both}
+#wel .wl-hi{margin:0;font-size:17px;font-weight:600;line-height:1.3;color:#fff;text-shadow:0 1px 3px rgba(9,22,52,.7)}
+#wel .wl-hi b{font-weight:800}
+#wel button{font:inherit;-webkit-tap-highlight-color:transparent}
+#wel .wl-go{width:100%;min-height:64px;border:0;border-radius:18px;background:#ffc400;color:#0d1b38;font-size:23px;font-weight:800;box-shadow:0 5px 0 #c98a00,0 12px 24px rgba(9,22,52,.35);cursor:pointer;animation:wlgo 1.5s 1.5s ease-in-out infinite;position:relative;overflow:hidden}
+#wel .wl-go i{position:absolute;left:0;bottom:0;height:5px;width:100%;background:#0d1b38;transform-origin:0 0;transform:scaleX(0);opacity:0}
+#wel.wait .wl-go{animation:none}#wel.wait .wl-go i{opacity:.8;animation:wlld 6s cubic-bezier(.1,.7,.2,1) both}
+#wel .wl-st{border:0;background:none;color:#fff;text-shadow:0 1px 3px rgba(9,22,52,.8);border-radius:12px;font-size:15px;font-weight:600;min-height:44px;padding:0 18px;cursor:pointer}
+#wel :focus-visible{outline:3px solid #fff;outline-offset:3px}
+#wel.out{cursor:default;animation:wliris .62s .42s cubic-bezier(.6,0,.4,1) both}#wel.out .wl-ft,#wel.out .wl-lg{transition:transform .35s ease-in,opacity .3s;opacity:0}#wel.out .wl-lg{transform:translateY(-60px)}#wel.out .wl-ft{animation:none;transform:translateX(-50%) translateY(60px)}
+@keyframes wlmv{to{transform:translate3d(var(--x),var(--y),0)}}
+@keyframes wlpp{from{transform:translate3d(var(--ax),var(--ay),0)}to{transform:translate3d(var(--bx),var(--by),0)}}
+@keyframes wlin{from{transform:translate3d(var(--fx),var(--fy),0)}to{transform:none}}
+@keyframes wlout{0%{transform:none}22%{transform:translate3d(calc(var(--ox)*-.035),calc(var(--oy)*-.035),0)}100%{transform:translate3d(var(--ox),var(--oy),0)}}
+@keyframes wlbo{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,var(--bh),0)}}
+@keyframes wlwh{to{transform:translate3d(-100%,0,0)}}
+@keyframes wlhb{0%,100%{opacity:.75}50%{opacity:1}}
+@keyframes wlfl{0%{opacity:1}12%{opacity:.1}26%{opacity:1;transform:scale(1.5)}42%{opacity:.1}60%,100%{opacity:1;transform:scale(1.35)}}
+@keyframes wlpf{0%{opacity:.5;transform:translate3d(0,0,0) scale(.3)}100%{opacity:0;transform:translate3d(var(--px),var(--py),0) scale(1.5)}}
+@keyframes wlt1{from{opacity:0;transform:translateX(-46px)}to{opacity:1;transform:none}}
+@keyframes wlt2{from{opacity:0;transform:translateX(46px)}to{opacity:1;transform:none}}
+@keyframes wlft{from{opacity:0;transform:translateX(-50%) translateY(40px)}to{opacity:1;transform:translateX(-50%)}}
+@keyframes wlgo{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes wlld{to{transform:scaleX(.94)}}
+@keyframes wliris{from{clip-path:circle(150% at var(--ix) var(--iy))}to{clip-path:circle(0% at var(--ix) var(--iy))}}
+#wel.gone{clip-path:circle(0% at 50% 50%);animation:none}
+@media(prefers-reduced-motion:reduce){#wel .wl-pf{display:none}#wel.out{transition:opacity .2s;opacity:0}}
+</style>
+<div id="wlscn" aria-hidden="true"></div><div class="wl-sh"></div>
+<div class="wl-lg" role="img" aria-label="Transport Boss"></div>
+<div class="wl-ft"><p class="wl-hi"></p><button type="button" class="wl-go"><span>Tap to play</span><i></i></button><button type="button" class="wl-st">Open the study app</button></div>
+</div>
+<script>
+(function(){
+var W=document.getElementById("wel"),H=location.hash,ss=null,L=function(k){try{return localStorage.getItem(k)}catch(e){return null}};
+try{ss=sessionStorage}catch(e){}
+/* once each time the app is opened. A reload keeps your place, a link to a page goes to that page, and ?nw leaves it out (tests) */
+if((ss&&ss.getItem("tt_wel"))||!/^#?(today|job)?$/.test(H)||/[?&]nw\b/.test(location.search)||(ss&&ss.getItem("tt_gl"))){if(H===""||H==="#"){if(!/[?&]nw\b/.test(location.search))history.replaceState(null,"","#job")}W.parentNode.removeChild(W);return}
+history.replaceState(null,"","#job");
+var M={"geo": {"w": 12.6, "h": 10.0, "fwd": [0.7071067811865476, 0.3535533905932737], "near": [-0.7071067811865475, 0.35355339059327373], "up": 0.8660254037844387, "org": [8.2, 6.991858428704209], "side": [3.738156210712885, 3.345085131837137], "tl": 5.3, "lamp": [[7.535319625684645, 6.543900889137863], [8.949533188057739, 5.836794107951315]]}, "lorry": [1.3333, 0.325, 12.6, 8.25], "wh": [[2.4, 4.3917, 2.8, 4.8917], [3.25, 4.8083, 3.6417, 5.3167], [4.4417, 5.3917, 4.8583, 5.925], [6.2917, 6.4583, 6.7, 6.8167]], "pine": [0.7, 0.55, 7.0, 6.175, 3.0, 4.686], "oak": [0.5167, 0.6083, 7.0, 6.6, 3.0, 4.686], "wood": [0.475, 0.3, 11.0, 8.5417, 5.0, 5.886], "bush": [0.4583, 0.8, 3.25, 2.425, 1.8, 1.746], "lamp": [2.45, 1.7083, 7.6917, 7.5333, 4.0, 7.298], "farm": [3.4417, 0.0, 19.0, 13.45, 7.5, 8.636], "depot": [2.225, 1.6, 24.425, 15.7333, 12.5, 10.578], "sign": [2.4833, 0.0, 9.0, 6.0, 4.1, 5.359], "bales": [0.2167, 0.825, 5.7583, 3.2083, 2.7, 2.52], "car": [0.575, 1.2, 6.6, 4.4083, 3.0, 3.02], "van": [0.4417, 0.0, 6.6, 4.9667, 3.0, 3.02], "car2": [0.6, 1.2, 6.6, 4.3833, 3.0, 3.02], "t1": [1143, 147], "t2": [1228, 369]},V="?v=1",G=M.geo,F=null;try{F=JSON.parse(L("tt_job_firm")||"null")}catch(e){}
+var nm=F&&F.v===2&&F.nm||"",played=F&&F.v===2&&F.qn>0,CO=["#1f5fd0", "#0f9d7a", "#e2362b", "#f07d1a", "#7a3fc4", "#b97f00", "#d6337c", "#2b323d"],ink=F&&CO[F.co]||"#1f5fd0",Q=function(s){return W.querySelector(s)},P="job/wel/",calm=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+Q(".wl-hi").innerHTML=played?(nm?"Welcome back, <b>"+esc(nm)+"</b>":"Welcome back, boss"):"One lorry. One muddy yard. Go.";
+document.documentElement.style.overflow="hidden";
+var tc=document.querySelector("meta[name=theme-color]"),bar=function(){if(tc)tc.content="#22355c"};bar();
+function px(v){return v.toFixed(1)+"px"}
+function lay(first){
+ var w=innerWidth,h=innerHeight,wide=w>h*1.12,U=wide?Math.min(w*.058,h*.088):Math.min(w*.120,h*.0585),f=G.fwd,n=G.near,up=G.up,sl=f[1]/f[0],nk=n[1]-n[0]*sl; /* going across the road moves this far down the screen */
+ /* ox, oy = the spot on the ground under the middle of the cab. The lorry's own middle goes in the middle of its space */
+ var ox=(wide?w*.72:w*.5)+U*2.15,oy=(wide?h*.5:h*.525)+U*2.5,lx=wide?w*.255:w*.5;
+ var at=function(t,c,z){return[ox+(f[0]*t+n[0]*c)*U,oy+(f[1]*t+n[1]*c-(z||0)*up)*U]};
+ var low=wide&&h<520,lw=low?Math.min(w*.34,h*.66):wide?Math.min(w*.40,h*.72):Math.min(w*.86,h*.46),h1=lw*M.t1[1]/M.t1[0],w2=lw*1.0,h2=w2*M.t2[1]/M.t2[0],gap=lw*.022,lh=h1+gap+h2,lt=low?h*.07:wide?h*.40-lh/2:Math.max(22,h*.075),st=W.style;W.classList.toggle("wide",wide);
+ st.setProperty("--lx",px(lx));st.setProperty("--lt",px(lt));st.setProperty("--fb",low?px(h*.02):wide?px(h*.13):"calc(env(safe-area-inset-bottom,0px) + "+px(Math.max(8,h*.02))+")");st.setProperty("--ix",px(w/2));st.setProperty("--iy",px(h*.5));
+ var o="",v=9,xl=-60,xr=w+60,ln=function(c){var a=at(0,c),y=function(x){return a[1]+(x-a[0])*sl};return[y(xl),y(xr)]},band=function(c1,c2,col){var a=ln(c1),b=ln(c2);return'<path fill="'+col+'" d="M'+xl+" "+a[0].toFixed(1)+"L"+xr+" "+a[1].toFixed(1)+"L"+xr+" "+b[1].toFixed(1)+"L"+xl+" "+b[0].toFixed(1)+'z"/>'};
+ /* t = metres along the road that are on the screen, c = metres across it (0 = our lane, minus = far side) */
+ var cor=[[0,0],[w,0],[0,h],[w,h]].map(function(p){var X=(p[0]-ox)/U,Y=(p[1]-oy)/U,d=f[0]*n[1]-n[0]*f[1];return[(X*n[1]-n[0]*Y)/d,(f[0]*Y-X*f[1])/d]}),mn=function(i){return Math.min.apply(null,cor.map(function(z){return z[i]}))},mx=function(i){return Math.max.apply(null,cor.map(function(z){return z[i]}))},T0=mn(0),T1=mx(0),C0=mn(1),C1=mx(1);
+ var T=12,q="",quad=function(t,l,c1,c2,col){return'<path fill="'+col+'" d="M'+[at(t,c1),at(t+l,c1),at(t+l,c2),at(t,c2)].map(function(z){return z[0].toFixed(1)+" "+z[1].toFixed(1)}).join("L")+'z"/>'};
+ var blob=function(t,c,r,col){var a=at(t,c);return'<ellipse cx="'+a[0].toFixed(1)+'" cy="'+a[1].toFixed(1)+'" rx="'+(r*U).toFixed(1)+'" ry="'+(r*U*.5).toFixed(1)+'" fill="'+col+'"/>'};
+ var a0=Math.floor(T0/T)*T-T,a1=T1+T,t,c,k,i;
+ /* fields, then the still road, then the marks on it: the same pattern every 12 metres, slid along for ever */
+ for(t=a0;t<a1;t+=T)for(c=Math.floor(C0/7)*7;c<C1+7;c+=7){if(c>-9&&c<7)continue;k=Math.abs(Math.sin(c*12.9)*43758)%1;q+=blob(t+k*9,c+k*3,1.6+k*1.5,"#79b750");q+=blob(t+3+k*7,c+4-k*2,.35,"#a3d67a")+blob(t+8-k*5,c+1+k*4,.25,"#a3d67a")}
+ var g0='<svg class="wl-mv" width="'+w+'" height="'+h+'" style="--x:'+px(-f[0]*T*U)+";--y:"+px(-f[1]*T*U)+";animation-duration:"+(T/v).toFixed(3)+'s">';
+ o+=g0+q+"</svg>";q="";
+ o+='<svg width="'+w+'" height="'+h+'">'+band(-4.6,-2.5,"#93cb66")+band(-2.7,-2.1,"#b9a981")+band(-2.1,5.9,"#4b5363")+band(5.9,6.5,"#b9a981")+band(6.5,8.4,"#93cb66")+band(-1.78,-1.62,"#eef2f7")+band(5.42,5.58,"#eef2f7")+"</svg>";
+ for(t=a0;t<a1;t+=T)for(k=0;k<2;k++)q+=quad(t+k*6,3,1.82,1.98,"#ffffff");
+ o+=g0+q+"</svg>";
+ /* things that go by, nearest last. p = picture, c = metres across, d = place in the queue 0 to 1, s = size, e = extra speed */
+ var pr=function(p,c,d,s,e){var m=M[p];s=s||1;var pad=(m[2]-m[0])*s,A=T1+pad,Z=T0-pad,D=(A-Z)/(v+(e||0)),a=at(A,c),b=at(Z,c),mx_=(m[4]-m[0])*s*U,my=(m[5]-m[1])*s*U;return'<img class="wl-pp" src="'+P+p+".webp"+V+'" alt="" style="width:'+px((m[2]-m[0])*U*s)+";--ax:"+px(a[0]-mx_)+";--ay:"+px(a[1]-my)+";--bx:"+px(b[0]-mx_)+";--by:"+px(b[1]-my)+";animation-duration:"+D.toFixed(2)+"s;animation-delay:-"+(D*d).toFixed(2)+'s">'};
+ var J=[];
+ /* rows on each side, as many as the screen has room for */
+ var far=[["lamp",-3.2,.98,2],["bush",-5.2,.9,2],["pine",-7.2,.8,2],["farm",-15,.72,1],["oak",-10.4,.95,2],["wood",-21,1,2],["depot",-32,.75,1],["bales",-25.5,1,1],["pine",-38,1,2],["wood",-44,1.1,2],["farm",-54,.8,1],["oak",-62,1,2],["wood",-70,1.1,2]],near=[["bush",7.6,.95,2],["oak",11.5,.8,2],["bales",14.6,.9,1],["wood",19,.95,2],["pine",25,1,2],["bush",29,1.1,1],["farm",36,.8,1],["wood",43,1,2]],kk=1;
+ far.concat(near).forEach(function(r,ri){var m=M[r[0]],pad=(m[2]-m[0])*r[2];if(r[1]<C0-pad||r[1]>C1+pad)return;var N=r[3]*kk;for(var j=0;j<N;j++)J.push([r[1],pr(r[0],r[1],((j+(ri*.37%1))/N)%1,r[2])])});
+ J.push([-3.6,pr("sign",-4.1,.30,.9)]);J.push([3.8,pr("car",3.8,.15,1,9)]);J.push([3.8,pr("van",3.8,.62,1,7.5)]);if(kk>1)J.push([3.8,pr("car2",3.8,.40,1,8.2)]);
+ J.sort(function(a,b){return a[0]-b[0]});
+ J.forEach(function(j){if(j[0]<0)o+=j[1]});
+ /* the lorry */
+ var X=ox-G.org[0]*U,Y=oy-G.org[1]*U,im=function(n,b){return'<img src="'+P+n+".webp"+V+'" alt="" style="left:'+px(X+b[0]*U)+";top:"+px(Y+b[1]*U)+";width:"+px((b[2]-b[0])*U)+'">'},inn=Math.max(16,(ox/U+3)/f[0]),oot=((w-ox)/U+13)/f[0],tx=at(-2.4,-.9,3.6);
+ o+='<div class="wl-lo" style="--fx:'+px(-f[0]*inn*U)+";--fy:"+px(-f[1]*inn*U)+";--ox:"+px(f[0]*oot*U)+";--oy:"+px(f[1]*oot*U)+'"><div class="wl-bo" style="--bh:'+px(-U*.045)+'">'+im("lorry",M.lorry);
+ M.wh.forEach(function(b,k){o+='<div class="wl-wh" style="left:'+px(X+b[0]*U)+";top:"+px(Y+b[1]*U)+";width:"+px((b[2]-b[0])*U)+";height:"+px((b[3]-b[1])*U)+'"><img src="'+P+"wh"+k+".webp"+V+'" alt=""></div>'});
+ G.lamp.forEach(function(l,k){var r=U*(k?.75:1.0);o+='<div class="wl-hb" style="left:'+px(X+l[0]*U-r)+";top:"+px(Y+l[1]*U-r)+";width:"+px(2*r)+";height:"+px(2*r)+'"></div>'});
+ /* your firm's name on the side, laid on with the same slant as the trailer */
+ var nw=(G.tl-.7)*U,nh=2.1*U,t_=nm||"TRANSPORT BOSS",wd=t_.split(/\s+/),ls=t_.length>9&&wd.length>1?Math.min(3,wd.length):1,lo=Math.max.apply(null,ls>1?wd.map(function(z){return z.length}):[t_.length]),fs=Math.min(nh*.92/ls,nw*.98/(lo*.68),U*1.35);
+ o+='<div class="wl-nm" style="left:'+px(X+G.side[0]*U-nw/2)+";top:"+px(Y+G.side[1]*U-nh/2)+";width:"+px(nw)+";height:"+px(nh)+";font-size:"+px(fs)+";color:"+ink+";transform:matrix("+f[0]+","+f[1]+",0,"+up+',0,0)"><span>'+esc(t_)+"</span></div>";
+ for(i=0;i<3;i++)o+='<div class="wl-pf" style="left:'+px(tx[0])+";top:"+px(tx[1])+";width:"+px(U*.5)+";height:"+px(U*.5)+";--px:"+px(-U*2.2)+";--py:"+px(-U*(1.4+.3*i))+";animation-delay:"+(i*.36).toFixed(2)+'s"></div>';
+ o+="</div></div>";
+ J.forEach(function(j){if(j[0]>=0)o+=j[1]});
+ document.getElementById("wlscn").innerHTML=o;
+ Q(".wl-lg").innerHTML='<img class="wl-t1" src="'+P+"t1.webp"+V+'" alt="" style="left:'+px(-lw/2)+";top:0;width:"+px(lw)+'"><img class="wl-t2" src="'+P+"t2.webp"+V+'" alt="" style="left:'+px(-w2/2)+";top:"+px(h1+gap)+";width:"+px(w2)+'">';
+ fit();
+ if(!first)W.querySelectorAll(".wl-lo,.wl-t1,.wl-t2").forEach(function(e){e.style.animation="none"});
+}
+function fit(){var n=Q(".wl-nm"),s=n&&n.firstChild;if(!s)return;var k=Math.min(n.clientWidth*.97/s.offsetWidth,n.clientHeight/s.offsetHeight);if(k<1)n.style.fontSize=(parseFloat(n.style.fontSize)*k).toFixed(1)+"px"}
+W.hidden=false;lay(1);if(document.fonts&&document.fonts.load)document.fonts.load("800 20px Rubik").then(function(){if(window.__wel&&!out)fit()}).catch(function(){});
+var app=null,want="",out=0,rz=0,onR=function(){clearTimeout(rz);rz=setTimeout(function(){if(!out)lay(0)},120)};addEventListener("resize",onR);
+function shut(){W.className="gone";removeEventListener("resize",onR);removeEventListener("keydown",key,true);document.documentElement.style.overflow="";if(W.parentNode)W.parentNode.removeChild(W);window.__wel=null;if(app)app.shown()}
+function go(k){if(out)return;want=k;try{ss&&ss.setItem("tt_wel","1")}catch(e){}if(!app){W.classList.add("wait");Q(".wl-go span").textContent="Loading\u2026";return}out=1;app.go(k);if(k==="study"){W.style.transition="opacity .25s";W.style.opacity=0;setTimeout(shut,260);return}W.classList.remove("wait");W.classList.add("out");setTimeout(shut,calm?220:1060)}
+function key(e){if(/^(Shift|Control|Alt|Meta|Tab)$/.test(e.key)||e.metaKey||e.ctrlKey||e.altKey)return;e.stopPropagation();if((e.key==="Enter"||e.key===" ")&&document.activeElement===Q(".wl-st"))return;e.preventDefault();go("game")}
+addEventListener("keydown",key,true);
+W.addEventListener("click",function(e){e.stopPropagation();e.preventDefault();go(e.target.closest&&e.target.closest(".wl-st")?"study":"game")});
+window.__wel={ready:function(a){app=a;bar();if(want)go(want)},on:function(){return !out}};
+})();
+</script>
+
 <header class="appbar">
  <div class="wrap">
   <a class="pill gback" id="gback" href="#game"></a>
@@ -29405,7 +29529,7 @@ const YCOL={marek:["#ff7a1a","#ffffff"],ron:["#ffcc00","#7a6a4a"],kyle:["#ffcc00
 const yWait=()=>{const s=TJ.s,u=TJ.ui;if(!s||u.scr!=="play")return[];if(s.tut)return u.tut&&u.tut.i>=0&&u.tut.i<10?["dave"]:[];return tjBy("wait")};
 function y3Crowd(){if(!Y3)return;Y3.crowd(yWait().slice(0,8).map(k=>[k,...(YCOL[k]||["#ffcc00","#ffffff"])]))}
 // ---------- the loop: full speed in the yard, slower behind a sheet, stopped when nothing can be seen
-function y3Frame(now){const r=tjQ("#tj");if(!Y3||!r||r.hidden){Y3R=0;return}Y3R=requestAnimationFrame(y3Frame);if(document.hidden||VS.on)return;const u=TJ.ui,busy=FX.sch||u.pan||u.doc||u.talk||u.over||u.ring;Y3N++;if((u.scr==="debrief"||u.scr==="set"||u.pause)&&Y3N%12)return;if(busy&&Y3N%2)return;
+function y3Frame(now){const r=tjQ("#tj");if(!Y3||!r||r.hidden){Y3R=0;return}Y3R=requestAnimationFrame(y3Frame);if(document.hidden||VS.on)return;if(window.__wel&&window.__wel.on()&&Y3N>30&&Y3N++%20)return;/* hidden behind the welcome screen */const u=TJ.ui,busy=FX.sch||u.pan||u.doc||u.talk||u.over||u.ring;Y3N++;if((u.scr==="debrief"||u.scr==="set"||u.pause)&&Y3N%12)return;if(busy&&Y3N%2)return;
 /* the phone's frame times wobble by a few ms: move by their average, and never jump after a slow frame */const raw=Math.min(.12,Y3W?(now-Y3W)/1000:.016);Y3W=now;Y3D+=(raw-Y3D)*.08;y3Step(Math.abs(raw-Y3D)<Y3D*.35?Y3D:Math.min(raw,Y3D*1.6));
 /* quality only drops when frames are really being missed, not because the phone is in Low Power Mode (steady 30 a second) */if(!busy&&u.scr!=="debrief"){Y3F.push(raw);if(Y3F.length>=240){const L=Y3F.slice(60).sort((a,b)=>a-b),av=L.reduce((a,b)=>a+b,0)/L.length;if(av>L[36]*1.3||av>.045)Y3.lower();Y3F=[]}}else Y3F=[]}
 function y3Step(dt){fmTick3(dt);Y3.step(dt);Y3.look(dt);yPlace();Y3.draw()}
@@ -31347,10 +31471,10 @@ try{window.__gd={CPD,cp:{A:cpA,st:c=>cpStep(c),next:cpNext,deal:cpDeal,all:cpAll
 // ---------- One game, The Job (#job), and keeping the app up to date. Transport Boss (#game) and The Yard (/idle/) are still in the repo but nothing links to them. ----------
 function gmSub(){try{return FD.qn?`Shift ${FD.qn+1} is ready. About 2 minutes.`:""}catch(e){}return ""}
 // An app kept open in the background never reloads by itself, so it can run an old copy for days. Look for a new one every time it comes back.
-const VERNOW="fbedfac13f";let verNew="",verAt=0;
+const VERNOW="df41723eb4";let verNew="",verAt=0;
 const verShown=q=>{const x=document.querySelector(q);return !!x&&!x.hidden&&x.getClientRects().length>0};
 /* never in the middle of a quiz, lesson, video, game or something you're typing: a bar asks instead */
-const verBusy=()=>{const h=location.hash.slice(1).split("/")[0]||"today";return h==="game"||h==="tools"||h==="scenarios"||(h==="job"&&(!verShown(".tjti:not(.qk)")||verShown("#tjsch .tjsh2")))||/^#practise\/./.test(location.hash)||verShown("#v-session")||verShown("#vstage")||verShown("#vid")||verShown(".thmsh")||verShown(".mvsh")||h==="lesson"||/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||"")};
+const verBusy=()=>{if(window.__wel&&window.__wel.on())return false;const h=location.hash.slice(1).split("/")[0]||"today";return h==="game"||h==="tools"||h==="scenarios"||(h==="job"&&(!verShown(".tjti:not(.qk)")||verShown("#tjsch .tjsh2")))||/^#practise\/./.test(location.hash)||verShown("#v-session")||verShown("#vstage")||verShown("#vid")||verShown(".thmsh")||verShown(".mvsh")||h==="lesson"||/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||"")};
 function verGo(){let n=0;try{n=sessionStorage.getItem("tt_ver")===verNew}catch(e){}if(n)return;try{sessionStorage.setItem("tt_ver",verNew)}catch(e){}try{if(fmOn())fmSave();if(TJ.s&&!TJ.s.tut&&!TJ.s.over&&location.hash==="#job")tjSave()}catch(e){}location.reload()}
 function verBar(){if(document.querySelector(".verb"))return;const el=document.createElement("button");el.type="button";el.className="verb";el.textContent="There's a new version. Tap to update";el.addEventListener("click",verGo);document.body.appendChild(el)}
 async function verChk(){if(document.hidden||VERNOW.startsWith("__")||Date.now()-verAt<20000)return;verAt=Date.now();try{const r=await fetch("version.json?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.json()).v;if(!v||v===VERNOW)return;verNew=v;let tried=0;try{tried=sessionStorage.getItem("tt_ver")===v}catch(e){}if(tried)return;if(verBusy())verBar();else verGo()}catch(e){}}
@@ -31464,6 +31588,9 @@ initSync();
 // offline: the GitHub Pages copy keeps working without a signal after the first visit
 try{if("serviceWorker" in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
 try{window.__trt={Q,TOP,TOOLS,SC,SRC,TMC,T,LES,VID:typeof VID!=="undefined"?VID:{},PATH}}catch(e){}
+// the welcome screen (welcome.html) has been covering the game while all this loaded
+function welHorn(){if(!tjSndOn())return;const A=tjAc();if(!A)return;try{const g=A.createGain(),f=A.createBiquadFilter(),t=A.currentTime+.02;f.type="lowpass";f.frequency.value=1500;f.connect(g);g.connect(A.destination);g.gain.setValueAtTime(0,t);for(const [a,d] of [[0,.13],[.2,.34]]){g.gain.setValueAtTime(0,t+a);g.gain.linearRampToValueAtTime(.13,t+a+.015);g.gain.setValueAtTime(.13,t+a+d-.05);g.gain.linearRampToValueAtTime(0,t+a+d)}for(const h of [311,370,415]){const o=A.createOscillator();o.type="sawtooth";o.frequency.value=h;const k=A.createGain();k.gain.value=.33;o.connect(k);k.connect(f);o.start(t);o.stop(t+.6)}}catch(e){}}
+if(window.__wel)window.__wel.ready({go(k){if(k==="study"){location.hash="today";return}welHorn();if(!FD.qn&&!TJ.s&&location.hash==="#job")setTimeout(()=>{if(!FD.qn&&!TJ.s&&!TJ.ui.q&&TJ.ui.scr==="title")fmClick("fkstart","",document.body)},450)},shown(){if(location.hash==="#job")tjBar(1)}});
 
 }
 </script>

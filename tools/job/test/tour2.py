@@ -7,7 +7,7 @@ with sync_playwright() as p:
     b=p.chromium.launch();g=b.new_page(viewport={'width':W,'height':H},device_scale_factor=1);er=[];n=[0]
     g.on('pageerror',lambda e:er.append(str(e)+str(e.stack)[:300]));g.on('response',lambda r:er.append(f'{r.status} {r.url}') if r.status>=400 else None)
     g.add_init_script("localStorage.setItem('tt_job_tut','1');localStorage.setItem('tt_job_done1','1');localStorage.setItem('tt_job_snd','0');localStorage.setItem('tt_job_relax','1');{let a=%s*7919+13;Math.random=()=>{a=(a*16807)%%2147483647;return a/2147483647}}"%SD)
-    g.goto('http://localhost:8811/index.html#job');g.wait_for_timeout(700)
+    g.goto('http://localhost:8811/index.html?nw#job');g.wait_for_timeout(700)
     def shot(x,ms=450):
         g.wait_for_timeout(ms);n[0]+=1;g.screenshot(path=f'/tmp/rv/s/{tag}_{n[0]:02d}_{x}.png');a=g.evaluate(AUD)
         if a:print(tag,x,a)

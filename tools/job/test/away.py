@@ -1,7 +1,7 @@
 # Leaves the app and comes back at every step of the tutorial and of the first morning: python3 tools/job/test/away.py W H. Nothing may be left stuck.
 import sys
 from playwright.sync_api import sync_playwright
-W,H=int(sys.argv[1]),int(sys.argv[2]);U='http://localhost:8811/index.html#job'
+W,H=int(sys.argv[1]),int(sys.argv[2]);U='http://localhost:8811/index.html?nw#job'
 AWAY="""()=>{for(const h of [true,false]){Object.defineProperty(document,'hidden',{value:h,configurable:true});Object.defineProperty(document,'visibilityState',{value:h?'hidden':'visible',configurable:true});document.dispatchEvent(new Event('visibilitychange'))}}"""
 ST="()=>[...document.querySelectorAll('#tjover,#tjtalk,#tjtut,#tjpan,#tjdoc,#tjring')].map(e=>e.innerText.replace(/\\s+/g,' ').slice(0,60)).join('|')"
 def tapall(g):

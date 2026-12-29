@@ -31,7 +31,7 @@ JS=r"""
 """
 with sync_playwright() as p:
     b=p.chromium.launch();g=b.new_page(viewport={'width':W,'height':H});er=[];g.on('pageerror',lambda e:er.append(str(e)))
-    U='http://localhost:8811/index.html';g.goto(U);g.wait_for_timeout(500)
+    U='http://localhost:8811/index.html?nw';g.goto(U);g.wait_for_timeout(500)
     r=g.evaluate(JS);print('RULES',r['n'],*r['out'],sep='\n ');print(r['kinds']);print(r['res'])
     ov=lambda w:(lambda x:x and print('OVERFLOW',w,x))(g.evaluate("(()=>{const o=[...document.querySelectorAll('#v-practise *')].filter(e=>e.clientWidth>0&&e.scrollWidth>e.clientWidth+2&&getComputedStyle(e).display!=='inline'&&!/auto|scroll/.test(getComputedStyle(e).overflowX)&&!e.closest('svg')).map(e=>e.tagName+'.'+e.className+':'+e.innerText.slice(0,40)).slice(0,4);if(document.documentElement.scrollWidth>innerWidth)o.push('PAGE '+document.documentElement.scrollWidth);return o.length?o:null})()"))
     def shot(n):g.screenshot(path=f'/tmp/rv/s/{tag}_{n}.png',full_page=True)

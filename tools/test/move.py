@@ -1,7 +1,7 @@
 # moving progress between two devices: copy, paste, file, combine, replace, undo, bad codes, fit. move.py W H tag [shots]
 import sys,json
 from playwright.sync_api import sync_playwright
-W,H,tag=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3];pics=len(sys.argv)>4;bad=0;U='http://localhost:8811/index.html'
+W,H,tag=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3];pics=len(sys.argv)>4;bad=0;U='http://localhost:8811/index.html?nw'
 def ok(m,c,x=''):
     global bad
     if not c:bad+=1;print('FAIL',m,str(x)[:400])

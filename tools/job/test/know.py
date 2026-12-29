@@ -7,7 +7,7 @@ def ck(ok,m,x=''):
 FIT="""()=>{document.getAnimations().forEach(a=>{try{a.effect.getTiming().iterations===Infinity||a.finish()}catch(e){}});const r=[];document.querySelectorAll('.qkc *,.tjsh2 *,#tjhud *,.ygoal *').forEach(e=>{const b=e.getBoundingClientRect();if(!b.width||e.closest('svg'))return;if(b.left<-1||b.right>innerWidth+1)r.push('off '+e.textContent.slice(0,30));if(!e.children.length&&e.scrollWidth>e.clientWidth+2&&getComputedStyle(e).display!=='inline')r.push('clip '+e.textContent.slice(0,40))});if((document.querySelector('#tjover').textContent+document.querySelector('#tjpan').textContent).match(/undefined|NaN|null/))r.push('bad text');return [...new Set(r)].slice(0,3)}"""
 with sync_playwright() as p:
     b=p.chromium.launch();g=b.new_page(viewport={'width':W,'height':H});er=[];g.on('pageerror',lambda e:er.append(str(e)[:300]))
-    g.add_init_script("localStorage.setItem('tt_job_snd','0');localStorage.setItem('tt_job_no3d','1')");U='http://localhost:8811/index.html#job';g.goto(U);g.wait_for_timeout(1000);J=g.evaluate
+    g.add_init_script("localStorage.setItem('tt_job_snd','0');localStorage.setItem('tt_job_no3d','1')");U='http://localhost:8811/index.html?nw#job';g.goto(U);g.wait_for_timeout(1000);J=g.evaluate
     def shot(n):
         g.wait_for_timeout(350);f=J(FIT);ck(not f,n,f)
         if SH:g.screenshot(path=f'/tmp/rv/s/{TAG}_{n}.png')
