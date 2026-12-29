@@ -1,6 +1,6 @@
 {
-  "name": "Transport Boss",
-  "short_name": "Transport Boss",
+  "name": "Idle Transport Manager",
+  "short_name": "Idle TM",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

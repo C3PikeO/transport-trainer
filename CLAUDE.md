@@ -271,3 +271,4 @@
   Pictures: tools/brand/rig.py (the lorry), welcome.py (renders, about 15 minutes), welcome_cut.py (job/wel/* and src/welcome_man.json; bump WELV in build.py after). Needs pip install bpy and a Rubik 900 font at /tmp/br/rubik900.ttf (from @fontsource-variable/rubik with fontTools instancer).
   Icons: tools/brand/icons.py (front, roll, yard, tm, night), then `python3 icons_bg.py use <name>`. Bump ?v= in head.html, manifest and sw.js, and V in sw.js.
   Test: tools/test/welcome.py W H tag [shots].
+- **Name: Idle Transport Manager** (29 Dec 2026, Mitchell; he typed "Idol", meaning the idle style). Shown on the welcome screen (t0, t1, t2), the browser title, manifest, Home card and first page. The label under the phone icon is "Idle TM" because iPhones cut off long names. The icon is "front" (Head on), his choice. "Transport Boss" is now only the old hidden game (#game). In code and notes the game is still called The Job.

@@ -46,5 +46,5 @@ def word(n,t,col,col2,size,track,k):
     o.paste(Image.new('RGBA',im.size,(9,20,44,255)),(0,0),g2);gr=Image.new('RGBA',im.size);dd=ImageDraw.Draw(gr);a,b=[tuple(int(c[i:i+2],16) for i in(1,3,5)) for c in(col,col2)]
     for y in range(H):u=min(1,max(0,(y/H-.25)/.5));dd.line((0,y,im.width,y),fill=tuple(round(p+(q-p)*u) for p,q in zip(a,b))+(255,))
     o.paste(gr,(0,0),im);b=o.getbbox();o=o.crop(b);save(o,n,92);M[n]=[o.width,o.height]
-word('t1','TRANSPORT','#ffffff','#e3ebf7',170,5,1);word('t2','BOSS','#ffd21f','#ffae00',420,4,1)
+word('t0','IDLE','#ffffff','#e3ebf7',170,8,1);word('t1','TRANSPORT','#ffffff','#e3ebf7',190,5,1);word('t2','MANAGER','#ffd21f','#ffae00',250,5,1)
 json.dump(M,open(R+'src/welcome_man.json','w'));print(tot//1024,'KB in all')

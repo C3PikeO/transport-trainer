@@ -17,7 +17,7 @@
 #wel .wl-nm{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;line-height:1;letter-spacing:.01em;transform-origin:50% 50%;overflow:hidden}
 #wel .wl-pf{position:absolute;border-radius:50%;background:#fff;opacity:0;animation:wlpf 1.2s ease-out infinite}
 #wel .wl-lg{position:absolute;left:var(--lx);top:var(--lt);width:0;height:0;pointer-events:none}
-#wel .wl-t1{animation:wlt1 .55s .1s cubic-bezier(.2,.8,.2,1) both}#wel .wl-t2{animation:wlt2 .55s .2s cubic-bezier(.2,.8,.2,1) both}
+#wel .wl-t0,#wel .wl-t1{animation:wlt1 .55s .1s cubic-bezier(.2,.8,.2,1) both}#wel .wl-t2{animation:wlt2 .55s .2s cubic-bezier(.2,.8,.2,1) both}
 #wel .wl-ft{position:absolute;left:var(--lx);bottom:var(--fb);width:min(88vw,380px);transform:translateX(-50%);display:grid;gap:10px;justify-items:center;text-align:center;animation:wlft .5s .75s ease-out both}
 #wel .wl-hi{margin:0;font-size:17px;font-weight:600;line-height:1.3;color:#fff;text-shadow:0 1px 3px rgba(9,22,52,.7)}
 #wel .wl-hi b{font-weight:800}
@@ -47,7 +47,7 @@
 @media(prefers-reduced-motion:reduce){#wel .wl-pf{display:none}#wel.out{transition:opacity .2s;opacity:0}}
 </style>
 <div id="wlscn" aria-hidden="true"></div><div class="wl-sh"></div>
-<div class="wl-lg" role="img" aria-label="Transport Boss"></div>
+<div class="wl-lg" role="img" aria-label="Idle Transport Manager"></div>
 <div class="wl-ft"><p class="wl-hi"></p><button type="button" class="wl-go"><span>Tap to play</span><i></i></button><button type="button" class="wl-st">Open the study app</button></div>
 </div>
 <script>
@@ -69,7 +69,7 @@ function lay(first){
  /* ox, oy = the spot on the ground under the middle of the cab. The lorry's own middle goes in the middle of its space */
  var ox=(wide?w*.72:w*.5)+U*2.15,oy=(wide?h*.5:h*.525)+U*2.5,lx=wide?w*.255:w*.5;
  var at=function(t,c,z){return[ox+(f[0]*t+n[0]*c)*U,oy+(f[1]*t+n[1]*c-(z||0)*up)*U]};
- var low=wide&&h<520,lw=low?Math.min(w*.34,h*.66):wide?Math.min(w*.40,h*.72):Math.min(w*.86,h*.46),h1=lw*M.t1[1]/M.t1[0],w2=lw*1.0,h2=w2*M.t2[1]/M.t2[0],gap=lw*.022,lh=h1+gap+h2,lt=low?h*.07:wide?h*.40-lh/2:Math.max(22,h*.075),st=W.style;W.classList.toggle("wide",wide);
+ var low=wide&&h<520,lw=low?Math.min(w*.34,h*.66):wide?Math.min(w*.40,h*.72):Math.min(w*.86,h*.46),h1=lw*M.t1[1]/M.t1[0],w0=lw*.36,h0=w0*M.t0[1]/M.t0[0],w2=lw*1.0,h2=w2*M.t2[1]/M.t2[0],gap=lw*.024,lh=h0+h1+gap*2+h2,lt=low?h*.07:wide?h*.40-lh/2:Math.max(22,h*.075),st=W.style;W.classList.toggle("wide",wide);
  st.setProperty("--lx",px(lx));st.setProperty("--lt",px(lt));st.setProperty("--fb",low?px(h*.02):wide?px(h*.13):"calc(env(safe-area-inset-bottom,0px) + "+px(Math.max(8,h*.02))+")");st.setProperty("--ix",px(w/2));st.setProperty("--iy",px(h*.5));
  var o="",v=9,xl=-60,xr=w+60,ln=function(c){var a=at(0,c),y=function(x){return a[1]+(x-a[0])*sl};return[y(xl),y(xr)]},band=function(c1,c2,col){var a=ln(c1),b=ln(c2);return'<path fill="'+col+'" d="M'+xl+" "+a[0].toFixed(1)+"L"+xr+" "+a[1].toFixed(1)+"L"+xr+" "+b[1].toFixed(1)+"L"+xl+" "+b[0].toFixed(1)+'z"/>'};
  /* t = metres along the road that are on the screen, c = metres across it (0 = our lane, minus = far side) */
@@ -99,15 +99,15 @@ function lay(first){
  M.wh.forEach(function(b,k){o+='<div class="wl-wh" style="left:'+px(X+b[0]*U)+";top:"+px(Y+b[1]*U)+";width:"+px((b[2]-b[0])*U)+";height:"+px((b[3]-b[1])*U)+'"><img src="'+P+"wh"+k+".webp"+V+'" alt=""></div>'});
  G.lamp.forEach(function(l,k){var r=U*(k?.75:1.0);o+='<div class="wl-hb" style="left:'+px(X+l[0]*U-r)+";top:"+px(Y+l[1]*U-r)+";width:"+px(2*r)+";height:"+px(2*r)+'"></div>'});
  /* your firm's name on the side, laid on with the same slant as the trailer */
- var nw=(G.tl-.7)*U,nh=2.1*U,t_=nm||"TRANSPORT BOSS",wd=t_.split(/\s+/),ls=t_.length>9&&wd.length>1?Math.min(3,wd.length):1,lo=Math.max.apply(null,ls>1?wd.map(function(z){return z.length}):[t_.length]),fs=Math.min(nh*.92/ls,nw*.98/(lo*.68),U*1.35);
+ var nw=(G.tl-.7)*U,nh=2.1*U,t_=nm||"IDLE TRANSPORT",wd=t_.split(/\s+/),ls=t_.length>9&&wd.length>1?Math.min(3,wd.length):1,lo=Math.max.apply(null,ls>1?wd.map(function(z){return z.length}):[t_.length]),fs=Math.min(nh*.92/ls,nw*.98/(lo*.68),U*1.35);
  o+='<div class="wl-nm" style="left:'+px(X+G.side[0]*U-nw/2)+";top:"+px(Y+G.side[1]*U-nh/2)+";width:"+px(nw)+";height:"+px(nh)+";font-size:"+px(fs)+";color:"+ink+";transform:matrix("+f[0]+","+f[1]+",0,"+up+',0,0)"><span>'+esc(t_)+"</span></div>";
  for(i=0;i<3;i++)o+='<div class="wl-pf" style="left:'+px(tx[0])+";top:"+px(tx[1])+";width:"+px(U*.5)+";height:"+px(U*.5)+";--px:"+px(-U*2.2)+";--py:"+px(-U*(1.4+.3*i))+";animation-delay:"+(i*.36).toFixed(2)+'s"></div>';
  o+="</div></div>";
  J.forEach(function(j){if(j[0]>=0)o+=j[1]});
  document.getElementById("wlscn").innerHTML=o;
- Q(".wl-lg").innerHTML='<img class="wl-t1" src="'+P+"t1.webp"+V+'" alt="" style="left:'+px(-lw/2)+";top:0;width:"+px(lw)+'"><img class="wl-t2" src="'+P+"t2.webp"+V+'" alt="" style="left:'+px(-w2/2)+";top:"+px(h1+gap)+";width:"+px(w2)+'">';
+ Q(".wl-lg").innerHTML='<img class="wl-t0" src="'+P+"t0.webp"+V+'" alt="" style="left:'+px(-w0/2)+";top:0;width:"+px(w0)+'"><img class="wl-t1" src="'+P+"t1.webp"+V+'" alt="" style="left:'+px(-lw/2)+";top:"+px(h0+gap)+";width:"+px(lw)+'"><img class="wl-t2" src="'+P+"t2.webp"+V+'" alt="" style="left:'+px(-w2/2)+";top:"+px(h0+h1+gap*2)+";width:"+px(w2)+'">';
  fit();
- if(!first)W.querySelectorAll(".wl-lo,.wl-t1,.wl-t2").forEach(function(e){e.style.animation="none"});
+ if(!first)W.querySelectorAll(".wl-lo,.wl-t0,.wl-t1,.wl-t2").forEach(function(e){e.style.animation="none"});
 }
 function fit(){var n=Q(".wl-nm"),s=n&&n.firstChild;if(!s)return;var k=Math.min(n.clientWidth*.97/s.offsetWidth,n.clientHeight/s.offsetHeight);if(k<1)n.style.fontSize=(parseFloat(n.style.fontSize)*k).toFixed(1)+"px"}
 W.hidden=false;lay(1);if(document.fonts&&document.fonts.load)document.fonts.load("800 20px Rubik").then(function(){if(window.__wel&&!out)fit()}).catch(function(){});
