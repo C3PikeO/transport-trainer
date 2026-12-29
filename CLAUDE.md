@@ -295,3 +295,9 @@
   Pictures: `python3 tools/job/hand/shots.py [name...]` draws job/h/*.webp from the yard's own models (list in jobs.py; 8 firm colours). Bump TJVV after.
   Save codes: mvFirm joins rare lorries, stars and the bigger box.
   Tests: tools/job/test/hands.py W H tag [shots] (plays every job well and badly with real drags and holds), handsmonkey.py seeds steps.
+- **Hands-on jobs in live 3D (29 Dec 2026, Mitchell: "Now can you make those game look more premium"):** all five are now played inside the yard's own 3D engine; the drawn 2D versions are only the backup when there's no WebGL (or tt_job_no3d = "1").
+  `src/yard3d/hand.js`: class Hand (its own scene, lights and camera, sharing the yard's renderer: `Y3.hand`), sets Back, Lot, Load, Podium (rare lorry on a turntable) and Dash (tachograph). `src/yard3d/shop.js`: the Workshop. After a change run src/yard3d/build.sh, then src/build.py, and bump TJVV.
+  `FX.hg.s` = the 3D set, null = the 2D version, so every job has `if(g.s)` branches: a change to one has to be made in both. y3Step draws the job instead of the yard while it's set. `g.on3` moves the buttons and labels onto the 3D things each frame. `hgPads()` measures the part of the screen that isn't covered (header, message, footer and anything with data-pad="t|b|r"), and the camera fits the scene into that, so a new panel over the picture needs data-pad. `S.to({x,y,z,yaw,pitch,w,h})` glides the camera to a spot that shows w by h metres.
+  Sounds in these jobs: hgPuff / hgBeep, never tjPuff directly (it needs the real clock time and a sound engine that's running).
+  The menu shows a picture of each job: `python3 tools/job/hand/tiles.py` takes them from the live scenes (job/h/m_*.webp).
+  Tests: `GL=1 python3 tools/job/test/hands.py W H tag shots` plays the 3D versions, without GL=1 the 2D ones. Slow in 3D, so split it: ONLY=load,ws,lot,tac,back,keys,badly,lesson,rare.

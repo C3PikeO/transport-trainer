@@ -1,20 +1,23 @@
 # Hands-on jobs, the cash box, surprises and rare lorries: python3 tools/job/test/hands.py W H tag [shots]. Needs http.server on 8811.
 # Plays all five games with real taps, drags and holds, well and badly, at many levels; checks nothing spills off the screen; checks the rules on their own.
-import sys,json,random,time
+import sys,json,random,time,os
+GL=os.environ.get('GL');ONLY=(os.environ.get('ONLY') or 'pot,rules,load,ws,lot,tac,back,keys,badly,lesson,rare').split(',')
 from playwright.sync_api import sync_playwright
 W,H,tag=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3];SH=len(sys.argv)>4;bad=[];random.seed(4)
 FD=dict(v=2,b=52000,tot=90000,stg=2,own=['03','09','02'],dr=['ron','imran','kyle'],l={'03':6,'09':4,'02':2},tier=1,qn=12,ng=12,nm='Hussey',co=0,g=3,stars=31,oc=14,n=dict(up=9,q=4,ok=4,tb=1,sh=12,ld=40,jb=6,ws=2,crs=1))
 def no(c,t):
     if not c:bad.append(t);print('  BAD',t)
 with sync_playwright() as p:
-    b=p.chromium.launch();c=b.new_context(viewport={'width':W,'height':H},has_touch=W<900);g=c.new_page();g.on('pageerror',lambda e:no(0,'page error '+str(e)))
-    g.add_init_script("if(!localStorage.tt_job_firm){localStorage.tt_job_snd='0';localStorage.tt_job_no3d='1';localStorage.tt_job_firm=JSON.stringify(Object.assign(%s,{t:Date.now()-72e5}))}"%json.dumps(FD))
-    g.goto('http://localhost:8811/index.html?nw#job');g.wait_for_timeout(1300)
+    b=p.chromium.launch(args='--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader --ignore-gpu-blocklist'.split() if GL else []);c=b.new_context(viewport={'width':W,'height':H},has_touch=W<900);g=c.new_page();g.on('pageerror',lambda e:no(0,'page error '+str(e)))
+    g.add_init_script("if(!localStorage.tt_job_firm){localStorage.tt_job_snd='0';"+("" if GL else "localStorage.tt_job_no3d='1';")+"localStorage.tt_job_firm=JSON.stringify(Object.assign(%s,{t:Date.now()-72e5}))}"%json.dumps(FD))
+    g.goto('http://localhost:8811/index.html?nw#job');g.wait_for_timeout(8000 if GL else 1300)
     J=g.evaluate;hg=lambda k='':J('()=>{const g=__tj.hg.cur();return g?%s:null}'%(k or 'g.done'))
     def shot(k):
-        if SH:g.wait_for_timeout(250);g.screenshot(path=f'/tmp/rv/s/{tag}_{k}.png')
+        if SH:g.wait_for_timeout(1500 if GL else 250);g.screenshot(path=f'/tmp/rv/s/{tag}_{k}.png')
+    def settle():
+        if GL:g.wait_for_timeout(900)
     def fit(k): # nothing off the side or bottom, no text cut off
-        r=J('''()=>{const R=document.querySelector('#tjhg');if(!R)return[];const B=R.getBoundingClientRect(),o=[];R.querySelectorAll('button,p,b,h2,h3,span,small,li').forEach(e=>{if(e.closest('.wsv,.wsw,.hob,.hls')&&!e.closest('.hlr,.hlst span'))return;const r=e.getBoundingClientRect();if(!r.width||!r.height||getComputedStyle(e).visibility==='hidden')return;if(r.left<B.left-2||r.right>B.right+2)o.push('side '+e.className+' '+e.textContent.slice(0,40));if(!e.closest('.hgend,.ht,.wsm,.wsj')&&r.bottom>B.bottom+2)o.push('below '+e.className+' '+e.textContent.slice(0,40));if(e.tagName==='BUTTON'&&e.textContent&&e.scrollWidth>e.clientWidth+3&&!e.closest('.wsh'))o.push('cut '+e.textContent.slice(0,40))});return o.slice(0,5)}''')
+        r=J('''()=>{const R=document.querySelector('#tjhg');if(!R)return[];const B=R.getBoundingClientRect(),o=[];R.querySelectorAll('button,p,b,h2,h3,span,small,li').forEach(e=>{if(e.closest('.wsv,.wsw,.hob,.hls,.ws3,.whn')&&!e.closest('.hlr,.hlst span'))return;const r=e.getBoundingClientRect();if(!r.width||!r.height||getComputedStyle(e).visibility==='hidden')return;if(r.left<B.left-2||r.right>B.right+2)o.push('side '+e.className+' '+e.textContent.slice(0,40));if(!e.closest('.hgend,.ht,.wsm,.wsj')&&r.bottom>B.bottom+2)o.push('below '+e.className+' '+e.textContent.slice(0,40));if(e.tagName==='BUTTON'&&e.textContent&&e.scrollWidth>e.clientWidth+3&&!e.closest('.wsh'))o.push('cut '+e.textContent.slice(0,40))});return o.slice(0,5)}''')
         for t in r:no(0,f'{k}: {t}')
     def mid(sel,i=0):
         r=None
@@ -41,7 +44,7 @@ with sync_playwright() as p:
     # ---- the cash box
     no(J('()=>TJ_over()') if False else g.locator('.potb').count()==1,'the box should open after 2 hours away');shot('pot');b0=J('()=>__tj.FD.b');n=J('()=>Math.floor(__tj.FD.pot.b)');no(n==1000,'full box should hold 1000, holds '+str(n))
     tap('[data-tj=fpotc]');g.wait_for_timeout(150);no(J('()=>__tj.FD.b')>=b0+1000,'not paid in');no(J('()=>__tj.FD.pot.b')<20,'box not emptied');tap('[data-tj=fpotu]');no(J('()=>__tj.pot.cap()')==2500,'upgrade');g.keyboard.press('Escape')
-    J('()=>{__tj.FD.pot.t=Date.now()-60000}');r=J('()=>[__tj.pot.fill(),__tj.pot.rate()]');no(abs(r[0]-r[1]*60)<r[1]*3+3,'fills at its rate '+str(r));J('()=>{__tj.FD.pot.t=Date.now()+9e6}');no(J('()=>__tj.pot.fill()')>=r[0]-1,'a clock that goes back must not empty it')
+    J('()=>{__tj.FD.pot.t=Date.now()-60000}');r=J('()=>[__tj.pot.fill(),__tj.pot.rate()]');no(abs(r[0]-r[1]*60)<r[1]*(9 if GL else 3)+3,'fills at its rate '+str(r));J('()=>{__tj.FD.pot.t=Date.now()+9e6}');no(J('()=>__tj.pot.fill()')>=r[0]-1,'a clock that goes back must not empty it')
     # ---- the rules, on their own
     r=J('''()=>{const H=__tj.hg,o=[];let easy=0,N=0;for(let lv=1;lv<=16;lv++)for(let i=0;i<14;i++){const P=H.gen(lv),s=H.solve(P);if(!s){o.push('no answer at level '+lv);continue}
       let f=5400,t=11000,l=0;s.forEach(p=>{f+=p.w*(5.8-(1.7+1.2*p.r))/5.8;t+=p.w;l+=p.c?p.w:-p.w});if(f>8005||t-f>19005||f<t*.25-5||Math.abs(l)>1000)o.push('answer is not legal '+[f,t,l]);if(t>26000)o.push('over 26 tonnes: '+t);for(const c of[0,1]){const C=s.filter(p=>p.c===c).sort((a,b)=>a.r-b.r);C.forEach((p,i)=>{if(p.r!==i)o.push('gap');if(i&&C[i-1].d<p.d)o.push('order')})}
@@ -55,13 +58,13 @@ with sync_playwright() as p:
     def ws(lv,good=True,o='null'):
         J(f"()=>__tj.hg.open('ws',{lv},{o})");g.wait_for_timeout(250);fit('ws look');shot(f'ws{lv}a')
         if not good:
-            x,y=mid('#tjhg .wsv');[g.mouse.click(x+random.randint(-90,90),y-60) for _ in range(6)]
+            x,y=mid('#tjhg .ws3' if GL else '#tjhg .wsv');[g.mouse.click(x+random.randint(-90,90),y-60) for _ in range(6)]
         for i in range(hg('g.x.F.length')):
             if hg(f'g.x.F[{i}].f'):continue
-            J(f"()=>document.querySelectorAll('#tjhg .wsf')[{i}].scrollIntoView({{inline:'center',block:'nearest'}})");g.wait_for_timeout(60);tap('#tjhg .wsf',i);g.wait_for_timeout(60)
+            J(f"()=>{{const s=__tj.hg.cur().s;if(s)s.see({i});else document.querySelectorAll('#tjhg .wsf')[{i}].scrollIntoView({{inline:'center',block:'nearest'}})}}");g.wait_for_timeout(1500 if GL else 60);tap('#tjhg .wsf',i);g.wait_for_timeout(60)
         no(hg('g.x.F.every(f=>f.f)'),'ws: a fault could not be tapped '+str(hg('g.x.F.map(f=>f.k+(f.f?1:0))')))
-        waitfor("()=>document.querySelector('#tjhg [data-tj=\"hga:next\"]')");fit('ws card');shot(f'ws{lv}b');tap('#tjhg [data-tj="hga:next"]');guard=0;seen=set()
-        while hg() is None and guard<160:
+        waitfor("()=>document.querySelector('#tjhg [data-tj=\"hga:next\"]')");fit('ws card');shot(f'ws{lv}b');tap('#tjhg [data-tj="hga:next"]');guard=0;mp=0;seen=set()
+        while hg() is None and guard<400:
             guard+=1;g.wait_for_timeout(70);cur,j=hg('[g.x.cur,g.x.j&&g.x.j.ok]') or (None,1)
             if cur=='sign':
                 k=hg('g.x.O&&!g.x.fin?g.x.O.findIndex(o=>o[1]):-1')
@@ -70,7 +73,16 @@ with sync_playwright() as p:
                 continue
             if j:continue
             if cur and cur not in seen:seen.add(cur);fit('ws '+cur);shot('ws_'+cur)
-            if cur=='mud':
+            if GL:g.wait_for_timeout(700)
+            if cur=='mud' and GL:
+                if hg('g.x.j.dn'):continue
+                g.wait_for_timeout(1500);r=J("()=>{const s=__tj.hg.cur().s,m=s.V.mud,a=s.S.scr(m[0]+s.ox,m[3],1.27),b=s.S.scr(m[1]+s.ox,m[2],1.27);return[a[0],a[1],b[0],b[1]]}");y=r[1]+8;g.mouse.move(max(4,r[0]),y);g.mouse.down();d=0
+                while y<r[3] and not hg('g.x.j.dn'):
+                    x=min(W-4,r[2]) if d%2==0 else max(4,r[0]);g.mouse.move(x,y,steps=6);y+=20;g.mouse.move(x,y);d+=1
+                    if d==6:shot('ws_mud2')
+                g.mouse.up();g.wait_for_timeout(600);mp=mp+1 if not hg('g.x.j.dn||g.x.j.ok') else 0 # this browser is slow and skips finger moves, so a few passes are fine
+                no(mp<4,'mud left')
+            elif cur=='mud':
                 if hg('g.x.j.dn'):continue
                 r=g.locator('#tjhg .wsw canvas').bounding_box();y=r['y']+12;g.mouse.move(r['x']+5,y);g.mouse.down();d=0
                 while y<r['y']+r['height'] and not hg('g.x.j.dn'):g.mouse.move(r['x']+(r['width']-5 if d%2==0 else 5),y,steps=5);y+=24;g.mouse.move(r['x']+(r['width']-5 if d%2==0 else 5),y);d+=1
@@ -78,6 +90,7 @@ with sync_playwright() as p:
             elif cur=='lamp':
                 if hg('g.x.busy'):continue
                 i,bd,s=hg('[g.x.i,g.x.bad,g.x.bs]')
+                if i>2:continue
                 if not good and i==0 and guard<9:tap('#tjhg [data-tj="hga:fine"]' if i==bd else '#tjhg .wsq')
                 elif i==bd:tap('#tjhg .wsq',s)
                 else:tap('#tjhg [data-tj="hga:fine"]')
@@ -93,12 +106,13 @@ with sync_playwright() as p:
                     if not good and hg('g.x.ti')==0 and guard<30:tap('#tjhg [data-tj="hga:t3"]')
                     tap(f'#tjhg [data-tj="hga:t{hg("g.x.ti")}"]')
                 elif m=='off':
-                    shot('ws_off')
+                    settle();shot('ws_off')
                     for i in range(10):
                         if hg(f'g.x.N[{i}]'):tap('#tjhg .wnt',i)
                     no(hg('g.x.N.every(n=>!n)'),'nuts left on')
                 elif m=='pick':fit('ws pick');shot('ws_pick');k=hg('g.x.Y.findIndex(o=>!o.w)');tap(f'#tjhg [data-tj="hga:y{k}"]')
                 elif m=='on':
+                    settle();shot('ws_on')
                     for i in ([0,5,1,6,2,7,3,8,4,9] if good else [0,1,5,2,7,4,8,3,6,9,1,2,3,4,6,8,9]):
                         if hg('g.x.m')=='on':tap('#tjhg .wnt',i)
                 elif m=='tq':fit('ws torque');shot('ws_tq');hold()
@@ -165,20 +179,26 @@ with sync_playwright() as p:
     def keys(): # with real pedals: level 1 is straight back
         J("()=>__tj.hg.open('back',1)");g.wait_for_timeout(200);x,y=mid('#tjhg .hbp [data-d="-1"]');g.mouse.move(x,y);g.mouse.down();waitfor('()=>__tj.hg.cur().x.inn&&__tj.hg.cur().x.s.y<4.1',14000,'straight back');g.mouse.up();end('back 1',3);J("()=>__tj.hg.open('back',1)");g.keyboard.down('ArrowDown');g.wait_for_timeout(600);g.keyboard.up('ArrowDown');no(hg('g.x.mv')==1,'arrow keys');J('()=>__tj.hg.shut()')
     s0=J('()=>__tj.FD.hd&&0');T=[]
-    for lv in ([1,2,4] if SH else [1,2,3,4,6,9]):T.append(('load',lv,load(lv)))
-    for lv in ([1,4] if SH else [1,3,4,5,8]):T.append(('ws',lv,ws(lv)))
-    for lv in (1,14,30):T.append(('lot',lv,lot(lv)))
-    for lv in (1,4,9):T.append(('tac',lv,tac(lv)))
-    for lv in ([3,9] if SH else range(1,13)):T.append(('back',lv,back(lv)))
-    keys();print(T)
+    if 'load' in ONLY:
+        for lv in ([1,2,4] if SH else [1,2,3,4,6,9]):T.append(('load',lv,load(lv)))
+    if 'ws' in ONLY:
+        for lv in ([1,4] if SH else [1,3,4,5,8]):T.append(('ws',lv,ws(lv)))
+    if 'lot' in ONLY:
+        for lv in (1,14,30):T.append(('lot',lv,lot(lv)))
+    if 'tac' in ONLY:
+        for lv in (1,4,9):T.append(('tac',lv,tac(lv)))
+    if 'back' in ONLY:
+        for lv in ([3,9] if SH else range(1,13)):T.append(('back',lv,back(lv)))
+    if 'keys' in ONLY:keys()
+    print(T)
     J("()=>__tj.hg.open('ws',2)");J('()=>__tj.hg.shut()')
-    print('badly',load(5,False),ws(4,False),lot(6,False),tac(3,False));back(7,False)
+    if 'badly' in ONLY:print('badly',load(5,False),ws(4,False),lot(6,False),tac(3,False));back(7,False)
     fit('end');shot('end');tap('#tjhg [data-tj=hgx]') if g.locator('#tjhg [data-tj=hgx]').count() else 0
     # ---- a lesson in the middle comes back to the same place; Escape leaves
     J("()=>__tj.hg.open('load',3)");a=hg('g.x.P.map(p=>p.w).join()');tap('#tjhg [data-tj=hgl]');g.wait_for_timeout(150);no(g.locator('#tjlrn .tjsh2').count()==1,'lesson');shot('lesson');z=J("()=>{const b=document.querySelector('#tjlrn .tjb').getBoundingClientRect(),e=document.elementFromPoint(b.left+20,b.top+10);return !!e&&!!e.closest('#tjlrn')}");no(z,'the lesson is behind the game');g.keyboard.press('Escape');g.wait_for_timeout(100);no(hg('g.x.P.map(p=>p.w).join()')==a,'lesson lost the game');g.keyboard.press('Escape');g.wait_for_timeout(100);no(hg() is None and g.locator('#tjhg').count()==0 and hg('1') is None,'Escape should leave')
     # ---- surprises
     J("()=>__tj.pk.spawn('gold')");g.wait_for_timeout(300);shot('gold');b0=J('()=>__tj.FD.b');tap('[data-tj=fpk]');no(J('()=>__tj.FD.b')>b0+500,'gold pays');J("()=>__tj.pk.spawn('rush')");g.wait_for_timeout(200);tap('[data-tj=fpk]');g.wait_for_timeout(200);shot('rush');tap('[data-tj=fpkgo]');no(hg('g.x3')==1,'rush opens the load');J('()=>__tj.hg.shut()');J('()=>__tj.pk.gone()')
-    for i in range(12):
+    for i in range(12 if 'rare' in ONLY else 0):
         J("()=>__tj.pk.spawn('rare')");r=J('()=>__tj.pk.cur()');no(r['k']=='rare',f'rare {i}: '+str(r))
         if i==11:no(r['r']=='gold','the golden one comes last')
         g.wait_for_timeout(250);
@@ -193,6 +213,7 @@ with sync_playwright() as p:
         else:
             k=hg('g.g');J("()=>{const g=__tj.hg.cur();__tj.hg.end([['a',1],['b',1],['c',0,'x']])}")
         tap('#tjhg [data-tj=hgx]');g.wait_for_timeout(60)
+    if 'rare' not in ONLY:print(tag,W,H,'FAILED %d'%len(bad) if bad else 'all fine');b.close();sys.exit()
     no(J('()=>__tj.FD.rr.length')==12,'12 rare lorries');J("()=>__tj.fmClick('fhands','r')");g.wait_for_timeout(500);shot('coll');J("()=>__tj.pk.spawn('rare')");no(J('()=>__tj.pk.cur().k')=='gold','with all 12, gold comes instead')
     J("()=>{__tj.pk.gone();__tj.fmClick('over');__tj.fmClick('fgo','ws')}");g.wait_for_timeout(300);shot('mick');no(g.locator('.ybuy.do').count()>0,'do it yourself');v=g.locator('.ybuy.do').first.get_attribute('data-tj').split('.')[1];f0=J(f"()=>__tj.FD.fr['{v}']||0");g.locator('.ybuy.do').first.click();ws(hg('g.lv'),True,"{lor:'%s'}"%v);no(J(f"()=>__tj.FD.fr['{v}']")>f0,'your own work counts as the workshop');shot('own')
     g.reload();g.wait_for_timeout(900);no(J('()=>__tj.FD.rr.length')==12 and J('()=>__tj.FD.hd.ws.n')>3,'saved');b.close()

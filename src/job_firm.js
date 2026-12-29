@@ -30,7 +30,7 @@ const fmRate1=v=>.2*fmLv(v)*Math.pow(1.25,fmLook(v))*(FD.fr[v]>(FD.qn||0)?1.25:1
 const fmRate=()=>fmHome().reduce((a,v)=>a+fmRate1(v),0);
 const fmDrv=v=>{const i=FD.own.indexOf(v);return i>=0&&TJ.ui.scr==="title"?FD.dr[Math.min(i,FD.dr.length-1)]:Object.keys(TJ0.R).find(k=>TJ0.R[k].v===v)||"marek"};
 const fmOn=()=>true;
-function fmPay(n,v){FD.b+=n;FD.tot+=n;if(v){const[x,y]=yBayAt(v);if(y>90&&y<innerHeight-140){yFloat(x,y,"+"+fmGb(Math.max(1,n)));yCoins(x,y,n>200?6:3)}}}
+function fmPay(n,v){FD.b+=n;FD.tot+=n;if(v&&!FX.hg){const[x,y]=yBayAt(v);if(y>90&&y<innerHeight-140){yFloat(x,y,"+"+fmGb(Math.max(1,n)));yCoins(x,y,n>200?6:3)}}}
 // what you've met of the 53 course topics, and how it went
 const fmTopic=(k,ok)=>{const t=FD.tp[k]||(FD.tp[k]=[0,0,1]);t[ok?0:1]++;t[2]=ok?1:0};
 // a topic is known once it's been right KNOW times and the last answer was right. Every topic of a stage has to be known before its test counts

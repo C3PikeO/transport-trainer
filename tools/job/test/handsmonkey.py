@@ -1,12 +1,13 @@
 # random taps, drags and holds in the hands-on jobs, with leaving, reloading and turning the phone: python3 tools/job/test/handsmonkey.py seeds steps
 import sys,random
+import os;GL=os.environ.get('GL') # GL=1 plays the 3D versions
 from playwright.sync_api import sync_playwright
 bad=[]
 with sync_playwright() as p:
-    b=p.chromium.launch()
+    b=p.chromium.launch(args='--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader --ignore-gpu-blocklist'.split() if GL else [])
     for sd in map(int,sys.argv[1].split(',')):
         R=random.Random(sd);W,H=R.choice([(393,852),(320,568),(1190,670)]);c=b.new_context(viewport={'width':W,'height':H});g=c.new_page();g.on('pageerror',lambda e:bad.append(f'{sd}: {e}'))
-        g.add_init_script("if(!localStorage.tt_job_firm){localStorage.tt_job_snd='0';localStorage.tt_job_no3d='1';localStorage.tt_job_firm=JSON.stringify({v:2,b:52000,tot:90000,stg:3,own:['03','09','02'],dr:['ron','imran','kyle'],l:{'03':6},tier:1,qn:12,ng:12,nm:'Hussey',co:%d,n:{up:9,q:4,sh:12}})}"%R.randint(0,7))
+        g.add_init_script("if(!localStorage.tt_job_firm){localStorage.tt_job_snd='0';"+("" if GL else "localStorage.tt_job_no3d='1';")+"localStorage.tt_job_firm=JSON.stringify({v:2,b:52000,tot:90000,stg:3,own:['03','09','02'],dr:['ron','imran','kyle'],l:{'03':6},tier:1,qn:12,ng:12,nm:'Hussey',co:%d,n:{up:9,q:4,sh:12}})}"%R.randint(0,7))
         g.goto('http://localhost:8811/index.html?nw#job');g.wait_for_timeout(1200);seen={}
         for i in range(int(sys.argv[2])):
             q=g.evaluate("()=>({g:(__tj.hg.cur()||{}).g,l:document.querySelectorAll('#tjhg').length,o:__tj.TJ.ui.over||'',s:__tj.TJ.ui.scr})")

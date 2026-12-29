@@ -30,7 +30,8 @@ export function label(txt,o={}){
   const key=txt+JSON.stringify(o);let t=TX[key];const px=o.px||128;
   if(!t){const c=document.createElement('canvas'),x=c.getContext('2d');const F=`${o.w||900} ${px*.78}px Rubik, sans-serif`;x.font=F;c.width=Math.ceil(x.measureText(txt).width+px*(o.pad??.3));c.height=px;x.font=F;if(o.bg){x.fillStyle=o.bg;x.beginPath();x.roundRect(0,0,c.width,px,px*.16);x.fill()}x.fillStyle=o.c||'#fff';x.textAlign='center';x.textBaseline='middle';x.fillText(txt,c.width/2,px*.54);t=TX[key]=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;t.as=c.width/px}
   const h=o.h||.5,m=new T.Mesh(new T.PlaneGeometry(h*t.as,h),new T.MeshStandardMaterial({map:t,transparent:true,roughness:.7,polygonOffset:true,polygonOffsetFactor:-2}));return m}
-export function wheel(k,x,z,r=.46,w=.34){const s=Math.sign(z);k.cyl(x,r,z,r,w,'#1b1d21',{rx:Math.PI/2,n:22,flat:1});k.cyl(x,r,z+s*w*.42,r*.6,.08,'#d7dbe0',{rx:Math.PI/2,n:18,m:'c',flat:1});k.cyl(x,r,z+s*w*.52,r*.2,.1,'#8d949c',{rx:Math.PI/2,n:10,m:'c',flat:1})}
+/* the hands-on scenes leave some wheels out and add better ones that turn */export const WOPT={skip:null};
+export function wheel(k,x,z,r=.46,w=.34){if(WOPT.skip&&WOPT.skip(x,z))return;const s=Math.sign(z);k.cyl(x,r,z,r,w,'#1b1d21',{rx:Math.PI/2,n:22,flat:1});k.cyl(x,r,z+s*w*.42,r*.6,.08,'#d7dbe0',{rx:Math.PI/2,n:18,m:'c',flat:1});k.cyl(x,r,z+s*w*.52,r*.2,.1,'#8d949c',{rx:Math.PI/2,n:10,m:'c',flat:1})}
 const LIV=[ // the look of a lorry goes up with its level
   {cab:'#7f93a8',body:'#a9b3b9',tr:'#5d6b78',txt:'#4d5b68',old:1},
   {cab:'#1f5fd0',body:'#1f5fd0',tr:'#16469b',txt:'#ffffff'},
@@ -91,7 +92,7 @@ export function lorry(kind,tier){
   // artics: tractor pivots on the kingpin
   const a=new Kit();chassis(a,-1.4,1.6);cab(a,.45,L,1);for(const s of[-1,1]){wheel(a,-.86,s*.95,.44,.46);wheel(a,.08,s*.95,.44,.4);wheel(a,1.5,s*1.015);a.box(.82,.62,s*.98,.42,.44,.3,'#dfe3e8',{m:'c',r:.08})}a.cyl(-.4,.98,0,.5,.12,'#23272e',{n:18});
   if(haz||kind==='tank'){a.box(2.49,1.12,-.5,.04,.38,.5,'#111',{r:0,flat:1});a.box(2.515,1.12,-.5,.03,.33,.45,'#ff7a00',{r:0,flat:1})}
-  const g=a.build();for(const s of[-1,1]){const m=label(N,{c:L.txt,h:.26});if(m.geometry.parameters.width>1.5)m.scale.setScalar(1.5/m.geometry.parameters.width);m.position.set(1.05,1.32,s*1.18);if(s<0)m.rotation.y=Math.PI;g.add(m)}
+  const g=a.build();for(const s of[-1,1]){const m=label(N,{c:L.txt,h:.26});if(m.geometry.parameters.width>1.05)m.scale.setScalar(1.05/m.geometry.parameters.width);m.position.set(1.74,1.36,s*1.18);if(s<0)m.rotation.y=Math.PI;g.add(m)}
   const b=new Kit(),len=7.4;tail(b);
   if(kind==='tank'){
     const c=L.old?'#b9c0c6':'#eef1f4';b.cyl(len/2,2.18,0,1.12,len-.5,c,{rz:Math.PI/2,n:28,m:L.old?'m':'c'});for(const x of[.27,len-.27])b.sph(x,2.18,0,1.1,c,{d:3,m:L.old?'m':'c'});
