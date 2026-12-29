@@ -92,7 +92,7 @@ with sync_playwright() as p:
             na+=1;J("([k,i,al])=>{__tj.TJ.ui.over='';__tj.FX.tb={k,i,v:al?'':'04'}}",[k,i,al]);go(g,'ftb');go(g,f'ftba:{a}');fit(g,f'trouble {k}{i}');go(g,'ftbok')
     # closing the app: runs carry on, and away money is paid once
     J("()=>{const F=__tj.FD;F.stg=3;F.run=[];F.b=1000;F.stars=20;__tj.fm.fmSave();const x=JSON.parse(localStorage.getItem('tt_job_firm'));x.t=Date.now()-3*3600e3;x.kit={};x.run=[{id:99,k:'run',v:'09',n:'Norwich',p:500,t0:Date.now()-9e6,end:Date.now()-5e6}];localStorage.setItem('tt_job_firm',JSON.stringify(x));Storage.prototype.setItem=()=>{}}");g.reload();g.wait_for_timeout(900);J=g.evaluate
-    ok('welcome back',J("__tj.TJ.ui.over")=='faway');fit(g,'away');go(g,'faw');ok('paid while away',J("__tj.FD.b")>1000);ok('run waiting',J("__tj.fm.fmDone()")==1);go(g,'fcol:99');ok('run collected',J("__tj.FD.run.length")==0)
+    ok('welcome back',J("__tj.TJ.ui.over")=='fpot');fit(g,'away');go(g,'fpotc');ok('paid while away',J("__tj.FD.b")>1000);ok('run waiting',J("__tj.fm.fmDone()")==1);go(g,'fcol:99');ok('run collected',J("__tj.FD.run.length")==0)
     # the story is untouched
     J("__tj.story()");g.wait_for_timeout(300);ok('story opens',J("__tj.TJ.ui.scr")=='play')
     print(W,H,'stages 6, trouble answers',na,'ALL PASS' if not bad and not er else 'PROBLEMS',sorted(set(bad)),'errors',er[:3]);b.close()

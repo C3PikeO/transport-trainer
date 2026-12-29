@@ -1,0 +1,29 @@
+// ===== The cash box (Mitchell, 29 Dec 2026: "a proper while you were away pile of cash to collect. The pot should be capped at say 1000, then I upgrade to get a bigger pot"). =====
+// It fills all the time from the clock, open or closed, until it's full. Nothing in it is ever lost. FD.pot = {l level, b in it at t, t}. It replaces the old "a fifth of the usual for 2 hours".
+const POC=[1e3,2500,6e3,15e3,4e4,1e5,25e4,65e4,16e5,4e6,1e7,25e6,6e7,15e7,4e8,1e9];
+const potCap=()=>POC[FD.pot.l],potUp=()=>FD.pot.l<POC.length-1?Math.round(potCap()*.8):0;
+const potRate=()=>fmRate()*(FD.kit.desk?.4:.25);
+const potNew=()=>{FD.pot={l:0,b:0,t:FD.t||Date.now()}};
+function potFill(){if(!FD.pot||typeof FD.pot.b!=="number")potNew();const n=Date.now(),P=FD.pot,d=Math.max(0,(n-P.t)/1000);P.t=n;if(d&&!fmFirst())P.b=Math.max(P.b,Math.min(potCap(),P.b+potRate()*d));return P.b}
+const potF=()=>FD.pot?Math.min(1,FD.pot.b/potCap()):0,potLv=f=>f>=.985?3:f>.4?2:f>.03?1:0;
+const hgImg=n=>`job/h/${n}.webp?v=${TJVV}`;
+const potDur=s=>s<90?"about a minute":s<5400?`about ${Math.round(s/60)} minutes`:`about ${Math.round(s/3600)} hours`;
+// the button in the yard: the box, with a ring that fills up
+const potBtn=()=>{potFill();const f=potF(),k=potLv(f);return `<button type="button" class="ylb pot ${k===3?"full":""}" data-tj="fpot" aria-label="Cash box: ${fmGb(FD.pot.b)} of ${fmGb(potCap())}"><i class="ylr" style="--f:${Math.round(f*50)/50}"></i><img src="${hgImg("pot"+k)}" alt=""><span>${k===3?"Full":fmGb(FD.pot.b)}</span></button>`};
+const potHTML=()=>{const x=FX.pot||{},n=x.got===undefined?FD.pot.b:x.got,f=x.got===undefined?potF():0,k=x.got===undefined?potLv(potF()):0,c=potUp(),full=x.got===undefined&&k===3,nx=POC[FD.pot.l+1];return `<div class="tjsheet" data-k="fpot" data-tj="${x.got===undefined&&x.aw?"stay":"over"}"><div class="tjsh2 ycent potb" data-tj="stay"><button type="button" class="tjx" data-tj="over" aria-label="Close">${ic("x")}</button><h2>${x.aw&&x.got===undefined?"While you were away":"Cash box"}</h2>
+<div class="poti ${x.got===undefined?"":"out"}" data-k="i${k}"><img src="${hgImg("pot"+k)}" alt=""></div><b class="yaw" id="potn">${fmGb(n)}</b>
+<div class="potg"><i class="ybar"><u style="width:${Math.round(f*100)}%"></u></i><small>${x.got!==undefined?`Paid in. The box holds ${fmGb(potCap())}`:full?x.aw&&x.fs?`Full. It holds ${fmGb(potCap())}, and that took ${potDur(x.fs)}`:`Full. It holds ${fmGb(potCap())}`:`${fmGb(potCap()-FD.pot.b)} to go until it's full`}</small></div>
+${x.got===undefined?tjBtn("fpotc",`Collect ${fmGb(n)}`,`pri wide ${n>=1?"":"off"}`):""}
+${c?`<div class="yrow potu"><i class="ygi">${YICO.up}</i><div><b>Bigger box</b><span>Holds ${fmGb(nx)}, not ${fmGb(potCap())}</span></div><button type="button" class="ybuy ${c<=FD.b?"ok":""}" data-tj="fpotu">${fmGb(c)}</button></div>`:""}
+${x.got!==undefined?tjBtn("over","Back to the yard","wide"):""}</div></div>`};
+{const _o=tjOverHTML;tjOverHTML=function(){return TJ.ui.over==="fpot"&&FD.pot?potHTML():_o()}}
+// coming back to the game: the box opens by itself if you've been gone a while and there's something worth having in it
+function fmOpen(){if(!fmOn())return;FX.nv=Date.now()+14000;FX.nt=Date.now()+95000;if(FD.was||!FD.nm&&FD.qn){FD.t=Date.now();if(!TJ.ui.over)TJ.ui.over="fname";return}const d=Math.max(0,(Date.now()-FD.t)/1000),b0=FD.pot?FD.pot.b:0;potFill();
+if(d>240&&!fmFirst()&&FD.pot.b>=20&&!TJ.ui.over){FX.pot={aw:1,fs:b0<potCap()*.98?Math.max(60,(potCap()-b0)/Math.max(.01,potRate())):0};TJ.ui.over="fpot"}FD.t=Date.now()}
+function fmShut(){if(fmOn()){potFill();fmSave()}FX.last=0}
+document.addEventListener("visibilitychange",()=>{if(!document.documentElement.classList.contains("tjon"))return;if(document.hidden)fmShut();else if(TJ.ui.scr==="title"&&!TJ.ui.over&&!TJ.ui.q&&!FX.hg&&!FX.sch){fmOpen();if(TJ.ui.over)tjPaint()}});
+{const _c=fmClick;fmClick=function(a,v,b){const u=TJ.ui,A={
+fpot(){potFill();FX.pot={};u.over="fpot";tjSfx("paper");tjPaint();tjQ("#tjover .tjb")&&0},
+fpotc(){potFill();const n=Math.floor(FD.pot.b);if(n<1)return;FD.pot.b=0;FD.b+=n;FD.tot+=n;FD.n.pt=(FD.n.pt||0)+1;const e=tjQ("#tjover .poti"),r=e?e.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/2,width:0,height:0};yCoins(r.left+r.width/2,r.top+r.height/2,14);setTimeout(()=>yCoins(r.left+r.width*.35,r.top+r.height/2,8),160);tjSfx("win");setTimeout(()=>tjSfx("coin"),260);FX.pot=Object.assign(FX.pot||{},{got:n});fmSave();tjPaint()},
+fpotu(){const c=potUp();if(!c)return;if(FD.b<c){tjSfx("nope");return}FD.b-=c;potFill();FD.pot.l++;tjSfx("win");fmConf();fmSave();tjToast("A bigger cash box",`It holds ${fmGb(potCap())} now.`,"");tjPaint()}};
+if(A[a]&&!(TJ.s&&TJ.s.tut)){tjAc();A[a]();return true}return _c(a,v,b)}}

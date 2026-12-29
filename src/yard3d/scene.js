@@ -3,6 +3,8 @@
 import * as T from 'three';
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {Kit,MATS,BRAND,label,lorry,man,forklift,tree,car,carton,plane} from '../idle/models.js';
+const rare_=k=>k?RARE.find(x=>x[0]===k)?.[2]||0:0;
+import {rare,RARE} from '../idle/rare.js';
 import {PLACES,dress,palm,aca} from './places.js';
 export const BAYS=['02','03','04','05','06','07','08','09','10','11','12'],N=BAYS.length;
 const TH=28*Math.PI/180,PITCH=44*Math.PI/180,D=5.5,STEP=D/Math.cos(TH);
@@ -103,6 +105,10 @@ export class Yard{
     if(k==='boxes'){const o=bayPos(i);[[2.7,2.5,.4],[4.3,3.4,1.1],[5.7,2.2,.1],[7.0,3.3,.7],[8.3,2.1,.2],[8.8,3.7,.9]].forEach(([x,z,r],j)=>{const m=carton();m.position.set(o.x+x,0,o.z+z);m.rotation.y=r;m.userData.b=j;g.add(m)})}
     if(k==='police'||k==='dvsa'){const c=car(k),p=uv(ROADU-4.4,.75*STEP);c.position.copy(p);c.rotation.y=TH+Math.PI/2;g.add(c);g.userData.fl=c.userData.fl;this.poof(p.clone(),8,'#ffffff',.9)}
     this.world.add(g);P[k]=g}
+  // the rare lorry you've chosen (or one that's come to visit) by the road in front of the office, and a golden delivery
+  guest(k){k=k||'';if(this.gk===k)return;this.gk=k;const p=uv(ROADU-3.1,(rare_(k)>8?1.75:1.4)*STEP);if(this.gv){this.poof(p.clone(),10,'#ffffff',1);this.clear(this.gv);this.gv=null}if(!k)return;const r=rare(k);if(!r)return;const a=TH+Math.PI/2,g=new T.Group();r.g.position.x=-r.len/2;g.add(r.g);g.position.copy(p);g.rotation.y=a;g.scale.setScalar(.92);this.world.add(g);this.gv=g;this.poof(p.clone(),12,'#ffe58a',1.1)}
+  gift(on){if(!!this.gf===!!on)return;const p=uv(5.6,2.5*STEP);if(!on){this.poof(p.clone(),16,'#ffd23a',1.2);this.clear(this.gf);this.gf=null;return}const k=new Kit();k.box(0,.12,0,2.3,.2,1.9,'#b98a56',{r:.02});k.box(0,1.1,0,2.0,1.75,1.65,'#ffc21a',{m:'g',r:.08,flat:1});k.box(0,1.1,0,2.06,1.8,.3,'#fff3c4',{m:'g',r:.04});k.box(0,1.1,0,.3,1.8,1.71,'#fff3c4',{m:'g',r:.04});for(const s of[-1,1])k.add(new T.TorusGeometry(.3,.09,10,24),s*.3,2.2,0,'#fff3c4',{m:'g',rz:s*.4});this.gf=k.build();this.gf.position.copy(p);this.gf.rotation.y=TH+.5;this.world.add(this.gf);this.gf0=this.T;this.poof(p.clone(),14,'#ffd23a',1.2)}
+  perkAt(x,y){for(const[k,g,h]of[['gold',this.gf,1.2],['rare',this.gv,1.3]])if(g){const[a,b]=this.scr(g.position.x,h,g.position.z);if(Math.hypot(a-x,b-y)<(k==='rare'?58:46))return k}return ''}
   goto(i){if(this.c0===undefined)return;this.view.pan=-i*STEP+1.2-this.c0}
   boxNear(px,py){const g=this.props.boxes;if(!g)return-1;let b=-1,d=46;g.children.forEach((m,j)=>{if(!m.visible)return;const[x,y]=this.scr(m.position.x,.5,m.position.z),e=Math.hypot(x-px,y-py);if(e<d){d=e;b=j}});return b}
   boxHit(j){const m=this.props.boxes&&this.props.boxes.children[j];if(!m||!m.visible)return null;m.visible=false;this.poof(m.position.clone(),6,'#f3e3c4',.8);return this.scr(m.position.x,1,m.position.z)}
@@ -194,7 +200,7 @@ export class Yard{
       if(a.m===1&&!V.was&&a.s<2){this.poof(bayPos(i).add(new T.Vector3(1,0,0)),4,this.dust||'#d9c3a2',.7)}V.was=a.m===1&&a.s<8}
     const bl=Math.floor(this.T*2.4)%2;for(const V of this.v){if(V&&V.fl)V.fl.visible=!!bl}for(const k of['police','dvsa']){const P=this.props[k];if(P)P.userData.fl.forEach((m,j)=>m.visible=(Math.floor(this.T*5)%2)===j)}
     this.smk-=dt;if(this.smk<=0){this.smk=.16;for(let i=0;i<N;i++){const V=this.v[i];if(V&&V.mk==='brk'&&V.home&&!this.calm&&this.poofs.length<60){const o=bayPos(i);this.poofs.push({p:new T.Vector3(o.x+V.len-.2,2.2,o.z+(Math.random()-.5)),v:new T.Vector3((Math.random()-.3)*.8,2.6,(Math.random()-.5)*.8),t:0,l:1.3,s:1.1+Math.random()*.7,c:new T.Color(Math.random()<.5?'#d7dce1':'#aeb6be')})}}}
-    this.drift(dt);this.walk(dt);this.flyStep(dt);const m=new T.Matrix4(),q=new T.Quaternion();this.poofs=this.poofs.filter(p=>(p.t+=dt)<p.l);this.poofM.count=this.poofs.length;this.poofs.forEach((p,i)=>{p.p.addScaledVector(p.v,dt);p.v.multiplyScalar(Math.max(0,1-2.4*dt*(p.l>1.2?.3:1)));const u=p.t/p.l,s=p.s*Math.sin(Math.min(1,u*1.15+.12)*Math.PI*.95);m.compose(p.p,q,new T.Vector3(s,s,s));this.poofM.setMatrixAt(i,m);this.poofM.setColorAt(i,p.c)});this.poofM.instanceMatrix.needsUpdate=true;if(this.poofM.instanceColor)this.poofM.instanceColor.needsUpdate=true}
+    if(this.gf&&!this.calm){const t=this.T-this.gf0;this.gf.position.y=Math.abs(Math.sin(t*2.4))*.35;this.gf.rotation.y=TH+.5+Math.sin(t*1.2)*.18}this.drift(dt);this.walk(dt);this.flyStep(dt);const m=new T.Matrix4(),q=new T.Quaternion();this.poofs=this.poofs.filter(p=>(p.t+=dt)<p.l);this.poofM.count=this.poofs.length;this.poofs.forEach((p,i)=>{p.p.addScaledVector(p.v,dt);p.v.multiplyScalar(Math.max(0,1-2.4*dt*(p.l>1.2?.3:1)));const u=p.t/p.l,s=p.s*Math.sin(Math.min(1,u*1.15+.12)*Math.PI*.95);m.compose(p.p,q,new T.Vector3(s,s,s));this.poofM.setMatrixAt(i,m);this.poofM.setColorAt(i,p.c)});this.poofM.instanceMatrix.needsUpdate=true;if(this.poofM.instanceColor)this.poofM.instanceColor.needsUpdate=true}
   size(w,h){this.W=w;this.H=h;this.r.setSize(w,h,false);this.cam.aspect=w/h;this.cam.updateProjectionMatrix();this.look(0,1)}
   // frame the open bays between the top bar and the bottom buttons; pan moves up and down the yard
   look(dt,snap){if(!!this.side!==!!this.was){this.was=this.side;snap=1}if(this.portG)/* from the road side the crane would stand in front of the lorries */this.portG.position.copy(rv).multiplyScalar(this.side?9:0);if(this.side)return this.look2(dt,snap);const W=this.W,H=this.H,wide=W>H*.9,free=H-this.pads.t-this.pads.b,n=this.view.n,far=this.view.far/* a depot, seen from further back so the place shows */;const need=far?(wide?Math.max(44,60*W/free*.72):34):wide?Math.max(20,(n+1.6)*STEP*Math.sin(PITCH)*W/free*.98):Math.max(n<3?19:21,Math.min(27,(n+.6)*STEP*Math.sin(PITCH)*W/free));

@@ -30,7 +30,7 @@ export function label(txt,o={}){
   const key=txt+JSON.stringify(o);let t=TX[key];const px=o.px||128;
   if(!t){const c=document.createElement('canvas'),x=c.getContext('2d');const F=`${o.w||900} ${px*.78}px Rubik, sans-serif`;x.font=F;c.width=Math.ceil(x.measureText(txt).width+px*(o.pad??.3));c.height=px;x.font=F;if(o.bg){x.fillStyle=o.bg;x.beginPath();x.roundRect(0,0,c.width,px,px*.16);x.fill()}x.fillStyle=o.c||'#fff';x.textAlign='center';x.textBaseline='middle';x.fillText(txt,c.width/2,px*.54);t=TX[key]=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;t.as=c.width/px}
   const h=o.h||.5,m=new T.Mesh(new T.PlaneGeometry(h*t.as,h),new T.MeshStandardMaterial({map:t,transparent:true,roughness:.7,polygonOffset:true,polygonOffsetFactor:-2}));return m}
-function wheel(k,x,z,r=.46,w=.34){const s=Math.sign(z);k.cyl(x,r,z,r,w,'#1b1d21',{rx:Math.PI/2,n:22,flat:1});k.cyl(x,r,z+s*w*.42,r*.6,.08,'#d7dbe0',{rx:Math.PI/2,n:18,m:'c',flat:1});k.cyl(x,r,z+s*w*.52,r*.2,.1,'#8d949c',{rx:Math.PI/2,n:10,m:'c',flat:1})}
+export function wheel(k,x,z,r=.46,w=.34){const s=Math.sign(z);k.cyl(x,r,z,r,w,'#1b1d21',{rx:Math.PI/2,n:22,flat:1});k.cyl(x,r,z+s*w*.42,r*.6,.08,'#d7dbe0',{rx:Math.PI/2,n:18,m:'c',flat:1});k.cyl(x,r,z+s*w*.52,r*.2,.1,'#8d949c',{rx:Math.PI/2,n:10,m:'c',flat:1})}
 const LIV=[ // the look of a lorry goes up with its level
   {cab:'#7f93a8',body:'#a9b3b9',tr:'#5d6b78',txt:'#4d5b68',old:1},
   {cab:'#1f5fd0',body:'#1f5fd0',tr:'#16469b',txt:'#ffffff'},
@@ -45,7 +45,7 @@ function livery(tier){const L=LIV[Math.min(tier,LIV.length-1)],c=BRAND.col;if(!c
   if(tier<=0)return{cab:mix(c,'#8b959c',.55),body:mix(c,'#a9b0b3',.62),tr:mix(c,'#5d666b',.6),txt:mix(c,'#3f474c',.55),old:1,col:c};
   if(tier>=4)return{...L,cab:mix(c,'#0b0d12',.35),body:mix(c,'#0b0d12',.35),tr:'#e7b10a',txt:'#ffcc00',col:c};
   return{...L,cab:c,body:c,tr:mix(c,'#000000',.28),txt:t,col:c}}
-function cab(k,x,L,hi){ // x = back of cab
+export function cab(k,x,L,hi){ // x = back of cab
   const c=L.cab,w=2.3,H=hi?2.75:2.15,b=.62,len=1.85;
   k.box(x+len/2,b+H/2,0,len,H,w,c,{m:'g',r:.2,s:4});
   k.box(x+len/2,.52,0,len*.95,.42,w*.84,'#20242b',{r:.06});
@@ -63,8 +63,8 @@ function cab(k,x,L,hi){ // x = back of cab
   if(L.old){k.box(x+len*.35,b+.4,w*.503,.5,.34,.02,'#8a5a3a',{r:.01});k.box(x+len*.7,b+.22,w*.503,.3,.2,.02,'#96633f',{r:.01})}
   if(L.ch)for(const s of[-1,1])k.cyl(x-.12,b+1.7,s*.95,.09,2.5,'#eef1f5',{m:'c',n:12,flat:1})
 }
-function chassis(k,x0,x1){k.box((x0+x1)/2,.78,0,x1-x0,.24,1.0,'#23272e',{r:.03})}
-function tail(k,z=2.3){for(const s of[-1,1])k.box(-.04,.8,s*.88,.08,.16,.42,'#ff3b30',{m:'e',r:.02,flat:1});k.box(.02,.62,0,.1,.12,z*.95,'#c8cdd4',{r:.02})}
+export function chassis(k,x0,x1){k.box((x0+x1)/2,.78,0,x1-x0,.24,1.0,'#23272e',{r:.03})}
+export function tail(k,z=2.3){for(const s of[-1,1])k.box(-.04,.8,s*.88,.08,.16,.42,'#ff3b30',{m:'e',r:.02,flat:1});k.box(.02,.62,0,.1,.12,z*.95,'#c8cdd4',{r:.02})}
 function body(k,L,x0,x1,y0,h,color,o={}){const w=2.34,xm=(x0+x1)/2,l=x1-x0;
   k.box(xm,y0+h/2,0,l,h,w,color,{m:o.gloss?'g':'m',r:.07});
   k.box(xm,y0+h+.02,0,l+.04,.1,w+.04,o.trim||'#e4e8ec',{r:.03});k.box(xm,y0,0,l+.04,.14,w+.05,o.trim||'#e4e8ec',{r:.03});
@@ -85,11 +85,11 @@ export function lorry(kind,tier){
       for(let i=0;i<3;i++)for(const s of[-1,1]){k.box(.72+i*1.18,1.52,s*.55,.98,.78,.92,i%2?'#c4603c':'#d8743f',{r:.03});k.box(.72+i*1.18,1.16,s*.55,1.02,.1,.98,'#b98a56',{r:0});k.box(.72+i*1.18,1.93,s*.55,.2,.03,.95,'#2f3540',{r:0})}
       k.box(len-.55,1.7,0,.42,1.4,.5,'#ffcc00',{m:'g',r:.06});k.box(len-1.5,2.45,0,2.3,.24,.26,'#ffcc00',{m:'g',r:.05,rz:-.08});
     }else body(k,L,0,len,1.0,kind==='box'?2.35:1.95,kind==='box'?'#f4f6f8':L.body,{gloss:kind==='box',trim:kind==='box'?L.body:undefined,ribs:kind==='parcel'&&!L.old});
-    const r=kind==='parcel'?.42:.46;for(const s of[-1,1]){wheel(k,len*.27,s*.95,r,.46);if(kind!=='parcel')wheel(k,len*.27+1.0,s*.95,r,.46);wheel(k,len+1.05,s*.98,r)}
+    const r=kind==='parcel'?.42:.46;for(const s of[-1,1]){wheel(k,len*.27,s*.95,r,.46);if(kind!=='parcel')wheel(k,len*.27+1.0,s*.95,r,.46);wheel(k,len+1.05,s*1.015,r)}
     const g=k.build();if(kind==='parcel')sign(g,len/2,2.02,'PARCELS',.62);if(kind==='box'){const bc=L.old?L.txt:lum(L.body)>.72?'#0d1b38':L.body;if(BRAND.col){sign(g,len/2,2.72,N,.74,2.36,bc,4.3);sign(g,len/2,2.12,'FRESH FOOD',.42,2.36,bc,4.3)}else sign(g,len/2,2.42,'FRESH FOOD',.72,2.36,bc);if(!L.old){const c=new Kit();for(const s of[-1,1])c.box(len/2,1.5,s*1.19,len*.96,.28,.02,L.body,{m:'g',r:0});g.add(c.build())}}
     out.body=g;out.len=len+2;out.f=len+1.05;out.r=len*.27+(kind==='parcel'?0:.5);return out}
   // artics: tractor pivots on the kingpin
-  const a=new Kit();chassis(a,-1.4,1.6);cab(a,.45,L,1);for(const s of[-1,1]){wheel(a,-.86,s*.95,.44,.46);wheel(a,.08,s*.95,.44,.4);wheel(a,1.5,s*.98);a.box(.82,.62,s*.98,.42,.44,.3,'#dfe3e8',{m:'c',r:.08})}a.cyl(-.4,.98,0,.5,.12,'#23272e',{n:18});
+  const a=new Kit();chassis(a,-1.4,1.6);cab(a,.45,L,1);for(const s of[-1,1]){wheel(a,-.86,s*.95,.44,.46);wheel(a,.08,s*.95,.44,.4);wheel(a,1.5,s*1.015);a.box(.82,.62,s*.98,.42,.44,.3,'#dfe3e8',{m:'c',r:.08})}a.cyl(-.4,.98,0,.5,.12,'#23272e',{n:18});
   if(haz||kind==='tank'){a.box(2.49,1.12,-.5,.04,.38,.5,'#111',{r:0,flat:1});a.box(2.515,1.12,-.5,.03,.33,.45,'#ff7a00',{r:0,flat:1})}
   const g=a.build();for(const s of[-1,1]){const m=label(N,{c:L.txt,h:.26});if(m.geometry.parameters.width>1.5)m.scale.setScalar(1.5/m.geometry.parameters.width);m.position.set(1.05,1.32,s*1.18);if(s<0)m.rotation.y=Math.PI;g.add(m)}
   const b=new Kit(),len=7.4;tail(b);
