@@ -1,5 +1,5 @@
 // ===================== Cross-course study tools (Dec 2026 audit): per-course quick tests and weak spots, ADR module mock tests, exam dates, course progress =====================
-const CRSX=[["tm","Transport Manager CPC","learn/tm"],["neb","NEBOSH General Certificate","learn/neb"],["adr","ADR dangerous goods driver","learn/adr"],["dgsa","DGSA safety adviser","learn/dgsa"],["p2","PRINCE2 Foundation","learn/p2"]].filter(c=>c[0]==="tm"||CUS(c[0]).length);
+const CRSX=[["tm","Transport Manager","learn/tm"],["neb","Health and Safety","learn/neb"],["adr","ADR","learn/adr"],["dgsa","DGSA","learn/dgsa"]].filter(c=>c[0]==="tm"||CUS(c[0]).length);
 const CXN=c=>(CRSX.find(x=>x[0]===c)||[0,c])[1];
 const CXQ=c=>{if(c==="tm")return TMQ();const ks=new Set(CKEYS(c));return Q.filter(q=>ks.has(q.t))};
 function cxQuick(c){session(shuffle(CXQ(c)).slice(0,20),{mode:"quiz",label:CRSS[c]?CRSS[c]+" quick test":"Quick test",back:"learn/"+c,title:"Quick test complete",again:["Go again",()=>cxQuick(c)]})}
@@ -18,15 +18,15 @@ function adrmDeck(m){const per={},pool=shuffle(Q.filter(q=>m[2].includes(q.t))),
  for(const q of pool){if(out.length>=m[3])break;if(!out.includes(q))out.push(q)}return shuffle(out)}
 function adrmRun(i){const m=ADRM[i];session(adrmDeck(m),{mode:"exam",label:"ADR "+m[1]+" practice test",mins:m[4],pass:m[5],passTxt:`Practice pass mark ${m[5]} out of ${m[3]} (about 70%). Your training centre sets the real paper.`,back:"practise/adrm",again:["Sit another",()=>adrmRun(i)]})}
 function adrmHome(){const el=$("#v-practise"),ex=st.ex||[];
- el.innerHTML=`${BACK("learn/adr","ADR dangerous goods driver")}<div class="stack mt8">${PHEAD("ADR module practice tests","Timed multiple-choice tests for each module, drawn from the ADR question bank. A different paper every time.")}
+ el.innerHTML=`${BACK("learn/adr","ADR")}<div class="stack mt8">${PHEAD("ADR module practice tests","Timed multiple-choice tests for each module, drawn from the ADR question bank. A different paper every time.")}
  ${ADRM.map((m,i)=>{const s=ex.filter(x=>x.m==="ADR "+m[1]+" practice test"),b=s.length?Math.max(...s.map(x=>x.s)):null;return `<div class="card"><div class="row" style="justify-content:space-between;align-items:center;gap:10px"><h2 class="h3">${esc(m[1])}</h2><span class="tag ${b!=null&&b>=m[5]?"good":""}">${b!=null?`Best ${b} / ${m[3]}`:"Not sat"}</span></div><p class="small mt8">${esc(m[6])}</p><p class="small mt8">${m[3]} questions · ${m[4]} minutes · practice pass mark ${m[5]}</p><button class="btn wide mt" type="button" data-adm="${i}">${ic("play")}Start the ${esc(m[1].toLowerCase())} test</button></div>`}).join("")}
  <div class="card"><h2 class="h3">About the real exams</h2><ul class="small mt8" style="padding-left:18px;line-height:1.6"><li>Each module you train for has its own multiple-choice exam, taken on a computer at the training centre, usually on the last day.</li><li>You get your result straight away. A failed module can be re-sat within 16 weeks without repeating the training.</li><li>Published guides put the core paper at about 25 to 30 questions, packages at 15 and tanks at 20, with pass marks around 70%. Ask your training centre for the exact papers you'll sit.</li></ul><p class="small mt8">These tests are written for this app. They aren't the real papers.</p></div></div>`;
  el.querySelectorAll("[data-adm]").forEach(b=>b.addEventListener("click",()=>adrmRun(+b.dataset.adm)))}
 
 // ---------- Exam dates ----------
 const EXDF={adr:"2027-02-26",tm:"2027-04-13"};
-const EXDN={tm:"TM CPC exam",neb:"NEBOSH GNC1 exam",adr:"ADR exams (last day of the course)",dgsa:"DGSA exams",p2:"PRINCE2 Foundation exam"};
-function exdGet(){let o={};try{o=JSON.parse(localStorage.getItem("tt_exd")||"null")||{}}catch(e){}return Object.assign({},EXDF,o)}
+const EXDN={tm:"Transport Manager exam",neb:"Health and Safety exam",adr:"ADR exams (last day of the course)",dgsa:"DGSA exams"};
+function exdGet(){let o={};try{o=JSON.parse(localStorage.getItem("tt_exd")||"null")||{}}catch(e){}o=Object.assign({},EXDF,o);for(const k in o)if(!CRSX.some(c=>c[0]===k))delete o[k];/* a date saved for a course that has gone */return o}
 function exdSet(k,v){let o={};try{o=JSON.parse(localStorage.getItem("tt_exd")||"null")||{}}catch(e){}o[k]=v||"";try{localStorage.setItem("tt_exd",JSON.stringify(o))}catch(e){}}
 function exdDays(s){if(!s)return null;const d=new Date(s+"T12:00:00");if(isNaN(d))return null;const n=new Date();n.setHours(12,0,0,0);return Math.round((d-n)/86400000)}
 function exdCard(){const D=exdGet(),rows=CRSX.map(c=>[c[0],D[c[0]]||"",exdDays(D[c[0]])]),set=rows.filter(r=>r[2]!=null&&r[2]>=0).sort((a,b)=>a[2]-b[2]),uns=rows.filter(r=>r[2]==null||r[2]<0);
@@ -41,7 +41,7 @@ function refreshHome(){if(view()==="today")renderToday()}
 /* Home shows the dates in the exam plan card (plan.js) */
 
 // ---------- Course pages: practise row ----------
-{const _rL=renderLearn;renderLearn=function(k){_rL(k);if(!["neb","adr","dgsa","p2"].includes(k)||!CUS(k).length)return;const V=$("#v-learn");if(!V||V.querySelector(".cxprac"))return;
+{const _rL=renderLearn;renderLearn=function(k){_rL(k);if(!["neb","adr","dgsa"].includes(k)||!CUS(k).length)return;const V=$("#v-learn");if(!V||V.querySelector(".cxprac"))return;
  const qs=CXQ(k),w=qs.filter(q=>st.q[q.id]&&!isM(q.id)).length,ph=V.querySelector(".stack > :first-child");
  const html=`<section class="card cxprac"><h2 class="h3">Practise the whole course</h2><p class="small mt8">${qs.length} questions across every topic. Readiness ${readyOf(qs)}%.</p><div class="cxbtns mt"><button class="btn sm" type="button" data-cxq="${k}">${ic("trend")}Quick test</button><button class="btn sm line" type="button" data-cxw="${k}">${ic("target")}Weak spots${w?` (${w})`:""}</button><button class="btn sm line" type="button" data-cxc="${k}">${ic("cards")}Flashcards</button>${k==="adr"?`<a class="btn sm line" href="#practise/adrm">${ic("clock")}Module tests</a>`:""}</div></section>`;
  if(ph)ph.insertAdjacentHTML("afterend",html);else V.querySelector(".stack")?.insertAdjacentHTML("afterbegin",html);

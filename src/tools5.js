@@ -2,7 +2,7 @@
 const EXAMD=new Date(2027,3,13),MDR1=new Date(2027,2,16);
 // Weekly plan: [Monday date, heading, topic keys, extra tasks]
 const EWK=[
- ["2026-12-14","Managing drivers 1",["lic","drv","hours"],["Read the six CILT case studies once (specification, Appendix 1)"]],
+ ["2026-12-14","Managing drivers 1",["lic","drv","hours"],["Read your exam body's six case studies once (specification, Appendix 1)"]],
  ["2026-12-21","Managing drivers 2 (Christmas week: keep it light)",["breaks","weekly"],[]],
  ["2026-12-28","Managing drivers 3",["wt","gb","tacho"],["Do one quick test of 20 questions"]],
  ["2027-01-04","Compliance and risk 1",["olic","mgr"],["Submit the ELCAS claim for the MDR course (provider 5682, course CILTTMCPC)"]],
@@ -14,9 +14,9 @@ const EWK=[
  ["2027-02-15","Business operations 1",["biz","fin"],[]],
  ["2027-02-22","Business operations 2",["hr","comm","mkt"],["Paper 1 mock exam"]],
  ["2027-03-01","Mocks and weak spots",[],["Paper 1 mock exam","Weak spots twice","Paper 2 mock: Moorland Haulage"]],
- ["2027-03-08","Paper 2 practice",[],["Paper 2 mock: Severn Fresh Logistics","Prepare RHCS1 to RHCS3","Print the Paper 2 crib sheet and check with MDR if you can use it"]],
+ ["2027-03-08","Paper 2 practice",[],["Paper 2 mock: Severn Fresh Logistics","Prepare case studies 1 to 3","Print the Paper 2 crib sheet and check with MDR if you can use it"]],
  ["2027-03-15","MDR week 1",[],["MDR training 16 and 17 March","Paper 2 mock: Peak Bulk Haulage"]],
- ["2027-03-22","MDR week 2",[],["MDR training 22 and 23 March","Prepare RHCS4 to RHCS6"]],
+ ["2027-03-22","MDR week 2",[],["MDR training 22 and 23 March","Prepare case studies 4 to 6"]],
  ["2027-03-29","MDR week 3",[],["MDR training 30 and 31 March","Paper 1 mock exam"]],
  ["2027-04-05","MDR week 4",[],["MDR training 6 and 7 April","Readiness 80% or more"]],
  ["2027-04-12","Exam week",[],["MDR training 12 April","Pack ID, calculator, pens and allowed course materials","Exam: 13 April"]]
@@ -39,14 +39,14 @@ const ewItems=(w,i)=>w[2].map(k=>["ew"+i+"-"+k,`Lesson and check: ${T[k]}`,k]).c
 const ewAll=()=>EWK.flatMap(ewItems);
 function examCard(){const t=TODAY(),days=Math.max(0,dayDiff(t,EXAMD)),all=ewAll(),d=tv.plan||{},done=all.filter(x=>d[x[0]]).length;
  const nx=MDRD.find(x=>pd(x[0])>=t),nd=nx?dayDiff(t,pd(nx[0])):null;
- return `<a class="card plancard" href="#tools/exam"><span class="ti" style="--tc:var(--blue)">${ic("cal")}</span><span style="flex:1;min-width:0"><span class="eyebrow">TM CPC exam · 13 April 2027</span><br><b style="font-size:17px">${days} days to go · ${done} of ${all.length} plan tasks done</b><div class="bar mt8"><i style="width:${all.length?done/all.length*100:0}%;background:var(--blue)"></i></div><span class="small">${nx&&nd<=1?`${nd?"Tomorrow":"Today"}: MDR training, ${esc(nx[1])}. Read the preview.`:nx?`Next MDR training day: ${fdt(pd(nx[0]))}`:"Good luck in the exam."}</span></span>${ic("arrow")}</a>`}
+ return `<a class="card plancard" href="#tools/exam"><span class="ti" style="--tc:var(--blue)">${ic("cal")}</span><span style="flex:1;min-width:0"><span class="eyebrow">Transport Manager exam · 13 April 2027</span><br><b style="font-size:17px">${days} days to go · ${done} of ${all.length} plan tasks done</b><div class="bar mt8"><i style="width:${all.length?done/all.length*100:0}%;background:var(--blue)"></i></div><span class="small">${nx&&nd<=1?`${nd?"Tomorrow":"Today"}: MDR training, ${esc(nx[1])}. Read the preview.`:nx?`Next MDR training day: ${fdt(pd(nx[0]))}`:"Good luck in the exam."}</span></span>${ic("arrow")}</a>`}
 TOOLS.unshift({id:"exam",g:"Your plan",n:"Exam plan to 13 April",d:"Countdown, a week-by-week study plan and a preview to read the night before each MDR training day.",i:"cal",c:"var(--blue)",s:["cilt"],k:[]});
 TP.exam={html:()=>`<div class="segtabs" id="exm"><button type="button" data-v="w" aria-pressed="true">Weekly plan</button><button type="button" data-v="m" aria-pressed="false">MDR day previews</button></div><div id="exl" class="mt"></div>`,
  init(){let v="w";const draw=()=>{const d=tv.plan||{},t=TODAY();
    if(v==="w")$("#exl").innerHTML=EWK.map((w,i)=>{const its=ewItems(w,i),dn=its.filter(x=>d[x[0]]).length,s=pd(w[0]),e=new Date(s.getTime()+6*86400000),now=t>=s&&t<=e,past=t>e;
     return `<section class="psec"${now?' style="outline:2px solid var(--blue);outline-offset:4px;border-radius:12px"':""}><div class="psh"><div><h3 class="h3">${fdt(s)}: ${esc(w[1])}${now?' <span class="tag">This week</span>':""}</h3></div><span class="stat ${dn===its.length?"good":past&&dn<its.length?"bad":dn?"info":""}">${dn}/${its.length}</span></div>
     <ul class="chk mt8">${its.map(([id,tx,k])=>`<li><label><input type="checkbox" data-pl="${id}"${d[id]?" checked":""}><span><b>${esc(tx)}</b>${k?`<span class="pmeta"><a class="plink" href="#lesson/${k}">Open lesson</a> <a class="plink" href="#learn/${k}">Notes</a></span>`:""}</span></label></li>`).join("")}</ul></section>`}).join("");
-   else $("#exl").innerHTML=`<p class="small">Suggested topics for each training day, in the order of the CILT modules. When MDR send their timetable, follow theirs. Read the preview the night before.</p>`+MDRD.map(([ds,h,ks])=>{const day=pd(ds),dd=dayDiff(t,day);
+   else $("#exl").innerHTML=`<p class="small">Suggested topics for each training day, in the order of the course modules. When MDR send their timetable, follow theirs. Read the preview the night before.</p>`+MDRD.map(([ds,h,ks])=>{const day=pd(ds),dd=dayDiff(t,day);
     return `<details class="rh mt"${dd>=0&&dd<=1?" open":""}><summary><b>${fdt(day)}</b> · ${esc(h)}${dd===1?' <span class="tag">Tomorrow</span>':dd===0?' <span class="tag">Today</span>':""}</summary>${ks.length?ks.map(k=>`<div class="mt"><a href="#lesson/${k}"><b>${esc(T[k])}</b></a><ul class="small mt8" style="padding-left:18px;line-height:1.6">${[].concat(NOTES[k].b).slice(0,3).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join(""):`<ul class="small mt8" style="padding-left:18px;line-height:1.6"><li>Bring your list of questions from the week.</li><li>Ask the tutor to go through a Paper 2 answer of yours.</li><li>Do a Paper 1 mock in the evening, then rest.</li></ul>`}</details>`}).join("");
    runT("exam")};
   $("#exm").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(!b)return;v=b.dataset.v;document.querySelectorAll("#exm button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===v));draw()});

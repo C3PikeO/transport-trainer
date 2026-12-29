@@ -1,5 +1,5 @@
 // ===================== Practical engine 2 (Dec 2026) =====================
-// One engine for the ADR, DGSA and PRINCE2 practicals (and any new one). pxAdd({k,tk,t,u,i,d,ref,gen}): gen() builds a new scenario every go and
+// One engine for the ADR and DGSA practicals (and any new one). pxAdd({k,tk,t,u,i,d,ref,gen}): gen() builds a new scenario every go and
 // returns {intro (html), qs:[tasks], tips:[take-aways]}. Task builders: pxOne, pxMany, pxNum, pxRef, pxSort (put each item in a group),
 // pxOrd (tap the steps in order), pxFind (tap the lines that are wrong on a document).
 // Scenarios don't repeat: pxDraw(deck,pool,n) deals from a deck kept on this device (tt_pxd): unseen entries first, then the ones seen longest ago.

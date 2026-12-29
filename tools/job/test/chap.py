@@ -1,4 +1,4 @@
-# The NEBOSH, DGSA and PRINCE2 chapters: works every kind of round out again with its own rules, checks every lesson, then plays each chapter from the offer to gold with real taps. chap.py W H tag [N] [shots]
+# The Health and Safety and DGSA chapters: works every kind of round out again with its own rules, checks every lesson, then plays each chapter from the offer to gold with real taps. chap.py W H tag [N] [shots]
 import sys,re,json,random
 from playwright.sync_api import sync_playwright
 W,H,tag=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3];N=int(sys.argv[4]) if len(sys.argv)>4 else 60;pics=len(sys.argv)>5;bad={};U='http://localhost:8811/index.html?nw#job';cnt={}
@@ -100,12 +100,12 @@ with sync_playwright() as p:
     def tap(s,w=120):g.locator(s).first.tap();g.wait_for_timeout(w)
     # ---- lessons: every page they point at exists, every question and situation has one
     r=J("""()=>{const L=__tj.lrn,o=[];for(const k in L.QL)if(/^z_/.test(k)){const x=L.QL[k];if(!__tj.LES[x.k])o.push(k+' no lesson '+x.k);else if(!L.step(x.k,x.s))o.push(k+': no page "'+x.s+'" in '+x.k)}
-     const S=new Set(['neb','dgsa','p2'].flatMap(c=>__gd.cp.all(c)));let n=0;__tj.Q.filter(q=>S.has(q.t)).forEach(q=>{n++;const z=L.q(q);if(!z||!z.p)o.push('question '+q.id)});
-     let s=0,lo=0;for(const c of['neb','dgsa','p2']){const T=__gd.CPD[c].SIT;for(const t in T){if(!S.has(t))o.push('situations for '+t);T[t].forEach((x,i)=>{s++;if(x[1].length>Math.max(...x[2].map(z=>z.length)))lo++;const l=__gd.lrnRound({ty:'sit',l:t,t:x[0],O:[[x[1],1]],g:0,why:x[3]});if(!l||!l.p)o.push('sit '+t+i)})}}return{o,n,s,lo}}""")
+     const S=new Set(['neb','dgsa'].flatMap(c=>__gd.cp.all(c)));let n=0;__tj.Q.filter(q=>S.has(q.t)).forEach(q=>{n++;const z=L.q(q);if(!z||!z.p)o.push('question '+q.id)});
+     let s=0,lo=0;for(const c of['neb','dgsa']){const T=__gd.CPD[c].SIT;for(const t in T){if(!S.has(t))o.push('situations for '+t);T[t].forEach((x,i)=>{s++;if(x[1].length>Math.max(...x[2].map(z=>z.length)))lo++;const l=__gd.lrnRound({ty:'sit',l:t,t:x[0],O:[[x[1],1]],g:0,why:x[3]});if(!l||!l.p)o.push('sit '+t+i)})}}return{o,n,s,lo}}""")
     print('questions',r['n'],'situations',r['s'],'right one longest',r['lo']);ok('every page exists',not r['o'],r['o'][:12])
     # ---- deal every kind many times
-    J("()=>{const F=__tj.FD;F.own=['03','09','02','04'];F.dr=['ron','shaz','dean','bev'];F.cx={on:'neb'};for(const c of['neb','dgsa','p2'])F.cx[c]={st:6,g:0,n:{sh:0},s0:{},kd:{},ts:{},b:{},pr:{}}}")
-    for c in('neb','dgsa','p2'):
+    J("()=>{const F=__tj.FD;F.own=['03','09','02','04'];F.dr=['ron','shaz','dean','bev'];F.cx={on:'neb'};for(const c of['neb','dgsa'])F.cx[c]={st:6,g:0,n:{sh:0},s0:{},kd:{},ts:{},b:{},pr:{}}}")
+    for c in('neb','dgsa'):
         ks=J("c=>Object.keys(__gd.CPD[c].K)",c);tk=set()
         for k in ks:
             L=J("""a=>{const o=[];for(let i=0;i<a[2];i++)o.push(__gd.cp.deal(a[0],a[1]).map(c=>{const l=c.ty==='ask'||__gd.lrnRound(c);const z=Object.assign({},c);delete z.q;delete z.re;z.ls=l&&(l===true||l.h||l.p||l.b||l.r)?1:0;return z}));return JSON.parse(JSON.stringify(o))}""",[c,k,N])
@@ -139,7 +139,7 @@ with sync_playwright() as p:
                     a=0 if s['ty']=='ask' else s['g'];a=a if good else (a+1)%max(2,s['no'] or 3);tap(f'#tjpan [data-tj="fkt:{a}"]')
                 ok('answer taken',J("()=>{const q=__tj.qk.Q(),c=q&&q.L[q.i];return !!c&&c.a!==null&&c.a!==undefined&&(c.won!==undefined)}"),[k,s]);fit(s['ty']+' answered '+k);new and shot('a_'+re.sub(r'\W','',k)[:24]);continue
             g.wait_for_timeout(420);tap('#tjpan [data-tj=fknext]')
-    for c in('neb','dgsa','p2'):
+    for c in('neb','dgsa'):
         ns=J("c=>__gd.CPD[c].S.length-1",c);tap(f'#tjpan [data-tj="fzm:{c}"]',350);fit('offer '+c);shot('offer_'+c);tap(f'#tjover [data-tj="fzo:{c}"]',500);ok('opened',J("c=>__gd.cp.A(c).st===1&&__gd.cp.on()===c",c),c);shot('front_'+c);last=0;kinds={};mul=J("__gd.cp.mul()");fails=0
         for turn in range(200):
             if J("!!__tj.qk.Q()"):play();
@@ -177,6 +177,6 @@ with sync_playwright() as p:
         J("c=>{const D=__gd.CPD[c];D.P.forEach(p=>p.__o=p.ok);D.P.forEach(p=>p.ok=()=>true);__tj.tjPaint()}",c);g.wait_for_timeout(500);ok('papers passed: finished',J("c=>__gd.cp.A(c).st",c)==ns+2);fit('finished');J("c=>__tj.fmClick('fgrow',c,document.body)",c);g.wait_for_timeout(300);fit('sheet finished');shot('done_'+c);J("()=>{__tj.TJ.ui.over='';__tj.tjPaint()}")
     ok('CPC shifts not touched',J("__tj.FD.qn===4&&__tj.FD.n.sh===3"),J("[__tj.FD.qn,__tj.FD.n.sh]"))
     tap('#tjpan [data-tj="fazm:0"]',250);tap('#tjpan [data-tj=fkstart]',300);ok('a normal shift still works',J("()=>{const q=__tj.qk.Q();return !!q&&!q.cp&&!q.az}"));tap('[data-tj=fkquit]',300)
-    r=J("""()=>{const f=__gd.MVK().tt_job_firm,A=__tj.FD,B=JSON.parse(JSON.stringify(A));A.cx.neb.st=2;B.cx.neb.st=4;B.cx.dgsa.st=1;delete B.cx.p2;const z=JSON.parse(JSON.stringify(f(JSON.parse(JSON.stringify(A)),B)));A.cx.neb.st=7;return[z.cx.neb.st,z.cx.dgsa.st,z.cx.p2.st,A.cx.dgsa.st,A.cx.p2.st]}""");ok('save code keeps the further chapter',r[0]==4 and r[1]==r[3] and r[2]==r[4],r)
+    r=J("""()=>{const f=__gd.MVK().tt_job_firm,A=__tj.FD,B=JSON.parse(JSON.stringify(A));A.cx.neb.st=2;B.cx.neb.st=4;B.cx.dgsa.st=1;const z=JSON.parse(JSON.stringify(f(JSON.parse(JSON.stringify(A)),B)));A.cx.neb.st=7;return[z.cx.neb.st,z.cx.dgsa.st,A.cx.dgsa.st]}""");ok('save code keeps the further chapter',r[0]==4 and r[1]==r[2],r)
     J("()=>__tj.fm.fmSave()");w=J("JSON.stringify(__tj.FD.cx)");g.reload();g.wait_for_timeout(900);ok('kept after a reload',J("JSON.stringify(__tj.FD.cx)")==w);ok('no script errors',not er,er);b.close()
 print(W,H,'ALL PASS' if not bad else 'PROBLEMS',bad)

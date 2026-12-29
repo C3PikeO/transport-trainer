@@ -2,11 +2,11 @@
 // It's a layer of its own (#tjsch, under the quick lesson box), so the question, sheet or shift behind it stays exactly as it was. It uses the same lessons and the same progress (st.learn, tt_vw) as the full training side.
 FX.sch=null;
 const schIn=()=>{const r=tjQ("#tj");return !!r&&!r.hidden&&location.hash==="#job"};
-// the steps of a topic: lesson, video, quiz and, in ADR, DGSA and PRINCE2, a practical. A star for each
+// the steps of a topic: lesson, video, quiz and, in ADR and DGSA, a practical. A star for each
 const schS=k=>{const l=st.learn[k]||{},a=[!!l.r,!VID[k]||vWatched(k),!!l.d];if(PRTK[k])a.push((st.pr||{})[PRTK[k]]!=null);return a},schN=k=>schS(k).filter(Boolean).length,schF=k=>schS(k).every(Boolean);
-// the five courses. The CPC follows the game's six stages, the others their own units
-const SCCS=[["tm","TM CPC"],["neb","NEBOSH"],["adr","ADR"],["dgsa","DGSA"],["p2","PRINCE2"]],schC=k=>CK(MODI(k)),schG=c=>c==="tm"?GST.slice(1).map(s=>({n:s.n,tk:s.tk})):CUS(c).map(i=>({n:PATH[i].m,tk:PATH[i].k}));
-const schCur=()=>(FX.sch&&FX.sch.c)||tjOpt("sch_c")||"tm";
+// the four courses. The CPC follows the game's six stages, the others their own units
+const SCCS=[["tm","Transport Manager"],["neb","Health and Safety"],["adr","ADR"],["dgsa","DGSA"]],schC=k=>CK(MODI(k)),schG=c=>c==="tm"?GST.slice(1).map(s=>({n:s.n,tk:s.tk})):CUS(c).map(i=>({n:PATH[i].m,tk:PATH[i].k}));
+const schCur=()=>{const c=(FX.sch&&FX.sch.c)||tjOpt("sch_c");return SCCS.some(x=>x[0]===c)?c:"tm"};/* a course that has been taken out can still be the one remembered */
 const SCQ=8,SCP=7;// quiz: 8 questions, 7 right for the star (over the 80% the full check asks for)
 // where to carry on: the topic you were last on, then this stage's topics, then the rest in order
 const schNext=(not,c)=>{c=c||"tm";const G=schG(c),A=(c==="tm"?GST[FD.stg].tk:[]).concat(...G.map(g=>g.tk)),t=st.tch||{},ok=k=>k!==not&&!schF(k),l=[...new Set(A)].filter(k=>t[k]&&ok(k)).sort((a,b)=>t[b]-t[a])[0];return l||A.find(ok)};

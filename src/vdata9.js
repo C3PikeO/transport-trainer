@@ -4,7 +4,7 @@ Object.assign(P,{drop:"M12 3c3.5 4.6 6 8.1 6 11a6 6 0 0 1-12 0c0-2.9 2.5-6.4 6-1
 Object.assign(VID,{
 nbwhy:{s:[
  {t:"title",h:"Why manage safety?",sub:"Morals, money and the law",chips:[["heart","Moral",1],["pound","Financial",2],["doc","Legal",3],["users","Who's to blame",4]],
-  b:["NEBOSH expects you to explain why organisations manage health and safety.","The moral reason.","The financial reason.","The legal reason.","And who can be held to blame when it goes wrong."]},
+  b:["You need to be able to explain why organisations manage health and safety.","The moral reason.","The financial reason.","The legal reason.","And who can be held to blame when it goes wrong."]},
  {t:"list",h:"Three reasons",items:[["Moral: people shouldn't be harmed by their work",1,"heart"],["Financial: accidents cost far more than you think",2,"pound"],["Legal: criminal and civil law both apply",3,"doc"]],
   b:["There are three reasons, and good answers use all three.","Morally, nobody should be killed, injured or made ill by the work they do.","Financially, accidents and ill health cost money, much of it hidden.","And legally, breaking the law brings prosecution and claims for compensation."]},
  {t:"vs",h:"The cost of an accident",a:["Insured","Covered by a policy","Compensation claims · damage to vehicles and buildings",1],c:["Uninsured","Paid by the business","Lost time · sick pay · overtime · fines · legal fees · lost orders",2],
@@ -99,7 +99,7 @@ nbra:{s:[
  {t:"title",h:"Risk assessment",sub:"Five steps, and the order of controls",chips:[["alert","Hazard and risk",1],["list","Five steps",2],["shield","Hierarchy of control",3],["rev","Review",4]],
   b:["Risk assessment is at the heart of the certificate.","The difference between hazard and risk.","The five steps.","The hierarchy of control.","And when to review."]},
  {t:"vs",h:"Hazard and risk",a:["Hazard","Something that can cause harm","A wet floor, a forklift, a chemical",1],c:["Risk","How likely, and how bad","A slip injury, high or low",2],
-  b:["Two words NEBOSH expects you to use correctly.","A hazard is something with the potential to cause harm, like a wet floor or a forklift.","Risk is the likelihood that harm happens, combined with how serious it would be."]},
+  b:["Two words you need to use correctly.","A hazard is something with the potential to cause harm, like a wet floor or a forklift.","Risk is the likelihood that harm happens, combined with how serious it would be."]},
  {t:"chain",h:"Five steps",items:[["Identify the hazards","",1],["Who might be harmed, and how","",2],["Evaluate the risks, decide on controls","",3],["Record and implement","",4],["Review and update","",5]],
   b:["H S E's five steps.","Identify the hazards.","Decide who might be harmed, and how.","Evaluate the risks and decide on controls.","Record the significant findings and put the controls in place.","Then review and update it."]},
  {t:"levels",h:"Hierarchy of control",lv:[["PPE","last resort",5,"#9aa3ad","5"],["Admin","procedures, training",4,"#8f99a6","4"],["Engineering","guards, LEV",3,"var(--amber)","3"],["Substitute","something safer",2,"var(--green)","2"],["Eliminate","remove it",1,"var(--green)","1"]],
@@ -180,7 +180,7 @@ nbmon:{s:[
   b:["Quick recap.","Active monitoring checks before harm; reactive monitoring learns after it.","Leading indicators measure inputs; lagging indicators measure outcomes.","An inspection looks at one area; an audit checks the whole system.","Now try the lesson."]}
 ]},
 nbexam:{s:[
- {t:"title",h:"How NEBOSH is assessed",sub:"Two units, and how to pass them",chips:[["doc","GNC1",1],["search","GNC2",2],["star","Grades",3],["pen","Answering well",4]],
+ {t:"title",h:"How the exam works",sub:"Two units, and how to pass them",chips:[["doc","GNC1",1],["search","GNC2",2],["star","Grades",3],["pen","Answering well",4]],
   b:["Knowing how you'll be assessed helps you study the right way.","The GNC1 open-book exam.","The GNC2 practical risk assessment.","How grades work.","And how to answer well."]},
  {t:"vs",h:"The two units",a:["GNC1","Management of health and safety","Open book · 24-hour window · about 5 hours",1],c:["GNC2","Risk assessment","A real workplace · about 4 hours",2],
   b:["The certificate has two units.","G N C 1 is an open-book exam set around a workplace scenario, with a 24-hour window and about 5 hours of work.","G N C 2 is a practical: a risk assessment of a real workplace, taking about 4 hours."]},

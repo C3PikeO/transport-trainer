@@ -1,4 +1,4 @@
-# Everything else in Training: flashcards, key figures, mistakes, and every practical, exam, sheet and page of all five courses, there and back. gym.py W H tag
+# Everything else in Training: flashcards, key figures, mistakes, and every practical, exam, sheet and page of all four courses, there and back. gym.py W H tag
 import sys
 from playwright.sync_api import sync_playwright
 W,H,tag=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3];bad=[]
@@ -14,7 +14,7 @@ with sync_playwright() as p:
     act=lambda a:J("a=>{const[x,...v]=a.split(':');__tj.fmClick(x,v.join(':'),document.body)}",a)
     act('sch');g.wait_for_timeout(300);ok('no mistakes yet, so nothing to tap',J("()=>document.querySelector('[data-tj=sfix]').disabled"))
     tot=0
-    for co in('tm','neb','adr','dgsa','p2'):
+    for co in('tm','neb','adr','dgsa'):
         tap(f'[data-tj="sc:{co}"]');ok('course opens '+co,S('c')==co and S()=='home');ok('has a next lesson '+co,g.locator('#tjsch .scln .tjb.pri').count()==1)
         # flashcards, one missed
         tap('[data-tj=scards]');ok('flashcards '+co,S()=='cards' and S('n')==10);seen=J("()=>__tj.sch.S().L.map(q=>q.t)");ok('cards from this course '+co,J("([c,t])=>t.every(k=>__tj.sch.CKEYS(c).includes(k))",[co,seen]))

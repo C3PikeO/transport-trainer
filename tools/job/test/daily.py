@@ -8,12 +8,12 @@ with sync_playwright() as p:
     b=p.chromium.launch();g=b.new_page(viewport={'width':W,'height':H});er=[];g.on('pageerror',lambda e:er.append(str(e)[:300]))
     g.add_init_script("localStorage.setItem('tt_job_snd','0');localStorage.setItem('tt_job_no3d','1')");g.goto('http://localhost:8811/index.html?nw#job');g.wait_for_timeout(1200);J=g.evaluate
     J("()=>{const F=__tj.FD;Object.assign(F,{nm:'Kestrel',qn:9,ng:8,stg:4,b:5e5,own:['03','09','02','04','07','08'],dr:['ron','shaz','marek','dean','kyle','bev']});F.n.up=1;__tj.TJ.ui.over='';__tj.tjPaint()}")
-    OW="k=>{for(const c of ['adr','neb','dgsa','p2']){const L=c==='adr'?[1,2,3,4,5,6].flatMap(i=>__az.AZS[i].tk):__gd.cp.all(c);if(L.includes(k))return c}return 'tm'}"
+    OW="k=>{for(const c of ['adr','neb','dgsa']){const L=c==='adr'?[1,2,3,4,5,6].flatMap(i=>__az.AZS[i].tk):__gd.cp.all(c);if(L.includes(k))return c}return 'tm'}"
     def deal():return J("()=>{const own="+OW+";const L=__tj.day.deal();return L.map(c=>[c.ty||'gate',own(c.q?c.q.t:c.l||''),c.tx||c.t||(c.q&&c.q.q)||''])}")
     for i in range(20):
         L=deal();ok('8 before any chapter',len(L)==8 and all(x[1]=='tm' for x in L),L)
-    ok('no dots seen yet',J("document.querySelectorAll('.cpsw i').length")==4)
-    for c in ['adr','neb','dgsa','p2']:
+    ok('no dots seen yet',J("document.querySelectorAll('.cpsw i').length")==3)
+    for c in ['adr','neb','dgsa']:
         if c=='adr':J("()=>{__tj.fmClick('fazm','1',document.body);__tj.fmClick('fazo','',document.body)}")
         else:J("c=>{__tj.fmClick('fzm',c,document.body);__tj.fmClick('fzo',c,document.body)}",c)
         g.wait_for_timeout(200);J("()=>{__tj.FD.dy={h:{}};__tj.TJ.ui.over='';__tj.tjPaint()}")

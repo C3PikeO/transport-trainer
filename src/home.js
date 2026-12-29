@@ -32,7 +32,7 @@ function hCont(k){
    everything started but not finished, things to refresh, then courses and exam dates. */
 const hNx=k=>{const l=st.learn[k]||{};return !l.r?["book","Lesson",`href="#lesson/${k}"`,"read the lesson"]:hasVid(k)&&!vWatched(k)?["play","Video",`data-vid="${k}"`,"watch the video"]:!l.d?["target","Check",`data-hck="${k}"`,"take the check"]:PRTK[k]&&(st.pr||{})[PRTK[k]]==null?["wrench","Practical",`href="#practise/pr/${PRTK[k]}"`,"do the practical"]:["arrow","Open",`href="#learn/${k}"`,"open the topic"]};
 const hBtn=(k,cls)=>{const n=hNx(k),tag=n[2].startsWith("href")?"a":"button";return `<${tag} class="btn sm ${cls||""}" ${tag==="button"?'type="button" ':""}${n[2]}>${ic(n[0])}${n[1]}</${tag}>`};
-const hCrs=k=>CRSS&&CRSS[CK(MODI(k))]||"TM CPC";
+const hCrs=k=>CRSS&&CRSS[CK(MODI(k))]||"Transport Manager";
 function hStarted(skip){const tch=st.tch||{};
  return TOPA.filter(k=>k!==skip&&(()=>{const i=tInfo(k);return i.n>0&&i.base<100})()).sort((a,b)=>(tch[b]||0)-(tch[a]||0)||TOPA.indexOf(a)-TOPA.indexOf(b))}
 function hFresh(){const out=[],seen=new Set();
@@ -56,7 +56,7 @@ renderToday=function(){
  const srow=k=>{const i=tInfo(k),mi=MODI(k),n=hNx(k);return `<li class="hli ${MC(k)}"><a class="hlt" href="#learn/${k}"><b>${esc(T[k])}</b><span>${esc(hCrs(k))} · ${esc(ULAB(mi))} · ${i.n} of ${i.s.length} steps · next: ${n[3]}</span><span class="hdots">${i.s.map(s=>`<i class="${s[1]?"ok":""}"></i>`).join("")}</span></a>${hBtn(k,"line")}</li>`};
  $("#v-today").innerHTML=`<div class="home">
  <div class="hhead"><p class="hdate">${esc(date)}</p><h1 class="hh1">${hi}</h1>
- <div class="hstat"><span>${ic("rev")}<b>${due.length}</b> due today</span><span>${ic("bolt")}<b>${x}</b>of ${g} XP</span>${(()=>{if(typeof exdGet!=="function")return "";const D=exdGet(),n=Object.entries(D).map(([c,v])=>[c,exdDays(v)]).filter(e=>e[1]!=null&&e[1]>=0).sort((a,b)=>a[1]-b[1])[0];return n?`<span>${ic("flag")}${esc((CRSS[n[0]]||"TM CPC"))} exam in <b>${n[1]}</b>d</span>`:""})()}</div></div>
+ <div class="hstat"><span>${ic("rev")}<b>${due.length}</b> due today</span><span>${ic("bolt")}<b>${x}</b>of ${g} XP</span>${(()=>{if(typeof exdGet!=="function")return "";const D=exdGet(),n=Object.entries(D).map(([c,v])=>[c,exdDays(v)]).filter(e=>e[1]!=null&&e[1]>=0).sort((a,b)=>a[1]-b[1])[0];return n?`<span>${ic("flag")}${esc((CRSS[n[0]]||"Transport Manager"))} exam in <b>${n[1]}</b>d</span>`:""})()}</div></div>
  <div class="hcols"><div class="stack">
  ${nk?hCont(nk):`<section class="card hcont"><p class="heb">All topics complete</p><h2 class="hct">Every lesson, video and check is done</h2><p class="hcs">Keep revising, sit mock exams and try the practicals.</p><a class="btn wide" href="#practise">${ic("target")}Go to Practise</a></section>`}
  <section class="card htrain"><h2 class="h3">Today's training</h2><ul class="htl">
@@ -68,11 +68,10 @@ renderToday=function(){
  </div><div class="stack">
  ${fresh.length?`<section class="card hfresh"><div class="hch"><h2 class="h3">Keep it fresh</h2><span class="hcnt">${fresh.length}</span></div><ul class="hlist">${fresh.slice(0,5).map(f=>`<li class="hli ${MC(f.k)}"><a class="hlt" href="#learn/${f.k}"><b>${esc(T[f.k])}</b><span><em>${f.t}</em> · ${esc(f.d)}</span></a>${f.b}</li>`).join("")}</ul>${fresh.length>5?`<details class="hmorel"><summary>Show ${fresh.length-5} more</summary><ul class="hlist">${fresh.slice(5).map(f=>`<li class="hli ${MC(f.k)}"><a class="hlt" href="#learn/${f.k}"><b>${esc(T[f.k])}</b><span><em>${f.t}</em> · ${esc(f.d)}</span></a>${f.b}</li>`).join("")}</ul></details>`:""}</section>`:""}
  <section class="card hcourses"><div class="hch"><h2 class="h3">Your courses</h2><a href="#learn">All units</a></div>
- ${crow("Transport Manager CPC",cPct(tm),`${tmDone} of ${TOP.length} topics complete`,"#learn/tm")}
- ${NEBU.length?crow("NEBOSH General Certificate",cPct(NEBU),cSub(nbDone,nbT),"#learn/neb"):""}
- ${ADRU.length?(()=>{const aT=CKEYS("adr"),aD=aT.filter(k=>tInfo(k).base===100).length;return crow("ADR dangerous goods driver",cPct(ADRU),cSub(aD,aT),"#learn/adr")})():""}
- ${DGU.length?(()=>{const gT=CKEYS("dgsa"),gD=gT.filter(k=>tInfo(k).base===100).length;return crow("DGSA safety adviser",cPct(DGU),cSub(gD,gT),"#learn/dgsa")})():""}
- ${P2U.length?(()=>{const pT=CKEYS("p2"),pD=pT.filter(k=>tInfo(k).base===100).length;return crow("PRINCE2 Foundation",cPct(P2U),cSub(pD,pT),"#learn/p2")})():""}</section>
+ ${crow("Transport Manager",cPct(tm),`${tmDone} of ${TOP.length} topics complete`,"#learn/tm")}
+ ${NEBU.length?crow("Health and Safety",cPct(NEBU),cSub(nbDone,nbT),"#learn/neb"):""}
+ ${ADRU.length?(()=>{const aT=CKEYS("adr"),aD=aT.filter(k=>tInfo(k).base===100).length;return crow("ADR",cPct(ADRU),cSub(aD,aT),"#learn/adr")})():""}
+ ${DGU.length?(()=>{const gT=CKEYS("dgsa"),gD=gT.filter(k=>tInfo(k).base===100).length;return crow("DGSA",cPct(DGU),cSub(gD,gT),"#learn/dgsa")})():""}</section>
  <a class="tjent" href="#job" style="background-image:url(job/job_l.webp?v=1)"><b>Idle Transport Manager</b><span>${esc((typeof qdOpen==="function"&&qdOpen()?`Today's shift is waiting${qdRun()?`. ${qdRun()} ${qdRun()>1?"days":"day"} in a row so far`:""}.`:"")||gmSub()||"Run the yard, check the lorries, keep DVSA happy. It earns while you're away.")}</span></a>
  </div></div></div>`;
  const V=$("#v-today");

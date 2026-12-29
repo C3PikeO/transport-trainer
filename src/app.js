@@ -1,10 +1,10 @@
-// Courses: PATH units carry c ("neb" NEBOSH, "adr" ADR driver); units without c are the TM CPC.
-const CRSN={tm:"Transport Manager CPC",neb:"NEBOSH General Certificate",adr:"ADR dangerous goods driver",dgsa:"DGSA safety adviser",p2:"PRINCE2 Foundation"},CRSS={tm:"",neb:"NEBOSH",adr:"ADR",dgsa:"DGSA",p2:"PRINCE2"};
+// Courses: PATH units carry c ("neb" Health and Safety, "adr" ADR, "dgsa" DGSA); units without c are Transport Manager. NAF = the not-affiliated line, shown wherever the exams are explained.
+const NAF="Independent study aid. Not affiliated with, endorsed by or approved by CILT, NEBOSH, DVSA or any other exam body, training provider or government department. Their names belong to them and are only used to say which exams these topics help with.",CRSN={tm:"Transport Manager",neb:"Health and Safety",adr:"ADR",dgsa:"DGSA"},CRSS={tm:"",neb:"Health and Safety",adr:"ADR",dgsa:"DGSA"};
 const CK=mi=>(PATH[mi]&&PATH[mi].c)||"tm";
 const CUS=c=>PATH.map((p,i)=>i).filter(i=>CK(i)===c);
 const CKEYS=c=>CUS(c).flatMap(i=>PATH[i].k);
-const NEBU=CUS("neb"),NEB0=NEBU.length?NEBU[0]:PATH.length,ADRU=CUS("adr"),DGU=CUS("dgsa"),P2U=CUS("p2");
-const NEB=new Set(CKEYS("neb")),ADR=new Set(CKEYS("adr")),DGS=new Set(CKEYS("dgsa")),P2S=new Set(CKEYS("p2")),XTM=new Set(PATH.filter(p=>p.c).flatMap(p=>p.k));
+const NEBU=CUS("neb"),NEB0=NEBU.length?NEBU[0]:PATH.length,ADRU=CUS("adr"),DGU=CUS("dgsa");
+const NEB=new Set(CKEYS("neb")),ADR=new Set(CKEYS("adr")),DGS=new Set(CKEYS("dgsa")),XTM=new Set(PATH.filter(p=>p.c).flatMap(p=>p.k));
 const isNebU=mi=>CK(mi)==="neb",isAdrU=mi=>CK(mi)==="adr";
 const ULAB=mi=>{const c=CK(mi);return c==="tm"?"Unit "+(mi+1):CRSS[c]+" unit "+(mi-CUS(c)[0]+1)};
 const TMQ=()=>Q.filter(q=>!XTM.has(q.t));
@@ -268,33 +268,30 @@ function renderLearn(k){
  if(um&&PATH[um[1]-1])return learnUnit(+um[1]-1);
  const vm=/^v(\d+)$/.exec(k||"");if(vm&&PATH[vm[1]-1])return learnVids(+vm[1]-1);
  const sm=/^s(\d+)$/.exec(k||"");if(sm&&PATH[sm[1]-1])return learnSheet(+sm[1]-1);
- if(k==="about"){V.innerHTML=`${BACK("learn/tm","Transport Manager CPC")}<div class="stack mt8">
+ if(k==="about"){V.innerHTML=`${BACK("learn/tm","Transport Manager")}<div class="stack mt8">
  <div class="card"><h2 class="h2">How each topic works</h2><p class="small mt8">Every topic has three steps, in any order you like: <b>read the lesson</b>, <b>watch the video</b> and <b>pass the check</b> with 80% or more. Finished topics come back later for a quick recap, so you don't forget them.</p></div>
- <div class="card"><h2 class="h2">About the exam</h2><div class="stack mt8" style="gap:10px"><div class="tile"><b style="font-size:16px">Paper 1 · knowledge test</b><span>Multiple choice, closed book, 2 hours. 40 marks, pass mark 28 (70%).</span></div><div class="tile"><b style="font-size:16px">Paper 2 · case study</b><span>Open book, 2 hours 15 minutes. 3 questions of 20 marks, pass mark 30. Based on case studies published in advance.</span></div><div class="tile"><b style="font-size:16px">Passing</b><span>Pass both papers. Fail one and you resit only that one.</span></div><div class="tile"><b style="font-size:16px">Check your exam body</b><span>This is the CILT(UK) format. Other awarding bodies may use a different number of questions, so check with yours.</span></div></div><p class="small mt8">Source: ${srcLink("cpc")}</p></div></div>`;return}
- if(k==="terms"){V.innerHTML=`${BACK("learn/tm","Transport Manager CPC")}<div class="card mt8"><h2 class="h2">Key terms</h2><input type="search" id="gq" placeholder="Search terms" style="width:100%;margin-top:10px" aria-label="Search key terms"><dl class="gl" id="gl" style="grid-template-columns:1fr"></dl></div>`;
+ <div class="card"><h2 class="h2">About the exam</h2><div class="stack mt8" style="gap:10px"><div class="tile"><b style="font-size:16px">Paper 1 · knowledge test</b><span>Multiple choice, closed book, 2 hours. 40 marks, pass mark 28 (70%).</span></div><div class="tile"><b style="font-size:16px">Paper 2 · case study</b><span>Open book, 2 hours 15 minutes. 3 questions of 20 marks, pass mark 30. Based on case studies published in advance.</span></div><div class="tile"><b style="font-size:16px">Passing</b><span>Pass both papers. Fail one and you resit only that one.</span></div><div class="tile"><b style="font-size:16px">Check your exam body</b><span>This is the CILT(UK) format. Other awarding bodies may use a different number of questions, so check with yours.</span></div></div><p class="small mt8">Source: ${srcLink("cpc")}</p><p class="small mt8">${NAF}</p></div></div>`;return}
+ if(k==="terms"){V.innerHTML=`${BACK("learn/tm","Transport Manager")}<div class="card mt8"><h2 class="h2">Key terms</h2><input type="search" id="gq" placeholder="Search terms" style="width:100%;margin-top:10px" aria-label="Search key terms"><dl class="gl" id="gl" style="grid-template-columns:1fr"></dl></div>`;
   const gl=()=>{const s=($("#gq").value||"").toLowerCase();$("#gl").innerHTML=GLOSS.filter(([a,b])=>(a+b).toLowerCase().includes(s)).map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")||'<p class="small">No matching terms.</p>'};
   $("#gq").addEventListener("input",gl);gl();return}
- const tmU=CUS("tm"),adT=CKEYS("adr"),dgT=CKEYS("dgsa"),p2T=CKEYS("p2"),tmT=tmU.flatMap(mi=>PATH[mi].k),nbT=NEBU.flatMap(mi=>PATH[mi].k),cp=us=>us.length?Math.round(us.reduce((a,mi)=>a+uProg(mi),0)/us.length):0,dn=ks=>ks.filter(t=>tInfo(t).base===100).length;
- if(k==="tm"){V.innerHTML=`${BACK("learn","Learn")}<div class="stack mt8">${PHEAD("Transport Manager CPC","Work through each unit in order. Every topic has 3 steps: read the lesson, watch the video, pass the check.")}
+ const tmU=CUS("tm"),adT=CKEYS("adr"),dgT=CKEYS("dgsa"),tmT=tmU.flatMap(mi=>PATH[mi].k),nbT=NEBU.flatMap(mi=>PATH[mi].k),cp=us=>us.length?Math.round(us.reduce((a,mi)=>a+uProg(mi),0)/us.length):0,dn=ks=>ks.filter(t=>tInfo(t).base===100).length;
+ if(k==="tm"){V.innerHTML=`${BACK("learn","Learn")}<div class="stack mt8">${PHEAD("Transport Manager","Revision for the Transport Manager CPC. Work through each unit in order. Every topic has 3 steps: read the lesson, watch the video, pass the check.")}
  ${HUB(tmU.map(mi=>UHUB(PATH[mi],mi)).concat([
   {h:"learn/about",c:"var(--rest)",i:"info",t:"How it works and the exam",d:"The three steps, and the Paper 1 and Paper 2 format"},
   {h:"learn/terms",c:"var(--rest)",i:"book",t:"Key terms",d:"Searchable glossary of the words used"}]))}</div>`;return}
- if(k==="neb"&&NEBU.length){V.innerHTML=`${BACK("learn","Learn")}<div class="stack mt8">${PHEAD("NEBOSH General Certificate","Health and safety, built on the NEBOSH National General Certificate syllabus: 11 elements in "+NEBU.length+" units. Every topic: read the lesson, watch the video and pass the check, then practise with the GNC1 scenarios and the GNC2 risk assessment builder.")}
+ if(k==="neb"&&NEBU.length){V.innerHTML=`${BACK("learn","Learn")}<div class="stack mt8">${PHEAD("Health and Safety","Everything a manager needs to know to keep people safe at work, up to general certificate level, in "+NEBU.length+" units. Every topic: read the lesson, watch the video and pass the check, then practise with the exam-style scenarios and the risk assessment builder.")}
  ${HUB(NEBU.map(mi=>UHUB(PATH[mi],mi)))}</div>`;return}
- if(k==="dgsa"&&DGU.length){V.innerHTML=`${BACK("learn","Learn")}<div class="stack mt8">${PHEAD("DGSA safety adviser","Dangerous Goods Safety Adviser, road: the Core, All classes and Road exam syllabus in "+DGU.length+" units, with ADR and CDG 2009 references. Every topic: read the lesson, watch the video and pass the check, then practise with written papers, case studies and drills.")}
+ if(k==="dgsa"&&DGU.length){V.innerHTML=`${BACK("learn","Learn")}<div class="stack mt8">${PHEAD("DGSA","Dangerous Goods Safety Adviser, road: the Core, All classes and Road exam syllabus in "+DGU.length+" units, with ADR and CDG 2009 references. Every topic: read the lesson, watch the video and pass the check, then practise with written papers, case studies and drills.")}
  ${HUB(DGU.map(mi=>UHUB(PATH[mi],mi)))}</div>`;return}
- if(k==="p2"&&P2U.length){V.innerHTML=`${BACK("learn","Learn")}<div class="stack mt8">${PHEAD("PRINCE2 Foundation","PRINCE2 7 project management, built on the PeopleCert Foundation syllabus: key concepts, principles, people, the seven practices and the seven processes, in "+P2U.length+" units. Every topic: read the lesson, watch the video, pass the check, then practise with mock exams.")}
- ${HUB(P2U.map(mi=>UHUB(PATH[mi],mi)))}</div>`;return}
- if(k==="adr"&&ADRU.length){V.innerHTML=`${BACK("learn","Learn")}<div class="stack mt8">${PHEAD("ADR dangerous goods driver","The initial ADR driver course: core, packages, tanks and the classes, in "+ADRU.length+" units. Every topic: read the lesson, watch the video, pass the check and complete the practical.")}
+ if(k==="adr"&&ADRU.length){V.innerHTML=`${BACK("learn","Learn")}<div class="stack mt8">${PHEAD("ADR","The initial ADR driver course: core, packages, tanks and the classes, in "+ADRU.length+" units. Every topic: read the lesson, watch the video, pass the check and complete the practical.")}
  ${HUB(ADRU.map(mi=>UHUB(PATH[mi],mi)))}</div>`;return}
  const cc=(h,ic0,t,d,pc,done,all,nxt)=>`<a class="ccard" href="#${h}"><span class="cci">${ic(ic0)}</span><span class="cct"><b>${t}</b><span class="ccd">${d}</span><span class="hbar"><i style="width:${pc}%"></i></span><span class="ccm">${pc}% complete · ${done} of ${all} topics${nxt?` · next: ${esc(T[nxt])}`:""}</span></span>${ic("arrow")}</a>`;
- const tmN=tmT.find(t=>tInfo(t).base<100),nbN=nbT.find(t=>tInfo(t).base<100),adN=adT.find(t=>tInfo(t).base<100),dgN=dgT.find(t=>tInfo(t).base<100),p2N=p2T.find(t=>tInfo(t).base<100);
+ const tmN=tmT.find(t=>tInfo(t).base<100),nbN=nbT.find(t=>tInfo(t).base<100),adN=adT.find(t=>tInfo(t).base<100),dgN=dgT.find(t=>tInfo(t).base<100);
  V.innerHTML=`<div class="stack">${PHEAD("Learn","Choose a course.")}
- <div class="ccards">${cc("learn/tm","truck","Transport Manager CPC",`${tmU.length} units · ${tmT.length} topics · CILT exam`,cp(tmU),dn(tmT),tmT.length,tmN)}
- ${NEBU.length?cc("learn/neb","shield","NEBOSH General Certificate",`${NEBU.length} units · ${nbT.length} topics · health and safety`,cp(NEBU),dn(nbT),nbT.length,nbN):""}
- ${ADRU.length?cc("learn/adr","alert","ADR dangerous goods driver",`${ADRU.length} units · ${adT.length} topics · core, packages and tanks`,cp(ADRU),dn(adT),adT.length,adN):""}
- ${DGU.length?cc("learn/dgsa","doc","DGSA safety adviser",`${DGU.length} units · ${dgT.length} topics · Core, All classes and Road`,cp(DGU),dn(dgT),dgT.length,dgN):""}
- ${P2U.length?cc("learn/p2","target","PRINCE2 Foundation",`${P2U.length} units · ${p2T.length} topics · project management`,cp(P2U),dn(p2T),p2T.length,p2N):""}</div></div>`;
+ <div class="ccards">${cc("learn/tm","truck","Transport Manager",`${tmU.length} units · ${tmT.length} topics · for the CPC exams`,cp(tmU),dn(tmT),tmT.length,tmN)}
+ ${NEBU.length?cc("learn/neb","shield","Health and Safety",`${NEBU.length} units · ${nbT.length} topics · general certificate level`,cp(NEBU),dn(nbT),nbT.length,nbN):""}
+ ${ADRU.length?cc("learn/adr","alert","ADR",`${ADRU.length} units · ${adT.length} topics · dangerous goods driver`,cp(ADRU),dn(adT),adT.length,adN):""}
+ ${DGU.length?cc("learn/dgsa","doc","DGSA",`${DGU.length} units · ${dgT.length} topics · dangerous goods safety adviser`,cp(DGU),dn(dgT),dgT.length,dgN):""}</div></div>`;
 }
 const UTILES=mi=>{const p=PATH[mi],vk=p.k.filter(k=>typeof VID!=="undefined"&&VID[k]),u=mi+1,w=vk.filter(vWatched).length;
  return `<div class="utiles m${u}${vk.length?"":" n4"}">${vk.length?`<a class="utile" href="#learn/v${u}"><span class="ui">${ic("film")}</span><b>Videos</b><span>${w} of ${vk.length} watched</span></a>`:""}
@@ -407,7 +404,7 @@ function startP(m){
 // flashcards
 let cdeck=[],ci=0,flip=false;
 function fcDeal(topic,n){
- const um=/^u(\d+)$/.exec(topic),pool=k=>k==="all"?TMQ():k==="weak"?TMQ().filter(q=>!isM(q.id)):k==="neb"?Q.filter(q=>NEB.has(q.t)):k==="adr"?Q.filter(q=>ADR.has(q.t)):k==="dgsa"?Q.filter(q=>DGS.has(q.t)):k==="p2"?Q.filter(q=>P2S.has(q.t)):um?Q.filter(q=>PATH[um[1]-1].k.includes(q.t)):Q.filter(q=>q.t===k);
+ const um=/^u(\d+)$/.exec(topic),pool=k=>k==="all"?TMQ():k==="weak"?TMQ().filter(q=>!isM(q.id)):k==="neb"?Q.filter(q=>NEB.has(q.t)):k==="adr"?Q.filter(q=>ADR.has(q.t)):k==="dgsa"?Q.filter(q=>DGS.has(q.t)):um?Q.filter(q=>PATH[um[1]-1].k.includes(q.t)):Q.filter(q=>q.t===k);
  /* cards that only make sense with the options showing are left out; key figures are added as quick recall cards */
  const opt=/which (?:of|one|two|statement)|\blooks? like\b|:$|\bcorrect\?|\bmatch|\bNOT\b|\n1\. |missing word|\.\.\.|which (?:document|term|role|approach|response|report|process|driver|firm|job|change|label|entry|finding|check|control|system)s?\b.*(?:is|are|fits?|best|shows?)\b/i;
  const base=pool(topic),ts=new Set(base.map(q=>q.t)),kf=topic!=="weak"&&typeof KF!=="undefined"?KF.filter(x=>ts.has(x[0])).map(x=>({id:"k:"+x[0]+":"+x[1],t:x[0],q:x[1],o:[x[2]],e:"",kf:1})):[];
@@ -417,7 +414,7 @@ function fcDeal(topic,n){
 function cards(){
  const el=$("#v-practise"),um=/^u(\d+)$/.exec(cardsTopic);
  cdeck=fcDeal(cardsTopic,20);ci=0;flip=false;FC={n:cdeck.length,ok:0,first:0,again:{}};
- el.innerHTML=`${um?BACK("learn/u"+um[1],ULAB(um[1]-1)):T[cardsTopic]?BACK("learn/"+cardsTopic,T[cardsTopic]):BACK("practise","Practise")}<div class="card mt8" style="max-width:760px"><div class="row" style="justify-content:space-between"><h1 class="h2">Flashcards</h1><span class="small" id="cpos"></span></div><div class="row mt"><select id="ctopic" aria-label="Flashcard topic"><option value="all">All TM CPC topics</option><option value="weak">TM CPC: not yet mastered</option>${NEBU.length?`<option value="neb">All NEBOSH topics</option>`:""}${ADRU.length?`<option value="adr">All ADR topics</option>`:""}${DGU.length?`<option value="dgsa">All DGSA topics</option>`:""}${P2U.length?`<option value="p2">All PRINCE2 topics</option>`:""}${PATH.map((p,mi)=>`<optgroup label="${CRSS[CK(mi)]?CRSS[CK(mi)]+": ":""}${esc(p.m)}"><option value="u${mi+1}">Whole of ${ULAB(mi).replace(/^Unit/,"unit")}</option>${p.k.map(k=>`<option value="${k}">${esc(T[k])}</option>`).join("")}</optgroup>`).join("")}</select></div>
+ el.innerHTML=`${um?BACK("learn/u"+um[1],ULAB(um[1]-1)):T[cardsTopic]?BACK("learn/"+cardsTopic,T[cardsTopic]):BACK("practise","Practise")}<div class="card mt8" style="max-width:760px"><div class="row" style="justify-content:space-between"><h1 class="h2">Flashcards</h1><span class="small" id="cpos"></span></div><div class="row mt"><select id="ctopic" aria-label="Flashcard topic"><option value="all">All Transport Manager topics</option><option value="weak">Transport Manager: not yet mastered</option>${NEBU.length?`<option value="neb">All Health and Safety topics</option>`:""}${ADRU.length?`<option value="adr">All ADR topics</option>`:""}${DGU.length?`<option value="dgsa">All DGSA topics</option>`:""}${PATH.map((p,mi)=>`<optgroup label="${CRSS[CK(mi)]?CRSS[CK(mi)]+": ":""}${esc(p.m)}"><option value="u${mi+1}">Whole of ${ULAB(mi).replace(/^Unit/,"unit")}</option>${p.k.map(k=>`<option value="${k}">${esc(T[k])}</option>`).join("")}</optgroup>`).join("")}</select></div>
  <div class="fcbar mt" aria-hidden="true"><i id="fcb"></i></div><div class="flash mt" id="flash" role="button" tabindex="0" aria-label="Flip card"></div><div class="fcact mt" id="fcact"></div><p class="kbd">Keys: space flips, 1 = not yet, 2 = got it.</p></div>`;
  $("#ctopic").value=cardsTopic;
  $("#ctopic").addEventListener("change",e=>{cardsTopic=e.target.value;cards()});
@@ -449,7 +446,7 @@ function caseStudy(i){
  <div class="qtext mt" style="font-size:21px">${esc(c.q)}</div>
  <label class="small" for="csans">Your answer</label><textarea id="csans" class="mt8" placeholder="Write clear points, each applied to the company.">${esc(drafts[i]||"")}</textarea>
  <button class="btn wide mt" type="button" id="csmark">Mark my answer</button><div id="cspts"></div></div>
- <div class="stack"><div class="card"><p class="eyebrow">Practice company</p><h2 class="h2 mt8">${esc(CASE.name)}</h2><p class="small mt8">${esc(CASE.about)}</p></div><div class="card"><h3 class="h3">How to use this</h3><p class="small mt8">20 marks per question. In the exam allow about 45 minutes each. Write first, then tick the points you covered to score yourself. Half marks is a pass. The real exam uses CILT's six published case studies, so practise on those too.</p></div></div></div>`;
+ <div class="stack"><div class="card"><p class="eyebrow">Practice company</p><h2 class="h2 mt8">${esc(CASE.name)}</h2><p class="small mt8">${esc(CASE.about)}</p></div><div class="card"><h3 class="h3">How to use this</h3><p class="small mt8">20 marks per question. In the exam allow about 45 minutes each. Write first, then tick the points you covered to score yourself. Half marks is a pass. Your exam body publishes the case studies its exam is based on, so practise on those too.</p></div></div></div>`;
  el.querySelectorAll("[data-cs]").forEach(b=>b.addEventListener("click",()=>caseStudy(+b.dataset.cs)));
  $("#csans").addEventListener("input",e=>{drafts[i]=e.target.value;try{localStorage.setItem("trt2d",JSON.stringify(drafts))}catch(x){}});
  $("#csmark").addEventListener("click",()=>{
@@ -561,7 +558,7 @@ function renderProgress(sub){
  const rdy=readyOf(EXQ()),cases=CS.filter((_,i)=>st.cs[i]).length;
  V.innerHTML=`<div class="stack">
  <div class="card"><div class="lvl"><div class="badge">${L.n}</div><div style="flex:1"><p class="eyebrow">Level ${L.n}</p><h1 class="h2">${xpTotal().toLocaleString("en-GB")} XP earned</h1><div class="bar mt8"><i style="width:${L.in/250*100}%;background:var(--gold)"></i></div><p class="small mt8">${250-L.in} XP to level ${L.n+1}</p></div></div>
- <div class="tiles mt"><div class="tile"><b style="color:var(--flame)">${streak()}</b><span>day streak (best ${bestStreak()})</span></div><div class="tile"><b>${ans}</b><span>answers</span></div><div class="tile"><b>${ans?pct(cor,ans)+"%":"–"}</b><span>accuracy</span></div><div class="tile"><b>${TMQ().filter(q=>isM(q.id)).length}<span style="font-size:15px;color:var(--mute)"> / ${TMQ().length}</span></b><span>TM CPC mastered</span></div><div class="tile"><b style="color:var(--blue)">${rdy}%</b><span>exam readiness</span></div></div></div>
+ <div class="tiles mt"><div class="tile"><b style="color:var(--flame)">${streak()}</b><span>day streak (best ${bestStreak()})</span></div><div class="tile"><b>${ans}</b><span>answers</span></div><div class="tile"><b>${ans?pct(cor,ans)+"%":"–"}</b><span>accuracy</span></div><div class="tile"><b>${TMQ().filter(q=>isM(q.id)).length}<span style="font-size:15px;color:var(--mute)"> / ${TMQ().length}</span></b><span>Transport Manager mastered</span></div><div class="tile"><b style="color:var(--blue)">${rdy}%</b><span>exam readiness</span></div></div></div>
  ${HUB([
   {h:"progress/readiness",c:"var(--blue)",i:"target",t:"Readiness by topic",d:"Every topic's readiness, weakest to strongest",p:rdy,m:`${rdy}% exam-ready`},
   {h:"progress/tests",c:"var(--purple)",i:"clock",t:"Tests and case studies",d:"Mock exam and quick test scores",m:`${st.ex.length} tests · ${cases} of ${CS.length} case studies`},

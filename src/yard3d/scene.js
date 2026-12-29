@@ -64,7 +64,7 @@ export class Yard{
     (Pl?[]:[[24,-8],[31,-22],[-24,-20],[-30,2],[27,8],[29,-44],[-26,-52],[25,-66]]).forEach(([u,v],i)=>{const p=uv(u,v),w=['#f1e6d2','#d9b49a','#e6e0d6'][i%3];k.box(p.x,1.4,p.z,4,2.8,3.4,w,{r:.05});k.add(new T.CylinderGeometry(.1,2.9,1.8,4),p.x,3.6,p.z,'#a8543c',{ry:Math.PI/4});k.box(p.x+.6,1.6,p.z+1.72,.8,.8,.05,S.lit?'#ffe9a8':'#6d8296',{r:0,m:S.lit?'e':'g',flat:S.lit})});
     this.office(k,G,t);if(!Pl)this.shop(k,G,t,st.mick);
     if(S.lit||t===2)for(const[u,v]of[[ROADU+3.7,.9],[ROADU+3.7,-1.9],[ROADU+3.7,-4.7],[ROADU+3.7,-8.4]]){const p=uv(u,v*STEP);k.cyl(p.x,3,p.z,.09,6,'#5d6670',{n:8});const q=uv(u-.7,v*STEP);k.box(q.x,6,q.z,1.7,.16,.4,'#5d6670',{ry:TH,r:.04});k.box(q.x,5.9,q.z,1.2,.06,.32,'#fff3c4',{ry:TH,r:0,m:S.lit?'e':'m',flat:1});if(S.lit){const l=new T.PointLight('#ffd99a',60,16,1.8);const w=uv(u-1.6,v*STEP);l.position.set(w.x,5,w.z);G.add(l)}}
-    this.kit(k,G,st.kit||{},t);this.portG=null;if(st.port&&!Pl){const pk=new Kit(),pg=this.portG=new T.Group();this.port(pk,pg);const pm=pk.build();pm.children.forEach(x=>{x.receiveShadow=true});pg.add(pm);G.add(pg)}const ch=!Pl&&st.ch||{};this.far2=ch.p2?6.2:ch.dgsa?3.6:1.8;if(ch.neb)this.safe(k,G,ch.neb);if(ch.dgsa)this.chem(k,G,ch.dgsa);if(ch.p2)this.proj(k,G,ch.p2,slab,S);
+    this.kit(k,G,st.kit||{},t);this.portG=null;if(st.port&&!Pl){const pk=new Kit(),pg=this.portG=new T.Group();this.port(pk,pg);const pm=pk.build();pm.children.forEach(x=>{x.receiveShadow=true});pg.add(pm);G.add(pg)}const ch=!Pl&&st.ch||{};this.far2=ch.dgsa?3.6:1.8;if(ch.neb)this.safe(k,G,ch.neb);if(ch.dgsa)this.chem(k,G,ch.dgsa);
     const m=k.build();m.children.forEach(x=>{x.receiveShadow=true});G.add(m);
   }
   // things you buy for the yard, where you can see them
@@ -88,19 +88,6 @@ export class Yard{
     if(n>2)this.sign(k,G,5.1,-(N+2.02),'SPILL KIT INSIDE',{h:.34,y:1.15,bg:'#ffcc00',c:'#0d1b38'});
     if(n>3){const p=uv(1.2,m+1.36);k.box(p.x,3.75,p.z,2.3,1.1,.1,'#16202e',{ry:TH,r:.02});const q=uv(1.2,m+1.43);for(const[y,s]of[[4.02,'33'],[3.48,'1203']]){k.box(q.x,y,q.z,2.16,.47,.04,'#ff8a1f',{ry:TH,r:0});const l=label(s,{c:'#16202e',h:.42});l.rotation.y=TH;const w=uv(1.2,m+1.48);l.position.set(w.x,y,w.z);G.add(l)}}
     if(n>4)box(8.1,3.2,'#5b7f4a');if(n>5){for(const u of[-1.6,3.95]){const p=uv(u,m+2.6);k.cyl(p.x,2.3,p.z,.08,4.6,'#5d6670',{n:8})}const p=uv(1.2,m+.9);k.box(p.x,4.7,p.z,6.4,.16,4.3,'#f4f6f8',{ry:TH,rx:.05,r:.03})}}
-  // PRINCE2: the new depot goes up at the far end, one stage at a time. 1 pegs and a sign, 2 foundations, 3 frame, 4 walls, 5 roof, 6 doors and windows, 7 open
-  proj(k,G,n,slab,S){const m=-(N+4.35)*STEP,W=9.6,L=7.4,at=(a,b)=>uv(2.9+a,m+b),B=(a,y,b,w,h,d,c,o)=>{const p=at(a,b);k.box(p.x,y,p.z,w,h,d,c,Object.assign({ry:TH,r:.03},o))};slab(-6.3,ROADU-2.95,m-L,m+L*.6,-.02,n>6?'#5b636c':'#a98a5f');
-    if(n<7){for(const a of[-1,1])for(const b of[-1,1])B(a*W/2,.6,b*L/2,.12,1.2,.12,'#ff7a1a');for(let i=0;i<5;i++)B(-4.4+i*2.2,.55,L/2+1.5,2.05,1.05,.07,i%2?'#ffffff':'#ff7a1a')}
-    if(n===1){B(0,.05,0,W,.03,L,'#8d6d47',{r:0});B(-2.2,.55,-1,2.6,1.1,2,'#7d5c3a',{r:.4,s:3})}
-    if(n>1)B(0,.16,0,W+.5,.34,L+.5,'#c9ced2');const H=5;
-    if(n>2&&n<5)for(let i=0;i<4;i++)for(const b of[-1,1]){B(-W/2+.2+i*(W-.4)/3,H/2+.3,b*(L/2-.2),.26,H,.26,'#b8432f');B(0,H+.3,b*(L/2-.2),W-.2,.24,.24,'#b8432f')}
-    if(n>2&&n<5)for(let i=0;i<4;i++)B(-W/2+.2+i*(W-.4)/3,H+.3,0,.22,.24,L-.3,'#b8432f');
-    if(n===3||n===4){const p=at(W/2+1.9,-L/2);k.box(p.x,5.5,p.z,.5,11,.5,'#ffcc00',{ry:TH,r:.03});const q=at(W/2-2.2,-L/2);k.box(q.x,10.8,q.z,9.4,.42,.42,'#ffcc00',{ry:TH,r:.03});const r=at(-.8,-L/2);k.box(r.x,9.1,r.z,.05,3.1,.05,'#2b3038',{r:0});k.box(r.x,7.4,r.z,1.8,.3,1.1,'#b8432f',{ry:TH,r:.02})}
-    const wl='#eef1f4',c=BRAND.col||'#1f5fd0';if(n===4){B(0,1.7,-L/2+.15,W,2.8,.2,wl);B(-W/2+.12,1.7,0,.2,2.8,L-.2,wl);B(W/2-.12,1.2,0,.2,1.8,L-.2,wl)}
-    if(n>4){B(0,H/2+.3,0,W,H,L,wl);B(0,H+.45,0,W+.3,.34,L+.3,c);for(let i=0;i<12;i++)B(-W/2+.5+i*.8,H/2+.3,L/2+.02,.05,H-.1,.05,'#dbe1e6',{r:0});if(n===5)for(const a of[-3.2,-.9,1.4,3.7])B(a,1.75,L/2+.04,1.7,2.8,.06,'#8d6d47',{r:0})}
-    if(n>5){for(const a of[-3.3,-.6])B(a,1.75,L/2+.06,2.3,2.9,.08,'#2a313b');for(const a of[-3.3,-.6])for(let j=0;j<6;j++)B(a,.55+j*.45,L/2+.11,2.1,.36,.04,'#dfe5ea',{r:.01});B(3,1.45,L/2+.06,1.1,2.3,.08,'#16305a');for(const a of[1.7,3,4.2])B(a,3.9,L/2+.06,1,.9,.06,S.lit?'#ffe9a8':'#7fb4d8',{m:S.lit?'e':'g',flat:!!S.lit})}
-    if(n>6){const s=label(BRAND.name,{c:'#fff',bg:c,h:1.1,pad:.6}),w=s.geometry.parameters.width;if(w>6)s.scale.setScalar(6/w);s.rotation.y=TH;const p=at(-1.8,L/2+.16);s.position.set(p.x,4.3,p.z);G.add(s);for(let i=0;i<3;i++){const q=at(W/2+1.2+i*1.1,L/2+.8);k.cyl(q.x,2.6,q.z,.05,5.2,'#dfe4e9',{n:8});k.box(q.x+.5,4.8,q.z,.95,.62,.04,[c,'#ffcc00','#fff'][i],{r:0})}}
-    else this.sign(k,G,2.9,-(N+4.35)+(L/2+1.9)/STEP,'NEW DEPOT',{h:.6,y:2.2,bg:'#16305a'})}
   // snow, or a gale. Snow means the ground and the roofs have to be drawn again
   weather(w,st){if(w===this.wx)return;const re=(w==='snow')!==(this.wx==='snow');this.wx=w;if(!re)return;this.site(this.sk);this.build(st);for(let i=0;i<N;i++)this.bay(i,st);this.people(st)}
   // what's wrong with lorry i, drawn on the lorry

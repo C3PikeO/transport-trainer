@@ -191,9 +191,6 @@ ED.q("dgblk","Example: waste lead-acid batteries","Why can waste lead-acid batte
 ED.q("dgplc","The fuels concession by name","Which of these is covered by the fuels concession?","UN 1223, kerosene","UN 1005, ammonia","UN 1830, sulphuric acid","UN 1950, aerosols","It covers UN 1202, 1203 and 1223, plus aviation fuels 1268 and 1863.");
 ED.q("dgdoc","Common fuel entries","Which entry is right for diesel?","UN 1202 DIESEL FUEL, 3, III, (D/E)","UN 1203 DIESEL FUEL, 3, II, (D/E)","UN 1202, III, DIESEL FUEL, 3, (D/E)","DIESEL FUEL UN 1202, 3, III, (B/D)","UN number, name, label, packing group, tunnel code, in that order.");
 ED.q("dgexam","Numbers worth tabbing","What size is a standard orange plate?","400 x 300 mm","250 x 250 mm","300 x 120 mm","100 x 100 mm","5.3.2.2.1. Placards are 250 x 250 mm; labels are 100 x 100 mm.");
-ED.q("p2rsk","Who sets the appetite","Where does a project's risk appetite come from?","The business layer","The project manager","The team managers","Project support","The business sets the appetite, and the project's risk tolerances follow from it.");
-ED.q("p2cs","Two triggers","The board approves an exception plan. Which process does the project manager go back to?","Controlling a stage","Starting up a project","Closing a project","Initiating a project","Controlling a stage starts from a stage authorization or an approved exception plan.");
-ED.q("p2mpr","The product register","Where is the product register kept in PRINCE2 7?","In the project log","In the business case","In the project brief","In the end stage report","It replaced configuration item records and product status accounts.");
 /* tidy: any lesson step still without a check is listed in the console by the QA script (/tmp/ed/chk.js) */
 /* NEBOSH top-up rows load with the lessons, so their rewrites sit here (see qfix.js) */
 {const M=Object.fromEntries(Q.map(q=>[q.id,q])),X=(id,o)=>{if(M[id])Object.assign(M[id],o);else console.warn("qfix: no",id)};

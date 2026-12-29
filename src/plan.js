@@ -2,7 +2,7 @@
 // Works out a daily number of topic steps from the exam dates (tt_exd) and puts the most urgent course first.
 // Steps = lesson, video, check (and practical) of every topic in a course that has a date. PLR = days kept free before each exam for mocks.
 // tt_plan (this device): {d, s:{course: steps done at the start of today}, b:{d0, r, n0, sig}} b = when this plan started, its pace and the steps done then.
-const PLR={tm:14,adr:5,neb:7,dgsa:10,p2:7};
+const PLR={tm:14,adr:5,neb:7,dgsa:10};
 st.set=Object.assign({pl:1,pd:7},st.set);
 const plGet=()=>{try{return JSON.parse(localStorage.getItem("tt_plan")||"null")||{}}catch(e){return {}}},plPut=o=>{try{localStorage.setItem("tt_plan",JSON.stringify(o))}catch(e){}};
 const plCnt=c=>CKEYS(c).reduce((a,k)=>{try{const i=tInfo(k);return[a[0]+i.n,a[1]+i.s.length]}catch(e){return a}},[0,0]);
@@ -33,7 +33,6 @@ function plMock(c){const ex=st.ex||[],P=[];
  if(c==="tm"){const m=ex.filter(x=>x.n===40&&x.s>=28).length,p=P2.filter(p=>[0,1,2].reduce((s,i)=>s+((st.p2||{})[p.id+i]||0),0)>=30).length,dr=typeof PD!=="undefined"?PD.filter(x=>((st.p2d||{})[x.k]||{}).b>=70).length:0;
   P.push(["Paper 1 mocks passed",Math.min(3,m),3,"practise"],["Paper 2 drills at 70% or more",dr,3,"practise/p2d"],["Paper 2 papers passed",Math.min(6,p),6,"practise/p2"])}
  else if(c==="adr")P.push(["Module tests passed",ADRM.filter(m=>ex.some(x=>x.m==="ADR "+m[1]+" practice test"&&x.s>=m[5])).length,ADRM.length,"practise/adrm"]);
- else if(c==="p2")P.push(["Mock exams passed",Math.min(3,ex.filter(x=>x.m==="PRINCE2 Foundation mock"&&x.s>=36).length),3,"practise/p2f"]);
  else if(c==="neb")P.push(["Practice scenarios started",new Set(Object.keys(st.nb||{}).map(k=>k[0])).size,3,"practise/neb"]);
  else if(c==="dgsa")P.push(["Case studies marked",Math.min(4,Object.keys(st.dgc||{}).length),4,"practise/dgcs"]);
  return P}
@@ -69,7 +68,7 @@ function plWeeks(){const p=plState(),out=[];if(!p.C.length)return out;const Q0=p
  while(s<=last&&out.length<60){const w={s,e:s+6,k:[],x:[]};let cap=carry+(first?Math.max(p.r*(7-dow)*st.set.pd/7-p.done,0):per);first=0;while(q.length&&cap>=q[0].n*.5){const y=q.shift();cap-=y.n;w.k.push(y)}carry=q.length?cap:0;
   p.C.forEach(x=>{if(x.days>=s&&x.days<=s+6)w.x.push(x);w[x.c]=x.left===0||!q.some(y=>y.c===x.c)});if(!q.length||!w.k.length)w.m=p.C.filter(x=>x.days>=Math.max(0,s)&&w[x.c]).map(x=>x.c);out.push(w);s+=7}
  return out}
-const PLJOB=EWK.flatMap((w,i)=>w[3].map((t,j)=>({id:"ew"+i+"-x"+j,t,d:w[0]}))).filter(x=>!/^(Read the six|Paper [12]|Weak spots|Do one quick|Short case|Prepare RHCS|Exam sums|Readiness)/.test(x.t));
+const PLJOB=EWK.flatMap((w,i)=>w[3].map((t,j)=>({id:"ew"+i+"-x"+j,t,d:w[0]}))).filter(x=>!/^(Read the six|Paper [12]|Weak spots|Do one quick|Short case|Prepare case|Exam sums|Readiness)/.test(x.t));
 {const T0=TOOLS.find(t=>t.id==="exam");if(T0)Object.assign(T0,{n:"Exam plan, week by week",d:"What to finish each week for your exam dates, other jobs to tick off, and a preview for each MDR training day."})}
 TP.exam={html:()=>`<div class="segtabs" id="exm"><button type="button" data-v="w" aria-pressed="true">Week by week</button><button type="button" data-v="j" aria-pressed="false">Other jobs</button><button type="button" data-v="m" aria-pressed="false">MDR previews</button></div><div id="exl" class="mt"></div>`,
  init(){let v="w";const draw=()=>{const t=TODAY(),d=tv.plan||{};
@@ -78,11 +77,11 @@ TP.exam={html:()=>`<div class="segtabs" id="exm"><button type="button" data-v="w
     ${w.k.length?`<ul class="plk">${w.k.map(y=>`<li class="${MC(y.k)}"><a href="#learn/${y.k}"><b>${esc(T[y.k])}</b><span>${esc(plNm(y.c))} · ${plS(y.n,"step")}</span></a></li>`).join("")}</ul>`:""}
     ${(w.m||[]).filter(c=>plMock(c).length).map(c=>`<p class="small mt8">${esc(plNm(c))} exam practice: ${plMock(c).map(m=>`<a class="plink" href="#${m[3]}">${m[0].replace(/ (passed|at 70% or more|marked|started)$/,"")}</a>`).join(", ")}</p>`).join("")}</section>`).join("")}
    else if(v==="j")$("#exl").innerHTML=`<ul class="chk">${PLJOB.map(x=>`<li><label><input type="checkbox" data-pl="${x.id}"${d[x.id]?" checked":""}><span><b>${esc(x.t)}</b><span class="pmeta">Week of ${fdt(pd(x.d))}${pd(x.d)<t&&!d[x.id]&&dayDiff(pd(x.d),t)>6?" · overdue":""}</span></span></label></li>`).join("")}</ul>`;
-   else $("#exl").innerHTML=`<p class="small">Suggested topics for each training day, in the order of the CILT modules. When MDR send their timetable, follow theirs. Read the preview the night before.</p>`+MDRD.map(([ds,h,ks])=>{const day=pd(ds),dd=dayDiff(t,day);
+   else $("#exl").innerHTML=`<p class="small">Suggested topics for each training day, in the order of the course modules. When MDR send their timetable, follow theirs. Read the preview the night before.</p>`+MDRD.map(([ds,h,ks])=>{const day=pd(ds),dd=dayDiff(t,day);
     return `<details class="rh mt"${dd>=0&&dd<=1?" open":""}><summary><b>${fdt(day)}</b> · ${esc(h)}${dd===1?' <span class="tag">Tomorrow</span>':dd===0?' <span class="tag">Today</span>':""}</summary>${ks.length?ks.map(k=>`<div class="mt"><a href="#lesson/${k}"><b>${esc(T[k])}</b></a><ul class="small mt8" style="padding-left:18px;line-height:1.6">${[].concat(NOTES[k].b).slice(0,3).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join(""):`<ul class="small mt8" style="padding-left:18px;line-height:1.6"><li>Bring your list of questions from the week.</li><li>Ask the tutor to go through a Paper 2 answer of yours.</li><li>Do a Paper 1 mock in the evening, then rest.</li></ul>`}</details>`}).join("");
    runT("exam")};
   $("#exm").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(!b)return;v=b.dataset.v;document.querySelectorAll("#exm button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===v));draw()});
   $("#exl").addEventListener("change",e=>{const x=e.target;if(!x.dataset.pl)return;tv.plan=tv.plan||{};tv.planu=tv.planu||{};if(x.checked){tv.plan[x.dataset.pl]=Date.now();delete tv.planu[x.dataset.pl]}else{delete tv.plan[x.dataset.pl];tv.planu[x.dataset.pl]=Date.now()}tsave();draw()});
   draw()},
  run(){const p=plState(),d=tv.plan||{},t=TODAY(),late=PLJOB.filter(x=>!d[x.id]&&dayDiff(pd(x.d),t)>6).length,rd=readyOf(EXQ()),n=p.C[0],mdr=dayDiff(t,MDR1);
-  return TILES([[n?String(n.days):"–",n?`days to ${plNm(n.c)}`:"no exam date set","var(--blue)"],[String(p.need||0),"steps a day",""],[mdr>=0?String(mdr):"–","days to MDR training",""],[rd+"%","TM CPC readiness",rd>=80?"var(--green)":""]])+'<div class="mt">'+RES([!p.C.length?["w","No exam dates set. Add one on Home."]:p.diff<=-1?["f",`You're <b>${plS(Math.floor(-p.diff),"step")} behind</b>. ${plS(p.need,"step")} a day puts it right.`]:["p",p.left?"You're on track for your exam dates.":"Every topic is done. Spend the time on exam practice."],...(late?[["f",`<b>${plS(late,"other job")}</b> overdue.`]]:[]),["p","TM CPC Paper 1: 40 questions, 2 hours, pass 28. Paper 2: 3 case study questions, 2 h 15 min, pass 30 out of 60."],["w","MDR dates are from your booking. Check them against their joining instructions."]])+"</div>"}};
+  return TILES([[n?String(n.days):"–",n?`days to ${plNm(n.c)}`:"no exam date set","var(--blue)"],[String(p.need||0),"steps a day",""],[mdr>=0?String(mdr):"–","days to MDR training",""],[rd+"%","exam readiness",rd>=80?"var(--green)":""]])+'<div class="mt">'+RES([!p.C.length?["w","No exam dates set. Add one on Home."]:p.diff<=-1?["f",`You're <b>${plS(Math.floor(-p.diff),"step")} behind</b>. ${plS(p.need,"step")} a day puts it right.`]:["p",p.left?"You're on track for your exam dates.":"Every topic is done. Spend the time on exam practice."],...(late?[["f",`<b>${plS(late,"other job")}</b> overdue.`]]:[]),["p","Paper 1: 40 questions, 2 hours, pass 28. Paper 2: 3 case study questions, 2 h 15 min, pass 30 out of 60."],["w","MDR dates are from your booking. Check them against their joining instructions."]])+"</div>"}};

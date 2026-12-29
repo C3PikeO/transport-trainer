@@ -86,7 +86,3 @@ LADD("dgplc",[[-1,{h:"The fuels concession by name",p:["The fuels concession cov
 LADD("dgdoc",[[-1,{h:"Common fuel entries",p:["Petrol: UN 1203 PETROL, 3, II, (D/E). Diesel: UN 1202 DIESEL FUEL, 3, III, (D/E). For packages, add the number and type of packages and the total quantity, e.g. 20 drums, 4,000 l."]}]],[],[]);
 LADD("dgpi",[[-1,{h:"Large packagings",p:["A **large packaging** holds more than **400 kg** net or **450 litres**, with a volume up to **3 m³**."]}]],[],[["Large packaging","Over 400 kg or 450 l · up to 3 m³"]]);
 LADD("dgexam",[[-1,{h:"Numbers worth tabbing",p:["Sizes that come up a lot: orange plate **400 x 300 mm** (5.3.2.2.1), placard 250 x 250 mm, label 100 x 100 mm, LQ mark 100 x 100 mm."]}]],[],[]);
-/* ---------------- PRINCE2 ---------------- */
-LADD("p2cs",[[-1,{h:"Two triggers",p:["Controlling a stage starts from the board's **authority to deliver a stage**, or from the board's **approval of an exception plan**."]}]],[],[]);
-LADD("p2rsk",[[-1,{h:"Who sets the appetite",p:["The **business layer** sets the organization's **risk appetite**; the project's risk tolerances follow from it."]}]],[],[]);
-LADD("p2mpr",[[-1,{h:"The product register",p:["In PRINCE2 7 the **product register** in the project log replaced the older configuration item records and product status accounts."]}]],[],[]);

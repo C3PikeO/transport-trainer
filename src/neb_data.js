@@ -1,4 +1,4 @@
-// ---------- NEBOSH National General Certificate course (Dec 2026) ----------
+// ---------- Health and Safety course (Dec 2026) ----------
 // Built on the NEBOSH NGC syllabus (GNC1/GNC2, 11 elements). Facts checked against HSE, legislation.gov.uk and GOV.UK.
 // Units are pushed onto PATH with c:"neb"; app.js keeps them out of the TM CPC readiness, mocks and quick tests.
 Object.assign(SRC,{
@@ -49,7 +49,7 @@ Object.assign(SRC,{
 Object.assign(T,{
  nbwhy:"Morals, money and the law",nblaw:"Duties, regulators and enforcement",nbcon:"Contractors and CDM",nbsms:"Management systems and policy",
  nbcul:"Culture and human factors",nbra:"Risk assessment",nbssw:"Safe systems, permits and change",nbemg:"Emergencies and first aid",
- nbinc:"Incidents and RIDDOR",nbmon:"Monitoring, audit and review",nbexam:"How NEBOSH is assessed",
+ nbinc:"Incidents and RIDDOR",nbmon:"Monitoring, audit and review",nbexam:"How the exam works",
  nbnoi:"Noise and vibration",nbrad:"Radiation",nbmind:"Stress, violence and substances",nbmsk:"Manual handling and DSE",nblift:"Load-handling equipment",nbchem:"Chemical and biological agents",
  nbwp:"Welfare, environment, slips and trips",nbwah:"Work at height",nbcs:"Confined spaces and lone working",nbveh:"Vehicles and work-related driving",nbeq:"Work equipment and machinery",nbfire:"Fire",nbelec:"Electricity"
 });
