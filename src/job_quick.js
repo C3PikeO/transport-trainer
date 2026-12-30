@@ -62,7 +62,7 @@ const qkQ=()=>TJ.ui.q,qkC=()=>{const q=qkQ();return q&&q.L[q.i]};
 // was this round answered right? null = not answered yet
 const qkOk=c=>c.a===null||c.a===undefined?null:c.ty?!!c.won:c.b<0?c.a==="go":c.a===c.b;
 const QKK={gate:{n:"At the gate",i:"walk",w:""}},QTY={};
-const qkPay=()=>{const q=qkQ(),c=qkC();return Math.max(45,Math.round(fmRate()*24*(1+(q.prep||0)*.1)*((c&&c.w)||1)*(q.x||1)))*(1+Math.min(4,Math.floor(q.run/3))*.5)};
+const qkPay=()=>{const q=qkQ(),c=qkC();return Math.max(45,Math.round(fmRate()*24*kxF("shift")*(1+(q.prep||0)*.1)*((c&&c.w)||1)*(q.x||1)))*(1+Math.min(4,Math.floor(q.run/3))*.5)};
 // which kind is next: a new kind straight away, then turn and turn about with the gate
 const qkKinds=()=>Object.keys(QKK).filter(k=>QKK[k].st&&QKK[k].st<=FD.stg&&(!QKK[k].ok||QKK[k].ok()));
 const qkNextK=()=>{const U=qkKinds();if(!U.length||(FD.ng||0)<2)return "gate";const nw=U.find(k=>!FD.kd[k]);if(nw)return nw;if((FD.ls||0)<(U.length>1?1:2))return "gate";return U.slice().sort((a,b)=>FD.kd[a]-FD.kd[b])[0]};

@@ -56,6 +56,23 @@ with sync_playwright() as p:
             if r[1]=='crs':ok('exam',J("__tj.TJ.ui.over")=='fone');J("()=>{const q=__tj.FX.q;__tj.fmClick('foa',''+q.o.findIndex(o=>o[1]),document.body)}");go(g,'fod')
             else:ok('run paid',J("__tj.FD.b")>m)
         ok('nothing left running',J("!__tj.FD.run.some(r=>r.k!=='owe')"),J("__tj.FD.run"));go(g,'fover')
+        # buildings, towns, loads, gear and parts
+        J("()=>{__tj.TJ.ui.over='';__tj.FD.b=1e13}")
+        for k in J("s=>Object.keys(__tj.kit.GBD).filter(k=>__tj.kit.GBD[k].s<=s&&!__tj.kit.bdL(k))",s):
+            go(g,'hgo:'+k);ok('no building, no game',J("!__tj.hg.cur()&&__tj.TJ.ui.fs==='yard'"),k);go(g,'kxbd:'+k);ok('building opens its game',J("k=>__tj.kit.bdL(k)===1&&__tj.TJ.ui.over==='kxopen'",k),k);fit(g,'open '+k);shot(g,f'b{s}_{k}')
+        go(g,'fsheet:yard');fit(g,f'yard {s}');shot(g,f'y{s}')
+        for k in J("s=>__tj.mp.T.filter(t=>t.s<=s&&!__tj.mp.L(t.k)).map(t=>t.k)",s):go(g,'mpo:'+k);fit(g,'town '+k);go(g,'mpr:'+k);ok('customer won',J("k=>__tj.mp.L(k)===1",k),k);fit(g,'won '+k)
+        for t in range(6):
+            J("()=>{const M=__tj.mp.S();M.go=[];M.of=[];M.nx=0;__tj.mp.sync()}");o=J("()=>{const o=__tj.mp.S().of[0];return [o.id,o.r,o.k,o.O.length]}");go(g,'mpo:'+o[2]);fit(g,f'load {o[2]}');shot(g,f'l{s}_{t}');m=J("__tj.FD.b")
+            go(g,f'mpg:{o[0]}.{o[1] if t%2 else (o[1]+1)%o[3]}');fit(g,f'answered {o[2]}');shot(g,f'a{s}_{t}');go(g,f'mpc:{o[0]}');ok('not back yet',J("__tj.FD.b")==m);J("()=>{__tj.mp.S().go[0].end=Date.now()-1;__tj.tjPaint()}");fit(g,f'back {o[2]}');go(g,'mpc:all');ok('load paid',J("__tj.FD.b")>m)
+        J("()=>{const F=__tj.FD;(F.hd||(F.hd={})).load=Object.assign({lv:1,s:{},n:0},F.hd.load,{n:1})}")
+        go(g,'fsheet:kx');go(g,'kxn:max')
+        for k in J("s=>Object.keys(__tj.kit.GKX).filter(k=>__tj.kit.GKX[k].s<=s)",s):go(g,'kxb:'+k)
+        ok('gear up to the stage',J("s=>Object.keys(__tj.kit.GKX).every(k=>__tj.kit.GKX[k].s>s||__tj.kit.kxL(k)===s*10)",s),J("__tj.FD.kx"));fit(g,f'gear {s}');shot(g,f'g{s}');go(g,'fparts:03')
+        for p1 in ['eng','tyr','brk','cab','bod']:
+            for _ in range(14):go(g,f'kxpt:03.{p1}')
+        ok('parts up to the stage',J("s=>Object.keys(__tj.kit.GPT).every(p=>__tj.kit.ptL('03',p)===2+2*s)",s));fit(g,f'parts {s}');shot(g,f'p{s}');go(g,'fover')
+        ok('every goal has a reason',J("s=>__tj.GOL[s].every(x=>__tj.kit.GWY[x[0]]&&__tj.kit.GWY[x[0]][0])",s),J("s=>__tj.GOL[s].map(x=>x[0]).filter(t=>!__tj.kit.GWY[t])",s))
         # goals can all be collected, the test failed and then passed, and on to the next stage
         J("s=>{const F=__tj.FD;for(const k in F.n)F.n[k]+=60;F.kd={plan:1,stop:1,night:1,dover:1};F.cu+=5;F.oc=5}",s);k=0
         while J("__tj.fmStep().k")=='goal' and k<20:

@@ -2,7 +2,7 @@
 import sys,json,os
 from playwright.sync_api import sync_playwright
 W,H,tag=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3];SH=len(sys.argv)>4;GL=os.environ.get('GL');ONLY=(os.environ.get('ONLY') or 'open,bub,fix,job,yj').split(',');bad=[]
-FD=dict(v=2,b=52000,tot=90000,stg=3,own=['03','09','02','04','07','05','12'],dr=['ron','imran','kyle','shaz','bev','dean','gary'],l={'03':6,'09':4,'02':2},tier=1,qn=14,ng=14,nm='Hussey',co=0,g=3,stars=31,oc=14,n=dict(up=9,q=4,ok=4,tb=1,sh=14,ld=40,jb=6,ws=2,crs=1))
+FD=dict(gv=2,bd=dict(ws=1,load=1,tac=1,back=1,lot=1,sign=1,safe=1),v=2,b=52000,tot=90000,stg=3,own=['03','09','02','04','07','05','12'],dr=['ron','imran','kyle','shaz','bev','dean','gary'],l={'03':6,'09':4,'02':2},tier=1,qn=14,ng=14,nm='Hussey',co=0,g=3,stars=31,oc=14,n=dict(up=9,q=4,ok=4,tb=1,sh=14,ld=40,jb=6,ws=2,crs=1))
 def no(c,t):
     if not c:bad.append(t);print('  BAD',t)
 FIT='''()=>{const o=[],P=document.querySelector('#tjpan .qkc');if(!P)return[];P.querySelectorAll('button,b,h2,p,small').forEach(e=>{const r=e.getBoundingClientRect();if(!r.width)return;if(r.left<-1||r.right>innerWidth+1)o.push('off the side: '+e.textContent.slice(0,30));if(e.scrollWidth>e.clientWidth+2&&getComputedStyle(e).display!=='inline')o.push('cut off: '+e.textContent.slice(0,30))});return o}'''

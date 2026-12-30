@@ -7,8 +7,8 @@ const OPK=[["desk",()=>FD.jb.length>0&&(FD.n.up>0||FD.n.sh>1),()=>FD.g>1,"Your d
 ["go",()=>FD.g>2,()=>FD.g>2,"Set going is open","The workshop, courses and long runs carry on while you play."],
 ["ask",()=>FD.n.sh>1,()=>FD.stg>1,"",""],
 ["pot",()=>FD.n.sh>1,0,"You've got a cash box","It fills up while you're away."],
-["hands",()=>FD.n.hd>0||FD.n.sh>2,0,"Your first yard jobs","A lorry that needs you turns up here."],
-["grow",()=>FD.n.sh>2||FD.g>4,()=>FD.stg>1||FD.g>6,"Grow is open","Your stage, the map and every topic."],
+["hands",()=>FD.n.hd>0||FD.n.sh>2,()=>bdL("load")>0,"Your first yard jobs","A lorry that needs you turns up here."],
+["grow",()=>FD.n.sh>2||FD.g>4,()=>FD.stg>1||FD.g>3,"Grow is open","Your stage, the map and every topic."],
 ["day",()=>FD.n.sh>3,0,"Today's shift is open","Once a day, on what you find hardest."],
 ["pk",()=>FD.n.sh>3,0,"",""],
 ["courses",()=>!!FD.sep&&FD.n.sh>4,()=>!!(cpOn()||azOn()),"3 more courses are open","Health and Safety, ADR and DGSA, in the same firm."]];
@@ -25,15 +25,15 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 const FXL={cut:["Change the wheel yourself","ws",.55],nut:["Sort the wheel nuts yourself","ws",.5],lamp:["Change the bulb yourself","ws",.35],tear:["Patch the curtain yourself","ws",.3],strap:["Strap it down yourself","load",.55],insp:["Do the inspection yourself","ws",1],wt:["Load it again yourself","load",1]};
 const FXD={cut:"New wheel on",nut:"Wheel nuts sorted",lamp:"New bulb in",tear:"Curtain patched",strap:"Strapped down"};
 // which job puts this fault right. Only ones that suit the lorry on the card
-const fxOf=c=>{const f=c.f&&c.f[c.b];if(!f)return "";const kd=y3Kind(c.v),rg=kd==="box"||kd==="flat";if(f.k==="walk")return /^Tyre cut/.test(f.t)?"cut":/wheel nuts/.test(f.t)?"nut":/light not/.test(f.t)?"lamp":/^Curtain/.test(f.t)?"tear":"";if(f.k==="strap")return rg||kd==="curt"?"strap":"";if(f.k==="insp")return "insp";return f.k==="wt"&&rg?"wt":""};
+const fxOf=c=>{const k=fxOf0(c);return k&&bdL(FXL[k][1])?k:""}/* its building has to be there first */,fxOf0=c=>{const f=c.f&&c.f[c.b];if(!f)return "";const kd=y3Kind(c.v),rg=kd==="box"||kd==="flat";if(f.k==="walk")return /^Tyre cut/.test(f.t)?"cut":/wheel nuts/.test(f.t)?"nut":/light not/.test(f.t)?"lamp":/^Curtain/.test(f.t)?"tear":"";if(f.k==="strap")return rg||kd==="curt"?"strap":"";if(f.k==="insp")return "insp";return f.k==="wt"&&rg?"wt":""};
 const fxPay=k=>hgPay(3,hgS(FXL[k][1]).lv)*FXL[k][2];
 const fxCan=c=>{const q=qkQ();return !!q&&(q.kind==="gate"&&q.g>1||q.kind==="daily")&&!c.ty&&c.b>=0&&c.a===c.b&&!c.fxd&&(q.fxn||0)<2&&fxOf(c)};
 const fxBtn=c=>{const k=fxCan(c);return k?`<button type="button" class="qkfx" data-tj="fkfix"><i style="background-image:url(job/h/m_${FXL[k][1]}.webp?v=${TJVV})"></i><span><b>${FXL[k][0]}</b><small>Up to ${fmGb(fxPay(k))}${FXL[k][2]<1?", and it's quick":""}</small></span>${ic("right")}</button>`:""};
 const fxMsg=c=>`<div class="qkv ok"><b>${FXD[c.fxk]||"Put right"}, and on the way</b><span>You did it yourself. ${hgSt(c.fxd)}</span></div>`;
 function fxGo(c){const k=fxCan(c),q=qkQ();if(!k)return;q.fxn=(q.fxn||0)+1;c.fxk=k;const L=FXL[k],small=L[2]<1;tjSfx("up");hgOpen(L[1],0,{at:{c,k,small,p:L[2]},v:c.v,lor:k==="insp"?c.v:undefined})}
 // one between two drivers, every other shift from the fourth, unless you've already had your sleeves up
-const FXJ=[["lot",()=>["One of yours is blocked in","Somebody has parked across it. Shuffle the others about and get it out."]],["back",()=>["One's back early","There's a space between two others. Reverse it in."]],["tac",()=>["A driver's stuck on the tachograph","Tell him which button to press."]],["safe",()=>["Something in the yard isn't safe","Find it and put it right before the next one."]],["sign",()=>["Dangerous goods are going out","Put the right plates on them."]]],fxJs=()=>FXJ.filter(x=>x[0]==="safe"?!FD.sep&&oneIn().includes("neb"):x[0]==="sign"?!FD.sep&&oneIn().includes("adr"):1);
-const fxTurn=q=>q.kind==="gate"&&q.g>3&&q.g%2===0&&!q.jd&&!q.fxn&&opHas("hands")&&q.i+1===Math.ceil(q.L.length/2);
+const FXJ=[["lot",()=>["One of yours is blocked in","Somebody has parked across it. Shuffle the others about and get it out."]],["back",()=>["One's back early","There's a space between two others. Reverse it in."]],["tac",()=>["A driver's stuck on the tachograph","Tell him which button to press."]],["safe",()=>["Something in the yard isn't safe","Find it and put it right before the next one."]],["sign",()=>["Dangerous goods are going out","Put the right plates on them."]]],fxJs=()=>FXJ.filter(x=>bdL(x[0])).filter(x=>x[0]==="safe"?!FD.sep&&oneIn().includes("neb"):x[0]==="sign"?!FD.sep&&oneIn().includes("adr"):1);
+const fxTurn=q=>q.kind==="gate"&&q.g>3&&q.g%2===0&&!q.jd&&!q.fxn&&opHas("hands")&&fxJs().length&&q.i+1===Math.ceil(q.L.length/2);
 function fxJob(q){const L=fxJs(),x=L[(FD.hjn=(FD.hjn||0)+1)%L.length];q.jd=1;q.st="job";q.job={k:x[0],t:x[1](q.L[q.i+1])};tjSfx("pop")}
 const fxJobHTML=q=>{const j=q.job,d=j.fxd;return `<div class="tjti ytt qk"><div class="ydock"><div class="ydk"><div class="qkc jbx" data-k="job${q.n}${d||""}"><i class="qkjp" style="background-image:url(job/h/m_${j.k}.webp?v=${TJVV})"></i><h2>${esc(d?"Sorted":j.t[0])}</h2>${d?`<div class="qkm"><b>+${fmGb(j.m)}</b><span>${hgSt(d)}</span></div>${tjBtn("fknext","Next driver","pri wide")}`:`<p class="qkr">${esc(j.t[1])}</p>${tjBtn("fkjob","Do it yourself","pri wide")}${tjBtn("fknext","Leave it to Mick","wide")}`}</div></div></div></div>`};
 {const _s=hgShut;hgShut=function(){const g=FX.hg,at=g&&g.at,r=_s();if(at&&at.c&&at.c.fxd&&!at.c.fxl){const i=qkYI(at.c.v);at.c.fxl=1;tjSfx("lorry");if(Y3&&Y3.v[i])Y3.leave(i);tjPaint();fmShowQ()}else if(at&&at.c&&!at.c.fxd&&qkQ())qkQ().fxn=Math.max(0,(qkQ().fxn||1)-1);if(at&&at.c)tjPaint();return r}}

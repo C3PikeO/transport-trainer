@@ -82,7 +82,7 @@ function fmJobPay(j,right){const G=GJB[j.k],R=fmRate(),b=Math.max(40,R*30),n=[];
  if(j.k==="inv"){p=b*1.5;n.push("Paid today")}if(["tac","rec","dgd","gmr"].includes(j.k)){FD.oc=Math.max(0,FD.oc-3);n.push("DVSA score better")}if(j.k==="def"){FD.oc=Math.max(0,FD.oc-1);FX.nt+=60000;n.push("Fewer breakdowns")}if(j.k==="file"){FD.prep=Math.min(3,(FD.prep||0)+1);n.push(`Next shift pays ${FD.prep*10}% more`)}if(j.k==="price"){FD.cu++;n.push("New customer: everything earns 2% more")}
  if(j.k==="hire"){FD.dr.push(j.who);p=0;n.push("Lorry "+FD.own[FD.dr.length-1]+" can go to work");FX.st=null}}
  else{FD.n.bad++;fmMissed(G.tk,G.re);if(["tac","rec","dgd","gmr","def"].includes(j.k)&&(j.a==="ok"||j.k==="def"&&j.out)){FD.oc=Math.min(50,FD.oc+2);n.push("DVSA score worse")}if(j.k==="inv"){fmStart({k:"owe",n:j.t.replace("Invoice for ",""),p:Math.round(b)},600);n.push(`They'll pay ${fmGb(b)} late. Chase it under Set going`)}}
- p=Math.round(p);if(p){FD.b+=p;FD.tot+=p;n.unshift("+"+fmGb(p))}j.fx=n.join(". ")+(n.length?".":"")}
+ p=Math.round(p*kxF("desk"));if(p){FD.b+=p;FD.tot+=p;n.unshift("+"+fmGb(p))}j.fx=n.join(". ")+(n.length?".":"")}
 {const _o=tjOverHTML;tjOverHTML=function(){return TJ.ui.over==="fjob"&&FX.j?fmJobHTML():_o()}}
 {const _c=fmClick;fmClick=function(a,v,b){const u=TJ.ui;const A={
 fdesk(){if(!FD.jb.length)fmDeskFill(1);A.fjob(0)},

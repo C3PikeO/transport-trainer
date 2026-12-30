@@ -1,8 +1,10 @@
 // ===== The cash box (Mitchell, 29 Dec 2026: "a proper while you were away pile of cash to collect. The pot should be capped at say 1000, then I upgrade to get a bigger pot"). =====
 // It fills all the time from the clock, open or closed, until it's full. Nothing in it is ever lost. FD.pot = {l level, b in it at t, t}. It replaces the old "a fifth of the usual for 2 hours".
 const POC=[1e3,2500,6e3,15e3,4e4,1e5,25e4,65e4,16e5,4e6,1e7,25e6,6e7,15e7,4e8,1e9,25e8,6e9,15e9,4e10,1e11];
-const potCap=()=>POC[FD.pot.l],potUp=()=>FD.pot.l<POC.length-1?Math.round(potCap()*.8):0;
-const potRate=()=>fmRate()*(FD.kit.desk?.4:.25);
+// POM[stage] = the biggest box you can buy in it (30 Dec 2026: "capped, then unlocks again with stage 2"). About two hours of what the firm makes by then. One he's already got is never taken away
+const POM=[0,3,5,7,9,12,13,15,16,18,19,20,20],potMx=n=>POM[n||(FD.sep?2*FD.stg:fmSN())],potNx=()=>{const l=FD.pot.l,n=POM.findIndex((x,i)=>i&&x>l);return l>=potMx()&&n>0?FD.sep?Math.ceil(n/2):n:0};/* the stage the next size opens in, 0 = now */
+const potCap=()=>POC[FD.pot.l],potUp=()=>FD.pot.l<Math.min(potMx(),POC.length-1)?Math.round(potCap()*.8):0;
+const potRate=()=>fmRate()*(FD.kit.desk?.4:.25)*kxF("box");
 const potNew=()=>{FD.pot={l:0,b:0,t:FD.t||Date.now()}};
 function potFill(){if(!FD.pot||typeof FD.pot.b!=="number")potNew();const n=Date.now(),P=FD.pot,d=Math.max(0,(n-P.t)/1000);P.t=n;if(d&&!fmFirst())P.b=Math.max(P.b,Math.min(potCap(),P.b+potRate()*d));return P.b}
 // a full box stops the lorries' own money, in the yard as well as away, until it's emptied (30 Dec 2026: "to stop people making unlimited money for several days without playing"). Shifts, jobs, questions and surprises always pay
@@ -16,7 +18,7 @@ const potHTML=()=>{const x=FX.pot||{},n=x.got===undefined?FD.pot.b:x.got,f=x.got
 <div class="poti ${x.got===undefined?"":"out"}" data-k="i${k}"><img src="${hgImg("pot"+k)}" alt=""></div><b class="yaw" id="potn">${fmGb(n)}</b>
 <div class="potg"><i class="ybar"><u style="width:${Math.round(f*100)}%"></u></i><small>${x.got!==undefined?`Paid in. The box holds ${fmGb(potCap())}`:full?`${x.aw&&x.fs?`Full after ${potDur(x.fs)}`:"Full"}. The lorries earn nothing more until you empty it. Shifts and jobs still pay.`:`${fmGb(potCap()-FD.pot.b)} to go until it's full`}</small></div>
 ${x.got===undefined?tjBtn("fpotc",`Collect ${fmGb(n)}`,`pri wide ${n>=1?"":"off"}`):""}
-${c?`<div class="yrow potu"><i class="ygi">${YICO.up}</i><div><b>Bigger box</b><span>Holds ${fmGb(nx)}, not ${fmGb(potCap())}</span></div><button type="button" class="ybuy ${c<=FD.b?"ok":""}" data-tj="fpotu">${fmGb(c)}</button></div>`:""}
+${c?`<div class="yrow potu"><i class="ygi">${YICO.up}</i><div><b>Bigger box</b><span>Holds ${fmGb(nx)}, not ${fmGb(potCap())}</span></div><button type="button" class="ybuy ${c<=FD.b?"ok":""}" data-tj="fpotu">${fmGb(c)}</button></div>`:potNx()?`<div class="yrow potu lock"><i class="ygi">${GLK}</i><div><b>Bigger box</b><span>Holds ${fmGb(nx)}, not ${fmGb(potCap())}</span></div><em>Stage ${potNx()}</em></div>`:""}
 ${x.got!==undefined?tjBtn("over","Back to the yard","wide"):""}</div></div>`};
 {const _o=tjOverHTML;tjOverHTML=function(){return TJ.ui.over==="fpot"&&FD.pot?potHTML():_o()}}
 // coming back to the game: the box opens by itself if you've been gone a while and there's something worth having in it

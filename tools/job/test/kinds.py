@@ -135,7 +135,7 @@ with sync_playwright() as p:
         J("s=>{__tj.FD.stg=s}",{'brm':4,'rtm':5,'dub':6}[k]);J("k=>__tj.fmClick('fvis',k,document.body)",k);g.wait_for_timeout(300);fit('depot '+k);ok('at the depot',J("__tj.TJ.ui.dp")==k);q0=J("__tj.FD.qn");r0=J("__tj.fm.fmRate()")
         for v in range(3):
             tap('fvgo');ok('3 checks',J(Qs+".L.length")==3);play('visit',1,v==0);tap('fkquit');ok('back at the depot',J("__tj.TJ.ui.dp")==k);fit('depot after');ok('a star',J("k=>__tj.FD.dl[k].s",k)==v+1);ok('has to wait',v==2 or J("!document.querySelector('[data-tj=fvgo]')"));J("()=>{__tj.FD.qn+=2;__tj.tjPaint()}")
-        ok('earns more',J("__tj.fm.fmRate()")>r0*1.01);tap('fvn:1');ok('next depot',J("__tj.TJ.ui.dp")!=k);J("()=>{if(__tj.FD.pot)__tj.FD.pot.b=0}");b0=J("__tj.FD.b");g.wait_for_timeout(1300);ok('still earning',J("__tj.FD.b")>b0);tap('fvok');ok('home',J("!__tj.TJ.ui.dp&&!!document.querySelector('.ynav')"))
+        ok('earns more',J("__tj.fm.fmRate()")>r0*1.01);tap('fvn:1');ok('next depot',J("__tj.TJ.ui.dp")!=k);J("()=>{if(__tj.FD.pot)__tj.FD.pot.b=0,__tj.FD.pot.t=Date.now()}");b0=J("__tj.FD.b");g.wait_for_timeout(1300);ok('still earning',J("__tj.FD.b")>b0);tap('fvok');ok('home',J("!__tj.TJ.ui.dp&&!!document.querySelector('.ynav')"))
     ok('site visit: driven and worked not on one card',J("(()=>{for(let i=0;i<400;i++)for(const c of __tj.qk.deal(40,['02'])){const k=c.f.map(f=>f.k);if(k.includes('wkd')&&k.includes('wrk'))return 0}return 1})()"))
     # leave in the middle of each kind, then carry on
     for k in('plan','night','dover','stop'):
