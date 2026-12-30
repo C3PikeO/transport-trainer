@@ -87,8 +87,8 @@ with sync_playwright() as p:
             if a:tap(f'#tjhg [data-tj="hga:p.{i}"]');g.wait_for_timeout(15);tap(f'#tjhg [data-tj="hga:c.{a[0]}.{a[1]}.{a[2]}"]')
         fit(f'mix {lv} full');btn('Check the load');stars(f'mix {lv}')
     # what to do about each one, from the ADR instructions in writing
-    ACT={'diesel':'go','battery acid':'go','paint':'go','petrol':'stay','ammonia':'stay','chlorine':'stay','thinners':'stay'};T={'go':'Gloves and goggles on, keep it out of the drain','stay':'Stay back, and keep everybody else back','ext':'Use the extinguisher on it'}
-    UNN={'1202':'diesel','2796':'battery acid','1263':'paint','1203':'petrol','1005':'ammonia','1017':'chlorine','1993':'thinners'}
+    ACT={'diesel':'go','battery acid':'go','paint':'go','petrol':'stay','ammonia':'stay','chlorine':'stay','acetone':'stay'};T={'go':'Gloves and goggles on, keep it out of the drain','stay':'Stay back, and keep everybody else back','ext':'Use the extinguisher on it'}
+    UNN={'1202':'diesel','2796':'battery acid','1263':'paint','1203':'petrol','1005':'ammonia','1017':'chlorine','1090':'acetone'}
     def spill(lv,wrong=0):
         open_('spill',lv);w=[0]
         def ans(t):
@@ -98,7 +98,7 @@ with sync_playwright() as p:
                 w[0]+=1;o=[z for z in opts() if z!=t]
                 if o:btn(o[0]);g.wait_for_timeout(60);fit('spill slip')
             btn(t);g.wait_for_timeout(100)
-        ans('Brake on, engine off, battery off');ready(free);pl=J("()=>document.querySelector('.spd b').textContent");un=re.search(r'(1202|2796|1263|1203|1005|1017|1993)',pl).group(1);o=opts();r=[z for z in o if z.startswith('UN '+un)];no(len(r)==1 and UNN[un] in r[0],f'spill {un}: {o}');ans(r[0]);ans('Warning vest');ready(free)
+        ans('Brake on, engine off, battery off');ready(free);pl=J("()=>document.querySelector('.spd b').textContent");un=re.search(r'(1202|2796|1263|1203|1005|1017|1090)',pl).group(1);o=opts();r=[z for z in o if z.startswith('UN '+un)];no(len(r)==1 and UNN[un] in r[0],f'spill {un}: {o}');ans(r[0]);ans('Warning vest');ready(free)
         t=say();no('blowing towards' in t,'wind '+t);ans('Well past the '+('front' if 'the back' in t else 'back'));ready(free);see=J("()=>document.querySelector('.hcf')?document.querySelector('.hcf').textContent:''")+say();a='ext' if 'tyre' in see.lower() else 'stay' if 'coming through the roof' in see else ACT[UNN[un]];ans(T[a])
         if a=='go':ans('The seal, over the drain')
         for i in range(80):

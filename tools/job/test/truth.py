@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 N=int(sys.argv[1]) if len(sys.argv)>1 else 60;bad=[]
 def no(ok,t):
     if not ok and len(bad)<40:bad.append(t);print('BAD',t)
-FAC={'1263':1,'1993':3,'1824':3,'1090':3};BIG={'1789':['8'],'1978':['2.1'],'1977':['2.2'],'1230':['3','6.1'],'2014':['5.1','8'],'1203':['3','env'],'1202':['3','env']};HIN={'1789':'80','1978':'23','1977':'22','1230':'336','2014':'58','1203':'33','1202':'30'}
+FAC={'1263':1,'1219':3,'1824':3,'1090':3};BIG={'1789':['8'],'1978':['2.1'],'1977':['2.2'],'1230':['3','6.1'],'2014':['5.1','8'],'1203':['3','env'],'1202':['3','env']};HIN={'1789':'80','1978':'23','1977':'22','1230':'336','2014':'58','1203':'33','1202':'30'}
 with sync_playwright() as p:
     b=p.chromium.launch();g=b.new_page(viewport={'width':393,'height':852},has_touch=True);g.add_init_script("localStorage.setItem('tt_job_snd','0');localStorage.setItem('tt_job_no3d','1')")
     g.goto(f"http://localhost:{os.environ.get('PORT','8811')}/index.html?nw#job");g.wait_for_timeout(1500)

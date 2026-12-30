@@ -6,7 +6,7 @@ HGR.sign=x=>{const q=x.L&&x.L[x.i];return q?{over:[0],under:[1],tank:[2,3],two:[
 // [UN, name on the papers, HIN, diamonds]
 const HPT=[["1789","HYDROCHLORIC ACID, 8, II","80",["8"]],["1978","PROPANE, 2.1","23",["2.1"]],["1977","NITROGEN, REFRIGERATED LIQUID, 2.2","22",["2.2"]]],HPT2=[["1230","METHANOL, 3 (6.1), II","336",["3","6.1"]],["2014","HYDROGEN PEROXIDE, AQUEOUS SOLUTION, 5.1 (8), II","58",["5.1","8"]],["1203","PETROL, 3, II, ENVIRONMENTALLY HAZARDOUS","33",["3","env"]],["1202","DIESEL FUEL, 3, III, ENVIRONMENTALLY HAZARDOUS","30",["3","env"]]];
 // packages: [UN, line, class, what they are, HIN, litres in each, points a litre]. The points on the card are worked out from the litres
-const HPP=[["1263","PAINT, 3, III","3","tins of paint","30",20,1],["1993","FLAMMABLE LIQUID, N.O.S. (thinners), 3, II","3","drums of thinners","33",25,3],["1824","SODIUM HYDROXIDE SOLUTION, 8, II","8","cans of cleaner","80",25,3],["1090","ACETONE, 3, II","3","drums of acetone","33",25,3]];
+const HPP=[["1263","PAINT, 3, III","3","tins of paint","30",20,1],["1219","ISOPROPANOL, 3, II","3","drums of isopropanol","33",25,3],["1824","SODIUM HYDROXIDE SOLUTION, 8, II","8","cans of cleaner","80",25,3],["1090","ACETONE, 3, II","3","drums of acetone","33",25,3]];
 const hpAmt=(x,a,b)=>{const u=x[5]*x[6],n=hgR(Math.ceil(a/u),Math.floor(b/u));return `${n} ${x[3]}, ${x[5]} litres each: ${(n*u).toLocaleString("en-GB")} points`};
 const HP17=[["0336","FIREWORKS, 1.4G","1.4","cases of fireworks"],["2915","RADIOACTIVE MATERIAL, TYPE A PACKAGE, 7","7","medical packages"]];
 const HPN={"":"Plain plate",env:"Fish and tree",lq:"LQ mark"};
