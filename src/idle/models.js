@@ -30,7 +30,7 @@ export function label(txt,o={}){
   const key=txt+JSON.stringify(o);let t=TX[key];const px=o.px||128;
   if(!t){const c=document.createElement('canvas'),x=c.getContext('2d');const F=`${o.w||900} ${px*.78}px Rubik, sans-serif`;x.font=F;c.width=Math.ceil(x.measureText(txt).width+px*(o.pad??.3));c.height=px;x.font=F;if(o.bg){x.fillStyle=o.bg;x.beginPath();x.roundRect(0,0,c.width,px,px*.16);x.fill()}x.fillStyle=o.c||'#fff';x.textAlign='center';x.textBaseline='middle';x.fillText(txt,c.width/2,px*.54);t=TX[key]=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;t.as=c.width/px}
   const h=o.h||.5,m=new T.Mesh(new T.PlaneGeometry(h*t.as,h),new T.MeshStandardMaterial({map:t,transparent:true,roughness:.7,polygonOffset:true,polygonOffsetFactor:-2}));return m}
-/* the hands-on scenes leave some wheels out and add better ones that turn */export const WOPT={skip:null};
+/* the hands-on scenes leave some wheels out and add better ones that turn */export const WOPT={skip:null,/* no orange plates or placards: the plates job puts them on */bare:0};
 export function wheel(k,x,z,r=.46,w=.34){if(WOPT.skip&&WOPT.skip(x,z))return;const s=Math.sign(z);k.cyl(x,r,z,r,w,'#1b1d21',{rx:Math.PI/2,n:22,flat:1});k.cyl(x,r,z+s*w*.42,r*.6,.08,'#d7dbe0',{rx:Math.PI/2,n:18,m:'c',flat:1});k.cyl(x,r,z+s*w*.52,r*.2,.1,'#8d949c',{rx:Math.PI/2,n:10,m:'c',flat:1})}
 const LIV=[ // the look of a lorry goes up with its level
   {cab:'#7f93a8',body:'#a9b3b9',tr:'#5d6b78',txt:'#4d5b68',old:1},
@@ -91,13 +91,13 @@ export function lorry(kind,tier){
     out.body=g;out.len=len+2;out.f=len+1.05;out.r=len*.27+(kind==='parcel'?0:.5);return out}
   // artics: tractor pivots on the kingpin
   const a=new Kit();chassis(a,-1.4,1.6);cab(a,.45,L,1);for(const s of[-1,1]){wheel(a,-.86,s*.95,.44,.46);wheel(a,.08,s*.95,.44,.4);wheel(a,1.5,s*1.015);a.box(.82,.62,s*.98,.42,.44,.3,'#dfe3e8',{m:'c',r:.08})}a.cyl(-.4,.98,0,.5,.12,'#23272e',{n:18});
-  if(haz||kind==='tank'){a.box(2.49,1.12,-.5,.04,.38,.5,'#111',{r:0,flat:1});a.box(2.515,1.12,-.5,.03,.33,.45,'#ff7a00',{r:0,flat:1})}
+  if((haz||kind==='tank')&&!WOPT.bare){a.box(2.49,1.12,-.5,.04,.38,.5,'#111',{r:0,flat:1});a.box(2.515,1.12,-.5,.03,.33,.45,'#ff7a00',{r:0,flat:1})}
   const g=a.build();for(const s of[-1,1]){const m=label(N,{c:L.txt,h:.26});if(m.geometry.parameters.width>1.05)m.scale.setScalar(1.05/m.geometry.parameters.width);m.position.set(1.74,1.36,s*1.18);if(s<0)m.rotation.y=Math.PI;g.add(m)}
   const b=new Kit(),len=7.4;tail(b);
   if(kind==='tank'){
     const c=L.old?'#b9c0c6':'#eef1f4';b.cyl(len/2,2.18,0,1.12,len-.5,c,{rz:Math.PI/2,n:28,m:L.old?'m':'c'});for(const x of[.27,len-.27])b.sph(x,2.18,0,1.1,c,{d:3,m:L.old?'m':'c'});
     for(let i=0;i<4;i++)b.cyl(1.2+i*1.65,2.18,0,1.15,.1,L.body,{rz:Math.PI/2,n:28,m:'g'});b.box(len/2,3.36,0,len-1.4,.08,.7,'#8b939c',{r:.02});for(let i=0;i<4;i++)b.cyl(1.4+i*1.5,3.45,0,.26,.16,'#ffcc00',{n:14});b.box(len/2,1.02,0,len-.6,.22,1.4,L.body,{m:'g',r:.05});
-    for(const s of[-1,1]){b.box(.95,1.42,s*1.2,.74,.5,.05,'#ff7a00',{r:.02});b.box(.95,1.42,s*1.235,.66,.03,.02,'#111',{r:0})}
+    if(!WOPT.bare)for(const s of[-1,1]){b.box(.95,1.42,s*1.2,.74,.5,.05,'#ff7a00',{r:.02});b.box(.95,1.42,s*1.235,.66,.03,.02,'#111',{r:0})}
   }else if(kind==='cont'){
     b.box(len/2,1.02,0,len,.24,.9,'#c0392b',{r:.03});for(const x of[.3,len-.4])b.box(x,1.1,0,.24,.18,2.3,'#c0392b',{r:.03});
     const C=L.old?['#8a6f56','#6f7f73']:['#ff8a1f','#1e9bd7'];[[.1,3.62,C[0]],[3.74,3.62,C[1]]].forEach(([x,l,c])=>{b.box(x+l/2,2.42,0,l,2.45,2.3,c,{r:.04});for(let i=0;i<9;i++)for(const s of[-1,1])b.box(x+.28+i*(l-.56)/8,2.42,s*1.16,.13,2.1,.05,c,{r:.01});for(const e of[x+.05,x+l-.05])for(const s of[-1,1])b.box(e,2.42,s*1.1,.12,2.48,.14,'#2b3038',{r:.01})})
@@ -107,8 +107,8 @@ export function lorry(kind,tier){
     body(b,L,0,len,1.06,2.62,'#f6f8fa',{gloss:1,trim:L.body});for(const s of[-1,1])b.box(len/2,1.62,s*1.19,len*.98,.34,.02,L.body,{m:'g',r:0});
     b.box(len+.16,3.0,0,.4,1.0,1.7,'#e9edf1',{r:.08});b.box(len+.38,2.95,0,.03,.6,1.2,'#59626d',{r:.02});b.cyl(len+.38,2.95,0,.27,.05,'#8f99a4',{rz:Math.PI/2,n:16})}
   for(let i=0;i<3;i++)for(const s of[-1,1])wheel(b,.95+i*1.02,s*.95,.44,.42);for(const s of[-1,1]){b.box(4.0,.78,s*1.1,1.0,.34,.05,'#c9ced4',{r:.02});b.box(4.72,.5,s*.62,.14,.9,.14,'#2b3038',{r:.02})}
-  if(haz||kind==='tank'){b.box(-.1,1.42,.7,.04,.42,.55,'#111',{r:0,flat:1});b.box(-.13,1.42,.7,.03,.36,.49,'#ff7a00',{r:0,flat:1})}
-  if(kind==='tank')for(const s of[-1,1]){b.box(len*.8,2.18,s*1.19,.62,.62,.05,'#ffffff',{r:0,flat:1,rz:Math.PI/4});b.box(len*.8,2.18,s*1.215,.54,.54,.03,'#d7261e',{r:0,flat:1,rz:Math.PI/4})} // placards
+  if((haz||kind==='tank')&&!WOPT.bare){b.box(-.1,1.42,.7,.04,.42,.55,'#111',{r:0,flat:1});b.box(-.13,1.42,.7,.03,.36,.49,'#ff7a00',{r:0,flat:1})}
+  if(kind==='tank'&&!WOPT.bare)for(const s of[-1,1]){b.box(len*.8,2.18,s*1.19,.62,.62,.05,'#ffffff',{r:0,flat:1,rz:Math.PI/4});b.box(len*.8,2.18,s*1.215,.54,.54,.03,'#d7261e',{r:0,flat:1,rz:Math.PI/4})} // placards
   const h=b.build();if(kind==='curt')sign(h,len/2,2.5,N,1.0);if(kind==='fridge')sign(h,len/2,2.68,N+' CHILLED',.74,2.36,L.old?L.txt:lum(L.body)>.72?'#0d1b38':L.body);
   if(kind==='tank'&&!L.old)sign(h,len/2+.2,2.2,N,.5,2.32,L.body);
   out.body=h;out.tract=g;out.king=6.35;out.r=1.97;out.f=out.king+1.5;out.len=9;return out}

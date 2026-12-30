@@ -6,7 +6,7 @@ def ck(ok,m):
     if not ok:bad.append(m)
 with sync_playwright() as p:
     b=p.chromium.launch();g=b.new_page(viewport={'width':W,'height':H},has_touch=True,color_scheme='dark' if 'dark' in TAG else 'light');er=[];g.on('pageerror',lambda e:er.append(str(e)[:200]))
-    g.add_init_script("localStorage.setItem('tt_job_snd','0');localStorage.setItem('tt_job_no3d','1')")
+    g.add_init_script("localStorage.setItem('tt_job_snd','0');localStorage.setItem('tt_job_no3d','1');localStorage.setItem('tt_job_sep','1')")
     g.goto('http://localhost:8811/index.html?nw#today');g.wait_for_timeout(500);g.goto('http://localhost:8811/index.html?nw#job');g.wait_for_timeout(900)
     J=g.evaluate
     J("""()=>{const F=__tj.FD;F.nm='Test';F.stg=6;F.ng=30;F.xk=9;F.qn=30;F.dr=['ron','shaz','dean','bev','kyle','gary','imran','marek'];F.own=['03','09','02','04','07','05','12','08','11'];F.kd={plan:1,stop:1,night:1,dover:1};__tj.TJ.ui.over='';__tj.tjPaint()}""")

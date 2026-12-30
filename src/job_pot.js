@@ -1,6 +1,6 @@
 // ===== The cash box (Mitchell, 29 Dec 2026: "a proper while you were away pile of cash to collect. The pot should be capped at say 1000, then I upgrade to get a bigger pot"). =====
 // It fills all the time from the clock, open or closed, until it's full. Nothing in it is ever lost. FD.pot = {l level, b in it at t, t}. It replaces the old "a fifth of the usual for 2 hours".
-const POC=[1e3,2500,6e3,15e3,4e4,1e5,25e4,65e4,16e5,4e6,1e7,25e6,6e7,15e7,4e8,1e9];
+const POC=[1e3,2500,6e3,15e3,4e4,1e5,25e4,65e4,16e5,4e6,1e7,25e6,6e7,15e7,4e8,1e9,25e8,6e9,15e9,4e10,1e11];
 const potCap=()=>POC[FD.pot.l],potUp=()=>FD.pot.l<POC.length-1?Math.round(potCap()*.8):0;
 const potRate=()=>fmRate()*(FD.kit.desk?.4:.25);
 const potNew=()=>{FD.pot={l:0,b:0,t:FD.t||Date.now()}};

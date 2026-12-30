@@ -9,7 +9,7 @@ def ok(m,c,x=''):
 FIT="""()=>{const o=[],V=[...document.querySelectorAll('#tjpan .ydk,#tjover .tjsh2,#tjlrn .tjsh2,#tjsch .tjsh2')].filter(e=>e.getBoundingClientRect().width);for(const v of V){const R=v.getBoundingClientRect();if(R.right>innerWidth+1||R.left<-1)o.push('box');v.querySelectorAll('button,b,p,span,h2,h3,small').forEach(e=>{const r=e.getBoundingClientRect();if(!r.width||e.closest('svg,.fmdk'))return;if(r.right>R.right+1||r.left<R.left-1)o.push('out '+e.textContent.slice(0,50));if(e.scrollWidth>e.clientWidth+2&&getComputedStyle(e).display!=='inline')o.push('wide '+e.textContent.slice(0,50))})}const q=document.querySelector('#tjpan .qkc');if(q){const r=q.getBoundingClientRect();if(r.top<(document.querySelector('#tj.dk')?0:48))o.push('under the top bar '+Math.round(r.top));if(r.bottom>innerHeight+1)o.push('off the bottom');if(q.scrollHeight>q.clientHeight+4&&innerHeight>760)o.push('scrolls '+q.scrollHeight)}if(/undefined|NaN|\\[object|null/.test(document.querySelector('#tj').innerText))o.push('broken words');return[...new Set(o)].slice(0,5)}"""
 with sync_playwright() as p:
     b=p.chromium.launch();cx=b.new_context(viewport={'width':W,'height':H},has_touch=True,is_mobile=W<800);g=cx.new_page();er=[];g.on('pageerror',lambda e:er.append(str(e)[:300]));J=g.evaluate
-    g.add_init_script("localStorage.setItem('tt_job_snd','0');localStorage.setItem('tt_job_no3d','1')");g.goto(U);g.wait_for_timeout(1000)
+    g.add_init_script("localStorage.setItem('tt_job_snd','0');localStorage.setItem('tt_job_no3d','1');localStorage.setItem('tt_job_sep','1')");g.goto(U);g.wait_for_timeout(1000)
     def shot(n):
         if pics:g.wait_for_timeout(250);g.screenshot(path=f'/tmp/rv/s/{tag}_{n}.png')
     def fit(n):

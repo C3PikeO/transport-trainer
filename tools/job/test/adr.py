@@ -107,7 +107,7 @@ def check(c,yr,mon):
         if t!='mix':ok(t+': one right answer',[o[1] for o in c['O']].count(1)==1 and c['O'][g][1]==1 and len(set(str(o[0]) for o in c['O']))==len(c['O']),c['O'])
 with sync_playwright() as p:
     b=p.chromium.launch();cx=b.new_context(viewport={'width':W,'height':H},has_touch=True,is_mobile=W<800);g=cx.new_page();er=[];g.on('pageerror',lambda e:er.append(str(e)[:300]));J=g.evaluate
-    g.add_init_script("localStorage.setItem('tt_job_snd','0');localStorage.setItem('tt_job_no3d','1')");g.goto(U);g.wait_for_timeout(900)
+    g.add_init_script("localStorage.setItem('tt_job_snd','0');localStorage.setItem('tt_job_no3d','1');localStorage.setItem('tt_job_sep','1')");g.goto(U);g.wait_for_timeout(900)
     yr,mon=J("[new Date().getFullYear(),new Date().getMonth()]")
     J("()=>{const F=__tj.FD;Object.assign(F,{nm:'Kestrel',opn:{all:1},qn:4,b:500,own:['03'],dr:['ron']});F.n.up=1;F.n.sh=3;__tj.TJ.ui.over='';__tj.tjPaint()}")
     def shot(n):

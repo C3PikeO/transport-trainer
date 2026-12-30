@@ -10,7 +10,7 @@ with sync_playwright() as p:
     b=p.chromium.launch();er=[]
     def page(save=None):
         c=b.new_context(viewport={'width':W,'height':H});g=c.new_page();g.on('pageerror',lambda e:er.append(str(e)[:300]));g.on('dialog',lambda d:d.dismiss())
-        g.add_init_script("if(!localStorage.getItem('tt_job_no3d')){localStorage.setItem('tt_job_snd','0');localStorage.setItem('tt_job_no3d','1');%s}"%(f"localStorage.setItem('tt_job_firm',{json.dumps(json.dumps(save))})" if save else ''))
+        g.add_init_script("if(!localStorage.getItem('tt_job_no3d')){localStorage.setItem('tt_job_snd','0');localStorage.setItem('tt_job_no3d','1');localStorage.setItem('tt_job_sep','1');%s}"%(f"localStorage.setItem('tt_job_firm',{json.dumps(json.dumps(save))})" if save else ''))
         g.goto('http://localhost:8811/index.html?nw#job');g.wait_for_timeout(900);return g
     go=lambda g,a:g.evaluate("a=>{const i=a.indexOf(':');return __tj.fmClick(i<0?a:a.slice(0,i),i<0?'':a.slice(i+1),document.body)}",a)
     fit=lambda g,n:(lambda f:ok('fit '+n,not f,f))(g.evaluate(FIT))

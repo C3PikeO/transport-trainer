@@ -88,7 +88,7 @@ def check(c):
         elif z=='prk':s=D['In the register'].rstrip('.').split('. ');q=re.match(r'"(.*)"\. Which',tx).group(1);ok('cause, event, effect',R=='The '+['cause','event','effect'][s.index(q)],[I,tx,R])
 with sync_playwright() as p:
     b=p.chromium.launch();cx=b.new_context(viewport={'width':W,'height':H},has_touch=True,is_mobile=W<800);g=cx.new_page();er=[];g.on('pageerror',lambda e:er.append(str(e)[:300]));J=g.evaluate
-    g.add_init_script("localStorage.setItem('tt_job_snd','0');localStorage.setItem('tt_job_no3d','1')");g.goto(U);g.wait_for_timeout(900);YR=J("new Date().getFullYear()")
+    g.add_init_script("localStorage.setItem('tt_job_snd','0');localStorage.setItem('tt_job_no3d','1');localStorage.setItem('tt_job_sep','1')");g.goto(U);g.wait_for_timeout(900);YR=J("new Date().getFullYear()")
     J("()=>{const F=__tj.FD;Object.assign(F,{nm:'Kestrel',opn:{all:1},qn:4,b:500,own:['03'],dr:['ron']});F.n.up=1;F.n.sh=3;__tj.TJ.ui.over='';__tj.tjPaint()}")
     def shot(n):
         if pics:g.wait_for_timeout(250);g.screenshot(path=f'/tmp/rv/s/{tag}_{n}.png')

@@ -1,7 +1,7 @@
 # Hands-on jobs, the cash box, surprises and rare lorries: python3 tools/job/test/hands.py W H tag [shots]. Needs http.server on 8811.
 # Plays all five games with real taps, drags and holds, well and badly, at many levels; checks nothing spills off the screen; checks the rules on their own.
-import sys,json,random,time,os
-GL=os.environ.get('GL');ONLY=(os.environ.get('ONLY') or 'pot,rules,load,ws,lot,tac,back,keys,badly,lesson,rare').split(',')
+import re,sys,json,random,time,os
+GL=os.environ.get('GL');ONLY=(os.environ.get('ONLY') or 'pot,rules,load,ws,lot,tac,back,sign,safe,keys,badly,lesson,rare').split(',')
 from playwright.sync_api import sync_playwright
 W,H,tag=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3];SH=len(sys.argv)>4;bad=[];random.seed(4)
 FD=dict(v=2,b=52000,tot=90000,stg=2,own=['03','09','02'],dr=['ron','imran','kyle'],l={'03':6,'09':4,'02':2},tier=1,qn=12,ng=12,nm='Hussey',co=0,g=3,stars=31,oc=14,n=dict(up=9,q=4,ok=4,tb=1,sh=12,ld=40,jb=6,ws=2,crs=1))
@@ -138,13 +138,16 @@ with sync_playwright() as p:
         need=hg('g.x.R.map(q=>[q.r,__tj.hg.need(q.w,g.x)])')
         for r,k in need:
             for _ in range(k if good else max(0,k-1)):tap(f'#tjhg [data-tj="hga:r{r}"]')
+        if good:tap('#tjhg [data-tj="hga:x"]');g.wait_for_timeout(400 if GL else 30)
         shot(f'load{lv}c')
         if not good:
             if g.locator('#tjhg [data-tj="hga:tight"]').count():tap('#tjhg [data-tj="hga:tight"]');fit('straps told')
             for r,k in need:
                 while hg(f'g.x.S[{r}]||0')<k:tap(f'#tjhg [data-tj="hga:r{r}"]')
+        if not good:
+            tap('#tjhg [data-tj="hga:tight"]');no(hg('g.x.ph')==1,'nothing on the back should not pass');fit('back told');shot(f'load{lv}back');tap('#tjhg [data-tj="hga:x"]')
         tap('#tjhg [data-tj="hga:tight"]');g.wait_for_timeout(80);
-        for i in range(len(need)):
+        for i in range(len(need)+1):
             waitfor(f'()=>{{const g=__tj.hg.cur();return !g||g.x.i==={i}&&document.querySelector("#tjhg .hgh:not(:disabled)")}}');
             if i==0:fit('tension');shot(f'load{lv}d')
             if not good:hold(False)
@@ -169,6 +172,35 @@ with sync_playwright() as p:
             tap(f'#tjhg [data-tj="hga:{m}"]')
             if not good and i%2:fit('tac told');shot('tac_told') if i==1 else 0;tap('#tjhg [data-tj="hga:next"]')
         return end('tac',3 if good else None)
+    def sign(lv,good=True): # reads the papers with its own rules, puts the signs on by tapping, sends it out
+        J(f"()=>__tj.hg.open('sign',{lv})");g.wait_for_timeout(1500 if GL else 250);fit('sign');shot(f'sign{lv}')
+        for i in range(3):
+            q=J('()=>{const x=__tj.hg.cur().x,q=x.L[x.i];return{kd:q.kd,P:q.P}}');t=' '.join(q['P']);un=re.search(r'UN (\d{4})',t);pts=re.search(r'([\d,]+) points',t);H={'1789':'80','1978':'23','1977':'22','1230':'336','2014':'58','1203':'33','1202':'30'};D={'1789':['8'],'1978':['2.1'],'1977':['2.2'],'1230':['3','6.1'],'2014':['5.1','8'],'1203':['3','env'],'1202':['3','env'],'0336':['1.4'],'2915':['7']}
+            if 'LIMITED' in t:W={'f':['lq'],'b':['lq']}
+            elif q['kd']=='tank':W={} if 'Cleaned today' in t else {'f':[''],'s':[H[un[1]]+'/'+un[1]]+D[un[1]],'b':['']+D[un[1]]}
+            elif un[1] in('0336','2915'):W={'f':[''],'s':D[un[1]],'b':['']+D[un[1]]}
+            else:W={'f':[''],'b':['']} if int(pts[1].replace(',',''))>1000 else {}
+            if not good:
+                tap('#tjhg [data-tj="hga:put.1"]');s0=hg('g.slip');tap('#tjhg [data-tj="hga:go"]');no(hg('g.slip')>s0 and hg('g.x.i')==i,f'sign: a wrong one went out {t}');fit('sign told');shot('sign_told') if i==0 else 0
+                for k in J('()=>Object.keys(__tj.hg.cur().x.on)'):tap(f'#tjhg [data-tj="hga:at.{k[0]}"]') if hg('g.x.w')!=k[0] else 0;tap(f'#tjhg [data-tj="hga:off.{k}"]')
+            for w in 'fsb':
+                if not W.get(w):continue
+                if hg('g.x.w')!=w:tap(f'#tjhg [data-tj="hga:at.{w}"]');g.wait_for_timeout(900 if GL else 30)
+                for z in W[w]:
+                    ix=J("z=>__tj.hg.cur().x.T.findIndex(s=>z===''||z.includes('/')?s.t==='plate'&&s.n===z:s.t==='dia'&&s.c===z)",z);no(ix>=0,f'{z} is not in the tray for {t}');tap(f'#tjhg [data-tj="hga:put.{ix}"]')
+            if i==1:fit('sign on')
+            s0=hg('g.slip');tap('#tjhg [data-tj="hga:go"]');no(hg('g.slip')==s0,f'sign: my answer was turned down for {q}: '+J("()=>document.querySelector('#tjhg .hgsay').innerText"));waitfor("()=>document.querySelector('#tjhg [data-tj=\"hga:nx\"]')",20000,'sign next');tap('#tjhg [data-tj="hga:nx"]');g.wait_for_timeout(1700 if GL else 60)
+        return end('sign',3 if good else None)
+    def safe(lv,good=True):
+        J(f"()=>__tj.hg.open('safe',{lv})");g.wait_for_timeout(2500 if GL else 250);fit('safe');shot(f'safe{lv}');L=hg('g.x.L');no(len(set(L))==len(L)>=4,'safe: '+str(L))
+        for n,k in enumerate(L):
+            if GL:
+                J("k=>{const g=__tj.hg.cur(),s=g.s.constructor.SPOT[k];g.s.zm=2.6;g.s.vx=s[0];g.s.vz=s[2];g.s.pan(0,0)}",k);g.wait_for_timeout(2600);x,y=J("k=>__tj.hg.cur().s.scr(k)",k);g.mouse.click(x,y);g.wait_for_timeout(1800)
+            else:tap(f'#tjhg [data-h="{k}"]')
+            no(hg('g.x.cur')==k,f'safe: tapping {k} opened {hg("g.x.cur")}');fit('safe ask')
+            if not good and n<2:tap('#tjhg [data-tj="hga:o.2"]');no(hg('!g.x.f[g.x.cur]'),'a weak answer passed');fit('safe told');shot('safe_told') if n==0 else 0
+            tap('#tjhg [data-tj="hga:o.0"]');g.wait_for_timeout(900 if GL else 160);no(hg('g.x.f[g.x.cur]')==1,'safe: not put right');fit('safe right');shot(f'safe_ok{n}') if n<2 else 0;tap('#tjhg [data-tj="hga:done"]');g.wait_for_timeout(400 if GL else 30)
+        return end('safe',3 if good else None)
     def back(lv,good=True): # finds a way with the game's own steps, then drives it with real holds on the pedals (steering set directly)
         J(f"()=>__tj.hg.open('back',{lv})");g.wait_for_timeout(250);fit('back');shot(f'back{lv}')
         if not good:
@@ -192,10 +224,14 @@ with sync_playwright() as p:
         for lv in (1,4,9):T.append(('tac',lv,tac(lv)))
     if 'back' in ONLY:
         for lv in ([3,9] if SH else range(1,13)):T.append(('back',lv,back(lv)))
+    if 'sign' in ONLY:
+        for lv in ([1,3,5] if SH else [1,2,3,4,5,6,7,8]):T.append(('sign',lv,sign(lv)))
+    if 'safe' in ONLY:
+        for lv in ([1,5] if SH else [1,3,5,7,9]):T.append(('safe',lv,safe(lv)))
     if 'keys' in ONLY:keys()
     print(T)
     J("()=>__tj.hg.open('ws',2)");J('()=>__tj.hg.shut()')
-    if 'badly' in ONLY:print('badly',load(5,False),ws(4,False),lot(6,False),tac(3,False));back(7,False)
+    if 'badly' in ONLY:print('badly',load(5,False),ws(4,False),lot(6,False),tac(3,False));back(7,False);sign(5,False);safe(4,False)
     fit('end');shot('end');tap('#tjhg [data-tj=hgx]') if g.locator('#tjhg [data-tj=hgx]').count() else 0
     # ---- a lesson in the middle comes back to the same place; Escape leaves
     J("()=>__tj.hg.open('load',3)");a=hg('g.x.P.map(p=>p.w).join()');tap('#tjhg [data-tj=hgl]');g.wait_for_timeout(150);no(g.locator('#tjlrn .tjsh2').count()==1,'lesson');shot('lesson');z=J("()=>{const b=document.querySelector('#tjlrn .tjb').getBoundingClientRect(),e=document.elementFromPoint(b.left+20,b.top+10);return !!e&&!!e.closest('#tjlrn')}");no(z,'the lesson is behind the game');g.keyboard.press('Escape');g.wait_for_timeout(100);no(hg('g.x.P.map(p=>p.w).join()')==a,'lesson lost the game');g.keyboard.press('Escape');g.wait_for_timeout(100);no(hg() is None and g.locator('#tjhg').count()==0 and hg('1') is None,'Escape should leave')

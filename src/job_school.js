@@ -5,7 +5,7 @@ const schIn=()=>{const r=tjQ("#tj");return !!r&&!r.hidden&&location.hash==="#job
 // the steps of a topic: lesson, video, quiz and, in ADR and DGSA, a practical. A star for each
 const schS=k=>{const l=st.learn[k]||{},a=[!!l.r,!VID[k]||vWatched(k),!!l.d];if(PRTK[k])a.push((st.pr||{})[PRTK[k]]!=null);return a},schN=k=>schS(k).filter(Boolean).length,schF=k=>schS(k).every(Boolean);
 // the four courses. The CPC follows the game's six stages, the others their own units
-const SCCS=[["tm","Transport Manager"],["neb","Health and Safety"],["adr","ADR"],["dgsa","DGSA"]],schC=k=>CK(MODI(k)),schG=c=>c==="tm"?GST.slice(1).map(s=>({n:s.n,tk:s.tk})):CUS(c).map(i=>({n:PATH[i].m,tk:PATH[i].k}));
+const SCCS=[["tm","Transport Manager"],["neb","Health and Safety"],["adr","ADR"],["dgsa","DGSA"]],schC=k=>CK(MODI(k));let schG=c=>c==="tm"?GST.slice(1).map(s=>({n:s.n,tk:s.tk})):CUS(c).map(i=>({n:PATH[i].m,tk:PATH[i].k}));
 const schCur=()=>{const c=(FX.sch&&FX.sch.c)||tjOpt("sch_c");return SCCS.some(x=>x[0]===c)?c:"tm"};/* a course that has been taken out can still be the one remembered */
 const SCQ=8,SCP=7;// quiz: 8 questions, 7 right for the star (over the 80% the full check asks for)
 // where to carry on: the topic you were last on, then this stage's topics, then the rest in order
@@ -32,7 +32,7 @@ const schBox=(key,h,cls,out)=>`<div class="tjsheet" data-k="${key}" data-tj="${o
 const SCB=[["book","Learn it",k=>`${LES[k].s.length+1} short parts`],["play","Watch it",k=>`${vidMins(k)} minute${vidMins(k)===1?"":"s"}`],["target","Take the quiz",()=>`${SCQ} questions, ${SCP} to pass`],["wrench","Do the practical",()=>"A new task every time"]],SCA=["sread","svid","squiz","sprac"];
 const schGo=(k,c)=>{const s=schS(k),i=s.indexOf(false);return i<0?"":tjBtn(SCA[i]+":"+k,i===0&&schPos(k)?"Carry on with the lesson":SCB[i][1],c||"pri wide")};
 const SCV={
-home(S){const c=schCur(),G=schG(c),A=G.flatMap(g=>g.tk),nk=schNext("",c),dn=A.filter(schF).length,g=Math.min(S.g||(c==="tm"?FD.stg:Math.max(1,G.findIndex(x=>x.tk.includes(nk))+1)),G.length),x=G[g-1];return schBox("sh",`<div class="fmjh sclhd"><i class="ygi">${ic("book")}</i><div><p>${dn} of ${A.length} topics finished</p><h2>Training</h2></div><button type="button" class="tjx" data-tj="sx" aria-label="Back to the yard">${ic("x")}</button></div>
+home(S){const c=schCur(),G=schG(c),A=G.flatMap(g=>g.tk),nk=schNext("",c),dn=A.filter(schF).length,g=Math.min(S.g||(c==="tm"?fmSN():Math.max(1,G.findIndex(x=>x.tk.includes(nk))+1)),G.length),x=G[g-1];return schBox("sh",`<div class="fmjh sclhd"><i class="ygi">${ic("book")}</i><div><p>${dn} of ${A.length} topics finished</p><h2>Training</h2></div><button type="button" class="tjx" data-tj="sx" aria-label="Back to the yard">${ic("x")}</button></div>
 <div class="sclcs">${tjSeg("sc",SCCS,c)}</div>
 <div class="sclL" data-k="L${c}">${nk?`<div class="scln"><small>${schN(nk)||schPos(nk)?"Carry on":"Next lesson"}</small><h3>${esc(T[nk])}</h3>${schSt(nk)}${schGo(nk)}</div>`:`<div class="scln"><h3>Every topic finished</h3><p>Keep it fresh with a few questions a day.</p></div>`}
 ${tjBtn("sround","8 quick questions","wide")}${gyTiles(c)}</div>

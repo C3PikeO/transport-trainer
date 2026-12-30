@@ -7,7 +7,7 @@ def ok(n,c,x=''):
 FIT=re.search(r'FIT="""(.*?)"""',open('/home/claude/transport-trainer/tools/job/test/firm.py').read(),re.S)[1].replace('\\\\','\\')
 with sync_playwright() as p:
     b=p.chromium.launch();c=b.new_context(viewport={'width':W,'height':H});g=c.new_page();er=[];g.on('pageerror',lambda e:er.append(str(e)[:300]))
-    g.add_init_script("localStorage.setItem('tt_job_snd','0');localStorage.setItem('tt_job_no3d','1')");g.goto('http://localhost:8811/index.html?nw#job');g.wait_for_timeout(1000);J=g.evaluate
+    g.add_init_script("localStorage.setItem('tt_job_snd','0');localStorage.setItem('tt_job_no3d','1');localStorage.setItem('tt_job_sep','1')");g.goto('http://localhost:8811/index.html?nw#job');g.wait_for_timeout(1000);J=g.evaluate
     def tap(a):
         g.wait_for_timeout(0)
         r=J("a=>{const e=document.querySelector('[data-tj=\"'+a+'\"]:not([disabled])');if(!e)return 0;e.click();return 1}",a);ok('button '+a.split(':')[0]+' is there',r,(a,J("document.querySelector('#tjover').innerText.slice(0,200)")));return r

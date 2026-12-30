@@ -22,8 +22,8 @@ with sync_playwright() as p:
             J("sh=>{const F=__tj.FD;F.nm='T';F.qn=F.n.sh=sh;F.ng=sh;if(sh>1)F.n.up=1;if(sh>2){F.n.jb=1}F.g=Math.min(6,sh>3?3:sh-1);__tj.tjPaint()}",sh);g.wait_for_timeout(120);k=set(J(KEYS));n0.append(len(k));new=J("()=>[...document.querySelectorAll('#tj [data-new]')].map(e=>e.dataset.new)");no(len(new)<=1,f'shift {sh}: {new} all marked New at once');seen+=[x for x in new if x not in seen]
             if sh in(1,3,6,9):shot(g,f'open{sh}')
             if new:no(J("()=>{const e=document.querySelector('#tj [data-new]'),r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth}"),'New mark off the screen');J("()=>{const e=document.querySelector('#tj [data-new]');(e.matches('button')?e:e.querySelector('button')||e).dispatchEvent(new MouseEvent('click',{bubbles:true}))}");g.wait_for_timeout(60);J("()=>{__tj.TJ.ui.over='';const x=document.querySelector('#tjsch');if(__tj.sch.S())__tj.sch.set(null);__tj.TJ.ui.q=null;if(__tj.FD.cx)__tj.FD.cx.on='';__tj.tjPaint()}")
-        print('  opened in this order:',seen,'things on the page:',n0);all_=J("()=>__tj.op.L.every(x=>__tj.op.has(x[0]))");no(all_,'not everything opened after 13 shifts: '+str(J("()=>__tj.op.L.map(x=>x[0]).filter(k=>!__tj.op.has(k))")));no(n0[0]<=8,f'{n0[0]} things after the first shift')
-        g.reload();g.wait_for_timeout(1300);no(J("()=>__tj.op.has('courses')"),'forgotten after a reload');c.close()
+        print('  opened in this order:',seen,'things on the page:',n0);all_=J("()=>__tj.op.L.every(x=>x[0]==='courses'||__tj.op.has(x[0]))");no(all_,'not everything opened after 13 shifts: '+str(J("()=>__tj.op.L.map(x=>x[0]).filter(k=>!__tj.op.has(k))")));no(n0[0]<=8,f'{n0[0]} things after the first shift')
+        g.reload();g.wait_for_timeout(1300);no(J("()=>__tj.op.has('pk')"),'forgotten after a reload');c.close()
         # firms from before this keep what they had
         for q,want in(({'stg':2,'sh':3},1),({'stg':1,'sh':12},1),({'stg':1,'sh':2},0)):
             f=json.loads(json.dumps(FD));f['stg']=q['stg'];f['qn']=f['ng']=f['n']['sh']=q['sh'];c,g,J=page(f);no(J("()=>__tj.op.has('all')")==bool(want),f'old firm {q}');no(J("()=>['desk','go','ask','pot','train'].every(__tj.op.has)"),f'old firm {q} lost something it had used');c.close()
@@ -57,6 +57,7 @@ with sync_playwright() as p:
                     if ph==1:
                         for r,n in cur('g.x.R.map(q=>[q.r,__tj.hg.need(q.w,g.x)-(g.x.S[q.r]||0)])'):
                             for _ in range(n):tap(f'#tjhg [data-tj="hga:r{r}"]')
+                        if not cur('g.x.cr'):tap('#tjhg [data-tj="hga:x"]')
                         shot(g,'strap');tap('#tjhg [data-tj="hga:tight"]')
                     elif ph==2 and J("()=>!!document.querySelector('#tjhg .hgh:not(:disabled)')"):hold()
                     continue
@@ -120,7 +121,7 @@ with sync_playwright() as p:
                 g.wait_for_timeout(250);shot(g,'yjend') if n==0 else 0;no(J("()=>!!document.querySelector('.hgfc')"),'says what it did');no(J("()=>__tj.FD.yj.every(x=>x!==0)&&__tj.FD.yj.length")==2,f'{j}: should be off the list');no(J('()=>__tj.FD.oc')<=oc,'score');
                 if j['k'] in('ws','load'):no(J("v=>__tj.FD.fr[v]>__tj.FD.qn",j['v']),j['k']+': the lorry should earn more')
                 tap('#tjhg footer [data-tj=hgx]');g.wait_for_timeout(200);J('()=>__tj.yj.add()');done.append(j['k'])
-            print('  yard jobs done:',done);no(set(done)=={'ws','load','back','lot','tac'},'not every kind came up: '+str(done))
+            print('  yard jobs done:',done);no(set(done)>={'ws','load','back','lot','tac'},'not every kind came up: '+str(done))
         c.close()
     b.close()
 print(tag,W,H,'FAILED %d'%len(bad) if bad else 'all fine');print('\n'.join(dict.fromkeys(bad)))

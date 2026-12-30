@@ -11,7 +11,7 @@ const OPK=[["desk",()=>FD.jb.length>0&&(FD.n.up>0||FD.n.sh>1),()=>FD.g>1,"Your d
 ["grow",()=>FD.n.sh>2||FD.g>4,()=>FD.stg>1||FD.g>6,"Grow is open","Your stage, the map and every topic."],
 ["day",()=>FD.n.sh>3,0,"Today's shift is open","Once a day, on what you find hardest."],
 ["pk",()=>FD.n.sh>3,0,"",""],
-["courses",()=>FD.n.sh>4,()=>!!(cpOn()||azOn()),"3 more courses are open","Health and Safety, ADR and DGSA, in the same firm."]];
+["courses",()=>!!FD.sep&&FD.n.sh>4,()=>!!(cpOn()||azOn()),"3 more courses are open","Health and Safety, ADR and DGSA, in the same firm."]];
 /* a firm from before this: past the start it keeps everything, otherwise whatever has been used stays */
 function opOld(){const n=FD.n,o={},sh=Math.max(n.sh||0,FD.qn||0);if(!sh)return o;if(FD.stg>1||sh>5)return{all:1};const U={desk:n.up||n.jb,train:1,go:n.ws||n.crs||FD.run.length,ask:n.q,pot:sh>1,hands:n.hd,grow:FD.g>4||FD.dep.length,day:(FD.dy||{}).d,pk:n.gd||(FD.rr||[]).length,courses:AZ().st||CPL.some(c=>cpA(c).st)||(FD.cxs||[]).length};for(const k in U)if(U[k])o[k]=2;return o}
 const opHas=k=>{const o=FD.opn||(FD.opn=opOld());return !!(o.all||o[k])};
@@ -32,9 +32,9 @@ const fxBtn=c=>{const k=fxCan(c);return k?`<button type="button" class="qkfx" da
 const fxMsg=c=>`<div class="qkv ok"><b>${FXD[c.fxk]||"Put right"}, and on the way</b><span>You did it yourself. ${hgSt(c.fxd)}</span></div>`;
 function fxGo(c){const k=fxCan(c),q=qkQ();if(!k)return;q.fxn=(q.fxn||0)+1;c.fxk=k;const L=FXL[k],small=L[2]<1;tjSfx("up");hgOpen(L[1],0,{at:{c,k,small,p:L[2]},v:c.v,lor:k==="insp"?c.v:undefined})}
 // one between two drivers, every other shift from the fourth, unless you've already had your sleeves up
-const FXJ=[["lot",()=>["One of yours is blocked in","Somebody has parked across it. Shuffle the others about and get it out."]],["back",()=>["One's back early","There's a space between two others. Reverse it in."]],["tac",()=>["A driver's stuck on the tachograph","Tell him which button to press."]]];
+const FXJ=[["lot",()=>["One of yours is blocked in","Somebody has parked across it. Shuffle the others about and get it out."]],["back",()=>["One's back early","There's a space between two others. Reverse it in."]],["tac",()=>["A driver's stuck on the tachograph","Tell him which button to press."]],["safe",()=>["Something in the yard isn't safe","Find it and put it right before the next one."]],["sign",()=>["Dangerous goods are going out","Put the right plates on them."]]],fxJs=()=>FXJ.filter(x=>x[0]==="safe"?!FD.sep&&oneIn().includes("neb"):x[0]==="sign"?!FD.sep&&oneIn().includes("adr"):1);
 const fxTurn=q=>q.kind==="gate"&&q.g>3&&q.g%2===0&&!q.jd&&!q.fxn&&opHas("hands")&&q.i+1===Math.ceil(q.L.length/2);
-function fxJob(q){const x=FXJ[(FD.hjn=(FD.hjn||0)+1)%FXJ.length];q.jd=1;q.st="job";q.job={k:x[0],t:x[1](q.L[q.i+1])};tjSfx("pop")}
+function fxJob(q){const L=fxJs(),x=L[(FD.hjn=(FD.hjn||0)+1)%L.length];q.jd=1;q.st="job";q.job={k:x[0],t:x[1](q.L[q.i+1])};tjSfx("pop")}
 const fxJobHTML=q=>{const j=q.job,d=j.fxd;return `<div class="tjti ytt qk"><div class="ydock"><div class="ydk"><div class="qkc jbx" data-k="job${q.n}${d||""}"><i class="qkjp" style="background-image:url(job/h/m_${j.k}.webp?v=${TJVV})"></i><h2>${esc(d?"Sorted":j.t[0])}</h2>${d?`<div class="qkm"><b>+${fmGb(j.m)}</b><span>${hgSt(d)}</span></div>${tjBtn("fknext","Next driver","pri wide")}`:`<p class="qkr">${esc(j.t[1])}</p>${tjBtn("fkjob","Do it yourself","pri wide")}${tjBtn("fknext","Leave it to Mick","wide")}`}</div></div></div></div>`};
 {const _s=hgShut;hgShut=function(){const g=FX.hg,at=g&&g.at,r=_s();if(at&&at.c&&at.c.fxd&&!at.c.fxl){const i=qkYI(at.c.v);at.c.fxl=1;tjSfx("lorry");if(Y3&&Y3.v[i])Y3.leave(i);tjPaint();fmShowQ()}else if(at&&at.c&&!at.c.fxd&&qkQ())qkQ().fxn=Math.max(0,(qkQ().fxn||1)-1);if(at&&at.c)tjPaint();return r}}
 {const _c=fmClick;fmClick=function(a,v,b){const q=qkQ();if(a==="fkfix"||a==="fkjob"){tjAc();if(!q||FX.hg)return true;if(a==="fkfix"&&q.st==="go")fxGo(qkC());else if(a==="fkjob"&&q.st==="job"&&!q.job.fxd){tjSfx("up");hgOpen(q.job.k,0,{at:{j:q.job,p:1}})}return true}return _c(a,v,b)}}
