@@ -47,5 +47,5 @@ with sync_playwright() as p:
     for _ in range(6):go('mpz:out')
     ok('back out',J(R)[4]==v0)
     # a load carries on while the game is closed
-    J("()=>{const M=__tj.mp.S();M.go=[];M.of=[__tj.mp.make(__tj.mp.X('glo'))]}");o=J("__tj.mp.S().of[0]");go(f"mpg:{o['id']}.{o['r']}");J("()=>{__tj.mp.S().go[0].end=Date.now()+1500;__tj.fm.fmSave()}");g.reload();g.wait_for_timeout(2600);ok('back after closing',J("__tj.mp.S().go.length===1&&__tj.mp.S().go[0].end<Date.now()"));ok('the button says so',J("(document.querySelector('.ymp')||{}).textContent||''").startswith('Collect'),J("(document.querySelector('.ymp')||{}).textContent"))
+    J("()=>{const M=__tj.mp.S();M.go=[];M.of=[__tj.mp.make(__tj.mp.X('glo'))]}");o=J("__tj.mp.S().of[0]");go(f"mpg:{o['id']}.{o['r']}");J("()=>{__tj.mp.S().go[0].end=Date.now()+1500;__tj.fm.fmSave()}");g.reload();g.wait_for_timeout(2600);ok('back after closing',J("__tj.mp.S().go.length===1&&__tj.mp.S().go[0].end<Date.now()"));ok('the button says so',J("+(document.querySelector('.ynav [data-tj=mpo] em')||{}).textContent>0"))
     print(W,H,'loads checked',len(L),'PROBLEMS '+str(bad) if bad else 'ALL PASS','errors',er[:3]);b.close()

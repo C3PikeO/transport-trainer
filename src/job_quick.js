@@ -47,8 +47,10 @@ const qkX=k=>QKC.find(x=>x.k===k)||QKX.find(x=>x.k===k)||azX(k);
 // rounds that aren't one of the firm's numbered shifts: they don't count as one and don't use up a bonus
 const qkSide=k=>["visit","know","adq","gold","cpq"].includes(k)||!!FD.sep&&(k==="adr"||k==="cp");
 // the checks you know: one more each shift. The ones for later stages wait until you get there
-const qkNx=()=>QKX.slice(0,FD.xk||0).filter(x=>x.st<=FD.stg),qkNew=n=>n<QKC.length?QKC[n]:(x=>x&&x.st<=FD.stg?x:null)(QKX[FD.xk||0]);
-const qkOpen=n=>{const L=QKC.slice(0,Math.min(QKC.length,n+1)).concat(qkNx()),x=qkNew(n);return x&&!L.includes(x)?L.concat(x):L};
+// With the 12 stages a check also waits for the stage that teaches it: FD.kn = {check: 1} the ones that have been introduced
+const qkKn=()=>{if(!FD.kn){FD.kn={walk:1,rest:1};QKC.slice(0,(FD.ng||0)+1).concat(QKX.slice(0,FD.xk||0)).forEach(x=>FD.kn[x.k]=1)}return FD.kn},QKORD=["walk","rest","wt","brk","drv","strap","lic","cpc","insp","mot"],qkAll=()=>QKORD.map(k=>QKC.find(x=>x.k===k)).concat(QKC.filter(x=>!QKORD.includes(x.k)),QKX).filter(x=>oneRd(x.l)&&(!x.st||x.st<=FD.stg));
+const qkNx=()=>QKX.slice(0,FD.xk||0).filter(x=>x.st<=FD.stg),qkNew=n=>oneOn()?n<2?QKC[n]:qkAll().find(x=>!qkKn()[x.k])||null:n<QKC.length?QKC[n]:(x=>x&&x.st<=FD.stg?x:null)(QKX[FD.xk||0]);
+const qkOpen=n=>{const L=oneOn()?qkAll().filter(x=>qkKn()[x.k]):QKC.slice(0,Math.min(QKC.length,n+1)).concat(qkNx()),x=qkNew(n);return x&&!L.includes(x)?L.concat(x):L};
 // ---------- a shift: the first is written to teach itself, the rest are dealt
 // With few lorries a shift covers several days: day = which one. What can't change overnight (licence, inspection, height) stays the same for a lorry all shift
 const QKDY=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],qkSlow=["insp","lic","mot","cpc"];
@@ -78,7 +80,7 @@ function qkBad(j){const q=qkQ(),c=qkC();if(!c||c.ty||c.a!==null)return;c.a=j;con
 function qkDone(c,a,won,o){o=o||{};const q=qkQ();c.a=a;c.won=won;const p=qkPay();qkMark(won);if(c.ck)qkMem(c.ck,won);if(c.l&&c.ty!=="ask"&&c.ty!=="gd"){fmTopic(c.l,won);if(!won)fmMissed(c.l,c.re)}c.m=Math.round(p*(won?1:o.share||0));if(c.m){q.m+=c.m;fmPay(c.m,q.kind==="visit"?"":c.v||"")}tjSfx(won?o.go?"lorry":"stamp":"nope");if(c.m)setTimeout(()=>tjSfx("coin"),180);tjPaint();fmShowQ()}
 const fmShowQ=()=>requestAnimationFrame(()=>{const e=tjQ("#tjpan .qkc");if(e&&e.scrollHeight>e.clientHeight+4)e.scrollTo({top:e.scrollHeight,behavior:tjCalm()?"auto":"smooth"})});
 function qkNext(){const q=qkQ();if(!q||q.st==="end")return;q.tok=(q.tok||0)+1;if(q.st==="new"){q.st="go";tjPaint();return}if(q.st==="go"&&qkOk(qkC())===null)return;if(q.st==="go"&&fxTurn(q)){fxJob(q);tjPaint();return}const last=q.i>=q.L.length-1,r=q.cl.find(x=>!x.done&&(x.at<=q.i+1||last));if(r){r.done=1;q.st="call";q.call=r;tjSfx("ring");tjPaint();return}q.st="go";q.call=null;q.i++;if(q.i>=q.L.length){q.i=q.L.length-1;qkEnd(q)}else{fmSave();tjSfx("pop")}tjPaint()}
-function qkEnd(q){q.st="end";const sc=Math.round(q.ok/q.L.length*100),K=q.kind;q.sc=sc;FD.qs=Math.max(FD.qs||0,q.best);if(!qkSide(K)){FD.qn=q.n;FD.n.sh++;if(K==="gate"){FD.ng=q.g;FD.ls=(FD.ls||0)+1;if(q.nw&&q.nw.st)FD.xk=(FD.xk||0)+1}else if(QKK[K]&&QKK[K].st){FD.kd[K]=(FD.kd[K]||0)+1;FD.ls=0;FD.n.kd=(FD.n.kd||0)+1}FD.oc=Math.max(0,FD.oc-(sc===100?4:sc>=75?2:1));FD.mul=1+sc/100}q.bon=Math.round(q.m*(sc===100?.5:sc>=75?.2:0));if(q.bon)fmPay(q.bon,"");if(q.end)q.end(q);fmSave();tjSfx(sc>=75?"win":"good")}
+function qkEnd(q){q.st="end";const sc=Math.round(q.ok/q.L.length*100),K=q.kind;q.sc=sc;FD.qs=Math.max(FD.qs||0,q.best);if(!qkSide(K)){FD.qn=q.n;FD.n.sh++;if(K==="gate"){FD.ng=q.g;FD.ls=(FD.ls||0)+1;if(q.nw){if(oneOn())qkKn()[q.nw.k]=1;if(q.nw.st)FD.xk=(FD.xk||0)+1}}else if(QKK[K]&&QKK[K].st){FD.kd[K]=(FD.kd[K]||0)+1;FD.ls=0;FD.n.kd=(FD.n.kd||0)+1}FD.oc=Math.max(0,FD.oc-(sc===100?4:sc>=75?2:1));FD.mul=1+sc/100}q.bon=Math.round(q.m*(sc===100?.5:sc>=75?.2:0));if(q.bon)fmPay(q.bon,"");if(q.end)q.end(q);fmSave();tjSfx(sc>=75?"win":"good")}
 function qkQuit(){const dp=TJ.ui.dp;TJ.ui=dp?{scr:"title",dp}:{scr:"title"};if(FD.qn&&!FD.nm)TJ.ui.over="fname";TJLAST={};FX.st=null;tjSfx("paper");fmSave();tjPaint()}
 // ---------- the card
 const qkNb=m=>tjBtn("fknext",`Next${m?`<em class="qknm">+${fmGb(m)}</em>`:""}`,"pri wide");

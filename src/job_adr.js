@@ -9,7 +9,7 @@ const AZS=[null,{n:"The contract",w:"What ADR is, who does what, your card and s
 {n:"Tankers and trouble",w:"Emergencies, first aid and tanks.",tk:["ademg","adtnk","adtop"]}];
 const AZT=AZS.slice(1).flatMap(s=>s.tk),AZ=()=>FD.ad||{st:0,on:0,g:0,n:{sh:0},s0:{},kd:{},gn:0,ts:{},ex:{},pr:{}};
 function azOn(){return !!(AZ().st&&AZ().on)}
-const azSt=()=>Math.min(6,AZ().st),azTk=()=>AZ().st>6?AZT:AZS[AZ().st].tk,azToDo=()=>azTk().filter(k=>!fmKnow(k)),azTks=()=>AZS.slice(1,azSt()+1).flatMap(s=>s.tk),azGr=()=>AZT.filter(fmKnow).length;
+const azSt=()=>Math.min(6,AZ().st),azTk=()=>AZ().st>6?AZT:oneOn()?ST[fmSN()].adr:AZS[AZ().st].tk,azToDo=()=>azTk().filter(k=>!fmKnow(k)),azTks=()=>oneOn()&&AZ().st<7?oneTks("adr"):AZS.slice(1,azSt()+1).flatMap(s=>s.tk),azGr=()=>AZT.filter(fmKnow).length;
 // the chapter's own lorries: 06 comes with the contract, 10 is the tanker. They stand in two bays the firm doesn't use
 function azIs(v){const a=FD.ad;return !!(a&&a.st&&(v==="06"||v==="10"&&a.tk))}
 const azV=()=>["06","10"].filter(azIs),azLook=()=>Math.min(4,1+Math.floor((AZ().st||1)/2));
@@ -64,7 +64,8 @@ const AZC=[
 AZC.forEach(x=>x.re=/./);
 function azX(k){return AZC.find(x=>x.k===k)}
 // the checks you know: 5 to start with, then one more each gate shift. The tanker has its own
-const azOpen=tk=>AZC.filter((x,i)=>tk?x.tk!==0&&(!x.st||x.st<=azSt()):x.tk!==1&&(!x.st||x.st<=azSt())&&AZC.filter(y=>y.tk!==1).indexOf(x)<5+(AZ().gn||0)),azNew=()=>AZ().gn?AZC.filter(y=>y.tk!==1&&(!y.st||y.st<=azSt()))[4+AZ().gn]:null;
+const azCS=x=>oneOn()?AZ().st>6||oneRd(x.l):!x.st||x.st<=azSt(),azCL=()=>{const L=AZC.filter(y=>y.tk!==1&&azCS(y));return oneOn()?L.map((x,i)=>[x,oneAt(x.l),i]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]).map(x=>x[0]):L};
+const azOpen=tk=>tk?AZC.filter(x=>x.tk!==0&&azCS(x)):(L=>AZC.filter(x=>L.includes(x)))(azCL().slice(0,5+(AZ().gn||0))),azNew=()=>AZ().gn?azCL()[4+AZ().gn]:null;
 const azVs=()=>["06",...fmHome().filter(v=>["curt","cont"].includes(y3Kind(v)))];
 const azPk=(x,n)=>x[8].replace(/^\S+-(litre|kg) /,"").replace(/^cylinders,.*/,"cylinders").replace(/(can|drum|pail|bag|cylinder|tin|box)(e?)s$/,(m,a)=>n===1?a:m),azSz=x=>`${x[9]} ${x[7]} each`;
 const azAmt=x=>{const p=x[5]===1?qkB(4,12)*50*50:qkB(1100,3200);return Math.max(2,Math.ceil(p/({1:50,2:3,3:1}[x[5]])/x[9]))};
@@ -138,7 +139,7 @@ const AZO=["Brakes on, engine off, battery off","Keep sparks away: no smoking, n
 function azOrd(j){const k=qkP(FD.dr),o=qkMix([[AZO[j],1],...qkMix(AZO.slice(j+1)).slice(0,2).map(t=>[t,0])]);if(o.length<3)o.push(["Open the back and look at the load",0]);return{ty:"ord",k,f0:k,j,at:qkP(["on a roundabout","on a slip road","on a village high street","on the hard shoulder","outside a school"]),O:o,g:o.findIndex(z=>z[1]),a:null,l:"ademg",re:/first|order|engine|brakes/i}}
 QTY.ord={nt:1,card(c,d,right){return `${qkHd(c.k,tjFirst(c.k),"on the phone",`Stopped ${c.at}`,"")}<p class="qks">${c.j?"The load's leaking. What comes next?":"The load's leaking. What comes first?"}</p>${c.j?`<ul class="azol">${AZO.slice(0,c.j).map(t=>`<li>${ic("check")}${t}</li>`).join("")}</ul>`:""}<div class="qno">${c.O.map((o,i)=>`<button type="button" class="yan ${d?o[1]?"yes":i===c.a?"no":"dim":""}" data-tj="${d?"stay":"fkt:"+i}">${esc(o[0])}</button>`).join("")}</div>${d?qkVd(right,right?"Right order":"Not yet",`${AZO[c.j]}. ${["Stop it moving and stop it sparking before anything else.","One spark can light what you can't see.","The sooner they know the load, the sooner they bring the right kit.","Be seen, and slow the traffic down.","The fire crew will ask for them as soon as they arrive."][c.j]}`)+qkNxt(c):""}`},tap(c,v){if(c.a===null)qkDone(c,+v,+v===c.g)},miss:c=>["In an emergency",`${c.j?"after that comes: ":"first: "}${AZO[c.j][0].toLowerCase()+AZO[c.j].slice(1)}.`,c.l]};
 // ---------- a shift: 5 rounds of its kind, 2 situations and a question, on the topics that aren't green yet
-const azKs=()=>Object.keys(AZK).filter(k=>AZK[k].st<=azSt()&&(!AZK[k].ok||AZK[k].ok()));
+const azKs=()=>Object.keys(AZK).filter(k=>(oneOn()?AZ().st>6||oneKR("adr",k)<=fmSN():AZK[k].st<=azSt())&&(!AZK[k].ok||AZK[k].ok()));
 const azNext=()=>{const a=AZ(),L=azKs();return L.find(k=>!a.kd[k])||L.sort((x,y)=>(a.kd[x]||0)-(AZK[x].st===azSt()?1.5:0)-(a.kd[y]||0)+(AZK[y].st===azSt()?1.5:0))[0]};
 const azNeed=()=>{const N=azTks().filter(k=>!fmKnow(k)),c=azTk();return N.sort((a,b)=>c.includes(b)-c.includes(a)||fmGot(b)-fmGot(a)||Math.random()-.5)};
 const azAsk=no=>{const N=azNeed().slice(0,4),q=fmPickQ(N.length?[qkP(N)]:azTks(),no);if(!q)return null;no.push(q.id);return qaAsk(q,azWho())};

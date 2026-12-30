@@ -8,7 +8,7 @@ const cpNS=c=>CPD[c].S.length-1,cpAll=c=>CPD[c].S.slice(1).flatMap(s=>s.tk);
 function cpOn(){const c=FD.cx&&FD.cx.on;return c&&CPD[c]&&cpA(c).st?c:""}
 function cpOf(k){return CPL.find(c=>CPD[c]&&cpAll(c).includes(k))||""}
 function cpDone(c){return cpA(c).st>cpNS(c)}
-const cpTk=c=>cpDone(c)?cpAll(c):CPD[c].S[cpA(c).st].tk,cpTks=c=>CPD[c].S.slice(1,Math.min(cpA(c).st,cpNS(c))+1).flatMap(s=>s.tk),cpToDo=c=>cpTk(c).filter(k=>!fmKnow(k)),cpGr=c=>cpAll(c).filter(fmKnow).length;
+const cpTk=c=>cpDone(c)?cpAll(c):oneOn()?ST[fmSN()][c]:CPD[c].S[cpA(c).st].tk,cpTks=c=>oneOn()&&!cpDone(c)?oneTks(c):CPD[c].S.slice(1,Math.min(cpA(c).st,cpNS(c))+1).flatMap(s=>s.tk),cpToDo=c=>cpTk(c).filter(k=>!fmKnow(k)),cpGr=c=>cpAll(c).filter(fmKnow).length;
 function cpMul(){return CPL.reduce((m,c)=>{const a=cpA(c);return a.st&&CPD[c]?m*(1+.1*(Math.min(a.st,cpNS(c)+1)-1)+.05*Object.keys(a.b).length):m},1)}
 const cpExam=c=>{try{const d=exdGet()[c],n=d?exdDays(d):null;return Number.isFinite(n)&&n>=0?n:null}catch(e){return null}},cpEx=c=>{const n=cpExam(c);return n===null?"":n===0?`Your ${CPD[c].n} exam's today`:`${n} day${n===1?"":"s"} to your ${CPD[c].n} exam`};
 // ---------- goals: every new kind of shift, one thing to buy, then 3 shifts
@@ -42,7 +42,7 @@ const cpNeed=c=>{const N=cpTks(c).filter(k=>!fmKnow(k)),t=cpTk(c);return N.sort(
 const cpAsk=(c,no,t)=>{const N=cpNeed(c).slice(0,4),q=fmPickQ(t?[t]:N.length?[qkP(N)]:cpTks(c),no);if(!q)return null;no.push(q.id);return qaAsk(q,cpW())};
 function cpSit(c,t){const A=CPD[c].SIT[t];if(!A||!A.length)return null;const x=qkDeck("y"+t,A.map((_,i)=>i),1).map(i=>A[i])[0],W=x[2].slice().sort((a,b)=>b.length-a.length),w=Math.random()<.6?[W[0],qkP(W.slice(1))]:cpMx(W).slice(0,2),O=cpMx([[x[1],1],...w.map(z=>[z,0])]),k=cpW();return{ty:"sit",k,f0:k,l:t,t:x[0],O,g:O.findIndex(z=>z[1]),why:x[3],a:null,w:.8,re:/./}}
 function cpDeal(c,k){const M=CPD[c].K[k].main(),no=[],N=cpNeed(c).concat(cpMx(cpTks(c))),two=[...new Set(N)].slice(0,2),X=two.map(t=>cpSit(c,t)||cpAsk(c,no,t)),Q=cpAsk(c,no);return[M[0],X[0],M[1],M[2],Q,M[3],X[1],M[4]].filter(Boolean)}
-const cpKs=c=>Object.keys(CPD[c].K).filter(k=>CPD[c].K[k].st<=Math.min(cpA(c).st,cpNS(c)));
+const cpKs=c=>Object.keys(CPD[c].K).filter(k=>oneOn()?cpDone(c)||oneKR(c,k)<=fmSN():CPD[c].K[k].st<=Math.min(cpA(c).st,cpNS(c)));
 const cpNext=c=>{const a=cpA(c),L=cpKs(c),s=Math.min(a.st,cpNS(c)),w=k=>(a.kd[k]||0)-(CPD[c].K[k].st===s?1.5:0);return L.find(k=>!a.kd[k])||L.sort((x,y)=>w(x)-w(y))[0]};
 const cpNote=(c,S)=>{const n=S.filter(fmKnow).length;return `<p><b>${n===S.length?"Every topic green":`${n} of ${S.length} topics green`}</b>${cpDone(c)?"":` in Step ${cpA(c).st}`}${cpEx(c)?`. ${cpEx(c)}`:""}.</p><i class="ybar"><u style="width:${Math.round(n/S.length*100)}%"></u></i>`};
 function cpGo(c){const a=cpA(c);if(!a.st)return;const k=cpNext(c),K=CPD[c].K[k],nw=!a.kd[k];qkOpenQ({kind:"cp",cp:c,ck:k,n:6000+CPL.indexOf(c)*400+(a.n.sh||0),L:cpDeal(c,k),nk:nw,st:nw?"new":"go",nl:"New kind of shift",nt:nw?K.r:"",nK:K,x:1.1,btns:()=>tjBtn("fzs","Next shift","pri wide")+tjBtn("fkquit","Back to the yard","wide"),

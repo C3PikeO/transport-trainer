@@ -45,12 +45,13 @@ with sync_playwright() as p:
     if A.count():A.tap();g.wait_for_timeout(500);ok('whole lesson opens in the game',J('location.hash')=='#job' and g.locator('#tjsch .sclb').count()==1);g.locator('#tjsch [data-tj=sback]').tap();g.wait_for_timeout(400);ok('same question',J("document.querySelector('#tjover').innerText")==was)
     # every red number on the menu can be found inside the sheet it's on
     fresh();J("()=>{const F=__tj.FD,n=Date.now();F.stg=3;F.b=0;F.own=['03','09','02'];F.dr=['ron','shaz','kyle'];F.run=[{id:1,k:'crs',d:'ron',c:0,t0:n-9e4,end:n-1e3},{id:2,k:'crs',d:'shaz',c:0,t0:n,end:n+9e4},{id:3,k:'run',v:'09',n:'Norwich',p:500,t0:n-9e5,end:n-1e3}];F.rid=9;__tj.TJ.ui.over='';__tj.tjPaint()}");C=J("()=>{const c=__tj.GCR;return c[0][0]}")
-    J("c=>{__tj.FD.run.forEach(r=>{if(r.k==='crs')r.c=c});__tj.tjPaint()}",C);ok('Set going says 2',J("document.querySelector('[data-tj=fgo] em').textContent")=='2')
+    J("c=>{__tj.FD.run.forEach(r=>{if(r.k==='crs')r.c=c});__tj.tjPaint()}",C);ok('Set going says 2',J("document.querySelector('.ynav [data-tj=\"fhands:j\"] em').textContent")=='2')
     for t in('run','ws','owe'):
         act('fgo:'+t);g.wait_for_timeout(300);ok('2 things to collect on '+t,g.locator('#tjover [data-tj^=fcol]').count()==2);x=J("()=>{const s=document.querySelector('#tjover .tjsh2');return s.scrollWidth-s.clientWidth}");ok('fits',x<=1,x)
         if pics:g.screenshot(path=f'/tmp/rv/s/{tag}_go_{t}.png')
-    g.locator('#tjover [data-tj="fcol:3"]').tap();g.wait_for_timeout(200);g.locator('#tjover [data-tj="fcol:1"]').tap();g.wait_for_timeout(300);ok('the exam opens','exam' in J("document.querySelector('#tjover').innerText").lower());J("()=>{const F=__tj.FD;F.run=F.run.filter(r=>r.id===2);__tj.TJ.ui.over='';__tj.tjPaint()}");ok('no number left',J("!document.querySelector('[data-tj=fgo] em')"))
+    g.locator('#tjover [data-tj="fcol:3"]').tap();g.wait_for_timeout(200);g.locator('#tjover [data-tj="fcol:1"]').tap();g.wait_for_timeout(300);ok('the exam opens','exam' in J("document.querySelector('#tjover').innerText").lower());J("()=>{const F=__tj.FD;F.run=F.run.filter(r=>r.id===2);__tj.TJ.ui.over='';__tj.tjPaint()}");ok('no number left',J("!document.querySelector('.ynav [data-tj=\"fhands:j\"] em')"))
     J("()=>{const F=__tj.FD;F.b=1e12;F.stg=5;__tj.tjPaint()}")
-    for a in('fsheet','fgrow'):
+    ok('number on the map',J("!!document.querySelector('.ynav [data-tj=mpo] em')"));act('fgrow:map');ok('a depot to open',J("!!document.querySelector('#tjover [data-tj^=fdep],#tjover [data-tj^=mpk],#tjover .ybuy')"),J("document.querySelector('#tjover').innerText.slice(0,300)"));J("()=>{__tj.TJ.ui.over='';__tj.tjPaint()}")
+    for a in('fsheet',):
         ok('number on '+a,J("a=>!!document.querySelector(`[data-tj=${a}] em`)",a));act(a);ok('a dot shows where, '+a,J("!!document.querySelector('#tjover .tjseg .nt')"));act('over') if False else J("()=>{__tj.TJ.ui.over='';__tj.tjPaint()}")
     print(W,H,'sections tapped',n,'ALL PASS' if not bad and not er else 'PROBLEMS',bad,'errors',er[:3]);b.close()

@@ -2,14 +2,14 @@
 // A new firm starts with shifts and upgrades. The rest opens in this order, one at a time: the next one waits until the last one has been tapped or another shift is done.
 // FD.opn = {key: 1 open and still marked New, 2 tapped, all: 1 = a firm from before this, which keeps everything}. FD.opl = {k, sh} the last one opened.
 // opHas(k) hides a button until it's open; opA(k) goes inside its tag and draws the New mark (CSS [data-new]). [key, when, can't wait (a goal needs it), title, words]
-const OPK=[["desk",()=>FD.jb.length>0&&(FD.n.up>0||FD.n.sh>1),()=>FD.g>1,"Your desk is ready","Short jobs turn up here, and each one pays."],
+const OPK=[["desk",()=>FD.jb.length>0&&(FD.n.up>0||FD.n.sh>1),()=>FD.g>1,"Your first jobs","The paperwork is under Jobs. It pays, and it never runs out on you."],
 ["train",()=>FD.n.jb>0||FD.n.sh>1,0,"Training is open","Lessons, videos and quizzes on every topic."],
-["go",()=>FD.g>2,()=>FD.g>2,"Set going is open","The workshop, courses and long runs carry on while you play."],
+["go",()=>FD.g>2,()=>FD.g>2,"New under Jobs: Set going","The workshop and long runs carry on while you play."],
 ["ask",()=>FD.n.sh>1,()=>FD.stg>1,"",""],
 ["pot",()=>FD.n.sh>1,0,"You've got a cash box","It fills up while you're away."],
-["hands",()=>FD.n.hd>0||FD.n.sh>2,()=>bdL("load")>0,"Your first yard jobs","A lorry that needs you turns up here."],
-["grow",()=>FD.n.sh>2||FD.g>4,()=>FD.stg>1||FD.g>3,"Grow is open","Your stage, the map and every topic."],
-["day",()=>FD.n.sh>3,0,"Today's shift is open","Once a day, on what you find hardest."],
+["hands",()=>FD.n.hd>0||FD.n.sh>2,()=>bdL("load")>0,"New under Jobs: the yard","A lorry that needs you turns up there."],
+["grow",()=>FD.n.sh>2||FD.g>4,()=>FD.stg>1||FD.g>3,"Stage and Map are open","What to aim for next, and loads to send out."],
+["day",()=>FD.n.sh>3,0,"Your first shift each day pays 3 times","It's made from what you find hardest."],
 ["pk",()=>FD.n.sh>3,0,"",""],
 ["courses",()=>!!FD.sep&&FD.n.sh>4,()=>!!(cpOn()||azOn()),"3 more courses are open","Health and Safety, ADR and DGSA, in the same firm."]];
 /* a firm from before this: past the start it keeps everything, otherwise whatever has been used stays */
