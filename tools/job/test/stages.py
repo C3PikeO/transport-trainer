@@ -15,7 +15,7 @@ with sync_playwright() as p:
     c,g,J=page();shot=lambda n:g.screenshot(path=f'/tmp/rv/s/{TAG}_{n}.png') if SH else None
     # ---- the plan itself
     w=J("()=>{const o=[],F=__tj.FD,k=[F.stg,F.hf];for(let n=1;n<13;n++){F.stg=Math.ceil(n/2);F.hf=n%2?0:1;for(const g of __tj.one.gl(n))if(!__tj.kit.GWY[g[0]]&&!/^Finish/.test(g[0]))o.push(n+' '+g[0])}F.stg=k[0];F.hf=k[1];return o}");ok('every goal has a reason',not w,w)
-    r=J(r"""()=>{const O=__tj.one,S=O.ST.slice(1),o=[],n=c=>S.flatMap(s=>s[c]);const want={tm:__tj.TOP,neb:__gd.cp.all('neb'),adr:__gd.AZT,dgsa:__gd.cp.all('dgsa')};for(const c in want){const a=n(c),w=want[c];if(new Set(a).size!==a.length)o.push(c+' twice');for(const k of w)if(!a.includes(k))o.push('missing '+k);for(const k of a)if(!w.includes(k))o.push('unknown '+k)}S.forEach((s,i)=>['tm','neb','adr','dgsa'].forEach(c=>{if(!s[c].length)o.push('stage '+(i+1)+' has no '+c)}));const G=S.map(s=>s.s+':'+s.g.filter(x=>typeof x==='number'));for(let s=1;s<7;s++){const L=S.filter(x=>x.s===s).flatMap(x=>x.g.filter(z=>typeof z==='number')),al=__tj.GOL[s].map((g,i)=>[g[0],i]).filter(z=>!/^Finish \d/.test(z[0]));for(const z of al)if(!L.includes(z[1]))o.push('goal lost: '+z[0])}const B=S.flatMap(s=>s.g.filter(x=>typeof x==='string'));if(new Set(B).size!==18||B.length!==18)o.push('things to buy: '+B);return o}""");ok('every topic, goal and purchase has its stage',not r,r)
+    r=J(r"""()=>{const O=__tj.one,S=O.ST.slice(1),o=[],n=c=>S.flatMap(s=>s[c]);const want={tm:__tj.TOP,neb:__gd.cp.all('neb'),adr:__gd.AZT,dgsa:__gd.cp.all('dgsa')};for(const c in want){const a=n(c),w=want[c];if(new Set(a).size!==a.length)o.push(c+' twice');for(const k of w)if(!a.includes(k))o.push('missing '+k);for(const k of a)if(!w.includes(k))o.push('unknown '+k)}S.forEach((s,i)=>{if(!s.tm.length)o.push('no TM topics in '+(i+1));if(i<5&&s.adr.length||i<7&&s.dgsa.length)o.push('ADR or DGSA too early: '+(i+1));const m=[...s.tm,...s.neb,...s.adr,...s.dgsa].length;if(m<6||m>14)o.push('stage '+(i+1)+' has '+m+' topics')});const G=S.map(s=>s.s+':'+s.g.filter(x=>typeof x==='number'));for(let s=1;s<7;s++){const L=S.filter(x=>x.s===s).flatMap(x=>x.g.filter(z=>typeof z==='number')),al=__tj.GOL[s].map((g,i)=>[g[0],i]).filter(z=>!/^Finish \d/.test(z[0]));for(const z of al)if(!L.includes(z[1]))o.push('goal lost: '+z[0])}const B=S.flatMap(s=>s.g.filter(x=>typeof x==='string'));if(new Set(B).size!==18||B.length!==18)o.push('things to buy: '+B);return o}""");ok('every topic, goal and purchase has its stage',not r,r)
     # ---- everything that tests a topic waits for the stage that teaches it: hands-on jobs, desk jobs, checks at the gate, the kinds of shift and what's in them
     r=J(r"""()=>{const o=[],F=__tj.FD,A=__tj.one.at,H=__tj.hg,K=__tj.kit,sv=JSON.stringify(F);for(const k in H.D){const s=K.bdS(k),a=A(H.T[k][0]);if(a>s||a<s-1)o.push(`game ${k} opens in ${s}, taught in ${a}`)}
     for(let n=1;n<13;n++){F.stg=Math.ceil(n/2);F.hf=n%2?0:1;F.own=['03','09','02','04','07','05','12','08','11'].slice(0,[0,1,4,9][Math.min(3,F.stg)]);F.dr=['ron','bev','dean','shaz','marek','gary','kyle','imran'].slice(0,F.own.length);F.t2=F.t2||{};F.ng=20;F.gn=9;['adr','neb','dgsa'].forEach(c=>{if(!__tj.one.st(c))__tj.one.open(c,1)});__tj.one.sync();F.kn=null;F.xk=9;
@@ -24,8 +24,8 @@ with sync_playwright() as p:
     F.jb=[];for(let i=0;i<40;i++){F.jb=[];__tj.fmDeal();const j=F.jb[0];if(!j)o.push('no desk job in '+n);else if(j.k!=='inv')say('desk '+j.k,__tj.GJB[j.k].tk)}
     for(let i=0;i<20;i++)for(const c of __tj.qk.deal(20))if(!c.ty)c.f.forEach(f=>say('gate '+f.k,(__tj.qk.QKC.find(x=>x.k===f.k)||__tj.qk.QKX.find(x=>x.k===f.k)||{}).l));
     if(n>4)for(let i=0;i<10;i++)__tj.qk.QKK.stop.deal().forEach(c=>say('stop '+c.kk,c.l));
-    for(const c of['adr','neb','dgsa']){const Z=c==='adr'?__az.AZK:__gd.CPD[c].K,L=__tj.one.ks(c);if(!L.length)o.push(`no kind of shift for ${c} in ${n}`);for(const k of L){say(c+' '+k,__tj.one.nq[c][k]);if(k==='haz')continue;for(let i=0;i<12;i++){const M=Z[k].main();if(M.length<5)o.push(`${c} ${k} short in ${n}: ${M.length}`);M.forEach(x=>say(c+' '+k+' round',x.l))}}}
-    for(let i=0;i<30;i++)for(const c of['adr','neb','dgsa']){const x=__tj.one.round(c,[]);if(x)say(c+' round',x.l||(x.q&&x.q.t))}}
+    for(const c of __tj.one.in()){const Z=c==='adr'?__az.AZK:__gd.CPD[c].K,L=__tj.one.ks(c);if(!L.length)o.push(`no kind of shift for ${c} in ${n}`);for(const k of L){say(c+' '+k,__tj.one.nq[c][k]);if(k==='haz')continue;for(let i=0;i<12;i++){const M=Z[k].main();if(M.length<5)o.push(`${c} ${k} short in ${n}: ${M.length}`);M.forEach(x=>say(c+' '+k+' round',x.l))}}}
+    for(let i=0;i<30;i++)for(const c of __tj.one.in()){const x=__tj.one.round(c,[]);if(x)say(c+' round',x.l||(x.q&&x.q.t))}}
     Object.assign(F,JSON.parse(sv));delete F.ad;delete F.cx;delete F.kn;delete F.t2;return [...new Set(o)]}""");ok('everything waits for its topic',not r,r)
     c.close();c,g,J=page()
     # ---- a new firm: real shifts, answered right 9 times in 10
@@ -42,10 +42,13 @@ with sync_playwright() as p:
         if q['c']!='tm':ok('a driver at the gate in theirs' ,'gate' in q['L'] or q['ck'] in('gate','tnk'),q);ok('note says the stage','Stage' in n,n)
         if q['k']=='gate' and i>5:mix+=any(co(x) for x in q['L'])
         if i in(4,8):shot(f'front{i}')
-    ok('all four courses came up',kinds=={'tm','neb','adr','dgsa'},kinds);ok('gate shifts have a round of theirs in',mix>=2,mix);ok('16 shifts done',J("__tj.FD.n.sh")==16 and J("__tj.FD.qn")==16)
+    ok('only the first two courses at the start',kinds=={'tm','neb'},kinds);ok('gate shifts have a round of theirs in',mix>=2,mix);ok('16 shifts done',J("__tj.FD.n.sh")==16 and J("__tj.FD.qn")==16)
+    J("()=>{const F=__tj.FD;F.stg=5;F.hf=0;F.g=0;F.t2={};for(let i=1;i<9;i++)F.t2[i]=8;__tj.one.sync()}");kinds=set()
+    for i in range(18):lab,q,n=shift();kinds.add(q['c'])
+    ok('all four by Stage 9',kinds=={'tm','neb','adr','dgsa'},kinds)
     ok('no tabs for the courses',J("!document.querySelector('.cpsw')"))
     # ---- leave one out, put it back
-    J("()=>__tj.fmClick('fgrow','ad',document.body)");f=J(FIT);ok('courses fit',not f,f);shot('courses');J("()=>__tj.fmClick('fcx','dgsa',document.body)");ok('left out',J("()=>!__tj.one.tk(2).some(k=>__gd.cp.all('dgsa').includes(k))&&!__tj.one.in().includes('dgsa')"))
+    J("()=>__tj.fmClick('fgrow','ad',document.body)");f=J(FIT);ok('courses fit',not f,f);shot('courses');J("()=>__tj.fmClick('fcx','dgsa',document.body)");ok('left out',J("()=>!__tj.one.tk(9).some(k=>__gd.cp.all('dgsa').includes(k))&&!__tj.one.in().includes('dgsa')"))
     for i in range(6):lab,q,n=shift();ok('left out means none of it',q['c']!='dgsa' and not any(co(x)=='dgsa' for x in q['L']),q)
     J("()=>__tj.fmClick('fcx','dgsa',document.body)");ok('back in',J("()=>__tj.one.in().includes('dgsa')"));c.close()
     # ---- every stage: sheets, goals, test, moving up
@@ -73,7 +76,7 @@ with sync_playwright() as p:
             J("()=>{__tj.TJ.ui.over='';__tj.FD.b=0;__tj.tjPaint()}");ok('no money, no move',J("()=>{const n=__tj.one.SN();__tj.fmClick('fup2','',document.body);return __tj.one.SN()===n}"));J("()=>{__tj.FD.b=1e13;__tj.TJ.ui.over='';__tj.tjPaint();document.querySelector('#tjpan .ygoal').click()}");ok('up',J("()=>__tj.TJ.ui.over==='fup2'"));f=J(FIT);ok(f'moving up to {n+1} fits',not f,f);t=J("()=>document.querySelector('.fmup').innerText");ok('news',"undefined" not in t and 'New topics' in t,t)
             if n in(1,2,8):g.wait_for_timeout(400);shot(f'up{n+1}')
             J("()=>__tj.fmClick('over','',document.body)")
-            st=J("()=>[__tj.FD.stg,__tj.one.st('adr'),__tj.one.st('neb'),__tj.one.st('dgsa')]");ok('the courses keep up',st[1]>=st[0] and st[2]>=min(5,st[0]) and st[3]>=st[0],st)
+            st=J("()=>[__tj.FD.stg,__tj.one.st('adr'),__tj.one.st('neb'),__tj.one.st('dgsa')]");ok('the courses keep up',st[2]>=min(5,st[0]) and (n<6 or st[1]>=st[0]) and (n<8 or st[3]>=st[0]),st)
     J("()=>{__tj.TJ.ui.over='';__tj.tjPaint()}");ok('papers open after the last stage',J("()=>__tj.one.st('adr')===7&&__gd.gdOpen('tm')&&__gd.gdOpen('adr')&&__gd.gdOpen('neb')"));f=J(FIT);ok('end fits',not f,f);shot('end')
     for gt in('st','tp','ad'):J("t=>{const u=__tj.TJ.ui;u.over='fgrow';u.gt=t;__tj.tjPaint()}",gt);f=J(FIT);ok('end '+gt+' fits',not f,f)
     w=J("()=>{__tj.fm.fmSave();return JSON.stringify([__tj.FD.t2,__tj.FD.stg,__tj.FD.hf])}");g.reload();g.wait_for_timeout(1300);ok('kept after a reload',J("()=>JSON.stringify([__tj.FD.t2,__tj.FD.stg,__tj.FD.hf])")==w);c.close()

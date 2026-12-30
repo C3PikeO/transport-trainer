@@ -52,7 +52,7 @@ with sync_playwright() as p:
     r=J('''()=>{const H=__tj.hg,o=[];let easy=0,N=0;for(let lv=1;lv<=16;lv++)for(let i=0;i<14;i++){const P=H.gen(lv),s=H.solve(P);if(!s){o.push('no answer at level '+lv);continue}
       let f=5400,t=11000,l=0;s.forEach(p=>{f+=p.w*(6.4-(2+1.2*p.r))/6.4;t+=p.w;l+=p.c?p.w:-p.w});if(f>8005||t-f>19005||f<t*.25-5||Math.abs(l)>1000)o.push('answer is not legal '+[f,t,l]);if(t>26000)o.push('over 26 tonnes: '+t);for(const c of[0,1]){const C=s.filter(p=>p.c===c).sort((a,b)=>a.r-b.r);C.forEach((p,i)=>{if(p.r!==i)o.push('gap');if(i&&C[i-1].d<p.d)o.push('order')})}
       const x={mat:0,st:[400,1200]};const m={};s.forEach(p=>m[p.r]=(m[p.r]||0)+p.w);for(const r in m){const n=H.need(m[r],x);if(n>4)o.push('needs '+n+' straps')}}
-      for(let i=0;i<300;i++){const w=H.ws(1+i%8);const k=w.F.map(f=>f.k);if(new Set(k).size!==k.length)o.push('same fault twice');if(!k.some(z=>z==='cut'||z==='bald'))o.push('no wheel');const wh=w.F.filter(f=>f.p.length===3).map(f=>f.p[2]);if(new Set(wh).size!==wh.length)o.push('two faults on one wheel')}
+      for(let i=0;i<300;i++){const w=H.ws(1+i%8);const k=w.F.map(f=>f.k);if(new Set(k).size!==k.length)o.push('same fault twice');const wh=w.F.filter(f=>f.p.length===3).map(f=>f.p[2]);if(new Set(wh).size!==wh.length)o.push('two faults on one wheel')}
       for(const q of H.HTQ)if(!'dwar'.includes(q[1])||!q[2])o.push('mode '+q[0]);
       for(let lv=1;lv<=24;lv++){const L=H.lv(lv);if(H.hit(L.s,L.k,L.O))o.push('starts in a hit '+lv)}
       for(const k in H.L)if(!__tj.lrn.QL[H.L[k]])o.push('no lesson '+k);return o}''')
@@ -99,6 +99,34 @@ with sync_playwright() as p:
                 else:tap('#tjhg [data-tj="hga:fine"]')
             elif cur=='swap':k=hg('g.x.O.findIndex(o=>o[1]===1)');tap(f'#tjhg [data-tj="hga:o{k}"]')
             elif cur=='oil':hold()
+            elif cur=='psi':
+                if hg('!!g.hold&&!g.x.j.ok'):hold()
+            elif cur=='air':
+                if hg('g.x.af'):
+                    k=hg('g.x.O?g.x.O.findIndex(o=>o[1]===1):-1')
+                    if k is not None and k>=0 and J("()=>!!document.querySelector('#tjhg .wsm')"):tap(f'#tjhg [data-tj="hga:o{k}"]')
+                else:
+                    if not good:tap(f'#tjhg [data-tj="hga:j{(hg("g.x.lk")+1)%5}"]')
+                    k=hg('g.x.lk');tap(f'#tjhg [data-tj="hga:j{k}"]');fit('ws bubbles');shot('ws_air2');tap(f'#tjhg [data-tj="hga:j{k}"]')
+            elif cur=='batt':
+                k=hg('g.x.bi')
+                if not good and k==0 and guard<40:tap('#tjhg [data-tj="hga:t1"]')
+                tap(f'#tjhg [data-tj="hga:t{k}"]')
+            elif cur=='guard':
+                if not hg('g.x.gu'):
+                    x,y=mid('#tjhg .wsgd .rl');g.mouse.move(x,y);g.mouse.down()
+                    for d in range(1,40):
+                        g.mouse.move(x,y-d*3)
+                        if hg('g.x.gu'):break
+                    g.mouse.up();no(hg('g.x.gu'),'the guard never lined up');shot('ws_guard2')
+                k=[i for i in range(4) if hg(f'g.x.bo[{i}]')==0] or [i for i in range(4) if hg(f'g.x.bo[{i}]')==1]
+                if k:tap(f'#tjhg [data-tj="hga:b{k[0]}"]')
+            elif cur=='tread':
+                if not hg('g.x.bz'):
+                    for i in range(4):
+                        if not hg(f'g.x.seen[{i}]'):tap(f'#tjhg [data-tj="hga:m{i}"]')
+                    fit('ws tread');shot('ws_tread2');L=hg('g.x.Tr[g.x.ti2]')
+                    if L:lg=all(n>=10 for n in L[:3]) or all(n>=10 for n in L[1:]);tap('#tjhg [data-tj="hga:tp"]' if lg else '#tjhg [data-tj="hga:tf"]')
             elif cur=='brk':
                 if hg('g.x.bz'):continue
                 q=hg('g.x.B[g.x.i]')
