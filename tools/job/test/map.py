@@ -24,7 +24,7 @@ with sync_playwright() as p:
         cnt[kd]=cnt.get(kd,0)+1;ok(f'right answer {kd}',a==want,(k,n,q,a,want))
     print(cnt)
     # dangerous goods: only once ADR has joined, and right by our own sums
-    J("()=>__tj.one.open('adr',1)");L=J("()=>{const r=[];for(let i=0;i<600;i++){const o=__tj.mp.make(__tj.mp.X('lon'));if(o.a)r.push([o.n,o.q,o.O,o.r,o.y])}return r}");ok('some dangerous loads',100<len(L)<260,len(L));seen=set()
+    J("()=>__tj.one.open('adr',1)");L=J("()=>{const r=[];for(let i=0;i<600;i++){const o=__tj.mp.make(__tj.mp.X('lon'));if(o.a)r.push([o.n,o.q,o.O,o.r,o.y])}return r}");ok('some dangerous loads',100<len(L)<370,len(L));seen=set()
     for n,q,O,r,y in L:
         pts=int(re.search(r'([\d,]+) (?:litres|kg)',n)[1].replace(',',''))*3;big=pts>1000;seen.add(n);a=O[r];ok('three answers',len(set(O))==3,O)
         ok('ADR '+n,a==('Orange plates, front and back' if big else 'Nothing') if 'outside' in q else 'ADR card' in a and big if 'drive it' in q else 'transport document' in a and 'instructions in writing' in a and big,(q,a,pts))

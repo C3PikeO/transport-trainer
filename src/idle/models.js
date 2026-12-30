@@ -30,7 +30,7 @@ export function label(txt,o={}){
   const key=txt+JSON.stringify(o);let t=TX[key];const px=o.px||128;
   if(!t){const c=document.createElement('canvas'),x=c.getContext('2d');const F=`${o.w||900} ${px*.78}px Rubik, sans-serif`;x.font=F;c.width=Math.ceil(x.measureText(txt).width+px*(o.pad??.3));c.height=px;x.font=F;if(o.bg){x.fillStyle=o.bg;x.beginPath();x.roundRect(0,0,c.width,px,px*.16);x.fill()}x.fillStyle=o.c||'#fff';x.textAlign='center';x.textBaseline='middle';x.fillText(txt,c.width/2,px*.54);t=TX[key]=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;t.as=c.width/px}
   const h=o.h||.5,m=new T.Mesh(new T.PlaneGeometry(h*t.as,h),new T.MeshStandardMaterial({map:t,transparent:true,roughness:.7,polygonOffset:true,polygonOffsetFactor:-2}));return m}
-/* the hands-on scenes leave some wheels out and add better ones that turn */export const WOPT={skip:null,/* no orange plates or placards: the plates job puts them on */bare:0};
+/* the hands-on scenes leave some wheels out and add better ones that turn */export const WOPT={skip:null,/* no orange plates or placards: the plates job puts them on */bare:0,/* no landing legs: Couple up winds its own */legs:0};
 export function wheel(k,x,z,r=.46,w=.34){if(WOPT.skip&&WOPT.skip(x,z))return;const s=Math.sign(z);k.cyl(x,r,z,r,w,'#1b1d21',{rx:Math.PI/2,n:22,flat:1});k.cyl(x,r,z+s*w*.42,r*.6,.08,'#d7dbe0',{rx:Math.PI/2,n:18,m:'c',flat:1});k.cyl(x,r,z+s*w*.52,r*.2,.1,'#8d949c',{rx:Math.PI/2,n:10,m:'c',flat:1})}
 const LIV=[ // the look of a lorry goes up with its level
   {cab:'#7f93a8',body:'#a9b3b9',tr:'#5d6b78',txt:'#4d5b68',old:1},
@@ -106,7 +106,7 @@ export function lorry(kind,tier){
   }else{ // fridge
     body(b,L,0,len,1.06,2.62,'#f6f8fa',{gloss:1,trim:L.body});for(const s of[-1,1])b.box(len/2,1.62,s*1.19,len*.98,.34,.02,L.body,{m:'g',r:0});
     b.box(len+.16,3.0,0,.4,1.0,1.7,'#e9edf1',{r:.08});b.box(len+.38,2.95,0,.03,.6,1.2,'#59626d',{r:.02});b.cyl(len+.38,2.95,0,.27,.05,'#8f99a4',{rz:Math.PI/2,n:16})}
-  for(let i=0;i<3;i++)for(const s of[-1,1])wheel(b,.95+i*1.02,s*.95,.44,.42);for(const s of[-1,1]){b.box(4.0,.78,s*1.1,1.0,.34,.05,'#c9ced4',{r:.02});b.box(4.72,.5,s*.62,.14,.9,.14,'#2b3038',{r:.02})}
+  for(let i=0;i<3;i++)for(const s of[-1,1])wheel(b,.95+i*1.02,s*.95,.44,.42);for(const s of[-1,1]){b.box(4.0,.78,s*1.1,1.0,.34,.05,'#c9ced4',{r:.02});if(!WOPT.legs)b.box(4.72,.5,s*.62,.14,.9,.14,'#2b3038',{r:.02})}
   if((haz||kind==='tank')&&!WOPT.bare){b.box(-.1,1.42,.7,.04,.42,.55,'#111',{r:0,flat:1});b.box(-.13,1.42,.7,.03,.36,.49,'#ff7a00',{r:0,flat:1})}
   if(kind==='tank'&&!WOPT.bare)for(const s of[-1,1]){b.box(len*.8,2.18,s*1.19,.62,.62,.05,'#ffffff',{r:0,flat:1,rz:Math.PI/4});b.box(len*.8,2.18,s*1.215,.54,.54,.03,'#d7261e',{r:0,flat:1,rz:Math.PI/4})} // placards
   const h=b.build();if(kind==='curt')sign(h,len/2,2.5,N,1.0);if(kind==='fridge')sign(h,len/2,2.68,N+' CHILLED',.74,2.36,L.old?L.txt:lum(L.body)>.72?'#0d1b38':L.body);
