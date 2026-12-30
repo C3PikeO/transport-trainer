@@ -2,12 +2,12 @@
 // A new firm starts with shifts and upgrades. The rest opens in this order, one at a time: the next one waits until the last one has been tapped or another shift is done.
 // FD.opn = {key: 1 open and still marked New, 2 tapped, all: 1 = a firm from before this, which keeps everything}. FD.opl = {k, sh} the last one opened.
 // opHas(k) hides a button until it's open; opA(k) goes inside its tag and draws the New mark (CSS [data-new]). [key, when, can't wait (a goal needs it), title, words]
-const OPK=[["desk",()=>FD.jb.length>0&&(FD.n.up>0||FD.n.sh>1),()=>FD.g>1,"Your first jobs","The paperwork is under Jobs. It pays, and it never runs out on you."],
+const OPK=[/* straight after the first shift (30 Dec 2026: he looked for the games twice and tapped a picture of them) */["hands",()=>FD.n.sh>0,()=>FD.n.sh>0,"New under Jobs: the yard","Jobs to get your hands on, and new ones after every shift."],
+["desk",()=>FD.jb.length>0&&(FD.n.up>0||FD.n.sh>1),()=>FD.g>1,"Your first jobs","The paperwork is under Jobs. It pays, and it never runs out on you."],
 ["train",()=>FD.n.jb>0||FD.n.sh>1,0,"Training is open","Lessons, videos and quizzes on every topic."],
 ["go",()=>FD.g>2,()=>FD.g>2,"New under Jobs: Set going","The workshop and long runs carry on while you play."],
 ["ask",()=>FD.n.sh>1,()=>FD.stg>1,"",""],
 ["pot",()=>FD.n.sh>1,0,"You've got a cash box","It fills up while you're away."],
-["hands",()=>FD.n.hd>0||FD.n.sh>2,()=>bdL("load")>0,"New under Jobs: the yard","3 jobs to get your hands on, and 3 new ones after every shift."],
 ["grow",()=>FD.n.sh>2||FD.g>4,()=>FD.stg>1||FD.g>3,"Stage and Map are open","What to aim for next, and loads to send out."],
 ["day",()=>FD.n.sh>3,0,"Your first shift each day pays 3 times","It's made from what you find hardest."],
 ["pk",()=>FD.n.sh>3,0,"",""],
@@ -18,7 +18,7 @@ const opHas=k=>{const o=FD.opn||(FD.opn=opOld());return !!(o.all||o[k])};
 const opA=k=>{const o=FD.opn||{};return !o.all&&o[k]===1?` data-new="${k}"`:""};
 function opStep(){if(opHas("all"))return;const o=FD.opn,l=FD.opl,wait=l&&o[l.k]===1&&FD.n.sh<=l.sh;const x=OPK.find(x=>!o[x[0]]&&(x[2]&&x[2]()||!wait&&x[1]()));if(!x)return;for(const k in o)if(x[3]&&o[k]===1)o[k]=2;/* only the newest one is marked */o[x[0]]=x[3]?1:2;if(x[3])FD.opl={k:x[0],sh:FD.n.sh};fmSave();if(x[3])tjToast(x[3],x[4],"")}
 {const _p=tjPaint;tjPaint=function(){const u=TJ.ui;if(u.scr==="title"&&!u.q&&!u.dp&&!u.over&&!FX.hg&&!FX.sch&&!fmFirst()&&document.documentElement.classList.contains("tjon"))opStep();_p()}}
-document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#tj [data-new]");if(b&&FD.opn&&FD.opn[b.dataset.new]===1){FD.opn[b.dataset.new]=2;fmSave()}},true);
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest('#tj .ywj [data-tj]')&&FD.opn&&FD.opn.hands===1)FD.opn.hands=2;const b=e.target.closest&&e.target.closest("#tj [data-new]");if(b&&FD.opn&&FD.opn[b.dataset.new]===1){FD.opn[b.dataset.new]=2;fmSave()}},true);
 
 // ===== Hands-on at the gate: a fault you spot can be put right by you, and now and then somebody needs a hand between two drivers. Always optional: Next leaves it to Mick. =====
 // c.fxd = stars once it's fixed. FX.hg.at = {c the round, or j the job between rounds; small: one quick job, not a whole level; p share of the pay}

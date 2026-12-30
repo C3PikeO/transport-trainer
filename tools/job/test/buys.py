@@ -19,7 +19,7 @@ with sync_playwright() as p:
                         J("([a,v,m])=>{__tj.FD.b=m;__tj.TJ.ui.over='';__tj.fmClick(a,v,document.body);const t=document.querySelector('#tjtoast');if(t)t.textContent=''}",[a[0],a[1],money])
                         k=J("s=>{const e=[...document.querySelectorAll('#tjover button[data-tj]')].find(e=>/£/.test(e.textContent)&&!e.disabled&&!s.includes(e.dataset.tj)&&e.dataset.tj!=='stay');return e?e.dataset.tj:''}",list(seen))
                         if not k:break
-                        seen.add(k);x=J(ST);J("k=>{const e=[...document.querySelectorAll('#tjover button[data-tj]')].find(e=>e.dataset.tj===k);e.click()}",k);n+=1
+                        seen.add(k);x=J(ST);J("k=>{const e=[...document.querySelectorAll('#tjover button[data-tj]')].find(e=>e.dataset.tj===k);if(e)e.click();return !!e}",k);n+=1
                         if J(ST)==x:bad.append(f'stage {stg}{"b" if hf else ""} own {own} money {money:.0f} {sh}: {k} does nothing')
                         J("()=>{if(__tj.hg.cur())__tj.hg.shut()}")
                 g.context.close()

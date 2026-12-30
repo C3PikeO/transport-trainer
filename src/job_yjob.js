@@ -36,3 +36,7 @@ function yjEnd(g,n){const j=g.yj,q=FD.qn||0;if(n<2&&(j.f||!/ws|brake/.test(j.k))
 {const _c=fmClick;fmClick=function(a,v,b){if(TJ.s&&TJ.s.tut)return _c(a,v,b);/* off the end of a shift, or a finished job, and on to the list */if(a==="fhl"){if(FX.hg)hgShut();if(qkQ()){_c("fkquit","",b)}return fmClick("fhands","j",b)}
 /* the one kind he asked for */if(a==="fhk"){if(!bdL(v))return fmClick("kxsee","",b);const i=yjWant(v);if(i<0)return fmClick("fhands","j",b);fmSave();return fmClick("fhj",i,b)}
 if(a!=="fhj")return _c(a,v,b);const j=yjL()[+v];if(!j)return true;tjAc();tjSfx("up");hgOpen(j.k,0,{yj:j,v:j.v,lor:j.k==="ws"&&!j.f?j.v:undefined});return true}}
+// games he could open right now: the building each one needs, with its price. A tap builds it (30 Dec 2026: "nothing happens when I click the yard job games")
+const yjBld=()=>Object.keys(GBD).filter(k=>!bdL(k)&&bdSee(k)&&bdOn(k)&&YJ[k]).slice(0,3);
+const yjBR=k=>`<button type="button" class="yjn" data-tj="kxbd:${k}"><i style="background-image:url(job/h/m_${k}.webp?v=${TJVV})"></i><span><b>${HGD[k][0]}</b><small>Needs the ${GBD[k].n.replace(/^[A-Z](?=[a-z])/,z=>z.toLowerCase())}</small></span><em class="${GBD[k].c<=FD.b?"ok":""}">${fmGb(GBD[k].c)}</em></button>`;
+const yjMore=()=>{const N=yjBld();return N.length?`<h3>More games to open</h3><div class="ywj flat">${N.map(yjBR).join("")}</div>`:""};
