@@ -30,7 +30,7 @@ def wrong(k,t,a):  # is this fact a reason to stop? worked out from the words al
     if k=='frt':return int(re.match(r'(\d+) h',t)[1])>90
     if k=='wkr':return t.startswith('Day 8')
     if k=='pas':return t in('Issued 11 years ago','Runs out in 6 weeks')
-    if k=='gmr':return not t.startswith(('On his','Sent'))
+    if k=='gmr':return not t.startswith(('On his','On her','Sent'))
     if k=='cln':return not t.startswith(('In the cab','Filled'))
     if k=='ninety':return int(re.match(r'\d+',t)[0])+int(re.search(r'is (\d+)',t)[1])>90
     if k=='cnote':return not t.startswith(('3 originals','Signed'))
@@ -41,13 +41,39 @@ with sync_playwright() as p:
     OWN=['03','09','02','04','07','05','12','08','11'];DRV=['ron','imran','kyle','shaz','bev','dean','gary','marek'];D=[]
     for stg,own,xk,ns in [(1,1,0,(1,2,3,9,14)),(2,2,0,(4,9)),(2,3,0,(5,12)),(2,4,0,(6,11)),(3,5,1,(12,13)),(3,7,2,(14,15)),(4,8,3,(16,17)),(5,9,6,(20,21)),(5,9,9,(26,27)),(6,9,9,(30,31))]:
         J("([s,o,d,x])=>{const F=__tj.FD;F.stg=s;F.own=o;F.dr=d;F.xk=x;F.run=[]}",[stg,OWN[:own],DRV[:min(8,own)],xk])
-        for sh in ns:D+=[[f'{stg}/{own}/{sh}',L] for L in J("n=>{const o=[];for(let r=0;r<130;r++)o.push(__tj.qk.deal(n).map(c=>[c.v,c.b,c.f.map(f=>[f.k,f.t,f.bad||0]),c.k,c.dy,c.to]));return o}",sh)]
+        for sh in ns:D+=[[f'{stg}/{own}/{sh}',L] for L in J("n=>{const o=[];for(let r=0;r<130;r++)o.push(__tj.qk.deal(n).map(c=>[c.v,c.b,c.f.map(f=>[f.k,f.t,f.bad||0]),c.k,c.dy,c.to,c.wd]));return o}",sh)]
     n=0;cnt={}
     J("()=>{const F=__tj.FD;F.stg=1;F.own=['03'];F.dr=['ron'];F.xk=0}")
     ART={v:v in('02','04','05','07','08','11') for v in OWN}
     for sh,L in D:
-        ok('a mix',0<sum(c[1]>=0 for c in L)<len(L));ok('driver once a day',len({(c[3],c[4]) for c in L})==len(L),(sh,[c[3:5] for c in L]));ok('lorry once a day',len({(c[0],c[4]) for c in L})==len(L));mem={}
-        for v,bi,F,k,dy,to in L:
+        ok('a mix',0<sum(c[1]>=0 for c in L)<len(L));ok('driver once a day',len({(c[3],c[4]) for c in L})==len(L),(sh,[c[3:5] for c in L]));ok('lorry once a day',len({(c[0],c[4]) for c in L})==len(L));mem={};wk={}
+        for v,bi,F,k,dy,to,wd in L:
+            # one driver's week has to add up, on the card and from day to day (worked out from the words)
+            z={f[0]:f[1] for f in F};q=wk.setdefault(k,{});d=wd if wd>=0 else 5;num=lambda t:int(re.match(r'(\d+)',t)[1])
+            if k in('shaz','bev'):ok('she, not he',not any(re.search(r"\b(he|him|his)\b",t,re.I) for t in z.values() if '"' not in t),(k,z))
+            if 'wkd' in z:
+                h=num(z['wkd']);ok('possible by that day',h<=10.4*(d+1) and (wd<0 or h>=7*(d+1)),(wd,h));
+                if 'wkd' in q:ok('the week adds up',7<=(h-q['wkd'][0])/(d-q['wkd'][1])<=10.4,(k,q['wkd'],h,d))
+                q['wkd']=(h,d)
+            if 'wrk' in z:
+                h=num(z['wrk']);ok('work possible by that day',(wd<0 or 7*(d+1)<=h) and h<=13.4*(d+1),(wd,h))
+                if 'wrk' in q:ok('the work adds up',7<=(h-q['wrk'][0])/(d-q['wrk'][1])<=13.4,(k,q['wrk'],h,d))
+                q['wrk']=(h,d)
+            if 'frt' in z:
+                h=num(z['frt']);
+                if 'wkd' in z:ok('last week was legal',0<=h-num(z['wkd'])<=56,z)
+                if 'frt' in q:ok('two weeks add up',7<=(h-q['frt'][0])/(d-q['frt'][1])<=10.4,(k,q['frt'],h,d))
+                q['frt']=(h,d)
+            for x in('drv','rest'):
+                m=re.search(r'no\. (\d)',z.get(x,''))
+                if m:
+                    c=int(m[1]);ok('count fits the day',c<=d+(x=='drv'),(x,wd,c));ok('count goes up',c>q.get(x,0),(x,q.get(x),c));q[x]=c
+            if 'wkr' in z:
+                t=z['wkr'];R=1 if 'back today' in t else 8 if t.startswith('Day 8') else int(re.match(r'Day (\d)',t)[1]) if t.startswith('Day') else {'Starts tonight, day 5':5,'Starts tomorrow, day 6':5,'Starts tonight, day 6':6}[t]
+                if 'wkr' in q:ok('rest days add up',R-q['wkr'][0]==d-q['wkr'][1],(k,q['wkr'],t,d))
+                if R==1:ok('no rest and a full week on one card','wkd' not in z and 'wrk' not in z and 'rest' not in z,z)
+                if wd>=0 and 1<R<8:ok('fits the week',R==wd+1,(wd,t))
+                q['wkr']=(R,d)
             n+=1;w=[wrong(f[0],f[1],ART[v]) for f in F];ok('one wrong at most',sum(w)==(bi>=0),(sh,F));ok('the right one',bi<0 or w[bi],(sh,F))
             fk={f[0]:f[1] for f in F}
             # every fact has to suit the lorry you can see in the yard

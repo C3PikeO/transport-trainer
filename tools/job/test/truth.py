@@ -46,7 +46,7 @@ with sync_playwright() as p:
             pts=int(m[4].replace(',',''));no(int(m[1])*int(m[2])*FAC[un]==pts,'points '+str(P));no((n['fp']=='')==(pts>1000) and not D,'plates '+str(P))
     # ---- the tyre you're offered: the size of that axle, and never an old one at the front
     for i in range(40):
-        q=g.evaluate("""()=>{__tj.hg.open('ws',5);const h=__tj.hg.cur(),x=h.x,i=x.F.findIndex(f=>f.k==='cut'||f.k==='bald');x.ph=1;x.J=[{...x.F[i],i}];x.j=x.J[0];HG=__tj.hg.G.ws;x.cur='wheel';HG.o_wheel(h,x.j);HG.pick(h);const r={t:x.t,w:x.j.p[2],Y:x.Y,say:document.querySelector('#tjhg .hgsay').textContent};__tj.hg.shut();return r}""".replace('HG=','const HG='))
+        q=g.evaluate("""()=>{let h,x,i=-1;while(i<0){__tj.hg.open('ws',5);h=__tj.hg.cur();x=h.x;i=x.F.findIndex(f=>f.k==='cut'||f.k==='bald')}x.ph=1;x.J=[{...x.F[i],i}];x.j=x.J[0];HG=__tj.hg.G.ws;x.cur='wheel';HG.o_wheel(h,x.j);HG.pick(h);const r={t:x.t,w:x.j.p[2],Y:x.Y,say:document.querySelector('#tjhg .hgsay').textContent};__tj.hg.shut();return r}""".replace('HG=','const HG='))
         tr=q['t']=='art' and q['w']<3;st=q['w']==(5 if q['t']=='art' else 2);sz='385/65 R22.5' if tr else '295/80 R22.5';R=[y for y in q['Y'] if not y.get('w')]
         no(len(R)==1 and R[0]['t'][0]==sz and sz in q['say'] and float(R[0]['t'][1].split()[0])>=1 and int(R[0]['t'][2].split()[0])<=10,'tyre '+json.dumps(q));no(st==('front' in q['say']),'front '+q['say'])
         for y in q['Y']:

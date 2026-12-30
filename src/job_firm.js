@@ -20,7 +20,7 @@ try{if(localStorage.getItem("tt_job_sep"))FD.sep=1}catch(e){}/* the old six stag
 let FX={cy:{},vis:null,bst:0,nv:0,nt:0,tb:null,slow:0,sf:1,last:0,sv:0,q:null,aw:null};
 const fmSave=()=>{FD.t=Date.now();try{localStorage.setItem(FMK,JSON.stringify(FD))}catch(e){}};
 /* the stage number people see (job_one.js): a stage of the firm is two of theirs */let fmSN=()=>FD.stg;const SN=s=>FD.sep?s:2*s-1,fmStg=()=>GST[FD.stg],fmTier=()=>FD.tier,fmKit=()=>FD.kit,fmB=()=>Math.floor(FD.b),fmLv=v=>FD.l[v]||1,fmLook=v=>{if(azIs(v))return azLook();const l=fmLv(v);return l>=15?4:l>=10?3:l>=5?2:l>=2?1:0};
-const fmGb=n=>{n=Math.floor(n);const s=(d,u)=>{const x=n/d;return "£"+(x<10?x.toFixed(2):x<100?x.toFixed(1):Math.floor(x))+u};return n<1e5?"£"+n.toLocaleString("en-GB"):n<1e6?"£"+Math.floor(n/1e3)+"k":n<1e9?s(1e6,"m"):s(1e9,"bn")};
+const fmGb=n=>{n=Math.floor(n);const s=(d,u)=>{const x=n/d;return "£"+(x<10?x.toFixed(2):x<100?x.toFixed(1):Math.floor(x))+u};return n<1e5?"£"+n.toLocaleString("en-GB"):n<1e6?"£"+Math.floor(n/1e3)+"k":n<1e9?s(1e6,"m"):n<1e12?s(1e9,"bn"):n<1e15?s(1e12,"tn"):s(1e15,"qn")};
 const FMAX=()=>fmStg().lv,fmCost=v=>Math.round(45*Math.pow(1.78,fmLv(v)-1)/5)*5;
 const fmDrvs=()=>Math.min(FD.own.length,FD.dr.length+(FD.own.length>8?1:0)),fmWork=()=>FV.filter(v=>FD.own.indexOf(v)>=0&&FD.own.indexOf(v)<fmDrvs());/* lorries with somebody to drive them */
 const fmGone=v=>FD.run.some(r=>r.k==="run"&&r.v===v),fmHome=()=>fmWork().filter(v=>!fmGone(v));
