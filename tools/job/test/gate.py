@@ -110,7 +110,8 @@ with sync_playwright() as p:
             no(J("()=>!!document.querySelector('#tjhg .wsf.hint')"),'the second ? should ring it');i=cur('g.x.hq');tap('#tjhg .wsf',i);no(cur(f'g.x.F[{i}].f')==1,'could not tap it after ?');no(cur('g.x.help')==1,'asking twice about one fault counts once');J('()=>__tj.hg.shut()')
             # jobs from your own yard
             J("()=>{__tj.TJ.ui.q=null;const F=__tj.FD;F.yj=[];F.yjk={};F.fr={};__tj.yj.deal();__tj.tjPaint()}");no(J("()=>new Set(__tj.FD.yj.map(j=>j.k)).size")==3,'3 different ones');done=[]
-            for n in range(9):
+            for n in range(16):
+                if n>5 and set(done)>={'ws','load','back','lot','tac'}:break
                 J("()=>{__tj.TJ.ui.ht='j';__tj.fmClick('fhands')}");g.wait_for_timeout(200)
                 if n==0:shot(g,'yj');no(not J("()=>[...document.querySelectorAll('#tjover .yjb')].some(e=>{const r=e.getBoundingClientRect();return r.left<0||r.right>innerWidth||e.scrollWidth>e.clientWidth+2})"),'yard jobs do not fit')
                 j=J("()=>Object.assign({},__tj.FD.yj[0])");w=J("()=>document.querySelector('#tjover .yjb b').innerText");no(not j.get('v') or j['v'] in w,'names the lorry');oc=J('()=>__tj.FD.oc');tap('#tjover [data-tj="fhj:0"]');g.wait_for_timeout(1500 if GL else 250);no(cur('g.g')==j['k'],'opens the job')

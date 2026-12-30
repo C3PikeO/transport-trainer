@@ -32,7 +32,7 @@ const ptHTML=()=>{const v=FX.ptv||FD.own[0],mx=ptMax();return `<div class="tjshe
 {const _o=tjOverHTML;tjOverHTML=function(){const o=TJ.ui.over;return o==="fparts"?ptHTML():o==="kxopen"&&FX.bdn?bdOpenHTML():_o()}}
 {const _c=fmClick;fmClick=function(a,v,b){const u=TJ.ui,no=c=>{tjSfx("nope");tjToast(`That costs ${fmGb(c)}`,`You're ${fmGb(c-FD.b)} short.`,"")},A={
 kxsee(){u.fs="yard";u.over="fsheet";tjSfx("paper");tjPaint()},
-kxbd(){const g=GBD[v];if(!g||!bdOn(v))return;const l=bdL(v),c=l?bdUp(v):g.c;if(l>=bdMax())return;if(FD.b<c)return no(c);FD.b-=c;FD.bd[v]=l+1;if(g.co&&!FD.sep&&!oneSt(g.co)&&!oneOut(g.co))oneOpen(g.co,1);fmSave();if(!l){FX.bdn=v;u.over="kxopen";tjSfx("win");tjPaint();fmConf()}else{tjSfx("ins");tjPaint()}},
+kxbd(){const g=GBD[v];const l=bdL(v);if(!g||!l&&!bdOn(v))return;const c=l?bdUp(v):g.c;if(l>=bdMax())return;if(FD.b<c)return no(c);FD.b-=c;FD.bd[v]=l+1;if(g.co&&!FD.sep&&!oneSt(g.co)&&!oneOut(g.co))oneOpen(g.co,1);fmSave();if(!l){FX.bdn=v;u.over="kxopen";tjSfx("win");tjPaint();fmConf()}else{tjSfx("ins");tjPaint()}},
 kxn(){u.kn=v;tjSfx("pop");tjPaint()},
 kxb(){const g=GKX[v];if(!g||g.s>FD.stg)return;const l=kxL(v),[n,c]=kxBuyN(v);if(!n)return;if(FD.b<c)return no(c);FD.b-=c;FD.kx[v]=l+n;const t=Math.floor((l+n)/10)>Math.floor(l/10);tjSfx(t?"win":"ins");if(t)fmConf();fmSave();tjPaint()},
 fparts(){if(!FD.own.includes(v))return;FX.ptv=v;u.over="fparts";tjSfx("paper");tjPaint()},
