@@ -7,7 +7,7 @@ const OPK=[["desk",()=>FD.jb.length>0&&(FD.n.up>0||FD.n.sh>1),()=>FD.g>1,"Your f
 ["go",()=>FD.g>2,()=>FD.g>2,"New under Jobs: Set going","The workshop and long runs carry on while you play."],
 ["ask",()=>FD.n.sh>1,()=>FD.stg>1,"",""],
 ["pot",()=>FD.n.sh>1,0,"You've got a cash box","It fills up while you're away."],
-["hands",()=>FD.n.hd>0||FD.n.sh>2,()=>bdL("load")>0,"New under Jobs: the yard","A lorry that needs you turns up there."],
+["hands",()=>FD.n.hd>0||FD.n.sh>2,()=>bdL("load")>0,"New under Jobs: the yard","3 jobs to get your hands on, and 3 new ones after every shift."],
 ["grow",()=>FD.n.sh>2||FD.g>4,()=>FD.stg>1||FD.g>3,"Stage and Map are open","What to aim for next, and loads to send out."],
 ["day",()=>FD.n.sh>3,0,"Your first shift each day pays 3 times","It's made from what you find hardest."],
 ["pk",()=>FD.n.sh>3,0,"",""],
