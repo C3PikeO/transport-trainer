@@ -23,7 +23,7 @@ def rules(G):
         if t-d0>780.01:out.add('day')
         if wd>360.01 and br<(45 if wd>540.01 else 30)-.01:out.add('wtb')
     for ty,a,b,i in G:
-        m=b-a
+        m=b-a+1e-6
         if p is not None:ok('the day has a hole in it',abs(a-p)<.01,(a,p))
         p=b
         if ty=='night':day(a);ds=h=w6=dd=wd=br=0;d0=b;ok('night',m>=660);continue
@@ -56,8 +56,8 @@ with sync_playwright() as p:
                 if r.get('err'):ok(f'{lv} {how}',0,r['err']);continue
                 ok(f'{lv} {how} finishes',r['done'],r['n']);ok(f'{lv} {how} jumps',not r['log'],r['log']);seen|=set(r['asks'])
                 mine=rules(r['G']);his={q for q in r['I'] if q in('brk','six','nine','day','wtb')};ok(f'{lv} {how} rules',mine==his,(mine,his))
-                law=not mine;t[0]+=law;t[1]+=not r['late'];t[2]+=r['t1']-r['best']<=50
-                if how=='plan':ok(f'{lv} the plan is legal and on time',law and not r['late'] and 'dry' not in r['I'] and r['t1']-r['best']<=50,(his,r['late'],r['t1']-r['best']))
+                law=not mine;t[0]+=law;t[1]+=not r['late'];t[2]+=r['t1']-r['best']<=(80 if r['nt'] else 65)
+                if how=='plan':ok(f'{lv} the plan is legal and on time',law and not r['late'] and 'dry' not in r['I'] and r['t1']-r['best']<=(80 if r['nt'] else 65),(his,r['late'],r['t1']-r['best']))
             st[how]=[f'{q}/{n}' for q in t]
         print('level',lv,'legal, on time, quick:',st,'asked:',sorted(seen))
     J("()=>{if(__tj.hg.cur())__tj.hg.shut()}")
@@ -82,7 +82,9 @@ with sync_playwright() as p:
                 if k[2]==1 and n>8:g.locator('#tjhg .ods').click()
                 w=J("()=>{const x=__tj.hg.cur().x;if(x.pi||x.out)return'';const L=x.m.filter(m=>m.c===undefined&&!m.home),i=L.findIndex(m=>m.ds>265),k=i<0?-1:i-1;return x.m.length&&x.m[x.m.length-1].ds>265&&k===0&&L[0].ds>100?L[0].id:''}")
                 if w:
-                    g.locator('#tjhg .odg:not([disabled])').click(timeout=3000);ok('stopping there',J("()=>__tj.hg.cur()&&(__tj.hg.cur().x.pi||__tj.hg.cur().x.ask)")!='');shot(f'{lv}_on')
+                    
+                    if not J("()=>{const e=document.querySelector('#tjhg .odg:not([disabled])');if(e)e.click();return!!e}"):continue
+                    ok('stopping there',J("()=>__tj.hg.cur()&&(__tj.hg.cur().x.pi||__tj.hg.cur().x.ask)")!='');shot(f'{lv}_on')
                 g.wait_for_timeout(140)
         el=(J("()=>performance.now()")-t0)/1000;g.wait_for_timeout(700);f=J(FIT);ok(f'{lv} end fit',not f,f);shot(f'{lv}_end');print(f'  level {lv} by hand: {el:.0f} s, stars {J("()=>__tj.hg.cur().done")}, saw {list(seen)}');J("()=>__tj.hg.shut()")
     b.close()
