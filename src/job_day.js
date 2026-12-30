@@ -1,6 +1,6 @@
 // ===== The Job: today's shift. One a day, built from the checks and topics you're weakest on, with the days to the exam. FD.dy = {d last day done, run days in a row, best, h {day: score}} =====
 const qdD=n=>{const d=new Date();d.setDate(d.getDate()+(n||0));return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
-const qdOpen=()=>FD.qn>2&&(FD.dy||{}).d!==qdD(),qdRun=()=>{const y=FD.dy||{};return y.d===qdD()||y.d===qdD(-1)?y.run||0:0};
+const qdOpen=()=>opHas("day")&&FD.qn>2&&(FD.dy||{}).d!==qdD(),qdRun=()=>{const y=FD.dy||{};return y.d===qdD()||y.d===qdD(-1)?y.run||0:0};
 const qdExam=()=>{try{const n=exdDays(exdGet().tm);return n!==null&&n>=0?n:null}catch(e){return null}},qdEx=()=>{const n=qdExam();return n===null?"":n===0?"Your exam's today":n===1?"1 day to your exam":`${n} days to your exam`};
 // the other courses you've opened, nearest exam first. Each day two of the rounds come from one of them, turn and turn about, and more when its exam is close
 const QDN={tm:"Transport Manager",adr:"ADR",neb:"Health and Safety",dgsa:"DGSA"},qdCs=()=>[AZ().st?"adr":"",...CPL.filter(c=>CPD[c]&&cpA(c).st)].filter(Boolean),qdN=c=>{try{const d=exdGet()[c],n=d?exdDays(d):null;return Number.isFinite(n)&&n>=0?n:999}catch(e){return 999}};
@@ -12,7 +12,7 @@ function qdDeal(){const n=(FD.ng||0)+1,G=[];for(let t=0;t<8&&G.length<3;t++){con
 const P=FMASK.slice(0,6),no=[],A=qdTk(6).map((k,i)=>{const q=fmPickQ([k],no);if(!q)return null;no.push(q.id);return qaAsk(q,qkP(P)[0])}).filter(Boolean),X=qkKinds().filter(k=>k!=="plan"),sp=X.length?QKK[qkP(X)].deal().find(c=>c.ty!=="call2"):null;const oc=qdC(),Z=oc?qdOther(oc,no):[];const N=8-G.length-(sp?1:0)-Z.length,L=A.slice(0,Math.max(1,N));const o=[G[0],L[0],Z[0],G[1],L[1],sp,Z[1],L[2],G[2],Z[2],L[3],L[4]].filter(Boolean);return o.slice(0,8)}
 // the nearest exam of the courses you've opened
 const qdEx2=()=>{const m=qdExam(),c=qdCs().filter(c=>qdN(c)<(m===null?999:m)).sort((a,b)=>qdN(a)-qdN(b))[0];if(!c)return qdEx();const n=qdN(c);return n===0?`Your ${QDN[c]} exam's today`:`${n} day${n===1?"":"s"} to your ${QDN[c]} exam`};
-const qdBtn=()=>tjBtn("fkday",`Today's shift<small>${qdExam()!==null?"Exam in "+qdExam()+" days":"Pays 3 times as much"}</small>`,"wide zday");
+const qdBtn=()=>tjBtn("fkday",`Today's shift<small>${qdExam()!==null?"Exam in "+qdExam()+" days":"Pays 3 times as much"}</small>`,"wide zday").replace("<button","<button"+opA("day"));
 QKK.daily={n:"Today's shift",i:"cal",r:"",x:3};
 function qdGo(){if(!qdOpen())return;const e=qdEx2();qkOpenQ({kind:"daily",x:3,L:qdDeal(),st:"new",nk:1,nl:e||"One a day",nt:`8 to get through, picked from what you find hardest${qdC()?`, with some ${QDN[qdC()]} mixed in`:""}. It pays 3 times as much.`,end:q=>{const y=FD.dy||(FD.dy={}),r=qdRun()+1;y.d=qdD();y.run=r;y.best=Math.max(y.best||0,r);y.h=y.h||{};y.h[y.d]=q.sc;for(const k in y.h)if(k<qdD(-40))delete y.h[k];FX.bst=Date.now()+300000;
 const W=[6,5,4,3,2,1,0].map(i=>{const k=qdD(-i),d=new Date(k+"T12:00:00");return `<i class="${y.h[k]!==undefined?"on":""}"><u>${y.h[k]!==undefined?ic("check"):""}</u>${"SMTWTFS"[d.getDay()]}</i>`}).join("");q.note=`<div class="qdw">${W}</div><p><b>${r>1?r+" days in a row":"Day 1"}</b>${qdEx2()?`. ${qdEx2()}`:""}. ${fmTpN()} of ${TOP.length} topics known. The yard earns double for 5 minutes.</p>`}})}

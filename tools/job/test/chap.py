@@ -89,7 +89,7 @@ def check(c):
 with sync_playwright() as p:
     b=p.chromium.launch();cx=b.new_context(viewport={'width':W,'height':H},has_touch=True,is_mobile=W<800);g=cx.new_page();er=[];g.on('pageerror',lambda e:er.append(str(e)[:300]));J=g.evaluate
     g.add_init_script("localStorage.setItem('tt_job_snd','0');localStorage.setItem('tt_job_no3d','1')");g.goto(U);g.wait_for_timeout(900);YR=J("new Date().getFullYear()")
-    J("()=>{const F=__tj.FD;Object.assign(F,{nm:'Kestrel',qn:4,b:500,own:['03'],dr:['ron']});F.n.up=1;F.n.sh=3;__tj.TJ.ui.over='';__tj.tjPaint()}")
+    J("()=>{const F=__tj.FD;Object.assign(F,{nm:'Kestrel',opn:{all:1},qn:4,b:500,own:['03'],dr:['ron']});F.n.up=1;F.n.sh=3;__tj.TJ.ui.over='';__tj.tjPaint()}")
     def shot(n):
         if pics:g.wait_for_timeout(250);g.screenshot(path=f'/tmp/rv/s/{tag}_{n}.png')
     FIT="""()=>{const o=[],V=[...document.querySelectorAll('#tjpan .ydk,#tjover .tjsh2,#tjlrn .tjsh2')].filter(e=>e.getBoundingClientRect().width);for(const v of V){const R=v.getBoundingClientRect();if(R.right>innerWidth+1||R.left<-1)o.push('box '+v.className);if(v.className.includes('ydk')&&R.top<-1&&innerHeight>640)o.push('tall '+Math.round(R.top));v.querySelectorAll('button,b,p,small,h2,span').forEach(e=>{const r=e.getBoundingClientRect();if(!r.width)return;if(r.right>innerWidth+1||r.left<-1)o.push('off '+e.className+' '+e.textContent.slice(0,30));if(e.tagName==='BUTTON'&&e.scrollWidth>e.clientWidth+2&&getComputedStyle(e).overflowX!=='visible')o.push('cut '+e.textContent.slice(0,30))})}return o.slice(0,4)}"""

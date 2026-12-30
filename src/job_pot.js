@@ -5,14 +5,16 @@ const potCap=()=>POC[FD.pot.l],potUp=()=>FD.pot.l<POC.length-1?Math.round(potCap
 const potRate=()=>fmRate()*(FD.kit.desk?.4:.25);
 const potNew=()=>{FD.pot={l:0,b:0,t:FD.t||Date.now()}};
 function potFill(){if(!FD.pot||typeof FD.pot.b!=="number")potNew();const n=Date.now(),P=FD.pot,d=Math.max(0,(n-P.t)/1000);P.t=n;if(d&&!fmFirst())P.b=Math.max(P.b,Math.min(potCap(),P.b+potRate()*d));return P.b}
-const potF=()=>FD.pot?Math.min(1,FD.pot.b/potCap()):0,potLv=f=>f>=.985?3:f>.4?2:f>.03?1:0;
+// a full box stops the lorries' own money, in the yard as well as away, until it's emptied (30 Dec 2026: "to stop people making unlimited money for several days without playing"). Shifts, jobs, questions and surprises always pay
+const potStop=()=>{if(!opHas("pot"))return false;return potFill()>=potCap()};
+const potF=()=>FD.pot?Math.min(1,FD.pot.b/potCap()):0,potLv=f=>f>=1?3:f>.4?2:f>.03?1:0;
 const hgImg=n=>`job/h/${n}.webp?v=${TJVV}`;
 const potDur=s=>s<90?"about a minute":s<5400?`about ${Math.round(s/60)} minutes`:`about ${Math.round(s/3600)} hours`;
 // the button in the yard: the box, with a ring that fills up
-const potBtn=()=>{potFill();const f=potF(),k=potLv(f);return `<button type="button" class="ylb pot ${k===3?"full":""}" data-tj="fpot" aria-label="Cash box: ${fmGb(FD.pot.b)} of ${fmGb(potCap())}"><i class="ylr" style="--f:${Math.round(f*50)/50}"></i><img src="${hgImg("pot"+k)}" alt=""><span>${k===3?"Full":fmGb(FD.pot.b)}</span></button>`};
+const potBtn=()=>{potFill();const f=potF(),k=potLv(f);return `<button type="button" class="ylb pot ${k===3?"full":""}" data-tj="fpot"${opA("pot")} aria-label="Cash box: ${fmGb(FD.pot.b)} of ${fmGb(potCap())}"><i class="ylr" style="--f:${Math.round(f*50)/50}"></i><img src="${hgImg("pot"+k)}" alt=""><span>${k===3?"Full":fmGb(FD.pot.b)}</span></button>`};
 const potHTML=()=>{const x=FX.pot||{},n=x.got===undefined?FD.pot.b:x.got,f=x.got===undefined?potF():0,k=x.got===undefined?potLv(potF()):0,c=potUp(),full=x.got===undefined&&k===3,nx=POC[FD.pot.l+1];return `<div class="tjsheet" data-k="fpot" data-tj="${x.got===undefined&&x.aw?"stay":"over"}"><div class="tjsh2 ycent potb" data-tj="stay"><button type="button" class="tjx" data-tj="over" aria-label="Close">${ic("x")}</button><h2>${x.aw&&x.got===undefined?"While you were away":"Cash box"}</h2>
 <div class="poti ${x.got===undefined?"":"out"}" data-k="i${k}"><img src="${hgImg("pot"+k)}" alt=""></div><b class="yaw" id="potn">${fmGb(n)}</b>
-<div class="potg"><i class="ybar"><u style="width:${Math.round(f*100)}%"></u></i><small>${x.got!==undefined?`Paid in. The box holds ${fmGb(potCap())}`:full?x.aw&&x.fs?`Full. It holds ${fmGb(potCap())}, and that took ${potDur(x.fs)}`:`Full. It holds ${fmGb(potCap())}`:`${fmGb(potCap()-FD.pot.b)} to go until it's full`}</small></div>
+<div class="potg"><i class="ybar"><u style="width:${Math.round(f*100)}%"></u></i><small>${x.got!==undefined?`Paid in. The box holds ${fmGb(potCap())}`:full?`${x.aw&&x.fs?`Full after ${potDur(x.fs)}`:"Full"}. The lorries earn nothing more until you empty it. Shifts and jobs still pay.`:`${fmGb(potCap()-FD.pot.b)} to go until it's full`}</small></div>
 ${x.got===undefined?tjBtn("fpotc",`Collect ${fmGb(n)}`,`pri wide ${n>=1?"":"off"}`):""}
 ${c?`<div class="yrow potu"><i class="ygi">${YICO.up}</i><div><b>Bigger box</b><span>Holds ${fmGb(nx)}, not ${fmGb(potCap())}</span></div><button type="button" class="ybuy ${c<=FD.b?"ok":""}" data-tj="fpotu">${fmGb(c)}</button></div>`:""}
 ${x.got!==undefined?tjBtn("over","Back to the yard","wide"):""}</div></div>`};

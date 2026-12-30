@@ -8,7 +8,7 @@ with sync_playwright() as p:
         z=[(393,852),(320,568),(1440,860),(844,390)][seed%4];g=b.new_page(viewport={'width':z[0],'height':z[1]});er=[];g.on('pageerror',lambda e:er.append(str(e)+(e.stack or '')[:400]));stg=seed%6+1
         g.add_init_script("localStorage.setItem('tt_job_snd','0');localStorage.setItem('tt_job_no3d','1');")
         g.goto('http://localhost:8811/index.html?nw#job');g.wait_for_timeout(400)
-        g.evaluate("""s=>{const F=__tj.FD,o={1:1,2:4,3:7}[s]||9;Object.assign(F,{nm:'Kestrel',stg:s,b:[0,500,9e4,3e6,8e7,9e8,9e10][s],qn:s*6,ng:s*5,xk:Math.max(0,(s-2)*2),own:['03','09','02','04','07','05','12','08','11'].slice(0,o),dr:['ron','imran','kyle','shaz','bev','dean','gary','marek'].slice(0,o),dep:s>3?['brm','flx']:[]});F.n.up=1;__tj.TJ.ui.over='';__tj.tjPaint()}""",stg)
+        g.evaluate("""s=>{const F=__tj.FD,o={1:1,2:4,3:7}[s]||9;Object.assign(F,{nm:'Kestrel',opn:{all:1},stg:s,b:[0,500,9e4,3e6,8e7,9e8,9e10][s],qn:s*6,ng:s*5,xk:Math.max(0,(s-2)*2),own:['03','09','02','04','07','05','12','08','11'].slice(0,o),dr:['ron','imran','kyle','shaz','bev','dean','gary','marek'].slice(0,o),dep:s>3?['brm','flx']:[]});F.n.up=1;__tj.TJ.ui.over='';__tj.tjPaint()}""",stg)
         a=g.evaluate(R,[seed*31,int(sys.argv[2])]);g.reload();g.wait_for_timeout(500);c=g.evaluate(R,[seed*77,int(sys.argv[2])//2])
         print(seed,'stage',stg,z,a,'|',c,er[:2]);g.close()
     b.close()

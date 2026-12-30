@@ -46,7 +46,7 @@ def proof(kk,v,q,doc):  # does this paper prove it? from its words
 with sync_playwright() as p:
     b=p.chromium.launch();g=b.new_page(viewport={'width':W,'height':H});er=[];g.on('pageerror',lambda e:er.append(str(e)[:300]+(e.stack or '')[:300]))
     g.add_init_script("localStorage.setItem('tt_job_snd','0');localStorage.setItem('tt_job_no3d','1')");g.goto('http://localhost:8811/index.html?nw#job');g.wait_for_timeout(900);J=g.evaluate
-    J("""()=>{const F=__tj.FD;Object.assign(F,{nm:'Kestrel',stg:5,qn:30,ng:30,xk:9,own:['03','09','02','04','07','05','12','08','11'],dr:['ron','imran','kyle','shaz','bev','dean','gary','marek'],dep:['brm','man','rtm','dub']});F.n.up=1;__tj.TJ.ui.over='';__tj.tjPaint()}""")
+    J("""()=>{const F=__tj.FD;Object.assign(F,{nm:'Kestrel',opn:{all:1},stg:5,qn:30,ng:30,xk:9,own:['03','09','02','04','07','05','12','08','11'],dr:['ron','imran','kyle','shaz','bev','dean','gary','marek'],dep:['brm','man','rtm','dub']});F.n.up=1;__tj.TJ.ui.over='';__tj.tjPaint()}""")
     cnt={};best={'len':0,'n':0,'short':0}
     # plan
     for own,dr in((9,8),(4,3),(3,3)):
@@ -108,6 +108,7 @@ with sync_playwright() as p:
         if J(Qs+".st")=='new':fit(name+' new');g.screenshot(path=f'/tmp/rv/s/{tag}_{name}_new.png') if shot else 0;tap('fknext')
         while J(Qs+".st")!='end' and n<60:
             n+=1
+            if J(Qs+".st")=='job':fit(name+' job between drivers');J(Qs+".ta=0");tap('fknext');continue
             if J(Qs+".st")=='call':
                 fit(name+' call');r=J(Qs+".call.O");gi=[i for i,o in enumerate(r) if o[1]==2][0];b0=J("__tj.FD.b");tap(f'fkcall:{gi if n%2 else (gi+1)%3}');fit(name+' call answered');ok('call money',(J("__tj.FD.b")>b0)==bool(n%2),(b0,J("__tj.FD.b")));cnt['calls']=cnt.get('calls',0)+1;tap('fkcok');continue
             i=J(Qs+".i");fit(name+' card');good=(n*7%10)/10<skill;c=answer(good);w=J(Qs+".L["+Qs+".i]");ok('marked '+name,J("__tj.qk.ok("+Qs+".L["+Qs+".i])")==good,(c.get('ty'),good));fit(name+' answered')

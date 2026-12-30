@@ -8,6 +8,6 @@ with sync_playwright() as p:
     b=p.chromium.launch()
     for seed in range(1,int(sys.argv[1])+1):
         g=b.new_page(viewport=[{'width':393,'height':852},{'width':320,'height':568},{'width':844,'height':390}][seed%3]);er=[];g.on('pageerror',lambda e:er.append(str(e)+(e.stack or '')[:300]));g.add_init_script("localStorage.setItem('tt_job_snd','0');localStorage.setItem('tt_job_no3d','1')");g.goto('http://localhost:8811/index.html?nw#job');g.wait_for_timeout(600)
-        g.evaluate("s=>{const F=__tj.FD;Object.assign(F,{nm:'Kestrel',qn:40,stg:s,own:['03','09'],dr:['ron','shaz']});F.n.up=1;__tj.fm.fmSave()}",5+seed%2)
+        g.evaluate("s=>{const F=__tj.FD;Object.assign(F,{nm:'Kestrel',opn:{all:1},qn:40,stg:s,own:['03','09'],dr:['ron','shaz']});F.n.up=1;__tj.fm.fmSave()}",5+seed%2)
         a=g.evaluate(R,[seed*31,int(sys.argv[2])]);k=g.evaluate("JSON.stringify(__tj.FD.pa)");g.evaluate("__tj.fm.fmSave()");g.reload();g.wait_for_timeout(600);k2=g.evaluate("JSON.stringify(__tj.FD.pa)");c=g.evaluate(R,[seed*77,int(sys.argv[2])//2]);print(seed,a,'|',c[:200],'kept',k==k2,er[:2]);g.close()
     b.close()

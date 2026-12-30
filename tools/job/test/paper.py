@@ -26,7 +26,7 @@ with sync_playwright() as p:
             for j,x in enumerate(q['p']):ok('enough points to get full marks',sum(z[1] for z in x['pts'])>=x['m'],(P['id'],i,j));ok('lesson',J("([a,b,c])=>{const x=__tj.paper.fpLrn(a,b,c);return !!(x&&x.h&&(x.b||x.p))}",[P['id'],i,j]),(P['id'],i,j))
         ok('a lesson for each part',J("a=>__tj.paper.FPK[a].length",P['id'])==sum(len(q['p']) for q in P['q']),P['id'])
     # not open before Stage 5; a locked line in Stage 4
-    base="s=>{const F=__tj.FD;Object.assign(F,{nm:'Kestrel',qn:40,stg:s,g:0,own:['03','09'],dr:['ron','shaz'],pa:null});F.n.up=1;__tj.TJ.ui.over='';__tj.tjPaint()}"
+    base="s=>{const F=__tj.FD;Object.assign(F,{nm:'Kestrel',opn:{all:1},qn:40,stg:s,g:0,own:['03','09'],dr:['ron','shaz'],pa:null});F.n.up=1;__tj.TJ.ui.over='';__tj.tjPaint()}"
     for s in(3,4,5,6):
         J(base,s);J("()=>{__tj.TJ.ui.gt='st';__tj.TJ.ui.over='fgrow';__tj.tjPaint()}");t=txt();ok(f'line in Grow, stage {s}',('Full Paper 2 papers' in t or 'Pass a full Paper 2' in t)==(s>3),t[:300]);fit(f'grow {s}');ok(f'open only from stage 5 ({s})',bool(J("!!document.querySelector('[data-tj=fpl]')"))==(s>4))
     J(base,5);r0=J("__tj.fm.fmRate()")
