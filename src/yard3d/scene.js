@@ -106,7 +106,7 @@ export class Yard{
     if(k==='police'||k==='dvsa'){const c=car(k),p=uv(ROADU-4.4,.75*STEP);c.position.copy(p);c.rotation.y=TH+Math.PI/2;g.add(c);g.userData.fl=c.userData.fl;this.poof(p.clone(),8,'#ffffff',.9)}
     this.world.add(g);P[k]=g}
   // the rare lorry you've chosen (or one that's come to visit) by the road in front of the office, and a golden delivery
-  guest(k){k=k||'';if(this.gk===k)return;this.gk=k;const p=uv(ROADU-3.1,(rare_(k)>8?1.75:1.4)*STEP);if(this.gv){this.poof(p.clone(),10,'#ffffff',1);this.clear(this.gv);this.gv=null}if(!k)return;const r=rare(k);if(!r)return;/* facing the way out */const a=TH-Math.PI/2,g=new T.Group();r.g.position.x=-r.len/2;this.gq=null;g.add(r.g);g.position.copy(p);g.rotation.y=a;g.scale.setScalar(.92);this.world.add(g);this.gv=g;this.poof(p.clone(),12,'#ffe58a',1.1)}
+  guest(k,pt){k=k||'';if(this.gk===k&&this.gp===(pt||0))return;this.gk=k;this.gp=pt||0;const p=uv(ROADU-3.1,(rare_(k)>8?1.75:1.4)*STEP);if(this.gv){this.poof(p.clone(),10,'#ffffff',1);this.clear(this.gv);this.gv=null}if(!k)return;const r=rare(k,pt);if(!r)return;/* facing the way out */const a=TH-Math.PI/2,g=new T.Group();r.g.position.x=-r.len/2;this.gq=null;g.add(r.g);g.position.copy(p);g.rotation.y=a;g.scale.setScalar(.92);this.world.add(g);this.gv=g;this.poof(p.clone(),12,'#ffe58a',1.1)}
   // it goes out on a load of its own and comes back. Only when nothing else is moving
   guestGo(cb){const g=this.gv;if(!g||this.gq||!g.visible||this.v.some(V=>V&&!V.home&&!V.away))return false;this.gq={t:0,p:g.position.clone(),cb};return true}
   guestIn(){const g=this.gv;if(!g||g.visible)return;g.visible=true;this.poof(g.position.clone(),12,'#ffe58a',1.1)}

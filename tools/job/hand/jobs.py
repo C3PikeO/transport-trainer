@@ -44,3 +44,8 @@ const H=[0,.3,.62,.8][n];if(n){k.box(0,.1+H/2,0,2.05,H,1.3,'#4ba776',{r:.02});if
 const G=k.build(),F=new T.Group();G.position.set(1.6,0,0);F.add(G);return snap(F,{v:'card',b:[0,3.2,0,3,-1,1],w:900,h:700,fl:1})"""
 for n in range(4): JOBS.append((f'pot{n}',BOX%n))
 JOBS.append(('gift',"const k=new Kit();k.box(1.2,.12,0,1.9,.2,1.5,'#b98a56',{r:.02});k.box(1.2,.95,0,1.7,1.45,1.35,'#ffc21a',{m:'g',flat:1,r:.08});for(const z of[0])k.box(1.2,.95,z,1.76,1.5,.26,'#fff3c4',{m:'g',r:.04});k.box(1.2,.95,0,.26,1.5,1.4,'#fff3c4',{m:'g',r:.04});for(const s of[-1,1])k.add(new T.TorusGeometry(.24,.075,10,24),1.2+s*.24,1.88,0,'#fff3c4',{m:'g',rz:s*.4});return snap(k.build(),{v:'card',b:[0,2.4,0,3,-1,1],w:700,h:560,fl:1})"))
+# the heavyweight with the parts it has earned. From the 4th it's in the firm's colour, so one for each of the 8
+_HV="BRAND.col='%s';const x=RARE.find(z=>z[0]==='heavy');return snap(x[3](%d),{v:'card',b:[0,x[2],0,3.2,-1.2,1.2],w:1000,h:700,fl:1})"
+for n in (1,2,3): JOBS.append((f'r_heavy_{n}',_HV%('#1f5fd0',n)))
+for n in (4,5):
+    for i,c in enumerate(['#1f5fd0','#0f9d7a','#e2362b','#f07d1a','#7a3fc4','#ffc400','#d6337c','#2b323d']): JOBS.append((f'r_heavy_{n}{i}',_HV%(c,n)))

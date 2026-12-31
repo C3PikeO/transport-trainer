@@ -11,6 +11,7 @@ import {Spill} from './spill.js';
 import {Border} from './border.js';
 import {Rollers} from './rollers.js';
 import {Lift} from './lift.js';
+import {Heavy} from './heavy.js';
 const PI=Math.PI,V3=(x,y,z)=>new T.Vector3(x,y,z);
 export const ease={out:k=>1-Math.pow(1-k,3),io:k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,back:k=>1+2.2*Math.pow(k-1,3)+1.2*Math.pow(k-1,2),lin:k=>k,in:k=>k*k*k};
 // ---------- surfaces: drawn once, repeated. speckle and stains so big floors don't look like flat paint
@@ -203,7 +204,7 @@ class Load{
 }
 // ============ a rare lorry on a turntable
 class Podium{
-  constructor(S,o){this.S=S;const G=S.w;S.light('pod');S.shr=9;S.shc={x:0,z:0};const k=new Kit();k.cyl(0,-.1,0,60,.1,'#14264d',{n:60,flat:1});k.cyl(0,.16,0,5.9,.4,'#eef2f7',{n:72,m:'g'});k.cyl(0,.2,0,6.05,.12,'#ffcc00',{n:72,m:'e',flat:1});k.cyl(0,.37,0,5.5,.04,'#ffffff',{n:72,m:'g'});const m=k.build();m.children.forEach(x=>x.receiveShadow=true);G.add(m);const g=glow('#3b6fd6',30);g.position.set(0,3,-9);G.add(g);const R=rare(o.k);this.t=new T.Group();if(R){const s=8.4/Math.max(7,R.len);R.g.scale.setScalar(s);R.g.position.set(-R.len*s/2,.4,0);this.t.add(R.g)}G.add(this.t);this.t.rotation.y=-.6;S.to({x:0,y:1.6,z:0,yaw:.1,pitch:.3,w:11.6,h:6.6,snap:1});for(let i=0;i<3;i++)S.tween(.01,()=>{},ease.lin,()=>S.puff(0,3,0,26,{c:['#ffcc00','#ffffff','#1fd065','#2f7dff'],s:.22,up:6,sp:5,g:7,l:1.8,r:5}))}
+  constructor(S,o){this.S=S;const G=S.w;S.light('pod');S.shr=9;S.shc={x:0,z:0};const k=new Kit();k.cyl(0,-.1,0,60,.1,'#14264d',{n:60,flat:1});k.cyl(0,.16,0,5.9,.4,'#eef2f7',{n:72,m:'g'});k.cyl(0,.2,0,6.05,.12,'#ffcc00',{n:72,m:'e',flat:1});k.cyl(0,.37,0,5.5,.04,'#ffffff',{n:72,m:'g'});const m=k.build();m.children.forEach(x=>x.receiveShadow=true);G.add(m);const g=glow('#3b6fd6',30);g.position.set(0,3,-9);G.add(g);const R=rare(o.k,o.p);this.t=new T.Group();if(R){const s=8.4/Math.max(7,R.len);R.g.scale.setScalar(s);R.g.position.set(-R.len*s/2,.4,0);this.t.add(R.g)}G.add(this.t);this.t.rotation.y=-.6;S.to({x:0,y:1.6,z:0,yaw:.1,pitch:.3,w:11.6,h:6.6,snap:1});for(let i=0;i<3;i++)S.tween(.01,()=>{},ease.lin,()=>S.puff(0,3,0,26,{c:['#ffcc00','#ffffff','#1fd065','#2f7dff'],s:.22,up:6,sp:5,g:7,l:1.8,r:5}))}
   step(dt){this.t.rotation.y+=dt*(this.S.calm?0:.45)}
 }
 // ============ Right button: a tachograph unit in the dash, with the road through the windscreen
@@ -218,4 +219,4 @@ class Dash{
   show(d,st,t){const x=this.cv.getContext('2d'),bg=st>0?'#0f7a3d':st<0?'#a3231b':'#b9d3e6',fg=st?'#ffffff':'#10233f';const g=x.createLinearGradient(0,0,0,300);g.addColorStop(0,bg);g.addColorStop(1,st?bg:'#9fc0d8');x.fillStyle=g;x.fillRect(0,0,640,300);x.fillStyle=x.strokeStyle=fg;x.font='800 46px Rubik,sans-serif';x.fillText(t||'06:40',30,66);x.font='700 34px Rubik,sans-serif';x.textAlign='right';x.fillText('1',606,62);x.textAlign='left';x.fillRect(30,88,580,4);if(d){x.save();x.translate(238,112);x.scale(6.8,6.8);x.lineWidth=2;x.lineCap=x.lineJoin='round';for(const e of d){if(e[0]==='c'){x.beginPath();x.arc(e[1],e[2],e[3],0,7);x.stroke()}else if(e[0]==='r')x.strokeRect(e[1],e[2],e[3],e[4]);else{x.lineWidth=e[2]||2;x.stroke(new Path2D(e[1]))}}x.restore()}else{x.font='900 150px Rubik,sans-serif';x.textAlign='center';x.fillText('?',320,254);x.textAlign='left'}this.tx.needsUpdate=true}
   step(dt){if(!this.S.calm){this.v.position.z=-30+Math.sin(this.S.T*.35)*4;this.S.g.y=.3+Math.sin(this.S.T*1.7)*.006}}
 }
-const SETS={back:Back,lot:Lot,load:Load,pod:Podium,tac:Dash,ws:Shop,sign:Plate,safe:Safe,couple:Couple,mix:Mix,spill:Spill,border:Border,brake:Rollers,lift:Lift};Safe.SPOT=SPOT;
+const SETS={back:Back,lot:Lot,load:Load,pod:Podium,tac:Dash,ws:Shop,sign:Plate,safe:Safe,couple:Couple,mix:Mix,spill:Spill,border:Border,brake:Rollers,lift:Lift,heavy:Heavy};Safe.SPOT=SPOT;
