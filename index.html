@@ -4051,6 +4051,8 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 .drw button{font-size:14.5px;font-weight:650;line-height:1.3}.hcc.drw button span{overflow-wrap:anywhere}
 @media(max-height:620px){.drp{padding:5px 10px}.drp p{font-size:13px;padding:2px 0;line-height:1.22}.drr b{font-size:16px}.drr i{font-size:13px}.drT{font-size:26px}.drg button{min-height:36px}.drk b{font-size:13.5px}.drl img{max-width:54px}.drw button{font-size:13px}}
 @media(hover:hover){.drg button:hover,.drl button:hover{background:#dbe4f2}}@media(prefers-reduced-motion:reduce){.drf.on{animation:none;opacity:1}}
+.lblg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 10px;margin-top:14px;justify-items:center;align-items:start}@media(min-width:620px){.lblg{grid-template-columns:repeat(5,minmax(0,1fr))}}
+#tj .lblg .pxlb,#tjsch .lblg .pxlb{width:58px!important;height:58px!important}#tjsch .lblg{gap:12px 8px}#tjsch .lblg .pxfg{gap:4px}@media(min-width:1000px) and (min-height:760px){#tjsch .lblg .pxlb{width:76px!important;height:76px!important}}
 </style>
 </head>
 <body>
@@ -7590,7 +7592,7 @@ const QG=[
 ["ops","Which of these belongs in the office, not in the cab?",["The lorry's V5C","The CMR note","The dangerous goods papers","The GMR"],"The V5C, test certificates, maintenance records and tachograph data stay at the office."]
 ];
 const QGA=[
-["adlaw","A drum leaks because the lid wasn't closed after filling. Whose duty was that?",["The filler's","The driver's","The carrier's","The consignee's"],"Packers, fillers and loaders have to pack, mark, label, fill and load properly."],
+["adlaw","A drum leaks because the lid wasn't closed after filling. Whose duty was that?",["The packer's","The driver's","The carrier's","The consignee's"],"The packer fills and closes drums and boxes. A 'filler' in ADR is whoever fills tanks and loose loads."],
 ["adexm","You leave with 1,140 points. After two drops you're down to 760. What can change?",["The small load exemption can apply to what's left","Nothing until the vehicle is empty","The plates stay on, but the card isn't needed","The packages no longer need labels"],"Once you're at 1,000 or below the exemption can apply. The packages never change: still approved, marked and labelled."],
 ["adexm","Your 700-point load inside GB has one box of explosives in it. What do you still need, that other small loads don't?",["The transport document","The plain orange plates front and back","Two drivers","A tank certificate"],"Inside GB small loads don't need the document, except explosives and radioactive material."],
 ["adsec","Which of these is high consequence, however little you carry?",["Toxic gas","Diesel","Paint","Battery acid"],"Toxic gases, 1.1, 1.2, 1.3C, 1.5 and 1.6 explosives, 6.1 packing group I and Category A infectious goods count in any amount."],
@@ -12093,18 +12095,18 @@ nbexam:"Know how GNC1 and GNC2 are assessed|Plan your time in the 24-hour window
 nbnoi:"Quote the noise and vibration action values|Spot who is at risk|Choose controls before ear defenders",
 nbrad:"Tell ionising from non-ionising radiation|Recognise the main sources at work|Choose controls by time, distance and shielding",
 nbmind:"Recognise work-related stress and violence|Use HSE's Management Standards|Handle substance misuse at work fairly",
-nbmsk:"Explain what causes musculoskeletal disorders|Assess a workstation|Choose controls that remove the strain",
-nblift:"Apply TILE to a lift|Use the HSE filter figures|Plan lifting operations under LOLER",
+nbmsk:"Assess a lift with TILE and HSE's filter figures|Assess a workstation|Choose controls that remove the strain",
+nblift:"Control forklifts, conveyors and racking|Know when lifting gear is examined|Plan lifting operations under LOLER",
 nbchem:"Explain how substances enter the body|Read a safety data sheet and exposure limits|Apply the COSHH order of control",
 nbwp:"Check welfare, temperature and lighting|Prevent slips and trips|Plan safe movement of people",
 nbwah:"Apply the hierarchy for work at height|Choose and inspect the right access equipment|Plan a rescue",
 nbcs:"Define a confined space|List the main hazards|Set out a safe system and rescue plan",
-nbveh:"Separate people and vehicles|Design a safe site layout|Manage drivers and lift trucks",
+nbveh:"Separate people and vehicles|Design a safe site layout|Manage the risks of driving for work",
 nbeq:"Choose suitable work equipment|Recognise mechanical and other hazards|Pick guards in the right order",
 nbfire:"Explain the fire triangle and how fire spreads|Choose the right extinguisher|Plan detection, escape and drills",
 nbelec:"Describe the effects of electric shock|Prevent electrical injuries|Set up inspection and testing",
-adlaw:"Explain what ADR covers in the UK|Say who is responsible for each part of a journey|Know which fines and penalties apply",
-adcard:"Say who needs an ADR card and for what|Know the course times and pass marks|Plan a refresher in time",
+adlaw:"Explain what ADR covers in the UK|Say who is responsible for each part of a journey|Tell which loads need an ADR card",
+adcard:"Say who needs an ADR card and for what|Know the course times and how the exams work|Plan a refresher in time",
 adexm:"Work out small load points|Recognise limited and excepted quantities|Know what still applies when you're exempt",
 adsec:"Follow basic security rules|Recognise high consequence goods|Check seals and paperwork before you go",
 adwst:"Tell dangerous waste from other waste|Complete the right document|Know what a carrier must keep",
@@ -12112,7 +12114,7 @@ adcls:"Name all nine classes from their labels|Read UN numbers and packing group
 adexp:"Explain the divisions and compatibility groups|Follow the loading and parking rules|Know the vehicle types for explosives",
 adgas:"Tell the three gas divisions apart|Secure cylinders properly|React to a gas leak",
 adflm:"Explain flash point and vapour|Control static and ignition sources|Deal with a flammable spill",
-adsol:"Tell 4.1, 4.2 and 4.3 apart|Say what each must be kept away from|Choose the right extinguishing agent",
+adsol:"Tell 4.1, 4.2 and 4.3 apart|Say what each must be kept away from|Know when water makes a fire worse",
 adox:"Explain why oxidisers make fires worse|Handle organic peroxides at the right temperature|Keep them apart from the wrong loads",
 adtox:"Recognise toxic and infectious substances|Protect yourself from exposure|Act on contamination",
 adrad:"Explain categories and transport index|Limit your dose|Load and park a radioactive consignment",
@@ -12123,14 +12125,14 @@ adblk:"Say when bulk carriage is allowed|Prepare and cover the vehicle|Clean it 
 adplt:"Display the right orange plates and placards|Read a hazard identification number|Know when plates come off",
 addoc:"Check a transport document line by line|Use instructions in writing|Know what stays in the cab",
 adequ:"Check the vehicle's ADR kit|Match extinguishers to vehicle size|Know the extra kit each label needs",
-adload:"Apply mixed loading rules|Secure and separate a load|Unload without creating a new hazard",
+adload:"Apply mixed loading rules|Secure and separate a load|Follow the rules in and around the vehicle",
 adtun:"Read tunnel codes and signs|Plan a legal route|Park and supervise a load",
 ademg:"Follow the right order of actions in an emergency|Decide when to fight a fire|Protect people and the environment",
-adtnk:"Explain how tanks behave on the road|Read a tank code|Load and discharge safely",
+adtnk:"Explain how tanks behave on the road|Work out a safe filling level|Load and discharge safely",
 adtop:"Name the main parts of a tank vehicle|Explain bottom loading and vapour recovery|Know the inspection cycles",
 dgrol:"Explain what a DGSA does|Say when a business must appoint one|Describe the exam and certificate",
 dgrep:"Write an annual report|Decide which incidents need a report|Know the deadlines and thresholds",
-dglaw:"Find your way round ADR and the CDG Regulations|Apply the exemptions|Explain multilateral agreements and sea or air legs",
+dglaw:"Find your way round ADR and the CDG Regulations|Use the GB derogations and exceptions|Explain multilateral agreements and sea or air legs",
 dgdut:"Set out each participant's duties|Audit whether they're being met|Explain where liability falls",
 dgtrn:"Identify who needs which training|Tell awareness training from an ADR certificate|Keep the right records",
 dgsec:"Recognise high consequence goods|Write a security plan|Choose practical security measures",
@@ -12141,7 +12143,7 @@ dgc34:"Classify flammable liquids and solids|Use flash and boiling points|Handle
 dgc56:"Classify oxidisers, peroxides and toxics|Use LD50 and LC50 values|Apply the infectious categories",
 dgc79:"Apply the radioactive limits|Classify corrosives and class 9|Handle lithium batteries",
 dgpkg:"Read UN package codes|Choose packaging for a packing group|Check test and inspection dates",
-dgpi:"Find and apply a packing instruction|Use special packing provisions|Pick the right IBC or large packaging",
+dgpi:"Find and apply a packing instruction|Use special packing provisions|Mark overpacks and salvage packagings",
 dglq:"Tell limited from excepted quantities|Apply inner and outer limits|Mark vehicles correctly",
 dgtnk:"Decode a tank code|Use the tank hierarchy|Know the test and inspection cycles",
 dgblk:"Say when bulk is allowed|Use the VC and AP codes|Choose the right container",
@@ -23932,7 +23934,7 @@ const ADSUBH={"6.1":"it's toxic as well","8":"it's corrosive as well","5.1":"it'
 const ADREAL=[["A sack of charcoal","4.2"],["A drum of sodium in oil","4.3"],["A box of safety matches","4.1"],["A cylinder of chlorine","2.3"],["A cylinder of nitrogen","2.2"],["A cylinder of propane","2.1"],["A drum of petrol","3"],["A bag of ammonium nitrate fertiliser","5.1"],["A drum of pesticide with a skull label","6.1"],["A box of clinical waste","6.2"],["A jerrican of battery acid","8"],["A box of lithium-ion batteries","9"],["A case of fireworks","1"],["A chilled drum of organic peroxide","5.2"],["A lead pot of medical isotope","7"]];
 adpAdd({k:"adp_cls",tk:"adcls",t:"Read the labels and the list",u:13,i:"list",d:"Name hazard labels with the numbers covered, place real goods in a class and read a dangerous goods list extract.",
  tips:["The label number sits in the bottom corner. A second label is a second danger.","4.2 reacts with air. 4.3 reacts with water.","Packing group I is the most dangerous, III the least."],
- gen:()=>{const lab=pxDraw("adcls.l",Object.keys(ADCM).map(k=>[k]),5).map(x=>x[0]),it=pxDraw("adcls.r",ADREAL,4),ex=pxDraw("adcls.t",ADTA,3),s=ex.find(x=>x[4].includes("+"))||pxDraw1("adcls.s",ADTA,x=>x[4].includes("+")&&!ex.includes(x));
+ gen:()=>{/* 2.1 and 3, and 2.3 and 6.1, look the same with the number covered: never both of a pair */let lab,lt=0;do{lab=pxDraw("adcls.l",Object.keys(ADCM).map(k=>[k]),5).map(x=>x[0])}while((lab.includes("2.1")&&lab.includes("3")||lab.includes("2.3")&&lab.includes("6.1"))&&++lt<40);if(lt>=40)lab=lab.filter(k=>k!=="3"&&k!=="6.1");const it=pxDraw("adcls.r",ADREAL,4),ex=pxDraw("adcls.t",ADTA,3),s=ex.find(x=>x[4].includes("+"))||pxDraw1("adcls.s",ADTA,x=>x[4].includes("+")&&!ex.includes(x));
   if(!ex.includes(s))ex[2]=s;const sub=s[4].split(" + ")[1];
   const catOf=k=>k,names=prShuf(lab.map(k=>[k,ADCM[k]]));
   const pgx=prShuf([["A","I"],["B","II"],["C","III"]].map(x=>x[1])),ord=["I","II","III"];
@@ -26734,6 +26736,95 @@ ED.add("dgc34","Classes 4.2 and 4.3",{h:"Reading the tests for solids",p:["**Bur
 ED.add("dgc56","Class 6.1 packing groups (2.2.61.1.7)",{h:"LD50: the three bands",p:["**Swallowed:** **5 mg/kg or less** is PG I. **Over 5, up to 50** is PG II. **Over 50, up to 300** is PG III.","**On the skin:** **50 or less** is PG I. **Over 50, up to 200** is PG II. **Over 200, up to 1,000** is PG III.","**Above that** it isn't class 6.1.","A smaller number means it takes less to kill, so it's more dangerous."],q:["A liquid's LD50 by mouth is 120 mg/kg. What is it?","6.1, PG III","6.1, PG II","6.1, PG I","Not class 6.1","It's over 50 and not more than 300."]});
 ED.add("dgcls","More than one hazard: precedence",{h:"Choosing the closest entry",p:["**Named in Table A?** Use that name, not an N.O.S. entry.","**A mixture of two dangerous things** hasn't got a name of its own, so it needs an **N.O.S.** entry that covers **every** danger found.","**Order matters:** flammable, corrosive is UN **2924**, class **3 (8)**. Corrosive, flammable is UN **2920**, class **8 (3)**. The table in 2.1.3.10 says which.","**The closest one wins.** Two acids that aren't organic go under UN **3264**, corrosive liquid, acidic, inorganic. Not UN 1760, which only says corrosive.","**Say what's in it:** the technical name goes in brackets after most N.O.S. names, usually the one or two that make it dangerous."],q:["A mix of phosphoric and sulphuric acid. Which entry?","UN 3264, acidic, inorganic, N.O.S.","UN 1760, corrosive liquid, N.O.S.","UN 1830, sulphuric acid","UN 1805, phosphoric acid solution","It has no name of its own, and 3264 describes it more closely than 1760."]});
 ED.swap("tmsys","Inspections, VOR and recalls","**On time means the right week.**","**On time means the right week.** DVSA expects each inspection in the **ISO week** (Monday to Sunday) it was planned for. If one's done early, the next can't be later than a full interval **after it**. Plan again from the new date, or do the one that was already booked as well. Write down which.");
+
+/* "Is it taught before it's tested?" sweep (31 Dec 2026, Mitchell: "make sure they teach you everything you need to know before the final test in that section"). Every topic's test, video quiz and practical was checked against that topic's OWN lesson, because a fact taught in a later topic is no use yet. What was missing is added here. Uses ED from edit_tm.js. */
+// ---------- ADR ----------
+ED.add("adlaw","Who does what",{h:"Whose job was it?",p:["**Consignor:** the right class, **approved packaging**, and full information, with names and addresses.","**Packer:** labels and the UN number on, nothing in one box that reacts together, room left in the drum for the liquid to expand, and the **lid closed**.","**Filler:** the same idea for **tanks and loose loads**. Not too full, and every valve and lid shut.","**Loader:** no **leaking** packages. Toxic goods kept away from food. Nothing that can't travel together. Everything **strapped** so it can't move.","**Carrier:** if it knows something's wrong, the load **doesn't move** until it's put right. Nobody else can take that duty on for it.","**Driver:** no passengers, no smoking or vaping, engine off while loading, and **never open a package**. Check it's secure before you leave, whoever loaded it.","**Unloader:** compare the goods with the document first, and clean up what's spilt. A delivery can't be turned away without a **good reason**."],q:["A drum's lid was never closed, and it leaks on the lorry. Whose duty was the lid?","The packer's","The carrier's","The customer's","The filler's","The packer fills and closes drums and boxes. A filler fills tanks and loose loads."]});
+ED.para("adlaw","Training and the DGSA","**One activity is enough.** A firm that only packs, or only fills tankers, still needs a DGSA. So does a haulier that never loads anything itself.");
+ED.sum("adlaw",["Packer or filler?","Drums and boxes: packer · tanks and loose loads: filler"],["Driver","No passengers, smoking or opened packages · engine off · check it's secure"]);
+ED.para("adexm","Small loads: the 1,000-point rule","**Empty but uncleaned** drums and boxes are nearly always category 4, so they don't add any points. (Not if they held a category 0 substance.)");
+ED.swap("adwst","Carrying dangerous waste","**The firm** must be","**The firm** must be a **registered waste carrier** (upper tier for other people's waste). In England that's with the **Environment Agency**. It keeps its records for **one year**.");
+ED.para("adwst","Carrying dangerous waste","**No label, and nobody knows what it is?** It doesn't move. The producer has to find out, classify it and mark it first.");
+ED.add("adcls","The nine classes",{h:"Know them by sight",p:["Every class has its own **colour and picture**. You should be able to name it with the number covered up.","**Two pairs look alike.** Flammable gas (2.1) and flammable liquid (3) are both red with a flame. Toxic gas (2.3) and toxic (6.1) both have a skull on white. The **number** in the bottom corner tells them apart.","**Class 2 splits into three:** **2.1** burns, **2.2** doesn't burn and isn't toxic, **2.3** is toxic."],d:()=>`<div class="lblg">${["1","2.1","2.2","2.3","3","4.1","4.2","4.3","5.1","5.2","6.1","6.2","7","8","9"].map(k=>pxFig(pxLabel(k),`<b>${k}</b> ${ADCM[k]}`)).join("")}</div>`,q:["A label is white on top and red below, with a flame. What is it?","4.2, heats up and lights in air","4.1, a flammable solid","5.2, an organic peroxide","4.3, gives off gas when wet","White over red is 4.2. 4.1 has red and white stripes, 5.2 is red over yellow, and 4.3 is blue."]});
+ED.add("adcls","Know them by sight",{h:"What's in each class",p:["Learn one everyday example of each. It makes the rest easier to remember."],d:()=>TBL(["Class","Everyday example"],[["1","Fireworks"],["2.1 · 2.2 · 2.3","Propane · nitrogen · chlorine"],["3","Petrol, paint"],["4.1 · 4.2 · 4.3","Matches · charcoal · sodium"],["5.1 · 5.2","Ammonium nitrate fertiliser · organic peroxide, often kept cold"],["6.1 · 6.2","Pesticide · clinical waste"],["7","Medical isotopes"],["8","Battery acid"],["9","Lithium batteries"]],"An example of each class"),q:["A lab sends a drum of sodium. Which class is it?","4.3, it gives off gas in water","4.2, it heats up in air","8, it's corrosive","5.1, it feeds a fire","Sodium reacts with water and gives off a gas that burns."]});
+ED.para("adexp","Vehicles, loads and marking","**Your card:** explosives need the **class 1 module**, at least **6 hours**.");
+ED.para("adexp","On the road","**A small fire that's nowhere near the load**, in a wheel or the engine: put it out if it's safe. If it gets close to the explosives, leave it and get away.");
+ED.sum("adexp",["Class 1 module","At least 6 hours"]);
+ED.add("adgas","Types of gas",{h:"The gases you'll meet",p:["**Compressed:** still a gas in the cylinder. **Liquefied:** under pressure it turns to liquid. **Refrigerated:** kept so cold that it's a liquid. **Dissolved:** acetylene, soaked into a filling inside the cylinder.","**Where a leak goes** matters as much as what it is. Heavy gases collect in cellars, pits and drains. Light ones rise and collect under a roof."],d:()=>TBL(["Gas","Label","How it travels","If it leaks"],[["Propane, butane","2.1","Liquefied","Sinks"],["Acetylene","2.1","Dissolved","About the same as air"],["Hydrogen","2.1","Compressed","Rises"],["Nitrogen, oxygen, argon","2.2","Compressed, or refrigerated","Pushes the air out (oxygen feeds a fire)"],["Carbon dioxide","2.2","Liquefied","Sinks"],["Chlorine","2.3","Liquefied","Sinks"],["Ammonia","2.3","Liquefied","Rises"]],"Common gases"),q:["A chlorine cylinder leaks near an open cellar. Where does the gas go?","Down into the cellar","Straight up and away","It stays by the cylinder","Into the nearest open window upstairs","Chlorine is heavier than air, so it sinks and collects low down."]});
+ED.para("adgas","Flammability limits and PPE","**Cold burns:** warm the skin **gently**. Don't rub it, and don't use strong heat. Then get medical help.","**Somebody's collapsed in a store** where gas has leaked: don't follow them in. Raise the alarm and let air in.");
+ED.swap("adflm","Ignition, water and volatility","**Flammability limits:**","**Flammability limits:** vapour burns only between its lower and upper limits in air. Below the lower one it's **too weak**. Above the upper one it's **too rich**, but open the drum and it mixes with air, so it can light.");
+ED.swap("adsol","4.2 and 4.3","**4.2 spontaneously","**4.2 spontaneously combustible:** heats up in air and can light with no spark: charcoal, activated carbon, white phosphorus, untreated **fish meal**. **Pyrophoric** ones light within minutes. Label: white over red, with a flame.");
+ED.swap("adsol","4.2 and 4.3","**4.3 dangerous","**4.3 dangerous when wet:** gives off flammable gas in contact with water: sodium, potassium, **lithium metal**, calcium carbide (gives acetylene). Label: blue with a flame.");
+ED.para("adox","5.2: organic peroxides","**A splash in the eye:** rinse at once with plenty of water, keep rinsing, and get medical help.");
+ED.para("adtox","Precautions","**The partition** has to be at least **as high as the toxic packages**. Half height isn't enough.","**The escape mask is for getting out.** It isn't for going back in to stop a leak.");
+ED.para("adrad","Packages, labels and limits","**Exclusive use** means one sender has the whole vehicle to itself, and all the loading and unloading is done the way that sender says.");
+ED.para("adrad","Loading, journeys and incidents","**Your card:** class 7 needs its own module, at least **6 hours**.");
+ED.sum("adrad",["Class 7 module","At least 6 hours"]);
+ED.add("adcor","Reactions",{h:"Acid or alkali?",p:["You need to know which is which, because the two mustn't stand side by side.","**Acid and bleach** is the worst mix. It makes **chlorine gas**."],d:()=>TBL(["Acids","Alkalis"],[["Sulphuric acid","Caustic soda (sodium hydroxide)"],["Hydrochloric acid","Potassium hydroxide"],["Nitric acid","Bleach (hypochlorite)"],["Battery acid",""]],"Keep the two columns apart"),q:["Which of these can't stand next to drums of hydrochloric acid?","Bleach","Battery acid","Bags of sand","Nitric acid","Bleach is an alkali, and with acid it gives off chlorine."]});
+ED.para("adcor","Precautions and first aid","**How long is long?** At least **20 minutes**, and take contaminated clothing off while you rinse. Never put an alkali on an acid burn, or the other way round.");
+ED.para("adblk","Containers and marking","**Packages in an ordinary lorry** are different: plain orange plates front and back, and no placards (unless it's class 1 or 7).","**Before the next load:** clean out what's left of the last one. That matters most if the next load is food or animal feed.");
+ED.para("adplt","Hazard identification numbers and GB codes","**Three to learn as they are:** **20** a gas with no extra danger, **22** a very cold gas that can suffocate you, **90** harmful to the environment.");
+ED.para("addoc","The transport document","**Something's wrong or missing?** The load waits until the **consignor** corrects it. You don't change it yourself.");
+ED.para("adtun","Tunnel categories","**Two products on board?** The **stricter** code decides for the whole lorry.");
+ED.para("ademg","General actions","**Uphill as well as upwind**, if you can. Heavy vapour and spilt liquid both run downhill.");
+ED.para("adtnk","Tank types and training","**IBCs on a lorry are packages,** not tanks, so they don't need the tanks module.");
+ED.para("adtnk","Loading, unloading and empty tanks","**The earth lead** goes on **first** and comes off **last**.");
+ED.para("adtop","Filling and discharge","**Wrong hose on?** Shut the valves and stop before anything mixes. Then ring your office.");
+{const x=KF.find(f=>f[0]==="adflm"&&f[1]==="HIN for a flammable gas");if(x)x[0]="adplt"}
+
+ED.para("adgas","Carrying cylinders","**Why upright?** On its side, the liquid can reach the valve, and liquid escapes far faster than gas.");
+ED.swap("adload","Rules on the vehicle","**Engine off**","**Engine off** while loading and unloading, unless it powers pumps or other equipment. It's a source of ignition, the same as a cigarette.");
+
+// ---------- DGSA: mostly the ADR sub-section numbers the exam wants ----------
+ED.para("dgrep","Occurrence reports (1.8.5)","**References:** who reports is in **1.8.5.1**, what counts is in **1.8.5.3**, the form is in **1.8.5.4**.","**Pollution has its own regulator:** the **Environment Agency** in England, **SEPA** in Scotland, **Natural Resources Wales** in Wales. An injury to a worker goes to **HSE** under RIDDOR. None of these replaces the DfT report.");
+ED.sum("dgrep",["Pollution","EA (England) · SEPA (Scotland) · NRW (Wales)"]);
+ED.para("dgdut","Everyone (1.4.1)","**References:** avoiding foreseeable harm is **1.4.1.1**. Telling the emergency services is **1.4.1.2**.");
+ED.para("dgdut","Carrier (1.4.2.2)","**On the road:** if a fault that could affect safety turns up during the journey, the load is stopped as soon as it safely can be (**1.4.2.2.4**).");
+ED.para("dgsec","General provisions for everyone (1.10.1, 1.10.2)","**Reference for photo ID:** 1.10.1.4.");
+ED.para("dgsec","The security plan (1.10.3.2)","**Reference for the eight parts:** 1.10.3.2.2.");
+ED.para("dgc12","States of gas and classification codes","**Compressed:** still wholly gas at **-50°C**, however hard it's squeezed.","**Liquefied, high pressure:** critical temperature above **-50°C** and up to **+65°C**. **Liquefied, low pressure:** above **+65°C**. (The critical temperature is the point above which pressure alone can't turn it to liquid.)");
+ED.sum("dgc12",["Compressed or liquefied","Wholly gas at -50°C · high pressure up to +65°C · low pressure above it"]);
+ED.para("dgc34","Classes 4.2 and 4.3","**References:** class 4.2 is in **2.2.42.1** and class 4.3 in **2.2.43.1**.");
+ED.para("dgc56","Class 6.2 infectious substances","**Reference:** 2.2.62.1.");
+ED.para("dgpkg","IBCs and large packagings","**Out of date?** An IBC can't be filled and sent once its inspection date has passed (**4.1.2.2**). One filled **before** the date can still travel for up to **3 months** after it.");
+ED.para("dglq","LQ marks and information","**References:** LQ packages in an overpack **3.4.11**. The size of the mark on the vehicle **3.4.15** (250 x 250 mm).");
+ED.para("dglq","Excepted quantities (Chapter 3.5)","**Reference for the table of E codes:** 3.5.1.2.");
+ED.para("dgblk","When bulk is allowed (7.3.1)","**References:** when bulk is allowed is **7.3.1.1**. The VC codes are in **7.3.3**.");
+ED.para("dgplc","Placards (5.3.1)","**Reference for containers, all four sides:** 5.3.1.2.");
+ED.para("dgplc","Orange plates (5.3.2)","**Reference for numbered plates on tanks:** 5.3.2.1.2.");
+ED.para("dgplc","Hazard identification numbers","**Reference for what the digits mean:** 5.3.2.3.");
+ED.para("dgdoc","Extra wording for special cases","**Reference for ENVIRONMENTALLY HAZARDOUS:** 5.4.1.1.18.");
+ED.para("dgdoc","Instructions in writing (5.4.3)","**Reference for handing them over before departure:** 5.4.3.2.");
+ED.para("dgthr","Small loads (1.1.3.6)","**References:** the table of limits is **1.1.3.6.3** and the sum for a mixed load is **1.1.3.6.4**.");
+ED.para("dgthr","What still applies under 1.1.3.6","**Reference:** 1.1.3.6.2.");
+ED.add("dgveh","Explosives vehicles and limits (V2, 7.5.5.2)",{h:"Explosives: who can share, and stops",p:["The loading rules get a topic of their own next. This is what you need to plan an explosives load.","**With other explosives (7.5.2.2):** groups **C, D and E** can go together. **S** can go with every group except **A and L**. **B with D** (detonators with blasting explosives) needs a separation approved by the authority.","**With other classes (7.5.2.1):** only **1.4S** can share with drums of paint, acid and so on.","**Stopping (8.5 S1):** at least **50 m** between explosives vehicles. Unloading in a public place outside a built-up area: tell the authority first.","**Supervised (8.4):** 1.1, 1.2, 1.5 and 1.3C in **any amount**. Other 1.3, 1.4 and 1.6 over **50 kg**. Not 1.4S.","**The driver (8.2.1.4)** needs the **class 1** course on the card as well."],q:["Can 1.4G fireworks share a lorry with drums of acid?","No, only 1.4S may","Yes, 1.4 is low risk","Yes, if they're 0.8 m apart","Only if there's under 50 kg","The letter decides. Group S can share with other classes. Group G can't."]});
+ED.para("dgveh","Approval and inspections (9.1.2, 9.1.3)","**Reference for how long the certificate lasts:** 9.1.3.4.");
+ED.para("dgveh","Equipment (8.1.5)","**References:** the kit every lorry carries is **8.1.5.2**. The extra kit for some labels, such as masks, is **8.1.5.3**.");
+ED.para("dgload","Cleaning after unloading (7.5.8)","**Reference:** 7.5.8.1.");
+ED.para("dgops","Tunnel categories (1.9.5)","**Reference for what each category means:** 1.9.5.2.2.");
+ED.para("dgops","Tunnel restriction codes (8.6)","**References:** the strictest code covering the whole load is **8.6.3.2**. The table of codes is in **8.6.4**.");
+ED.para("dgemg","Equipment, and how it's used","**By label:** eye rinse for everything except classes **1 and 2**. A 5.1 label on an oxygen cylinder brings it back in. Escape masks only for **2.3 and 6.1**. Shovel, drain seal and container for **3, 4.1, 4.3, 8 and 9**, and only if it's a solid or a liquid.");
+
+// ---------- Transport Manager ----------
+ED.para("wt","What counts","**Two that get missed:** driving your own car to collect a lorry from somewhere other than the depot is **other work**. So is driving **off the public road**, such as round a quarry.");
+ED.para("biz","Types of business","**No partnership agreement?** The Partnership Act 1890 shares the profits **equally**, whoever did more or put more in.","**Public limited company (plc):** can sell shares to the public, and needs at least **£50,000** of share capital.");
+ED.para("biz","Contracts","**Does it have to be in writing?** Usually not. Some do, such as **hire purchase** and other consumer credit agreements.");
+ED.sum("biz",["No partnership deed","Equal shares, Partnership Act 1890"],["plc","At least £50,000 share capital"]);
+ED.para("cost","Cost per day and per mile","**Fuel:** the price of a gallon ÷ miles per gallon. At £6.80 a gallon and 8 mpg, that's **85p a mile**. A gallon is about 4.55 litres.","**Tyres:** the price of a set ÷ the miles it lasts. £4,000 over 80,000 miles is **5p a mile**.");
+ED.para("ins","How insurance works","**Third party only** pays for other people's injuries and damage. If your own van is stolen or wrecked, it pays you **nothing**.");
+ED.para("carr","Conditions of carriage","**Goods in transit insurance** covers the load. The law doesn't make you have it, but most customers will.");
+ED.para("cust","Saying no","**Too heavy is a no as well.** 26 tonnes of steel won't go on an 18-tonne lorry, whatever they'll pay. Offer the right vehicle.");
+ED.para("env","London and clean air zones","**Bradford** has one too: **£50** a day for a lorry that doesn't meet the standard.");
+ED.swap("dg","Classes, UN numbers and packing groups","Goods fall into","Goods fall into **9 classes**: 1 explosives, 2 gases, 3 flammable liquids, 4 flammable solids, 5 oxidisers and organic peroxides, 6 toxic and infectious substances, 7 radioactive, 8 corrosives, 9 miscellaneous (such as lithium batteries). Gases split again: **2.1** flammable, **2.2** not flammable or toxic, **2.3** toxic.");
+
+// ---------- Health and Safety ----------
+ED.swap("nbwp","Working in heat and cold","**Heat stress:**","**Heat stress:** heavy sweating, dizziness, cramps, poor concentration, fainting, then **heat stroke**, which is an emergency. Controls: ventilation, shade, cool water, more breaks, job rotation, lighter clothing and time to get used to it.");
+ED.swap("nbwp","Preventing slips and trips","**Cleaning:**","**Cleaning:** at quiet times, with the wet part **cordoned off**, signs out and dry mopping afterwards.");
+ED.swap("nbelec","Cables and competent people","**Extension leads:**","**Extension leads:** unwind them fully, because a lead that's wound up under load **overheats and can catch fire**. Don't plug one into another, and don't overload them.");
+ED.para("nblift","LOLER thorough examination","**Damaged sling or chain?** Out of use straight away, however light the load is. It isn't a job for later.");
+ED.para("nbssw","Permit-to-work","**An easy one to spot:** going inside a tank to clean it. That's a confined space, so it always needs a permit.");
+ED.para("env","Cutting emissions now","**Soft tyres** roll harder, so the engine burns more to keep them moving.");
+ED.para("ins","Drivers abroad","**What a GHIC won't pay for:** flying the driver home. That needs travel insurance, or the firm pays.");
 
 // generated by tools/job/assets.py: where things are in the office pictures, and where each lorry stands in the yard (percent)
 const TJHOT_L={"window": [40.33, 11.87, 28.48, 28.63], "hatch": [9.46, 16.68, 19.75, 32.43], "board": [72.85, 11.54, 20.41, 24.42], "keys": [28.78, 20.48, 10.05, 21.51], "cab": [82.4, 46.99, 11.53, 41.78], "frame": [30.71, 4.75, 5.53, 12.9], "clock": [51.86, -1.81, 5.58, 10.24], "mon": [18.61, 55.11, 19.17, 21.45], "phone": [56.81, 76.34, 8.61, 11.32], "tray": [73.55, 70.98, 12.97, 14.84], "note": [43.23, 85.25, 10.15, 10.39], "mug": [72.74, 84.39, 5.68, 8.37], "drawer": [61.9, 103.61, 16.41, 10.96]},TJHOT_P={"window": [9.92, 13.04, 49.55, 17.57], "hatch": [12.8, 37.56, 35.88, 18.54], "board": [64.09, 13.25, 29.61, 14.79], "keys": [53.35, 37.56, 18.01, 12.18], "cab": [77.92, 52.11, 19.82, 14.49], "frame": [80.6, 29.82, 11.06, 7.73], "clock": [67.49, 29.93, 11.14, 6.03], "mon": [10.72, 57.25, 31.66, 11.37], "phone": [58.19, 70.35, 14.25, 6.5], "tray": [79.74, 66.25, 19.39, 8.43], "note": [40.55, 77.51, 17.71, 6.44], "mug": [90.61, 76.24, 9.41, 4.58], "drawer": [36.34, 87.94, 27.31, 5.56]},TJYD={"night": {"02": [0.0, 34.33, 25.56, 48.56], "12": [78.5, 38.22, 21.5, 43.11], "11": [66.94, 34.22, 33.06, 47.67], "03": [0.0, 38.56, 30.19, 45.0], "04": [14.56, 34.11, 25.25, 47.0], "09": [62.0, 38.11, 21.12, 44.11], "08": [52.5, 31.56, 19.38, 49.33], "05": [29.31, 33.67, 17.5, 49.11], "07": [45.62, 34.33, 12.94, 48.33]}, "dawn": {"02": [0.0, 34.33, 25.56, 48.78], "12": [78.5, 38.22, 21.5, 42.67], "11": [67.75, 34.22, 32.0, 47.67], "03": [11.12, 38.56, 19.06, 45.0], "04": [14.56, 34.11, 25.25, 45.78], "09": [62.5, 38.11, 19.56, 43.22], "08": [52.5, 31.56, 15.75, 50.44], "05": [32.94, 33.67, 13.88, 48.78], "07": [44.75, 34.33, 13.5, 48.33]}, "day": {"02": [0.0, 34.33, 25.56, 48.56], "12": [78.5, 38.22, 20.62, 42.56], "11": [68.44, 34.22, 20.12, 47.56], "03": [11.81, 38.56, 18.38, 43.33], "04": [23.38, 34.11, 16.44, 44.44], "09": [62.81, 38.11, 15.25, 42.44], "08": [52.5, 31.56, 15.75, 50.56], "05": [33.12, 33.67, 13.69, 48.78], "07": [45.94, 34.33, 11.5, 46.89]}},TJWK={"artic_n": {"w": 2394, "h": 651, "f": {"tyre": [0.7667, 0.7, 0.0689, 0.2531, 0.8011, 0.8265], "nut": [0.2389, 0.7143, 0.0611, 0.2245, 0.2694, 0.8265], "curt": [0.5278, 0.3776, 0.1056, 0.3878, 0.5806, 0.5714], "cap": [0.1544, 0.7102, 0.0689, 0.2531, 0.1889, 0.8367]}}, "artic_o": {"w": 2394, "h": 651, "f": {"tyre": [0.1644, 0.7, 0.0689, 0.2531, 0.1989, 0.8265], "nut": [0.7, 0.7143, 0.0611, 0.2245, 0.7306, 0.8265], "curt": [0.3667, 0.3776, 0.1056, 0.3878, 0.4194, 0.5714], "cap": [0.7767, 0.7102, 0.0689, 0.2531, 0.8111, 0.8367]}}, "artic_r": {"w": 900, "h": 820, "f": {"light": [0.6046, 0.6157, 0.19, 0.2085, 0.6996, 0.72], "plate": [0.3988, 0.6147, 0.2, 0.2195, 0.4988, 0.7244], "door": [0.3583, 0, 0.52, 0.7827, 0.6183, 0.3827]}}, "artic_f": {"w": 900, "h": 820, "f": {"lamp": [0.5902, 0.6388, 0.17, 0.1866, 0.6752, 0.7321], "mirr": [0.1458, 0.2865, 0.21, 0.2305, 0.2508, 0.4018], "screen": [0.4433, 0.2598, 0.26, 0.2854, 0.5733, 0.4025]}}, "rigid_n": {"w": 1622, "h": 651, "f": {"tyre": [0.7402, 0.7, 0.1016, 0.2531, 0.791, 0.8265], "nut": [0.6352, 0.7143, 0.0902, 0.2245, 0.6803, 0.8265], "curt": [0.5656, 0.3776, 0.1557, 0.3878, 0.6434, 0.5714], "cap": [0.3057, 0.7102, 0.1016, 0.2531, 0.3566, 0.8367]}}, "rigid_o": {"w": 1622, "h": 651, "f": {"tyre": [0.1582, 0.7, 0.1016, 0.2531, 0.209, 0.8265], "nut": [0.2746, 0.7143, 0.0902, 0.2245, 0.3197, 0.8265], "curt": [0.2787, 0.3776, 0.1557, 0.3878, 0.3566, 0.5714], "cap": [0.5926, 0.7102, 0.1016, 0.2531, 0.6434, 0.8367]}}, "rigid_r": {"w": 900, "h": 820, "f": {"light": [0.6046, 0.6496, 0.19, 0.2085, 0.6996, 0.7538], "plate": [0.3988, 0.6492, 0.2, 0.2195, 0.4988, 0.7589], "door": [0.3583, 0, 0.52, 0.7827, 0.6183, 0.3827]}}, "rigid_f": {"w": 900, "h": 820, "f": {"lamp": [0.5902, 0.6388, 0.17, 0.1866, 0.6752, 0.7321], "mirr": [0.1458, 0.2865, 0.21, 0.2305, 0.2508, 0.4018], "screen": [0.4433, 0.2598, 0.26, 0.2854, 0.5733, 0.4025]}}};
@@ -32872,7 +32963,7 @@ try{window.__tj.dr={deal:drDeal,ans:drAns,line:drLine,pack:drPack,entry:drEntry,
 // ---------- One game, The Job (#job), and keeping the app up to date. Transport Boss (#game) and The Yard (/idle/) are still in the repo but nothing links to them. ----------
 function gmSub(){try{return FD.qn?`Shift ${FD.qn+1} is ready. About 2 minutes.`:""}catch(e){}return ""}
 // An app kept open in the background never reloads by itself, so it can run an old copy for days. Look for a new one every time it comes back.
-const VERNOW="c3b51c8903";let verNew="",verAt=0;
+const VERNOW="ee0c50d6a2";let verNew="",verAt=0;
 const verShown=q=>{const x=document.querySelector(q);return !!x&&!x.hidden&&x.getClientRects().length>0};
 /* never in the middle of a quiz, lesson, video, game or something you're typing: a bar asks instead */
 const verBusy=()=>{if(window.__wel&&window.__wel.on())return false;const h=location.hash.slice(1).split("/")[0]||"today";return h==="game"||h==="tools"||h==="scenarios"||(h==="job"&&(!verShown(".tjti:not(.qk)")||verShown("#tjsch .tjsh2")))||/^#practise\/./.test(location.hash)||verShown("#v-session")||verShown("#vstage")||verShown("#vid")||verShown(".thmsh")||verShown(".mvsh")||h==="lesson"||/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||"")};

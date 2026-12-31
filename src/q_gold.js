@@ -157,7 +157,7 @@ const QG=[
 ["ops","Which of these belongs in the office, not in the cab?",["The lorry's V5C","The CMR note","The dangerous goods papers","The GMR"],"The V5C, test certificates, maintenance records and tachograph data stay at the office."]
 ];
 const QGA=[
-["adlaw","A drum leaks because the lid wasn't closed after filling. Whose duty was that?",["The filler's","The driver's","The carrier's","The consignee's"],"Packers, fillers and loaders have to pack, mark, label, fill and load properly."],
+["adlaw","A drum leaks because the lid wasn't closed after filling. Whose duty was that?",["The packer's","The driver's","The carrier's","The consignee's"],"The packer fills and closes drums and boxes. A 'filler' in ADR is whoever fills tanks and loose loads."],
 ["adexm","You leave with 1,140 points. After two drops you're down to 760. What can change?",["The small load exemption can apply to what's left","Nothing until the vehicle is empty","The plates stay on, but the card isn't needed","The packages no longer need labels"],"Once you're at 1,000 or below the exemption can apply. The packages never change: still approved, marked and labelled."],
 ["adexm","Your 700-point load inside GB has one box of explosives in it. What do you still need, that other small loads don't?",["The transport document","The plain orange plates front and back","Two drivers","A tank certificate"],"Inside GB small loads don't need the document, except explosives and radioactive material."],
 ["adsec","Which of these is high consequence, however little you carry?",["Toxic gas","Diesel","Paint","Battery acid"],"Toxic gases, 1.1, 1.2, 1.3C, 1.5 and 1.6 explosives, 6.1 packing group I and Category A infectious goods count in any amount."],
