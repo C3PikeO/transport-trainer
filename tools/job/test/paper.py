@@ -30,7 +30,7 @@ with sync_playwright() as p:
     for s in(3,4,5,6):
         J(base,s);J("()=>{__tj.TJ.ui.gt='st';__tj.TJ.ui.over='fgrow';__tj.tjPaint()}");t=txt();ok(f'line in Grow, stage {s}',('Full Paper 2 papers' in t or 'Pass a full Paper 2' in t)==(s>3),t[:300]);fit(f'grow {s}');ok(f'open only from stage 5 ({s})',bool(J("!!document.querySelector('[data-tj=fpl]')"))==(s>4))
     J(base,5);r0=J("__tj.fm.fmRate()")
-    J("()=>{__tj.TJ.ui.gt='st';__tj.TJ.ui.over='fgrow';__tj.tjPaint()}");tap('fpl');fit('list');shot('list');ok('nine firms',txt().count('Not started')==9,txt()[:400])
+    J("()=>{__tj.TJ.ui.gt='st';__tj.TJ.ui.over='fgrow';__tj.tjPaint()}");tap('fpl');fit('list');shot('list');ok('nine firms',txt().count('Not started')==18,txt()[:400])
     tot=0
     for n,P in enumerate(D):
         clk=n%2;mode=('good','blank','good','half','good')[n%5];tap('fpo:'+P['id']);fit('intro');n==0 and shot('intro');tap(f'fps:{clk}');fit('home')
@@ -82,5 +82,5 @@ with sync_playwright() as p:
     tap('fpo:a');tap('fps:1');u=J("__tj.FD.pa.used");g.wait_for_timeout(2300);ok('clock runs',1<=J("__tj.FD.pa.used")-u<=3);tap('fpx');u=J("__tj.FD.pa.used");g.wait_for_timeout(2200);ok('clock stops when you leave',J("__tj.FD.pa.used")==u);J("()=>{__tj.TJ.ui.gt='st';__tj.TJ.ui.over='fgrow';__tj.FD.pa.used=8098;__tj.tjPaint()}");tap('fpl');g.wait_for_timeout(3300);ok('time up message','2 h 15' in J("document.querySelector('#tj').innerText"));fit('over time');shot('over');ok('still open',tap('fpq:0'));tap('fph');tap('fpdrop');tap('fpdrop')
     # the last stage: test, then a paper, then every question, then every firm, then done
     J(base,6);seq=J("""()=>{const F=__tj.FD,S=__tj.paper.st(),k=[];F.g=__tj.GOL[6].length;const keep=S.p2;S.p2={};__tj.know.teach(__tj.TOP);k.push(__tj.fmStep().k);F.ts[6]=18;k.push(__tj.fmStep().k);__gd.TOP.slice(0,5).forEach(k=>__gd.gdItems(k).forEach(x=>__gd.GD().d[x.id]=99999));k.push(__tj.fmStep().t);__tj.TJ.ui.over='';__tj.tjPaint();k.push(document.querySelector('.ygoal').innerText);S.p2={a0:10,a1:10,a2:10};k.push(__tj.fmStep().t);__gd.TOP.forEach(k=>__gd.gdItems(k).forEach(x=>__gd.GD().d[x.id]=99999));const q=S.q;__tj.know.fmQs().forEach(x=>q[x.id]=q[x.id]||[1,1,0,0,1]);k.push(__tj.fmStep().t);__tj.paper.P2.forEach(p=>[0,1,2].forEach(i=>S.p2[p.id+i]=10));k.push(__tj.fmStep().t);S.p2={a0:9,a1:10,a2:10};k.push(__tj.fmStep().t);return k}""");print(seq)
-    ok('order of the last steps',seq[0]=='test' and seq[1]=='gold' and seq[2]=='Pass a full Paper 2' and seq[4]=='Turn every topic gold' and seq[5]=='Pass every Paper 2 firm' and 'global brand' in seq[6] and seq[7]=='Pass a full Paper 2',seq);shot('goal');fit('goal bar')
+    ok('order of the last steps',seq[0]=='test' and seq[1]=='gold' and seq[2]=='Pass a full Paper 2' and seq[4]=='Turn every topic gold' and seq[5]=='Pass 9 Paper 2 firms' and 'global brand' in seq[6] and seq[7]=='Pass a full Paper 2',seq);shot('goal');fit('goal bar')
     print(W,H,'ALL PASS' if not bad and not er else 'PROBLEMS',bad,'errors',er[:3]);b.close()

@@ -53,10 +53,11 @@ with sync_playwright() as p:
             t=g.inner_text('.pdres .big');print(k,i,g.inner_text('.pdp h1'),t);ov(k+' done');shot(f'{k}{i}')
             if t!='100%':print('  NOT 100')
     print(g.evaluate("JSON.stringify(Object.entries(localStorage).filter(x=>x[1].includes('p2d')).map(x=>x[1].match(/\"p2d\":.*?\\]\\}\\}/)?.[0]))"))
-    for i in range(3,9):
+    for i in range(g.evaluate('__p2.P2.length')):
         g.goto(U+f'#practise/p2/{i}');g.wait_for_timeout(250);ov(f'case{i}')
-        if i==3:g.click('details.rh summary');shot('case')
+        if g.locator('details.rh summary').count():g.click('details.rh summary')
+        if i in(3,9,11):shot(f'case{i}')
         for t in range(1,4):
             g.click(f"[data-tab='{t}']");g.wait_for_timeout(80);g.click('#p2self');g.wait_for_timeout(80);g.evaluate("document.querySelectorAll('.p2m details').forEach(d=>d.open=true)");ov(f'case{i} q{t}')
-            if (i,t) in((3,1),(6,1)):shot(f'case{i}q{t}')
+            if (i,t) in((3,1),(6,1),(9,3),(13,1),(15,2),(17,3)):shot(f'case{i}q{t}')
     print('ERR',er[:4]);b.close()
