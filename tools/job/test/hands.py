@@ -266,7 +266,7 @@ with sync_playwright() as p:
     # ---- surprises
     J("()=>__tj.pk.spawn('gold')");g.wait_for_timeout(300);shot('gold');b0=J('()=>__tj.FD.b');tap('[data-tj=fpk]');no(J('()=>__tj.FD.b')>b0+500,'gold pays');J("()=>__tj.pk.spawn('rush')");g.wait_for_timeout(200);tap('[data-tj=fpk]');g.wait_for_timeout(200);shot('rush');tap('[data-tj=fpkgo]');no(hg('g.x3')==1,'rush opens the load');J('()=>__tj.hg.shut()');J('()=>__tj.pk.gone()')
     for i in range(12 if 'rare' in ONLY else 0):
-        J("()=>__tj.pk.spawn('rare')");r=J('()=>__tj.pk.cur()');no(r['k']=='rare',f'rare {i}: '+str(r))
+        J("i=>{__tj.FX.mlt=2027*12+i;__tj.pk.spawn('rare')}",i);r=J('()=>__tj.pk.cur()');no(r['k']=='rare',f'rare {i}: '+str(r))
         if i==11:no(r['r']=='gold','the golden one comes last')
         g.wait_for_timeout(250);
         if i==0:shot('rare')
