@@ -38,7 +38,7 @@ cos:{s:[
   b:["Quick check.","Within how long must a standard licence holder report a change of company name?"],
   f:["28 days.","It's a condition of a standard licence."]},
  {t:"end",h:"In brief",items:[["Articles: the rulebook. Memorandum: intent to form",1],["PSC: more than 25% of shares or votes",2],["Liquidation or bankruptcy: licence at risk",3],["A licence can't be transferred · report changes in 28 days",4]],btn:5,
-  b:["Quick recap.","The articles of association are the rulebook; the memorandum records the intent to form the company.","A person with significant control holds more than 25 percent of the shares or votes.","Liquidation or bankruptcy puts the operator licence at risk.","And a licence can't be transferred: report changes within 28 days.","Now try the lesson."]}
+  b:["Quick recap.","The articles of association are the rulebook; the memorandum records the intent to form the company.","A person with significant control holds more than 25 percent of the shares or votes.","Liquidation or bankruptcy puts the operator licence at risk.","And a licence can't be transferred: report changes within 28 days.","Now test yourself."]}
 ]},
 pay:{s:[
  {t:"title",h:"Payment methods and credit",sub:"Getting paid, the paperwork trail, and how to borrow",
@@ -64,7 +64,7 @@ pay:{s:[
   b:["Quick check.","With which form of finance do you own the lorry at the end?"],
   f:["Hire purchase.","With a lease or contract hire, it goes back."]},
  {t:"end",h:"In brief",items:[["Faster Payments: hours · BACS: 3 days",1],["Estimate can change; a quotation is fixed",2],["Credit note reduces; debit note adds",3],["HP: you own it · lease: you don't",4]],btn:5,
-  b:["Quick recap.","Faster Payments arrive in hours; BACS takes 3 working days.","An estimate can change; a quotation is a fixed price.","A credit note reduces an invoice; a debit note adds to it.","And with hire purchase you own the lorry at the end; with a lease you don't.","Now try the lesson."]}
+  b:["Quick recap.","Faster Payments arrive in hours; BACS takes 3 working days.","An estimate can change; a quotation is a fixed price.","A credit note reduces an invoice; a debit note adds to it.","And with hire purchase you own the lorry at the end; with a lease you don't.","Now test yourself."]}
 ]},
 tax:{s:[
  {t:"title",h:"Income tax, NI and road charges",sub:"Who pays what, and what the roads cost",
@@ -90,7 +90,7 @@ tax:{s:[
   b:["Quick check.","Which lorries pay the HGV Road User Levy?"],
   f:["12 tonnes or more, UK and foreign.","UK operators pay it with their vehicle tax."]},
  {t:"end",h:"In brief",items:[["Sole trader: Self Assessment · company: Corporation Tax",1],["Employer NI: 15% above £5,000",2],["HGV levy: 12 t and over",3],["International freight: zero-rated",4]],btn:5,
-  b:["Quick recap.","Sole traders pay through Self Assessment; companies pay Corporation Tax.","Employer National Insurance is 15 percent above £5,000 a year.","The HGV levy applies from 12 tonnes.","And international freight transport is zero-rated for VAT.","Now try the lesson."]}
+  b:["Quick recap.","Sole traders pay through Self Assessment; companies pay Corporation Tax.","Employer National Insurance is 15 percent above £5,000 a year.","The HGV levy applies from 12 tonnes.","And international freight transport is zero-rated for VAT.","Now test yourself."]}
 ]},
 ved:{s:[
  {t:"title",h:"Vehicle tax, plating and type approval",sub:"From a new chassis to a legal, taxed lorry",
@@ -116,7 +116,7 @@ ved:{s:[
   b:["Quick check.","You fit a third axle to a plated rigid lorry. When must DVSA know?"],
   f:["Before it's used on the road.","It's a notifiable alteration: send a VTG10 first."]},
  {t:"end",h:"In brief",items:[["Approved as complete or completed before registration",1],["Ministry plate: the legal weights",2],["Notifiable alterations: VTG10 before use",3],["SORN: no tax, off the road",4]],btn:5,
-  b:["Quick recap.","A goods vehicle must be approved as complete, or completed, before it's registered.","The Ministry plate shows the legal plated weights.","Notifiable alterations must be reported on a VTG10 before the lorry is used.","And a SORN stops the tax, as long as it stays off the road.","Now try the lesson."]}
+  b:["Quick recap.","A goods vehicle must be approved as complete, or completed, before it's registered.","The Ministry plate shows the legal plated weights.","Notifiable alterations must be reported on a VTG10 before the lorry is used.","And a SORN stops the tax, as long as it stays off the road.","Now test yourself."]}
 ]},
 staff:{s:[
  {t:"title",h:"Employment rights and safety at work",sub:"The rules that changed in 2026, and the ones that didn't",
@@ -143,7 +143,7 @@ staff:{s:[
   b:["Quick check.","25 drivers at one depot face redundancy. What's the minimum consultation?"],
   f:["30 days.","20 to 99 redundancies need at least 30 days."]},
  {t:"end",h:"In brief",items:[["Paternity and parental leave: day one (April 2026)",1],["Unfair dismissal: 6 months from 1 January 2027",2],["Consultation: 30 days for 20–99, 45 for 100+",3],["9 protected characteristics",4]],btn:5,
-  b:["Quick recap.","Paternity and unpaid parental leave have been day-one rights since April 2026.","Unfair dismissal needs 6 months' service from the first of January 2027.","Collective consultation is 30 days for 20 to 99 redundancies, and 45 for 100 or more.","And the Equality Act has 9 protected characteristics.","Now try the lesson."]}
+  b:["Quick recap.","Paternity and unpaid parental leave have been day-one rights since April 2026.","Unfair dismissal needs 6 months' service from the first of January 2027.","Collective consultation is 30 days for 20 to 99 redundancies, and 45 for 100 or more.","And the Equality Act has 9 protected characteristics.","Now test yourself."]}
 ]},
 load:{s:[
  {t:"title",h:"Load securing and combined transport",sub:"Keep the load on the lorry, and the lorry on the train",
@@ -167,7 +167,7 @@ load:{s:[
   b:["Quick check.","Only the trailer goes on the ferry. What is it?"],
   f:["Unaccompanied Ro-Ro.","No tractor unit or driver travels with it."]},
  {t:"end",h:"In brief",items:[["Restraint: 100% forward, 50% sides and rear",1],["Block first, then lash",2],["Part-unloading can overload an axle",3],["Piggy-back: trailers · rolling highway: whole lorry",4]],btn:5,
-  b:["Quick recap.","The restraint must hold the full weight forwards, and half to the sides and rear.","Block the load first, then lash it.","Part-unloading can overload an axle.","And piggy-back carries trailers, while a rolling highway carries whole lorries.","Now try the lesson."]}
+  b:["Quick recap.","The restraint must hold the full weight forwards, and half to the sides and rear.","Block the load first, then lash it.","Part-unloading can overload an axle.","And piggy-back carries trailers, while a rolling highway carries whole lorries.","Now test yourself."]}
 ]},
 eur:{s:[
  {t:"title",h:"Traffic rules in the UK and Europe",sub:"Where to park, when to drive, and how fast",
@@ -193,7 +193,7 @@ eur:{s:[
   b:["Quick check.","When does France's weekend ban for lorries over 7.5 tonnes start?"],
   f:["Saturday at 10 at night.","It runs until 10 on Sunday night."]},
  {t:"end",h:"In brief",items:[["Over 7.5 t: no verge or footway parking",1],["Double red lines: no stopping ever",2],["London LLCS: over 18 t, nights and weekends",3],["France Sat 22:00 · Germany Sunday",4]],btn:5,
-  b:["Quick recap.","Lorries over 7.5 tonnes can't park on verges or footways.","Double red lines mean no stopping at any time.","The London Lorry Control Scheme covers lorries over 18 tonnes at night and weekends.","And France's weekend ban starts on Saturday night, Germany's on Sunday.","Now try the lesson."]}
+  b:["Quick recap.","Lorries over 7.5 tonnes can't park on verges or footways.","Double red lines mean no stopping at any time.","The London Lorry Control Scheme covers lorries over 18 tonnes at night and weekends.","And France's weekend ban starts on Saturday night, Germany's on Sunday.","Now test yourself."]}
 ]},
 ops:{s:[
  {t:"title",h:"Documents, data, Incoterms and budgets",sub:"The last pieces of the syllabus",
@@ -217,6 +217,6 @@ ops:{s:[
   b:["Quick check.","Spending less than budget is what kind of variance?"],
   f:["A favourable variance.","Adverse means worse than budget."]},
  {t:"end",h:"In brief",items:[["Incoterms: EXW FCA CPT CIP DAP DPU DDP",1],["CPT and CIP: risk passes at the first carrier",2],["Driver carries licence, DQC and tacho card",3],["Adverse variance: worse than budget",4]],btn:5,
-  b:["Quick recap.","The seven Incoterms for any mode are E X W, F C A, C P T, C I P, D A P, D P U and D D P.","Under C P T and C I P, risk passes at the first carrier.","The driver carries their licence, Driver C P C card and tachograph card.","And an adverse variance means worse than budget.","Now try the lesson."]}
+  b:["Quick recap.","The seven Incoterms for any mode are E X W, F C A, C P T, C I P, D A P, D P U and D D P.","Under C P T and C I P, risk passes at the first carrier.","The driver carries their licence, Driver C P C card and tachograph card.","And an adverse variance means worse than budget.","Now test yourself."]}
 ]}
 });

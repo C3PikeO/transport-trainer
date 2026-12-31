@@ -19,7 +19,7 @@ tmsys:{s:[
  {t:"quiz",h:"Quick check",art:"shop",q:"First morning in the job. Three lorries are overdue for inspection. What do you do?",o:[["Let them finish the week, then inspect",0],["Take them off the road until inspected",1]],
   b:["Quick check.","It's your first morning, and three lorries are overdue for inspection. What do you do?"],f:["Take them off the road until they're inspected.","Safe and legal today comes before the timetable."]},
  {t:"end",h:"In brief",items:[["Know the undertakings, and prove each one",1],["Specify within a month, if there's margin",2],["Daily, weekly, monthly, quarterly",3]],btn:4,
-  b:["Quick recap.","Know the promises on the licence, and be able to prove each one.","Specify a new vehicle within a month, but only if you have margin.","Run a daily, weekly, monthly and quarterly routine.","Now try the lesson."]}
+  b:["Quick recap.","Know the promises on the licence, and be able to prove each one.","Specify a new vehicle within a month, but only if you have margin.","Run a daily, weekly, monthly and quarterly routine.","Now test yourself."]}
 ]},
 visit:{s:[
  {t:"title",h:"DVSA visits and public inquiries",sub:"What they check, and how to be ready",art:"stop",chips:[["search","What sets off a visit",1],["list","What they look at",2],["shield","What happens next",3]],
@@ -41,7 +41,7 @@ visit:{s:[
  {t:"quiz",h:"Quick check",art:"yard",q:"A friend's operator licence hasn't come through. Can he run one lorry on yours for two weeks?",o:[["Yes, if you check the lorry first",0],["No, he'd be unlicensed",1]],
   b:["Quick check.","A friend's operator licence hasn't come through yet. Can he run one lorry on yours for two weeks?"],f:["No. He'd be operating without a licence, and so would the lorry.","It could be impounded, and your own licence would be at risk."]},
  {t:"end",h:"In brief",items:[["Audit yourself before DVSA does",1],["Fix the cause, not just the defect",2],["Bring dated proof of change",3]],btn:4,
-  b:["Quick recap.","Audit yourself before DVSA does.","Fix the cause, not just the defect.","And if you're called to an inquiry, bring dated proof of change.","Now try the lesson."]}
+  b:["Quick recap.","Audit yourself before DVSA does.","Fix the cause, not just the defect.","And if you're called to an inquiry, bring dated proof of change.","Now test yourself."]}
 ]},
 incid:{s:[
  {t:"title",h:"Crime, drugs and disruption",sub:"The days that test everything at once",art:"crash",chips:[["alert","Drugs and serious crashes",1],["shield","Freight crime and cyber attack",2],["again","Keeping the business running",3]],
@@ -61,7 +61,7 @@ incid:{s:[
  {t:"chain",h:"Business continuity",art:"plan",items:[["What could stop us?","the depot, the IT, fuel, key people",1],["Who does what?","names and phone numbers",2],["What's the fallback?","a paper plan, a hire firm, a deputy",3],["Test it","at least once a year",4]],
   b:["Business continuity means deciding now how you'd cope.","Ask what could stop you: losing the depot, the software, fuel, or one key person.","Write down who does what.","Agree the fallback, like a paper plan or a trained deputy.","And test it at least once a year."]},
  {t:"end",h:"In brief",items:[["A policy everyone's signed",1],["People first, then evidence",2],["Check who you're dealing with",3],["Have a fallback, and test it",4]],btn:5,
-  b:["Quick recap.","Have a drug and alcohol policy that everyone's signed.","After a crash, people come first, then the evidence.","Always check who you're really dealing with.","And have a fallback that you've tested.","Now try the lesson."]}
+  b:["Quick recap.","Have a drug and alcohol policy that everyone's signed.","After a crash, people come first, then the evidence.","Always check who you're really dealing with.","And have a fallback that you've tested.","Now test yourself."]}
 ]},
 agy:{s:[
  {t:"title",h:"Agency, self-employed and TUPE",sub:"The people you use, but may not employ",art:"talk",chips:[["users","Agency drivers",1],["user","The self-employed question",2],["arrow","When staff transfer",3]],
@@ -81,7 +81,7 @@ agy:{s:[
  {t:"quiz",h:"Quick check",art:"deal",q:"You win a contract that has 9 drivers working only on it. Do they have to reapply for their jobs?",o:[["Yes, you're a new employer",0],["No, they usually transfer to you",1]],
   b:["Quick check.","You win a contract from another haulier. 9 drivers work only on that contract. Do they have to reapply for their jobs?"],f:["No. Under TUPE they usually transfer to you, on their existing terms.","Dismissing them because of the transfer would be automatically unfair."]},
  {t:"end",h:"In brief",items:[["Agency driver: your responsibility",1],["Self-employed: look at the reality",2],["TUPE: people move, the licence doesn't",3]],btn:4,
-  b:["Quick recap.","An agency driver in your lorry is your responsibility.","Whether someone's self-employed depends on how they really work.","And under TUPE the people transfer, but the licence doesn't.","Now try the lesson."]}
+  b:["Quick recap.","An agency driver in your lorry is your responsibility.","Whether someone's self-employed depends on how they really work.","And under TUPE the people transfer, but the licence doesn't.","Now test yourself."]}
 ]}
 });
 /* new border facts for the International video */

@@ -30,7 +30,7 @@ adlaw:{s:[
  {t:"vs",h:"Training and advice",a:["Training","Everyone involved","General, job-specific and safety · records kept",1],c:["DGSA","The firm's adviser","Monitors compliance · annual report",2],
   b:["Two more duties.","Everyone involved must be trained for their role, and the employer keeps records.","And most firms must appoint a Dangerous Goods Safety Adviser, who monitors compliance and writes an annual report."]},
  {t:"end",h:"In brief",items:[["ADR 2027 from 1 Jan 2027 · GB: CDG 2009",1],["Consignor, packer, loader, carrier, driver, unloader",2],["Carrier checks and gives the instructions in writing",3],["Everyone trained · DGSA advises",4]],btn:5,
-  b:["Quick recap.","ADR 2027 applies from January 2027, and CDG applies it inside Great Britain.","Every role in the chain has duties.","The carrier checks the load and gives the instructions in writing.","Everyone is trained, and a D G S A advises the firm.","Now try the lesson."]}
+  b:["Quick recap.","ADR 2027 applies from January 2027, and CDG applies it inside Great Britain.","Every role in the chain has duties.","The carrier checks the load and gives the instructions in writing.","Everyone is trained, and a D G S A advises the firm.","Now test yourself."]}
 ]},
 adcard:{s:[
  {t:"title",h:"Your ADR card",sub:"The course, the exams and keeping it valid",chips:[["book","The modules",1],["target","The exams",2],["idc","The card",3],["rev","Refreshers",4]],
@@ -48,7 +48,7 @@ adcard:{s:[
  {t:"quiz",h:"Quick check",q:"Your card expires in 6 months and you pass the refresher. When does the new one expire?",o:[["5 years after the old expiry date",1],["5 years from today",0],["4 years from today",0]],
   b:["One more.","Your card expires in 6 months and you pass the refresher. When does the new one expire?"],f:["5 years after the old expiry date.","Passing within the last year keeps your date."]},
  {t:"end",h:"In brief",items:[["Core 9 h · tanks 7 h 30 · classes 1 and 7 6 h",1],["Resit within 16 weeks",2],["5 years · refresher from 1 year before",3],["Exam 2+ weeks before expiry",4]],btn:5,
-  b:["Quick recap.","Core is 9 hours, tanks 7 and a half, and classes 1 and 7 are 6 hours each.","Resit a failed module within 16 weeks.","The card lasts 5 years, and the refresher can start a year before.","Take the refresher exam at least 2 weeks before expiry.","Now try the lesson."]}
+  b:["Quick recap.","Core is 9 hours, tanks 7 and a half, and classes 1 and 7 are 6 hours each.","Resit a failed module within 16 weeks.","The card lasts 5 years, and the refresher can start a year before.","Take the refresher exam at least 2 weeks before expiry.","Now test yourself."]}
 ]},
 adexm:{s:[
  {t:"title",h:"Small loads and exemptions",sub:"When most of ADR doesn't apply",chips:[["calc","The 1,000-point rule",1],["check","What still applies",2],["box","Limited quantities",3],["doc","Excepted quantities",4]],
@@ -68,7 +68,7 @@ adexm:{s:[
  {t:"list",h:"Excepted quantities",items:[["Tiny amounts: codes E1 to E5",1,"box"],["E0 means not allowed",2,"x"],["EQ mark and a line on the document",3,"doc"]],
   b:["Excepted quantities are even smaller.","They're coded E1 to E5 in Table A.","E0 means the excepted quantity rules can't be used.","Packages carry the excepted quantity mark, and the document says so."]},
  {t:"end",h:"In brief",items:[["Quantity × multiplier ≤ 1,000",1],["Cat 1 × 50 · cat 2 × 3 · cat 3 × 1 · cat 0 never",2],["Still: training, 2 kg extinguisher, stowage",3],["LQ mark: over 12 t with more than 8 t",4]],btn:5,
-  b:["Quick recap.","Multiply each quantity by its category's multiplier, and stay at 1,000 or under.","Category 1 is times 50, category 2 times 3, category 3 times 1, and category 0 is never exempt.","You still need training, a 2 kilogram extinguisher and proper stowage.","And over 12 tonnes with more than 8 tonnes of L Q, show the L Q mark.","Now try the lesson."]}
+  b:["Quick recap.","Multiply each quantity by its category's multiplier, and stay at 1,000 or under.","Category 1 is times 50, category 2 times 3, category 3 times 1, and category 0 is never exempt.","You still need training, a 2 kilogram extinguisher and proper stowage.","And over 12 tonnes with more than 8 tonnes of L Q, show the L Q mark.","Now test yourself."]}
 ]},
 adsec:{s:[
  {t:"title",h:"Security and enforcement",sub:"Keeping dangerous goods out of the wrong hands",chips:[["lock","Security for all",1],["alert","High consequence goods",2],["shield","Roadside checks",3],["doc","Penalties",4]],
@@ -84,7 +84,7 @@ adsec:{s:[
  {t:"list",h:"Common faults",items:[["Plates showing on an empty vehicle",1,"alert"],["Out-of-date or unsealed extinguishers",2,"flame"],["Missing equipment",3,"box"],["Insecure loads",4,"truck"]],
   b:["The same faults come up again and again.","Orange plates left showing when the vehicle is empty.","Extinguishers out of date, or without a seal.","Missing equipment.","And insecure loads."]},
  {t:"end",h:"In brief",items:[["Everyone: security training · photo ID",1],["High consequence goods: security plan",2],["Serious faults: prohibition",3]],btn:4,
-  b:["Quick recap.","Everyone needs security training, and every crew member carries photo ID.","High consequence goods need a security plan.","Serious faults at a roadside check mean a prohibition.","Now try the lesson."]}
+  b:["Quick recap.","Everyone needs security training, and every crew member carries photo ID.","High consequence goods need a security plan.","Serious faults at a roadside check mean a prohibition.","Now test yourself."]}
 ]},
 adwst:{s:[
  {t:"title",h:"Waste, liability and other rules",sub:"The parts of the core module people forget",chips:[["doc","Dangerous waste",1],["truck","Waste carriers",2],["shield","Criminal and civil",3],["map","Other modes",4]],
@@ -101,7 +101,7 @@ adwst:{s:[
  {t:"stats",h:"Other transport modes",rowl:1,tiles:[["RID","rail",1,"blue","truck"],["IMDG","sea",2,"blue","map"],["ICAO","air",3,"blue","map"]],
   b:["ADR is one of a family of rules.","R I D covers rail.","The I M D G Code covers sea, and loads going by sea may be marked to it.","And the I Kay O technical instructions cover air."]},
  {t:"end",h:"In brief",items:[["UN 1263 WASTE PAINT, 3, II",1],["Two copies travel · records 1 year",2],["Criminal punishes · civil compensates",3],["RID rail · IMDG sea · ICAO air",4]],btn:5,
-  b:["Quick recap.","Waste is described with WASTE before the proper shipping name.","Two copies of the consignment note travel with it, and records are kept for a year.","Criminal law punishes; civil law compensates.","R I D is rail, I M D G is sea, and I Kay O is air.","Now try the lesson."]}
+  b:["Quick recap.","Waste is described with WASTE before the proper shipping name.","Two copies of the consignment note travel with it, and records are kept for a year.","Criminal law punishes; civil law compensates.","R I D is rail, I M D G is sea, and I Kay O is air.","Now test yourself."]}
 ]},
 adcls:{s:[
  {t:"title",h:"Classes, UN numbers and packing groups",sub:"The codes that drive everything else",chips:[["list","Nine classes",1],["hash","UN numbers",2],["chart","Packing groups",3],["book","Table A",4]],
@@ -120,7 +120,7 @@ adcls:{s:[
  {t:"list",h:"ADR Table A",items:[["Chapter 3.2: every UN number",1,"book"],["Class, packing group and labels",2,"list"],["Transport category and tunnel code",3,"map"],["Packaging, tank and special rules",4,"doc"]],
   b:["Everything about a substance is in ADR Table A.","It's in chapter 3.2, listed by UN number.","It gives the class, packing group and labels.","The transport category and the tunnel code.","And the packaging, tank and special rules."]},
  {t:"end",h:"In brief",items:[["9 classes · class number at the bottom of the label",1],["UN number + proper shipping name",2],["PG I high · II medium · III low",3],["Table A: chapter 3.2",4]],btn:5,
-  b:["Quick recap.","There are nine classes, and the class number sits at the bottom of the label.","Every entry has a UN number and a proper shipping name.","Packing group 1 is high danger, 2 medium, 3 low.","And Table A in chapter 3.2 has it all.","Now try the lesson."]}
+  b:["Quick recap.","There are nine classes, and the class number sits at the bottom of the label.","Every entry has a UN number and a proper shipping name.","Packing group 1 is high danger, 2 medium, 3 low.","And Table A in chapter 3.2 has it all.","Now test yourself."]}
 ]},
 adexp:{s:[
  {t:"title",h:"Class 1: explosives",sub:"The specialist module",chips:[["alert","Divisions",1],["list","Compatibility groups",2],["truck","Vehicles and loads",3],["shield","On the road",4]],
@@ -138,7 +138,7 @@ adexp:{s:[
  {t:"flow",h:"A fire reaches the load",q:"An explosives vehicle is on fire and it's spreading to the load.",br:[["Fight it","Never: the load can explode",1,"r"],["Get away","Raise the alarm, clear people, take hard cover",2,"ok"]],
   b:["What if fire reaches the load?","Never fight it: the load could explode.","Raise the alarm, keep people away, and take hard cover."]},
  {t:"end",h:"In brief",items:[["1.1 mass · 1.2 projection · 1.3 fire · 1.4 minor",1],["Group letter: what travels together · 1.4S lowest",2],["50 m in convoy and when unloading in public",3],["Never fight a fire in the load",4]],btn:5,
-  b:["Quick recap.","1 point 1 is mass explosion, 1 point 2 projection, 1 point 3 fire, and 1 point 4 minor.","The group letter decides what travels together, and 1 point 4 S is the lowest risk.","Keep 50 metres apart in convoy and when unloading in public.","And never fight a fire in the load.","Now try the lesson."]}
+  b:["Quick recap.","1 point 1 is mass explosion, 1 point 2 projection, 1 point 3 fire, and 1 point 4 minor.","The group letter decides what travels together, and 1 point 4 S is the lowest risk.","Keep 50 metres apart in convoy and when unloading in public.","And never fight a fire in the load.","Now test yourself."]}
 ]},
 adgas:{s:[
  {t:"title",h:"Class 2: gases",sub:"Pressure, cold, fire and suffocation",chips:[["gas","Types of gas",1],["alert","The hazards",2],["flame","Flammability",3],["shield","Carrying cylinders",4]],
@@ -156,7 +156,7 @@ adgas:{s:[
  {t:"list",h:"Carrying cylinders",items:[["Secure them; carry LPG upright",1,"lock"],["Valves closed and protected",2,"check"],["Never in the cab",3,"x"],["Closed van: WARNING NO VENTILATION OPEN WITH CAUTION",4,"alert"]],
   b:["Cylinders need care.","Secure them so they can't move, and carry L P G upright.","Keep valves closed and protected with caps or guards.","Never carry them in the cab, apart from extinguishers.","And in a closed, unventilated van, mark the doors: warning, no ventilation, open with caution."]},
  {t:"end",h:"In brief",items:[["2.1 flammable · 2.2 non-flammable · 2.3 toxic",1],["Compressed, liquefied, refrigerated, dissolved",2],["BLEVE · asphyxiation · cold burns",3],["Secure, upright, never in the cab",4]],btn:5,
-  b:["Quick recap.","2 point 1 is flammable, 2 point 2 non-flammable, 2 point 3 toxic.","Gases are compressed, liquefied, refrigerated or dissolved.","Watch for blevvys, asphyxiation and cold burns.","Secure cylinders, carry L P G upright, and never in the cab.","Now try the lesson."]}
+  b:["Quick recap.","2 point 1 is flammable, 2 point 2 non-flammable, 2 point 3 toxic.","Gases are compressed, liquefied, refrigerated or dissolved.","Watch for blevvys, asphyxiation and cold burns.","Secure cylinders, carry L P G upright, and never in the cab.","Now test yourself."]}
 ]},
 adflm:{s:[
  {t:"title",h:"Class 3: flammable liquids",sub:"Fuel, solvents and paints",chips:[["flame","Flash point",1],["chart","Packing groups",2],["drop","Vapour",3],["shield","Safe handling",4]],
@@ -174,7 +174,7 @@ adflm:{s:[
  {t:"list",h:"Safe handling",items:[["No smoking, no naked lights",1,"x"],["Engine off unless it drives the pump",2,"truck"],["Bond and earth against static",3,"bolt"],["Spill kit: shovel, drain seal, container",4,"box"]],
   b:["Handle them safely.","No smoking and no naked lights.","Engine off when loading and unloading, unless it drives the pump.","Bond and earth the tank to stop static sparks.","And carry the spill kit: shovel, drain seal and collecting container."]},
  {t:"end",h:"In brief",items:[["Flash point 60°C or less",1],["PG I: BP ≤ 35 · II: FP < 23 · III: FP 23-60",2],["Petrol 33/1203 · diesel 30/1202",3],["Vapour: heavy, invisible, flows to drains",4]],btn:5,
-  b:["Quick recap.","Class 3 has a flash point of 60 degrees or less.","Packing group 1 boils at 35 or less; 2 flashes below 23; 3 flashes from 23 to 60.","Petrol is 33 over UN 1203, and diesel 30 over UN 1202.","And the vapour is heavy, often invisible, and flows into drains.","Now try the lesson."]}
+  b:["Quick recap.","Class 3 has a flash point of 60 degrees or less.","Packing group 1 boils at 35 or less; 2 flashes below 23; 3 flashes from 23 to 60.","Petrol is 33 over UN 1203, and diesel 30 over UN 1202.","And the vapour is heavy, often invisible, and flows into drains.","Now test yourself."]}
 ]},
 adsol:{s:[
  {t:"title",h:"Class 4: flammable solids",sub:"Three very different dangers",chips:[["flame","4.1",1],["sun","4.2",2],["drop","4.3",3],["shield","Precautions",4]],
@@ -190,7 +190,7 @@ adsol:{s:[
  {t:"list",h:"Precautions",items:[["Keep dry and cool",1,"sun"],["Away from heat and ignition",2,"flame"],["Refuse damaged packages",3,"x"],["Spill kit for 4.1 and 4.3",4,"box"]],
   b:["The precautions follow from the hazards.","Keep packages dry and cool.","Away from heat and ignition sources.","Refuse damaged packages: a split sack can start a fire.","And carry the spill kit for 4 point 1 and 4 point 3."]},
  {t:"end",h:"In brief",items:[["4.1 burns easily · self-reactive · polymerising",1],["4.2 ignites in air",2],["4.3 gas with water: never use water",3]],btn:4,
-  b:["Quick recap.","4 point 1 burns easily, and includes self-reactive and polymerising substances.","4 point 2 ignites in air on its own.","4 point 3 gives off gas with water, so never use water.","Now try the lesson."]}
+  b:["Quick recap.","4 point 1 burns easily, and includes self-reactive and polymerising substances.","4 point 2 ignites in air on its own.","4 point 3 gives off gas with water, so never use water.","Now test yourself."]}
 ]},
 adox:{s:[
  {t:"title",h:"Class 5: oxidisers and peroxides",sub:"Fuel for fire, and fire in a box",chips:[["sun","5.1 oxidisers",1],["alert","5.2 organic peroxides",2],["clock","Temperature control",3],["shield","Precautions",4]],
@@ -206,7 +206,7 @@ adox:{s:[
  {t:"chain",h:"Temperature-controlled loads",items:[["Control temperature","highest safe level: act if it's passed",1],["Emergency temperature","start the emergency procedure",2],["SADT","violent decomposition can start",3]],
   b:["Some peroxides travel refrigerated.","Above the control temperature, act straight away: check the fridge and call for help.","At the emergency temperature, start the emergency procedure.","Beyond that lies the S A D T, where violent decomposition can start."]},
  {t:"end",h:"In brief",items:[["5.1 gives oxygen: keep from combustibles",1],["5.2: heat, friction, contamination",2],["Control → emergency → SADT",3],["Eye protection for 5.2",4]],btn:5,
-  b:["Quick recap.","Oxidisers release oxygen, so keep them away from combustibles.","Organic peroxides react to heat, friction and contamination.","Control temperature, then emergency temperature, then S A D T.","And wear eye protection with 5 point 2.","Now try the lesson."]}
+  b:["Quick recap.","Oxidisers release oxygen, so keep them away from combustibles.","Organic peroxides react to heat, friction and contamination.","Control temperature, then emergency temperature, then S A D T.","And wear eye protection with 5 point 2.","Now test yourself."]}
 ]},
 adtox:{s:[
  {t:"title",h:"Class 6: toxic and infectious",sub:"Harm you can't feel at first",chips:[["alert","6.1 toxic",1],["user","Routes in",2],["heart","6.2 infectious",3],["shield","Precautions",4]],
@@ -223,7 +223,7 @@ adtox:{s:[
  {t:"list",h:"Precautions",items:[["Away from food and feed: partition or 0.8 m",1,"x"],["Escape mask each for 6.1 loads",2,"gas"],["Careful putting on and taking off PPE",3,"hand"],["Sharps in rigid containers",4,"box"]],
   b:["The precautions are about keeping it out of people.","Keep class 6 away from food and animal feed: a partition, other packages, or at least 0.8 metres.","Carry an escape mask for each crew member with 6 point 1 loads.","Put on and take off P P E carefully, so you don't contaminate yourself.","And sharps go in rigid, puncture-proof containers."]},
  {t:"end",h:"In brief",items:[["6.1 toxic · 6.2 infectious",1],["Five routes in · acute or chronic",2],["2814 / 2900 Category A · 3373 Category B",3],["0.8 m from food",4]],btn:5,
-  b:["Quick recap.","6 point 1 is toxic; 6 point 2 is infectious.","There are five routes in, and effects are acute or chronic.","Category A is UN 2814 or UN 2900; Category B is UN 3373.","Keep at least 0.8 metres from food.","Now try the lesson."]}
+  b:["Quick recap.","6 point 1 is toxic; 6 point 2 is infectious.","There are five routes in, and effects are acute or chronic.","Category A is UN 2814 or UN 2900; Category B is UN 3373.","Keep at least 0.8 metres from food.","Now test yourself."]}
 ]},
 adrad:{s:[
  {t:"title",h:"Class 7: radioactive material",sub:"The specialist module",chips:[["atom","Radiation",1],["shield","Protection",2],["doc","Labels and limits",3],["alert","Incidents",4]],
@@ -241,7 +241,7 @@ adrad:{s:[
  {t:"chain",h:"After an incident",items:[["Keep people away","",1],["Don't touch damaged packages","",2],["Call the emergency services","follow the emergency plan",3],["Specialist help through NAIR","",4]],
   b:["If there's an incident.","Keep people away.","Don't touch damaged packages, and avoid contamination.","Call the emergency services and follow the emergency plan.","The police can call on specialist help through the nair scheme."]},
  {t:"end",h:"In brief",items:[["Alpha paper · beta thin metal · gamma lead",1],["Time, distance, shielding",2],["2 · 2 · 0.1 mSv/h · TI 50",3],["Keep away · NAIR",4]],btn:5,
-  b:["Quick recap.","Alpha is stopped by paper, beta by thin metal, gamma by lead or concrete.","Protect yourself with time, distance and shielding.","2 at the package, 2 at the vehicle, 0.1 at 2 metres, and a total transport index of 50.","In an incident, keep people away; specialist help comes through nair.","Now try the lesson."]}
+  b:["Quick recap.","Alpha is stopped by paper, beta by thin metal, gamma by lead or concrete.","Protect yourself with time, distance and shielding.","2 at the package, 2 at the vehicle, 0.1 at 2 metres, and a total transport index of 50.","In an incident, keep people away; specialist help comes through nair.","Now test yourself."]}
 ]},
 adcor:{s:[
  {t:"title",h:"Class 8: corrosives",sub:"Acids, alkalis and what they do",chips:[["drop","What they do",1],["alert","Reactions",2],["shield","Precautions",3],["heart","First aid",4]],
@@ -259,7 +259,7 @@ adcor:{s:[
  {t:"list",h:"Precautions and first aid",items:[["Upright, secured, acids apart from alkalis",1,"lock"],["Gloves and eye protection; eye rinse on board",2,"eye"],["Rinse with plenty of water, for a long time",3,"drop"],["Remove contaminated clothing",4,"hand"]],
   b:["Precautions and first aid.","Stow packages upright and secure, with acids apart from alkalis.","Wear gloves and eye protection, and carry eye rinse.","For any splash, rinse with plenty of water, for a long time.","And remove contaminated clothing."]},
  {t:"end",h:"In brief",items:[["Destroys skin, eyes and metal · can be delayed",1],["Acids and alkalis apart",2],["Never neutralise yourself",3],["Plenty of water, long time",4]],btn:5,
-  b:["Quick recap.","Corrosives destroy skin, eyes and metal, and effects can be delayed.","Keep acids and alkalis apart.","Never try to neutralise a spill yourself.","And rinse with plenty of water, for a long time.","Now try the lesson."]}
+  b:["Quick recap.","Corrosives destroy skin, eyes and metal, and effects can be delayed.","Keep acids and alkalis apart.","Never try to neutralise a spill yourself.","And rinse with plenty of water, for a long time.","Now test yourself."]}
 ]},
 admis:{s:[
  {t:"title",h:"Class 9: miscellaneous",sub:"Not a low-risk class",chips:[["bolt","Lithium batteries",1],["drop","Environment",2],["flame","Hot goods",3],["list","Others",4]],
@@ -277,6 +277,6 @@ admis:{s:[
   notes:[["Dead tree and fish mark · stop spills reaching drains",3,"info"]],
   b:["Two more groups.","Environmentally hazardous substances are UN 3077 for solids and UN 3082 for liquids.","Liquids carried hot are UN 3257.","Environmentally hazardous goods carry the dead tree and fish mark, so stop spills reaching drains."]},
  {t:"end",h:"In brief",items:[["3480 alone · 3481 with equipment · 3090 metal",1],["Thermal runaway: can reignite",2],["3077 solid · 3082 liquid · tree and fish",3]],btn:4,
-  b:["Quick recap.","UN 3480 for batteries alone, UN 3481 with equipment, UN 3090 for lithium metal.","Battery fires can reignite.","UN 3077 and UN 3082 are environmentally hazardous, with the tree and fish mark.","Now try the lesson."]}
+  b:["Quick recap.","UN 3480 for batteries alone, UN 3481 with equipment, UN 3090 for lithium metal.","Battery fires can reignite.","UN 3077 and UN 3082 are environmentally hazardous, with the tree and fish mark.","Now test yourself."]}
 ]}
 });

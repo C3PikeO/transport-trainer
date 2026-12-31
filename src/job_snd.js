@@ -26,6 +26,8 @@ if(k==="bad"){tjTone(196,t,.5,.09,"sawtooth",98);tjTone(147,t+.12,.7,.08,"sawtoo
 if(k==="switch"){tjPuff(t,.05,.2,1800,1);tjTone(160,t,.06,.2,"square",80);[.12,.2,.34].forEach(o=>tjTone(120,t+o,.05,.03,"sawtooth"));tjTone(100,t+.45,1.4,.012,"sawtooth")}
 if(k==="coin"){tjTone(1318,t,.09,.02,"triangle");tjTone(1760,t+.06,.16,.018,"triangle")}
 if(k==="pop"){tjTone(520,t,.12,.07,"sine",980)}
+/* every answer: two quick notes up for right, two low ones down for wrong (Mitchell, 31 Dec 2026: "a little short sound to confirm the answer was correct and a different one if its wrong") */if(k==="right"){tjTone(784,t,.13,.075,"triangle");tjTone(1175,t+.09,.3,.075,"triangle");tjTone(2350,t+.09,.18,.014)}
+if(k==="wrong"){tjTone(233,t,.15,.1,"triangle",220);tjTone(165,t+.13,.28,.12,"triangle",147);tjTone(330,t+.13,.12,.02,"square",294)}
 if(k==="nope"){tjTone(210,t,.12,.07,"square",160)}
 if(k==="win"){[523,659,784,1046,784,1046].forEach((f,i)=>{tjTone(f,t+i*.12,i>4?.9:.22,.06,"triangle");tjTone(f/2,t+i*.12,.2,.03)})}
 if(k==="good"){[659,880].forEach((f,i)=>tjTone(f,t+i*.1,.3,.05))}

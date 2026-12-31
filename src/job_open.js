@@ -3,7 +3,7 @@
 // FD.opn = {key: 1 open and still marked New, 2 tapped, all: 1 = a firm from before this, which keeps everything}. FD.opl = {k, sh} the last one opened.
 // opHas(k) hides a button until it's open; opA(k) goes inside its tag and draws the New mark (CSS [data-new]). [key, when, can't wait (a goal needs it), title, words]
 const OPK=[/* straight after the first shift (30 Dec 2026: he looked for the games twice and tapped a picture of them) */["hands",()=>FD.n.sh>0,()=>FD.n.sh>0,"New under Jobs: the yard","Jobs to get your hands on, and new ones after every shift."],
-["desk",()=>FD.jb.length>0&&(FD.n.up>0||FD.n.sh>1),()=>FD.g>1,"Your first jobs","The paperwork is under Jobs. It pays, and it never runs out on you."],
+["desk",()=>FD.jb.length>0&&(FD.n.up>0||FD.n.sh>1),()=>FD.g>1,"Your first jobs","The paperwork is under Jobs. It pays, and every shift brings 3 more."],
 ["train",()=>FD.n.jb>0||FD.n.sh>1,0,"Training is open","Lessons, videos and quizzes on every topic."],
 ["go",()=>FD.g>2,()=>FD.g>2,"New under Jobs: Set going","The workshop and long runs carry on while you play."],
 ["ask",()=>FD.n.sh>1,()=>FD.stg>1,"",""],

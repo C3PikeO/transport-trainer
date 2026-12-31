@@ -49,9 +49,9 @@ const fmCrs=n=>Math.max([150,600,2500][n],Math.round(fmRate()*[40,80,140][n]/10)
 {const _c=fmClick;fmClick=function(a,v,b){const u=TJ.ui;const A={
 fgrow(){u.gt=v||(u.gt!=="map"&&u.gt)||"st";u.over="fgrow";tjSfx("paper");tjPaint()},fmv(){u.mv=v;tjSfx("pop");tjPaint()},fover(){u.over="";tjPaint()},
 ftest(){fmTestNew()},ftx(){const z=FX.ts&&FX.ts.az;if(z)FX.chv=FX.ts.cp||"adr";FX.ts=null;u.over="fgrow";u.gt=z?"ad":"st";tjPaint()},
-fta(){const t=FX.ts,x=t&&t.L[t.i];if(!x||x.a>=0)return;x.a=+v;if(fmBank(x.q,x.a))t.ok++;tjSfx(x.a===0?"coin":"nope");fmSave();tjPaint();fmShow()},
+fta(){const t=FX.ts,x=t&&t.L[t.i];if(!x||x.a>=0)return;x.a=+v;if(fmBank(x.q,x.a))t.ok++;tjSfx(x.a===0?"right":"wrong");fmSave();tjPaint();fmShow()},
 ftn(){const t=FX.ts;if(!t||t.L[t.i].a<0)return;if(++t.i>=t.L.length){t.i=t.L.length-1;t.done=1;if(t.az)azTestEnd(t);else if(t.ok>=GTP[t.s]&&t.real){FD.ts[t.s]=Math.max(FD.ts[t.s]||0,t.ok);tjSfx("win");fmConf()}else tjSfx("good");fmSave()}else tjSfx("pop");tjPaint()},
-foa(){const q=FX.q;if(!q||q.a>=0)return;q.a=+v;const o=q.o[q.a];if(fmBank(q.q,o[2])){FD.stars++;FD.n.ok++}FD.n.q++;tjSfx(o[1]?"win":"nope");fmSave();tjPaint();fmShow()},
+foa(){const q=FX.q;if(!q||q.a>=0)return;q.a=+v;const o=q.o[q.a];if(fmBank(q.q,o[2])){FD.stars++;FD.n.ok++}FD.n.q++;tjSfx(o[1]?"right":"wrong");fmSave();tjPaint();fmShow()},
 fod(){const q=FX.q;if(!q||q.a<0)return;const ok=!!q.o[q.a][1];FX.q=null;u.over="";q.cb(ok);fmSave();tjPaint()},
 fdep(){const d=GDP.find(x=>x.k===v);if(!d||FD.dep.includes(v)||d.s>FD.stg)return;if(FD.b<d.c*.9){tjSfx("nope");tjToast(`${d.n} costs ${fmGb(d.c)}`,`You're ${fmGb(d.c-FD.b)} short.`,"");return}if(FD.b<d.c){tjSfx("nope");tjToast(`${d.n} costs ${fmGb(d.c)}`,"Nearly there.","");return}
 fmOneQ(GST[d.s].tk,{f:d.s===4?"priya":"tyler",who:`Before you open in ${d.n}`,good:"Right. 10% off the cost.",bad:"Not this time. Full price.",btn:"Open the depot",cb:ok=>{const c=Math.round(d.c*(ok?.9:1));if(FD.dep.includes(d.k)||FD.b<c)return;FD.b-=c;FD.dep.push(d.k);FD.n.dp++;tjSfx("win");dpGo(d.k);fmConf();tjToast(`${d.n} is open`,`Everything earns ${Math.round(d.f*100)}% more.`,"")}})},

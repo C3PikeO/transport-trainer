@@ -44,7 +44,7 @@ intl:{s:[
   notes:[["Tells you who your customer is, and who does customs",3,"info"]],
   b:["Incoterms are standard trade terms that split costs and responsibility between the seller and the buyer.","Ex Works, EXW, puts the least on the seller. The buyer collects from the seller's premises and handles everything.","Delivered Duty Paid, DDP, puts the most on the seller. They deliver to the buyer and pay every cost, including customs duty.","For a haulier, the Incoterm tells you who's likely to be your customer, who pays for the transport, and who handles customs."]},
  {t:"end",h:"In brief",items:[["Cabotage: within one country · cross-trade: between two others",1],["After a laden UK trip: 2 EU jobs in 7 days, max 1 cabotage",2],["CMR: 3 originals · liability 8.33 SDR per kg",3]],btn:4,
-  b:["Quick recap.","Cabotage is within one country, and cross-trade is between two other countries.","After a laden trip from the UK, up to 2 more EU jobs within 7 days, with no more than one cabotage.","And under CMR, the note has three originals, and liability is capped at 8.33 SDR per kilogram.","Now try the lesson to lock it in."]}
+  b:["Quick recap.","Cabotage is within one country, and cross-trade is between two other countries.","After a laden trip from the UK, up to 2 more EU jobs within 7 days, with no more than one cabotage.","And under CMR, the note has three originals, and liability is capped at 8.33 SDR per kilogram.","Now test yourself."]}
 ]},
 cost:{s:[
  {t:"title",h:"Costing a job",sub:"What a lorry really costs",
@@ -74,7 +74,7 @@ cost:{s:[
   notes:[["Amber: standing cost per mile · blue: running cost",1,"info"],["More use, lower cost per mile",4,"ok"]],
   b:["Utilisation is how much the lorry is used.","At 60,000 miles a year, £48,000 of standing costs adds 80p to every mile, on top of the 60p running cost.","At 100,000 miles, it adds only 48p.","At 140,000 miles, just 34p.","More use spreads the standing costs further, so the cost per mile falls. An idle lorry is expensive."]},
  {t:"end",h:"In brief",items:[["Job cost: standing for the time + running for the miles",1],["Price = cost + markup · margin is a share of the price",2],["Depreciation: (cost − resale) ÷ years · more use, lower cost per mile",3]],btn:4,
-  b:["Quick recap.","Job cost is the standing cost for the time, plus the running cost for the miles.","Price is cost plus markup, and margin is a share of the price.","Depreciation is cost minus resale, divided by the years. And the more a lorry works, the lower its cost per mile.","Now try the lesson to lock it in."]}
+  b:["Quick recap.","Job cost is the standing cost for the time, plus the running cost for the miles.","Price is cost plus markup, and margin is a share of the price.","Depreciation is cost minus resale, divided by the years. And the more a lorry works, the lower its cost per mile.","Now test yourself."]}
 ]},
 carr:{s:[
  {t:"title",h:"Contracts of carriage",sub:"Who pays when goods go missing",
@@ -102,7 +102,7 @@ carr:{s:[
   notes:[["Subcontracted by a forwarder? Your terms with them decide your liability",3,"info"]],
   b:["A freight forwarder arranges transport for customers, often subcontracting the haulage itself.","If the forwarder contracts to carry the goods in its own name, it's acting as principal, and it takes on the carrier's liability.","If it only arranges the transport for the customer, it's acting as agent, and it doesn't.","And if a forwarder subcontracts you, your terms with the forwarder decide your liability."]},
  {t:"end",h:"In brief",items:[["RHA: £1,300 per tonne, only if it's in the contract",1],["CMR: 8.33 SDR per kg · hidden damage 7 days · delay 21 days · court 1 year",2],["A forwarder acting as principal takes the carrier's liability",3]],btn:4,
-  b:["Quick recap.","RHA conditions limit liability to £1,300 per tonne, but only if they're part of the contract.","Under CMR, it's 8.33 SDR per kilogram, with 7 days for hidden damage, 21 days for delay, and 1 year to go to court.","And a forwarder acting as principal takes on the carrier's liability.","Now try the lesson to lock it in."]}
+  b:["Quick recap.","RHA conditions limit liability to £1,300 per tonne, but only if they're part of the contract.","Under CMR, it's 8.33 SDR per kilogram, with 7 days for hidden damage, 21 days for delay, and 1 year to go to court.","And a forwarder acting as principal takes on the carrier's liability.","Now test yourself."]}
 ]},
 border:{s:[
  {t:"title",h:"Customs and border security",sub:"Crossing to and from the EU",
@@ -127,7 +127,7 @@ border:{s:[
   warn:["No record, no defence",4],
   b:["The defence is a proper security system, used every time.","Fit locks, seals and ties.","After every stop, check the seals, the roof, under the trailer and the wind deflector.","And write every check down on the vehicle security checklist.","Without a written record, there's no defence. As transport manager, train drivers on it and audit their records."]},
  {t:"end",h:"In brief",items:[["The trader declares · the haulier links it all in one GMR",1],["Transit and TIR: passing through · ATA: going and coming back",2],["Stowaways: up to £10,000 each, per responsible person",3]],btn:4,
-  b:["Quick recap.","The trader makes the declarations, and the haulier links them in one GMR.","Transit and TIR are for goods passing through, and ATA is for goods going out and coming back.","Stowaways cost up to £10,000 each, for each responsible person, so check and record after every stop.","Now try the lesson to lock it in."]}
+  b:["Quick recap.","The trader makes the declarations, and the haulier links them in one GMR.","Transit and TIR are for goods passing through, and ATA is for goods going out and coming back.","Stowaways cost up to £10,000 each, for each responsible person, so check and record after every stop.","Now test yourself."]}
 ]},
 env:{s:[
  {t:"title",h:"Emissions and clean air zones",sub:"Where older lorries pay to go",
@@ -154,7 +154,7 @@ env:{s:[
   notes:[["Less fuel: less CO2 and lower costs",4,"ok"]],
   b:["You can cut emissions now, with the lorries you have.","Train drivers to drive economically, and set speed and idling policies.","Plan routes well, and run full loads.","Keep tyres at the right pressure, fit aerodynamic kits, and maintain engines.","Fuel is one of your biggest running costs, so cutting emissions saves money too."]},
  {t:"end",h:"In brief",items:[["London LEZ: Euro VI free · Euro IV and V £100 · older £300 a day",1],["Clean air zones: £50 or £100 a day",2],["New HGVs up to 26 t: zero emission from 2035 · all: 2040",3]],btn:4,
-  b:["Quick recap.","In London's LEZ, Euro VI lorries pay nothing, Euro IV and V pay £100 a day, and older ones £300.","Other cities' clean air zones charge £50 or £100 a day.","New HGVs up to 26 tonnes go zero emission from 2035, and all new HGVs from 2040.","Now try the lesson to lock it in."]}
+  b:["Quick recap.","In London's LEZ, Euro VI lorries pay nothing, Euro IV and V pay £100 a day, and older ones £300.","Other cities' clean air zones charge £50 or £100 a day.","New HGVs up to 26 tonnes go zero emission from 2035, and all new HGVs from 2040.","Now test yourself."]}
 ]},
 data:{s:[
  {t:"title",h:"Data protection",sub:"Driver data and the law",
@@ -181,6 +181,6 @@ data:{s:[
   notes:[["It registers you as a data controller",2,"info"]],
   b:["Most businesses that process personal data must pay a yearly data protection fee to the ICO.","The amount depends on the size of the business.","It funds the regulator, and registers you as a data controller."]},
  {t:"end",h:"In brief",items:[["Tacho, tracking, cameras and licence checks are personal data",1],["DPIA first, and tell drivers what's monitored",2],["Subject access: respond within one month · pay the ICO fee yearly",3]],btn:4,
-  b:["Quick recap.","Tachograph, tracking, camera and licence data are all personal data.","Do a DPIA before monitoring, and tell drivers what's monitored and why.","Answer subject access requests within one month, and pay the ICO fee every year.","Now try the lesson to lock it in."]}
+  b:["Quick recap.","Tachograph, tracking, camera and licence data are all personal data.","Do a DPIA before monitoring, and tell drivers what's monitored and why.","Answer subject access requests within one month, and pay the ICO fee every year.","Now test yourself."]}
 ]}
 });

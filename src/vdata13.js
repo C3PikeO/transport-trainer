@@ -18,7 +18,7 @@ dgrol:{s:[
  {t:"tline",h:"Keeping the certificate",marks:[["Pass all three",  "within 12 months",0,1,"ta","up"],["5-year certificate","1.8.3.16.1",50,2,"tb","dn"],["Final year","re-sit, +5 years from expiry",100,3,"tr","up"]],
   b:["Keeping the certificate runs in a cycle.","To qualify, pass Core, All classes and Road within 12 months of your first exam.","The certificate then lasts 5 years.","Pass the exams again in its final year, and the new one runs 5 years from the old expiry date."]},
  {t:"end",h:"In brief",items:[["Consign, carry, pack, load, fill, unload: appoint",1],["Exempt: small quantities or occasional low risk",2],["Monitor, advise, annual report",3],["Certificate 5 years · renew in the final year",4]],btn:5,
-  b:["Quick recap.","If you consign, carry, pack, load, fill or unload, you appoint an adviser.","Exemptions cover small quantities, or occasional low risk national work.","The adviser monitors, advises and writes the annual report.","And the certificate lasts 5 years, renewed in its final year.","Now try the lesson."]}
+  b:["Quick recap.","If you consign, carry, pack, load, fill or unload, you appoint an adviser.","Exemptions cover small quantities, or occasional low risk national work.","The adviser monitors, advises and writes the annual report.","And the certificate lasts 5 years, renewed in its final year.","Now test yourself."]}
 ]},
 dgrep:{s:[
  {t:"title",h:"Reports",sub:"Annual, accident and occurrence reports",chips:[["doc","Annual report",1],["alert","Accident report",2],["phone","Occurrence report",3]],
@@ -34,7 +34,7 @@ dgrep:{s:[
  {t:"quiz",h:"Quick check",q:"200 litres of a category 2 liquid leak and the road is shut for an hour. Report it?",o:[["Yes, any leak",0],["Only if the DGSA chooses",0],["No: under 333 litres and under 3 hours",1]],
   b:["Quick check.","200 litres of a category 2 liquid leak and the road is shut for an hour. Is an occurrence report needed?"],f:["No. Category 2 needs 333 litres, and a closure needs 3 hours.","No one was hurt, so no trigger is met."]},
  {t:"end",h:"In brief",items:[["Annual report: management · 5 years",1],["Accident report: internal",2],["Occurrence report: DfT within a month",3],["50 · 333 · 1,000 · 3 hours · €50,000",4]],btn:5,
-  b:["Quick recap.","The annual report goes to management and is kept 5 years.","The accident report is internal.","The occurrence report goes to the Department for Transport within a month.","Remember the triggers: 50, 333, 1,000, 3 hours, and 50,000 euros.","Now try the lesson."]}
+  b:["Quick recap.","The annual report goes to management and is kept 5 years.","The accident report is internal.","The occurrence report goes to the Department for Transport within a month.","Remember the triggers: 50, 333, 1,000, 3 hours, and 50,000 euros.","Now test yourself."]}
 ]},
 dglaw:{s:[
  {t:"title",h:"The rules and how they fit",sub:"ADR, CDG 2009 and the other modes",chips:[["book","ADR",1],["shield","CDG 2009",2],["doc","Derogations",3],["map","Sea and air",4]],
@@ -50,7 +50,7 @@ dglaw:{s:[
  {t:"quiz",h:"Quick check",q:"Which ADR parts are road only?",o:[["Parts 1 and 2",0],["Parts 8 and 9",1],["Parts 5 and 7",0]],
   b:["Quick check.","Which parts of A D R are road only?"],f:["Parts 8 and 9: the crew and the vehicles.","Parts 1 to 7 are shared with RID and ADN."]},
  {t:"end",h:"In brief",items:[["Annex A 1-7 · Annex B 8-9",1],["ADR 2027 from 1 Jan 2027",2],["CDG regs 5, 6, 7, 9, 11, 32",3],["Sea/air leg: 1.1.4.2.1",4]],btn:5,
-  b:["Quick recap.","Annex A is parts 1 to 7; annex B, 8 and 9.","A D R 2027 applies from 1 January 2027.","Know C D G regulations 5, 6, 7, 9, 11 and 32.","And the sea or air leg rule, 1.1.4.2.1.","Now try the lesson."]}
+  b:["Quick recap.","Annex A is parts 1 to 7; annex B, 8 and 9.","A D R 2027 applies from 1 January 2027.","Know C D G regulations 5, 6, 7, 9, 11 and 32.","And the sea or air leg rule, 1.1.4.2.1.","Now test yourself."]}
 ]},
 dgdut:{s:[
  {t:"title",h:"Who does what",sub:"The safety obligations in Chapter 1.4",chips:[["doc","Consignor",1],["truck","Carrier",2],["box","Loader and packer",3],["drop","Filler and unloader",4]],
@@ -64,7 +64,7 @@ dgdut:{s:[
  {t:"quiz",h:"Quick check",q:"Whose duty is it to check the vehicle isn't overloaded?",o:[["The consignor",0],["The carrier",1],["The packer",0]],
   b:["Quick check.","Whose duty is it to check the vehicle isn't overloaded?"],f:["The carrier's, under 1.4.2.2.1.","Classification is the consignor's job."]},
  {t:"end",h:"In brief",items:[["Consignor: classify, inform, approved packaging",1],["Carrier: documents, defects, test dates, mass, kit",2],["Filler and unloader: residues on the outside",3]],btn:4,
-  b:["Quick recap.","The consignor classifies, informs and uses approved packaging.","The carrier checks documents, defects, test dates, mass and kit.","The filler and unloader deal with residues on the outside of tanks.","Now try the lesson."]}
+  b:["Quick recap.","The consignor classifies, informs and uses approved packaging.","The carrier checks documents, defects, test dates, mass and kit.","The filler and unloader deal with residues on the outside of tanks.","Now test yourself."]}
 ]},
 dgtrn:{s:[
  {t:"title",h:"Training",sub:"Chapter 1.3 and the driver's certificate",chips:[["users","Who",1],["book","What",2],["doc","Records",3],["idc","Drivers",4]],
@@ -79,7 +79,7 @@ dgtrn:{s:[
  {t:"quiz",h:"Quick check",q:"A new loader starts before their course. What does ADR allow?",o:[["Work alone for 3 months",0],["Nothing until trained",0],["Work under direct supervision",1]],
   b:["Quick check.","A new loader starts before their course. What does A D R allow?"],f:["Work under the direct supervision of a trained person.","That's 1.3.1."]},
  {t:"end",h:"In brief",items:[["Everyone with DG duties, before they start",1],["Awareness · function · safety · refresher",2],["Records: 6 years, +2 after leaving",3],["Drivers: ADR card 5 years",4]],btn:5,
-  b:["Quick recap.","Everyone with dangerous goods duties is trained before they start.","General awareness, function specific, safety and refresher training.","Keep records 6 years, and 2 years after someone leaves.","And drivers hold an A D R certificate valid for 5 years.","Now try the lesson."]}
+  b:["Quick recap.","Everyone with dangerous goods duties is trained before they start.","General awareness, function specific, safety and refresher training.","Keep records 6 years, and 2 years after someone leaves.","And drivers hold an A D R certificate valid for 5 years.","Now test yourself."]}
 ]},
 dgsec:{s:[
  {t:"title",h:"Security",sub:"Chapter 1.10",chips:[["users","Everyone",1],["alert","High consequence goods",2],["lock","The security plan",3]],
@@ -93,7 +93,7 @@ dgsec:{s:[
  {t:"quiz",h:"Quick check",q:"20,000 litres of petrol in drums. High consequence?",o:[["Yes, over 3,000 litres",0],["No: packages aren't covered",1],["Only internationally",0]],
   b:["Quick check.","A lorry carries 20,000 litres of petrol in drums. Is that high consequence?"],f:["No. Class 3 is only covered in tanks over 3,000 litres.","Packages of petrol never are."]},
  {t:"end",h:"In brief",items:[["Identified carriers · photo ID · training",1],["HCDG: Table 1.10.3.1.2",2],["Plan: 8 elements",3],["Small loads: Chapter 1.10 doesn't apply",4]],btn:5,
-  b:["Quick recap.","Identified carriers, photo I D and training apply to everyone.","High consequence goods are in Table 1.10.3.1.2.","Their carriers need an eight part security plan.","And small loads under 1.1.3.6 are outside Chapter 1.10, apart from a few explosives.","Now try the lesson."]}
+  b:["Quick recap.","Identified carriers, photo I D and training apply to everyone.","High consequence goods are in Table 1.10.3.1.2.","Their carriers need an eight part security plan.","And small loads under 1.1.3.6 are outside Chapter 1.10, apart from a few explosives.","Now test yourself."]}
 ]},
 dgcls:{s:[
  {t:"title",h:"Classifying dangerous goods",sub:"Class, packing group and precedence",chips:[["list","The classes",1],["search","Four kinds of entry",2],["chart","Two hazards",3]],
@@ -109,7 +109,7 @@ dgcls:{s:[
  {t:"quiz",h:"Quick check",q:"An alcohol, flash point 15°C, no other hazard. Which entry first?",o:[["UN 1993 FLAMMABLE LIQUID, N.O.S.",0],["UN 1987 ALCOHOLS, N.O.S.",1],["UN 1203 PETROL",0]],
   b:["Quick check.","An alcohol with a flash point of 15 degrees and no other hazard. Which entry do you look for first?"],f:["UN 1987, alcohols, not otherwise specified. A specific entry comes before the general one.","UN 1993 is the last resort."]},
  {t:"end",h:"In brief",items:[["PG I high · II medium · III low",1],["A › B › C › D: most specific first",2],["Two hazards: 2.1.3.5.3, then 2.1.3.10",3]],btn:4,
-  b:["Quick recap.","Packing group 1 high, 2 medium, 3 low.","Use the most specific entry: A, then B, then C, then D.","For two hazards, check 2.1.3.5.3, then the table in 2.1.3.10.","Now try the lesson."]}
+  b:["Quick recap.","Packing group 1 high, 2 medium, 3 low.","Use the most specific entry: A, then B, then C, then D.","For two hazards, check 2.1.3.5.3, then the table in 2.1.3.10.","Now test yourself."]}
 ]},
 dgid:{s:[
  {t:"title",h:"Reading Table A",sub:"From name to number to everything else",chips:[["search","Finding it",1],["list","The columns",2],["doc","Names and special provisions",3]],
@@ -124,7 +124,7 @@ dgid:{s:[
  {t:"quiz",h:"Quick check",q:"You know the name but not the UN number. Where do you look?",o:[["Table B, 3.2.2",1],["Chapter 3.3",0],["Column 20",0]],
   b:["Quick check.","You know a substance's name, but not its UN number. Where do you look?"],f:["Table B, the alphabetical index in 3.2.2.","Then go to Table A for the rules."]},
  {t:"end",h:"In brief",items:[["Table A by number · Table B by name",1],["Column 15: category and tunnel code",2],["SP 274: technical name, max two",3]],btn:4,
-  b:["Quick recap.","Table A goes by number, and Table B by name.","Column 15 holds the transport category and tunnel code.","And special provision 274 means adding up to two technical names.","Now try the lesson."]}
+  b:["Quick recap.","Table A goes by number, and Table B by name.","Column 15 holds the transport category and tunnel code.","And special provision 274 means adding up to two technical names.","Now test yourself."]}
 ]},
 dgc12:{s:[
  {t:"title",h:"Classes 1 and 2",sub:"Explosives and gases",chips:[["bolt","Divisions",1],["list","Compatibility groups",2],["gas","Is it a gas?",3],["hash","Gas codes",4]],
@@ -140,7 +140,7 @@ dgc12:{s:[
  {t:"quiz",h:"Quick check",q:"What does 2TOC mean?",o:[["Liquefied: toxic, oxidising, corrosive",1],["Compressed: toxic, oxidising, corrosive",0],["Dissolved: toxic only",0]],
   b:["Quick check.","What does the gas code 2 T O C mean?"],f:["A liquefied gas that's toxic, oxidising and corrosive, like chlorine.","It carries labels 2 point 3, 5 point 1 and 8."]},
  {t:"end",h:"In brief",items:[["1.1 mass · 1.2 projection · 1.3 fire · 1.4 minor",1],["Groups decide mixed loading; S is lowest risk",2],["Gas: > 300 kPa at 50°C",3],["1 compressed · 2 liquefied · 3 refrigerated · 4 dissolved",4]],btn:5,
-  b:["Quick recap.","1.1 mass explosion, 1.2 projection, 1.3 fire, 1.4 minor hazard.","Compatibility groups decide what travels together, and S is the lowest risk.","A gas has over 300 kilopascals at 50 degrees.","And gas states are 1 compressed, 2 liquefied, 3 refrigerated, 4 dissolved.","Now try the lesson."]}
+  b:["Quick recap.","1.1 mass explosion, 1.2 projection, 1.3 fire, 1.4 minor hazard.","Compatibility groups decide what travels together, and S is the lowest risk.","A gas has over 300 kilopascals at 50 degrees.","And gas states are 1 compressed, 2 liquefied, 3 refrigerated, 4 dissolved.","Now test yourself."]}
 ]},
 dgc34:{s:[
  {t:"title",h:"Classes 3 and 4",sub:"Flammable liquids and solids",chips:[["flame","Class 3",1],["drop","Viscous liquids",2],["alert","Class 4",3],["clock","Temperature control",4]],
@@ -156,7 +156,7 @@ dgc34:{s:[
  {t:"quiz",h:"Quick check",q:"Flash point −20°C, boiling point 32°C. Packing group?",o:[["PG II",0],["PG III",0],["PG I",1]],
   b:["Quick check.","Flash point minus 20 degrees, initial boiling point 32 degrees. Which packing group?"],f:["Packing group 1: the boiling point is 35 degrees or less.","The boiling point test comes first."]},
  {t:"end",h:"In brief",items:[["PG I boiling ≤ 35 · II flash < 23 · III 23-60",1],["Diesel to 100°C: still UN 1202",2],["4.1 · 4.2 pyrophoric PG I · 4.3 wet",3]],btn:4,
-  b:["Quick recap.","Packing group 1 boiling point 35 or less, 2 flash point below 23, 3 from 23 to 60.","Diesel up to 100 degrees is still UN 1202.","4.1 flammable solids, 4.2 pyrophoric in packing group 1, and 4.3 dangerous when wet.","Now try the lesson."]}
+  b:["Quick recap.","Packing group 1 boiling point 35 or less, 2 flash point below 23, 3 from 23 to 60.","Diesel up to 100 degrees is still UN 1202.","4.1 flammable solids, 4.2 pyrophoric in packing group 1, and 4.3 dangerous when wet.","Now test yourself."]}
 ]},
 dgc56:{s:[
  {t:"title",h:"Classes 5 and 6",sub:"Oxidisers, peroxides, toxic and infectious",chips:[["flame","5.1 and 5.2",1],["alert","6.1 toxic",2],["drop","6.2 infectious",3]],
@@ -171,7 +171,7 @@ dgc56:{s:[
  {t:"quiz",h:"Quick check",q:"A powder has a dermal LD50 of 50 mg/kg. Packing group?",o:[["PG II",0],["PG III",0],["PG I",1]],
   b:["Quick check.","A powder has a dermal L D 50 of 50 milligrams per kilogram. Which packing group?"],f:["Packing group 1: dermal 50 or less.","That's straight from 2.2.61.1.7."]},
  {t:"end",h:"In brief",items:[["5.1 oxidisers · 5.2 types A-G",1],["6.1 oral 5 · 50 · 300",2],["6.2: 2814, 2900, 3373, 3291",3]],btn:4,
-  b:["Quick recap.","5 point 1 oxidisers, and 5 point 2 peroxides types A to G.","6 point 1 oral thresholds of 5, 50 and 300.","And 6 point 2 numbers 2814, 2900, 3373 and 3291.","Now try the lesson."]}
+  b:["Quick recap.","5 point 1 oxidisers, and 5 point 2 peroxides types A to G.","6 point 1 oral thresholds of 5, 50 and 300.","And 6 point 2 numbers 2814, 2900, 3373 and 3291.","Now test yourself."]}
 ]},
 dgc79:{s:[
  {t:"title",h:"Classes 7, 8 and 9",sub:"Radioactive, corrosive and miscellaneous",chips:[["atom","Class 7",1],["drop","Class 8",2],["list","Class 9",3]],
@@ -188,7 +188,7 @@ dgc79:{s:[
  {t:"quiz",h:"Quick check",q:"Surface 0.3 mSv/h, TI 0.8. Which label?",o:[["I-WHITE",0],["II-YELLOW",1],["III-YELLOW",0]],
   b:["Quick check.","A package reads 0.3 millisieverts an hour at its surface, with a T I of 0.8. Which label?"],f:["II-YELLOW: up to 0.5 at the surface and a T I up to 1.","Above either, it would be III-YELLOW."]},
  {t:"end",h:"In brief",items:[["I-WHITE · II-YELLOW · III-YELLOW",1],["Vehicle: 2 · 0.1 at 2 m · TI 50",2],["Class 8: 3 min · 1 h · 4 h",3],["UN 3082 / 3077 · mark over 5 l",4]],btn:5,
-  b:["Quick recap.","Class 7 labels are I-WHITE, II-YELLOW and III-YELLOW.","Vehicle limits are 2, then 0.1 at 2 metres, and a total T I of 50.","Class 8 packing groups: 3 minutes, an hour, 4 hours.","And UN 3082 and 3077 for environmental hazards.","Now try the lesson."]}
+  b:["Quick recap.","Class 7 labels are I-WHITE, II-YELLOW and III-YELLOW.","Vehicle limits are 2, then 0.1 at 2 metres, and a total T I of 50.","Class 8 packing groups: 3 minutes, an hour, 4 hours.","And UN 3082 and 3077 for environmental hazards.","Now test yourself."]}
 ]},
 dgpkg:{s:[
  {t:"title",h:"Packaging",sub:"Codes, marks, tests and IBCs",chips:[["box","Codes",1],["hash","The UN mark",2],["arrow","Tests",3],["truck","IBCs",4]],
@@ -204,7 +204,7 @@ dgpkg:{s:[
  {t:"quiz",h:"Quick check",q:"In X1.6, what is 1.6?",o:[["Maximum relative density",1],["Test pressure",0],["Gross mass in tonnes",0]],
   b:["Quick check.","In a mark showing X 1.6, what does 1.6 mean?"],f:["The maximum relative density of the liquid.","It's left out if the density is 1.2 or less."]},
  {t:"end",h:"In brief",items:[["Kind · material · category",1],["X I-III · Y II-III · Z III",2],["Drop 1.8/1.2/0.8 · 30/20 kPa · 3 m",3],["IBC 2.5 and 5 years",4]],btn:5,
-  b:["Quick recap.","A code is kind, material, category.","X covers all packing groups, Y 2 and 3, Z only 3.","Drop 1.8, 1.2, 0.8; leakproof 30 or 20; stack 3 metres.","And I B Cs are checked every 2 and a half and 5 years.","Now try the lesson."]}
+  b:["Quick recap.","A code is kind, material, category.","X covers all packing groups, Y 2 and 3, Z only 3.","Drop 1.8, 1.2, 0.8; leakproof 30 or 20; stack 3 metres.","And I B Cs are checked every 2 and a half and 5 years.","Now test yourself."]}
 ]},
 dgpi:{s:[
  {t:"title",h:"Packing instructions",sub:"Choosing a permitted packaging",chips:[["list","Column 8",1],["box","Mixed packing",2],["doc","Overpacks",3]],
@@ -218,7 +218,7 @@ dgpi:{s:[
  {t:"quiz",h:"Quick check",q:"Can a Y packaging carry a PG I substance?",o:[["Yes, if combination",0],["Only for liquids",0],["No: Y is II and III only",1]],
   b:["Quick check.","Can a packaging marked Y carry a packing group 1 substance?"],f:["No. Y covers packing groups 2 and 3.","Packing group 1 needs X."]},
  {t:"end",h:"In brief",items:[["Col 4 · col 8 · col 9a, 9b",1],["X down to Z, never up",2],["MP codes · OVERPACK 12 mm",3]],btn:4,
-  b:["Quick recap.","Column 4, then column 8, then 9a and 9b.","X can stand in for Y or Z, never the other way.","Mixed packing needs an M P code, and overpacks need the word overpack.","Now try the lesson."]}
+  b:["Quick recap.","Column 4, then column 8, then 9a and 9b.","X can stand in for Y or Z, never the other way.","Mixed packing needs an M P code, and overpacks need the word overpack.","Now test yourself."]}
 ]},
 dglq:{s:[
  {t:"title",h:"Limited and excepted quantities",sub:"Small inner packs, big concessions",chips:[["box","Limited quantities",1],["truck","LQ vehicles",2],["hash","Excepted quantities",3]],
@@ -232,7 +232,7 @@ dglq:{s:[
  {t:"quiz",h:"Quick check",q:"A 7.5 t lorry carries 6 t of LQ only. LQ mark?",o:[["Yes, front and rear",0],["No: the vehicle isn't over 12 t",1],["Rear only",0]],
   b:["Quick check.","A 7 and a half tonne lorry carries 6 tonnes of L Q goods. Does it need the L Q mark?"],f:["No. The vehicle must be over 12 tonnes and carry over 8 tonnes of L Q.","Here neither is met."]},
  {t:"end",h:"In brief",items:[["LQ: col 7a · 30 kg · trays 20 kg",1],["Vehicle mark: > 12 t and > 8 t",2],["EQ: E1-E5 · 1,000 packages",3]],btn:4,
-  b:["Quick recap.","L Q uses column 7a, with 30 kilogram packages and 20 kilogram trays.","The vehicle mark needs over 12 tonnes and over 8 tonnes.","And E Q runs from E 1 to E 5, with up to 1,000 packages.","Now try the lesson."]}
+  b:["Quick recap.","L Q uses column 7a, with 30 kilogram packages and 20 kilogram trays.","The vehicle mark needs over 12 tonnes and over 8 tonnes.","And E Q runs from E 1 to E 5, with up to 1,000 packages.","Now test yourself."]}
 ]},
 dgtnk:{s:[
  {t:"title",h:"Tanks",sub:"Types, codes, filling and inspections",chips:[["truck","Types",1],["hash","Tank codes",2],["drop","Filling",3],["clock","Inspections",4]],
@@ -248,7 +248,7 @@ dgtnk:{s:[
  {t:"quiz",h:"Quick check",q:"May an L10CH tank carry a substance assigned L4BN?",o:[["Yes: every part is the same or safer",1],["No: the codes must match",0],["Only with approval",0]],
   b:["Quick check.","May an L 10 C H tank carry a substance assigned L 4 B N?"],f:["Yes. 10 bar is higher, C is safer than B, and H safer than N.","The hierarchy allows it."]},
  {t:"end",h:"In brief",items:[["Portable 4.2/6.7 · ADR 4.3/6.8",1],["Type · pressure · openings · relief",2],["80/20 · 6/3 · 5/2.5",3]],btn:4,
-  b:["Quick recap.","Portable tanks are 4.2 and 6.7; A D R tanks 4.3 and 6.8.","A code reads type, pressure, openings and relief.","And remember 80 20, 6 and 3, 5 and 2 and a half.","Now try the lesson."]}
+  b:["Quick recap.","Portable tanks are 4.2 and 6.7; A D R tanks 4.3 and 6.8.","A code reads type, pressure, openings and relief.","And remember 80 20, 6 and 3, 5 and 2 and a half.","Now test yourself."]}
 ]},
 dgblk:{s:[
  {t:"title",h:"Carriage in bulk",sub:"Unpackaged solids and articles",chips:[["list","When it's allowed",1],["box","The codes",2],["truck","Marking",3]],
@@ -262,6 +262,6 @@ dgblk:{s:[
  {t:"quiz",h:"Quick check",q:"A bulk solid scores under 1,000 points. Small load?",o:[["Yes",0],["No: 1.1.3.6 is packages only",1],["Only sheeted",0]],
   b:["Quick check.","A bulk load scores under 1,000 points. Can the small load exemption apply?"],f:["No. 1.1.3.6 applies only to packages.","Bulk is always fully regulated."]},
  {t:"end",h:"In brief",items:[["BK col 10 · VC col 17",1],["1 sheeted · 2 closed · 3 flexible/special",2],["Full ADR · placards · numbered plates",3]],btn:4,
-  b:["Quick recap.","B K codes are in column 10, and V C codes in column 17.","1 sheeted, 2 closed, 3 flexible or specially equipped.","And bulk always means full A D R, placards and numbered plates.","Now try the lesson."]}
+  b:["Quick recap.","B K codes are in column 10, and V C codes in column 17.","1 sheeted, 2 closed, 3 flexible or specially equipped.","And bulk always means full A D R, placards and numbered plates.","Now test yourself."]}
 ]}
 });

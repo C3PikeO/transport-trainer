@@ -49,7 +49,7 @@ const gcRow=()=>{const b=(FD.cf||{})[FD.stg],c=FD.cs&&FD.cs.i>=0;return `<div cl
 gcase(){if(!FD.cs)gcNew();u.over="fcase";tjSfx("paper")},gcx(){const w=tjQ("#tjover #gcw");if(w)c.w=w.value;u.over=""},
 gcgo(){c.i=0;tjSfx("pop")},
 gcp(){if(c.m[c.i]!==undefined)return;const j=+v;if(q.k==="many"){const L=c.a[c.i]=c.a[c.i]||[],k=L.indexOf(j);k<0?L.push(j):L.splice(k,1)}else c.a[c.i]=j;tjSfx("pop")},
-gcc(){if(c.m[c.i]!==undefined)return;const f=tjQ("#tjover #gcin");if(f)c.a[c.i]=f.value.trim();const x=c.a[c.i];if(x===undefined||x===""||Array.isArray(x)&&!x.length){tjSfx("nope");if(f)f.focus();return "stop"}if(f)f.blur();const m=c.m[c.i]=pdMark(q,x);tjSfx(m===1?"coin":"nope");setTimeout(fmShow,30)},
+gcc(){if(c.m[c.i]!==undefined)return;const f=tjQ("#tjover #gcin");if(f)c.a[c.i]=f.value.trim();const x=c.a[c.i];if(x===undefined||x===""||Array.isArray(x)&&!x.length){tjSfx("nope");if(f)f.focus();return "stop"}if(f)f.blur();const m=c.m[c.i]=pdMark(q,x);tjSfx(m===1?"right":"wrong");setTimeout(fmShow,30)},
 gcn(){c.i++;tjSfx("pop")},gcm(){const w=tjQ("#tjover #gcw");c.w=(w?w.value:c.w).slice(0,4000);if(w)w.blur();c.sm=gcGuess(c);c.x=1;tjSfx("stamp")},
 gct(){c.sm[v]=c.sm[v]?0:1;tjSfx("pop")},
 gcend(){const t=gcTot(c),p=gcPay(c);FD.b+=p;FD.tot+=p;FD.n.cf=(FD.n.cf||0)+1;FD.cf=FD.cf||{};FD.cf[c.s]=Math.max(FD.cf[c.s]||0,t);fmTopic(c.tk,t>=10);if(["sch","cst","mnt"].includes(c.k))try{st.p2d=st.p2d||{};const o=st.p2d[c.k]||(st.p2d[c.k]={b:0,n:0,h:[]}),z=Math.round(t*5);o.n++;o.h=o.h.concat(z).slice(-10);o.b=Math.max(o.b,z)}catch(e){}try{addXP(20);save()}catch(e){}FD.cs=null;u.over="";tjSfx("win");yCoins(innerWidth/2,innerHeight*.5,10);if(t>=10)fmConf();tjToast(`Case file: ${t} of 20`,t>=10?"That would pass.":"The next one will have new figures.","")}};

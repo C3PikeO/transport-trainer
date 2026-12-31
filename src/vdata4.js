@@ -33,7 +33,7 @@ biz:{s:[
   b:["Quick check.","A garden centre starts delivering a neighbour's goods for a fee. What does it need?"],
   f:["A standard licence.","Carrying someone else's goods for payment is hire or reward."]},
  {t:"end",h:"In brief",items:[["Sole traders and partners are personally liable",1],["Contract: offer, acceptance, consideration, intention",2],["Hire or reward needs a standard licence",3]],btn:4,
-  b:["Quick recap.","Sole traders and partners are personally liable; limited company owners only risk what they invested.","A contract needs an offer, acceptance, consideration and intention, and it doesn't need a signature.","And carrying other people's goods for payment needs a standard licence.","Now try the lesson."]}
+  b:["Quick recap.","Sole traders and partners are personally liable; limited company owners only risk what they invested.","A contract needs an offer, acceptance, consideration and intention, and it doesn't need a signature.","And carrying other people's goods for payment needs a standard licence.","Now test yourself."]}
 ]},
 fin:{s:[
  {t:"title",h:"Finance and tax",sub:"The money a licence needs, and the taxes that follow",
@@ -65,7 +65,7 @@ fin:{s:[
   b:["Quick check.","Current assets are £90,000 and current liabilities are £120,000. What's the current ratio?"],
   f:["0.75.","£90,000 divided by £120,000. Below 1 is a warning sign."]},
  {t:"end",h:"In brief",items:[["Standard licence: £8,000 + £4,500 per extra lorry",1],["VAT 20% · register over £90,000",2],["Corporation Tax 19% to 25% · current ratio = assets ÷ liabilities",3]],btn:4,
-  b:["Quick recap.","Financial standing on a standard licence is £8,000 for the first lorry and £4,500 for each extra, available at all times.","VAT is 20 percent, and you register when taxable turnover passes £90,000.","Corporation Tax runs from 19 to 25 percent, and the current ratio is current assets divided by current liabilities.","Now try the lesson."]}
+  b:["Quick recap.","Financial standing on a standard licence is £8,000 for the first lorry and £4,500 for each extra, available at all times.","VAT is 20 percent, and you register when taxable turnover passes £90,000.","Corporation Tax runs from 19 to 25 percent, and the current ratio is current assets divided by current liabilities.","Now test yourself."]}
 ]},
 hr:{s:[
  {t:"title",h:"Employing people",sub:"Insurance, holidays and working time for your staff",
@@ -90,7 +90,7 @@ hr:{s:[
  {t:"list",h:"Motor insurance",items:[["Third party: the legal minimum",1,"shield"],["Third party, fire and theft",2,"shield"],["Comprehensive: covers your own lorry too",3,"shield"],["Goods in transit: the customer's load",4,"doc"]],
   b:["Every vehicle on the road needs motor insurance.","Third party cover is the legal minimum. It pays for injury to others and damage to their property.","Third party, fire and theft adds cover if your lorry is stolen or burns.","Comprehensive also covers damage to your own vehicles.","And goods in transit insurance covers the customer's load."]},
  {t:"end",h:"In brief",items:[["Employers' liability: £5 million from day one",1],["5.6 weeks' holiday · drivers can't opt out of 48 hours",2],["Third party motor cover is the legal minimum",3]],btn:4,
-  b:["Quick recap.","Employers' liability insurance of at least £5 million, from the first employee.","5.6 weeks of paid holiday, and drivers can't opt out of the 48-hour average.","And third party is the minimum motor insurance.","Now try the lesson."]}
+  b:["Quick recap.","Employers' liability insurance of at least £5 million, from the first employee.","5.6 weeks of paid holiday, and drivers can't opt out of the 48-hour average.","And third party is the minimum motor insurance.","Now test yourself."]}
 ]},
 comm:{s:[
  {t:"title",h:"Getting paid",sub:"Cash keeps a haulier alive",
@@ -120,7 +120,7 @@ comm:{s:[
   b:["Quick check.","A director keeps taking orders, knowing the company can't avoid liquidation. What's that?"],
   f:["Wrongful trading.","Fraudulent trading needs an intention to cheat creditors."]},
  {t:"end",h:"In brief",items:[["Agree payment terms up front, on every invoice",1],["Late payment: 8% + base rate, plus £40, £70 or £100",2],["Insolvent if either test fails · directors can be liable",3]],btn:4,
-  b:["Quick recap.","Agree payment terms up front, and put them on every quote and invoice.","For late payment, statutory interest is 8 percent plus base rate, plus a fixed £40, £70 or £100.","A company failing either insolvency test is insolvent, and directors who trade on can be made personally liable.","Now try the lesson."]}
+  b:["Quick recap.","Agree payment terms up front, and put them on every quote and invoice.","For late payment, statutory interest is 8 percent plus base rate, plus a fixed £40, £70 or £100.","A company failing either insolvency test is insolvent, and directors who trade on can be made personally liable.","Now test yourself."]}
 ]},
 mkt:{s:[
  {t:"title",h:"Business analysis",sub:"Understanding your firm and your market",
@@ -149,6 +149,6 @@ mkt:{s:[
   b:["Quick check.","Which of these is a proper KPI?"],
   f:["8.6 miles per gallon against a 9 miles per gallon target.","A KPI needs a target to measure against."]},
  {t:"end",h:"In brief",items:[["SWOT: inside S and W, outside O and T · PESTLE: outside only",1],["4 Ps: product, price, place, promotion",2],["A KPI needs a target · span of control: who reports to one manager",3]],btn:4,
-  b:["Quick recap.","In a SWOT, strengths and weaknesses are inside, opportunities and threats outside; PESTLE is outside only.","The 4 Ps of marketing are product, price, place and promotion.","A KPI needs a target, and span of control is how many people report to one manager.","Now try the lesson."]}
+  b:["Quick recap.","In a SWOT, strengths and weaknesses are inside, opportunities and threats outside; PESTLE is outside only.","The 4 Ps of marketing are product, price, place and promotion.","A KPI needs a target, and span of control is how many people report to one manager.","Now test yourself."]}
 ]}
 });

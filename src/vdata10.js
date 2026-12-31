@@ -19,7 +19,7 @@ nbnoi:{s:[
  {t:"list",h:"Controlling vibration",items:[["Choose low-vibration tools and vehicles",1,"wrench"],["Limit time on the tool, rotate jobs",2,"clock"],["Maintain tools and seats",3,"wrench"],["Keep hands warm; health surveillance",4,"hand"]],
   b:["Control vibration like any other risk.","Choose low-vibration tools and vehicles.","Limit the time on the tool, and rotate jobs.","Maintain tools, and suspension seats.","Keep hands warm, and carry out health surveillance."]},
  {t:"end",h:"In brief",items:[["Noise: 80 · 85 · 87 dB(A)",1],["Protection compulsory at 85",2],["Hands: 2.5 and 5 · body: 0.5 and 1.15",3]],btn:4,
-  b:["Quick recap.","Noise: 80, 85 and 87 decibels A.","Hearing protection is compulsory at 85.","Hand-arm vibration: 2.5 and 5; whole-body: 0.5 and 1.15.","Now try the lesson."]}
+  b:["Quick recap.","Noise: 80, 85 and 87 decibels A.","Hearing protection is compulsory at 85.","Hand-arm vibration: 2.5 and 5; whole-body: 0.5 and 1.15.","Now test yourself."]}
 ]},
 nbrad:{s:[
  {t:"title",h:"Radiation",sub:"Ionising and non-ionising",chips:[["atom","Ionising",1],["shield","Controls",2],["home","Radon",3],["sun","Non-ionising",4]],
@@ -37,7 +37,7 @@ nbrad:{s:[
  {t:"quad",h:"Non-ionising radiation",q:[["UV","sunburn, skin cancer, arc eye",1,"r"],["Infrared","burns, cataracts",2,"r"],["Lasers","eye damage",3,"n"],["Microwaves","heating of tissue",3,"n"]],
   b:["Non-ionising radiation has less energy, but still harms.","Ultraviolet, from the sun or welding, causes sunburn, skin cancer and arc eye.","Infrared, from hot processes, causes burns and cataracts.","Lasers can damage eyes, and microwaves heat body tissue."]},
  {t:"end",h:"In brief",items:[["Ionising: damages cells, can cause cancer",1],["Time, distance, shielding",2],["20 mSv a year · radon 300 Bq/m³",3]],btn:4,
-  b:["Quick recap.","Ionising radiation damages cells and can cause cancer.","Control it with time, distance and shielding.","20 millisieverts a year for employees, and act on radon above 300.","Now try the lesson."]}
+  b:["Quick recap.","Ionising radiation damages cells and can cause cancer.","Control it with time, distance and shielding.","20 millisieverts a year for employees, and act on radon above 300.","Now test yourself."]}
 ]},
 nbmind:{s:[
  {t:"title",h:"Stress, violence and substances",sub:"Risks to mental health and behaviour",chips:[["user","Stress",1],["alert","Violence",2],["drop","Drugs and alcohol",3],["shield","Controls",4]],
@@ -54,7 +54,7 @@ nbmind:{s:[
  {t:"list",h:"Drugs and alcohol",items:[["Slower reactions, poor judgement",1,"drop"],["A clear policy",2,"doc"],["Testing where justified",3,"search"],["Support to get help",4,"heart"]],
   b:["Drugs and alcohol are a safety issue.","They slow reactions and affect judgement.","Have a clear policy.","Test where it's justified, such as for safety-critical work.","And offer support for people to get help."]},
  {t:"end",h:"In brief",items:[["Six areas: demands, control, support, relationships, role, change",1],["Violence includes threats and abuse",2],["Policy, testing where justified, support",3]],btn:4,
-  b:["Quick recap.","H S E's six areas: demands, control, support, relationships, role and change.","Violence at work includes threats and verbal abuse.","For drugs and alcohol: a policy, testing where justified, and support.","Now try the lesson."]}
+  b:["Quick recap.","H S E's six areas: demands, control, support, relationships, role and change.","Violence at work includes threats and verbal abuse.","For drugs and alcohol: a policy, testing where justified, and support.","Now test yourself."]}
 ]},
 nbmsk:{s:[
  {t:"title",h:"Manual handling and DSE",sub:"Backs, arms and screens",chips:[["box","Manual handling",1],["list","TILE",2],["office","Display screens",3],["hand","Upper limbs",4]],
@@ -70,7 +70,7 @@ nbmsk:{s:[
  {t:"list",h:"Upper limb disorders",items:[["Repetition",1,"rev"],["Force and awkward posture",2,"hand"],["Vibration and cold",3,"alert"]],
   b:["Work-related upper limb disorders affect hands, arms and shoulders.","Repetition raises the risk.","So do force and awkward postures.","And vibration and cold."]},
  {t:"end",h:"In brief",items:[["Avoid, assess, reduce",1],["TILE: task, individual, load, environment",2],["DSE: assess, breaks, eye tests",3]],btn:4,
-  b:["Quick recap.","Manual handling: avoid, assess, then reduce.","Assess with TILE: task, individual, load and environment.","For screens: assess workstations, plan breaks and offer eye tests.","Now try the lesson."]}
+  b:["Quick recap.","Manual handling: avoid, assess, then reduce.","Assess with TILE: task, individual, load and environment.","For screens: assess workstations, plan breaks and offer eye tests.","Now test yourself."]}
 ]},
 nblift:{s:[
  {t:"title",h:"Load-handling equipment",sub:"Lifting safely, and proving it",chips:[["truck","What LOLER covers",1],["cal","Thorough examination",2],["list","Lifting operations",3],["alert","Forklifts",4]],
@@ -87,7 +87,7 @@ nblift:{s:[
  {t:"list",h:"Forklift hazards",items:[["Overturning",1,"alert"],["Collisions with pedestrians",2,"users"],["Falling loads",3,"box"],["Unauthorised drivers",4,"lock"]],
   b:["Forklifts cause many serious accidents.","Overturning.","Collisions with pedestrians.","Falling loads.","And unauthorised people driving them."]},
  {t:"end",h:"In brief",items:[["LOLER: all lifting equipment and accessories",1],["6 months: people and accessories · 12 months: others",2],["Plan, supervise, lift safely",3]],btn:4,
-  b:["Quick recap.","LOLER covers all lifting equipment and accessories.","Examine every 6 months for people and accessories, and 12 months for the rest.","Plan, supervise and carry out every lift safely.","Now try the lesson."]}
+  b:["Quick recap.","LOLER covers all lifting equipment and accessories.","Examine every 6 months for people and accessories, and 12 months for the rest.","Plan, supervise and carry out every lift safely.","Now test yourself."]}
 ]},
 nbchem:{s:[
  {t:"title",h:"Chemical and biological agents",sub:"Hazardous substances and COSHH",chips:[["drop","Forms",1],["user","Routes in",2],["clock","Limits",3],["shield","COSHH controls",4]],
@@ -106,7 +106,7 @@ nbchem:{s:[
   notes:[["LEV: thorough examination at least every 14 months",5,"info"]],
   b:["COSHH controls follow the hierarchy.","First, eliminate the substance or substitute a safer one.","Then enclose the process, and use local exhaust ventilation.","Then safe systems of work.","And respiratory and personal protective equipment last.","Local exhaust ventilation needs a thorough examination at least every 14 months."]},
  {t:"end",h:"In brief",items:[["Breathe, swallow, skin, injection",1],["Acute: quick · chronic: over time",2],["WELs: 8 hours and 15 minutes",3],["LEV examined every 14 months",4]],btn:5,
-  b:["Quick recap.","Substances get in by breathing, swallowing, the skin and injection.","Acute effects are quick; chronic ones build up.","Exposure limits cover 8 hours and 15 minutes.","And extraction is examined at least every 14 months.","Now try the lesson."]}
+  b:["Quick recap.","Substances get in by breathing, swallowing, the skin and injection.","Acute effects are quick; chronic ones build up.","Exposure limits cover 8 hours and 15 minutes.","And extraction is examined at least every 14 months.","Now test yourself."]}
 ]},
 nbwp:{s:[
  {t:"title",h:"Welfare and slips",sub:"The basics every workplace needs",chips:[["home","Welfare",1],["sun","Temperature and light",2],["alert","Slips and trips",3],["shield","Controls",4]],
@@ -120,7 +120,7 @@ nbwp:{s:[
  {t:"list",h:"Slips and trips",items:[["A leading cause of major injuries",1,"alert"],["Good housekeeping: clear routes",2,"check"],["Clean spills fast; spill kits",3,"drop"],["Right flooring, footwear and lighting",4,"shield"]],
   b:["Now slips and trips.","They are among the most common causes of major injuries at work.","Good housekeeping keeps routes clear.","Clean spills quickly, with the right method and spill kits.","Use suitable flooring, footwear and lighting."]},
  {t:"end",h:"In brief",items:[["Toilets, washing, water, rest areas",1],["16°C, or 13°C for strenuous work",2],["Housekeeping beats slips and trips",3]],btn:4,
-  b:["Quick recap.","Provide toilets, washing, drinking water and rest areas.","Keep it at least 16 degrees, or 13 for strenuous work.","Good housekeeping prevents most slips and trips.","Now try the lesson."]}
+  b:["Quick recap.","Provide toilets, washing, drinking water and rest areas.","Keep it at least 16 degrees, or 13 for strenuous work.","Good housekeeping prevents most slips and trips.","Now test yourself."]}
 ]},
 nbwah:{s:[
  {t:"title",h:"Work at height",sub:"Falls are a leading cause of death at work",chips:[["ladder","The hierarchy",1],["list","Planning",2],["ladder","Ladders",3],["helmet","Scaffolds",4]],
@@ -136,7 +136,7 @@ nbwah:{s:[
  {t:"stats",h:"Scaffold inspections",tiles:[["Before use","after it's put up",1,"blue","check"],["7 days","at least every 7 days",2,"amber","cal"],["After events","storms, alterations, damage",3,"red","alert"]],
   b:["Scaffolds used for construction must be inspected.","Before first use.","At least every 7 days.","And after anything that could affect them, like storms or alterations."]},
  {t:"end",h:"In brief",items:[["Avoid, prevent, minimise",1],["Collective before personal",2],["Ladders for short, low-risk work",3],["Scaffolds: every 7 days",4]],btn:5,
-  b:["Quick recap.","Avoid, then prevent, then minimise.","Collective protection comes before personal.","Ladders are for short, low-risk work.","Inspect scaffolds at least every 7 days.","Now try the lesson."]}
+  b:["Quick recap.","Avoid, then prevent, then minimise.","Collective protection comes before personal.","Ladders are for short, low-risk work.","Inspect scaffolds at least every 7 days.","Now test yourself."]}
 ]},
 nbcs:{s:[
  {t:"title",h:"Confined spaces and lone working",sub:"When help isn't close at hand",chips:[["alert","What a confined space is",1],["list","Controls",2],["helmet","Rescue",3],["user","Lone workers",4]],
@@ -152,7 +152,7 @@ nbcs:{s:[
  {t:"list",h:"Lone working",items:[["Not banned, but assessed",1,"user"],["Check-in procedures and alarms",2,"phone"],["Some work needs two people",3,"users"]],
   b:["Lone working isn't banned.","But it must be risk assessed.","Use check-in procedures, mobile alarms and training.","And some work, like confined spaces or live electrical work, usually needs at least two people."]},
  {t:"end",h:"In brief",items:[["Avoid entry · safe system · rescue first",1],["Permit, test the air, standby person",2],["Lone working: assessed, with check-ins",3]],btn:4,
-  b:["Quick recap.","Avoid entry, use a safe system, and plan the rescue first.","Use a permit, test the air, and keep a standby person outside.","Lone working must be assessed, with check-ins.","Now try the lesson."]}
+  b:["Quick recap.","Avoid entry, use a safe system, and plan the rescue first.","Use a permit, test the air, and keep a standby person outside.","Lone working must be assessed, with check-ins.","Now test yourself."]}
 ]},
 nbveh:{s:[
  {t:"title",h:"Vehicles and driving",sub:"Workplace transport and work-related driving",chips:[["alert","The hazards",1],["map","Safe site",2],["truck","Safe vehicle",3],["user","Safe driver",4]],
@@ -168,7 +168,7 @@ nbveh:{s:[
  {t:"list",h:"Work-related driving",items:[["Manage it like any other risk",1,"doc"],["Plan routes and schedules to avoid fatigue",2,"clock"],["Check licences and vehicles",3,"idc"],["Never require phone use while driving",4,"phone"]],
   b:["Driving for work is a work activity.","Manage it like any other risk.","Plan routes and schedules so drivers don't get tired.","Check licences and vehicles.","And never require drivers to use a phone while driving."]},
  {t:"end",h:"In brief",items:[["Hit, fall, overturn, falling loads",1],["Segregate · cut reversing · banksmen",2],["Safe vehicle, safe driver",3],["Plan driving to avoid fatigue",4]],btn:5,
-  b:["Quick recap.","The hazards: being hit, falling, overturning and falling loads.","Segregate people and vehicles, and cut out reversing.","Make sure the vehicle and the driver are safe.","And plan driving to avoid fatigue.","Now try the lesson."]}
+  b:["Quick recap.","The hazards: being hit, falling, overturning and falling loads.","Segregate people and vehicles, and cut out reversing.","Make sure the vehicle and the driver are safe.","And plan driving to avoid fatigue.","Now test yourself."]}
 ]},
 nbeq:{s:[
  {t:"title",h:"Work equipment",sub:"Machines, guards and hand tools",chips:[["wrench","PUWER",1],["alert","Mechanical hazards",2],["shield","Guarding",3],["hand","Hand tools",4]],
@@ -185,7 +185,7 @@ nbeq:{s:[
  {t:"list",h:"Hand tools",items:[["The right tool for the job",1,"wrench"],["In good condition",2,"check"],["Training in its use",3,"book"]],
   b:["Hand tools cause many injuries too.","Use the right tool for the job.","Keep it in good condition.","And train people to use it."]},
  {t:"end",h:"In brief",items:[["Suitable, maintained, trained users",1],["Eight mechanical hazards",2],["Fixed guards first",3]],btn:4,
-  b:["Quick recap.","Equipment must be suitable, maintained, and used by trained people.","Learn the eight mechanical hazards.","And fixed guards come first.","Now try the lesson."]}
+  b:["Quick recap.","Equipment must be suitable, maintained, and used by trained people.","Learn the eight mechanical hazards.","And fixed guards come first.","Now test yourself."]}
 ]},
 nbfire:{s:[
  {t:"title",h:"Fire",sub:"Preventing it, and getting out",chips:[["flame","How fire works",1],["list","Classes",2],["shield","Extinguishers",3],["doc","Fire law",4]],
@@ -203,7 +203,7 @@ nbfire:{s:[
  {t:"list",h:"Fire Safety Order 2005",items:[["The responsible person does a fire risk assessment",1,"doc"],["Recorded in full since 1 October 2023",2,"pen"],["Escape routes, detection, lighting, signs",3,"map"],["Drills and trained fire marshals",4,"users"]],
   b:["The Regulatory Reform Fire Safety Order 2005 applies in England and Wales.","The responsible person must carry out a fire risk assessment.","Since October 2023, every fire risk assessment must be recorded in full.","Provide escape routes, detection and alarms, emergency lighting and signs.","And hold drills, with trained fire marshals."]},
  {t:"end",h:"In brief",items:[["Heat, fuel, oxygen",1],["A B C D F · electrical has no letter",2],["Red water · cream foam · black CO2 · blue powder · yellow wet chemical",3],["Fire risk assessment, recorded in full",4]],btn:5,
-  b:["Quick recap.","Fire needs heat, fuel and oxygen.","Classes A, B, C, D and F; electrical has no letter.","Red water, cream foam, black carbon dioxide, blue powder, yellow wet chemical.","And the fire risk assessment is recorded in full.","Now try the lesson."]}
+  b:["Quick recap.","Fire needs heat, fuel and oxygen.","Classes A, B, C, D and F; electrical has no letter.","Red water, cream foam, black carbon dioxide, blue powder, yellow wet chemical.","And the fire risk assessment is recorded in full.","Now test yourself."]}
 ]},
 nbelec:{s:[
  {t:"title",h:"Electricity",sub:"Shock, burns and fire",chips:[["bolt","Hazards",1],["shield","Reducing the risk",2],["check","Inspection",3],["lock","Working dead",4]],
@@ -220,6 +220,6 @@ nbelec:{s:[
   notes:[["Live work only if unreasonable to work dead, with precautions",4]],
   b:["Wherever possible, work dead.","Isolate the supply.","Lock it off.","Prove it's dead before touching it.","Live working is only allowed if it's unreasonable to work dead, and suitable precautions are taken."]},
  {t:"end",h:"In brief",items:[["Shock, burns, fire, arcing",1],["Battery, 110 V, 30 mA RCDs",2],["Isolate, lock off, prove dead",3]],btn:4,
-  b:["Quick recap.","The hazards: shock, burns, fire and arcing.","Use battery tools, 110 volts on site, and 30 milliamp R C Ds.","And work dead: isolate, lock off, prove dead.","Now try the lesson."]}
+  b:["Quick recap.","The hazards: shock, burns, fire and arcing.","Use battery tools, 110 volts on site, and 30 milliamp R C Ds.","And work dead: isolate, lock off, prove dead.","Now test yourself."]}
 ]}
 });

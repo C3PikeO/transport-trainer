@@ -21,7 +21,7 @@ nbwhy:{s:[
  {t:"quiz",h:"Quick check",q:"In a civil claim, what standard of proof applies?",o:[["Beyond reasonable doubt",0],["Balance of probabilities",1],["No proof is needed",0]],
   b:["One more.","In a civil claim, what standard of proof applies?"],f:["The balance of probabilities.","Criminal cases need proof beyond reasonable doubt."]},
  {t:"end",h:"In brief",items:[["Three reasons: moral, financial, legal",1],["Uninsured costs are usually bigger",2],["Criminal punishes · civil compensates",3],["Unlimited fines · directors can be prosecuted",4]],btn:5,
-  b:["Quick recap.","Use all three reasons: moral, financial and legal.","The uninsured costs of an accident are usually the bigger part.","Criminal law punishes; civil law compensates.","Fines are unlimited, and directors can be prosecuted personally.","Now try the lesson."]}
+  b:["Quick recap.","Use all three reasons: moral, financial and legal.","The uninsured costs of an accident are usually the bigger part.","Criminal law punishes; civil law compensates.","Fines are unlimited, and directors can be prosecuted personally.","Now test yourself."]}
 ]},
 nblaw:{s:[
  {t:"title",h:"Duties and enforcement",sub:"Who owes what, and what an inspector can do",chips:[["office","Employers",1],["users","Employees",2],["doc","Regulations",3],["shield","Enforcement",4]],
@@ -42,7 +42,7 @@ nblaw:{s:[
  {t:"quiz",h:"Quick check",q:"You appeal against a prohibition notice. What happens meanwhile?",o:[["It's suspended until the hearing",0],["It stays in force",1],["It becomes an improvement notice",0]],
   b:["One more.","You appeal against a prohibition notice. What happens meanwhile?"],f:["It stays in force.","The danger can't wait for the hearing, so an appeal doesn't suspend a prohibition notice."]},
  {t:"end",h:"In brief",items:[["s2 employees · s3 others · s7 employees' duty",1],["Reasonably practicable: act unless grossly disproportionate",2],["Improvement: 21 days, appeal suspends",3],["Prohibition: stops now, appeal doesn't suspend",4]],btn:5,
-  b:["Quick recap.","Section 2 protects employees, section 3 protects others, and section 7 is the employee's own duty.","Reasonably practicable means you act unless the cost is grossly disproportionate.","An improvement notice gives at least 21 days, and an appeal suspends it.","A prohibition notice stops the work now, and stays in force during an appeal.","Now try the lesson."]}
+  b:["Quick recap.","Section 2 protects employees, section 3 protects others, and section 7 is the employee's own duty.","Reasonably practicable means you act unless the cost is grossly disproportionate.","An improvement notice gives at least 21 days, and an appeal suspends it.","A prohibition notice stops the work now, and stays in force during an appeal.","Now test yourself."]}
 ]},
 nbcon:{s:[
  {t:"title",h:"Contractors and CDM",sub:"Sharing the work doesn't hand over the duty",chips:[["users","Choosing contractors",1],["shield","Controlling them",2],["office","CDM roles",3],["doc","Notifying HSE",4]],
@@ -60,7 +60,7 @@ nbcon:{s:[
  {t:"vs",h:"Two key documents",a:["Construction phase plan","Written by the principal contractor","How the work will be done safely",1],c:["Health and safety file","Prepared by the principal designer","Information for future work on the building",2],
   b:["Two documents matter.","The principal contractor writes the construction phase plan, setting out how the work will be done safely.","The principal designer prepares the health and safety file, for anyone working on the building in future."]},
  {t:"end",h:"In brief",items:[["Duties are shared, not handed over",1],["Select on competence · control on site",2],["CDM: client, principal designer, principal contractor",3],["F10: over 30 days and 20 workers, or 500 person days",4]],btn:5,
-  b:["Quick recap.","Using contractors shares the duties; it doesn't hand them over.","Select contractors on competence, then control them on site.","Under CDM, the client appoints a principal designer and a principal contractor.","Notify H S E for more than 30 days with 20 workers, or over 500 person days.","Now try the lesson."]}
+  b:["Quick recap.","Using contractors shares the duties; it doesn't hand them over.","Select contractors on competence, then control them on site.","Under CDM, the client appoints a principal designer and a principal contractor.","Notify H S E for more than 30 days with 20 workers, or over 500 person days.","Now test yourself."]}
 ]},
 nbsms:{s:[
  {t:"title",h:"Management systems and policy",sub:"How a business organises safety",chips:[["rev","Plan, Do, Check, Act",1],["doc","The policy",2],["users","Who does what",3],["check","Benefits and limits",4]],
@@ -77,7 +77,7 @@ nbsms:{s:[
  {t:"vs",h:"Formal systems",a:["Benefits","Structure and consistency","Clear roles, audits, continual improvement",1],c:["Limits","Paperwork isn't action","A certificate doesn't guarantee safety",2],
   b:["A formal system has benefits and limits.","It gives structure and consistency, with clear roles and regular audits.","But paperwork can replace real action, and certification doesn't guarantee a safe workplace."]},
  {t:"end",h:"In brief",items:[["Plan, Do, Check, Act",1],["Intent · organisation · arrangements",2],["Written from 5 employees · reviewed",3]],btn:4,
-  b:["Quick recap.","Both H S G 65 and ISO 45001 follow Plan, Do, Check, Act.","A policy has a statement of intent, an organisation section and arrangements.","It's written down from 5 employees, and reviewed regularly.","Now try the lesson."]}
+  b:["Quick recap.","Both H S G 65 and ISO 45001 follow Plan, Do, Check, Act.","A policy has a statement of intent, an organisation section and arrangements.","It's written down from 5 employees, and reviewed regularly.","Now test yourself."]}
 ]},
 nbcul:{s:[
  {t:"title",h:"Culture and human factors",sub:"Why people do what they do at work",chips:[["users","Safety culture",1],["office","Human factors",2],["alert","Errors and violations",3],["star","Improving behaviour",4]],
@@ -93,7 +93,7 @@ nbcul:{s:[
  {t:"list",h:"Improving behaviour",items:[["Leadership: managers set the example",1,"star"],["Consultation: involve the workforce",2,"users"],["Training and clear communication",3,"book"],["Design tasks and equipment for people",4,"wrench"]],
   b:["You can improve behaviour.","Leadership: managers set the example.","Consultation: involve workers in decisions about their safety.","Training, and clear communication.","And designing tasks and equipment so the right way is the easy way."]},
  {t:"end",h:"In brief",items:[["Culture: the way we do things here",1],["Organisation, job, individual",2],["Errors are unintended · violations are deliberate",3]],btn:4,
-  b:["Quick recap.","Safety culture is the way we do things around here.","Behaviour is shaped by the organisation, the job and the individual.","Errors are unintended; violations are deliberate.","Now try the lesson."]}
+  b:["Quick recap.","Safety culture is the way we do things around here.","Behaviour is shaped by the organisation, the job and the individual.","Errors are unintended; violations are deliberate.","Now test yourself."]}
 ]},
 nbra:{s:[
  {t:"title",h:"Risk assessment",sub:"Five steps, and the order of controls",chips:[["alert","Hazard and risk",1],["list","Five steps",2],["shield","Hierarchy of control",3],["rev","Review",4]],
@@ -110,7 +110,7 @@ nbra:{s:[
   notes:[["Review after an incident, a change, or new information",3,"info"]],
   b:["Some people need special consideration.","Young people, and new or expectant mothers.","Disabled workers, and lone workers.","And review the assessment after an incident, a significant change, or new information."]},
  {t:"end",h:"In brief",items:[["Hazard: can harm · risk: likely and how bad",1],["Five steps, ending with review",2],["Eliminate first · PPE last",3]],btn:4,
-  b:["Quick recap.","A hazard can cause harm; risk is how likely, and how bad.","Use the five steps, and keep reviewing.","Eliminate first, and use PPE last.","Now try the lesson."]}
+  b:["Quick recap.","A hazard can cause harm; risk is how likely, and how bad.","Use the five steps, and keep reviewing.","Eliminate first, and use PPE last.","Now test yourself."]}
 ]},
 nbssw:{s:[
  {t:"title",h:"Safe systems and permits",sub:"Doing the risky jobs safely",chips:[["list","Safe systems",1],["doc","Permit to work",2],["lock","Isolation",3],["rev","Managing change",4]],
@@ -126,7 +126,7 @@ nbssw:{s:[
  {t:"list",h:"Managing change",items:[["New equipment, processes, people or buildings",1,"rev"],["Assess the new risks first",2,"alert"],["Consult and communicate",3,"users"],["Check it afterwards",4,"check"]],
   b:["Change can bring new hazards.","New equipment, processes, people or buildings.","Assess the new risks before the change.","Consult and communicate with those affected.","And check afterwards that it worked."]},
  {t:"end",h:"In brief",items:[["Safe system: analyse, identify, define, implement",1],["Permits for high-risk work",2],["Issue, receipt, clearance, cancellation",3]],btn:4,
-  b:["Quick recap.","A safe system: analyse, identify hazards, define methods, implement and monitor.","Use permits to work for high-risk jobs.","A permit goes through issue, receipt, clearance and cancellation.","Now try the lesson."]}
+  b:["Quick recap.","A safe system: analyse, identify hazards, define methods, implement and monitor.","Use permits to work for high-risk jobs.","A permit goes through issue, receipt, clearance and cancellation.","Now test yourself."]}
 ]},
 nbemg:{s:[
  {t:"title",h:"Emergencies and first aid",sub:"Being ready before anything happens",chips:[["alert","Emergency plans",1],["users","Evacuation",2],["heart","First aid",3],["user","Who you need",4]],
@@ -144,7 +144,7 @@ nbemg:{s:[
  {t:"list",h:"Things that change the cover",items:[["Shift patterns and holidays",1,"clock"],["Remote or lone work",2,"map"],["Hazards of the work",3,"alert"]],
   b:["Your needs assessment looks at more than headcount.","Shift patterns and holidays, so cover is always there.","Remote or lone working.","And the hazards of the work itself."]},
  {t:"end",h:"In brief",items:[["Plan for foreseeable emergencies",1],["Alarm, evacuate, assemble, call · practise it",2],["At least an appointed person and a first-aid box",3]],btn:4,
-  b:["Quick recap.","Plan for the emergencies you can foresee.","Raise the alarm, evacuate, assemble, call for help, and practise it.","Every employer needs at least an appointed person and a first-aid box.","Now try the lesson."]}
+  b:["Quick recap.","Plan for the emergencies you can foresee.","Raise the alarm, evacuate, assemble, call for help, and practise it.","Every employer needs at least an appointed person and a first-aid box.","Now test yourself."]}
 ]},
 nbinc:{s:[
  {t:"title",h:"Incidents and RIDDOR",sub:"Investigate, learn and report",chips:[["alert","Types of incident",1],["search","Investigation",2],["doc","RIDDOR",3],["clock","Deadlines",4]],
@@ -160,7 +160,7 @@ nbinc:{s:[
  {t:"list",h:"Other rules",items:[["The 7 days don't count the day of the accident, but do count weekends",1,"cal"],["Over-3-day injuries: record, don't report",2,"doc"],["Public taken to hospital for treatment: report",3,"users"]],
   b:["A few details catch people out.","The 7 days don't include the day of the accident, but do include weekends and days off.","Injuries over 3 days are recorded, not reported.","And members of the public taken from the scene to hospital for treatment are reportable."]},
  {t:"end",h:"In brief",items:[["Accident, near miss, dangerous occurrence, ill health",1],["Immediate, underlying, root causes",2],["10 days · 15 days · keep 3 years",3]],btn:4,
-  b:["Quick recap.","Incidents are accidents, near misses, dangerous occurrences and ill health.","Investigate the immediate, underlying and root causes.","Report within 10 or 15 days, and keep records for 3 years.","Now try the lesson."]}
+  b:["Quick recap.","Incidents are accidents, near misses, dangerous occurrences and ill health.","Investigate the immediate, underlying and root causes.","Report within 10 or 15 days, and keep records for 3 years.","Now test yourself."]}
 ]},
 nbmon:{s:[
  {t:"title",h:"Monitoring, audit and review",sub:"How you know it's working",chips:[["search","Active monitoring",1],["alert","Reactive monitoring",2],["check","Audit",3],["rev","Review",4]],
@@ -177,7 +177,7 @@ nbmon:{s:[
  {t:"chain",h:"Review",items:[["Gather the results","monitoring, audits, incidents",1],["Senior managers review","",2],["Decide improvements","and who does them",3]],
   b:["Then the results are reviewed.","Gather the monitoring, audit and incident results.","Senior managers review them.","And decide what to improve, and who will do it."]},
  {t:"end",h:"In brief",items:[["Active before · reactive after",1],["Leading: inputs · lagging: outcomes",2],["Inspection: one area · audit: the whole system",3]],btn:4,
-  b:["Quick recap.","Active monitoring checks before harm; reactive monitoring learns after it.","Leading indicators measure inputs; lagging indicators measure outcomes.","An inspection looks at one area; an audit checks the whole system.","Now try the lesson."]}
+  b:["Quick recap.","Active monitoring checks before harm; reactive monitoring learns after it.","Leading indicators measure inputs; lagging indicators measure outcomes.","An inspection looks at one area; an audit checks the whole system.","Now test yourself."]}
 ]},
 nbexam:{s:[
  {t:"title",h:"How the exam works",sub:"Two units, and how to pass them",chips:[["doc","GNC1",1],["search","GNC2",2],["star","Grades",3],["pen","Answering well",4]],
@@ -194,6 +194,6 @@ nbexam:{s:[
  {t:"list",h:"Answering well",items:[["Identify: a word or phrase",1,"pen"],["Describe: a clear picture",2,"eye"],["Explain: reasons why or how",3,"info"],["Link every point to the scenario",4,"target"]],
   b:["Read the command word.","Identify means a word or short phrase.","Describe means give a clear picture of what it is or does.","Explain means give reasons why or how.","And link every point to the people and places in the scenario."]},
  {t:"end",h:"In brief",items:[["GNC1: open book · GNC2: practical",1],["Pass 45 · Credit 65 · Distinction 75",2],["GNC2: 60 to pass",3],["Answer the command word, using the scenario",4]],btn:5,
-  b:["Quick recap.","G N C 1 is an open-book exam; G N C 2 is a practical risk assessment.","Pass at 45, Credit at 65, Distinction at 75.","G N C 2 needs 60 to pass.","Answer the command word, and use the scenario.","Now try the lesson."]}
+  b:["Quick recap.","G N C 1 is an open-book exam; G N C 2 is a practical risk assessment.","Pass at 45, Credit at 65, Distinction at 75.","G N C 2 needs 60 to pass.","Answer the command word, and use the scenario.","Now test yourself."]}
 ]}
 });

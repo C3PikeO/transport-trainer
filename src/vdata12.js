@@ -15,7 +15,7 @@ adpkg:{s:[
   notes:[["Plastic packaging: normally 5 years' use",5,"info"]],
   b:["Check every package before you load it.","It must be undamaged and not leaking: refuse it if it isn't.","Correctly marked and labelled.","And it must match the documents.","Never open a package of dangerous goods.","And remember, plastic packaging is normally limited to 5 years' use."]},
  {t:"end",h:"In brief",items:[["4G/Y25/S: box, PG II-III, 25 kg, solids",1],["X I-III · Y II-III · Z III",2],["Labels 100 mm · UN number · arrows",3],["Refuse leaks · never open",4]],btn:5,
-  b:["Quick recap.","4 G slash Y 25 slash S: a fibreboard box, packing groups 2 and 3, 25 kilograms, for solids.","X covers all three packing groups, Y two and three, Z only three.","Labels are 100 millimetres, with the UN number and arrows.","Refuse leaking packages, and never open one.","Now try the lesson."]}
+  b:["Quick recap.","4 G slash Y 25 slash S: a fibreboard box, packing groups 2 and 3, 25 kilograms, for solids.","X covers all three packing groups, Y two and three, Z only three.","Labels are 100 millimetres, with the UN number and arrows.","Refuse leaking packages, and never open one.","Now test yourself."]}
 ]},
 adblk:{s:[
  {t:"title",h:"Bulk, IBCs and containers",sub:"Dangerous goods without small packages",chips:[["truck","Bulk",1],["list","Bulk codes",2],["box","IBCs",3],["alert","Marking",4]],
@@ -32,7 +32,7 @@ adblk:{s:[
  {t:"vs",h:"Marking",a:["Container of packages","Placards on all four sides","Orange plates on the vehicle",1],c:["Bulk load","Marked like a tank","Placards sides and rear · numbered plates",2],
   b:["Marking depends on the load.","A freight container of packages shows placards on all four sides.","A bulk load is marked like a tank, with placards on the sides and rear, and orange plates showing the hazard and UN numbers."]},
  {t:"end",h:"In brief",items:[["Bulk only with a BK or VC code",1],["No small load exemption",2],["IBC up to 3,000 litres · check dates",3],["Containers: all four sides",4]],btn:5,
-  b:["Quick recap.","Bulk is only allowed with a B K or V C code in Table A.","There's no small load exemption for bulk.","I B Cs hold up to 3,000 litres: check their dates.","And containers of packages are placarded on all four sides.","Now try the lesson."]}
+  b:["Quick recap.","Bulk is only allowed with a B K or V C code in Table A.","There's no small load exemption for bulk.","I B Cs hold up to 3,000 litres: check their dates.","And containers of packages are placarded on all four sides.","Now test yourself."]}
 ]},
 adplt:{s:[
  {t:"title",h:"Plates, placards and hazard numbers",sub:"Warnings the emergency services read first",chips:[["alert","Orange plates",1],["truck","Placards",2],["hash","Hazard numbers",3],["map","GB tankers",4]],
@@ -52,7 +52,7 @@ adplt:{s:[
  {t:"vs",h:"Tankers in Great Britain",a:["International","Hazard number over UN number","e.g. 33 over 1203",1],c:["GB domestic","Emergency Action Code","e.g. 3YE for petrol, plus a phone number",2],
   b:["GB tankers on domestic journeys work differently.","On international journeys they show the hazard number over the UN number.","On GB domestic journeys they show an Emergency Action Code, like 3 Y E for petrol, plus a phone number for advice."]},
  {t:"end",h:"In brief",items:[["Plates 400 × 300 · cover when empty",1],["Placards: 1 and 7 packages, containers, tanks",2],["Doubled = stronger · X = no water",3],["GB tankers: Emergency Action Code",4]],btn:5,
-  b:["Quick recap.","Orange plates are 400 by 300, and covered when empty.","Placards go on class 1 and 7 packaged loads, containers and tanks.","A doubled digit is a stronger hazard, and X means no water.","GB domestic tankers show an Emergency Action Code.","Now try the lesson."]}
+  b:["Quick recap.","Orange plates are 400 by 300, and covered when empty.","Placards go on class 1 and 7 packaged loads, containers and tanks.","A doubled digit is a stronger hazard, and X means no water.","GB domestic tankers show an Emergency Action Code.","Now test yourself."]}
 ]},
 addoc:{s:[
  {t:"title",h:"Documents",sub:"What must be in the cab",chips:[["doc","Transport document",1],["book","Instructions in writing",2],["idc","Your card and ID",3],["check","Vehicle approval",4]],
@@ -67,7 +67,7 @@ addoc:{s:[
  {t:"list",h:"Also in the cab",items:[["Your ADR card",1,"idc"],["Photo ID for each crew member",2,"user"],["Certificate of approval: tanks and explosives",3,"doc"],["Any special permits",4,"list"]],
   b:["Also carry these.","Your ADR driver training certificate.","Photo ID for each crew member.","For tank and explosives vehicles, the certificate of approval, renewed every year.","And any special permits for the load."]},
  {t:"end",h:"In brief",items:[["UN number, name, label, PG, tunnel code",1],["Instructions in writing: carrier, 4 pages, in the cab",2],["ADR card, photo ID, approval certificate",3]],btn:4,
-  b:["Quick recap.","The document gives the UN number, name, label, packing group and tunnel code.","The instructions in writing come from the carrier, have 4 pages, and live in the cab.","Carry your ADR card, photo ID, and any approval certificate.","Now try the lesson."]}
+  b:["Quick recap.","The document gives the UN number, name, label, packing group and tunnel code.","The instructions in writing come from the carrier, have 4 pages, and live in the cab.","Carry your ADR card, photo ID, and any approval certificate.","Now test yourself."]}
 ]},
 adequ:{s:[
  {t:"title",h:"Equipment on the vehicle",sub:"The kit you need, by vehicle and by load",chips:[["flame","Extinguishers",1],["list","For every load",2],["user","For each crew member",3],["drop","By label",4]],
@@ -84,7 +84,7 @@ adequ:{s:[
  {t:"stats",h:"Extra kit by label",tiles:[["Eye rinse","labels 3 to 9",1,"blue","drop"],["Masks","each: 2.3 and 6.1",2,"red","gas"],["Spill kit","3, 4.1, 4.3, 8, 9",3,"amber","box"]],
   b:["The load adds more.","Eye rinse liquid for labels 3 to 9.","An escape mask for each crew member for labels 2 point 3 and 6 point 1.","And a shovel, drain seal and plastic collecting container for labels 3, 4 point 1, 4 point 3, 8 and 9."]},
  {t:"end",h:"In brief",items:[["4 · 8 · 12 kg · one 2 kg for small loads",1],["Chock per vehicle · two warning signs",2],["Vest, lamp, gloves, eye protection each",3],["Eye rinse 3-9 · mask 2.3/6.1 · spill kit",4]],btn:5,
-  b:["Quick recap.","Extinguishers: 4, 8 or 12 kilograms by vehicle, or one 2 kilogram for small loads.","A chock per vehicle, and two warning signs.","A vest, lamp, gloves and eye protection for each crew member.","Eye rinse for 3 to 9, masks for 2 point 3 and 6 point 1, and the spill kit.","Now try the lesson."]}
+  b:["Quick recap.","Extinguishers: 4, 8 or 12 kilograms by vehicle, or one 2 kilogram for small loads.","A chock per vehicle, and two warning signs.","A vest, lamp, gloves and eye protection for each crew member.","Eye rinse for 3 to 9, masks for 2 point 3 and 6 point 1, and the spill kit.","Now test yourself."]}
 ]},
 adload:{s:[
  {t:"title",h:"Loading and rules on the road",sub:"Where most incidents start",chips:[["lock","Securing",1],["x","Mixed loads",2],["home","Food",3],["truck","On the vehicle",4]],
@@ -98,7 +98,7 @@ adload:{s:[
  {t:"list",h:"On the vehicle",items:[["No passengers apart from the crew",1,"users"],["No smoking, including e-cigarettes",2,"x"],["Engine off when loading, unless it drives the pump",3,"truck"],["Parking brake on; no naked flames",4,"lock"]],
   b:["The rules on the vehicle.","No passengers apart from the crew.","No smoking, including e-cigarettes, in or near the vehicle.","Engine off when loading and unloading, unless it drives the pump.","Parking brake on when parked, and no naked flames."]},
  {t:"end",h:"In brief",items:[["Secure every package",1],["Explosives mostly can't mix",2],["0.8 m from food",3],["No passengers · no smoking or vaping",4]],btn:5,
-  b:["Quick recap.","Secure every package so it can't move.","Explosives mostly can't be mixed with other classes.","Keep toxic goods at least 0.8 metres from food.","No passengers, and no smoking or vaping.","Now try the lesson."]}
+  b:["Quick recap.","Secure every package so it can't move.","Explosives mostly can't be mixed with other classes.","Keep toxic goods at least 0.8 metres from food.","No passengers, and no smoking or vaping.","Now test yourself."]}
 ]},
 adtun:{s:[
  {t:"title",h:"Tunnels, parking and supervision",sub:"Keeping risky loads away from the worst places",chips:[["map","Tunnel categories",1],["doc","Tunnel codes",2],["map","GB tunnels",3],["shield","Parking",4]],
@@ -114,7 +114,7 @@ adtun:{s:[
  {t:"chain",h:"Parking a supervised load",items:[["Secure depot or factory","first choice",1],["Supervised vehicle park","attendant told about the load",2],["Other safe vehicle park","unlikely to be hit",3],["Open space","away from roads and homes",4]],
   b:["Some loads must be supervised, or parked safely.","First choice: a secure depot or factory premises.","Next, a vehicle park with an attendant who's been told about the load.","Then a public or private vehicle park where it's unlikely to be damaged.","Last, a suitable open space away from the public highway and homes."]},
  {t:"end",h:"In brief",items:[["A none · E almost everything",1],["D/E: tanks not D or E · packages not E",2],["Dartford C · Mersey D · Blackwall E",3],["Secure depot first",4]],btn:5,
-  b:["Quick recap.","Category A has no restrictions; E bans almost everything.","D slash E: tanks avoid D and E, packages avoid E.","Dartford is C, Mersey D, Blackwall E.","And park supervised loads in a secure depot first.","Now try the lesson."]}
+  b:["Quick recap.","Category A has no restrictions; E bans almost everything.","D slash E: tanks avoid D and E, packages avoid E.","Dartford is C, Mersey D, Blackwall E.","And park supervised loads in a secure depot first.","Now test yourself."]}
 ]},
 ademg:{s:[
  {t:"title",h:"Emergencies, PPE, first aid and fire",sub:"The first minutes after something goes wrong",chips:[["alert","First actions",1],["shield","PPE and RPE",2],["flame","Fire",3],["heart","First aid",4]],
@@ -130,7 +130,7 @@ ademg:{s:[
  {t:"list",h:"First aid",items:[["Danger first: don't become a casualty",1,"alert"],["Eyes and skin: plenty of water",2,"drop"],["Fumes: fresh air if safe",3,"gas"],["CPR if needed; tell medics the substance",4,"heart"]],
   b:["First aid follows the same priorities.","Danger first: don't become a casualty yourself.","For eyes and skin, rinse with plenty of water, for a long time.","For fumes, get the casualty into fresh air, if it's safe.","Give C P R if needed, and tell the medics what the substance was."]},
  {t:"end",h:"In brief",items:[["Brakes, engine off, battery off, no ignition",1],["Call, vest, signs, documents, upwind",2],["Escape mask is for escape",3],["Small tyre, brake or engine fires only",4]],btn:5,
-  b:["Quick recap.","Brakes on, engine off, battery isolated, and no ignition sources.","Call for help, vest on, signs out, documents ready, and stay upwind.","An escape mask is for escape.","And only fight small tyre, brake or engine fires.","Now try the lesson."]}
+  b:["Quick recap.","Brakes on, engine off, battery isolated, and no ignition sources.","Call for help, vest on, signs out, documents ready, and stay upwind.","An escape mask is for escape.","And only fight small tyre, brake or engine fires.","Now test yourself."]}
 ]},
 adtnk:{s:[
  {t:"title",h:"Tanks and tankers",sub:"Big loads in one shell",chips:[["truck","Tank types",1],["chart","Filling",2],["alert","Rollover",3],["check","Empty tanks",4]],
@@ -147,7 +147,7 @@ adtnk:{s:[
  {t:"list",h:"Empty tanks",items:[["Empty but uncleaned = treated as full",1,"alert"],["Plates and placards stay on",2,"check"],["Switch loading: mark as the most hazardous",3,"list"]],
   b:["An empty tank isn't safe.","If it's empty but not cleaned, it's treated as full.","So the plates and placards stay on.","And with switch loading of petrol, kerosene and diesel, mark it as the most hazardous product it has carried."]},
  {t:"end",h:"In brief",items:[["Tanks module: over 1 m³ fixed, 3 m³ containers",1],["80/20 rule over 7,500 litres without baffles",2],["Ullage · brake early · slow on bends",3],["Empty uncleaned = full",4]],btn:5,
-  b:["Quick recap.","You need the tanks module for fixed tanks over 1 cubic metre and containers over 3.","Unbaffled sections over 7,500 litres: above 80 or below 20 percent.","Leave ullage, brake early and take bends slowly.","And empty uncleaned tanks are treated as full.","Now try the lesson."]}
+  b:["Quick recap.","You need the tanks module for fixed tanks over 1 cubic metre and containers over 3.","Unbaffled sections over 7,500 litres: above 80 or below 20 percent.","Leave ullage, brake early and take bends slowly.","And empty uncleaned tanks are treated as full.","Now test yourself."]}
 ]},
 adtop:{s:[
  {t:"title",h:"Tank build, loading and unloading",sub:"The deeper part of the tanks module",chips:[["wrench","How a tank is built",1],["doc","Tank codes",2],["truck","Filling and discharge",3],["cal","Inspections",4]],
@@ -167,6 +167,6 @@ adtop:{s:[
  {t:"list",h:"Before you drive off",items:[["Valves and manlids closed",1,"lock"],["Hoses stowed",2,"check"],["Earth lead removed",3,"bolt"],["Paperwork matches the load",4,"doc"]],
   b:["Before moving off.","Make sure every valve and manlid is closed.","Stow the hoses.","Remove the earth lead.","And check the paperwork, plates and placards match the load."]},
  {t:"end",h:"In brief",items:[["L4BN: liquid · 4 bar · bottom 3 closures · no vent",1],["MAWP below the test pressure",2],["Fixed 6 / 3 years · containers 5 / 2.5",3],["Valves shut, hoses stowed, earth off",4]],btn:5,
-  b:["Quick recap.","L 4 B N: liquid, 4 bar, bottom openings with three closures, no breather.","The working pressure is below the test pressure.","Fixed tanks every 6 and 3 years; containers every 5 and 2 and a half.","And before moving: valves shut, hoses stowed, earth off.","Now try the lesson."]}
+  b:["Quick recap.","L 4 B N: liquid, 4 bar, bottom openings with three closures, no breather.","The working pressure is below the test pressure.","Fixed tanks every 6 and 3 years; containers every 5 and 2 and a half.","And before moving: valves shut, hoses stowed, earth off.","Now test yourself."]}
 ]}
 });

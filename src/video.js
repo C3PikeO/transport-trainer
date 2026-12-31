@@ -71,7 +71,7 @@ lic:{s:[
  {t:"list",h:"Your checks as TM",items:[["Category matches the vehicle",1],["Licence checked about every 3 months",2],["Driver CPC expiry date",3],["D4 medical due date",4]],
   b:["So, as transport manager, you check four things.","The driver's category matches the vehicle they actually drive.","Their licence, about every three months.","Their Driver CPC expiry date.","And their medical due date."]},
  {t:"end",h:"In brief",items:[["C1 3.5–7.5 t · C over 3.5 t · +E for big trailers",1],["Driver CPC: 35 h every 5 years",2],["D4: first licence, 45, every 5 years, yearly from 65",3]],btn:4,
-  b:["Quick recap.","C1 is 3.5 to 7.5 tonnes, C is over 3.5, and big trailers need the E.","Driver CPC is 35 hours every 5 years.","D4 medicals are at the first licence, at 45, every 5 years, then yearly from 65.","Now try the lesson to lock it in."]}
+  b:["Quick recap.","C1 is 3.5 to 7.5 tonnes, C is over 3.5, and big trailers need the E.","Driver CPC is 35 hours every 5 years.","D4 medicals are at the first licence, at 45, every 5 years, then yearly from 65.","Now test yourself."]}
 ]}
 };
 
@@ -121,7 +121,7 @@ const VT={
   ${vc(2,"tyl","Then every year from 65","p")}<p class="vagel">Driver's age</p>${vNotes({warn:["Late D4 = lorry entitlement lapses",3]})}</div>`},
  list:(v,hd)=>`<div class="vli">${hd}${v.items.map(t=>vc(t[1],"",`<span>${ic(t[2]||"check")}</span>${esc(t[0])}`)).join("")}${vNotes(v)}</div>`,
  end:(v,hd)=>`<div class="vli vend">${hd}${v.items.map(t=>vc(t[1],"",`<span>${ic("check")}</span>${esc(t[0])}`)).join("")}
-  ${vc(v.btn,"vbtns",`<button class="btn" data-vact="lesson">${typeof FX!=="undefined"&&FX.schw?"Carry on":ic("play")+"Start the lesson"}</button><button class="btn ghost" data-vact="again">${ic("again")}Watch again</button>`)}</div>`,
+  ${vc(v.btn,"vbtns",`<button class="btn" data-vact="lesson">${typeof FX!=="undefined"&&FX.schw||(st.learn&&st.learn[VS.k]||{}).r?"Carry on":ic("play")+"Start the lesson"}</button><button class="btn ghost" data-vact="again">${ic("again")}Watch again</button>`)}</div>`,
  // ---- new templates ----
  stats:(v,hd)=>{const rw=!v.cols&&(v.rowl||v.tiles.length%2),noI=rw&&!v.tiles.every(t=>t[4]);return `<div class="vst">${hd}<div class="vtl2 n${v.tiles.length}${v.cols?" cols":rw?" rows"+(v.tiles.some(t=>t[0].length>7)?" lng":""):""}">${v.tiles.map(t=>vc(t[2],"t "+(t[3]||"blue"),`${t[4]&&!noI?`<span class="ti">${t[4].startsWith("tg:")?tg(t[4].slice(3)):ic(t[4])}</span>`:""}<b>${esc(t[0])}</b><small>${esc(t[1])}</small>`)).join("")}</div>${vNotes(v)}</div>`},
  vs:(v,hd)=>{const card=(c,b)=>vc(c[3],"vcard"+(b?" b":""),`<h3>${esc(c[0])}</h3><p>${esc(c[1])}</p>${vc(c[4]??c[3],"vfoot",esc(c[2]),"small")}`);
@@ -199,7 +199,7 @@ function vOpen(k){
  el.addEventListener("click",e=>{
   const q=e.target.closest("[data-vq]");if(q){vAnswer(+q.dataset.vq);return}
   const a=e.target.closest("[data-vact]");if(!a)return;const act=a.dataset.vact;
-  if(act==="lesson"){const g=typeof FX!=="undefined"&&FX.schw;vClose();if(!g)location.hash="lesson/"+k}else if(act==="cont"){VS.playing=true;vGo(VS.i+1)}else{VS.playing=true;VS.ans={};vGo(0)}});
+  if(act==="lesson"){const g=typeof FX!=="undefined"&&FX.schw;vClose();if(!g)location.hash=((st.learn&&st.learn[k]||{}).r?"learn/":"lesson/")+k}else if(act==="cont"){VS.playing=true;vGo(VS.i+1)}else{VS.playing=true;VS.ans={};vGo(0)}});
  VS.onrs=()=>vFit();addEventListener("resize",VS.onrs);
  vGo(0);
 }

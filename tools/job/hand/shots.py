@@ -15,7 +15,7 @@ def run(jobs,out=R+'/job/h',q=86):
         b=p.chromium.launch(args=A);g=b.new_page();g.on('pageerror',lambda e:print('ERR',e));g.on('console',lambda m:print(m.text) if m.type=='error' else None)
         g.set_content(f"<style>@font-face{{font-family:Rubik;src:url(data:font/woff2;base64,{font});font-weight:300 900}}</style><p style='font:900 20px Rubik'>x</p>");g.evaluate("document.fonts.load('900 40px Rubik')");g.wait_for_timeout(300);g.add_script_tag(path='/tmp/hs.js')
         for n,js in jobs:
-            d=g.evaluate('()=>{const{snap,T,Kit,BRAND,lorry,wheel,cab,car,man,label,RARE}=HS;'+js+'}');im=Image.open(io.BytesIO(base64.b64decode(d.split(',')[1])));im=crop(im) if n[:2]=='r_' or n[:3] in ('pot','gif') else im;im.save(f'{out}/{n}.webp',quality=q,method=6);print(n,im.size,os.path.getsize(f'{out}/{n}.webp'))
+            d=g.evaluate('()=>{const{goods,snap,T,Kit,BRAND,lorry,wheel,cab,car,man,label,RARE}=HS;'+js+'}');im=Image.open(io.BytesIO(base64.b64decode(d.split(',')[1])));im=crop(im) if n[:2]=='r_' or n[:3] in ('pot','gif') else im;im.save(f'{out}/{n}.webp',quality=q,method=6);print(n,im.size,os.path.getsize(f'{out}/{n}.webp'))
 if __name__=='__main__':
     from jobs import JOBS
     w=sys.argv[1:];run([j for j in JOBS if not w or any(j[0].startswith(x) for x in w)])

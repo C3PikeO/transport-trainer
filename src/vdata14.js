@@ -15,7 +15,7 @@ dgmrk:{s:[
  {t:"quiz",h:"Quick check",q:"A 4 l inner of an environmentally hazardous liquid in a box. Fish and tree mark?",o:[["Yes, always",0],["Only on the outer",0],["No: inners of 5 l or less are exempt",1]],
   b:["Quick check.","A box holds 4 litre inner packagings of an environmentally hazardous liquid. Does it need the fish and tree mark?"],f:["No. Inner packagings of 5 litres or less are exempt under 5.2.1.8.1.","It still needs its UN number and labels."]},
  {t:"end",h:"In brief",items:[["UN number 12 mm",1],["Labels from column 5 · 100 mm",2],["Fish and tree over 5 l or 5 kg",3]],btn:4,
-  b:["Quick recap.","The UN number, at least 12 millimetres high.","Labels from column 5, at least 100 millimetres.","And the fish and tree mark above 5 litres or 5 kilograms.","Now try the lesson."]}
+  b:["Quick recap.","The UN number, at least 12 millimetres high.","Labels from column 5, at least 100 millimetres.","And the fish and tree mark above 5 litres or 5 kilograms.","Now test yourself."]}
 ]},
 dgplc:{s:[
  {t:"title",h:"Placards and orange plates",sub:"Chapter 5.3",chips:[["alert","Placards",1],["truck","Orange plates",2],["hash","Hazard numbers",3]],
@@ -31,7 +31,7 @@ dgplc:{s:[
  {t:"quiz",h:"Quick check",q:"A van carries class 3 and class 8 packages under full ADR. Placards?",o:[["Yes, both sides and rear",0],["Rear only",0],["No: packages need placards only for classes 1 and 7",1]],
   b:["Quick check.","A van carries class 3 and class 8 packages under full A D R. Does it need placards?"],f:["No. For packages, placards are only for classes 1 and 7.","It does need plain orange plates, front and rear."]},
  {t:"end",h:"In brief",items:[["Placards: packages only for 1 and 7",1],["Plain plates front and rear",2],["Tanks and bulk: HIN over UN",3],["Doubling intensifies · X = no water",4]],btn:5,
-  b:["Quick recap.","For packages, placards only for classes 1 and 7.","Plain orange plates go front and rear.","Tanks and bulk show the hazard number over the UN number.","A doubled digit intensifies, and X means no water.","Now try the lesson."]}
+  b:["Quick recap.","For packages, placards only for classes 1 and 7.","Plain orange plates go front and rear.","Tanks and bulk show the hazard number over the UN number.","A doubled digit intensifies, and X means no water.","Now test yourself."]}
 ]},
 dgdoc:{s:[
  {t:"title",h:"The transport document",sub:"And the other paperwork on board",chips:[["doc","The description",1],["list","Special wording",2],["map","Language",3],["book","Instructions in writing",4]],
@@ -47,7 +47,7 @@ dgdoc:{s:[
  {t:"quiz",h:"Quick check",q:"Which document entry is correct?",o:[["UN 1203 PETROL, 3, II, (D/E)",1],["PETROL, UN 1203, II, 3, (D/E)",0],["UN 1203 PETROL, (D/E), 3, II",0]],
   b:["Quick check.","Which document entry is in the right order?"],f:["UN 1203, petrol, 3, packing group 2, D slash E: number, name, labels, packing group, tunnel code.","Nothing else goes in between."]},
  {t:"end",h:"In brief",items:[["(a)(b)(c)(d)(k) in order",1],["WASTE · EMPTY · 1.1.4.2.1",2],["Departure language + EN/FR/DE",3],["IIW: carrier, before departure, in the cab",4]],btn:5,
-  b:["Quick recap.","Items a, b, c, d and k, in that order.","Watch for waste, empty, and the sea leg statement.","The departure country's language, plus English, French or German.","And the instructions in writing from the carrier, kept in the cab.","Now try the lesson."]}
+  b:["Quick recap.","Items a, b, c, d and k, in that order.","Watch for waste, empty, and the sea leg statement.","The departure country's language, plus English, French or German.","And the instructions in writing from the carrier, kept in the cab.","Now test yourself."]}
 ]},
 dgeac:{s:[
  {t:"title",h:"Emergency Action Codes",sub:"GB tankers and bulk vehicles",chips:[["map","Where",1],["drop","The number",2],["alert","The letter",3],["users","The E",4]],
@@ -63,7 +63,7 @@ dgeac:{s:[
  {t:"quiz",h:"Quick check",q:"What does 2XE tell the fire service?",o:[["Fine spray, full suit, contain, evacuation",1],["Coarse spray, fire kit, dilute, no evacuation",0],["Foam, full suit, dilute, evacuation",0]],
   b:["Quick check.","What does 2 X E tell the fire service?"],f:["Fine water spray, a full chemical suit with breathing apparatus, contain the spill, and consider evacuation.","That's chlorine or ammonia."]},
  {t:"end",h:"In brief",items:[["GB national, UK vehicle, tanks or bulk",1],["1 coarse · 2 fine · 3 foam · 4 dry",2],["Letter: reaction, kit, dilute or contain",3],["E: consider evacuation",4]],btn:5,
-  b:["Quick recap.","Codes are used on national journeys by UK tankers and bulk vehicles.","1 coarse, 2 fine, 3 foam, 4 dry agent.","The letter covers reaction, protective kit, and dilute or contain.","And E means consider evacuation.","Now try the lesson."]}
+  b:["Quick recap.","Codes are used on national journeys by UK tankers and bulk vehicles.","1 coarse, 2 fine, 3 foam, 4 dry agent.","The letter covers reaction, protective kit, and dilute or contain.","And E means consider evacuation.","Now test yourself."]}
 ]},
 dgthr:{s:[
  {t:"title",h:"Exemptions and small loads",sub:"1.1.3 and the GB derogations",chips:[["shield","General exemptions",1],["calc","1.1.3.6 points",2],["list","What still applies",3]],
@@ -80,7 +80,7 @@ dgthr:{s:[
  {t:"quiz",h:"Quick check",q:"30 l of category 1 and 100 l of category 3. Small load?",o:[["Yes: 130 points",0],["Yes: category 1 isn't counted",0],["No: 1,600 points",1]],
   b:["Quick check.","30 litres of a category 1 liquid and 100 litres of category 3. Is it a small load?"],f:["No. 30 times 50 is 1,500, plus 100, which is 1,600.","Over 1,000, so full A D R applies."]},
  {t:"end",h:"In brief",items:[["1.1.3.1: private, ancillary, fuel",1],["× 50 · × 3 · × 1 · cat 4 not counted",2],["1,000 points or less",3],["Training, document, 2 kg extinguisher",4]],btn:5,
-  b:["Quick recap.","1.1.3.1 covers private, ancillary and fuel exemptions.","Multiply by 50, 3 or 1, and ignore category 4.","1,000 points or less is a small load.","Training, a document and a 2 kilogram extinguisher still apply.","Now try the lesson."]}
+  b:["Quick recap.","1.1.3.1 covers private, ancillary and fuel exemptions.","Multiply by 50, 3 or 1, and ignore category 4.","1,000 points or less is a small load.","Training, a document and a 2 kilogram extinguisher still apply.","Now test yourself."]}
 ]},
 dgveh:{s:[
  {t:"title",h:"Vehicles, equipment and the driver",sub:"Parts 8 and 9",chips:[["truck","Vehicle types",1],["bolt","Explosives vehicles",2],["flame","Extinguishers",3],["idc","The driver",4]],
@@ -96,7 +96,7 @@ dgveh:{s:[
  {t:"quiz",h:"Quick check",q:"An EX/II vehicle with 1.1D. Maximum net explosive mass?",o:[["16,000 kg",0],["1,000 kg",1],["15,000 kg",0]],
   b:["Quick check.","An EX/II vehicle carries division 1.1D. What's the maximum net explosive mass?"],f:["1,000 kilograms. Above that, it needs EX/III, up to 16,000.","That's table 7.5.5.2.1."]},
  {t:"end",h:"In brief",items:[["EX · FL · AT · MEMU: approval 1 year",1],["EX/II 1,000 · 3,000 · 5,000 · 15,000",2],["EX/III 16,000",3],["Extinguishers: 4 · 8 · 12 kg in total",4]],btn:5,
-  b:["Quick recap.","EX, FL, AT and MEMU vehicles need a certificate of approval, valid one year.","EX/II limits are 1,000, 3,000, 5,000 and 15,000 kilograms.","EX/III takes up to 16,000.","And extinguishers total 4, 8 or 12 kilograms, including 2 for the cab.","Now try the lesson."]}
+  b:["Quick recap.","EX, FL, AT and MEMU vehicles need a certificate of approval, valid one year.","EX/II limits are 1,000, 3,000, 5,000 and 15,000 kilograms.","EX/III takes up to 16,000.","And extinguishers total 4, 8 or 12 kilograms, including 2 for the cab.","Now test yourself."]}
 ]},
 dgload:{s:[
  {t:"title",h:"Loading, mixing and securing",sub:"Chapter 7.5",chips:[["box","Before loading",1],["split","Mixed loading",2],["heart","Food",3],["lock","Securing",4]],
@@ -112,7 +112,7 @@ dgload:{s:[
  {t:"quiz",h:"Quick check",q:"1.4S detonators with 1.1D explosive. Allowed together?",o:[["No: S goes only with S",0],["Yes: S goes with all but A and L",1],["Only on EX/III",0]],
   b:["Quick check.","Can 1.4S detonators be loaded with 1.1D explosive?"],f:["Yes. Group S may go with any group except A and L.","The vehicle limits still apply."]},
  {t:"end",h:"In brief",items:[["Check vehicle, kit, driver, packages",1],["7.5.2.1 classes · 7.5.2.2 groups",2],["Food: 0.8 m or a partition",3],["Secure against movement (7.5.7)",4]],btn:5,
-  b:["Quick recap.","Check the vehicle, kit, driver and packages first.","Use 7.5.2.1 for classes, and 7.5.2.2 for explosive groups.","Keep toxics 0.8 metres from food, or behind a partition.","And secure every package so it can't move.","Now try the lesson."]}
+  b:["Quick recap.","Check the vehicle, kit, driver and packages first.","Use 7.5.2.1 for classes, and 7.5.2.2 for explosive groups.","Keep toxics 0.8 metres from food, or behind a partition.","And secure every package so it can't move.","Now test yourself."]}
 ]},
 dgops:{s:[
  {t:"title",h:"On the road",sub:"Crew rules, parking, explosives and tunnels",chips:[["users","Crew",1],["lock","Supervision",2],["bolt","Explosives",3],["map","Tunnels",4]],
@@ -130,7 +130,7 @@ dgops:{s:[
  {t:"quiz",h:"Quick check",q:"A petrol tanker, code (D/E). Dartford (C) or the Mersey tunnels (D)?",o:[["Neither",0],["Mersey only",0],["Dartford only",1]],
   b:["Quick check.","A petrol tanker has code D slash E. Can it use Dartford, category C, or the Mersey tunnels, category D?"],f:["Dartford only. As a tanker, it can't use D or E tunnels.","Petrol in packages could use both."]},
  {t:"end",h:"In brief",items:[["No passengers · no opening packages",1],["Park: depot › attended › park › open",2],["Explosives: 50 m · supervision · locked",3],["Before slash tanks · after packages",4]],btn:5,
-  b:["Quick recap.","No passengers, and don't open packages.","Park in a depot, then an attended park, then a park, then open space.","Explosives keep 50 metres apart, supervised and locked.","And tunnel codes: tanks before the slash, packages after.","Now try the lesson."]}
+  b:["Quick recap.","No passengers, and don't open packages.","Park in a depot, then an attended park, then a park, then open space.","Explosives keep 50 metres apart, supervised and locked.","And tunnel codes: tanks before the slash, packages after.","Now test yourself."]}
 ]},
 dgemg:{s:[
  {t:"title",h:"Emergencies",sub:"Crew actions, kit and preventing pollution",chips:[["alert","Crew actions",1],["wrench","The kit",2],["drop","Pollution",3]],
@@ -144,7 +144,7 @@ dgemg:{s:[
  {t:"quiz",h:"Quick check",q:"A tanker of ammonia, 2.3 + 8. Shovel and drain seal?",o:[["Yes: label 8 needs them",0],["No: they're for solids and liquids only",1],["Only the drain seal",0]],
   b:["Quick check.","A vehicle carries anhydrous ammonia, labels 2.3 and 8. Does it need a shovel and drain seal?"],f:["No. That kit is for solids and liquids; ammonia is a gas.","It does need escape masks for label 2.3."]},
  {t:"end",h:"In brief",items:[["Stop, isolate, no ignition, alarm",1],["Kit follows the labels",2],["Prevent pollution at delivery",3]],btn:4,
-  b:["Quick recap.","Stop, isolate, no ignition, raise the alarm.","The kit follows the labels.","And prevent pollution where it most often happens, at delivery.","Now try the lesson."]}
+  b:["Quick recap.","Stop, isolate, no ignition, raise the alarm.","The kit follows the labels.","And prevent pollution where it most often happens, at delivery.","Now test yourself."]}
 ]},
 dgexam:{s:[
  {t:"title",h:"The DGSA exams",sub:"What you sit and how to pass",chips:[["doc","The papers",1],["book","What you take in",2],["hash","References",3],["check","Technique",4]],

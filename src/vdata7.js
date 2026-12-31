@@ -33,7 +33,7 @@ hrx:{s:[
  {t:"list",h:"Who's liable",items:[["No pay that encourages breaches",1,"pound"],["Plan work so the rules can be kept",2,"cal"],["Train drivers and check records",3,"book"],["Customers and forwarders share the blame",4,"users"]],
   b:["Finally, who's liable when the rules are broken?","Operators mustn't pay by distance, speed or amount delivered if it encourages breaches.","They must plan work so drivers can keep to the rules.","And train drivers, and check their records.","Customers and freight forwarders who agree impossible schedules can be liable too."]},
  {t:"end",h:"In brief",items:[["Exemptions: check distance and weight limits",1],["UK derogations: UK journeys only · AETR: whole journey",2],["Emergencies: to a safe stop only · fortnight fixed",3],["Travel to a lorry is other work",4]],btn:5,
-  b:["Quick recap.","Exemptions usually have a distance or weight limit.","UK derogations only work in the UK, and AETR covers the whole journey.","In an emergency, drive only as far as a safe stop, and the fortnight limit never changes.","And travelling to collect a lorry is other work.","Now try the lesson."]}
+  b:["Quick recap.","Exemptions usually have a distance or weight limit.","UK derogations only work in the UK, and AETR covers the whole journey.","In an emergency, drive only as far as a safe stop, and the fortnight limit never changes.","And travelling to collect a lorry is other work.","Now test yourself."]}
 ]},
 tch2:{s:[
  {t:"title",h:"Tachographs in depth",sub:"The detail behind every record",
@@ -61,7 +61,7 @@ tch2:{s:[
   b:["Quick check.","How long can one analogue chart be used for?"],
   f:["24 hours at most.","And used charts go back to the operator within 42 days."]},
  {t:"end",h:"In brief",items:[["UTC: take 1 hour off in summer",1],["Forgotten card: no printout option",2],["Smart 2: international over 2.5 t from July 2026",3],["Digital: recalibrate every 2 years · analogue: 6",4]],btn:5,
-  b:["Quick recap.","Digital tachographs run on UTC, so take an hour off in summer.","A forgotten card isn't covered by the printout rule.","Smart 2 is needed on international work over 2.5 tonnes from July 2026.","And digital units are recalibrated every 2 years, analogue every 6.","Now try the lesson."]}
+  b:["Quick recap.","Digital tachographs run on UTC, so take an hour off in summer.","A forgotten card isn't covered by the printout rule.","Smart 2 is needed on international work over 2.5 tonnes from July 2026.","And digital units are recalibrated every 2 years, analogue every 6.","Now test yourself."]}
 ]},
 rec:{s:[
  {t:"title",h:"Recovery vehicles",sub:"What they can do, and when the normal rules come back",
@@ -84,7 +84,7 @@ rec:{s:[
   b:["Quick check.","A breakdown truck goes 130 kilometres from base. What must the driver do?"],
   f:["Start a tachograph record, and add earlier work by hand.","The hours exemption ends at 100 kilometres from base."]},
  {t:"end",h:"In brief",items:[["Built and used mainly for recovery",1],["Working vehicle moved: haulage, licence needed",2],["Tax: basic goods rate to 25 t, 2.5 times above",3],["Hours exempt within 100 km · annual test",4]],btn:5,
-  b:["Quick recap.","A recovery vehicle is built and used mainly for recovery.","Moving a working vehicle is haulage, and needs a licence.","Tax is the basic goods rate up to 25 tonnes, and two and a half times above.","And the hours exemption ends at 100 kilometres, but the annual test always applies.","Now try the lesson."]}
+  b:["Quick recap.","A recovery vehicle is built and used mainly for recovery.","Moving a working vehicle is haulage, and needs a licence.","Tax is the basic goods rate up to 25 tonnes, and two and a half times above.","And the hours exemption ends at 100 kilometres, but the annual test always applies.","Now test yourself."]}
 ]},
 well:{s:[
  {t:"title",h:"Driver wellbeing",sub:"Healthy drivers are safe drivers",
@@ -106,7 +106,7 @@ well:{s:[
   b:["Quick check.","Which is the best early sign that driver wellbeing is suffering?"],
   f:["Rising sickness absence and fatigue reports.","Staff turnover and near misses tell the same story."]},
  {t:"end",h:"In brief",items:[["Mental and physical health · assess stress",1],["Visiting drivers must get toilet access",2],["Tell DVLA about conditions like sleep apnoea",3],["Plan, provide, support, monitor",4]],btn:5,
-  b:["Quick recap.","Employers must look after mental and physical health, and assess stress.","Sites must let visiting drivers use their toilets.","Drivers must tell DVLA about conditions like sleep apnoea.","And transport managers plan, provide, support and monitor.","Now try the lesson."]}
+  b:["Quick recap.","Employers must look after mental and physical health, and assess stress.","Sites must let visiting drivers use their toilets.","Drivers must tell DVLA about conditions like sleep apnoea.","And transport managers plan, provide, support and monitor.","Now test yourself."]}
 ]},
 brand:{s:[
  {t:"title",h:"Brand, publicity and PR",sub:"Every lorry on the road is part of the brand",
@@ -127,7 +127,7 @@ brand:{s:[
   b:["Quick check.","A local paper runs a story about your lorries blocking a street. What is it?"],
   f:["Publicity.","It's coverage you didn't pay for and can't control."]},
  {t:"end",h:"In brief",items:[["A brand is the whole experience",1],["Clear, keepable, consistent, protected",2],["Lorries and drivers are the brand on the road",3],["Advertising paid · publicity earned · PR planned",4]],btn:5,
-  b:["Quick recap.","A brand is the whole customer experience, not just a logo.","Keep it clear, keepable, consistent and protected.","Your lorries and drivers are the brand on the road.","And advertising is paid for, publicity is earned, and PR is planned.","Now try the lesson."]}
+  b:["Quick recap.","A brand is the whole customer experience, not just a logo.","Keep it clear, keepable, consistent and protected.","Your lorries and drivers are the brand on the road.","And advertising is paid for, publicity is earned, and PR is planned.","Now test yourself."]}
 ]}
 });
 // pay: bills of exchange and promissory notes (inserted before "Forms of credit")

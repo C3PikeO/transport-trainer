@@ -1,6 +1,6 @@
 // Pictures for the hands-on games, drawn from the same models as the yard. Built and run by shots.py
 import * as T from 'three';import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
-import {Kit,BRAND,lorry,wheel,cab,car,man,label} from '../../../src/idle/models.js';import {RARE} from '../../../src/idle/rare.js';
+import {Kit,BRAND,lorry,wheel,cab,car,man,label} from '../../../src/idle/models.js';import '../../../src/yard3d/hand.js';import {goods} from '../../../src/yard3d/load.js';import {RARE} from '../../../src/idle/rare.js';
 const cv=document.createElement('canvas'),r=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true,preserveDrawingBuffer:true});r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.0;r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;
 const s=new T.Scene(),pm=new T.PMREMGenerator(r);s.environment=pm.fromScene(new RoomEnvironment(),.04).texture;s.environmentIntensity=.42;
 const hemi=new T.HemisphereLight('#dcebff','#8a8f98',.9),sun=new T.DirectionalLight('#fff2dc',2.6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0005;sun.shadow.normalBias=.04;s.add(hemi,sun,sun.target);
@@ -10,4 +10,4 @@ export function snap(g,o){while(s.children.length>3)s.remove(s.children[3]);s.ad
   const sc=sun.shadow.camera;sc.left=sc.bottom=-9;sc.right=sc.top=9;sc.updateProjectionMatrix();
   if(o.fl){const f=new T.Mesh(new T.PlaneGeometry(60,60).rotateX(-Math.PI/2),new T.ShadowMaterial({opacity:.28}));f.receiveShadow=true;s.add(f)}
   cam.updateProjectionMatrix();const w=o.w||Math.round(W*o.px),h=o.h||Math.round(H*o.px);r.setPixelRatio(1);r.setSize(w,h,false);r.setClearColor(0,0);r.render(s,cam);return cv.toDataURL('image/png')}
-window.HS={snap,T,Kit,BRAND,lorry,wheel,cab,car,man,label,RARE};
+window.HS={goods,snap,T,Kit,BRAND,lorry,wheel,cab,car,man,label,RARE};

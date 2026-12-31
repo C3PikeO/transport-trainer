@@ -65,9 +65,9 @@ const fmJobNews=s=>{const L=Object.keys(GJB).filter(k=>GJB[k].s===s);if(!L.lengt
 const fmJobNews6=s=>{const L=Object.keys(GJB).filter(k=>GJB[k].s===s);if(L.length<7)return fmJobNews(s);const t=L.slice(0,6).map(k=>fmJobNames([k])).join(", ");return t[0].toUpperCase()+t.slice(1)+` and ${L.length-6} more.`};
 // ---------- what's on the desk: three at most, new ones as you clear them
 const fmStaffDoes=k=>Object.keys(GSF).some(s=>FD.stf[s]&&GSF[s].j.includes(k)&&(FD.jok[k]||0)>=5);
-function fmDeal(){const on=FD.jb.map(j=>j.k),P=Object.keys(GJB).filter(k=>k!=="hire"&&jbOn(k)&&!on.includes(k));if(!P.length)return;const w=k=>(FD.jd[k]||0)*1-((oneOn()?jbAt(k)===fmSN():GJB[k].s===FD.stg)?1.5:0)-(fmKnow(GJB[k].tk)?0:1.6)+(fmStaffDoes(k)?6:0)+(FX.lastJ===k?3:0)+Math.random()*1.4,k=P.map(k=>[w(k),k]).sort((a,b)=>a[0]-b[0])[0][1];try{FD.jb.push(GJB[k].gen())}catch(e){}}
+function fmDeal(){const on=FD.jb.map(j=>j.k),P=Object.keys(GJB).filter(k=>k!=="hire"&&jbOn(k)&&!on.includes(k));if(!P.length)return;const w=k=>(FD.jd[k]||0)*1-((oneOn()?jbAt(k)===fmSN():GJB[k].s===FD.stg)?1.5:0)-(fmKnow(GJB[k].tk)?0:1.6)+(fmStaffDoes(k)?6:0)+(FX.lastJ===k?3:0)-(k==="price"&&/new customers/.test(fmStep().t||"")?6:0)+Math.random()*1.4,k=P.map(k=>[w(k),k]).sort((a,b)=>a[0]-b[0])[0][1];try{FD.jb.push(GJB[k].gen())}catch(e){}}
 function fmHirePin(){if(FD.dr.length>=Math.min(8,FD.own.length)||FD.jb.some(j=>j.k==="hire"))return;FD.jb.unshift(GJB.hire.gen());if(FD.jb.length>3)FD.jb.length=3}
-function fmDeskFill(all){fmHirePin();const want=all?3:Math.min(3,FD.jb.length+1);for(let i=0;i<6&&FD.jb.length<want;i++)fmDeal();FD.jt=Date.now()+22000}
+/* 3 after every shift, all at once, and no more until the next (Mitchell, 31 Dec 2026: "could get like 3 jobs between shifts aswell"). A driver to hire still comes at any time */function fmDeskFill(){fmHirePin();if(FD.jq===(FD.qn||0)){FD.jt=Date.now()+4000;return}FD.jq=FD.qn||0;const want=3;for(let i=0;i<6&&FD.jb.length<want;i++)fmDeal();FD.jt=Date.now()+22000}
 const fmDeskRow=()=>!opHas("desk")?"":`<div class="fmdk"${opA("desk")} style="--n:${Math.max(1,FD.jb.length)}">${FD.jb.length?FD.jb.map((j,i)=>`<button type="button" class="${j.pin?"pin":""}" data-tj="fjob:${i}">${ic(GJB[j.k].i)}<span>${GJB[j.k].n}</span></button>`).join(""):`<p>Your desk is clear. More post is on its way.</p>`}</div>`;
 // ---------- a job on screen
 function fmJobHTML(){const j=FX.j,d=j.a!==undefined,G=GJB[j.k],hire=j.k==="hire";let B="",right=false,why="",tt="";
@@ -87,10 +87,10 @@ function fmJobPay(j,right){const G=GJB[j.k],R=fmRate(),b=Math.max(40,R*30),n=[];
  p=Math.round(p*kxF("desk"));if(p){FD.b+=p;FD.tot+=p;n.unshift("+"+fmGb(p))}j.fx=n.join(". ")+(n.length?".":"")}
 {const _o=tjOverHTML;tjOverHTML=function(){return TJ.ui.over==="fjob"&&FX.j?fmJobHTML():_o()}}
 {const _c=fmClick;fmClick=function(a,v,b){const u=TJ.ui;const A={
-fdesk(){if(!FD.jb.length)fmDeskFill(1);A.fjob(0)},
+fdesk(){if(!FD.jb.length)fmDeskFill();if(!FD.jb.length)return fmClick("fhands","j",b);A.fjob(0)},
 fjob(i){const n=i===0?0:+v||0,j=FD.jb[n];if(!j){u.over="";tjPaint();return}FX.j=j;FX.ji=n;j.id=(FX.jn=(FX.jn||0)+1);u.over="fjob";tjSfx("paper");tjPaint()},
 fjs(){const j=FX.j,[i,k]=v.split(".").map(Number);if(!j||j.fm!=="sort"||j.a!==undefined||!j.S[i])return;j.A[i]=k;tjSfx("pop");tjPaint()},
-fjt(){const j=FX.j;if(!j||j.a!==undefined)return;if(j.fm==="sort"&&Object.keys(j.A).length<j.S.length)return;j.a=v==="ok"||v==="go"?v:+v;const right=j.fm==="sort"?j.S.every((x,i)=>j.A[i]===x[1]):j.fm==="rows"?j.bad<0?j.a==="ok":j.a===j.bad:!!j.O[j.a][2];const i=FD.jb.indexOf(j);if(i>=0)FD.jb.splice(i,1);fmJobPay(j,right);tjSfx(right?"stamp":"nope");if(right)setTimeout(()=>tjSfx("coin"),170);if(!FD.jb.length)FD.jt=Date.now()+16000;fmHirePin();fmSave();tjPaint();fmShow()},
+fjt(){const j=FX.j;if(!j||j.a!==undefined)return;if(j.fm==="sort"&&Object.keys(j.A).length<j.S.length)return;j.a=v==="ok"||v==="go"?v:+v;const right=j.fm==="sort"?j.S.every((x,i)=>j.A[i]===x[1]):j.fm==="rows"?j.bad<0?j.a==="ok":j.a===j.bad:!!j.O[j.a][2];const i=FD.jb.indexOf(j);if(i>=0)FD.jb.splice(i,1);fmJobPay(j,right);tjSfx(right?"right":"wrong");if(right)setTimeout(()=>tjSfx("coin"),170);if(!FD.jb.length)FD.jt=Date.now()+16000;fmHirePin();fmSave();tjPaint();fmShow()},
 fjn(){if(FD.jb.length)A.fjob(0);else{u.over="";FX.j=null;tjPaint()}}};
 if(A[a]&&!(TJ.s&&TJ.s.tut)){tjAc();A[a]();return true}return _c(a,v,b)}}
 // after an answer, bring the result and its button into view

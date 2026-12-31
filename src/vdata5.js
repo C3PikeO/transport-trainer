@@ -84,7 +84,7 @@ depot:{s:[
   b:["Quick check.","The operator rides the tail lift with the load. How often must it be examined?"],
   f:["At least every 6 months.","It lifts people, so it's on the 6-monthly interval."]},
  {t:"end",h:"In brief",items:[["Keep people, and drivers, away from the bay",1],["Engineered controls beat signs and briefings",2],["No forklift licence: the employer authorises",3],["A tail lift that carries people: every 6 months",4]],btn:5,
-  b:["Quick recap.","Keep people, and drivers, away from the bay while loading.","Engineered controls like restraints beat signs and briefings.","There's no forklift licence: the employer trains, then authorises in writing.","A tail lift that carries the operator is examined every 6 months.","Now try the lesson."]}
+  b:["Quick recap.","Keep people, and drivers, away from the bay while loading.","Engineered controls like restraints beat signs and briefings.","There's no forklift licence: the employer trains, then authorises in writing.","A tail lift that carries the operator is examined every 6 months.","Now test yourself."]}
 ]},
 fors:{s:[
  {t:"title",h:"FORS and CLOCS",sub:"The accreditations that win, or lose, contracts",
@@ -110,7 +110,7 @@ fors:{s:[
   notes:[["Much of it is good TM work anyway: licence checks, walkarounds, training records",3,"info"]],
   b:["Say a council tender asks for FORS Silver, and you only hold Bronze.","Bid anyway, and you'll probably be rejected before your price is even looked at.","Plan ahead instead. Collecting the evidence for Silver takes time.","And much of it is what a good transport manager does anyway: licence checks, walkaround checks and training records."]},
  {t:"end",h:"In brief",items:[["FORS: Bronze, Silver, Gold, in that order",1],["Renewed by an audit every year",2],["CLOCS: construction, benchmarked on FORS Silver",3],["Voluntary in law, often required in contracts",4]],btn:5,
-  b:["Quick recap.","FORS has three levels, taken in order: Bronze, Silver, Gold.","Accreditation is renewed by an audit every year.","CLOCS covers construction work, and uses the FORS Silver standard as its benchmark.","Both are voluntary in law, but often required in contracts.","Now try the lesson."]}
+  b:["Quick recap.","FORS has three levels, taken in order: Bronze, Silver, Gold.","Accreditation is renewed by an audit every year.","CLOCS covers construction work, and uses the FORS Silver standard as its benchmark.","Both are voluntary in law, but often required in contracts.","Now test yourself."]}
 ]},
 bridge:{s:[
  {t:"title",h:"Bridge strikes",sub:"Avoidable, expensive, and a risk to your licence",
@@ -139,7 +139,7 @@ bridge:{s:[
  {t:"list",h:"After the strike",items:[["Report it to the traffic commissioner",1,"doc"],["Was the height notice correct?",2,"truck"],["Was the route planned? Was the driver trained?",3,"map"]],
   b:["Afterwards, the operator has work to do.","Report the strike to the traffic commissioner.","Then find out how it happened. Was the height notice correct?","Was the route planned, and was the driver trained?"]},
  {t:"end",h:"In brief",items:[["Know the height, and plan the route",1],["Car sat navs don't know lorry heights",2],["Railway bridge hit: phone the plate number first",3],["The operator's licence is at risk too",4]],btn:5,
-  b:["Quick recap.","Know the vehicle's height, and plan the route around low bridges.","Car sat navs don't know lorry heights.","If a railway bridge is hit, phone the number on the plate first, and don't move the vehicle.","And the operator's licence is at risk too, not just the driver's.","Now try the lesson."]}
+  b:["Quick recap.","Know the vehicle's height, and plan the route around low bridges.","Car sat navs don't know lorry heights.","If a railway bridge is hit, phone the number on the plate first, and don't move the vehicle.","And the operator's licence is at risk too, not just the driver's.","Now test yourself."]}
 ]},
 fat:{s:[
  {t:"title",h:"Driver fatigue",sub:"Legal isn't always safe",
@@ -169,7 +169,7 @@ fat:{s:[
   notes:[["Put a written fatigue policy into induction and training",4,"info"]],
   b:["As transport manager, plan to reduce fatigue.","Don't plan every shift up to the legal limits. Leave slack for traffic and delays.","Watch for risky patterns: early starts after late finishes, long runs of night shifts, and long commutes.","Encourage drivers to report tiredness without fear, and support them when they do.","And have a written fatigue policy, built into induction and training."]},
  {t:"end",h:"In brief",items:[["The employer has the duty, even for volunteers",1],["Legal on hours doesn't mean fit to drive",2],["Avoid long drives between midnight and 6am",3],["Plan with slack, not to the limit",4]],btn:5,
-  b:["Quick recap.","The employer has the duty to manage fatigue, even when drivers volunteer.","Being legal on hours doesn't mean being fit to drive.","Avoid long journeys between midnight and 6 in the morning.","And plan shifts with slack, not right up to the limit.","Now try the lesson."]}
+  b:["Quick recap.","The employer has the duty to manage fatigue, even when drivers volunteer.","Being legal on hours doesn't mean being fit to drive.","Avoid long journeys between midnight and 6 in the morning.","And plan shifts with slack, not right up to the limit.","Now test yourself."]}
 ]},
 emp:{s:[
  {t:"title",h:"Employing people",sub:"Contracts, discipline and sickness in a civilian firm",
@@ -197,7 +197,7 @@ emp:{s:[
  {t:"list",h:"Fit to work, or fit to drive?",items:[["Some conditions must be reported to DVLA",1,"idc"],["Drivers must tell you if they can't drive safely",2,"alert"],["Ask if they're safe to drive, not just well enough to work",3,"user"]],
   b:["For drivers, sickness raises one more question.","Some medical conditions must be reported to DVLA.","The driver must tell you if they can't drive safely.","So don't just ask if they're well enough to work. Ask if they're safe to drive."]},
  {t:"end",h:"In brief",items:[["Written statement: day one",1],["Acas: investigate, inform, meet, decide, appeal",2],["Accompanied by a colleague or union rep",3],["Self-certify for 7 days, then a fit note",4]],btn:5,
-  b:["Quick recap.","The written statement is due on day one.","Discipline follows the Acas steps: investigate, inform, meet, decide, and appeal.","At the meeting, they can bring a colleague or a trade union rep.","Staff self-certify sickness for 7 calendar days, then need a fit note.","Now try the lesson."]}
+  b:["Quick recap.","The written statement is due on day one.","Discipline follows the Acas steps: investigate, inform, meet, decide, and appeal.","At the meeting, they can bring a colleague or a trade union rep.","Staff self-certify sickness for 7 calendar days, then need a fit note.","Now test yourself."]}
 ]},
 cust:{s:[
  {t:"title",h:"Customers and pricing",sub:"Price from cost, agree terms, keep them informed",
@@ -228,7 +228,7 @@ cust:{s:[
   notes:[["\"The customer insisted\" is no defence at a public inquiry",3]],
   b:["A customer wants a 6 in the morning delivery that would mean the driver missing their daily rest.","Making it work somehow breaks the law, and puts your licence at risk.","Offer a legal alternative instead: a later slot, or a different driver.","At a public inquiry, the customer insisted is no defence."]},
  {t:"end",h:"In brief",items:[["Price from cost, then add your markup",1],["CMR for international; contract terms for UK work",2],["Tell customers about delays early",3],["Never accept work that breaks the rules",4]],btn:5,
-  b:["Quick recap.","Price from your costs, then add your markup.","CMR covers international journeys; contract terms decide on UK work.","Tell customers about delays early, with a realistic new time.","And never accept work that can only be done by breaking the rules.","Now try the lesson."]}
+  b:["Quick recap.","Price from your costs, then add your markup.","CMR covers international journeys; contract terms decide on UK work.","Tell customers about delays early, with a realistic new time.","And never accept work that can only be done by breaking the rules.","Now test yourself."]}
 ]},
 dplan:{s:[
  {t:"title",h:"Daily planning",sub:"Loads, lorries and drivers: legal, and on time",
@@ -256,7 +256,7 @@ dplan:{s:[
   b:["Quick check.","Can you plan a route that needs the reach-home extension every week?"],
   f:["No: it's for the unexpected only.","It isn't a planning tool."]},
  {t:"end",h:"In brief",items:[["Start from the vehicles and drivers you really have",1],["Gross legal doesn't mean every axle is legal",2],["Daily rest finished within 24 hours",3],["Reach-home extension: unexpected events only",4]],btn:5,
-  b:["Quick recap.","Start from the vehicles and drivers you really have, including hours left.","A load that's legal on gross weight can still overload an axle.","The daily rest must be finished within 24 hours of the end of the last one.","And the reach-home extension is for the unexpected, not for planning.","Now try the lesson."]}
+  b:["Quick recap.","Start from the vehicles and drivers you really have, including hours left.","A load that's legal on gross weight can still overload an axle.","The daily rest must be finished within 24 hours of the end of the last one.","And the reach-home extension is for the unexpected, not for planning.","Now test yourself."]}
 ]},
 soft:{s:[
  {t:"title",h:"Transport software",sub:"What the systems do, and what you do with them",
@@ -282,6 +282,6 @@ soft:{s:[
   b:["Quick check.","What carries over from one system to another?"],
   f:["Knowing the rules they check.","Once you know the rules, any system's reports make sense."]},
  {t:"end",h:"In brief",items:[["Four types: tacho, telematics, compliance, routes",1],["Software flags; you act, and record it",2],["Check defect reports daily",3],["Know the rules, and any system makes sense",4]],btn:5,
-  b:["Quick recap.","There are four main types: tachograph analysis, telematics, compliance apps and route planning.","Software flags problems. You act on them, and record what you did.","Check defect reports every day.","Know the rules, and any system's reports will make sense.","Now try the lesson."]}
+  b:["Quick recap.","There are four main types: tachograph analysis, telematics, compliance apps and route planning.","Software flags problems. You act on them, and record what you did.","Check defect reports every day.","Know the rules, and any system's reports will make sense.","Now test yourself."]}
 ]}
 });

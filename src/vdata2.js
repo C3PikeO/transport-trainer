@@ -37,7 +37,7 @@ olic:{s:[
  {t:"steps",h:"When it goes wrong",steps:[["Curtail","fewer vehicles",1],["Suspend","stopped for a time",2],["Revoke","licence taken away",3],["Disqualify","operator or TM",4]],
   b:["If an operator breaks the rules, the traffic commissioner can act against the licence.","They can curtail it, cutting the number of vehicles.","Suspend it for a time.","Revoke it altogether.","And disqualify the operator, or the transport manager."]},
  {t:"end",h:"In brief",items:[["Over 3.5 t for hire, reward or a business: O licence",1],["Restricted · standard national · standard international",2],["Report changes within 28 days · continue every 5 years",3]],btn:4,
-  b:["Quick recap.","Lorries over 3.5 tonnes used for hire, reward or a business need an O licence.","Restricted for your own goods, standard national for the UK, and standard international for abroad.","Report changes within 28 days, and continue the licence every 5 years.","Now try the lesson to lock it in."]}
+  b:["Quick recap.","Lorries over 3.5 tonnes used for hire, reward or a business need an O licence.","Restricted for your own goods, standard national for the UK, and standard international for abroad.","Report changes within 28 days, and continue the licence every 5 years.","Now test yourself."]}
 ]},
 mgr:{s:[
  {t:"title",h:"DVSA and your risk score",sub:"How DVSA decides who to stop",
@@ -65,7 +65,7 @@ mgr:{s:[
   b:["Quick check.","An operator is authorised for 12 vehicles, and has 12 specified. Can they add a hired lorry today, and tell the traffic commissioner later?"],
   f:["No.","There's no margin left, so a variation must be granted before the extra lorry is used."]},
  {t:"end",h:"In brief",items:[["OCRS: green, amber, red · grey no data · blue earned recognition",1],["Fixed penalties up to £300 · ORN: 21 days to fix",2],["Margin = authorised − specified",3]],btn:4,
-  b:["Quick recap.","OCRS bands are green, amber and red, with grey for no data and blue for earned recognition.","Roadside fixed penalties go up to £300, and an offence rectification notice gives 21 days.","Margin is authorised minus specified, and going over needs a variation first.","Now try the lesson to lock it in."]}
+  b:["Quick recap.","OCRS bands are green, amber and red, with grey for no data and blue for earned recognition.","Roadside fixed penalties go up to £300, and an offence rectification notice gives 21 days.","Margin is authorised minus specified, and going over needs a variation first.","Now test yourself."]}
 ]},
 road:{s:[
  {t:"title",h:"Roadworthiness",sub:"Keeping every vehicle safe",
@@ -96,7 +96,7 @@ road:{s:[
   b:["Quick check.","A contracted garage misses a worn brake disc, and DVSA issues a prohibition. Who must answer to the traffic commissioner?"],
   f:["The operator and transport manager.","Contracting out maintenance doesn't hand over the responsibility. They'll be asked what checks they made on the garage's work."]},
  {t:"end",h:"In brief",items:[["Walkaround every 24 h · defects in writing",1],["Inspections every 4–13 weeks · 6 weeks at 12+ years",2],["No tyres over 10 years on front steered axles",3]],btn:4,
-  b:["Quick recap.","A walkaround check at least every 24 hours, with defects reported in writing.","Safety inspections every 4 to 13 weeks, and 6 weeks or less at 12 years old.","No tyres over 10 years old on the front steered axles. And you keep the responsibility, even when a garage does the work.","Now try the lesson to lock it in."]}
+  b:["Quick recap.","A walkaround check at least every 24 hours, with defects reported in writing.","Safety inspections every 4 to 13 weeks, and 6 weeks or less at 12 years old.","No tyres over 10 years old on the front steered axles. And you keep the responsibility, even when a garage does the work.","Now test yourself."]}
 ]},
 wts:{s:[
  {t:"title",h:"Weights and sizes",sub:"Every axle counts",
@@ -126,7 +126,7 @@ wts:{s:[
   notes:[["Checked against the plating certificate",3,"info"]],
   b:["Every lorry and trailer must pass an annual test.","A lorry's first test is due 12 months after it was first registered.","A trailer's is due one year after it was first sold or supplied.","The vehicle is checked against its plating certificate, which shows its legal weights."]},
  {t:"end",h:"In brief",items:[["18 t (2 axles) · 26 t (3) · 40 t (5-axle artic) · 44 t (6)",1],["Payload = plated weight − ready-to-go weight",2],["Every overloaded axle is a separate offence",3]],btn:4,
-  b:["Quick recap.","18 tonnes for 2 axles, 26 for 3, 40 for a 5-axle artic, and 44 with 6 axles.","Payload is the plated weight minus the vehicle ready to go.","And every overloaded axle is a separate offence, even within the gross weight.","Now try the lesson to lock it in."]}
+  b:["Quick recap.","18 tonnes for 2 axles, 26 for 3, 40 for a 5-axle artic, and 44 with 6 axles.","Payload is the plated weight minus the vehicle ready to go.","And every overloaded axle is a separate offence, even within the gross weight.","Now test yourself."]}
 ]},
 reg:{s:[
  {t:"title",h:"Speed and accidents",sub:"Limits, limiters and what to do after a crash",
@@ -150,7 +150,7 @@ reg:{s:[
   b:["Quick check.","After a minor bump, no one is hurt, and details are swapped at the scene. Who must still be told?"],
   f:["The insurer.","The police only need a report if details weren't exchanged. But tell the insurer about every accident, even with no claim, or the policy could be invalid."]},
  {t:"end",h:"In brief",items:[["England and Wales: 50 · 60 · 60 — Scotland: 40 · 50 · 60",1],["Speed limiter: 56 mph",2],["No details swapped? Police within 24 h · always tell the insurer",3]],btn:4,
-  b:["Quick recap.","Single, dual and motorway: 50, 60 and 60 in England and Wales, and 40, 50 and 60 in Scotland.","Speed limiters are set at 56 miles an hour.","After an accident, stop and swap details. If you couldn't, report it to the police within 24 hours, and always tell the insurer.","Now try the lesson to lock it in."]}
+  b:["Quick recap.","Single, dual and motorway: 50, 60 and 60 in England and Wales, and 40, 50 and 60 in Scotland.","Speed limiters are set at 56 miles an hour.","After an accident, stop and swap details. If you couldn't, report it to the police within 24 hours, and always tell the insurer.","Now test yourself."]}
 ]},
 dg:{s:[
  {t:"title",h:"Dangerous goods",sub:"Fuel, gas, paint and batteries: more common than you think",
@@ -183,7 +183,7 @@ dg:{s:[
   notes:[["Small loads: general awareness training instead",2,"info"]],
   b:["Drivers carrying loads above the threshold need an ADR training certificate, valid for 5 years.","Businesses that regularly move or handle dangerous goods must appoint a dangerous goods safety adviser, who writes an annual report.","Under the small load exemption, drivers need general awareness training instead."]},
  {t:"end",h:"In brief",items:[["9 classes · packing group I is the most dangerous",1],["Small loads: cat 1 × 50, 2 × 3, 3 × 1 · 1,000 or less",2],["Orange plates above the threshold · cover when empty",3]],btn:4,
-  b:["Quick recap.","There are 9 classes, and packing group one is the most dangerous.","For mixed small loads, multiply by 50, 3 or 1, and add: 1,000 or less is exempt.","Orange plates above the threshold, covered when there's nothing dangerous on board.","Now try the lesson to lock it in."]}
+  b:["Quick recap.","There are 9 classes, and packing group one is the most dangerous.","For mixed small loads, multiply by 50, 3 or 1, and add: 1,000 or less is exempt.","Orange plates above the threshold, covered when there's nothing dangerous on board.","Now test yourself."]}
 ]},
 enf:{s:[
  {t:"title",h:"Enforcement",sub:"When it goes wrong, and how to stop it",
@@ -206,7 +206,7 @@ enf:{s:[
   notes:[["Evidence that your systems work protects your repute",3,"ok"]],
   b:["As transport manager, your best protection is evidence.","Keep training records, and your tachograph analysis.","And notes of every conversation with drivers about infringements.","At a public inquiry, evidence that your systems work is what protects your good repute."]},
  {t:"end",h:"In brief",items:[["Plan, train, check: or the operator is liable too",1],["Pay must not encourage breaches",2],["Falsifying: up to 2 years · TM can lose good repute",3]],btn:4,
-  b:["Quick recap.","Plan work, train drivers and check records, or the operator shares the blame.","Pay schemes mustn't encourage drivers to break the rules.","Falsifying records can mean prison, and the transport manager can lose their good repute.","Now try the lesson to lock it in."]}
+  b:["Quick recap.","Plan work, train drivers and check records, or the operator shares the blame.","Pay schemes mustn't encourage drivers to break the rules.","Falsifying records can mean prison, and the transport manager can lose their good repute.","Now test yourself."]}
 ]},
 spec:{s:[
  {t:"title",h:"Abnormal and special loads",sub:"Weights, notice periods and permits",
@@ -232,7 +232,7 @@ spec:{s:[
   b:["Quick check.","Which authorisation covers a 10-hour livestock journey?"],
   f:["Type 2.","Type 1 covers journeys up to 8 hours. Longer journeys need Type 2."]},
  {t:"end",h:"In brief",items:[["STGO: 50 t · 80 t · 150 t",1],["Police: 2 clear working days · cat 2–3: 5 days to authorities",2],["ATP = food · animals: Type 1 up to 8 h, Type 2 longer",3]],btn:4,
-  b:["Quick recap.","STGO categories go up to 50, 80 and 150 tonnes.","Width and length notice goes to the police, with 2 clear working days. Heavy loads need 5 days to the road and bridge authorities.","ATP is for food. Animals need Type 1 up to 8 hours, and Type 2 beyond.","Now try the lesson to lock it in."]}
+  b:["Quick recap.","STGO categories go up to 50, 80 and 150 tonnes.","Width and length notice goes to the police, with 2 clear working days. Heavy loads need 5 days to the road and bridge authorities.","ATP is for food. Animals need Type 1 up to 8 hours, and Type 2 beyond.","Now test yourself."]}
 ]},
 ins:{s:[
  {t:"title",h:"Insurance and RIDDOR",sub:"The safety net under the business",
@@ -259,6 +259,6 @@ ins:{s:[
   notes:[["Drivers abroad need insurance too",2,"info"]],
   b:["For drivers working in the EU, a GHIC or EHIC gives state healthcare at the same cost as locals, often free.","But it doesn't cover bringing someone home, or private treatment.","So drivers working abroad need insurance with healthcare cover too."]},
  {t:"end",h:"In brief",items:[["Compulsory: third-party motor + employers' liability (£5m)",1],["RIDDOR: specified 10 days · over 7 days 15 days · over 3 days record",2],["A GHIC isn't travel insurance",3]],btn:4,
-  b:["Quick recap.","Two compulsory covers: third-party motor, and employers' liability of at least 5 million pounds.","RIDDOR: specified injuries in writing within 10 days, over-7-day injuries within 15, and over-3-day injuries just recorded.","And a GHIC isn't travel insurance.","Now try the lesson to lock it in."]}
+  b:["Quick recap.","Two compulsory covers: third-party motor, and employers' liability of at least 5 million pounds.","RIDDOR: specified injuries in writing within 10 days, over-7-day injuries within 15, and over-3-day injuries just recorded.","And a GHIC isn't travel insurance.","Now test yourself."]}
 ]}
 });

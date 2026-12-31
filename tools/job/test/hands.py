@@ -148,7 +148,7 @@ with sync_playwright() as p:
                         if hg('g.x.m')=='on':tap('#tjhg .wnt',i)
                 elif m=='tq':fit('ws torque');shot('ws_tq');hold()
         return end('ws',3 if good else None)
-    def load(lv,good=True,o='null'):
+    def load(lv,good=True,o="{sc:'full26'}"):
         J(f"()=>__tj.hg.open('load',{lv},{o})");g.wait_for_timeout(200);fit('load');shot(f'load{lv}a');n=hg('g.x.P.length')
         if good:
             S=J('()=>{const s=__tj.hg.solve(__tj.hg.cur().x.P);return s.map(p=>[p.id,p.r,p.c])}');S.sort(key=lambda s:s[1])
@@ -262,7 +262,7 @@ with sync_playwright() as p:
     if 'badly' in ONLY:print('badly',load(5,False),ws(4,False),lot(6,False),tac(3,False));back(7,False);sign(5,False);safe(4,False)
     fit('end');shot('end');tap('#tjhg [data-tj=hgx]') if g.locator('#tjhg [data-tj=hgx]').count() else 0
     # ---- a lesson in the middle comes back to the same place; Escape leaves
-    J("()=>__tj.hg.open('load',3)");a=hg('g.x.P.map(p=>p.w).join()');tap('#tjhg [data-tj=hgl]');g.wait_for_timeout(150);no(g.locator('#tjlrn .tjsh2').count()==1,'lesson');shot('lesson');z=J("()=>{const b=document.querySelector('#tjlrn .tjb').getBoundingClientRect(),e=document.elementFromPoint(b.left+20,b.top+10);return !!e&&!!e.closest('#tjlrn')}");no(z,'the lesson is behind the game');g.keyboard.press('Escape');g.wait_for_timeout(100);no(hg('g.x.P.map(p=>p.w).join()')==a,'lesson lost the game');g.keyboard.press('Escape');g.wait_for_timeout(100);no(hg() is None and g.locator('#tjhg').count()==0 and hg('1') is None,'Escape should leave')
+    J("()=>__tj.hg.open('load',3,{sc:'full26'})");a=hg('g.x.P.map(p=>p.w).join()');tap('#tjhg [data-tj=hgl]');g.wait_for_timeout(150);no(g.locator('#tjlrn .tjsh2').count()==1,'lesson');shot('lesson');z=J("()=>{const b=document.querySelector('#tjlrn .tjb').getBoundingClientRect(),e=document.elementFromPoint(b.left+20,b.top+10);return !!e&&!!e.closest('#tjlrn')}");no(z,'the lesson is behind the game');g.keyboard.press('Escape');g.wait_for_timeout(100);no(hg('g.x.P.map(p=>p.w).join()')==a,'lesson lost the game');g.keyboard.press('Escape');g.wait_for_timeout(100);no(hg() is None and g.locator('#tjhg').count()==0 and hg('1') is None,'Escape should leave')
     # ---- surprises
     J("()=>__tj.pk.spawn('gold')");g.wait_for_timeout(300);shot('gold');b0=J('()=>__tj.FD.b');tap('[data-tj=fpk]');no(J('()=>__tj.FD.b')>b0+500,'gold pays');J("()=>__tj.pk.spawn('rush')");g.wait_for_timeout(200);tap('[data-tj=fpk]');g.wait_for_timeout(200);shot('rush');tap('[data-tj=fpkgo]');no(hg('g.x3')==1,'rush opens the load');J('()=>__tj.hg.shut()');J('()=>__tj.pk.gone()')
     for i in range(12 if 'rare' in ONLY else 0):

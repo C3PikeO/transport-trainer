@@ -20,6 +20,8 @@ P={'box':"for(const x of[-.27,.27])for(const z of[-.27,.27])k.box(x,.62,z,.52,.9
 'wrap':"k.box(0,.72,0,1.06,1.1,1.06,'#dbe7f1',{m:'g',r:.07});for(const x of[-.25,.25])for(const z of[-.26,.26])k.box(x,1.25,z,.46,.05,.46,'#c4d5e4',{m:'g',r:.02});k.box(.25,1.29,.26,.26,.02,.18,'#ffffff',{r:0})",
 'mach':"k.box(0,.6,0,1.02,.8,1.04,'#ffb400',{m:'g',r:.08});k.cyl(-.1,1.1,-.17,.29,.24,'#3a404a',{n:26});k.cyl(-.1,1.24,-.17,.16,.1,'#c9ced4',{n:20,m:'c'});k.box(.1,1.08,.33,.56,.2,.28,'#2b3038',{r:.04});k.box(.1,1.2,.33,.4,.04,.16,'#7fd4ff',{m:'e',r:.02,flat:1})"}
 for n,j in P.items(): JOBS.append(('p_'+n,"const k=new Kit();for(const z of[-.46,0,.46])k.box(0,.08,z,1.08,.14,.16,'#b98a56',{r:.01});k.box(0,.17,0,1.1,.05,1.1,'#c99a66',{r:.01});"+j+";return snap(k.build(),{v:'top',b:[-.58,.58,0,2,-.58,.58],px:160})"))
+for n in ['bag','tall','cage']: JOBS.append(('p_'+n,f"return snap(goods('{n}'),{{v:'top',b:[-.58,.58,0,2,-.58,.58],px:160}})"))
+for n in ['timb','ply','beam','bars','tube']: JOBS.append(('p_'+n,f"return snap(goods('{n}'),{{v:'top',b:[-.58,.58,0,2,-1.17,1.17],px:140}})"))
 # a lorry wheel, seen square on: tyre, steel rim, ten studs. K = good, cut, bald
 WH="""const k=new Kit(),g=new T.Group(),K='%s';const pts=[];const add=(r,z)=>pts.push(new T.Vector2(r,z));add(.62,-.3);add(.86,-.34);add(.97,-.24);add(1,-.1);add(1,.1);add(.97,.24);add(.86,.34);add(.62,.3);
 const ty=new T.Mesh(new T.LatheGeometry(pts,72).rotateX(Math.PI/2),new T.MeshStandardMaterial({color:'#24262b',roughness:.85}));g.add(ty);

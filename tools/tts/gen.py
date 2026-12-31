@@ -11,8 +11,17 @@ SAY=[(r'\b\d+(?:\.\d+){2,}\b',lambda m:m.group(0).replace('.',' point ')),(r'\b(
 # Dec 2026 edit: working-TM topics and "On the job" scenes
 SAY=[(r'\bETIAS\b','ettias'),(r'\bTUPE\b','tew-pee'),(r'\bDQCs\b','D Q Cs'),(r'\bDQC\b','D Q C'),(r'\bPODs\b','proofs of delivery'),(r'\bPOD\b','proof of delivery'),(r'\bDPIAs\b','data protection impact assessments'),(r'\bEL certificate\b',"employers' liability certificate"),(r'\bPCNs\b','penalty charge notices'),(r'\bPCN log\b','penalty charge log'),(r'\bSORN vehicles\b','Declare off the road any vehicles'),(r'\bCPD\b','C P D'),(r'\bDVS\b','D V S'),(r'\bNI\b','N I'),(r'\bHR\b','H R'),(r'\bTMs\b','transport managers')]+SAY
 def say(t):
+    art=t.startswith('A ')
     for a,b in SAY:t=re.sub(a,b,t)
-    return t
+    return ay(t,art)
+# the letter A on its own was read as the word "a" ("uh D R", "D V S uh": Mitchell, 31 Dec 2026). "eigh" comes out as AY. A capital A is only the word when it starts a sentence
+def ay(t,art=False):
+    def f(m):
+        i=m.start();pre=t[:i].rstrip(' "\u201c\u2018\'(');nx=t[m.end():m.end()+2]
+        if i==0 or not pre:return 'A' if art or re.match(r' [a-z]',nx) else 'eigh'
+        if pre[-1] in '.?!:' and re.match(r' (?:[a-z]|[A-Z][a-z])',t[m.end():m.end()+3]):return 'A'
+        return 'eigh'
+    return re.sub(r"(?<![\w'])A(?![\w'])",f,t)
 def render(sents,out):
     parts=[];starts=[];t=0.0;sr=24000
     for s in sents:

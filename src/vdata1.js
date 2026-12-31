@@ -32,7 +32,7 @@ drv:{s:[
  {t:"list",h:"The walkaround check",items:[["Every day, before the vehicle is used",1,"cal"],["Lights, tyres, wheel nuts, brakes, mirrors, load",2,"wrench"],["Defects reported in writing",3,"doc"],["Dangerous defects fixed before it goes out",4,"alert"]],
   b:["Last, the walkaround check.","It's done every day, before the vehicle is used.","Lights, tyres, wheel nuts, brakes, mirrors and the load are all checked.","Any defects are reported in writing.","And dangerous defects must be fixed before the vehicle goes out."]},
  {t:"end",h:"In brief",items:[["Phone: 6 points + £200, even when stopped",1],["Drink: 35 µg, 22 in Scotland · 12 points = usually a ban",2],["Over 3 m: height in the cab · red circle = must not pass",3]],btn:4,
-  b:["Quick recap.","Handheld phone: 6 points and £200, even when stopped in traffic.","The drink limit is 35, or 22 in Scotland, and 12 points usually means a ban.","Over 3 metres, show the height in the cab, and never go under a red circle lower than your vehicle.","Now try the lesson to lock it in."]}
+  b:["Quick recap.","Handheld phone: 6 points and £200, even when stopped in traffic.","The drink limit is 35, or 22 in Scotland, and 12 points usually means a ban.","Over 3 metres, show the height in the cab, and never go under a red circle lower than your vehicle.","Now test yourself."]}
 ]},
 
 hours:{s:[
@@ -62,7 +62,7 @@ hours:{s:[
  {t:"vs",h:"Two different weekly limits",a:["Driving","56 h","maximum driving in a week",1],c:["Working time","60 h","maximum work in a week, driving included",2],
   b:["Don't mix up two different weekly limits.","56 hours is the most driving in a week.","60 hours is the most working time, which includes loading and all other work."]},
  {t:"end",h:"In brief",items:[["9 h a day · 10 h twice in a fixed week",1],["56 h in a week · 90 h over any 2 weeks",2],["Fixed week: Monday 00:00 to Sunday 24:00",3]],btn:4,
-  b:["Quick recap.","9 hours a day, or 10 hours twice in a fixed week.","56 hours in a week, and 90 over any two weeks in a row.","The fixed week runs from midnight on Monday to the end of Sunday.","Now try the lesson to lock it in."]}
+  b:["Quick recap.","9 hours a day, or 10 hours twice in a fixed week.","56 hours in a week, and 90 over any two weeks in a row.","The fixed week runs from midnight on Monday to the end of Sunday.","Now test yourself."]}
 ]},
 
 breaks:{s:[
@@ -98,7 +98,7 @@ breaks:{s:[
   notes:[["Passenger seat on the move: can be a break, never daily rest",3,"info"]],
   b:["With two drivers on board, the lorry can keep moving much longer.","Each driver still needs at least 9 hours of daily rest.","But they get 30 hours to fit it in, instead of 24.","Time in the passenger seat can count as a break, but daily rest must be taken with the lorry stopped."]},
  {t:"end",h:"In brief",items:[["45 min break after 4 h 30 driving · split 15 then 30",1],["Daily rest: 11 h · 9 h reduced, 3 times · or 3 + 9",2],["Finish within 24 h · 30 h with two drivers",3]],btn:4,
-  b:["Quick recap.","A 45-minute break after 4 and a half hours of driving, which can be split 15, then 30.","Daily rest is 11 hours, or 9 reduced up to 3 times, or split 3 plus 9.","It must be finished within 24 hours, or 30 with two drivers.","Now try the lesson to lock it in."]}
+  b:["Quick recap.","A 45-minute break after 4 and a half hours of driving, which can be split 15, then 30.","Daily rest is 11 hours, or 9 reduced up to 3 times, or split 3 plus 9.","It must be finished within 24 hours, or 30 with two drivers.","Now test yourself."]}
 ]},
 
 weekly:{s:[
@@ -130,7 +130,7 @@ weekly:{s:[
   warn:["Genuine surprises only · record the reason · pay the time back",3],
   b:["If something unexpected happens, like a road closure, there's a safety valve.","A driver can drive up to 1 extra hour to get home, or back to base, for a weekly rest.","Or up to 2 extra hours for a regular weekly rest, if they take a 30-minute break first.","It's only for genuine surprises: the reason is recorded, and the extra time is paid back."]},
  {t:"end",h:"In brief",items:[["Regular 45 h · reduced 24 h, shortfall paid back in one block",1],["Must start within 144 h of the last one",2],["Regular weekly rest never in the cab",3]],btn:4,
-  b:["Quick recap.","Regular weekly rest is 45 hours. Reduced is 24, and the shortfall is paid back in one block.","It must start within 144 hours of the last one.","And a regular weekly rest is never taken in the cab.","Now try the lesson to lock it in."]}
+  b:["Quick recap.","Regular weekly rest is 45 hours. Reduced is 24, and the shortfall is paid back in one block.","It must start within 144 hours of the last one.","And a regular weekly rest is never taken in the cab.","Now test yourself."]}
 ]},
 
 wt:{s:[
@@ -159,7 +159,7 @@ wt:{s:[
   b:["Quick check.","A shift includes work at 2 in the morning. What's the most working time allowed in that 24 hours?"],
   f:["10 hours,","unless a collective or workforce agreement allows more."]},
  {t:"end",h:"In brief",items:[["60 h max in a week · 48 h average · no opt-out",1],["Break after 6 h: 30 min, or 45 if over 9 h",2],["Night work: 10 h max · records kept 2 years",3]],btn:4,
-  b:["Quick recap.","60 hours in any week, 48 on average, and no opt-out for drivers.","A break after 6 hours: 30 minutes, or 45 if working over 9.","Night work means 10 hours maximum, and records are kept for 2 years.","Now try the lesson to lock it in."]}
+  b:["Quick recap.","60 hours in any week, 48 on average, and no opt-out for drivers.","A break after 6 hours: 30 minutes, or 45 if working over 9.","Night work means 10 hours maximum, and records are kept for 2 years.","Now test yourself."]}
 ]},
 
 gb:{s:[
@@ -183,7 +183,7 @@ gb:{s:[
   b:["Quick check.","On a mixed day, how does GB driving count under the assimilated rules?"],
   f:["As other work.","It never counts as a break or rest."]},
  {t:"end",h:"In brief",items:[["Check the assimilated rules first",1],["GB: 10 h driving · 11 h duty",2],["Mixed day: GB driving counts as other work",3]],btn:4,
-  b:["Quick recap.","Always check whether the assimilated rules apply first.","Under GB rules: 10 hours of driving, and 11 hours on duty.","And on a mixed day, GB driving counts as other work.","Now try the lesson to lock it in."]}
+  b:["Quick recap.","Always check whether the assimilated rules apply first.","Under GB rules: 10 hours of driving, and 11 hours on duty.","And on a mixed day, GB driving counts as other work.","Now test yourself."]}
 ]},
 
 tacho:{s:[
@@ -214,6 +214,6 @@ tacho:{s:[
  {t:"list",h:"Your job as TM",items:[["Download on time",1,"doc"],["Analyse it for infringements",2,"chart"],["Talk to each driver, and record it",3,"users"],["Fix the causes",4,"wrench"]],
   b:["Downloading is only half the job.","Download on time.","Analyse the data for infringements.","Talk to each driver about them, and keep a record.","And fix the causes, like unrealistic schedules."]},
  {t:"end",h:"In brief",items:[["Driver card 28 days · vehicle unit 90 days · keep 12 months",1],["Lost card: apply within 7 days, drive 15 with printouts",2],["Calibrate at least every 2 years",3]],btn:4,
-  b:["Quick recap.","Driver cards every 28 days, vehicle units every 90, and keep the data for 12 months.","A lost card: apply within 7 days, and drive up to 15 with printouts.","And calibrate at least every 2 years.","Now try the lesson to lock it in."]}
+  b:["Quick recap.","Driver cards every 28 days, vehicle units every 90, and keep the data for 12 months.","A lost card: apply within 7 days, and drive up to 15 with printouts.","And calibrate at least every 2 years.","Now test yourself."]}
 ]}
 });
