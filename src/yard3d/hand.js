@@ -13,6 +13,8 @@ import {Border} from './border.js';
 import {Rollers} from './rollers.js';
 import {Lift} from './lift.js';
 import {Heavy} from './heavy.js';
+import {Tanker} from './tanker.js';
+import {Scene9} from './scene9.js';
 import {Churn,Mixer,Pour} from './runs1.js';
 import {Town,Ditch,Logs,FireYard} from './runs2.js';
 import {Street,SteamHills,LongHills,Fair,Parade} from './runs3.js';
@@ -39,7 +41,7 @@ export function veh(kind,col,name,o={}){const B={...BRAND};BRAND.col=col;BRAND.n
 export const plainCar=c=>{const k=new Kit();k.box(2,.72,0,4.1,.62,1.75,c,{m:'g',r:.24,s:4});k.box(1.75,1.22,0,2.3,.6,1.5,'#1b2735',{m:'g',r:.2,s:3});k.box(1.75,1.5,0,1.55,.1,1.32,c,{m:'g',r:.04});for(const x of[.75,3.25])for(const s of[-1,1])k.cyl(x,.34,s*.8,.34,.24,'#1b1d21',{rx:PI/2,n:20,flat:1});for(const s of[-1,1]){k.box(4.04,.8,s*.6,.05,.16,.34,'#fff6da',{m:'e',r:.02,flat:1});k.box(-.04,.8,s*.6,.05,.16,.34,'#ff3b30',{m:'e',r:.02,flat:1})}return k.build()};
 const skip=()=>{const k=new Kit();k.box(1.5,.72,0,3,1.3,1.7,'#e0a92a',{m:'g',r:.08});for(let i=0;i<5;i++)for(const s of[-1,1])k.box(.4+i*.55,.72,s*.87,.08,1.2,.06,'#c48f1b',{r:.01});k.box(1.5,1.32,0,2.7,.2,1.42,'#6d5b48',{r:.05});for(let i=0;i<9;i++)k.box(.4+i*.28,1.45,Math.sin(i*2)*.4,.4,.24,.35,['#a98a68','#8b939c','#c4603c'][i%3],{r:.05,rz:.3,ry:i});return k.build()};
 export const cone=(k,x,z,s=1)=>{k.cyl(x,.36*s,z,.2*s,.68*s,'#ff7a1a',{r2:.04,n:14});k.box(x,.04*s,z,.5*s,.07*s,.5*s,'#2b3038',{r:.02});k.cyl(x,.42*s,z,.135*s,.13*s,'#ffffff',{r2:.105*s,n:14})};
-const rack=(k,x,z,w,lv=3)=>{const C=['#d9a25f','#c98d4a','#7fa7cf','#e3bd74','#9bb7a0'];for(let i=0;i<=Math.round(w/2.6);i++)for(const d of[-.5,.5])k.box(x+i*2.6,2.2,z+d,.12,4.4,.12,'#1f4f96',{r:.01});for(let l=0;l<lv;l++){const y=.25+l*1.5;for(const d of[-.5,.5])k.box(x+w/2,y,z+d,w,.14,.1,'#ff7a1a',{r:.01});for(let i=0;i<w/1.3-.5;i++){if((i*7+l*3)%5===0)continue;const h=.7+((i*3+l)%3)*.2;k.box(x+.65+i*1.3,y+.1+h/2,z,1.05,h,.95,C[(i+l*2)%5],{r:.03});k.box(x+.65+i*1.3,y+.1+h/2,z+.48,.3,h*.5,.02,'#f3e3c4',{r:0})}}};
+export const rack=(k,x,z,w,lv=3)=>{const C=['#d9a25f','#c98d4a','#7fa7cf','#e3bd74','#9bb7a0'];for(let i=0;i<=Math.round(w/2.6);i++)for(const d of[-.5,.5])k.box(x+i*2.6,2.2,z+d,.12,4.4,.12,'#1f4f96',{r:.01});for(let l=0;l<lv;l++){const y=.25+l*1.5;for(const d of[-.5,.5])k.box(x+w/2,y,z+d,w,.14,.1,'#ff7a1a',{r:.01});for(let i=0;i<w/1.3-.5;i++){if((i*7+l*3)%5===0)continue;const h=.7+((i*3+l)%3)*.2;k.box(x+.65+i*1.3,y+.1+h/2,z,1.05,h,.95,C[(i+l*2)%5],{r:.03});k.box(x+.65+i*1.3,y+.1+h/2,z+.48,.3,h*.5,.02,'#f3e3c4',{r:0})}}};
 const treeAt=(G,x,z,h,c)=>{const t=tree(h,c).build();t.position.set(x,0,z);G.add(t)};
 // a mirror, or the monitor in a cab: left and right change places, so the triangles have to turn round as well
 const mirror=c=>{const e=c.projectionMatrix.elements;e[0]*=-1;e[8]*=-1;c.projectionMatrixInverse.copy(c.projectionMatrix).invert()};
@@ -184,4 +186,4 @@ class Dash{
   show(d,st,t){const x=this.cv.getContext('2d'),bg=st>0?'#0f7a3d':st<0?'#a3231b':'#b9d3e6',fg=st?'#ffffff':'#10233f';const g=x.createLinearGradient(0,0,0,300);g.addColorStop(0,bg);g.addColorStop(1,st?bg:'#9fc0d8');x.fillStyle=g;x.fillRect(0,0,640,300);x.fillStyle=x.strokeStyle=fg;x.font='800 46px Rubik,sans-serif';x.fillText(t||'06:40',30,66);x.font='700 34px Rubik,sans-serif';x.textAlign='right';x.fillText('1',606,62);x.textAlign='left';x.fillRect(30,88,580,4);if(d){x.save();x.translate(238,112);x.scale(6.8,6.8);x.lineWidth=2;x.lineCap=x.lineJoin='round';for(const e of d){if(e[0]==='c'){x.beginPath();x.arc(e[1],e[2],e[3],0,7);x.stroke()}else if(e[0]==='r')x.strokeRect(e[1],e[2],e[3],e[4]);else{x.lineWidth=e[2]||2;x.stroke(new Path2D(e[1]))}}x.restore()}else{x.font='900 150px Rubik,sans-serif';x.textAlign='center';x.fillText('?',320,254);x.textAlign='left'}this.tx.needsUpdate=true}
   step(dt){if(!this.S.calm){this.v.position.z=-30+Math.sin(this.S.T*.35)*4;this.S.g.y=.3+Math.sin(this.S.T*1.7)*.006}}
 }
-const SETS={back:Back,lot:Lot,load:Load,pod:Podium,tac:Dash,ws:Shop,sign:Plate,safe:Safe,couple:Couple,mix:Mix,spill:Spill,border:Border,brake:Rollers,lift:Lift,heavy:Heavy,churn:Churn,mixer:Mixer,pour:Pour,grit:Town,wreck:Ditch,timber:Logs,fire:FireYard,volt:Street,steam:SteamHills,long:LongHills,show:Fair,gold:Parade};Safe.SPOT=SPOT;
+const SETS={back:Back,lot:Lot,load:Load,pod:Podium,tac:Dash,ws:Shop,sign:Plate,safe:Safe,couple:Couple,mix:Mix,spill:Spill,border:Border,brake:Rollers,lift:Lift,heavy:Heavy,tank:Tanker,inv:Scene9,churn:Churn,mixer:Mixer,pour:Pour,grit:Town,wreck:Ditch,timber:Logs,fire:FireYard,volt:Street,steam:SteamHills,long:LongHills,show:Fair,gold:Parade};Safe.SPOT=SPOT;
