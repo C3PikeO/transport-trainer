@@ -7,7 +7,7 @@ def no(c,t):
     if not c:bad.append(t);print('  BAD',t,flush=True)
 FD=dict(gv=4,v=2,b=52000,tot=90000,stg=2,bd={'ws':1,'load':1,'route':1},own=['03','09','02'],dr=['ron','imran','kyle'],l={'03':6},tier=1,qn=12,ng=9,nm='Hussey Haulage',co=0,rr=['heavy','grit'],rs='heavy',n={'sh':6,'up':9,'jb':4,'hd':3})
 # works from what a driver can see: where he is on the road, what the escort said, and the cars ahead
-BOT=r"""([mode,cap])=>{const G=__tj.hg.G.heavy,g=__tj.hg.cur(),x=g.x,R=x.R,lim=__tj.rx.hv.HVC[x.cat],A=v=>G.act(g,v),SP=[0,10,30,35,40,50];let t=0,log=[],mxv=0,ls=0,stuck=0,maxc=0;const set=v=>{let i=0;SP.forEach((q,j)=>{if(q<=v)i=j});if(x.vi!==i||(!x.vT&&i))A('v.'+i)};
+BOT=r"""([mode,cap])=>{const G=__tj.hg.G.heavy,g=__tj.hg.cur(),x=g.x,R=x.R,lim=__tj.rx.hv.HVC[x.cat],A=v=>G.act(g,v),SP=[0,10,30,35,40,50];let odd={},t=0,log=[],mxv=0,ls=0,stuck=0,maxc=0;const set=v=>{let i=0;SP.forEach((q,j)=>{if(q<=v)i=j});if(x.vi!==i||(!x.vT&&i))A('v.'+i)};
 while(t<cap&&!x.end){t+=.033;if(x.q){if(mode==='good')A('q.'+x.q.O.findIndex(o=>o[1]));else{A('q.'+x.q.O.findIndex(o=>!o[1]));A('q.'+x.q.O.findIndex(o=>o[1]))}continue}
  const fr=x.s+1.1,tail=x.s-15;let v=lim[R.dual(x.s+20)>.5&&R.dual(x.s)>.5?'d':'o'],c=-1.55;
  if(mode==='good'){for(const e of R.ev){const to=e.s0-fr;if(tail>e.s1+2||to>90)continue;
@@ -19,8 +19,11 @@ while(t<cap&&!x.end){t+=.033;if(x.q){if(mode==='good')A('q.'+x.q.O.findIndex(o=>
   const lc=x.s-2.85-6.6;if(x.s>R.E-34)c=0;if(lc>R.E-46)v=10;if(lc>R.E-1.75)v=0;if(x.cars.some(q=>q.d<0&&!q.up&&q.s>fr-16&&q.s<fr+50)&&R.dual(x.s)<.5&&c>-1&&!R.ev.some(e=>e.k==='bend'&&e.s0-fr<20&&tail<e.s1))c=c===0&&x.s<R.E-60?-1.5:c}
  else if(mode==='fast'){v=50;c=0}else if(mode==='left'){v=30;c=-2.4}
  else if(mode==='rand'){if(Math.random()<.02)x.rc=Math.random()*6-3;if(Math.random()<.01)x.rv=[0,10,30,40,50][Math.random()*5|0];v=x.rv??30;c=x.rc||0;if(x.v<.1&&(stuck+=.033)>9){x.rv=30;stuck=0}}
- G.aim(x,c);if(mode!=='good'||x.ct!==c&&c<-4)x.ct=Math.max(R.eL(x.s+8)<-4?-7:-2.4,Math.min(2.4,c));set(v);const s0=g.slip;G.step(g,.033);if(g.slip>s0)log.push([Math.round(x.s),document.querySelector('#tjhg .hgsay').textContent.slice(0,70)]);mxv=Math.max(mxv,x.v/.44704)}
- return{t:Math.round(t),end:!!x.end,over:!!x.over,er:x.er,log:log.slice(0,8),s:Math.round(x.s),E:R.E,lc:+(x.s-9.45-R.E).toFixed(2),ev:R.ev.map(e=>e.k).join(' '),cat:x.cat,ton:x.t,mxv:Math.round(mxv),cars:x.cars.length}}"""
+ G.aim(x,c);if(mode!=='good'||x.ct!==c&&c<-4)x.ct=Math.max(R.eL(x.s+8)<-4?-7:-2.4,Math.min(2.4,c));set(v);const s0=g.slip;G.step(g,.033);if(g.slip>s0)log.push([Math.round(x.s),document.querySelector('#tjhg .hgsay').textContent.slice(0,70)]);mxv=Math.max(mxv,x.v/.44704);
+ /* the traffic: everybody on his own side, nobody through the escort van or each other, nobody jumping sideways */if(mode==='good'){const od=(k,c,q)=>{if(!odd[k])odd[k]=[+x.s.toFixed(0),+c.s.toFixed(1),+c.c.toFixed(2),+R.dual(c.s).toFixed(2),q]};for(const c of x.cars){if(c.up)continue;const k=R.dual(c.s),ln=c.s-x.s;
+  if(c.d<0&&(c.c-.85<R.oL(c.s)-.15||c.c+.85>R.oR(c.s)+(k?0:.3)))od('oncoming off its road',c);if(c.d>0&&k>0&&k<.6&&c.c>.4&&R.dual(c.s-3)>k)od('overtaker still out where it narrows',c);if(c.d>0&&k===0&&c.c>.9&&!x.R.ev.some(e=>e.k==='bay'&&Math.abs(c.s-e.s1)<60))od('overtaker in the oncoming lane',c);
+  if(Math.abs(c.s-x.van[0])<4&&Math.abs(c.c-x.van[1])<1.6)od('through the escort',c,x.van.map(q=>+q.toFixed(1)));if(c.pc!==undefined&&Math.abs(c.c-c.pc)>.33)od('jumps sideways',c);c.pc=c.c;for(const o of x.cars)if(o!==c&&!o.up&&Math.abs(o.s-c.s)<3.6&&Math.abs(o.c-c.c)<1.4)od('through each other',c,[+o.s.toFixed(1),+o.c.toFixed(2),o.d])}}}
+ return{odd,ovt:x.ovd||0,t:Math.round(t),end:!!x.end,over:!!x.over,er:x.er,log:log.slice(0,8),s:Math.round(x.s),E:R.E,lc:+(x.s-9.45-R.E).toFixed(2),ev:R.ev.map(e=>e.k).join(' '),cat:x.cat,ton:x.t,mxv:Math.round(mxv),cars:x.cars.length}}"""
 FIT="""()=>{const o=[],W=innerWidth;document.querySelectorAll('#tjhg button,#tjhg b,#tjhg p,#tjhg span,#tjhg h2,#tjhg h3,#tjhg li,#tjover button,#tjover b,#tjover p,#tjover li,#tjover h2').forEach(e=>{const r=e.getBoundingClientRect();if(!r.width||e.closest('svg'))return;if(r.left<-1||r.right>W+1)o.push('side '+e.className+' '+e.textContent.slice(0,30));if(e.scrollWidth>e.clientWidth+2&&getComputedStyle(e).display!=='inline'&&e.clientWidth&&!e.closest('.hgst'))o.push('cut '+e.className+' '+e.textContent.slice(0,40))});const P=document.querySelector('#tjhg .hvp');if(P&&P.getBoundingClientRect().bottom>innerHeight)o.push('panel off the bottom');return [...new Set(o)].slice(0,5)}"""
 with sync_playwright() as p:
     b=p.chromium.launch(args='--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader --ignore-gpu-blocklist'.split() if GL else []);g=b.new_context(viewport={'width':W,'height':H},has_touch=W<900).new_page();g.on('pageerror',lambda e:no(0,'page error '+str(e)[:400]))
@@ -55,7 +58,7 @@ with sync_playwright() as p:
     J("()=>{const G=__tj.hg.G.heavy;G.t0=G.tick}")
     T=[];S0=0
     for i in range(N):
-        lv=1+i%7;r=play(lv,'good');T.append(r['t']);clean=not(r['er']['hit'] or r['er']['rl'] or r['over']);S0+=clean;no(r['end'],f'level {lv} never finished {r}')
+        lv=1+i%7;r=play(lv,'good');no(not r['odd'],f'traffic, level {lv} {r["ev"]}: {r["odd"]}');T.append(r['t']);clean=not(r['er']['hit'] or r['er']['rl'] or r['over']);S0+=clean;no(r['end'],f'level {lv} never finished {r}')
         if not clean:print('   not clean',lv,r,flush=True)
         if i<3:
             J("()=>{const g=__tj.hg.cur();__tj.hg.G.heavy.fin(g)}");g.wait_for_timeout(500);fit('end');shot(f'end{i}');s=J("()=>[__tj.hg.cur().done,__tj.FD.rx.heavy,document.querySelector('#tjhg .hgec').textContent]");print('  ',s,flush=True)
