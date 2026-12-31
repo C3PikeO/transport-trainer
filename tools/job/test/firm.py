@@ -63,8 +63,8 @@ with sync_playwright() as p:
         go(g,'fsheet:yard');fit(g,f'yard {s}');shot(g,f'y{s}')
         for k in J("s=>__tj.mp.T.filter(t=>t.s<=s&&!__tj.mp.L(t.k)).map(t=>t.k)",s):go(g,'mpo:'+k);fit(g,'town '+k);go(g,'mpr:'+k);ok('customer won',J("k=>__tj.mp.L(k)===1",k),k);fit(g,'won '+k)
         for t in range(6):
-            J("()=>{const M=__tj.mp.S();M.go=[];M.of=[];M.nx=0;__tj.mp.sync()}");o=J("()=>{const o=__tj.mp.S().of[0];return [o.id,o.r,o.k,o.O.length]}");go(g,'mpo:'+o[2]);fit(g,f'load {o[2]}');shot(g,f'l{s}_{t}');m=J("__tj.FD.b")
-            go(g,f'mpg:{o[0]}.{o[1] if t%2 else (o[1]+1)%o[3]}');fit(g,f'answered {o[2]}');shot(g,f'a{s}_{t}');go(g,f'mpc:{o[0]}');ok('not back yet',J("__tj.FD.b")==m);J("()=>{__tj.mp.S().go[0].end=Date.now()-1;__tj.tjPaint()}");fit(g,f'back {o[2]}');go(g,'mpc:all');ok('load paid',J("__tj.FD.b")>m)
+            J("()=>{const M=__tj.mp.S();M.go=[];M.of=[];M.sh=-1;__tj.mp.sync()}");o=J("()=>{const o=__tj.mp.S().of[0];return [o.id,o.r,o.k,o.wh||'',(o.O||[]).length]}");n0=J("__tj.mp.S().of.length");go(g,'mpo:'+o[2]);fit(g,f'load {o[2]}');shot(g,f'l{s}_{t}')
+            go(g,f'mpg:{o[0]}'+(f'.{o[1] if t%2 else 1-o[1]}' if o[3]=='card' else ''));g.wait_for_timeout(250);ok('a load is a drive',J("k=>{const x=__tj.hg.cur();return !!x&&x.g==='route'&&x.mp.k===k}",o[2]),o);shot(g,f'a{s}_{t}');m=J("__tj.FD.b");J("()=>__tj.hg.end([['a',1],['b',1],['c',0,'x']],'')");ok('load paid',J("__tj.FD.b")>m);ok('off the map',J("__tj.mp.S().of.length")==n0-1);J("()=>__tj.hg.shut()");J("()=>__tj.mp.sync()");ok('no more until another shift',J("__tj.mp.S().of.length")==n0-1)
         J("()=>{const F=__tj.FD;(F.hd||(F.hd={})).load=Object.assign({lv:1,s:{},n:0},F.hd.load,{n:1})}")
         go(g,'fsheet:kx');go(g,'kxn:max')
         for k in J("s=>Object.keys(__tj.kit.GKX).filter(k=>__tj.kit.GKX[k].s<=s)",s):go(g,'kxb:'+k)

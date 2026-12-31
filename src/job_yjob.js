@@ -26,7 +26,7 @@ const yjUse=L=>L.map(j=>j.v).filter(Boolean),yjPut=(L,k)=>{const F=[1,2,3].filte
 // how many a shift brings: 1 in Stage 1, 2 in Stage 2, 3 from Stage 3 (Mitchell, 31 Dec 2026)
 const yjN=n=>Math.min(3,Math.max(1,n||(FD.sep?3:fmSN())));
 // That many new ones: a kind he has never played first, then at random, leaving out what the last 3 were when enough are open. With fewer than 3 kinds open, the same kind comes twice for different lorries
-function yjDeal(){const L=[],was=FD.yjp||[],m=yjN(),K=tjShuf0(Object.keys(YJ).filter(bdL)),nw=K.filter(k=>!hgS(k).n);for(const k of[...nw.slice(0,1),...K.filter(k=>!was.slice(0,Math.max(0,K.length-m)).includes(k)),...K])if(L.length<m&&!L.some(j=>j.k===k))yjPut(L,k);for(let i=0;i<12&&L.length<m;i++)yjPut(L,i>8?"ws":K[i%K.length]);FD.yj=L;FD.yjp=[...L.map(j=>j.k),...was].slice(0,3);FD.yjd=[];delete FD.yjk;delete FD.yjn}
+function yjDeal(){const L=[],was=FD.yjp||[],m=yjN(),K=tjShuf0(Object.keys(YJ).filter(k=>bdL(k)&&k!=="route"/* that one is the loads on the map */)),nw=K.filter(k=>!hgS(k).n);for(const k of[...nw.slice(0,1),...K.filter(k=>!was.slice(0,Math.max(0,K.length-m)).includes(k)),...K])if(L.length<m&&!L.some(j=>j.k===k))yjPut(L,k);for(let i=0;i<12&&L.length<m;i++)yjPut(L,i>8?"ws":K[i%K.length]);FD.yj=L;FD.yjp=[...L.map(j=>j.k),...was].slice(0,3);FD.yjd=[];delete FD.yjk;delete FD.yjn}
 // one of this kind, now: the game a new building opens, or the one a goal asks for
 function yjWant(k){const L=yjL();let i=L.findIndex(j=>j.k===k);if(i<0){/* had one since the last shift */if((FD.yjd||[]).includes(k))return -1;const N=[];if(!yjPut(N,k))return -1;FD.yj=[N[0],...L].slice(0,yjN());i=0}return i}
 {const _e=qkEnd;qkEnd=function(q){_e(q);if(opHas("hands")&&!qkSide(q.kind)){yjDeal();q.yj=1;fmSave()}}}

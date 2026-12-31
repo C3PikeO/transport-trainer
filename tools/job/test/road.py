@@ -1,4 +1,5 @@
 # On the road: python3 tools/job/test/road.py W H tag [N] [shots]. PORT env, else 8811.
+# Then every town on the map: its load is dealt, driven and paid for (N=0 leaves both out; TOWNS=glo,car for only some).
 # Plays N days at each level inside the page (no waiting for the clock): one player follows the cheapest legal plan, one never stops, one stops everywhere, one taps at random.
 # Every finished day is added up again here from its own list of driving, work and breaks, by a second set of rules. Then plays by real taps.
 import sys,json,os
@@ -7,7 +8,7 @@ W,H,tag=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3];N=int(sys.argv[4]) if len(
 def ok(t,c,x=''):
     if not c:bad.append(f'{t} {x}'[:300]);print('BAD',bad[-1])
 FD=dict(gv=4,bd=dict(ws=1,route=1),v=2,b=52000,tot=90000,stg=1,own=['04','02'],dr=['ron','shaz'],l={},tier=2,qn=12,ng=9,nm='Test Haulage',co=0)
-PLAY="""([lv,how,rig])=>{const T=__tj,G=T.hg.G.route;if(T.hg.cur())T.hg.shut();T.hg.open('route',lv,{v:rig?'04':'02'});const g=T.hg.cur(),x=g.x,D=x.G,bp=D.bp.S,log=[],R=Math.random;let n=0,asks={},end=null;if(how==='plan'){x.jm=0;x.ev=[]}
+PLAY="""([lv,how,rig,town])=>{const T=__tj,G=T.hg.G.route;if(T.hg.cur())T.hg.shut();let o=null;if(town){T.FD.hd=T.FD.hd||{};T.FD.hd.route={lv,s:{},n:1};o=T.mp.make(T.mp.X(town));T.mp.S().of=[o];T.fmClick('mpg',o.id+(o.wh==='card'?'.'+(how==='plan'?o.r:1-o.r):''),document.body)}else T.hg.open('route',lv,{v:rig?'04':'02'});const g=T.hg.cur();if(!g)return{err:'did not open'};const x=g.x,D=x.G,bp=D.bp.S,log=[],R=Math.random;let n=0,asks={},end=null;if(how==='plan'){x.jm=0;x.ev=[]}
 const E=T.hg.end;const cu=()=>x.H.filter(s=>s.c!==undefined).length,next=()=>bp[bpi];let bpi=0;
 const want=()=>{while(bpi<bp.length&&bp[bpi].c!==undefined&&x.H.some(h=>h.c===bp[bpi].c))bpi++;return bp[bpi]};
 while(g.done===undefined&&n++<20000&&!x.dn){const a=x.ask;if(a){asks[a.k+(a.th||'')]=1;if(a.k==='order'){const L=a.L.filter(o=>!o.no);want();const w=how==='plan'?bp.slice(bpi).find(s=>s.c!==undefined).c:L[Math.floor(R()*L.length)].c;if(!L.some(o=>o.c===w))return{err:'order '+JSON.stringify(a.L)};G.act(g,'o.'+w)}
@@ -16,7 +17,7 @@ else if(a.k==='note'){x.ta=0;G.act(g,'cn')}else if(a.v!==undefined){x.ta=0;G.act
 if(!x.ph){G.act(g,'go');continue}
 if(!x.out){const m=x.m.filter(m=>m.c===undefined&&!m.home);if(how==='plan'){const w=want();if(w&&w.s&&x.pi!==w.s&&m.some(q=>q.id===w.s))G.act(g,'pi.'+w.s)}else if(how==='all'&&m[0]&&x.pi!==m[0].id&&R()<.3)G.act(g,'pi.'+m[0].id);else if(how==='rand'&&m.length&&!x.pi&&R()<.02)G.act(g,'pi.'+m[Math.floor(R()*m.length)].id)}
 const T0=x.T;G.drive(g,.1);if(x.T<T0-.001)return{err:'the clock went back'};if(x.at&&x.z&&!x.ask&&x.pa&&Math.hypot(x.at[0]-x.pa[0],x.at[1]-x.pa[1])>9&&x.sg&&x.sg.ty==='drive')log.push(['jump',x.pa,x.at,x.T]);x.pa=x.at}
-const z=x.z;return{n,asks:Object.keys(asks),log:log.slice(0,3),done:x.dn,T:x.T,t0:x.t0,t1:z.t1,G:z.G.map(s=>[s.ty,s.a,s.b,s.i]),I:z.I.map(q=>q.k),C:D.C,H:x.H,late:x.late,rs:x.H.filter(h=>h.c!==undefined&&D.C[h.c].rs&&!h.help).length,best:x.bz.t1,nt:D.nt,bad:x.bad,miles:z.mi}}"""
+const z=x.z,b0=T.FD.b0;return{o:o&&{n:o.n,w:o.w,wh:o.wh,tx:D.C[0].tx,at:D.C[0].at,v:g.v,rig:D.rig,cn:D.C[0].n},st:g.done,left:T.mp.S().of.length,mp:T.FD.n.mp,n,asks:Object.keys(asks),log:log.slice(0,3),done:x.dn,T:x.T,t0:x.t0,t1:z.t1,G:z.G.map(s=>[s.ty,s.a,s.b,s.i]),I:z.I.map(q=>q.k),C:D.C,H:x.H,late:x.late,rs:x.H.filter(h=>h.c!==undefined&&D.C[h.c].rs&&!h.help).length,best:x.bz.t1,nt:D.nt,bad:x.bad,miles:z.mi}}"""
 def rules(G):
     ds=0;h=0;w6=0;dd=0;wd=0;br=0;d0=G[0][1];out=set();p=None
     def day(t):
@@ -60,6 +61,17 @@ with sync_playwright() as p:
                 if how=='plan':ok(f'{lv} the plan is legal and on time',law and not r['late'] and 'dry' not in r['I'] and r['t1']-r['best']<=(80 if r['nt'] else 65),(his,r['late'],r['t1']-r['best']))
             st[how]=[f'{q}/{n}' for q in t]
         print('level',lv,'legal, on time, quick:',st,'asked:',sorted(seen))
+    if N:
+        J("()=>{const F=__tj.FD;F.own=['03','02','04','07','05','12','09','08','11'];F.dr=['ron','shaz','imran','kyle','bev','dean','marek','gary','sol'].filter(d=>1);for(const k in __tj.kit.GBD)F.bd[k]=1;for(const t of __tj.mp.T)F.rt[t.k]=1;F.t2={};for(let i=1;i<12;i++)F.t2[i]=9;F.stg=6;F.hf=1;__tj.one.join&&__tj.one.join()}")
+        TW=J("()=>__tj.mp.T.map(t=>t.k)");ONLY=(os.environ.get('TOWNS') or ','.join(TW)).split(',');tot=0;ask=set()
+        for t in ONLY:
+            for lv,how in ((1,'plan'),(3,'plan'),(4,'plan'),(6,'plan'),(8,'plan'),(5,'rand')):
+                m0=J("()=>__tj.FD.n.mp||0");r=J(PLAY,[lv,how,0,t])
+                if r.get('err'):ok(f'{t} {lv} {how}',0,r['err']);continue
+                tot+=1;ask|=set(r['asks']);o=r['o'];mine=rules(r['G']);his={q for q in r['I'] if q in('brk','six','nine','day','wtb')};ok(f'{t} {lv} finishes',r['done'],r['n']);ok(f'{t} {lv} rules',mine==his,(mine,his));ok(f'{t} no jumps',not r['log'],r['log'])
+                ok(f'{t} the load is done',r['left']==0 and r['mp']==m0+1,(r['left'],r['mp']));ok(f'{t} the lorry can take it',not(o.get('w') or 0)>9 or not o['rig'],o);ok(f'{t} room on it',o['cn']<=(14 if o['rig'] else 26),o)
+                if how=='plan':ok(f'{t} {lv} 3 stars for a good drive',r['st']==3 and not mine and not r['late'],(r['st'],his,r['late'],r['bad'],r['t1']-r['best']))
+        print('  loads off the map driven',tot,'asked',sorted(ask))
     J("()=>{if(__tj.hg.cur())__tj.hg.shut()}")
     # real taps
     def shot(n):
