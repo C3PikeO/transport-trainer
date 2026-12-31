@@ -15,7 +15,6 @@ with sync_playwright() as p:
         for _ in range(ms//50):g.wait_for_timeout(50);m=max(m,J("()=>__pk()"))
         return m
     g.mouse.click(W/2,H/3);a=peak(3000);ok('the game has music and rain',a>.002,a)
-    J("()=>__tj.fmClick('sch','',document.body)");g.wait_for_timeout(300);J("()=>{const k=__tj.fmClick('svid','breaks',document.body);if(!document.querySelector('#vid'))vOpenT&&0}") if False else None
-    k=J("()=>{__tj.fmClick('sopen','breaks',document.body);const e=[...document.querySelectorAll('#tjsch button')].find(b=>/video/i.test(b.textContent));if(e)e.click();return !!document.querySelector('#vid')}");ok('the video opened',k)
+    J("()=>__tj.fmClick('sch','',document.body)");g.wait_for_timeout(400);k=J("()=>{__tj.fmClick('sopen','breaks',document.body);__tj.fmClick('svid','breaks',document.body);return !!document.querySelector('#vid')}");ok('the video opened',k)
     g.wait_for_timeout(700);J("()=>{const T=__tj;for(let i=0;i<8;i++)setTimeout(()=>{T.tjPaint();T.fm.fmTick();T.fmClick('fpot','',document.body)},i*350)}");q=peak(5000);ok('silent while the video is open',q<1e-4,q)
     J("()=>document.querySelector('#vid #vx').click()");g.wait_for_timeout(900);z=peak(4500);ok('the music comes back',z>.002,z);print(tag,W,H,'before %.4f, during %.6f, after %.4f'%(a,q,z),'FAILED' if bad else 'all fine');b.close()
