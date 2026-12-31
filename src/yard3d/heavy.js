@@ -12,10 +12,10 @@ export class Heavy{
     let a=1e9,b=-1e9,c=1e9,d=-1e9;for(let i=0;i<=R.n;i+=5){a=Math.min(a,R.X[i]);b=Math.max(b,R.X[i]);c=Math.min(c,R.Z[i]);d=Math.max(d,R.Z[i])}
     const W=TH[o.th]||TH.country,ON=!!o.th;G.add(floor(W.base[0],a-200,b+200,c-200,d+200,W.land?-.3:-.12,{m:11,c:W.base[1]}));if(ON)wayGround(this,o.th);
     // ---------- the road, its verges and the paint
-    G.add(this.strip(0,R.E-28,s=>R.eL(s)-1.5,s=>R.eR(s)+1.5,-.05,'grass',{c:W.verge,m:7}));G.add(this.strip(0,R.E+4,R.eL,R.eR,0,'tar',{m:7}));
+    /* the road carries on behind the start: a wide window can see it */G.add(this.strip(-64,R.E-28,s=>R.eL(s)-1.5,s=>R.eR(s)+1.5,-.05,'grass',{c:W.verge,m:7}));G.add(this.strip(-64,R.E+4,R.eL,R.eR,0,'tar',{m:7}));
     const Q=[],Y=[],qd=(L,s0,s1,c0,c1)=>L.push([s0,s1,c0,c1]);
-    for(let s=0;s<R.E-26;s+=6){if(!R.dual(s)&&R.rw>2.5)qd(Q,s,s+3,-.07,.07);else if(R.dual(s)>.82)qd(Q,s,s+2,-.07,.07)}
-    for(let s=0;s<R.E-26;s+=2){const w=R.rw;if(R.dual(s)||R.dual(s+2))/* he has his own right-hand edge there */;else if(R.eR(s)<w+.15)qd(Q,s,s+2.02,w-.28,w-.16);else if(s%4===0)qd(Q,s,s+1.4,w-.28,w-.16);if(R.eL(s)>-w-.15)qd(Q,s,s+2.02,-w+.16,-w+.28);else if(s%4===0)qd(Q,s,s+1.4,-w+.16,-w+.28)}
+    for(let s=-60;s<R.E-26;s+=6){if(!R.dual(s)&&R.rw>2.5)qd(Q,s,s+3,-.07,.07);else if(R.dual(s)>.82)qd(Q,s,s+2,-.07,.07)}
+    for(let s=-60;s<R.E-26;s+=2){const w=R.rw;if(R.dual(s)||R.dual(s+2))/* he has his own right-hand edge there */;else if(R.eR(s)<w+.15)qd(Q,s,s+2.02,w-.28,w-.16);else if(s%4===0)qd(Q,s,s+1.4,w-.28,w-.16);if(R.eL(s)>-w-.15)qd(Q,s,s+2.02,-w+.16,-w+.28);else if(s%4===0)qd(Q,s,s+1.4,-w+.16,-w+.28)}
     if(!o.plain)G.add(this.paint(Q,'#ffffff'));
     // the other half of a dual carriageway
     // It peels off his right-hand lane: first a wedge of hatching, then a kerbed nose, then grass and a barrier. At the far end it all closes up again
