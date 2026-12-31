@@ -12,3 +12,6 @@ try{window.__tj.mp={day:mpDay,veh:mpVeh,to:mpTo,done:(o,n)=>{const p=mpPay(o,n);
 try{window.__tj.yj={n:yjN,deal:yjDeal,want:yjWant,L:yjL,YJ,end:yjEnd}}catch(e){console.log(e)}
 /* the rare lorries' own runs */try{window.__tj.rx={S:rxS,rdy:rxRdy,X:HRX,end:rxEnd,hv:{gen:hvGen,day:hvDay,rc:hvRc,HV,HVC,HVQ,HVR,rt:hvRt}}}catch(e){console.log(e)}
 try{window.__tj.rg={fit:rgFit,HRX,end:rxEnd}}catch(e){console.log(e)}
+try{window.__tj.fw={deal:fwDeal,iss:fwIss,all:fwAll,solve:fwSolve,ev:fwEvent}}catch(e){console.log(e)}
+try{window.__tj.pz={deal:pzDeal,cost:pzCost,V:PZV,K:PZK,T:PZT}}catch(e){console.log(e)}
+try{window.__tj.wl={deal:wlDeal,all:wlAll,solve:wlSolve,ev:wlEvent,vis:wlVis,E:WLE}}catch(e){console.log(e)}
