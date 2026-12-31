@@ -230,7 +230,9 @@ function vFit(){const st=$("#vstage"),inn=st&&st.firstElementChild;if(!inn)retur
   if(A<96){inn.classList.add("tight");[s2,A]=fit()}
   if(A>=72){art.style.display="";art.style.height=A+"px";s=s2;vArtBox(art,aw/s2+16,A)}else{inn.classList.remove("tight");s=Math.min(mx,ah/inn.scrollHeight,aw/cw)}}
  s=Math.floor(s*1000)/1000;
- if(s!==1){inn.style.zoom=String(s);inn.style.width=(100/s).toFixed(2)+"%";if(inn.getBoundingClientRect().width>aw+2)inn.style.width="100%"}}
+ const put=()=>{inn.style.zoom=s!==1?String(s):"";inn.style.width=s!==1?(100/s).toFixed(2)+"%":"";if(s!==1&&inn.getBoundingClientRect().width>aw+2)inn.style.width="100%"};put();
+ /* enlarged words can wrap onto more lines than were measured, so check it really fits: first less zoom, then a lower picture, then smaller */
+ const pic=art&&art.style.display!=="none"?art:null;for(let n=0;n<24&&inn.getBoundingClientRect().height>ah+1;n++){const h=pic?parseFloat(pic.style.height):0;if(s>1)s=Math.max(1,Math.floor(s*950)/1000);else if(h>84)pic.style.height=Math.max(80,h-14)+"px";else s=Math.floor(s*960)/1000;put();if(pic)vArtBox(pic,aw/s+16,parseFloat(pic.style.height))}}
 function vCount(e){const n=parseInt(e.dataset.count,10);if(!n)return;const t0=performance.now(),dur=+e.dataset.cdur||900,run=t=>{const p=Math.min(1,(t-t0)/dur);e.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(run)};requestAnimationFrame(run)}
 /* captions: figures in bold so the eye catches what matters */
 const vCapH=t=>`<span>${esc(t).replace(/&#39;/g,"\u2019").replace(/((?:£|€)?\d[\d,.]*\d|(?:£|€)?\d)( ?(?:%|hours?|hrs?|minutes?|days?|weeks?|months?|years?|tonnes?|kilograms?|kg|km|metres?|mph|points?|micrograms|litres?|t|h)\b)?/g,m=>/[.,]$/.test(m)?`<b>${m.slice(0,-1)}</b>${m.slice(-1)}`:`<b>${m}</b>`)}</span>`;

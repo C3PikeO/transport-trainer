@@ -12437,7 +12437,9 @@ function vFit(){const st=$("#vstage"),inn=st&&st.firstElementChild;if(!inn)retur
   if(A<96){inn.classList.add("tight");[s2,A]=fit()}
   if(A>=72){art.style.display="";art.style.height=A+"px";s=s2;vArtBox(art,aw/s2+16,A)}else{inn.classList.remove("tight");s=Math.min(mx,ah/inn.scrollHeight,aw/cw)}}
  s=Math.floor(s*1000)/1000;
- if(s!==1){inn.style.zoom=String(s);inn.style.width=(100/s).toFixed(2)+"%";if(inn.getBoundingClientRect().width>aw+2)inn.style.width="100%"}}
+ const put=()=>{inn.style.zoom=s!==1?String(s):"";inn.style.width=s!==1?(100/s).toFixed(2)+"%":"";if(s!==1&&inn.getBoundingClientRect().width>aw+2)inn.style.width="100%"};put();
+ /* enlarged words can wrap onto more lines than were measured, so check it really fits: first less zoom, then a lower picture, then smaller */
+ const pic=art&&art.style.display!=="none"?art:null;for(let n=0;n<24&&inn.getBoundingClientRect().height>ah+1;n++){const h=pic?parseFloat(pic.style.height):0;if(s>1)s=Math.max(1,Math.floor(s*950)/1000);else if(h>84)pic.style.height=Math.max(80,h-14)+"px";else s=Math.floor(s*960)/1000;put();if(pic)vArtBox(pic,aw/s+16,parseFloat(pic.style.height))}}
 function vCount(e){const n=parseInt(e.dataset.count,10);if(!n)return;const t0=performance.now(),dur=+e.dataset.cdur||900,run=t=>{const p=Math.min(1,(t-t0)/dur);e.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(run)};requestAnimationFrame(run)}
 /* captions: figures in bold so the eye catches what matters */
 const vCapH=t=>`<span>${esc(t).replace(/&#39;/g,"\u2019").replace(/((?:£|€)?\d[\d,.]*\d|(?:£|€)?\d)( ?(?:%|hours?|hrs?|minutes?|days?|weeks?|months?|years?|tonnes?|kilograms?|kg|km|metres?|mph|points?|micrograms|litres?|t|h)\b)?/g,m=>/[.,]$/.test(m)?`<b>${m.slice(0,-1)}</b>${m.slice(-1)}`:`<b>${m}</b>`)}</span>`;
@@ -32116,7 +32118,7 @@ try{window.__tj.rg={fit:rgFit,HRX,end:rxEnd}}catch(e){console.log(e)}
 // ---------- One game, The Job (#job), and keeping the app up to date. Transport Boss (#game) and The Yard (/idle/) are still in the repo but nothing links to them. ----------
 function gmSub(){try{return FD.qn?`Shift ${FD.qn+1} is ready. About 2 minutes.`:""}catch(e){}return ""}
 // An app kept open in the background never reloads by itself, so it can run an old copy for days. Look for a new one every time it comes back.
-const VERNOW="93f2078116";let verNew="",verAt=0;
+const VERNOW="7fc0a455d6";let verNew="",verAt=0;
 const verShown=q=>{const x=document.querySelector(q);return !!x&&!x.hidden&&x.getClientRects().length>0};
 /* never in the middle of a quiz, lesson, video, game or something you're typing: a bar asks instead */
 const verBusy=()=>{if(window.__wel&&window.__wel.on())return false;const h=location.hash.slice(1).split("/")[0]||"today";return h==="game"||h==="tools"||h==="scenarios"||(h==="job"&&(!verShown(".tjti:not(.qk)")||verShown("#tjsch .tjsh2")))||/^#practise\/./.test(location.hash)||verShown("#v-session")||verShown("#vstage")||verShown("#vid")||verShown(".thmsh")||verShown(".mvsh")||h==="lesson"||/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||"")};

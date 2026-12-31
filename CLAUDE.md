@@ -426,4 +426,4 @@
   Never put `${n?...}` or `${n&&...}` in a template with n a number that can be printed: use n>0 (a bare "4" showed under the Planning office).
   On desktop the red number sits after "Home", not on top of it.
   Tests: tools/job/test/desk.py W H tag SAVE [gl] (ONLY=front,menus,jobs) clicks every menu and opens every job; its "covered" flags on topic chips and the 36 px question marks are false alarms.
-  Videos in a low, wide window (up to 820 px high): captions take two lines and the controls are smaller, so the picture gets the height. vArtBox makes a very wide picture narrower instead of cutting its top off.
+  Videos in a low, wide window (up to 820 px high): captions take two lines and the controls are smaller, so the picture gets the height. vArtBox makes a very wide picture narrower instead of cutting its top off. vFit() now measures the scene again after enlarging it and shrinks until it fits.
