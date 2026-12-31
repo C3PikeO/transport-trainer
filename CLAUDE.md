@@ -439,3 +439,4 @@
   Workshop: wsGen must get the lorry on the job (g.v or g.lor), or it deals an artic's wheels.
   Voice: Kokoro reads a spaced-out "A" as the word "a" ("uh D R"). ay() in gen.py writes it "eigh". To change a few sentences, splice them in instead of re-rendering whole scenes (they're cut from the timings). Videos end "Now test yourself." because the lesson comes first.
   "Which loads need the card?" was added to adlaw: its practical asked about points before any lesson did. Before adding a pool to a topic's practical, check that topic's own lesson teaches it.
+  Training's first page shows the course's games as pictures (tgHome, 31 Dec 2026: he looked at the page and asked where the games were, because it was only a grey button). Four in a big window with "All 10", a sideways strip on a phone, the ones on the topics being shown first.
