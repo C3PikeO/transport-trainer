@@ -75,7 +75,7 @@ KF.push(
 ["dg","Small load limit, transport category 1","20",["50","333","0"]],
 ["dg","Mixed load: multiply transport category 1 amounts by","50",["3","20","10"]],
 ["dg","Mixed load: multiply transport category 2 amounts by","3",["50","1","333"]],
-["dg","Classes that also need placards on a small load","1 and 7",["2 and 3","1 and 6","3 and 8"]],
+["dg","Classes that need hazard placards on the lorry even when they travel in packages","1 and 7",["2 and 3","1 and 6","3 and 8"]],
 ["enf","Maximum fine for breaking driving, break or rest rules","Level 4",["Level 3","Level 5","Level 2"]],
 ["enf","Maximum fine for not fitting or using a tachograph","Level 5",["Level 4","Level 3","£1,000 fixed"]],
 ["spec","STGO category 2, maximum weight","80,000 kg",["50,000 kg","150,000 kg","100,000 kg"]],

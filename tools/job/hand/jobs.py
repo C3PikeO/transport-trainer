@@ -49,3 +49,6 @@ _HV="BRAND.col='%s';const x=RARE.find(z=>z[0]==='heavy');return snap(x[3](%d),{v
 for n in (1,2,3): JOBS.append((f'r_heavy_{n}',_HV%('#1f5fd0',n)))
 for n in (4,5):
     for i,c in enumerate(['#1f5fd0','#0f9d7a','#e2362b','#f07d1a','#7a3fc4','#ffc400','#d6337c','#2b323d']): JOBS.append((f'r_heavy_{n}{i}',_HV%(c,n)))
+# the other eleven, with 1 to 5 parts each. Their colours don't change
+for k in ('churn','mixer','fire','timber','wreck','grit','show','steam','long','volt','gold'):
+    for n in range(1,6): JOBS.append((f'r_{k}_{n}',"const x=RARE.find(z=>z[0]==='%s');return snap(x[3](%d),{v:'card',b:[0,x[2],0,3.2,-1.2,1.2],w:1000,h:700,fl:1})"%(k,n)))

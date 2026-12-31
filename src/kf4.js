@@ -23,5 +23,6 @@ KF.push(
 ["intl","Commercial trailers must be registered for Europe above","750 kg",["3,500 kg","7,500 kg","1,500 kg"]],
 ["env","Upper tier waste carrier registration is renewed every","3 years",["1 year","5 years","10 years"]],
 ["enf","Maximum fine for breaking hours rules (level 4)","£2,500",["£1,000","£5,000","£300"]],
-["enf","False tachograph records: up to","2 years in prison",["6 months in prison","A £1,000 fine","5 years in prison"]]
+["enf","False tachograph records: up to","2 years in prison",["6 months in prison","A £1,000 fine","5 years in prison"]],
+["bridge","Tell the Traffic Commissioner about a bridge strike within","28 days",["7 days","24 hours","3 months"]]
 );

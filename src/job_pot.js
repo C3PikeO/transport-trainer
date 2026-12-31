@@ -3,7 +3,7 @@
 const POC=[1e3,2500,6e3,15e3,4e4,1e5,25e4,65e4,16e5,4e6,1e7,25e6,6e7,15e7,4e8,1e9,25e8,6e9,15e9,4e10,1e11];
 // POM[stage] = the biggest box you can buy in it (30 Dec 2026: "capped, then unlocks again with stage 2"). About two hours of what the firm makes by then. One he's already got is never taken away
 const POM=[0,3,5,7,9,12,13,15,16,18,19,20,20],potMx=n=>POM[n||(FD.sep?2*FD.stg:fmSN())],potNx=()=>{const l=FD.pot.l,n=POM.findIndex((x,i)=>i&&x>l);return l>=potMx()&&n>0?FD.sep?Math.ceil(n/2):n:0};/* the stage the next size opens in, 0 = now */
-const potCap=()=>POC[FD.pot.l],potUp=()=>FD.pot.l<Math.min(potMx(),POC.length-1)?Math.round(potCap()*.8):0;
+const potCap=()=>Math.round(POC[FD.pot.l]*(rxPerk("volt")?1.15:1)),potUp=()=>FD.pot.l<Math.min(potMx(),POC.length-1)?Math.round(POC[FD.pot.l]*.8):0;
 const potRate=()=>fmRate()*(FD.kit.desk?.4:.25)*kxF("box");
 const potNew=()=>{FD.pot={l:0,b:0,t:FD.t||Date.now()}};
 function potFill(){if(!FD.pot||typeof FD.pot.b!=="number")potNew();const n=Date.now(),P=FD.pot,d=Math.max(0,(n-P.t)/1000);P.t=n;if(d&&!fmFirst())P.b=Math.max(P.b,Math.min(potCap(),P.b+potRate()*d));return P.b}

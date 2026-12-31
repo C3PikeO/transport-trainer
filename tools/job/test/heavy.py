@@ -39,7 +39,7 @@ with sync_playwright() as p:
     print('  deals',len(D),'length',min(d['E'] for d in D),'to',max(d['E'] for d in D),flush=True)
     # ---------- the sheet and the tag
     J("()=>__tj.fmClick('fhands','r')");g.wait_for_timeout(400);fit('rare list');J("()=>__tj.fmClick('frr','heavy')");g.wait_for_timeout(500);fit('sheet');shot('sheet');no(J("()=>!!document.querySelector('#tjover [data-tj=\"frgo:heavy\"]')"),'no way to take it out')
-    J("()=>__tj.fmClick('frr','grit')");g.wait_for_timeout(300);no(J("()=>__tj.FD.rs")=='grit','a lorry with no run of its own should just park');no(abs(J("()=>{const o={k:'leeds',d:60};return 1}")-1)<1,'');J("()=>{__tj.fmClick('frpk','heavy')}");no(J("()=>__tj.FD.rs")=='heavy','park it')
+    J("()=>{__tj.fmClick('frr','grit');__tj.fmClick('frpk','grit')}");g.wait_for_timeout(300);no(J("()=>__tj.FD.rs")=='grit','another one can be parked');J("()=>{__tj.fmClick('frpk','heavy')}");no(J("()=>__tj.FD.rs")=='heavy','park it')
     r0=J("()=>{const a=__tj.mp.S();return 1}")
     # ---------- real taps through the paperwork
     J("()=>__tj.fmClick('frgo','heavy')");g.wait_for_timeout(900);fit('plates');shot('plates');x=J("()=>{const x=__tj.hg.cur().x;return{cat:x.cat,d:x.day.d}}");wr=1 if x['cat']!=1 else 3

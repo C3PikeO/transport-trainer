@@ -117,10 +117,10 @@ with sync_playwright() as p:
                 j=J("()=>Object.assign({},__tj.FD.yj[0])");w=J("()=>document.querySelector('#tjover .yjb b').innerText");no(not j.get('v') or j['v'] in w,'names the lorry');oc=J('()=>__tj.FD.oc');tap('#tjover [data-tj="fhj:0"]');g.wait_for_timeout(1500 if GL else 250);no(cur('g.g')==j['k'],'opens the job')
                 if n==1:
                     J("()=>__tj.hg.end([['a',1],['b',0,'x'],['c',0,'x']],'')");g.wait_for_timeout(200)
-                    if j['k']!='ws':no(J("()=>__tj.FD.yj[0].k")==j['k'],'1 star: it should stay on the list');tap('#tjhg footer [data-tj=hgr]');g.wait_for_timeout(300)
+                    no(J("()=>__tj.FD.yj.length")==2,'one go each: it should be off the list however it went');no(not J("()=>!!document.querySelector('#tjhg footer [data-tj=hgr]')"),'no second go');no(J("k=>__tj.yj.want(k)",j['k'])==-1 or j['k'] in J("()=>__tj.FD.yj.map(x=>x.k)"),'the same one again before another shift')
                 if cur('g.done')is None:J("()=>__tj.hg.end([['a',1],['b',1],['c',1]],'')")
                 g.wait_for_timeout(250);shot(g,'yjend') if n==0 else 0;no(J("()=>!!document.querySelector('.hgfc')"),'says what it did');no(J("()=>__tj.FD.yj.every(x=>x!==0)&&__tj.FD.yj.length")==2,f'{j}: should be off the list');no(J('()=>__tj.FD.oc')<=oc,'score');
-                if j['k'] in('ws','load'):no(J("v=>__tj.FD.fr[v]>__tj.FD.qn",j['v']),j['k']+': the lorry should earn more')
+                if n!=1 and j['k'] in('ws','load'):no(J("v=>__tj.FD.fr[v]>__tj.FD.qn",j['v']),j['k']+': the lorry should earn more')
                 tap('#tjhg footer [data-tj=hgx]');g.wait_for_timeout(200);J('()=>{__tj.yj.deal()}');done+=[j['k']]
             print('  yard jobs done:',done);no(set(done)>={'ws','load','back','lot','tac'},'not every kind came up: '+str(done))
         c.close()

@@ -11,3 +11,4 @@ try{window.__tj.mp={S:mpS,sync:mpSync,T:GTW,X:twX,L:rtL,N:rtN,C:rtC,M:rtMax,need
 /* the workshop with faults of the test's choosing */try{window.__tj.wsF=(g,r)=>{Object.assign(g.x,r,{ph:0,said:0});hgOff3();hgMain().innerHTML='';hg3('ws',{t:r.t,kd:'',F:r.F.map(f=>({k:f.k,p:f.p,far:f.far,ls:f.ls}))});HGG.ws.look(g)}}catch(e){console.log(e)}
 try{window.__tj.yj={deal:yjDeal,want:yjWant,L:yjL,YJ,end:yjEnd}}catch(e){console.log(e)}
 /* the rare lorries' own runs */try{window.__tj.rx={S:rxS,rdy:rxRdy,X:HRX,end:rxEnd,hv:{gen:hvGen,day:hvDay,rc:hvRc,HV,HVC,HVQ}}}catch(e){console.log(e)}
+try{window.__tj.rg={fit:rgFit,HRX,end:rxEnd}}catch(e){console.log(e)}
