@@ -137,7 +137,7 @@ def rtank(J):
             elif x['kd']=='chem':
                 k=K[C[0]['to']];no(k['pr']==x['pr'],'tank: wrong target');no(k['safe']-k['has']>=C[0]['v'],'tank: no room');no(abs(k['safe']-k['cap']*.95)<1,'tank: 95%')
             else:
-                hi=min((c['pr'] for c in C),key=order.index);no(x['hi']=={'unl':'33/1203','sup':'33/1203','ker':'30/1223','dsl':'30/1202'}[hi],f"tank plates {x['hi']} {hi}");g=0
+                hi=min((c['pr'] for c in C),key=order.index);no(x['hi']=={'unl':'3YE/1203','sup':'3YE/1203','ker':'3Y/1223','dsl':'3Y/1202'}[hi],f"tank plates {x['hi']} {hi}");g=0
                 for o in x['PO']:
                     e=0
                     if o['ap']!='FL' and any(c['pr'] in('unl','sup','ker','dsl') for c in C):e=1
