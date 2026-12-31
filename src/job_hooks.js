@@ -17,3 +17,4 @@ try{window.__tj.pz={deal:pzDeal,cost:pzCost,V:PZV,K:PZK,T:PZT}}catch(e){console.
 try{window.__tj.wl={deal:wlDeal,all:wlAll,solve:wlSolve,ev:wlEvent,vis:wlVis,E:WLE}}catch(e){console.log(e)}
 try{window.__tj.tk={deal:tkDeal,P:TKP,C:TKC,B:TKB,pick:tkPick,hi:tkHi}}catch(e){console.log(e)}
 try{window.__tj.cs={deal:csDeal,N:CSN,I:CSI,W:CSW,Y:CSY}}catch(e){console.log(e)}
+try{window.__tj.dr={deal:drDeal,ans:drAns,line:drLine,pack:drPack,entry:drEntry,S:DRS,M:DRM,A:DRA}}catch(e){console.log(e)}
