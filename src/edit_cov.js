@@ -86,3 +86,7 @@ ED.para("nblift","LOLER thorough examination","**Damaged sling or chain?** Out o
 ED.para("nbssw","Permit-to-work","**An easy one to spot:** going inside a tank to clean it. That's a confined space, so it always needs a permit.");
 ED.para("env","Cutting emissions now","**Soft tyres** roll harder, so the engine burns more to keep them moving.");
 ED.para("ins","Drivers abroad","**What a GHIC won't pay for:** flying the driver home. That needs travel insurance, or the firm pays.");
+
+// ---------- real costs, for the contracts in the game (job_deal.js). RHA Cost Tables 2026 (44-tonne artic and curtainsider), diesel at about £1.50 a litre before VAT in Dec 2026
+ED.para("cost","Cost per day and per mile","**What it really costs:** the RHA's 2026 tables put an artic at about **£605 a day** before it moves, with the driver, the lorry, insurance and a share of the office in it. Tyres and repairs add about **28p a mile**. At 8.3 mpg and £1.50 a litre before VAT, fuel is another **82p**.");
+ED.para("cost","Overheads and break-even","**How little is left:** in the RHA's surveys, hauliers keep only about **2p of every £1** they charge. A few late drops, or one contract priced too low, can use up the lot.");

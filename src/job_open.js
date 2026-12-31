@@ -10,6 +10,7 @@ const OPK=[/* straight after the first shift (30 Dec 2026: he looked for the gam
 ["pot",()=>FD.n.sh>1,0,"You've got a cash box","It fills up while you're away."],
 ["grow",()=>FD.n.sh>2||FD.g>4,()=>FD.stg>1||FD.g>3,"Stage and Map are open","What to aim for next, and loads to send out."],
 ["day",()=>FD.n.sh>3,0,"Your first shift each day pays 3 times","It's made from what you find hardest."],
+["firm",()=>FD.n.sh>4,()=>FD.stg>1,"Contracts are open","Pick the work your lorries do, under Firm."],
 ["pk",()=>FD.n.sh>3,0,"",""],
 ["courses",()=>!!FD.sep&&FD.n.sh>4,()=>!!(cpOn()||azOn()),"3 more courses are open","Health and Safety, ADR and DGSA, in the same firm."]];
 /* a firm from before this: past the start it keeps everything, otherwise whatever has been used stays */

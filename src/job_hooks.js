@@ -18,3 +18,5 @@ try{window.__tj.wl={deal:wlDeal,all:wlAll,solve:wlSolve,ev:wlEvent,vis:wlVis,E:W
 try{window.__tj.tk={deal:tkDeal,P:TKP,C:TKC,B:TKB,pick:tkPick,hi:tkHi}}catch(e){console.log(e)}
 try{window.__tj.cs={deal:csDeal,N:CSN,I:CSI,W:CSW,Y:CSY}}catch(e){console.log(e)}
 try{window.__tj.dr={deal:drDeal,ans:drAns,line:drLine,pack:drPack,entry:drEntry,S:DRS,M:DRM,A:DRA}}catch(e){console.log(e)}
+
+try{Object.assign(window.__tj,{deal:{CTK,CTE,CTS,CTR,ctCost,ctC,ctT,ctFill,ctMake,ctFor,ctCh,ctMx,ctGo,ctPrR,ctUp,ctF,ctClose,ctFree,ctMi,ctNm,ctHid,ctOn,ctKd,ctWkN},qkEnd,fmRate,fmRate1})}catch(e){console.error("deal",e)}
