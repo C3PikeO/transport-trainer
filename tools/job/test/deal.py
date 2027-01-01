@@ -106,6 +106,8 @@ with sync_playwright() as p:
         pg.evaluate("()=>{__tj.TJ.ui.over='';__tj.tjPaint()}");pg.wait_for_timeout(200);look(pg,f's{stg}_week2');pg.evaluate("document.querySelector('#tjover .tjsh2').scrollTop=9999");look(pg,f's{stg}_week2b');tap(pg,'over');n=pg.evaluate("(document.querySelector('[data-tj=\"fgrow:ct\"] em')||{}).textContent");ok('number on Firm',n and int(n)>=1,n)
         tap(pg,'fgrow:ct');look(pg,f's{stg}_renew');D0=pg.evaluate("Object.keys(__tj.FD.ct.c).filter(v=>__tj.FD.ct.c[v].due)");ok('up for renewal',len(D0)>0)
         if D0:
+            # a rival may be after it (rival.py tests that): not here
+            pg.evaluate("()=>{for(const c of Object.values(__tj.FD.ct.c))delete c.rb;__tj.tjPaint()}")
             tap(pg,'fctp:'+D0[0]+'r');look(pg,f's{stg}_ask');pg.evaluate("Math.random=()=>.9999");[tap(pg,'fctd:10') for _ in range(6)];tap(pg,'fctgo')
             look(pg,f's{stg}_no')
             if pg.query_selector('[data-tj^="fctr:"]'):tap(pg,'fctr:'+D0[0])

@@ -120,7 +120,7 @@ with sync_playwright() as p:
                     no(J("()=>__tj.FD.yj.length")==2,'one go each: it should be off the list however it went');no(not J("()=>!!document.querySelector('#tjhg footer [data-tj=hgr]')"),'no second go');no(J("k=>__tj.yj.want(k)",j['k'])==-1 or j['k'] in J("()=>__tj.FD.yj.map(x=>x.k)"),'the same one again before another shift')
                 if cur('g.done')is None:J("()=>__tj.hg.end([['a',1],['b',1],['c',1]],'')")
                 g.wait_for_timeout(250);shot(g,'yjend') if n==0 else 0;no(J("()=>!!document.querySelector('.hgfc')"),'says what it did');no(J("()=>__tj.FD.yj.every(x=>x!==0)&&__tj.FD.yj.length")==2,f'{j}: should be off the list');no(J('()=>__tj.FD.oc')<=oc,'score');
-                if n!=1 and j['k'] in('ws','load'):no(J("v=>__tj.FD.fr[v]>__tj.FD.qn",j['v']),j['k']+': the lorry should earn more')
+                if n!=1 and j.get('v') and j['k'] in('ws','load'):no(J("v=>__tj.FD.fr[v]>__tj.FD.qn",j['v']),j['k']+': the lorry should earn more')
                 tap('#tjhg footer [data-tj=hgx]');g.wait_for_timeout(200);J('()=>{__tj.yj.deal()}');done+=[j['k']]
             print('  yard jobs done:',done);no(set(done)>={'ws','load','back','lot','tac'},'not every kind came up: '+str(done))
         c.close()
