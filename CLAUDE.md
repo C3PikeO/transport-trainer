@@ -459,4 +459,12 @@
   New customer: a row in CTE (miles one way, kinds of lorry, size of firm, picture p_<x>.webp); the test checks a driver can do it in the hours.
   Price the job uses the same real costs now (PZV). RHA figures and "2p of every £1" are in the cost lesson (edit_cov.js).
   A lesson opened with lrn:zk_* works from anywhere; lrn:t... means a test question, so never start a QL key you open that way with t or m.
-  Tests: tools/job/test/deal.py W H tag [N] [shots]. Not built yet, he's been told: laying out his own yard, rivals that fight back over contracts, new or used lorries.
+  Tests: tools/job/test/deal.py W H tag [N] [shots]. New or used lorries isn't built yet.
+- **Rivals, tenders and your own yard (1 Jan 2027, Mitchell: "Yes continue building"):**
+  `src/job_rival.js` (after job_deal.js): the Rivals tab of Firm, from his second week. RVL = rivals (2 to 6 = GRV, 7 to 9 turn up once those are bought), FD.ct.rv = their state. rvWeek() runs at the end of ctClose: contracts move between them, one may bid on a contract of his that's **up for renewal** (c.rb; never in the middle of one), a job he could take (RV().po, offers with rk), a tender every 2 weeks or so, a phone call (RVQ) about something that may be illegal. Nothing runs out. Top of the table = payday x 1.25.
+  Tender marks: lowest price ÷ your price x marks for price, plus on time (late drops in the last 4 weeks) and safety (DVSA score). rvDealTd only deals ones that can be won with a profit.
+  Facts: GOV.UK on cartels (10% of worldwide turnover, 5 years in prison, 15-year director ban, any size of firm, tell the CMA), Bribery Act 2010. Lessons "How tenders are marked" and "Competing fairly" in mkt.
+  `src/job_site.js` + `src/yard3d/site.js`: "Your yard" (action fsite, hgOpen("site")), from Upgrade > Yard, and "Choose where it goes" after building something. 4 plots across, siR() rows (2 to 6, more land from Stage 3). FD.site = {p:{building: plot = row x 4 + column, row 0 by the houses}, x: crossing row}. Five checks in siChk (people, one lap, reversing, noise, chemicals), each 3% on everything (siM in fmAll). Moving is free and nothing is lost. Lorries go clockwise (HSE).
+  **A new building needs:** a group in SIT if one fits, a short name in SISN and a model in make() in site.js. Then run tools/job/test/site.py: it proves every stage can still be laid out right.
+  Lesson "Laying out a yard" in depot. Questions for all of it: `src/q_gold4.js` (ids "qi"+i, append only).
+  Tests: tools/job/test/rival.py and site.py, W H tag [shots]; GL=1 for site.py plays the 3D one with real taps and drags. The picture is m_site (tiles.py site).

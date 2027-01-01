@@ -19,4 +19,6 @@ try{window.__tj.tk={deal:tkDeal,P:TKP,C:TKC,B:TKB,pick:tkPick,hi:tkHi}}catch(e){
 try{window.__tj.cs={deal:csDeal,N:CSN,I:CSI,W:CSW,Y:CSY}}catch(e){console.log(e)}
 try{window.__tj.dr={deal:drDeal,ans:drAns,line:drLine,pack:drPack,entry:drEntry,S:DRS,M:DRM,A:DRA}}catch(e){console.log(e)}
 
-try{Object.assign(window.__tj,{deal:{CTK,CTE,CTS,CTR,ctCost,ctC,ctT,ctFill,ctMake,ctFor,ctCh,ctMx,ctGo,ctPrR,ctUp,ctF,ctClose,ctFree,ctMi,ctNm,ctHid,ctOn,ctKd,ctWkN},qkEnd,fmRate,fmRate1})}catch(e){console.error("deal",e)}
+try{window.__tj.si={SIT,siChk,siR,siS,siNow,siGot,siOf,siOwn,siN,SIW,SIK,siPos,rs:()=>SIM=[0,0]}}catch(e){console.error("site",e)}
+try{window.__tj.rv={RVL,RVQ,RV,rvAl,rvTab,rvTop,rvRes,rvBest,rvHold,rvDealPo,rvDealTd,rvWeek,rvOt,rvSf,rvN,rvOn,ctWon}}catch(e){console.error("rival",e)}
+try{Object.assign(window.__tj,{deal:{CTK,CTE,CTS,ctCost,ctC,ctT,ctFill,ctMake,ctFor,ctCh,ctMx,ctGo,ctPrR,ctUp,ctF,ctClose,ctFree,ctMi,ctNm,ctHid,ctOn,ctKd,ctWkN},qkEnd,fmRate,fmRate1})}catch(e){console.error("deal",e)}

@@ -26,7 +26,7 @@ const fmDrvs=()=>Math.min(FD.own.length,FD.dr.length+(FD.own.length>8?1:0)),fmWo
 const fmGone=v=>FD.run.some(r=>r.k==="run"&&r.v===v),fmHome=()=>fmWork().filter(v=>!fmGone(v));
 const fmOc=()=>FD.oc<=10?["Green",1.1,"g"]:FD.oc<=25?["Amber",1,"a"]:["Red",.8,"r"];
 const fmDepF=()=>1+FD.dep.reduce((a,k)=>a+dpF(k),0);
-const fmAll=()=>fmStg().m*(FD.hf?1.2:1)*FMY[FD.tier][2]*FD.mul*(1+FD.stars*.01)*fmDepF()*fmOc()[1]*(1+FD.cu*.02)*(1+.15*FD.rv.length)*(1+.03*Object.values(FD.crs).reduce((a,x)=>a+x,0))*(FD.kit.tea?1.05:1)*(1+.1*fpN())*azMul()*cpMul()*gdMul()*rrMul()*kxAll();
+const fmAll=()=>fmStg().m*(FD.hf?1.2:1)*FMY[FD.tier][2]*FD.mul*(1+FD.stars*.01)*fmDepF()*fmOc()[1]*(1+FD.cu*.02)*(1+.15*FD.rv.length)*(1+.03*Object.values(FD.crs).reduce((a,x)=>a+x,0))*(FD.kit.tea?1.05:1)*(1+.1*fpN())*azMul()*cpMul()*gdMul()*siM()*rrMul()*kxAll();
 const fmRate1=v=>.2*fmLv(v)*Math.pow(1.25,fmLook(v))*(FD.fr[v]>(FD.qn||0)?1.25:1)*ptF(v)*ctF(v)*fmAll();
 const fmRate=()=>fmHome().reduce((a,v)=>a+fmRate1(v),0);
 const fmDrv=v=>{const i=FD.own.indexOf(v);return i>=0&&TJ.ui.scr==="title"?FD.dr[Math.min(i,FD.dr.length-1)]:Object.keys(TJ0.R).find(k=>TJ0.R[k].v===v)||"marek"};
