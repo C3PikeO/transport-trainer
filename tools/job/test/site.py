@@ -79,6 +79,31 @@ with sync_playwright() as p:
         look(pg,f's{n}_check');pg.click('#tjhg .sifo [data-tj="hgx"]');pg.wait_for_timeout(600);r=pg.evaluate("__tj.fmRate()");ok('earns more',abs(r/before-(1+.03*m))<1e-6,(r/before,m))
         pg.reload();pg.wait_for_function("window.__tj&&__tj.si");pg.wait_for_timeout(600);ok('kept',pg.evaluate("__tj.FD.site.p")==p2)
         pg.close()
+    # doing only what the top line says gets everything right, at every stage, and after that there's a button for it
+    for n in([2,12] if GL else range(1,13)):
+        pg=page(save(n));R=pg.evaluate(S+".siR()");pg.evaluate("__tj.fmClick('fsite','')");pg.wait_for_timeout(2200 if GL else 250);c=0
+        def tp(s):
+            if GL:q=pg.evaluate("s=>{const h=__tj.hg.cur().s,[x,z]=typeof s==='string'?[-9.7,h.zOf(+s)]:h.at(s);return h.S.scr(x,.4,z)}",s);pg.mouse.click(q[0],q[1])
+            else:pg.click(f'[data-tj="hga:x.{s}"]' if isinstance(s,str) else f'[data-tj="hga:s.{s}"]')
+            pg.wait_for_timeout(500 if GL else 60)
+        names=pg.evaluate("Object.fromEntries(Object.entries(__tj.hg.gbd||{}).map(([k,v])=>[k,v.n.toLowerCase()]))")
+        while c<40:
+            q=pg.evaluate("JSON.parse(JSON.stringify(__tj.FD.site))")
+            if all(v is not False for v in chk(q['p'],q['x'],R).values()):break
+            m=pg.evaluate("__tj.hg.cur().x.mv");t=pg.inner_text('#tjhg .hgsay').lower();ok('there is a next move',m,(n,q))
+            if not m:break
+            ok('line says it',('tap the crossing' in t) if 'r' in m else names.get(m['k'],'?') in t,(m,t))
+            if GL:ok('name is readable',pg.evaluate("[...document.querySelectorAll('#tjhg .silb span.on')].some(e=>e.style.opacity==='1')") or 'r' in m,m)
+            if 'r' in m:tp(str(q['x']));tp(str(m['r']))
+            else:
+                tp(q['p'][m['k']]);t=pg.inner_text('#tjhg .hgsay').lower();ok('then says where',(names[m['w']] in t and 'swap' in t) if m.get('w') else 'green plot' in t,(m,t));tp(m['s'])
+            c+=1
+        ok('gets there',c<=len(have(n))+2,(n,c));q=pg.evaluate("JSON.parse(JSON.stringify(__tj.FD.site))");ok('all right by following it',all(v is not False for v in chk(q['p'],q['x'],R).values()),q)
+        k0,k1=list(q['p'])[:2];tp(q['p']['ws']);tp(next(s for s in range(R*4) if s%4==0));pg.wait_for_timeout(100)
+        if not all(v is not False for v in chk(pg.evaluate("__tj.FD.site.p"),q['x'],R).values()):
+            ok('no more prompting',not pg.evaluate("__tj.hg.cur().x.gd"));e=pg.query_selector('[data-tj="hga:g"]');ok('show me a move',e)
+            if e:e.click();pg.wait_for_timeout(200);ok('shows one','tap' in pg.inner_text('#tjhg .hgsay').lower());look(pg,f's{n}_show')
+        pg.close()
     # building something, then choosing where it goes; and moving up gives more land
     sv=save(3);del sv['bd']['couple'];sv['b']=1e9;pg=page(sv);pg.evaluate("__tj.fmClick('fsheet','yard')");pg.wait_for_timeout(200);e=pg.query_selector('[data-tj="kxbd:couple"]');e.scroll_into_view_if_needed();e.click();pg.wait_for_timeout(500);e=pg.query_selector('[data-tj="fsite:couple"]');ok('choose where it goes',e)
     if e:e.click();pg.wait_for_timeout(2200 if GL else 300);ok('it is picked up',"trailer park" in pg.inner_text('#tjhg .hgsay'),pg.inner_text('#tjhg .hgsay'));look(pg,'new');pg.click('#tjhg [data-tj="hgl"]');pg.wait_for_timeout(300);ok('lesson','A yard that works' in pg.inner_text('#tj'));pg.keyboard.press('Escape');pg.wait_for_timeout(200)

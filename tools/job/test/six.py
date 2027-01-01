@@ -10,21 +10,37 @@ def no(c,t):
 # HSE, coupling and uncoupling a standard semi-trailer
 ON=['Back up, stop just short','Brake on, engine off, keys out',"Check the trailer's own brake",'Set the height','Back under until it clicks','Brake on, engine off, keys out','Look at the jaws, fit the clip','Pull forward gently to test it','Brake on, engine off, keys out','Yellow air line and electrics','Red air line, and watch it','Legs up, handle away','Number plate on, check the lights','Walk round, trailer brake off']
 UN=['Brake on, engine off, keys out',"Trailer's own brake on",'Plate off, legs down','Air lines and electrics off','Clip out, pull the handle','Pull out slowly, stop clear','Brake on, engine off, keys out','Walk round the trailer']
-LIFTBOT=r"""([lv,ai])=>{const G=__tj.hg.G.lift;const g=__tj.hg.cur(),x=g.x;G.at0=G.at0||G.at;G.at=(g,p)=>p;const A=v=>G.act(g,v);let t=0,st=0,to=null,log=[],slips=0,ls=0,bk=0,wp=null;const go=(a,b)=>{x.tp=[a,b]},stop=()=>{x.tp=null;x.dir=0};let sig='';
-const D=(a,b)=>Math.hypot(x.x-a,x.z-b);
-while(t<420&&!x.end){t+=.033;if(x.q){A('a.'+x.L.findIndex(o=>o[1]));continue}
- if(g.slip>ls){ls=g.slip;log.push([+t.toFixed(1),document.querySelector('#tjhg .hgsay').textContent.slice(0,60),+x.x.toFixed(2),+x.z.toFixed(2),+x.a.toFixed(2),x.lv,st]);bk=.7}
- const ped=x.ppl.some(p=>p.on&&Math.abs(p.z)<8.4&&Math.abs(p.z-x.z)<4.6&&(p.z-x.z)*p.d<2.9);
- const cross=T=>{if((x.pol=(x.pol||0))>300){if(x.pol++>400)x.pol=0;return 0}const f=x.x+Math.cos(x.a)*1.9;if(x.x<-1.7&&(T>0||x.v<0)&&Math.max(f,x.x-Math.cos(x.a)*1.5)>-2.3&&ped||x.x>1.7&&(T<0||x.v<0)&&Math.min(f,x.x-Math.cos(x.a)*1.5)<2.3&&ped){stop();x.v=0;x.pol++;return 1}x.pol=0;return 0};
- if(bk>0){bk-=.033;const f=[Math.cos(x.a),-Math.sin(x.a)];x.dir=-1;go(x.x-f[0]*3,x.z-f[1]*3)}
- else if(x.all){if(x.pk){stop();if(x.lv>0){A('d')}else if(x.h<.02){A('k')}}else{if(st!=='k'){st='k';wp=[[1.6,5.9]]}if(wp[0]&&wp[0][0]==='r'){const[,a,b]=wp[0];x.dir=-1;go(a,b);if(D(a,b)<1.0||(wp.n=(wp.n||0)+1)>200)wp.shift(),wp.n=0,x.dir=0;if(x.lv<1)A('u');G.tick(g,.033);continue}const[a,b]=wp[0]||[5.4,5.9];if(x.x<-3&&x.lv>1&&x.x+Math.cos(x.a)*1.52>-7.5)A('d');if(wp.length&&D(a,b)<1.7)wp.shift();if(!cross(a))go(a,b)}}
- else if(x.car<0){const i=x.D.findIndex((p,i)=>x.pal[i].at==='d'),p=x.D[i];if(i<0){go(3,0);continue}if(st!=='p'+i){st='p'+i;wp=x.x>-1.5?[[-1,p.z],[-4.6,p.z]]:Math.abs(x.a)>2.6?[[-3,p.z],[-5,p.z]]:[[-4.7,p.z]]}
-   if(x.in===i){stop();if(p.kg>1500){A('x')}else if(x.lv===2&&x.h>1.13)A('u')}
-   else{if(wp.length&&wp[0][0]==='r'){const[,a,b]=wp[0];x.dir=-1;go(a,b);if(D(a,b)<1.0||(wp.n=(wp.n||0)+1)>130)wp.shift(),x.dir=0;G.tick(g,.033);if(x.lv<1&&x.x<5)A('u');continue}const[a,b]=wp[0]||[-8.6,p.z];if(wp.length&&D(a,b)<1.6)wp.shift();if(!wp.length&&x.lv<2){if(x.x<-2.5){A('u');stop();G.tick(g,.033);continue}}else if(!wp.length&&x.h<1.13&&x.x>-5.6){stop();G.tick(g,.033);continue}if(x.x>-2.5&&x.lv>1&&wp.length){const f=x.x+Math.cos(x.a)*1.52;A('d')}if(x.x>-3&&x.lv===0)A('u');if(!cross(a))go(a,b);}}
- else{const c=x.car,B=x.B[x.D[c].b],p=x.pal[c];if(st!=='c'+c){st='c'+c;wp=[[1.5,B.z],[4,B.z]]}
-   if(x.ab){stop();A('d')}else{if(wp[0]&&wp[0][0]==='r'){const[,a,b]=wp[0];x.dir=-1;go(a,b);if(D(a,b)<1.0||(wp.n=(wp.n||0)+1)>130)wp.shift(),x.dir=0;G.tick(g,.033);if(p.at==='f'&&x.lv>1)A('d');continue}const[a,b]=wp[0]||[7.8,B.z];if(p.at==='f'&&x.lv>1&&x.x<2)A('d');if(B.r&&x.x>3.3&&x.lv<3)A('u');if(wp.length&&D(a,b)<1.6)wp.shift();if(!cross(a)){go(a,b)}if(B.r&&x.x>3.4&&x.h<1.25)stop()}}
+# drives it from the seat with the same wheel, pedal and levers a player has. sl = how clumsy: late reactions, a shaky wheel
+LIFTBOT=r"""([lv,sl])=>{const G=__tj.hg.G.lift,g=__tj.hg.cur(),x=g.x;let t=0,ls=0,log=[],bk=0,st='',n=0,seed=7+lv*13+(sl*100|0),hist=[],wob=0;const R=()=>{seed=(seed*16807)%2147483647;return seed/2147483647},A=a=>Math.atan2(Math.sin(a),Math.cos(a));
+/* drawing every step would take minutes */const SH=G.show;G.show=(q,d)=>n%45?0:SH.call(G,q,d);const L=(k,v)=>{for(const z of['l','t','s'])G.lever(g,z,z===k?v:0)},idle=()=>{x.pd=0;L()},drive=(d,s)=>{x.pd=d;hist.push(s);const q=hist.length>1+sl*12?hist.shift():hist[0];if(sl&&n%20===0)wob=(R()-.5)*sl;x.st=Math.max(-1,Math.min(1,q+wob));x.wh=1};
+// hold a lever until it stops itself, let go, and again
+const lev=(k,v)=>{x.pd=0;if(Math.abs(x.v)>.05){L();return}if(x.dt[k])L();else L(k,v)};
+const line=(dir,pz)=>{const e=A((dir<0?Math.PI:0)-x.a),dz=pz-x.z;if(Math.abs(e)>1.45){const side=Math.abs(Math.abs(e)-Math.PI)<.5?(dz<0?1:-1)*(dir<0?1:1):Math.sign(e);if(!x.sd)x.sd=side;return -x.sd}x.sd=0;if(dir<0&&Math.abs(dz)>1.35&&x.x<-1.6)return Math.max(-1,Math.min(1,-A(Math.atan2(-(dz-Math.sign(dz)*.9),-3.1-x.x)-x.a)*2.1));const la=Math.max(1.3,Math.abs(dz)*.35),b=Math.atan2(-dz,dir*la);return Math.max(-1,Math.min(1,-A(b-x.a)*2.1))};
+const ped=()=>x.ppl.some(p=>p.on&&Math.abs(p.z)<8.4&&Math.abs(p.z-x.z)<5&&(p.z-x.z)*p.d<3.1);
+const wait=dir=>{const f=x.x+Math.cos(x.a)*1.65,b=x.x-Math.cos(x.a)*1.45,lo=Math.min(f,b),hi=Math.max(f,b),inn=hi>-1.75&&lo<1.75;if(!ped()){x.wp=0;return 0}if(inn&&Math.abs(x.v)<.1&&(x.wp=(x.wp||0)+1)>160)return 0;return dir<0?hi>-1.2&&lo<2.9&&(hi>1.2||inn):lo<1.2&&hi>-2.9};
+while(t<400&&!x.end){t+=.033;n++;if(x.q){idle();G.act(g,'a.'+x.L.findIndex(o=>o[1]));G.tick(g,.033);continue}
+ if(g.slip>ls){ls=g.slip;log.push([+t.toFixed(1),document.querySelector('#tjhg .hgsay').textContent.slice(0,70),+x.x.toFixed(2),+x.z.toFixed(2),+x.a.toFixed(2),+x.h.toFixed(2),st]);bk=.9}
+ if(bk>0){bk-=.033;L();if(bk>.8)x.pd=0;else drive(-1,0);G.tick(g,.033);continue}
+ const c=x.car,i=c<0?x.D.findIndex((p,i)=>x.pal[i].at==='d'):-1;
+ if(x.all&&x.in<0){st='k';if(x.pz&&x.z>5.4){if(Math.abs(x.v)>.05||!x.pk)idle();else if(x.h>.03)lev('l',-1);else{L();G.act(g,'k')}}else if(x.h>.45)x.x<-3.9||Math.cos(x.a)>0&&x.x>4.2?(L(),drive(-1,0)):lev('l',-1);else if(x.clk!==1&&Math.cos(x.a)>.3&&x.x>2.7){L();if(wait(-1))idle();else drive(-1,0)}else if((x.clk=1)&&x.rvv||x.z>3.9&&(Math.abs(x.x-4.5)>.5||Math.sin(x.a)>-.85)){x.rvv=x.z>1.6?1:0;L();if(Math.sin(x.a)<0)wait(-1)?idle():drive(-1,0);else if(wait(1))idle();else drive(1,-Math.max(-1,Math.min(1,A(Math.atan2(1.4-x.z>0?-1:1,4.5-x.x)-x.a)*2)))}else if(wait(1))idle();else{L();const Q=x.z>1.4&&Math.abs(x.x-4.5)<.8?[4.5,x.z+1.5]:[4.5,Math.min(2.2,Math.max(.6,x.z+1))];drive(1,-Math.max(-1,Math.min(1,A(Math.atan2(-(Q[1]-x.z),Q[0]-x.x)-x.a)*2)))}}
+ else if(c<0&&x.in>=0&&x.pal[x.in].at==='d'){const p=x.D[x.in];st='p';if(p.kg>1500){idle();G.act(g,'x')}else lev('l',1)}
+ else if(c<0&&x.in>=0){st='r';L();drive(-1,0)}
+ else if(c<0){const pz=x.D[i].z,f=Math.cos(x.a);st='g'+i;
+  if(x.x<3.2)x.clg=i;if(x.clg!==i&&f>.3){L();x.h>.45&&x.x<3.9?lev('l',-1):drive(-1,0)}
+  else if(x.h>.45&&x.x>-3.3)lev('l',-1);
+  else if(f<-.98&&Math.abs(x.z-pz)<.3&&x.x<-4.3&&x.h<1.1)lev('l',1);
+  else if(x.rvv||x.x<-4.9&&(f>-.9||Math.abs(x.z-pz)>.45)){/* not lined up: back off and come again */x.rvv=x.x<-2.9&&f<-.3?1:0;L();if(wait(1))idle();else if(f>-.3)drive(1,line(-1,pz));else drive(-1,0)}
+  else if(x.sl&&x.sl.t==='p'&&x.sl.ax<2.5&&Math.abs(x.sl.lt-x.ss)>.13&&x.sl.ax>2.15)lev('s',x.sl.lt-x.ss>0?1:-1);
+  else if(wait(-1))idle();else{L();drive(1,line(-1,pz))}}
+ else{const p=x.pal[c],B=x.B[x.D[c].b];st='c'+c;if(x.x>-3.85)x.clr=c;if(p.at==='d'){if(x.h<1.3)lev('l',1);else if(x.tl<.09)lev('t',1);else{L();drive(-1,0)}}
+  else if(x.ab){if(x.tl>.002)lev('t',-1);else lev('l',-1)}
+  else if(x.clr!==c&&x.x<-3.9){L();drive(-1,0)}
+  else if(x.h>.2&&!(B.r&&x.x>3.2))lev('l',-1);
+  else if(B.r&&x.x>3.6&&x.h<1.3)lev('l',1);
+  else if(x.rvv||x.x>3.2&&(Math.abs(x.z-B.z)>.5||Math.cos(x.a)<.85)){x.rvv=x.x>2.4&&Math.cos(x.a)>.2?1:0;L();if(wait(-1))idle();else drive(-1,0)}
+  else if(wait(1))idle();else{L();drive(1,line(1,B.z))}}
  G.tick(g,.033);}
-G.at=G.at0;return {lv,t:+t.toFixed(0),end:!!x.end,slip:g.slip,put:x.D.map(p=>p.put?1:p.lft?2:0),log:log.slice(0,7),dbg:[x.in,x.car,x.h,x.dir,x.v,x.tp,x.sl,x.go,wp,x.q],pos:[x.x,x.z,x.a,x.lv,st]}}"""
+G.show=SH;return {lv,t:+t.toFixed(0),end:!!x.end,slip:g.slip,put:x.D.map(p=>p.put?1:p.lft?2:0),log:log.slice(0,7),dbg:[x.in,x.car,x.h,x.tl,x.v,x.pk,x.all],pos:[x.x,x.z,x.a,st]}}"""
 with sync_playwright() as p:
     b=p.chromium.launch(args='--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader --ignore-gpu-blocklist'.split() if GL else []);c=b.new_context(viewport={'width':W,'height':H},has_touch=W<900);g=c.new_page();g.on('pageerror',lambda e:no(0,'page error '+str(e)[:300]));g.on('console',lambda m:no(0,'console '+m.text[:200]) if m.type=='error' and 'favicon' not in m.text and '404' not in m.text else 0)
     g.add_init_script("if(!localStorage.tt_job_firm){localStorage.tt_job_snd='0';"+("" if GL else "localStorage.tt_job_no3d='1';")+"localStorage.tt_job_firm=JSON.stringify(Object.assign(%s,{t:Date.now()}))}"%json.dumps(FD))
@@ -153,6 +169,14 @@ with sync_playwright() as p:
         if r['end']:stars(f'lift {lv}',0)
         lf.append((r['t'],r['slip']))
     lf=[]
+    def levers():
+        # the levers: each stops by itself, the wrong ones say why, and a load that's too heavy tips the truck
+        open_('lift',1);q=J('''()=>{const G=__tj.hg.G.lift,g=__tj.hg.cur(),x=g.x,o={},T=n=>{for(let i=0;i<n;i++)G.tick(g,.033)},H=(k,v,n)=>{G.lever(g,k,v);T(n||90);G.lever(g,k,0);T(2)};const z=x.D[0].z;x.ppl.forEach(p=>p.w=999);
+Object.assign(x,{x:-4.5,z,a:Math.PI,h:.13});H('l',1);o.up=+x.h.toFixed(2);H('t',1);o.back=+x.tl.toFixed(2);H('t',-1);o.lvl=+x.tl.toFixed(2);H('s',1);o.right=+x.ss.toFixed(2);H('s',-1);o.mid=+x.ss.toFixed(2);
+x.D[0].kg=1900;x.pd=1;T(130);x.pd=0;T(20);o.inn=x.in;const s=g.slip;H('l',1);o.heavy=[g.slip-s,x.car,x.tip>0||g.slip>s];x.D[0].kg=900;H('l',1);o.car=x.car;o.top=+x.h.toFixed(2);H('t',1);x.pd=-1;T(75);x.pd=0;T(20);o.at=x.pal[0].at;H('l',-1);o.low=+x.h.toFixed(2);H('l',-1);o.not=[x.car,document.querySelector('#tjhg .hgsay').textContent];
+const q0=g.slip;x.tl=0;Object.assign(x,{x:-2.2,tb:0});x.pd=1;T(40);x.pd=0;o.tilt=g.slip-q0;return o}''')
+        no(q['up']==1.15 and q['back']==.1 and q['lvl']==0 and q['right']==.12 and q['mid']==0,f'levers: {q}');no(q['inn']==0 and q['heavy'][:2]==[1,-1] and q['car']==0 and q['top']==1.32,f'lifting: {q}');no(q['at']=='f' and q['low']==.15 and q['not'][0]==0 and 'Not here' in q['not'][1] and q['tilt']==1,f'carrying: {q}');J('()=>__tj.hg.shut()')
+
     F=dict(couple=couple,mix=mix,spill=spill,border=border,brake=brake,lift=lift)
     if 'rules' in ONLY: # deal thousands and check them on paper
         r=J("""()=>{const S=__tj.hg.six,o={mix:[],bk:[],bo:[],lf:[]};for(let lv=1;lv<13;lv++)for(let i=0;i<40;i++){const m=S.mxGen(lv);o.mix.push([lv,m.L.map(p=>[S.MXG[p.id].n,!!p.leak]),m.at,m.shut]);const k=S.bkGen(lv);o.bk.push(k?[lv,k.A,k.P,k.F]:[lv,null]);o.bo.push([lv,S.boDeal(lv)]);o.lf.push([lv,S.lfGen(lv)])}return o}""")
@@ -169,6 +193,7 @@ with sync_playwright() as p:
         if k in ONLY:
             for n in range(N):
                 for lv in range(1,8 if k!='couple' else 7):F[k](lv)
+            if k=='lift':levers()
             print(k,'played',lf if k=='lift' else '',flush=True)
     if 'badly' in ONLY:
         for k in('couple','spill','border','brake'):

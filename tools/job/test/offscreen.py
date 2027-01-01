@@ -1,0 +1,12 @@
+# Anything he has to tap that he can't reach (1 Jan 2027: the tanker's second cone was off the edge of his phone and he was stuck). python3 tools/job/test/offscreen.py TEST.py W H tag [...]
+# Runs one of the other tests in 3D (GL=1) with a watcher in the page: every button over the 3D picture has to be on the screen, and not covered by another one, once it has been still for 2 seconds.
+import sys,runpy,os,atexit
+from playwright.sync_api import BrowserContext,Browser
+WATCH="""(()=>{const S=new Map(),O=new Set();setInterval(()=>{const h=document.querySelector('#tjhg main');if(!h||document.querySelector('#tjlrn .tjsh2')||h.querySelector('.ten'))return;const t=Date.now(),g=(document.querySelector('#tjhg .hgf')||{className:''}).className.replace(/.*hg-(\\w+).*/,'$1');if(g==='site')return;for(const e of h.querySelectorAll('button[data-tj^="hga"],button[data-hk]')){if(e.hidden||e.disabled||!e.offsetWidth||getComputedStyle(e).pointerEvents==='none'||getComputedStyle(e).visibility==='hidden')continue;let p=e,sc=0;while(p&&p!==document.body){const o=getComputedStyle(p).overflow+getComputedStyle(p).overflowY+getComputedStyle(p).overflowX;if(/auto|scroll/.test(o)&&(p.scrollHeight>p.clientHeight+2||p.scrollWidth>p.clientWidth+2))sc=1;p=p.parentElement}if(sc)continue;const r=e.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,k=g+' '+(e.dataset.tj||e.dataset.hk),q=Math.round(x)+','+Math.round(y),w=S.get(k);if(!w||Math.hypot(w.x-x,w.y-y)>3){S.set(k,{x,y,t});continue}if(t-w.t<2000)continue;const off=x<4||x>innerWidth-4||y<4||y>innerHeight-4,c=off?null:document.elementFromPoint(x,y),cov=!off&&c&&!e.contains(c)&&c!==e&&c.closest('button')&&c.closest('button')!==e;if(off||cov){const m=(off?'OFF THE SCREEN ':'COVERED ')+k;if(!O.has(m)){O.add(m);console.log('REACH '+m+' at '+q+(cov?' by '+(c.closest('button').dataset.tj||c.className):''))}}}},250)})()"""
+OUT=set()
+def hook(pg):
+    pg.add_init_script(WATCH);pg.on('console',lambda m:OUT.add(m.text) if m.text.startswith('REACH') else None);return pg
+_c=BrowserContext.new_page;BrowserContext.new_page=lambda s,*a,**k:hook(_c(s,*a,**k))
+_b=Browser.new_page;Browser.new_page=lambda s,*a,**k:hook(_b(s,*a,**k))
+def say():print('REACH:',sorted(OUT) if OUT else 'everything can be tapped')
+atexit.register(say);os.environ['GL']='1';t=os.path.join(os.path.dirname(os.path.abspath(__file__)),sys.argv[1]);sys.argv=sys.argv[1:];runpy.run_path(t,run_name='__main__')
