@@ -61,7 +61,7 @@ let MVLOCK=0;{const P=Storage.prototype;["setItem","removeItem"].forEach(f=>{con
 function mvPut(o){mvAll.forEach(k=>{if(o[k]==null)localStorage.removeItem(k);else localStorage.setItem(k,o[k])})}
 async function mvDo(kind,next){const was=mvNow();let ud=null;try{if(kind!=="undo"){ud=await mvCode(was);localStorage.setItem("tt_undo",ud)}mvPut(next);if(kind==="undo")localStorage.removeItem("tt_undo")}
  catch(e){try{localStorage.removeItem("tt_undo")}catch(x){}try{mvPut(was)}catch(x){}return false}
- try{sessionStorage.setItem("tt_mvd",JSON.stringify({k:kind,s:mvObj(mvJ(next.trt2,{})).dgs||{}}))}catch(e){}MVLOCK=1;location.reload();return true}
+ try{sessionStorage.setItem("tt_mvd",JSON.stringify({k:kind,s:mvObj(mvJ(next.trt2,{})).dgs||{}}))}catch(e){}try{sessionStorage.setItem("tt_nw","1")}catch(e){}MVLOCK=1;location.reload();return true}
 // ---------- the sheet
 let MV=null;
 function mvHTML(){const M=MV,x=`<button type="button" class="mvx" data-mv="x" aria-label="Close">${ic("x")}</button>`,msg=`<p class="mvm${M.bad?" bad":""}" role="status">${M.msg||""}</p>`;

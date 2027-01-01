@@ -55,7 +55,7 @@
 var W=document.getElementById("wel"),H=location.hash,ss=null,L=function(k){try{return localStorage.getItem(k)}catch(e){return null}};
 try{ss=sessionStorage}catch(e){}
 /* once each time the app is opened. A reload keeps your place, a link to a page goes to that page, and ?nw leaves it out (tests) */
-if((ss&&ss.getItem("tt_wel"))||!/^#?(today|job)?$/.test(H)||/[?&]nw\b/.test(location.search)||(ss&&ss.getItem("tt_gl"))){if(H===""||H==="#"){if(!/[?&]nw\b/.test(location.search))history.replaceState(null,"","#job")}W.parentNode.removeChild(W);return}
+/* every time the game is opened or refreshed. Not when the app updates itself (tt_nw), and a refresh on the study side stays there */var nw=ss&&ss.getItem("tt_nw");if(nw)ss.removeItem("tt_nw");if(nw||(ss&&ss.getItem("tt_wel")&&/today/.test(H))||!/^#?(today|job)?$/.test(H)||/[?&]nw\b/.test(location.search)||(ss&&ss.getItem("tt_gl"))){if(H===""||H==="#"){if(!/[?&]nw\b/.test(location.search))history.replaceState(null,"","#job")}W.parentNode.removeChild(W);return}
 history.replaceState(null,"","#job");
 var IN=__WELI__,M=__WELM__,V="?v=__WELV__",G=M.geo,F=null;try{F=JSON.parse(L("tt_job_firm")||"null")}catch(e){}
 var nm=F&&F.v===2&&F.nm||"",played=F&&F.v===2&&F.qn>0,CO=__WELC__,ink=F&&CO[F.co]||"#1f5fd0",Q=function(s){return W.querySelector(s)},P="job/wel/",calm=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -113,9 +113,9 @@ function fit(){var n=Q(".wl-nm"),s=n&&n.firstChild;if(!s)return;var k=Math.min(n
 W.classList.add("hold");W.hidden=false;lay(1);
 /* the lorry and the name only come in once every piece of them is ready to draw */
 (function(){var done=0,go1=function(){if(!done){done=1;W.classList.remove("hold")}},L_=[].slice.call(W.querySelectorAll(".wl-lo img,.wl-lg img"));Promise.all(L_.map(function(i){return i.decode?i.decode().catch(function(){}):0})).then(go1);setTimeout(go1,4000)})();if(document.fonts&&document.fonts.load)document.fonts.load("800 20px Rubik").then(function(){if(window.__wel&&!out)fit()}).catch(function(){});
-var app=null,want="",out=0,rz=0,onR=function(){clearTimeout(rz);rz=setTimeout(function(){if(!out)lay(0)},120)};addEventListener("resize",onR);
+var T9=0,tm9=0,app=null,want="",out=0,rz=0,onR=function(){clearTimeout(rz);rz=setTimeout(function(){if(!out)lay(0)},120)};addEventListener("resize",onR);
 function shut(){W.className="gone";removeEventListener("resize",onR);removeEventListener("keydown",key,true);document.documentElement.style.overflow="";if(W.parentNode)W.parentNode.removeChild(W);window.__wel=null;if(app)app.shown()}
-function go(k){if(out)return;want=k;try{ss&&ss.setItem("tt_wel","1")}catch(e){}if(!app){W.classList.add("wait");Q(".wl-go span").textContent="Loading\u2026";return}out=1;app.go(k);W.classList.remove("wait","hold");W.classList.add("out");setTimeout(shut,calm?220:1060)}
+function go(k){if(out)return;want=k;try{ss&&ss.setItem("tt_wel","1")}catch(e){}/* go in when the yard behind it is drawn, or he'd see a still picture first. Never longer than 5 seconds */if(app&&app.tap)app.tap();if(!app||app.ok&&!app.ok()&&Date.now()-(T9=T9||Date.now())<5000){if(!W.classList.contains("wait")){W.classList.add("wait");Q(".wl-go span").textContent="Loading\u2026"}if(app){clearTimeout(tm9);tm9=setTimeout(function(){go(k)},60)}return}out=1;app.go(k);W.classList.remove("wait","hold");W.classList.add("out");setTimeout(shut,calm?220:1060)}
 function key(e){if(/^(Shift|Control|Alt|Meta|Tab)$/.test(e.key)||e.metaKey||e.ctrlKey||e.altKey)return;e.stopPropagation();e.preventDefault();go("game")}
 addEventListener("keydown",key,true);
 W.addEventListener("click",function(e){e.stopPropagation();e.preventDefault();go("game")});
