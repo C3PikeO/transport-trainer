@@ -68,7 +68,7 @@ with sync_playwright() as p:
             else:J("()=>{const F=__tj.FD,g=__tj.one.gl(__tj.one.SN())[F.g];g[1]=()=>g[2];F.g++}")
             if s['buy']:J("()=>document.querySelector('#tjpan .ygoal').click()")
         s=J("()=>__tj.fmStep().k");ok(f'stage {n} asks for the topics next',s=='know',s);J("()=>__tj.know.teach(__tj.know.fmStTk())");J("()=>{__tj.TJ.ui.over='';__tj.tjPaint()}");s=J("()=>__tj.fmStep()");ok('then the test',s['k']=='test' and (('final' in s['t']) if n==12 else f'Stage {n} test' in s['t']),s)
-        J("()=>document.querySelector('#tjpan .ygoal').click()");T=J("()=>{const t=__tj.FX.ts;return[t.real,t.L.length,t.p,t.L.every(x=>__tj.know.fmStTk().includes(x.q.t)&&__tj.know.taught(x.q)),new Set(t.L.map(x=>x.q.t)).size]}");ok(f'stage {n} test is real, on what has been taught',T[0] and T[1:3]==([20,16] if n==12 else [10,8]) and T[3] and T[4]>=6,T);f=J(FIT);ok('test fits',not f,f)
+        J("()=>document.querySelector('#tjpan .ygoal').click()");T=J("()=>{const t=__tj.FX.ts;return[t.real,t.L.length,t.p,t.L.every(x=>__tj.know.fmStTk().includes(x.q.t)&&__tj.know.taught(x.q._ref||x.q)),new Set(t.L.map(x=>x.q.t)).size]}");ok(f'stage {n} test is real, on what has been taught',T[0] and T[1:3]==([20,16] if n==12 else [10,8]) and T[3] and T[4]>=6,T);f=J(FIT);ok('test fits',not f,f)
         if n==3: # failing it changes nothing
             for _ in range(10):J("()=>{__tj.fmClick('fta','1',document.body);__tj.fmClick('ftn','',document.body)}")
             ok('failed test',J("()=>!__tj.FD.t2[3]&&__tj.one.SN()===3"));t=J("()=>document.querySelector('.fmte').innerText");ok('says what to do','You need 8' in t,t);shot('fail');J("()=>{__tj.know.teach(__tj.know.fmStTk());__tj.fmClick('ftest','',document.body)}")
