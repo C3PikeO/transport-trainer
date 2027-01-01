@@ -33,7 +33,7 @@ with sync_playwright() as p:
     LS=set()
     for k in ['glo','edi','par','rom','tok','lon']:
         for i in range(7):
-            x=J("k=>{const T=__tj,M=T.mp.S();let o;for(let i=0;i<40;i++){o=T.mp.make(T.mp.X(k));if(o.wh)break}M.of=[o];T.fmClick('mpo',k,document.body);if(o.wh!=='card')T.fmClick('mpg',String(o.id),document.body);const g=T.hg.cur();if(g&&o.wh==='door'){g.x.ask=Object.assign({k:'q'},g.x.pq);T.hg.G.route.show(g)}const b=document.querySelector((g?'#tjhg':'#tjover')+' .lrnb');if(!b)return 'no button';b.click();const h=document.querySelector('#tjlrn');const t=h?h.innerText.replace(/\\n/g,' ').slice(0,120):'no lesson';T.fmClick('lrnx','',document.body);if(g)T.hg.shut();return [o.wh,o.q,t]}",k)
+            x=J("k=>{const T=__tj,M=T.mp.S();let o;for(let i=0;i<40;i++){o=T.mp.make(T.mp.X(k));if(o.wh)break}M.of=[o];T.fmClick('mpo',k,document.body);if(o.wh!=='card')T.fmClick('mpg',String(o.id),document.body);const g=T.hg.cur();if(g&&g.x.qq){g.x.q1=g.x.qq;T.hg.G.route.show(g)}const b=document.querySelector(g?'#tjhg .hglr .lrnb:last-child':'#tjover .lrnb');if(!b)return 'no button';b.click();const h=document.querySelector('#tjlrn');const t=h?h.innerText.replace(/\\n/g,' ').slice(0,120):'no lesson';T.fmClick('lrnx','',document.body);if(g)T.hg.shut();return [o.wh,o.q,t]}",k)
             ok('quick lesson',isinstance(x,list),(k,x));LS.add(x[2][:120] if isinstance(x,list) else x)
     ok('a lesson for each kind',len(LS)>=5,LS)
     # real taps and drags on the map
