@@ -31,7 +31,7 @@ export function label(txt,o={}){
   if(!t){const c=document.createElement('canvas'),x=c.getContext('2d');const F=`${o.w||900} ${px*.78}px Rubik, sans-serif`;x.font=F;c.width=Math.ceil(x.measureText(txt).width+px*(o.pad??.3));c.height=px;x.font=F;if(o.bg){x.fillStyle=o.bg;x.beginPath();x.roundRect(0,0,c.width,px,px*.16);x.fill()}x.fillStyle=o.c||'#fff';x.textAlign='center';x.textBaseline='middle';x.fillText(txt,c.width/2,px*.54);t=TX[key]=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;t.as=c.width/px}
   const h=o.h||.5,m=new T.Mesh(new T.PlaneGeometry(h*t.as,h),new T.MeshStandardMaterial({map:t,transparent:true,roughness:.7,polygonOffset:true,polygonOffsetFactor:-2}));return m}
 /* the hands-on scenes leave some wheels out and add better ones that turn */export const WOPT={skip:null,/* no orange plates or placards: the plates job puts them on */bare:0,/* no landing legs: Couple up winds its own */legs:0};
-export function wheel(k,x,z,r=.46,w=.34){if(WOPT.skip&&WOPT.skip(x,z))return;const s=Math.sign(z);k.cyl(x,r,z,r,w,'#1b1d21',{rx:Math.PI/2,n:22,flat:1});k.cyl(x,r,z+s*w*.42,r*.6,.08,'#d7dbe0',{rx:Math.PI/2,n:18,m:'c',flat:1});k.cyl(x,r,z+s*w*.52,r*.2,.1,'#8d949c',{rx:Math.PI/2,n:10,m:'c',flat:1})}
+export function wheel(k,x,z,r=.46,w=.34){if(WOPT.skip&&WOPT.skip(x,z,r))return;const s=Math.sign(z);k.cyl(x,r,z,r,w,'#1b1d21',{rx:Math.PI/2,n:22,flat:1});k.cyl(x,r,z+s*w*.42,r*.6,.08,'#d7dbe0',{rx:Math.PI/2,n:18,m:'c',flat:1});k.cyl(x,r,z+s*w*.52,r*.2,.1,'#8d949c',{rx:Math.PI/2,n:10,m:'c',flat:1})}
 const LIV=[ // the look of a lorry goes up with its level
   {cab:'#7f93a8',body:'#a9b3b9',tr:'#5d6b78',txt:'#4d5b68',old:1},
   {cab:'#1f5fd0',body:'#1f5fd0',tr:'#16469b',txt:'#ffffff'},

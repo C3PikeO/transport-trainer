@@ -77,7 +77,7 @@ with sync_playwright() as p:
             if j:continue
             if cur and cur not in seen:seen.add(cur);fit('ws '+cur);shot('ws_'+cur)
             if GL:g.wait_for_timeout(700)
-            if cur=='mud' and GL:
+            if cur in('mud','rust') and GL:
                 if hg('g.x.j.dn'):continue
                 g.wait_for_timeout(1500);r=J("()=>{const s=__tj.hg.cur().s,m=s.md.b,a=s.S.scr(m[0]+s.ox,m[3],1.27),b=s.S.scr(m[1]+s.ox,m[2],1.27);return[a[0],a[1],b[0],b[1]]}");y=r[1]+8;g.mouse.move(max(4,r[0]),y);g.mouse.down();d=0
                 while y<r[3] and not hg('g.x.j.dn'):

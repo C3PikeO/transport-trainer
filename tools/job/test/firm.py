@@ -83,7 +83,7 @@ with sync_playwright() as p:
         ok('then the topics',J("__tj.fmStep().k")=='know');fit(g,'topics next');J("()=>{__tj.know.teach(__tj.know.fmStTk())}")
         ok('then the test',J("__tj.fmStep().k")=='test');fit(g,'test next')
         for good in(0,1):
-            go(g,'ftest');N=J("__tj.FX.ts.L.length");ok('test size',N==(20 if s==6 else 10));ok('only taught questions',J("__tj.FX.ts.L.every(x=>__tj.know.taught(x.q))"));ok('no question twice',J("new Set(__tj.FX.ts.L.map(x=>x.q.id)).size")==N);ok('right topics',s==6 or J("s=>__tj.FX.ts.L.every(x=>__tj.GST[s].tk.includes(x.q.t))",s))
+            go(g,'ftest');N=J("__tj.FX.ts.L.length");ok('test size',N==(20 if s==6 else 10));ok('only taught questions',J("__tj.FX.ts.L.every(x=>__tj.know.taught(x.q._ref||x.q))"));ok('no question twice',J("new Set(__tj.FX.ts.L.map(x=>x.q.id)).size")==N);ok('right topics',s==6 or J("s=>__tj.FX.ts.L.every(x=>__tj.GST[s].tk.includes(x.q.t))",s))
             for i in range(N):
                 if i<3 or s==6:fit(g,'test q')
                 go(g,'fta:'+('0' if good or i%3==0 else '1'))

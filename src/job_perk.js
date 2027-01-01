@@ -36,7 +36,7 @@ const pkHTML=()=>{const p=FX.pk;return `<div class="tjsheet" data-k="fpk${p.r}" 
 {const _o=tjOverHTML;tjOverHTML=function(){return TJ.ui.over==="fpk"&&FX.pk?pkHTML():_o()}}
 {const _c=fmClick;fmClick=function(a,v,b){const u=TJ.ui,A={
 fpk(){const p=FX.pk;if(!p)return;if(p.k==="gold"){const n=Math.max(60,Math.round(fmRate()*120*kxF("gold"))),r=(b.querySelector("img")||b).getBoundingClientRect();pkGone();fmPay(n,"");FD.n.gd=(FD.n.gd||0)+1;yCoins(r.left+r.width/2,r.top+r.height/2,16);yFloat(Math.min(innerWidth-70,r.left+r.width/2),r.top,"+"+fmGb(n));fmConf();tjSfx("win");setTimeout(()=>tjSfx("coin"),240);fmSave();fmPaint();return}p.end=Math.max(p.end,Date.now()+6e4);u.over="fpk";tjSfx("paper");tjPaint()},
-fpkgo(){const p=FX.pk;if(!p)return;p.end=Date.now()+9e5;if(p.k==="rush"){hgOpen("load",Math.max(1,hgS("load").lv),{x3:1});return}/* a rare one comes with a hands-on job: mostly the workshop, now and then parking it */hgOpen(HRR.findIndex(x=>x[0]===p.r)%3===2&&bdL("back")?"back":"ws",0,{rare:p.r})},
+fpkgo(){const p=FX.pk;if(!p)return;p.end=Date.now()+9e5;if(p.k==="rush"){hgOpen("load",Math.max(1,hgS("load").lv),{x3:1});return}/* "Do it up" is always the workshop, and always that lorry (Mitchell, 1 Jan 2027: it used to make him park an ordinary one) */hgOpen("ws",0,{rare:p.r})},
 /* one that's waiting to be won, from the list */frm(){if(!mlWait().includes(v))return;pkSpawn("rare",v);FX.pk.end=Date.now()+6e5;u.over="fpk";tjPaint()},
 /* the one parked by the office: what it is, and what it does for him */frr2(){if(!FD.rs)return;u.ht="r";u.over="fhands";tjSfx("paper");tjPaint()},
 frr(){if(!(FD.rr||[]).includes(v))return;FD.rs=v;tjSfx("lorry");tjToast(rrName(v),rrFact(v),"");fmSave();tjPaint()}};
