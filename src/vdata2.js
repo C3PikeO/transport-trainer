@@ -132,12 +132,12 @@ reg:{s:[
  {t:"title",h:"Speed and accidents",sub:"Limits, limiters and what to do after a crash",
   chips:[["chart","Lorry speed limits",1],["clock","Speed limiters",2],["alert","After an accident",3]],
   b:["Speed and accident rules come up in the exam, and in every driver briefing.","Speed limits for lorries.","Speed limiters.","And what to do after an accident."]},
- {t:"speed",h:"Lorries over 7.5 tonnes",cols:[["England and Wales",1],["Scotland",2]],rows:[["Single carriageway",50,40],["Dual carriageway",60,50],["Motorway",60,60]],
+ {t:"speed",h:"Lorries over 7.5 tonnes",cols:[["England and Wales",1],["Scotland, until 1 April 2027",2]],rows:[["Single carriageway",50,40],["Dual carriageway",60,50],["Motorway",60,60]],
   notes:[["Built-up areas: 30 mph, or 20 on most in Wales",3,"info"]],
-  b:["Lorries over 7.5 tonnes have their own speed limits, lower than cars.","In England and Wales, it's 50 on single carriageways, 60 on dual carriageways, and 60 on motorways.","Scotland is lower: 40 on single carriageways, 50 on duals, and 60 on motorways.","In built-up areas, it's 30 unless signs say otherwise, and in Wales most of those roads are now 20."]},
- {t:"quiz",h:"Quick check",q:"What's the speed limit for an artic on a single carriageway in Scotland?",o:[["40 mph",1],["50 mph",0],["60 mph",0]],
-  b:["Quick check.","What's the speed limit for an artic on a single carriageway in Scotland?"],
-  f:["40 miles an hour.","In Scotland, lorries are limited to 40 on single carriageways, and 50 on dual carriageways."]},
+  b:["Lorries over 7.5 tonnes have their own speed limits, lower than cars.","In England and Wales, it's 50 on single carriageways, 60 on dual carriageways, and 60 on motorways.","Scotland is lower until the first of April 2027: 40 on single carriageways, and 50 on duals. From that day, it's the same as England and Wales.","In built-up areas, it's 30 unless signs say otherwise, and in Wales most of those roads are now 20."]},
+ {t:"quiz",h:"Quick check",q:"It's May 2027. What's the speed limit for an artic on a single carriageway in Scotland?",o:[["40 mph",0],["50 mph",1],["60 mph",0]],
+  b:["Quick check.","It's May 2027. What's the speed limit for an artic on a single carriageway in Scotland?"],
+  f:["50 miles an hour.","On the first of April 2027, Scotland goes up from 40 to 50 on single carriageways, and from 50 to 60 on duals."]},
  {t:"stats",h:"Speed limiters",tiles:[["56 mph","the most a limiter can be set at, about 90 km/h",1,"red","clock"]],
   notes:[["So a lorry can't reach the 60 mph motorway limit",2,"info"]],warn:["Tampering is a serious offence",3],
   b:["Lorries over 3.5 tonnes must have a speed limiter.","It's set at no more than 56 miles an hour, which is about 90 kilometres an hour.","So even on a motorway, the lorry can't reach the 60 limit.","Tampering with a limiter is a serious offence, and can get the vehicle prohibited."]},
@@ -149,8 +149,8 @@ reg:{s:[
  {t:"quiz",h:"Quick check",q:"After a minor bump, no one is hurt and details are swapped at the scene. Who must still be told?",o:[["The police, within 24 hours",0],["The insurer",1],["Nobody",0]],
   b:["Quick check.","After a minor bump, no one is hurt, and details are swapped at the scene. Who must still be told?"],
   f:["The insurer.","The police only need a report if details weren't exchanged. But tell the insurer about every accident, even with no claim, or the policy could be invalid."]},
- {t:"end",h:"In brief",items:[["England and Wales: 50 · 60 · 60 — Scotland: 40 · 50 · 60",1],["Speed limiter: 56 mph",2],["No details swapped? Police within 24 h · always tell the insurer",3]],btn:4,
-  b:["Quick recap.","Single, dual and motorway: 50, 60 and 60 in England and Wales, and 40, 50 and 60 in Scotland.","Speed limiters are set at 56 miles an hour.","After an accident, stop and swap details. If you couldn't, report it to the police within 24 hours, and always tell the insurer.","Now test yourself."]}
+ {t:"end",h:"In brief",items:[["Single, dual, motorway: 50 · 60 · 60 (Scotland 40 · 50 · 60 until 1 April 2027)",1],["Speed limiter: 56 mph",2],["No details swapped? Police within 24 h · always tell the insurer",3]],btn:4,
+  b:["Quick recap.","Single, dual and motorway: 50, 60 and 60. In Scotland it's 40, 50 and 60 until the first of April 2027.","Speed limiters are set at 56 miles an hour.","After an accident, stop and swap details. If you couldn't, report it to the police within 24 hours, and always tell the insurer.","Now test yourself."]}
 ]},
 dg:{s:[
  {t:"title",h:"Dangerous goods",sub:"Fuel, gas, paint and batteries: more common than you think",

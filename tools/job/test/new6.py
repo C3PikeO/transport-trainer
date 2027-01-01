@@ -13,7 +13,10 @@ def no(c,t):
         if len(bad)<40:print('  BAD',t[:420],flush=True)
 FD=dict(gv=5,v=2,b=52000,tot=90000,stg=3,bd={x:1 for x in 'ws load tac back lot sign safe route week price wall tank inv drum'.split()},own=['04','03','09','02'],dr=['ron','shaz','imran','kyle'],l={'03':6},tier=2,qn=12,ng=9,nm='Hussey Haulage',co=0)
 # ---------- Fill the week. Assimilated Regulation 561/2006 articles 4, 6, 8; RTWR 2005 (60 hours, 10 at night)
-def week(d,L):
+def week(d,L,c=None):
+    if d.get('own') and c is None:
+        L=sorted(L,key=lambda j:j['s']);E=[j['s'] for j in L[1:]]+[d['nx']];r=[week(d,L,i) for i,j in enumerate(L) if E[i]-j['e']-d['own']>=9]
+        return '' if '' in r else (r or ['owed rest'])[0]
     L=sorted(L,key=lambda j:j['s']);dr=w=0;ten=red=0;w0=d['w0'];last=None
     for j in L:
         if d['lic']=='C' and j['need']=='C+E':return 'licence'
@@ -21,7 +24,7 @@ def week(d,L):
     for a,b in zip(L,L[1:]):
         if b['s']<a['e']:return 'overlap'
     for i,j in enumerate(L):
-        nxt=L[i+1]['s'] if i+1<len(L) else d['nx'];gap=nxt-j['e'];inside=min(gap,j['s']+24-j['e'])
+        nxt=L[i+1]['s'] if i+1<len(L) else d['nx'];gap=nxt-j['e']-(d['own'] if c==i else 0);inside=min(gap,j['s']+24-j['e'])
         if inside<9:return 'daily rest'
         if inside<11:
             red+=1
@@ -33,7 +36,7 @@ def week(d,L):
         if j['dr']>9:
             ten+=1
             if ten>2:return 'third long day'
-        if j.get('nt') and j['w']>10:return 'night work'
+        if any(j['s']<24*k+4 and j['e']>24*k for k in range(8)) and j['w']>10:return 'night work'
     if dr>56:return 'over 56'
     if dr+d['prev']>90:return 'over 90'
     if w>(d.get('cap') or 60):return 'working time'
@@ -49,10 +52,7 @@ def rweek(J):
                     L=[j for j in r['J'] if a[j['id']]==i]
                     if not L:continue
                     m=week(d,L);g=iss[i]
-                    if d.get('own'):
-                        if q==0:no(not m and not g,f'week {lv}: planned answer breaks a rule: {m} {g}')
-                        elif m and m!='4th reduced rest' and not g:no(0,f'week {lv}: game missed {m}')
-                        continue
+                    if q==0:no(not m and not g,f'week {lv}: planned answer breaks a rule: {m} {g}')
                     no(bool(m)==bool(g),f"week {lv}: mine {m or 'legal'}, game {g} for {d} {[(j['s'],j['e'],j['dr'],j['w']) for j in L]}")
                     dis+=1
     print('  weeks checked',dis)

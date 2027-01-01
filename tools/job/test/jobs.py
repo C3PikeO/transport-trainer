@@ -91,7 +91,7 @@ def pick(j):
         new=re.search(r'test (\d+) months ago',q);L=[(int(a),int(b)) for a,b in re.findall(r'(\d+) from (\d+) months ago',q)];n=sum(a for a,b in L if b<=36)+int(re.search(r': (\d) points',j['s'])[1]);w='loses' if new and int(new[1])<24 and n>=6 else 'facing' if n>=12 else 'can still'
         if w not in r[0]:no(k,'points',(w,j))
     if k=='spd':
-        v=int(j['t'].split()[0]);small='7.5' in j['t'];S='Scotland' in q;D='dual' in q;l=(60 if D else 50) if small or not S else (50 if D else 40)
+        v=int(j['t'].split()[0]);small='7.5' in j['t'];S='Scotland' in q;D='dual' in q;import datetime;l=(60 if D else 50) if small or not S or datetime.date.today()>=datetime.date(2027,4,1) else (50 if D else 40)
         if r[0]!=f"{'Over' if v>l else 'Inside'} the limit of {l}":no(k,'speed',(l,j))
     if k=='late':
         a,d=re.search(r'bill was £([\d,.]+), and it.s (\d+) days',q).groups();a=m(a);v=a*.12*int(d)/365+(40 if a<1000 else 70 if a<10000 else 100)

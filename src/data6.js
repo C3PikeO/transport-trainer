@@ -133,7 +133,7 @@ NOTES.staff={s:["era25","udis","redpay","eqa","hsera"],b:[
 "Contracts: permanent, fixed-term, part-time, zero-hours, agency workers and self-employed contractors have different rights.",
 "From 6 April 2026: paternity leave and unpaid parental leave are day-one rights; SSP from day one.",
 "Statutory family pay from April 2026: £194.32 a week (SMP: 90% of pay for 6 weeks first).",
-"Unfair dismissal: 2 years' service, falling to 6 months from 1 January 2027. Discrimination: no qualifying period.",
+"Unfair dismissal: 6 months' service (2 years before 1 January 2027). Discrimination: no qualifying period.",
 "Redundancy pay after 2 years: 0.5 week per year under 22, 1 week 22 to 40, 1.5 weeks 41+. Weekly pay capped at £751; max 20 years.",
 "Collective consultation: 20 to 99 redundancies, 30 days; 100+, 45 days. Protective award up to 180 days' pay (from April 2026).",
 "Equality Act 2010: 9 protected characteristics.",
