@@ -45,7 +45,7 @@ export const MORE=[
  ['kyle','Kyle','Forklift\'s busy. Can I ride down on the tail lift with the pallet?','Only if it\'s built for people',['Yes, if you hold on to the pallet','Yes, if it\'s just the once'],'Lifts that carry people are examined every 6 months, not 12.',1],
  ['mick','Mick','When does a tail lift that carries people get its LOLER exam?','Every 6 months',['Every 2 years','Every 3 years'],'6 months for people, 12 for goods only.',1],
  // on the road
- ['officer','DVSA stop','Lorry over 7.5 tonnes, single carriageway, England. The limit?','50',['60','40'],'50 in England and Wales. In Scotland it\'s 40.',0],
+ ['officer','DVSA stop','Lorry over 7.5 tonnes, single carriageway, England. The limit?','50',['60','40'],'50 in England and Wales. Scotland is 40 until 1 April 2027, then 50 as well.',0],
  ['officer','DVSA stop','What\'s the top speed for a lorry over 7.5 tonnes on a motorway?','60',['70','50'],'60, though the limiter usually holds it at 56.',0],
  ['kyle','Kyle','What\'s the speed limiter set to on the big ones?','56 mph',['60 mph','62 mph'],'56 mph, which is 90 km/h.',1],
  ['officer','DVSA stop','When must the lorry\'s height be shown in the cab?','If it\'s over 3 metres',['Only if it\'s over 5 metres','Only on motorways'],'Over 3 metres, where the driver can see it, and right for today\'s load.',1],
@@ -77,7 +77,7 @@ export const MORE=[
  ['priya','Priya','Ron\'s hurt his back and he\'ll be off for two weeks. Do we tell anyone?','Yes, HSE within 15 days',['No, it wasn\'t serious','Only if he asks us to'],'More than 7 days off after an accident at work gets reported under RIDDOR.',1],
  ['tyler','Tyler','Do lorry drivers really get 5.6 weeks\' holiday?','Yes, by law',['Only after 5 years','No, it\'s 3 weeks'],'28 days for a 5-day week. That can include bank holidays.',0],
  ['clive','Clive','Our insurance ran out on Friday. One more run won\'t hurt.','Nothing moves until it\'s sorted',['Only the short ones, then','Use the cover on your own car for now'],'Uninsured is an offence for the driver and the firm, and lorries get seized.',0],
- ['priya','Priya','Harte haven\'t paid for 60 days and want another load. Do we go?','Payment first, then the load',['Yes, they\'ve always been good for it','Yes, and don\'t mention the money'],'More haulage firms go under from late payers than from a lack of work.',0],
+ ['priya','Priya','Harte haven\'t paid for 60 days and want another load. Do we go?','Payment first, then the load',['Yes, they\'ve always been good for it','Yes, and don\'t mention the money'],'A firm can be busy every day and still run out of money if nobody pays it.',0],
  // artics and further afield
  ['marek','Marek','Trailer\'s coupled up. How do I know it\'s really on?','Tug test, then get out and look',['It made the right noise going on','The light on the dash has gone green'],'Low gear, trailer brakes on, a gentle pull. Then look at the pin and clip.',2],
  ['shaz','Shaz','Found cut ropes on my trailer near Calais. Carry on?','Don\'t open it. Call the police',['Have a quick look inside yourself','Drive on and check it in Dover'],'People hiding on board can cost you up to £10,000 each. And they may need help.',2],
@@ -87,7 +87,7 @@ export const MORE=[
  // fuel
  ['imran','Imran','How long does my ADR card last?','5 years',['2 years','10 years'],'5 years, with a refresher and an exam in the last one.',3],
  ['imran','Imran','How much fire extinguisher on a tanker over 7.5 tonnes?','12 kg in total',['2 kg in total','4 kg in total'],'12 kg, and one of them has to be at least 6.',3],
- ['officer','DVSA stop','This is a fuel tanker. What are the numbers on the orange plate for?','What\'s inside, and the danger',['Which depot the tanker belongs to','How much the tanker weighs when full'],'The top number is the danger. The bottom one is the UN number.',3],
- ['imran','Imran','Which way up is the UN number on the orange plate?','On the bottom',['On the top','It goes on the back only'],'Danger on top, UN number underneath. Petrol is 1203.',3],
+ ['officer','DVSA stop','This is a fuel tanker. What are the numbers on the orange plate for?','What\'s inside, and the danger',['Which depot the tanker belongs to','How much the tanker weighs when full'],'The bottom number says what it is. In Britain the top line tells the fire crew what to do, and abroad it says how dangerous it is.',3],
+ ['imran','Imran','Which way up is the UN number on the orange plate?','On the bottom',['On the top','It goes on the back only'],'UN number underneath: petrol is 1203. In Britain the top line is the emergency code, 3YE for petrol.',3],
  ['tyler','Tyler','Can I have a smoke while Imran fills the tanker?','Not anywhere near it',['Yes, stand behind it','Yes, if it\'s windy'],'No smoking, flames or phones around loading. The vapour is what lights.',3],
 ];
