@@ -79,7 +79,7 @@ with sync_playwright() as p:
             if GL:g.wait_for_timeout(700)
             if cur=='mud' and GL:
                 if hg('g.x.j.dn'):continue
-                g.wait_for_timeout(1500);r=J("()=>{const s=__tj.hg.cur().s,m=s.V.mud,a=s.S.scr(m[0]+s.ox,m[3],1.27),b=s.S.scr(m[1]+s.ox,m[2],1.27);return[a[0],a[1],b[0],b[1]]}");y=r[1]+8;g.mouse.move(max(4,r[0]),y);g.mouse.down();d=0
+                g.wait_for_timeout(1500);r=J("()=>{const s=__tj.hg.cur().s,m=s.md.b,a=s.S.scr(m[0]+s.ox,m[3],1.27),b=s.S.scr(m[1]+s.ox,m[2],1.27);return[a[0],a[1],b[0],b[1]]}");y=r[1]+8;g.mouse.move(max(4,r[0]),y);g.mouse.down();d=0
                 while y<r[3] and not hg('g.x.j.dn'):
                     x=min(W-4,r[2]) if d%2==0 else max(4,r[0]);g.mouse.move(x,y,steps=6);y+=20;g.mouse.move(x,y);d+=1
                     if d==6:shot('ws_mud2')
