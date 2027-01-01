@@ -2,7 +2,8 @@
 # The rules here are written out again from the official pages and work from what's on the screen, so a wrong answer in the game shows up. No 3D (the drawn versions), except ONLY=3d with GL=1.
 import sys,json,re,os,random
 from playwright.sync_api import sync_playwright
-W,H,tag=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3];N=int(sys.argv[4]) if len(sys.argv)>4 else 3;SH=len(sys.argv)>5;GL=os.environ.get('GL');ONLY=(os.environ.get('ONLY') or 'rules,couple,mix,spill,border,brake,lift,badly,lesson').split(',');bad=[];random.seed(5)
+W,H,tag=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3];N=int(sys.argv[4]) if len(sys.argv)>4 else 3;SH=len(sys.argv)>5;GL=os.environ.get('GL');ONLY=(os.environ.get('ONLY') or 'rules,couple,mix,spill,border,brake,lift,badly,lesson').split(',');ONLY=[k for k in ONLY if not(GL and k in('couple','spill','border','brake','badly'))]#in 3D those are first person: first.py plays them
+bad=[];random.seed(5)
 KS='couple mix spill border lift brake'.split()
 FD=dict(gv=3,v=2,b=52000,tot=90000,stg=3,bd={x:1 for x in 'ws load tac back lot sign safe route'.split()+KS},own=['04','03','09','02'],dr=['ron','shaz','imran','kyle'],l={'03':6},tier=2,qn=12,ng=9,nm='Hussey Haulage',co=0)
 def no(c,t):

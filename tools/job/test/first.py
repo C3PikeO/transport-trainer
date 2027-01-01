@@ -7,7 +7,10 @@ exec("def save("+open(HERE+'/deal.py').read().split("def save(")[1].split("FIT="
 W,H,tag=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3];N=int(sys.argv[4]) if len(sys.argv)>4 else 1;SH=len(sys.argv)>5;PORT=os.environ.get('PORT','8811');ONLY=(os.environ.get('ONLY') or 'couple,border,brake,tank,spill,badly').split(',');LV=[int(v) for v in (os.environ.get('LV') or '1,2,3,4,5,6,7,8,9').split(',')];bad=[];nt=[0]
 def no(c,t):
     nt[0]+=1
-    if not c:bad.append(t);print('BAD',t,flush=True)
+    if not c:
+        if bad.count(t)<2:print('BAD',t,flush=True)
+        bad.append(t)
+        if len(bad)>80:print('too many, stopping');os._exit(1)
 FIT="""()=>{const B=[],r=document.querySelector('#tjhg');if(!r)return['no game'];for(const e of r.querySelectorAll('button,.ftq,.hcp,.ftk,.hgsay p,.ftpl,.ftc')){if(e.closest('[hidden]')||e.matches('.ftt'))continue;const b=e.getBoundingClientRect();if(!b.width)continue;const t=(e.textContent||e.className).trim().slice(0,30);if(b.left<-1||b.right>innerWidth+1||b.top<-1||b.bottom>innerHeight+1)B.push('off the screen: '+t);if(e.scrollWidth>e.clientWidth+2&&e.matches('button'))B.push('text cut: '+t);if(e.matches('button')&&!e.matches('.hbcam,.hgx,.hglr button,.hglr')&&b.height<37)B.push('small: '+t)}const p=r.querySelector('.hcp'),s=r.querySelector('.hgsay p');if(p&&s&&s.textContent&&innerHeight>480){const a=p.getBoundingClientRect(),b=s.getBoundingClientRect();if(a.top<b.bottom-2)B.push('panel over the message')}return B}"""
 JS=r"""()=>{const T=window.__tj.hg;window.B_={q:()=>T.cur(),G:()=>T.G[T.cur().g],
 ff(f,n=2500,d=.04){const q=T.cur(),G=T.G[q.g];for(let i=0;i<n;i++){if(f(q.x,q.s))return 1;if(T.cur()!==q||q.done!==undefined)return 2;G.tick(q,d)}return 0},
@@ -166,7 +169,116 @@ with P() as p:
                 W_=26000*9.81/1000;tot=X("x.tot");pe=X("x.P[0]+x.P[1]");act('s.se.'+('ok' if tot/W_>=.5 else 'no'));act('s.pe.'+('ok' if pe/W_>=.16 else 'no'))
             else:g.wait_for_timeout(150)
         no(fx==len(X("x.F")),f'{w}: {fx} repairs for {len(X("x.F"))} faults');done(w,3 if not wrong else None,2 if wrong else None)
-    F=dict(couple=couple,border=border,brake=brake)
+    GRIP="()=>{const q=B_.q();q.x.hk='grip';B_.ff(x=>!x.hd,80);q.x.hk=''}"
+    def tank(lv,wrong=0):
+        w=f'tank {lv}';open_('tank',lv);S=0;ev=0;w+=' '+X("x.kd");dp=0
+        while X("q.done")is None and not X("x.over") and S<120:
+            S+=1;idle();t=X("x.st&&x.st.t");d=X("[x.i,x.ph]");fit(w+'.'+str(t)+('q' if X("x.pan") else ''))
+            if X("q.done")is not None or t is None:break
+            if X("x.ph")=='ev':
+                if wrong and not ev:act('a.'+str(X("x.L.findIndex(o=>!o[1])")));ev=1
+                fit(w+'.trouble');act('a.'+str(X("x.L.findIndex(o=>o[1])")));g.wait_for_timeout(200);continue
+            if t=='cab':
+                if wrong:act('dn');no(X("q.slip")>=1,w+': got down with the engine running')
+                for k in X("Object.keys(x.sw3)"):
+                    if not X(f"x.sw3['{k}']"):act('sw.'+k)
+                act('dn')
+            elif t in('card','pick','plate') and X("x.pan"):
+                if t=='pick':act('k.'+str(X("x.PO.findIndex(o=>!o.why)")))
+                else:act('a.'+str(X("x.L.findIndex(o=>o[1])")))
+            elif t=='num':
+                for c in str(X("x.K[0].safe-x.K[0].has")):act('n.'+c)
+                act('n.k')
+            elif t=='put':use(X("x.sh.find(i=>!x.dn.includes(i))"),w)
+            elif t=='room':
+                if X("x.pan") and not X("x.hd"):
+                    if X("!!x.dl&&!x.dp[x.dj]"):
+                        if not dp and wrong:act('dq.'+str(X("x.dl.findIndex(v=>v!==x.K[x.dj].has)")));dp=1
+                        fit(w+'.stick');act('dq.'+str(X("x.dl.indexOf(x.K[x.dj].has)")));continue
+                    if J("()=>!!document.querySelector('[data-tj=\"hga:dd\"]')"):fit(w+'.stick');act('dd');g.wait_for_timeout(200);continue
+                    # every way of sharing it out, and take the one that leaves least behind
+                    Q=X("({C:x.C.map(c=>[c.pr,c.v]),K:x.K.map(k=>[k.pr,k.safe-k.has])})");best=[9,None]
+                    def go_(i,R,L):
+                        if i==len(Q['C']):
+                            n=L.count(-1)
+                            if n<best[0]:best[0]=n;best[1]=L[:]
+                            return
+                        p,v=Q['C'][i];O=[j for j,k in enumerate(Q['K']) if k[0]==p and R[j]>=v]
+                        for j in O:R[j]-=v;go_(i+1,R,L+[j]);R[j]+=v
+                        if not O:go_(i+1,R,L+[-1])
+                    go_(0,[k[1] for k in Q['K']],[])
+                    for j in best[1]:act(f'r.{j}');g.wait_for_timeout(60)
+                    no(best[0]==X("x.C.filter(c=>c.to<0).length"),w+': rooms')
+                elif X("x.nd.some(j=>!x.dp[j])"):
+                    use('p'+str(X("x.nd.find(j=>!x.dp[j])")),w);J(GRIP)
+                else:g.wait_for_timeout(150)
+            elif t=='which':
+                if wrong and not ev:use('p'+str(X("(x.C[0].to+1)%x.pts.length")),w);ev=1;no(X("q.slip")>0,w+': wrong tank not noticed')
+                use('p'+str(X("x.C[0].to")),w)
+            elif t in('on','off','spot'):
+                q=X("x.q&&x.q.length&&x.q")
+                if not q:g.wait_for_timeout(150);continue
+                if wrong and S%7==0:use(X("x.sh.find(i=>!x.q.includes(i)&&!x.dn.includes(i))"),w)
+                i='oe' if 'oe' in q and X("x.st.on") else [z for z in q if z!='oe' or len(q)==1][0] if X("x.st.free") else q[0];use(i,w);J(GRIP);g.wait_for_timeout(120)
+            elif t=='flow':
+                if not X("x.ph"):use('o'+str(X("x.C[x.st.c].i")),w);J(GRIP);fit(w+'.flowing')
+                elif X("x.ph")=='flow':
+                    r=J("()=>B_.ff(x=>x.ph!=='flow'||x.ev&&x.ew>2.8,1500)");
+                    if X("!!x.ev"):
+                        if SH:J("()=>{const q=B_.q(),s=q.s,f=s.ft,p=s.car&&q.x.ev==='car'?s.car.position:s.sm&&q.x.ev==='smoke'?s.sm.position:null;if(p)f.see([p.x,1,p.z]);for(let i=0;i<60;i++)B_.G().tick(q,.04)}")
+                        fit(w+'.event '+X("x.ev"));act('v')
+                else:g.wait_for_timeout(150)
+            elif t in('caps','walk'):
+                if wrong and ev<5 and X("x.q.length"):ev=5;use('cab',w)
+                if X("x.q.length"):use(X("x.q[0]"),w);J(GRIP)
+                else:use('cab',w)
+            if d==X("[x.i,x.ph]") and S>100:no(0,f'{w}: stuck at {t}');break
+        done(w,3 if not wrong else None,2 if wrong else None)
+    def spill(lv,wrong=0):
+        w=f'spill {lv}';open_('spill',lv);S=0;e=set();w+=' '+X("x.q.id")
+        def bad1(k):
+            r=wrong and k not in e;e.add(k);return r
+        while X("q.done")is None and not X("x.over") and S<60:
+            S+=1
+            try:g.wait_for_function("()=>{const q=__tj.hg.cur();return q.done!==undefined||!q.x.wt}",timeout=20000)
+            except Exception:no(0,w+': waiting too long');break
+            if X("q.done")is not None or X("x.over"):break
+            k=X("x.st");fit(w+'.'+k)
+            if k=='eng':
+                if bad1(k):act('ring');no(X("q.slip")==1,w+': rang before making it safe and nothing said')
+                for z in('brk','eng','bat'):
+                    if not X(f"x.sw.{z}"):act('sw.'+z)
+                act('ring')
+            elif k=='vest':
+                for z in('vst','doc','msk'):
+                    if not X(f"x.sw.{z}"):act('sw.'+z)
+                act('dn')
+            elif k=='call' or k in('go','doc') and X("x.pan"):
+                if bad1(k):act('a.'+str(X("x.L.findIndex(o=>!o[1])")));fit(w+'.slip')
+                act('a.'+str(X("x.L.findIndex(o=>o[1])")))
+            elif k=='sgn':
+                if bad1(k):use('sm',w)
+                a=X("x.sgo.includes(-1)&&x.sh.includes('sl')?'sl':'sr'");use(a,w)
+            elif k=='ppl':
+                i=X("x.sh[0]")
+                if not i:g.wait_for_timeout(150);continue
+                use(i,w)
+                if X("x.pan"):
+                    if bad1(k):act('w.'+str(X("x.wy.findIndex(q=>q[1]!==x.up)")))
+                    act('w.'+str(X("x.wy.findIndex(q=>q[1]===x.up)")))
+            elif k=='go':J("()=>B_.ff(x=>x.pan,300)")
+            elif k=='drain':
+                i=X("x.items.includes('seal')?'seal':x.items[0]")
+                if not i:g.wait_for_timeout(150);continue
+                if bad1(k):act('h.sand');use('seal',w)
+                act('h.'+i) if X("x.held")!=i else None;use(i,w)
+            elif k=='fire':
+                J("()=>B_.ff(x=>!B_.q().s.ft.way&&!B_.q().s.ft.lk,300)");fit(w+'.fire');r=J("()=>{const q=B_.q();q.x.hk='ext';const r=B_.ff(x=>!x.f,200);q.x.hk='';return r}");no(r==1,w+': aimed at the bottom of it and it never went out');fit(w+'.out')
+            elif k=='doc':
+                if X("x.sh.length"):use('ff',w)
+                else:J("()=>B_.ff(x=>x.sh.length||x.pan,60)");g.wait_for_timeout(250)
+        done(w,3 if not wrong else None,2 if wrong else None)
+    F=dict(couple=couple,border=border,brake=brake,tank=tank,spill=spill)
     for r in range(N):
         for k in F:
             if k in ONLY:
