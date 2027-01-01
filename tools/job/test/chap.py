@@ -17,7 +17,7 @@ NAME={'Flammable, and nothing else':'UN 1993 FLAMMABLE LIQUID, N.O.S.','Flammabl
 # precedence, 2.1.3.10: class 3 wins over 6.1 unless it's only group III; over 8 unless 8 is I (or II against III). The strictest group is kept
 def prec(a,o,b):
     i,j=PG.index(a),PG.index(b);w=(o if i==2 and j<2 else '3') if o=='6.1' else(o if (i>0 and j==0) or (i==2 and j==1) else '3');return w,PG[min(i,j)]
-EXO=['1.1','1.2','1.5','1.3','1.6','1.4'];EXM={'1.1':1000,'1.2':3000,'1.3':5000,'1.5':5000,'1.6':5000,'1.4':15000}
+EXO=['1.1','1.5','1.2','1.3','1.6','1.4'];EXM={'1.1':1000,'1.2':3000,'1.3':5000,'1.5':5000,'1.6':5000,'1.4':15000}
 FIRE=[(r'live|plugged in','CO2'),(r'[Cc]hip pan','Wet chem'),(r'Petrol|Diesel','Foam'),(r'Cardboard|pallets','Water')]
 seenz={}
 def check(c):
@@ -36,7 +36,7 @@ def check(c):
         elif z=='nnoi':ok('noise dose',abs(n-8/2**((num(D['This machine'].split(' ')[0])-85)/3))<1e-6,[I,n])
         elif z=='nfil':b=25 if D['Who']=='A man' else 16;tw=num(D['Twisting']);ok('filter',abs(n-round(b*(.8 if tw>90 else .9 if tw>45 else 1),1))<.051,[I,n])
         elif z=='gsadt':s=num(D['It breaks down by itself at'].split('°')[0]);a=(20,10) if s<=20 else(15,10) if s<=35 else(10,5);ok('SADT',n==s-a[0 if 'control' in tx else 1],[I,tx,n])
-        elif z=='gex':ds=re.findall(r'1\.\d',D['On board']);top=min(ds,key=EXO.index);ok('EX/II limit',n==EXM[top],[I,n])
+        elif z=='gex':ds=re.findall(r'1\.\d',D['On board']);top='1.1' if '1.5' in ds and '1.2' in ds else min(ds,key=EXO.index);ok('EX/II limit',n==EXM[top],[I,n])
         elif z=='gpts':ok('points',n==sum(num(v.split(' ')[0])*{'2':3,'3':1}[k[-1]] for k,v in I),[I,n])
         elif z=='pcpt':ok('net benefit',n==(num(D['Saves each year'])-num(D['Costs to run each year']))*int(D['Over'][0])-num(D['Cost to build']) and n>0,[I,n])
         elif z=='ptol':b=num(D['Stage budget']);p=num(D['Cost tolerance'].split('minus ')[1]);ok('tolerance top',abs(n-b*(1+p/100))<.01,[I,n])

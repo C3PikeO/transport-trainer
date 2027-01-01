@@ -145,6 +145,7 @@ KF.push(
 ["dgexam","Exam fee","£135",["£95","£250","£405"]],
 ["dgexam","Results within","8 weeks",["2 weeks","4 weeks","12 weeks"]]
 
+,["dgveh","Mixed explosives: most dangerous division first (7.5.5.2.2)","1.1, 1.5, 1.2, 1.3, 1.6, 1.4",["1.1, 1.2, 1.3, 1.4, 1.5, 1.6","1.1, 1.2, 1.5, 1.3, 1.6, 1.4","1.5, 1.1, 1.3, 1.2, 1.4, 1.6"]],["dgveh","1.5D loaded with 1.2 counts as","Division 1.1",["Division 1.2","Division 1.5","Division 1.3"]]
 ,["dgveh","Speed limiter setting (9.2.5)","90 km/h",["80 km/h","100 km/h","56 mph"]],
 ["dgveh","Speed limiter needed above","3.5 t",["7.5 t","12 t","16 t"]],
 ["dgveh","Anti-lock braking: motor vehicles over","16 t",["12 t","7.5 t","3.5 t"]],

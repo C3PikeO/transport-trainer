@@ -315,7 +315,7 @@ function lClose(){const k=LCUR&&LCUR.k;LCUR=null;location.hash=LFROM?LFROM:"lear
 function lAnsGet(k,n,i){try{const o=JSON.parse(localStorage.getItem("tt_lans")||"{}")[k];return i&&o&&o.n===n?o.a:{}}catch(e){return{}}}
 function lAnsPut(L,clr){if(L.all)return;try{const o=JSON.parse(localStorage.getItem("tt_lans")||"{}");if(clr)delete o[L.k];else o[L.k]={n:L.sc.length,a:L.ans};localStorage.setItem("tt_lans",JSON.stringify(o))}catch(e){}}
 function lFinish(k){lAnsPut({k},1);const first=!(st.learn[k]&&st.learn[k].r);if(first)addXP(20);st.learn[k]=Object.assign({},st.learn[k],{r:1});lpos[k]=0;lsave();save();refresh();return first}
-function lQ(scr,idx){const q=scr.s.q,L=LCUR,a=L.ans[idx],opts=[q[1],q[2],q[3],q[4]],ord=L.ord[idx]||(L.ord[idx]=[0,1,2,3].sort(()=>Math.random()-.5));
+function lQ(scr,idx){const q=scr.s.q,L=LCUR,a=L.ans[idx],opts=[q[1],q[2],q[3],q[4]],ord=L.ord[idx]||(L.ord[idx]=[0,1,2,3].filter(i=>opts[i]).sort(()=>Math.random()-.5));
  return `<div class="opts">${ord.map((j,n)=>`<button class="opt${a!=null?(j===0?" right":j===a?" wrong":" dim"):""}" type="button" data-lq="${idx}" data-j="${j}"${a!=null?" disabled":""}><span class="k">${n+1}</span><span>${esc(opts[j])}</span></button>`).join("")}</div>`}
 function lScreen(scr,idx){const L=LCUR,k=L.k,LE=LES[k],n=NOTES[k];
  const eb=t=>`<p class="leb">${t}</p>`;
@@ -354,7 +354,7 @@ function drawL(){
   V.className=MC(k);
   V.innerHTML=`<div class="wrap"><div class="stop"><button class="xbtn" id="lx" aria-label="Close lesson">${ic("x")}</button><div class="sbar"><i style="width:${L.i/(n-1)*100}%;background:var(--mc)"></i></div><span class="lcount">${L.i+1}/${n}</span>${thmBtn()}</div>
    <div class="lbody"><div class="lscr ${L.dir<0?"rev":""}">${lScreen(cur,L.i)}</div></div></div>
-   ${last?"":`<div class="lfoot ${fb}"><div class="wrap">${fb?`<div class="lfb"><b>${fb==="ok"?ic("check")+"Correct":ic("x")+"Not quite"}</b><p>${esc(cur.t==="case"?LES[k].job.c[a+1][1]:cur.s.q[5])}</p></div>`:""}<div class="lbtns">${L.i?`<button class="btn ghost" type="button" id="lprev">${ic("left")}<span>Back</span></button>`:""}<button class="btn${fb==="no"?" bad":fb==="ok"?" ok":""}" type="button" id="lnext"${need?" disabled":""}>${need?"Choose an answer":cur.t==="intro"?"Start":cur.t==="half"?"Carry on to part 2":L.i===n-2?"Finish lesson":"Continue"}${need?"":ic("arrow")}</button></div></div></div>`}`;
+   ${last?"":`<div class="lfoot ${fb}"><div class="wrap">${fb?`<div class="lfb"><b>${fb==="ok"?ic("check")+"Correct":ic("x")+"Not quite"}</b><p>${esc(cur.t==="case"?LES[k].job.c[a+1][1]:cur.s.q[5]||"")}</p></div>`:""}<div class="lbtns">${L.i?`<button class="btn ghost" type="button" id="lprev">${ic("left")}<span>Back</span></button>`:""}<button class="btn${fb==="no"?" bad":fb==="ok"?" ok":""}" type="button" id="lnext"${need?" disabled":""}>${need?"Choose an answer":cur.t==="intro"?"Start":cur.t==="half"?"Carry on to part 2":L.i===n-2?"Finish lesson":"Continue"}${need?"":ic("arrow")}</button></div></div></div>`}`;
  }
  const on=(id,f)=>{const e=$("#"+id);if(e)e.addEventListener("click",f)};
  on("lx",lClose);on("lstop",()=>{lpos[k]=L.i+1;lsave();lClose()});on("lnext",()=>lGo(1));on("lprev",()=>lGo(-1));
