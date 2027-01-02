@@ -103,7 +103,7 @@ function dgClsGen(){
  const kind=pxDraw1("dgcls.k",["3","6.1","8","36","36a","38","38a"].map(x=>[x]))[0].slice(0,3).replace("a",""),two=kind==="36"||kind==="38",h3=kind==="3"||two,h6=kind==="6.1"||kind==="36",h8=kind==="8"||kind==="38";
  const P=()=>pick(["I","II","III"]);const p3=h3?P():null,p6=h6?P():null,p8=h8?P():null;
  // class 3 data
- let fp,ibp;if(p3==="I"){fp=R(-40,-5);ibp=R(20,34)}else if(p3==="II"){fp=R(-20,21);ibp=R(40,150)}else if(p3==="III"){fp=R(25,58);ibp=R(60,200)}else{fp=R(66,150);ibp=R(160,260)}
+ let fp,ibp;/* the figures have to suit what it is made of */if(p3==="I"){fp=R(-50,-38);ibp=R(28,35)}else if(p3==="II"){fp=R(-4,21);ibp=R(76,100)}else if(p3==="III"){fp=R(25,48);ibp=R(115,150)}else if(h8){fp=R(64,90);ibp=p8==="I"?R(72,90):p8==="II"?R(101,118):R(160,172)}else{fp=R(66,82);ibp=R(140,185)}
  // 6.1 data (most severe of oral and dermal)
  const band=(r,p)=>r==="o"?({I:[1,5],II:[6,50],III:[51,300],N:[400,5000]})[p]:({I:[5,50],II:[51,200],III:[201,1000],N:[1200,5000]})[p];
  let oral,derm,route="";if(p6){route=pick(["o","d"]);const other=route==="o"?"d":"o",pw=["I","II","III","N"];const o2=pw.slice(pw.indexOf(p6)+1);const b1=band(route,p6),b2=band(other,pick(o2.length?o2:["N"]));const v1=R(b1[0],b1[1]),v2=R(b2[0],b2[1]);if(route==="o"){oral=v1;derm=v2}else{derm=v1;oral=v2}}else{oral=R(400,5000);derm=R(1200,5000)}
@@ -114,7 +114,7 @@ function dgClsGen(){
  let res;if(kind==="36")res=DGPR36[p3][p6];else if(kind==="38")res=DGPR38[p3][p8];else res=kind+" "+(p3||p6||p8);
  const [rc,rp]=res.split(" "),sub=kind==="36"?(rc==="3"?"6.1":"3"):kind==="38"?(rc==="3"?"8":"3"):"";
  const un=kind==="3"?1993:kind==="6.1"?2810:kind==="8"?1760:kind==="36"?(rc==="3"?1992:2929):(rc==="3"?2924:2920),E=DGCE[un],ed=E[2][rp];
- const F=pick(["toluene","ethyl acetate","isopropanol"]),Tx=pick(["phenol","aniline"]),Cx=pick(["formic acid","ethanolamine"]);
+ const F=pick(p3==="I"?["diethyl ether","isopentane"]:p3==="III"?["xylene","white spirit","butanol"]:["toluene","ethyl acetate","isopropanol"]),Tx=p6==="I"?"2-fluoroethanol":p6==="II"?"2-chloroethanol":pick(["aniline","cresols"]),Cx=p8==="I"?"trifluoroacetic acid":p8==="II"?"formic acid":"ethanolamine";
  const cons=kind==="3"?[F]:kind==="6.1"?[Tx]:kind==="8"?[Cx]:kind==="36"?[F,Tx]:[F,Cx];
  const tech=`(contains ${cons.join(" and ")})`,doc=`UN ${un} ${E[0]} ${tech}, ${E[1]}, ${rp}, ${ed[2]}`;
  const data=`<table class="prrec pxt mt8"><tbody><tr><th>Test</th><th>Result</th></tr><tr><td>Flash point (closed cup)</td><td>${fp}°C</td></tr><tr><td>Initial boiling point</td><td>${ibp}°C</td></tr><tr><td>Oral LD50</td><td>${adF(oral)} mg/kg</td></tr><tr><td>Dermal LD50</td><td>${adF(derm)} mg/kg</td></tr><tr><td>Inhalation</td><td>Not toxic by inhalation</td></tr><tr><td>Skin and metal</td><td>${skin}</td></tr></tbody></table>`;

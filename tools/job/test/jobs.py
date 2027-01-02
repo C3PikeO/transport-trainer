@@ -46,7 +46,7 @@ def rows(j):
            'rec':lambda n,t:(n=='Inspection sheets' and '6 months' in t or n=='Driver card downloads' and '6 weeks' in t or n=='Lorry unit downloads' and '6 months' in t or n=='Tachograph records' and '3 months' in t or n=='Working time records' and '6 months' in t or n=='Driver defect reports' and 'Thrown' in t or n=='Lorries on the licence' and int(t.split()[0])>int(re.search(r'(\d+) allowed',t)[1]) or n=='Safety inspections' and 'except' in t),
            'vat':lambda n,t:n in('Dinner for a customer','Company car, also used at home','Lorry insurance','Parking fine',"Drivers' wages"),
            'cmr':lambda n,t:(n in('Sender',) and ',' not in t or n=='Going to' and t.startswith('"') or n=='Picked up' and 'no date' in t or n in('Goods','Weight','Special terms') and t.startswith('"') or n=='Originals' and not t.startswith('3')),
-           'ppr':lambda n,t:(n=='Vehicle tax' and not t.startswith('Paid') or n=='Annual test' and 'Never' in t and int(re.search(r'(\d+) months',t)[1])>12 or n=='Ministry plate' and (lambda a:int(a[1].replace(',',''))>int(a[0].replace(',','')))(re.findall(r'[\d,]{5,}',t)) or n=='Changes' and 'told' in t or n.startswith('Keeper') and t!='Your firm' or n=='Number plates' and 'Trade' in t),
+           'ppr':lambda n,t:(n=='Vehicle tax' and not t.startswith('Taxed by you') or n=='Annual test' and 'Never' in t and int(re.search(r'(\d+) months',t)[1])>12 or n=='Ministry plate' and (lambda a:int(a[1].replace(',',''))>int(a[0].replace(',','')))(re.findall(r'[\d,]{5,}',t)) or n=='Changes' and 'told' in t or n.startswith('Keeper') and t!='Your firm' or n=='Number plates' and 'Trade' in t),
            'slip':lambda n,t:(n=='Pay' and float(re.search(r'£([\d.]+)',t)[1])<12.71 or n=='Holiday' and int(t.split()[0])<28 or n=='Pension' and 'Only' in t or n=='Weekly hours' and 'opt out' in t or n=='Right to work' and 'first week' in t or n=='Insurance for staff' and not t.startswith('£5') or n=='Payslip' and t.startswith('A text')),
            'agd':lambda n,t:(t.startswith('"') or t.startswith('After his') or t.startswith('Nobody') or n=='His pay' and int(re.search(r'Week (\d+)',t)[1])>12 and 'less' in t),
            'trm':lambda n,t:(n=='Price' and 'fixed' in t or n=='Waiting' and 'as long' in t or n=='Damage' and 'full value' in t or n=='The run' and 'Aberdeen' in t or n in('Payment','Service') and t.startswith('"') or n=='Weight' and '30' in t),
@@ -77,7 +77,22 @@ def pick(j):
     if k=='fs':
         a,b=re.search(r'bank: £([\d,]+)\. .*: £([\d,]+)',q).groups();t=m(a)+m(b);n=int((t-8000)//4500)+1
         if int(r[0].split()[0])!=n:no(k,'lorries',(n,j))
+    # could it really happen? (2 Jan 2027: a driver with 15 points still at work, a tile firm sending cheese)
+    if j.get('L'):
+        L=j['L'];T={r[0]:r[1] for r in L if len(r)>1}
+        if k=='cmr':
+            town={'Weir Timber':'Bristol','Coombe Dairy':'Exeter','Harbour Tiles':'Swansea','Orchard Paper':'Gloucester'};gd={'Weir Timber':'timber','Coombe Dairy':'cheese','Harbour Tiles':'tiles','Orchard Paper':'paper'}
+            f=next((n for n in town if T.get('Sender','').startswith(n)),None)
+            if f and 'Picked up' in T and not T['Picked up'].startswith(town[f]):no(k,'another town',T)
+            if f and 'Goods' in T and 'Various' not in T['Goods'] and gd[f] not in T['Goods']:no(k,'another firm\'s goods',T)
+        if k=='file' and re.match('(Bev|Shaz)',j['t']) and re.search(r'\b(he|his|him)\b',str(L)):no(k,'he for she',L)
+    if k=='route':
+        mi=[int(re.search(r'(\d+) miles',o[0])[1]) for o in O]
+        if len(set(mi))<3 or 'short' in str(O).lower():no(k,'miles',O)
+    if k=='spd' and 'dual' in q and re.search('Oban|Dumfries|Hereford',q):no(k,'no dual carriageway there',q)
     if k=='rota':
+        for o in O:
+            if hm(re.search(r'week (.*), last',o[1])[1])>47*60:no(k,'more than 5 legal days',o)
         d=hm(re.search(r'with (.*) of',j['t'])[1])
         for o in O:
             a,b=[hm(x) for x in re.search(r'week (.*), last week (.*)$',o[1]).groups()];ok=a+d<=3360 and a+b+d<=5400
