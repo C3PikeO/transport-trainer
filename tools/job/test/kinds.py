@@ -18,7 +18,7 @@ def legal(j,d,on):  # the rules again, on their own
     if kd=='flat' and g!='brk':return 0
     if j['w']>mx:return 0
     if on.get('adr') and g=='adr' and not d['adr']:return 0
-    if on.get('wkd') and d['wk']*60+j['m']>56*60:return 0
+    if on.get('frt') and d['wk']*60+j['m']>90*60:return 0
     if on.get('long') and j['m']>540 and d['lg']>=2:return 0
     if j['m']>600:return 0
     if on.get('rest'):

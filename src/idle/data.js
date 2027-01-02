@@ -37,7 +37,7 @@ export const CARDS=[
  ['imran','Imran','I\'ve lost my tacho card. Am I off the road?','Use printouts and order a new one today',['Use Ron\'s card for now','Just write it down when you\'re back'],'You can drive for up to 15 days on printouts. Never on someone else\'s card.'],
  ['clive','Clive','That inspection we missed. Just write last month\'s date on the sheet.','No. We do a real one',['Fine, just this once','Get Mick to sign it'],'False records can cost the licence and end your career.'],
  ['tyler','Tyler','My mate says he\'ll lend us his operator licence disc. Handy, eh?','No. Discs can\'t be lent',['Great, how much?','Only for the weekend'],'Lending a licence is illegal. Both firms could lose theirs.'],
- ['mick','Mick','Tyre\'s got cords showing. You want it back out today?','Not until there\'s a new tyre on',['One more run, then change it','Swap it to the back'],'Cords showing means the lorry is stopped on the spot, with points for the driver.'],
+ ['mick','Mick','Tyre\'s got cords showing. You want it back out today?','Not until there\'s a new tyre on',['One more run, then change it','Swap it to the back'],'Cords showing means the lorry is stopped on the spot, and the driver can get points.'],
  ['officer','DVSA stop','What does a driver do first thing, before pulling away?','A walkaround check',['Warm up the engine','Ring the customer'],'Every day, before the first journey. Write down any faults.'],
  ...MORE
 ];
