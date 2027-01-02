@@ -1,14 +1,15 @@
 // The big move: the Heavyweight on the open road. The road, the traffic and the driving are worked out in src/job_hheavy.js; this only draws them.
 // R = {n metres long, X, Z, A one sample a metre, eL(s), eR(s) the edges, dual(s) 0 to 1, ev events, E where the load has to stop, W width of the load, H height, kd what it is}
 import * as T from 'three';
-import {Kit,label,wheel,man,MATS} from '../idle/models.js';
+import {Kit,label,wheel,MATS} from '../idle/models.js';
+import {HAZE,man,oak,terrace,HOUSE,puff,GREEN} from './look.js';
 import {heavyT,trafo,rare} from '../idle/rare.js';
 import {floor,blob,plainCar,cone,surf,veh} from './hand.js';
 import {wayGround,waySide,wayEnd,wayThings,wayPose,wayLoad,TH} from './ways.js';
 const PI=Math.PI,V3=(x,y,z)=>new T.Vector3(x,y,z);
 const CARS=['#d8dde3','#2f6fc6','#c8362c','#2b3038','#e9b949','#4f8f5b','#8a93a0','#f4f6f8'];
 export class Heavy{
-  constructor(S,o){this.S=S;this.o=o;const G=S.w,R=this.R=o.R;S.light('out');S.shr=30;S.shc={x:0,z:0};S.s.background=new T.Color('#b9dcf6');S.s.fog=new T.Fog('#b9dcf6',85,168);S.ex0=S.ex0;
+  constructor(S,o){this.S=S;this.o=o;const G=S.w,R=this.R=o.R;S.light('out');S.shr=30;S.shc={x:0,z:0};S.sky('day');S.s.fog=new T.Fog(HAZE.day,95,196);S.ex0=S.ex0;
     let a=1e9,b=-1e9,c=1e9,d=-1e9;for(let i=0;i<=R.n;i+=5){a=Math.min(a,R.X[i]);b=Math.max(b,R.X[i]);c=Math.min(c,R.Z[i]);d=Math.max(d,R.Z[i])}
     const W=TH[o.th]||TH.country,ON=!!o.th;G.add(floor(W.base[0],a-200,b+200,c-200,d+200,W.land?-.3:-.12,{m:11,c:W.base[1]}));if(ON)wayGround(this,o.th);
     // ---------- the road, its verges and the paint
@@ -17,6 +18,11 @@ export class Heavy{
     for(let s=-60;s<R.E-26;s+=6){if(!R.dual(s)&&R.rw>2.5)qd(Q,s,s+3,-.07,.07);else if(R.dual(s)>.82)qd(Q,s,s+2,-.07,.07)}
     for(let s=-60;s<R.E-26;s+=2){const w=R.rw;if(R.dual(s)||R.dual(s+2))/* he has his own right-hand edge there */;else if(R.eR(s)<w+.15)qd(Q,s,s+2.02,w-.28,w-.16);else if(s%4===0)qd(Q,s,s+1.4,w-.28,w-.16);if(R.eL(s)>-w-.15)qd(Q,s,s+2.02,-w+.16,-w+.28);else if(s%4===0)qd(Q,s,s+1.4,-w+.16,-w+.28)}
     if(!o.plain)G.add(this.paint(Q,'#ffffff'));
+    // fields either side, each its own colour, with a hedge between one and the next
+    const FC=['#ffffff','#fff0b4','#e6f0c8','#f5dfa0','#dfe9c4','#ffe9a6'],fld=!W.land&&!W.night&&o.th!=='fens'&&o.rare!=='gold';
+    // how far out a field can go before it runs into the same road further round a bend
+    const fw={},out=(q,d)=>{const i=Math.max(0,Math.min(R.n,Math.round(q/6)*6)),k=i*d;if(fw[k+'']!==undefined&&i)return fw[k+''];let w=12;for(const c of[20,30,42,56,78]){const p=R.pt(i,c*d);let ok=1;for(let j=0;j<=R.n;j+=6)if(Math.hypot(R.X[j]-p[0],R.Z[j]-p[1])<c-3){ok=0;break}if(!ok)break;w=c}return fw[k+'']=w};
+    if(fld)for(let s=-60,i=0;s<R.E+10;s+=46,i++)for(const d of[-1,1])G.add(this.strip(s,Math.min(R.n+30,s+46.5),q=>d<0?R.eL(q)-Math.max(11.5,out(q,-1)):Math.max(R.eR(q),R.dual(q)?R.oR(q):-99)+11,q=>d<0?R.eL(q)-11:Math.max(R.eR(q),R.dual(q)?R.oR(q):-99)+Math.max(11.5,out(q,1)),-.105+(i%4)*.004,'grass',{c:W.base[1]==='#ffffff'?FC[(i*5+(d>0?2:0))%6]:W.base[1],m:[9,6,13][i%3]}));
     // the other half of a dual carriageway
     // It peels off his right-hand lane: first a wedge of hatching, then a kerbed nose, then grass and a barrier. At the far end it all closes up again
     for(const e of R.ev)if(e.k==='dual'){const q=[],ln=(s,t,f)=>{const a=f(s),b=f(t);q.push([s,t,a-.06,a+.06,b-.06,b+.06])},iL=s=>R.oL(s)+.22,iR=s=>R.hR(s)-.22*Math.min(1,R.dual(s)*4);
@@ -35,17 +41,18 @@ export class Heavy{
       for(let s=q;s<q+50&&s<R.n+24;s+=1){const t=ty(s),i=s;if(s>R.E-35)break;
         // hedges and fences
         if(ON)waySide(this,k,s,t,bx,P,free,rn);
-        if(s%5===0&&W.side==='hedge')for(const sd of[-1,1]){const e=sd<0?R.eL(s)-2.3:R.dual(s)?R.oR(s)+1.7+(1-R.dual(s))*.6:R.eR(s)+2.3;if(/bridge|rail|sheep/.test(t)||t==='park'&&sd<0||o.gap&&o.gap(t,sd,s))continue;if(!free(s,e))continue;const e2=sd>0&&R.dual(s+5)?R.oR(s+5)+1.7+(1-R.dual(s+5))*.6:e,w=sd>0&&(e2-e||0),tw={ry:-Math.atan2(w||0,5),r:0},hm=e+(w||0)/2;if(rn(Math.floor(s/45),sd)<.62)bx(s+2.5,hm,.42,5.1+Math.abs(w||0)*.2,1.15,.95,['#4f8f3a','#58993f','#498537'][s/5%3|0],tw);else{bx(s+2.5,hm,.75,5.15,.08,.07,'#b98a58',tw);bx(s+2.5,hm,.4,5.15,.08,.07,'#b98a58',tw);bx(s,e,.45,.13,1.1,.13,'#8f6a42',{r:0})}}
+        if(s%5===0&&W.side==='hedge')for(const sd of[-1,1]){const e=sd<0?R.eL(s)-2.3:R.dual(s)?R.oR(s)+1.7+(1-R.dual(s))*.6:R.eR(s)+2.3;if(/bridge|rail|sheep/.test(t)||t==='park'&&sd<0||o.gap&&o.gap(t,sd,s))continue;if(!free(s,e))continue;const e2=sd>0&&R.dual(s+5)?R.oR(s+5)+1.7+(1-R.dual(s+5))*.6:e,w=sd>0&&(e2-e||0),tw={ry:-Math.atan2(w||0,5),r:0},hm=e+(w||0)/2;if(rn(Math.floor(s/45),sd)<.62){const p0=P(s,e),p1=P(s+5,e+(w||0));for(let j=0;j<4;j++){const u=j/4;k.B.add('leaf',puff(.84,1,s+j*1.7+sd).scale(1,1.02,1),p0[0]+(p1[0]-p0[0])*u,.5,p0[1]+(p1[1]-p0[1])*u,GREEN[(s/5*3+j+(j>>1))%5|0],{ao:.25})}}else{bx(s+2.5,hm,.75,5.15,.08,.07,'#b98a58',tw);bx(s+2.5,hm,.4,5.15,.08,.07,'#b98a58',tw);bx(s,e,.45,.13,1.1,.13,'#8f6a42',{r:0})}}
+        if(fld&&(s+60)%46===0)for(const d of[-1,1]){const e=d<0?R.eL(s):R.dual(s)?R.oR(s):R.eR(s);for(let u=12;u<58;u+=1.8){const c=e+d*u;if(u%9<1.8?!free(s,c):0)break;const p=P(s,c);k.B.add('leaf',puff(1.1,u<20?1:0,s+u),p[0],.55,p[1],GREEN[(u/1.8|0)%5],{ao:.25})}}
         // trees
-        if(s%7===0&&rn(s,3)<W.tree&&!/bridge|rail/.test(t)){const sd=rn(s,5)<.5||W.land?-1:1,c=sd<0?R.eL(s)-(5+rn(s,7)*22):(R.dual(s+6)||R.dual(s-6)?18:R.eR(s)+5)+rn(s,8)*22;if(free(s,c)&&!(t==='park'&&Math.abs(c)<17)){const p=P(s,c),h=3.6+rn(s,9)*3.6,g=W.tc[Math.floor(rn(s,2)*W.tc.length)];k.cyl(p[0],h*.18,p[1],.16,h*.42,'#7a5637',{n:6});k.sph(p[0],h*.55,p[1],h*.3,g,{sy:1.05});k.sph(p[0]+h*.15,h*.76,p[1]+h*.06,h*.22,g);k.sph(p[0]-h*.14,h*.72,p[1]-h*.08,h*.2,g)}}
+        if(s%7===0&&rn(s,3)<W.tree&&!/bridge|rail/.test(t)){const sd=rn(s,5)<.5||W.land?-1:1,c=sd<0?R.eL(s)-(5+rn(s,7)*22):(R.dual(s+6)||R.dual(s-6)?18:R.eR(s)+5)+rn(s,8)*22;if(free(s,c)&&!(t==='park'&&Math.abs(c)<17)){const p=P(s,c),h=3.6+rn(s,9)*3.6,g=W.tc[Math.floor(rn(s,2)*W.tc.length)];oak(k,p[0],-.1,p[1],h*1.12,g)}}
         // the village: houses each side of the parked cars
-        if(t==='park'&&s%13===0)for(const sd of[-1,1]){const c=sd<0?R.eL(s)-9.5:R.eR(s)+9.5;if(!free(s,c))continue;const C=['#e9d9c0','#c9775a','#f2efe8','#d9b48a','#b8c3cc'][Math.floor(rn(s,sd+4)*5)],w=9.4,h=5+rn(s,6)*1.2;bx(s,c,h/2,w,h,7.4,C,{r:0});this.roof(k,P(s,c),h,w+.5,8,['#8a4a3a','#5d6670','#a45a3f'][Math.floor(rn(s,11)*3)]);const f=c-sd*3.74;for(const u of[-2.9,2.9])for(const y of[1.45,3.75])bx(s+u,f,y,1.5,1.25,.08,W.night&&rn(s+u,y)<.6?'#ffdf95':'#2f4257',{m:W.night&&rn(s+u,y)<.6?'e':'g',r:0});bx(s,f,1.05,1.05,2.1,.1,['#1f4f96','#a3231b','#14503a'][s%3],{r:0});bx(s+2.8,c,h+2.4,.7,1.9,.7,'#8a4a3a',{r:0});bx(s,(c+f)/2-sd*4.2,.35,11,.7,.25,'#c7b199',{r:0})}
+        if(t==='park'&&s%13===0)for(const sd of[-1,1]){const c=sd<0?R.eL(s)-9.5:R.eR(s)+9.5;if(!free(s,c))continue;const C=['#e9d9c0','#c9775a','#f2efe8','#d9b48a','#b8c3cc'][Math.floor(rn(s,sd+4)*5)],w=9.4,h=5+rn(s,6)*1.2;const f=c-sd*3.7,q0=P(s,f);k.B.at(q0[0],0,q0[1],q0[2]+(sd<0?0:PI),()=>terrace(k.B,2,{c:W.night?'#7d6a72':HOUSE[Math.floor(rn(s,sd+4)*5)],s:s%6,lit:W.night,rc:['#565d68','#7a5548','#4f5864'][Math.floor(rn(s,11)*3)]}));bx(s,(c+f)/2-sd*4.2,.35,11,.7,.25,'#c7b199',{r:0})}
         // the central reservation
         if(R.dual(s)>.985&&R.dual(s+4)>.985&&s%4===0){bx(s+2,5.1,.62,4.05,.3,.1,'#cfd6dd',{r:0,m:'c'});bx(s,5.1,.35,.1,.7,.1,'#9aa4b0',{r:0})}
         // power lines out to where it's going
         if(s%48===24&&W.pyl){const c=s%96===24?34:36;if(free(s,c)){const p=P(s,c);for(const u of[-1,1])for(const v of[-1,1])k.box(p[0]+u*.8,6.5,p[1]+v*.8,.16,13.4,.16,'#8d99a6',{r:0,rz:u*.06,rx:-v*.06});for(const[y,l]of[[8.6,7],[10.8,5.6],[12.8,4]])k.box(p[0],y,p[1],.16,.16,l,'#8d99a6',{r:0,ry:p[2]});for(const y of[3,5.6])k.box(p[0],y,p[1],1.5,.1,1.5,'#8d99a6',{r:0})}}
       }
-      if(Object.values(k.p).some(x=>x.length))G.add(k.build())}
+      if(k._b||Object.values(k.p).some(x=>x.length))G.add(k.build())}
     // ---------- the things that matter
     const K=new Kit(),bx=(s,c,y,l,h,w,col,z={})=>{const p=P(s,c);K.box(p[0],y,p[1],l,h,w,col,{...z,ry:p[2]+(z.ry||0)})};
     for(const e of R.ev){

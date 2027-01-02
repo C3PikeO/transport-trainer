@@ -1,6 +1,7 @@
 // Plate it up: a bare lorry, and the plates and diamonds go on it one place at a time. x runs from the back of the lorry (0) to the front, +z is towards you.
 import * as T from 'three';
 import {Kit} from '../idle/models.js';
+import {shedAt,street,fence,treeAt,GREEN} from './look.js';
 import {veh,floor,blob,cone,ease} from './hand.js';
 const PI=Math.PI,V3=(x,y,z)=>new T.Vector3(x,y,z);
 // where things go: [x, y, z, which way it faces]. p plate, a and b diamonds
@@ -11,9 +12,9 @@ export class Plate{
     G.add(floor('grass',-60,60,-60,-9,-.1,{m:9}));G.add(floor('con',-60,60,-9,40,0,{m:5.4,r:.9}));const k=new Kit(),bar=(x,z,w,d,c='#ffcc00')=>k.box(x,.012,z,w,.02,d,c,{r:0,flat:1});
     for(const z of[-1.9,1.9])bar(0,z,15,.12);for(const x of[-7.5,7.5])bar(x,0,.12,3.9);
     // the chemical store and a bund, with a fence and trees behind
-    k.box(-4,2.0,-8,9,4,3.4,'#e9edf2',{r:.05});k.box(-4,4.05,-8,9.3,.2,3.7,'#1f3a63',{r:.03});for(const x of[-6.4,-1.8]){k.box(x,1.5,-6.28,2.6,3,.08,'#c3ccd6',{r:.02});for(let j=0;j<6;j++)k.box(x,.35+j*.46,-6.22,2.5,.05,.03,'#a9b4c1',{r:0})}k.box(-4,3.45,-6.27,2.2,.5,.05,'#ffcc00',{r:.02});
+    shedAt(G,-4,-6.3,0,10,6,4.6,{col:'#d9a92a',D:[[-2.5,2.8,3],[2.3,2.8,3,1]]});street(G,-62,62,-27);for(let i=0;i<14;i++)treeAt(G,-40+i*6.3,-13-(i%3)*2.4,4.4+(i*7%5)*.5,GREEN[i%5]);
     for(let i=0;i<4;i++){k.cyl(3.2+i*.72,.72,-6.9,.32,1.0,['#2f6fc6','#e2362b','#2f6fc6','#0f9d7a'][i],{n:22,m:'g'});for(const y of[.5,.9])k.cyl(3.2+i*.72,y,-6.9,.335,.05,'#dfe5ec',{n:22})}k.box(4.3,.14,-6.9,3.5,.2,1.2,'#ffb800',{r:.03});
-    for(let i=0;i<34;i++)k.box(-33+i*2,1,-9.4,.08,2,.08,'#8d99a8',{r:.01});for(const y of[.6,1.3,1.95])k.box(0,y,-9.4,66,.05,.05,'#8d99a8',{r:0});for(const[x,z]of[[-7.2,3.2],[7.3,3.1],[8.6,-3.6]])cone(k,x,z,1.05);
+    fence(k.B,3,-9.4,60,-9.4);fence(k.B,-60,-9.4,-10,-9.4);for(const[x,z]of[[-7.2,3.2],[7.3,3.1],[8.6,-3.6]])cone(k,x,z,1.05);
     const m=k.build();m.children.forEach(x=>x.receiveShadow=true);G.add(m);this.L=null;this.car(o.kind);this.at('all',1)}
   car(kind){const G=this.S.w,old=this.L,L=this.L=new T.Group(),v=veh(kind,this.o.col,this.o.name,{bare:1});this.kind=kind;this.sg={};L.add(v.g);const b=blob(12,4.4,.6);b.position.set(4.3,.016,0);L.add(b);const x=k=>AT[kind][k];
     // something for the signs to sit on

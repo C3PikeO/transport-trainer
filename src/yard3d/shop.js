@@ -1,7 +1,8 @@
 // The workshop for the hands-on jobs: a lorry with proper wheels, and every fault as something you can see on it. x runs from the back of the lorry to the front, +z is towards you.
 // You can walk all the way round it (Mitchell, 30 Dec 2026). Sides: 0 offside (+z), 1 front, 2 nearside, 3 back. Whatever is on the nearside hangs in Q, a second frame turned half a turn, so its own x still runs left to right as you look at it. To work on the nearside the whole lorry is turned round (flip), so every job below only ever has to know about one side.
 import * as T from 'three';
-import {Kit,MATS,man,WOPT} from '../idle/models.js';
+import {Kit,MATS,WOPT} from '../idle/models.js';
+import {man} from './look.js';
 import {rare} from '../idle/rare.js';
 import {veh,floor,blob,glow,sign,ease,surf} from './hand.js';
 const PI=Math.PI,V3=(x,y,z)=>new T.Vector3(x,y,z),RW=.47;
@@ -32,8 +33,8 @@ export class Shop{
     const R=this.R=new T.Group();R.add(v.g.clone(true));this.W.forEach(w=>{for(const s of[1,-1]){const c=wheelGeo('good',1);c.scale.setScalar(RW);c.position.set(w.x,RW,s*w.z);if(s<0)c.rotation.y=PI;R.add(c)}});R.traverse(m=>{if(m.isMesh){m.castShadow=m.receiveShadow=false}});R.scale.y=-1;R.position.x=ox;TT.add(R);
     this.vx=0;this.view('look',1)}
   room(G0){const S=this.S;G0.add(floor('epo',-26,26,-16,40,0,{m:6,r:.32,e:1.1,a:.84}));const G=this.bk=new T.Group(),k=new Kit(),kl=new Kit(),w=(x,y,z,a,b,d,c,o)=>k.box(x,y,z,a,b,d,c,Object.assign({r:.02},o||{}));
-    const pl=(a,b,c,x,y,z,ry)=>{const m=new T.Mesh(new T.PlaneGeometry(a,b),mt(c,.9));m.position.set(x,y,z);m.rotation.y=ry||0;m.receiveShadow=true;G.add(m)};pl(52,9,'#e3e9f1',0,4.5,-4.6);pl(24,9,'#e9eef5',13.5,4.5,6,-PI/2);pl(24,9,'#e9eef5',-13.5,4.5,6,PI/2);
-    w(0,.62,-4.56,52,1.24,.08,'#1d3a69',{r:0});w(0,1.29,-4.54,52,.1,.1,'#ffcc00',{r:0});w(0,.08,-4.5,52,.16,.16,'#142a4d',{r:0});
+    const pl=(a,b,c,x,y,z,ry)=>{const m=new T.Mesh(new T.PlaneGeometry(a,b),mt(c,.9));m.position.set(x,y,z);m.rotation.y=ry||0;m.receiveShadow=true;G.add(m)};k.B.on('brick',0,0,-4.72,52,1.3,.2,'#9c4a30');k.B.on('corr',0,1.3,-4.72,52,7.7,.2,'#cbcac4',{ao:0});pl(24,9,'#d9d6cd',13.5,4.5,6,-PI/2);pl(24,9,'#d9d6cd',-13.5,4.5,6,PI/2);
+    w(0,1.29,-4.54,52,.1,.1,'#ffcc00',{r:0});w(0,.08,-4.5,52,.16,.16,'#142a4d',{r:0});
     // lines on the floor round the bay
     for(const z of[-2.42,2.42])kl.box(0,.012,z,21,.012,.11,'#ffcc00',{r:0,flat:1});for(const x of[-10.5,10.5])kl.box(x,.012,0,.11,.012,4.85,'#ffcc00',{r:0,flat:1});
     // windows high up, roller doors, a beam with a hoist
@@ -49,7 +50,7 @@ export class Shop{
     // strip lights
     for(let i=0;i<5;i++)for(const z of[-1.6]){k.box(-10+i*5,6.7,z,3.2,.09,.22,'#ffffff',{m:'e',r:.02,flat:1});w(-10+i*5,6.78,z,3.4,.1,.34,'#c5ccd6')}
     // the way out, on the right
-    const m=k.build();m.children.forEach(x=>x.receiveShadow=true);G.add(m);G.add(sign('INSPECTION BAY 1',-2.4,3.86,-4.46,{c:'#1d3a69',h:.42}),sign('BRAKE TEST',6.1,3.86,-4.46,{c:'#1d3a69',h:.42}),sign('TYRES',-9.2,3.86,-4.46,{c:'#1d3a69',h:.42}));const p=man('#1d3a69','#ffcc00');p.scale.setScalar(1.15);p.position.set(8.0,0,-3.3);p.rotation.y=-1.2;G0.add(kl.build(),G);/* the wall behind you: the same one, turned round. It only shows once you've walked past it */const B=this.bf=G.clone(true);B.rotation.y=PI;B.visible=false;G0.add(B);G.add(p);this.mk=p;
+    const m=k.build();m.children.forEach(x=>x.receiveShadow=true);G.add(m);G.add(sign('INSPECTION BAY 1',-2.4,3.86,-4.46,{c:'#1d3a69',h:.42}),sign('BRAKE TEST',6.1,3.86,-4.46,{c:'#1d3a69',h:.42}),sign('TYRES',-9.2,3.86,-4.46,{c:'#1d3a69',h:.42}));const p=man('#1d3a69','#ffcc00');p.position.set(8.0,0,-3.3);p.rotation.y=-1.2;G0.add(kl.build(),G);/* the wall behind you: the same one, turned round. It only shows once you've walked past it */const B=this.bf=G.clone(true);B.rotation.y=PI;B.visible=false;G0.add(B);G.add(p);this.mk=p;
     this.bench(G0)}
   // the wall you're looking through isn't there
   walls(){const z=this.S.cam.position.z;this.bk.visible=z>-4.5;this.bf.visible=z<4.5}

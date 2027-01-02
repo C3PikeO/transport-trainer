@@ -1,6 +1,7 @@
 // Border check: the last stop before the ferry, at night, with a torch. Back of the trailer at x = -4.35, +z is the offside. The inside of the trailer is a set of its own at z = -160
 import * as T from 'three';
-import {Kit,label,man,tree} from '../idle/models.js';
+import {Kit,label} from '../idle/models.js';
+import {man,tree,shedAt} from './look.js';
 import {Foot} from './foot.js';
 import {veh,floor,blob,cone,ease,glow,sign,pallet} from './hand.js';
 const PI=Math.PI,V3=(x,y,z)=>new T.Vector3(x,y,z),X0=-4.35;
@@ -15,7 +16,7 @@ cab:{x:X0+7.2,y:2.3,z:.2,yaw:.72,pitch:.42,w:5.0,h:4.4,p:{gap:[X0+7.5,3.62,.25],
 roof:{x:X0+3.7,y:3.7,z:0,yaw:.5,pitch:1.02,w:9.2,h:5.4,p:{slit:[X0+4.6,3.74,.3],roofs:[X0+1.6,3.74,-.4]}}};
 const P0=JSON.parse(JSON.stringify(PART));
 export class Border{
-  constructor(S,o){this.S=S;this.o=o;const G=S.w;for(const w in P0)for(const id in P0[w].p)PART[w].p[id]=[...((o.P||{})[id]||P0[w].p[id])];S.light('out');S.L={...S.L,b:'#0e1830',sun:'#9db8ff',si:o.P?.42:.75,sky:'#5c78b8',gr:'#1a2233',hi:o.P?.4:.62,env:o.P?.1:.16,ex:1.12,p:[8,15,10]};S.s.background=new T.Color('#0e1830');S.sun.color.set('#9db8ff');S.hemi.color.set('#5c78b8');S.hemi.groundColor.set('#1a2233');S.shr=11;S.shc={x:0,z:0};
+  constructor(S,o){this.S=S;this.o=o;const G=S.w;for(const w in P0)for(const id in P0[w].p)PART[w].p[id]=[...((o.P||{})[id]||P0[w].p[id])];S.light('out');S.L={...S.L,b:'#0e1830',sun:'#9db8ff',si:o.P?.42:.75,sky:'#5c78b8',gr:'#1a2233',hi:o.P?.4:.62,env:o.P?.1:.16,ex:1.12,p:[8,15,10]};S.sky('night');S.sun.color.set('#9db8ff');S.hemi.color.set('#5c78b8');S.hemi.groundColor.set('#1a2233');S.shr=11;S.shc={x:0,z:0};
     G.add(floor('tar',-70,70,-60,40,0,{m:7}));const k=new Kit(),bar=(x,z,w,d,c='#ffffff')=>k.box(x,.012,z,w,.02,d,c,{r:0,flat:1});for(let i=-3;i<4;i++)if(i)bar(0,i*4.2,13,.12);
     // the port behind: fence, lights, a ferry
     for(let i=0;i<44;i++)k.box(-52+i*2.4,1.3,-15,.07,2.6,.07,'#5d6670',{r:0});for(const y of[.8,1.7,2.5])k.box(0,y,-15,106,.05,.05,'#5d6670',{r:0});
@@ -25,7 +26,7 @@ export class Border{
     {const t=sign('PORT CONTROL 2 km',-9,3.2,-11.9,{h:.62,bg:'#1f5fd0'});bk.add(t)}
     // another lorry over there
     const n=veh('fridge','#5d6b78',' ');n.g.position.set(X0-1.5,0,-7);G.add(n.g);const nb=blob(12,4,.5);nb.position.set(-1,.02,-7);G.add(nb);this.nb=[n.g,nb];
-    if(o.P){const kk=new Kit();for(const[x,z,a,kd,c]of[[X0-3,7.2,0,'curt','#a8482f'],[X0+2,13,0,'fridge','#3f6fa8'],[X0-20,1.5,0,'box','#8b98a8'],[X0+22,-7,0,'curt','#4b7f52'],[X0+24,0,0,'fridge','#7a5f9c']]){const q=veh(kd,c,' ');const w=new T.Group();w.add(q.g);w.position.set(x,0,z);w.rotation.y=a;const s=blob(12,4,.5);s.position.set(4,.02,0);w.add(s);G.add(w)}for(let i=0;i<44;i++)kk.box(-52+i*2.4,1.3,19,.07,2.6,.07,'#5d6670',{r:0});for(const y of[.8,1.7,2.5])kk.box(0,y,19,106,.05,.05,'#5d6670',{r:0});kk.box(-6,2.4,27,60,4.8,9,'#3c4756',{r:.1});for(let i=0;i<12;i++)kk.box(-33+i*5,3.1,22.45,1.8,1.0,.05,i%3?'#ffe7a8':'#2a3340',{m:i%3?'e':'m',r:.03,flat:1});for(const x of[-14,3,20]){kk.cyl(x,4.2,16.5,.1,8.4,'#5d6670',{n:10});kk.box(x,8.4,16.1,.5,.14,1.4,'#5d6670',{r:.04});const g=glow('#ffdf95',5);g.position.set(x,8.1,15.8);G.add(g)}for(const z of[-3,3]){kk.box(38,1.5,z,3,3,2.4,'#dfe5ec',{r:.1});kk.box(36.4,1.9,z,.1,.9,1.6,'#ffe7a8',{m:'e',r:.03,flat:1})}kk.box(38,4.6,0,5,.4,16,'#1f5fd0',{r:.1});const mm=kk.build();G.add(mm);const t2=sign('PORT CONTROL',35.4,4.6,0,{h:.34,ry:-PI/2});G.add(t2)}
+    if(o.P){const kk=new Kit();for(const[x,z,a,kd,c]of[[X0-3,7.2,0,'curt','#a8482f'],[X0+2,13,0,'fridge','#3f6fa8'],[X0-20,1.5,0,'box','#8b98a8'],[X0+22,-7,0,'curt','#4b7f52'],[X0+24,0,0,'fridge','#7a5f9c']]){const q=veh(kd,c,' ');const w=new T.Group();w.add(q.g);w.position.set(x,0,z);w.rotation.y=a;const s=blob(12,4,.5);s.position.set(4,.02,0);w.add(s);G.add(w)}for(let i=0;i<44;i++)kk.box(-52+i*2.4,1.3,19,.07,2.6,.07,'#5d6670',{r:0});for(const y of[.8,1.7,2.5])kk.box(0,y,19,106,.05,.05,'#5d6670',{r:0});shedAt(G,-6,22.5,PI,60,9,5.4,{col:'#3c4756'});for(let i=0;i<12;i++)kk.box(-33+i*5,3.1,22.45,1.8,1.0,.05,i%3?'#ffe7a8':'#2a3340',{m:i%3?'e':'m',r:.03,flat:1});for(const x of[-14,3,20]){kk.cyl(x,4.2,16.5,.1,8.4,'#5d6670',{n:10});kk.box(x,8.4,16.1,.5,.14,1.4,'#5d6670',{r:.04});const g=glow('#ffdf95',5);g.position.set(x,8.1,15.8);G.add(g)}for(const z of[-3,3]){kk.box(38,1.5,z,3,3,2.4,'#dfe5ec',{r:.1});kk.box(36.4,1.9,z,.1,.9,1.6,'#ffe7a8',{m:'e',r:.03,flat:1})}kk.box(38,4.6,0,5,.4,16,'#1f5fd0',{r:.1});const mm=kk.build();G.add(mm);const t2=sign('PORT CONTROL',35.4,4.6,0,{h:.34,ry:-PI/2});G.add(t2)}
     // ours
     const v=veh('curt',o.col,o.name);v.g.position.x=X0;G.add(v.g);const b=blob(12,4.4,.65);b.position.set(0,.016,0);G.add(b);const q=new Kit(),F=o.F;
     for(let i=0;i<3;i++)q.cyl(X0+.95+i*1.02,.44,0,.075,1.9,'#4a525d',{rx:PI/2,n:12});q.box(X0+2,.62,0,3.6,.1,.5,'#2b3038',{r:.02});
@@ -48,7 +49,7 @@ export class Border{
     if(F.includes('legs')){const p=PART.under.p.legs;if(o.P)for(const[z,y]of[[.36,0],[.1,.05]]){/* lying on top of it, feet hanging down */q.cyl(p[0],.38+y,z,.08,.44,'#5b6f9e',{n:14,rz:.1});q.box(p[0]-.1,.12+y,z,.3,.12,.13,'#d8dde4',{r:.05});q.box(p[0]-.1,.06+y,z,.31,.04,.14,'#b5251b',{r:.02})}else{leg(q,p[0]-.1,.6,.02);leg(q,p[0]+.16,.6,-.06)}q.box(p[0]+.05,.64,o.P?-.42:-.5,.5,.3,.5,'#7d8f5a',{r:.1})}
     if(F.includes('gap')){const p=PART.cab.p.gap;if(o.P){leg(q,X0+7.72,3.47,.95,0,'#5b6f9e');leg(q,X0+7.98,3.46,.9,0,'#5b6f9e')}else{q.cyl(p[0]-.25,3.86,.1,.2,1.1,'#7a2f2a',{rx:PI/2,n:18});leg(q,p[0]-.32,3.9,.55)}}
     const d=q.build();d.children.forEach(x=>x.receiveShadow=true);G.add(d);
-    this.man=man('#d7f23a','#ffffff');this.man.scale.setScalar(1.12);this.man.position.set(X0-1.6,0,2.6);this.man.rotation.y=-.7;if(!o.P)G.add(this.man);this.inside(o);
+    this.man=man('#d7f23a','#ffffff');this.man.position.set(X0-1.6,0,2.6);this.man.rotation.y=-.7;if(!o.P)G.add(this.man);this.inside(o);
     // the torch
     const L=this.L=new T.SpotLight('#fff4d8',7.5,0,.2,.55,0);L.castShadow=false;G.add(L,L.target);this.aimP=V3(X0+2,1.6,1.2);L.target.position.copy(this.aimP);this.gl=new T.Mesh(new T.RingGeometry(.94,1,40),new T.MeshBasicMaterial({color:'#ffffff',transparent:true,opacity:0}));this.go('back',1);if(o.P)this.foot()}
   // ---- on foot (job_hborder2.js). The torch goes where he looks

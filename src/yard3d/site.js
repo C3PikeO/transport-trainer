@@ -1,7 +1,8 @@
 // Your own yard: every building on a plot round a one-way loop, lorries going round it and staff walking in. Logic and rules are in job_site.js. x to the right, -z is the far end.
 // It's the same place as the front page (home.js), seen from higher up: 4 columns (A B C D) x up to 6 rows, the lorry park and the gates at the bottom.
 import * as T from 'three';
-import {Bld,Town,person,DIM,LIGHT} from './home.js';
+import {Town,DIM,LIGHT} from './home.js';
+import {Bld,person} from './bld.js';
 import {veh,ease} from './hand.js';
 const PI=Math.PI;
 export class Site{

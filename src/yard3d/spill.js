@@ -1,6 +1,7 @@
 // Spill: a lorry in a lay-by with something coming out of it. The lorry faces -x, so its nearside is at the kerb (+z) as it should be here. The road runs along x at the back, the drain is at the kerb. Wind blows along x
 import * as T from 'three';
-import {Kit,man,tree} from '../idle/models.js';
+import {Kit} from '../idle/models.js';
+import {man,tree,treeAt,hedge,hills,GREEN} from './look.js';
 import {Foot} from './foot.js';
 import {inCab} from './place.js';
 import {veh,floor,blob,cone,ease,glow,sign,plainCar} from './hand.js';
@@ -15,7 +16,7 @@ export class Spill{
     // a bin, a sign, a windsock
     k.cyl(-12.4,.5,4.2,.34,1.0,'#2f6f4a',{n:18});k.box(19,1.5,4.0,.1,3,.1,'#8d99a8',{r:.01});k.box(19,2.7,4.05,.9,.9,.06,'#1f5fd0',{r:.04});k.cyl(-8,2.4,4.2,.05,4.8,'#c3cbd5',{n:10,m:'c'});const m=k.build();m.children.forEach(x=>x.receiveShadow=true);G.add(m);G.add(sign('P',19,2.7,4.1,{h:.7}));
     this.sock=new T.Group();{const q=new Kit();for(let i=0;i<5;i++)q.add(new T.CylinderGeometry(.27-i*.032,.24-i*.032,.34,16,1,true),.2+i*.34,0,0,i%2?'#ffffff':'#ff6a1a',{rz:PI/2});this.sock.add(q.build())}this.sock.position.set(-8,4.75,4.2);this.sock.rotation.y=this.w>0?0:PI;G.add(this.sock);
-    for(let i=0;i<20;i++){const t=tree(4+(i*7%5)*.5,['#4f9a3d','#5fab46','#458a3a'][i%3]).build();t.position.set(-38+i*4,0,i%2?-13.5-(i%3):Math.abs(-38+i*4)<17?22+(i%4)*2:11+(i%4));G.add(t)}
+    for(let i=0;i<20;i++){treeAt(G,-38+i*4,i%2?-14.5-(i%3)*1.6:Math.abs(-38+i*4)<17?22+(i%4)*2:11+(i%4),4.4+(i*7%5)*.5,GREEN[i%5])}
     // the lorry
     const v=this.v=veh(o.kind,o.col,o.name,{bare:1});const H=new T.Group();H.position.z=-.5;H.rotation.y=PI;G.add(H);v.g.position.x=-4.35;H.add(v.g);const b=blob(12,4.4,.6);b.position.set(0,.016,-.5);G.add(b);
     this.lk=o.kind==='tank'?[4.55,.95,.5]:[4.6,.95,.35];if(o.kind!=='tank'){const q=new Kit();if(o.t!=='tyre'&&o.t!=='load'){q.box(4.42,2.1,-.5,.06,1.9,1.9,'#1d232c',{r:.01});for(const z of[-1.0,-.2])q.cyl(4.2,1.62,z,.3,.9,'#2f6fc6',{n:20,m:'g'})}G.add(q.build())}
@@ -26,11 +27,11 @@ export class Spill{
     const [x0,,z0]=this.lk,[x1,z1]=this.dr;this.path=[];for(let i=0;i<=26;i++){const u=i/26;this.path.push([x0+(x1-x0)*u+Math.sin(u*7)*.22*(1-u),(z0+.35)+(z1-z0-.35)*u+Math.sin(u*5)*.16*(1-u)])}
     this.pm=new T.InstancedMesh(new T.CircleGeometry(1,26).rotateX(-PI/2),new T.MeshStandardMaterial({color:o.c||'#8a6a2a',roughness:.06,metalness:0,envMapIntensity:2.4,transparent:true,opacity:.86,depthWrite:false,stencilWrite:true,stencilRef:1,stencilFunc:T.NotEqualStencilFunc,stencilZPass:T.ReplaceStencilOp}),40);this.pm.frustumCulled=false;this.pm.renderOrder=2;G.add(this.pm);this.p=o.wet?.12:0;this.pool(this.p);
     // people: whoever's about. The driver is the last one
-    this.P=(o.ppl||[]).map((q,i)=>{const g=man(q.v,q.h);g.scale.setScalar(1.15);g.position.set(-q.x,0,q.z);G.add(g);const r=new T.Mesh(new T.RingGeometry(.5,.64,28).rotateX(-PI/2),new T.MeshBasicMaterial({color:'#ffcc00',transparent:true,opacity:.95,depthWrite:false,toneMapped:false}));r.position.y=.04;r.visible=false;g.add(r);return{g,r,x:-q.x,z:q.z,o:i}});
-    this.me=man('#59626d','#7a5637');this.me.scale.setScalar(1.15);this.me.position.set(-3.6,0,2.0);G.add(this.me);if(o.car){const c=plainCar('#5f7f9c');c.position.set(-o.car,0,-.2);c.rotation.y=PI;G.add(c);const s=blob(5.4,3,.5);s.position.set(-o.car-2,.018,-.2);G.add(s)}
+    this.P=(o.ppl||[]).map((q,i)=>{const g=man(q.v,q.h);g.position.set(-q.x,0,q.z);G.add(g);const r=new T.Mesh(new T.RingGeometry(.5,.64,28).rotateX(-PI/2),new T.MeshBasicMaterial({color:'#ffcc00',transparent:true,opacity:.95,depthWrite:false,toneMapped:false}));r.position.y=.04;r.visible=false;g.add(r);return{g,r,x:-q.x,z:q.z,o:i}});
+    this.me=man('#59626d','#7a5637');this.me.position.set(-3.6,0,2.0);G.add(this.me);if(o.car){const c=plainCar('#5f7f9c');c.position.set(-o.car,0,-.2);c.rotation.y=PI;G.add(c);const s=blob(5.4,3,.5);s.position.set(-o.car-2,.018,-.2);G.add(s)}
     this.zs={};this.kit={};this.t0=0;this.look('all',1);if(o.fp)this.foot(v)}
   // ---- from the cab, then on foot (job_hspill2.js)
-  foot(v){const S=this.S,G=S.w,o=this.o,K0=v.king||6.35,k=new Kit();this.me.visible=false;v.g.add(inCab(K0+3.67));/* a hedge, fields with a gate, and hills a long way off */for(let i=0;i<46;i++)k.box(-69+i*3,.75,10.4+Math.sin(i*1.7)*.15,3.1,1.5+.12*Math.sin(i*2.3),1.1,['#4f8a3a','#47803a','#56923f'][i%3],{r:.25});for(let i=0;i<46;i++)k.box(-69+i*3,.7,-12.6,3.1,1.4+.12*Math.sin(i*1.9),1.0,['#4f8a3a','#47803a','#56923f'][i%3],{r:.25});for(const[x,z,r,h,c]of[[-70,-95,46,15,'#8db68a'],[-10,-110,60,19,'#9cc19a'],[60,-98,44,13,'#86b083'],[-50,110,52,15,'#9cc19a'],[30,104,48,17,'#8db68a'],[-120,10,40,13,'#93ba90'],[120,-6,44,15,'#93ba90']])k.sph(x,0,z,r,c,{d:2,sy:h/r});const m=k.build();m.traverse(x=>x.castShadow=false);G.add(m);
+  foot(v){const S=this.S,G=S.w,o=this.o,K0=v.king||6.35,k=new Kit();this.me.visible=false;v.g.add(inCab(K0+3.67));/* a hedge, fields with a gate, and hills a long way off */hedge(k.B,-70,10.4,70,10.4,1.6,1.4);hedge(k.B,-70,-12.6,70,-12.6,1.5,1.3);hills(G,{r:120});const m=k.build();m.traverse(x=>x.castShadow=false);G.add(m);
     const X=a=>4.35-a;this.ce={p:V3(X(K0+2.52),2.5,-.92),at:V3(-18,1.1,-.8),hf:64,vf:58,see:[2],near:.1};this.mr=[1,-1].map(e=>({p:V3(X(K0+1.9),2.45,-.5+e*1.5),at:V3(X(K0-6.65),.9,-.5+e*2.15),hf:30,flip:1,on:0,x:0,y:0,w:0,h:0}));
     const f=this.ft=new Foot(this,{x:-4.5,z:-2.4,a:PI,hf:62,vf:60,R:[-16.5,16.5,-3.1,9.4]});f.B=[[.05,-.5,5.55,1.22,0,3.7,'lv'],...(o.car?[[-o.car-2,-.2,2.2,.95,0,1.5,'car']]:[]),[-12.4,4.2,.35,.35,0,1]];
     /* other traffic. It stops once the fire engine's here */this.tr=['#c94f43','#4f7fb5','#d9dee5','#6a7480'].map((c,i)=>{const g=plainCar(c),d=i%2?1:-1;g.rotation.y=d>0?0:PI;g.position.set(i*31-50,0,d>0?-8.7:-5.1);G.add(g);return{g,d,v:13+i*1.5}});f.av=(x,z)=>this.cloud(x,z)>0;this.vw3='foot'}
@@ -56,7 +57,7 @@ export class Spill{
   // walk somebody to a place
   walk(o,x,z,done){const g=o.g||o,a=g.position.clone(),d=Math.hypot(x-a.x,z-a.z);o.up=0;g.rotation.y=Math.atan2(-(z-a.z),x-a.x);if(d<.05)return done&&done();this.S.tween(Math.min(1.6,.25+d*.13),k=>{g.position.set(a.x+(x-a.x)*k,Math.abs(Math.sin(k*d*3))*.07,a.z+(z-a.z)*k)},ease.io,()=>{g.position.y=0;done&&done()})}
   ring(on){this.P.forEach(p=>p.r.visible=on&&!p.done)}
-  vest(){const g=this.me,p=g.position.clone(),r=g.rotation.y;this.S.drop(g);this.me=man('#d7f23a','#ffffff');this.me.scale.setScalar(1.15);this.me.position.copy(p);this.me.rotation.y=r;this.S.w.add(this.me);this.S.puff(p.x,1,p.z,8,{s:.25,c:'#d7f23a',up:1,sp:1.4,l:.5})}
+  vest(){const g=this.me,p=g.position.clone(),r=g.rotation.y;this.S.drop(g);this.me=man('#d7f23a','#ffffff');this.me.position.copy(p);this.me.rotation.y=r;this.S.w.add(this.me);this.S.puff(p.x,1,p.z,8,{s:.25,c:'#d7f23a',up:1,sp:1.4,l:.5})}
   // things out of the kit box
   item(k,x,z){const q=new Kit(),g=new T.Group();if(k==='sgn'){const s=new T.Shape();s.moveTo(-.5,0);s.lineTo(.5,0);s.lineTo(0,.87);s.closePath();const h=new T.Path();h.moveTo(-.28,.13);h.lineTo(.28,.13);h.lineTo(0,.61);h.closePath();s.holes.push(h);const m=new T.Mesh(new T.ExtrudeGeometry(s,{depth:.05,bevelEnabled:false}),new T.MeshStandardMaterial({color:'#e2261a',roughness:.4,emissive:'#e2261a',emissiveIntensity:.25}));m.position.y=.08;m.rotation.y=PI/2;m.scale.setScalar(1.35);m.castShadow=true;g.add(m);q.box(0,.05,0,.5,.08,.7,'#2b3038',{r:.02})}
     if(k==='seal'){q.box(0,.09,0,1.35,.07,1.1,'#1f5fd0',{m:'g',r:.03});q.box(0,.14,0,1.1,.03,.12,'#ffffff',{r:.01})}if(k==='tub'){q.cyl(0,.24,0,.42,.44,'#16181c',{n:26,r2:.48});q.cyl(0,.475,0,.43,.02,this.o.c||'#8a6a2a',{n:26,m:'g'})}if(k==='sand')for(let i=0;i<15;i++){const a=(i/14-.5)*2.5;q.sph(-Math.cos(a)*1.0+.6,.09,Math.sin(a)*1.0,.23+.05*Math.sin(i*2),'#d9a95a',{d:1,sy:.7})}if(k==='ext'){q.cyl(0,.4,0,.14,.7,'#d7261e',{n:18,m:'g'});q.cyl(0,.8,0,.05,.14,'#16181c',{n:10})}

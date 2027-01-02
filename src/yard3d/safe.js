@@ -1,6 +1,7 @@
 // Make it safe: one yard and the open side of a warehouse, with things wrong in it. Each hazard is something you can see, and putting it right changes it in front of you. x to the right, -z is the back
 import * as T from 'three';
-import {Kit,man,forklift,tree} from '../idle/models.js';
+import {Kit,forklift} from '../idle/models.js';
+import {man,tree,Bld,street,hedge,fence,treeAt,GREEN} from './look.js';
 import {veh,floor,blob,cone,ease,sign} from './hand.js';
 const PI=Math.PI,V3=(x,y,z)=>new T.Vector3(x,y,z);
 // where each one is, and how close to look: [x, y, z, width of the view, yaw, pitch]
@@ -10,19 +11,19 @@ export class Safe{
   constructor(S,o){this.S=S;this.o=o;const G=S.w;S.light('out');S.shr=14;S.shc={x:0,z:0};
     G.add(floor('grass',-70,70,-60,40,-.12,{m:9}));G.add(floor('con',-13,12.4,-8.8,9.4,0,{m:5.4,r:.9}));const k=new Kit(),b=(x,y,z,w,h,d,c,p)=>k.box(x,y,z,w,h,d,c,Object.assign({r:.02},p||{})),bar=(x,z,w,d,c)=>k.box(x,.012,z,w,.02,d,c||'#ffcc00',{r:0,flat:1});
     // the warehouse along the back, with its dock, a fire door and racking you can see through the open end
-    b(-.6,2.6,-8.3,13.6,5.2,.3,'#e6ebf1');b(-.6,5.3,-7.1,14,.3,3.1,'#1f3a63');b(-.6,.9,-8.1,13.6,1.8,.12,'#ccd5df');for(let i=0;i<9;i++)b(-6.9+i*1.55,3.2,-8.12,.06,3.8,.05,'#d3dae3',{r:0});
+    {const B=k.B;B.on('brick',-.6,0,-8.3,13.6,1.3,.3,'#9c4a30');B.on('corr',-.6,1.3,-8.3,13.6,3.9,.26,'#b9bfc4',{ao:0});B.box('roof',-.6,5.3,-7.1,14,.16,3.1,'#7d868e',{ao:0});B.box('gloss',-.6,5.16,-5.56,14,.46,.12,'#2f6fc6',{ao:0});fence(B,-50,-9,-13.2,-9);fence(B,12.3,-9,50,-9)}
     b(1.6,.6,-6.3,4.2,1.2,3.6,'#aab4bf',{r:.03});for(let i=0;i<14;i++)b(-.35+i*.3,1.1,-4.47,.15,.18,.05,i%2?'#16202e':'#ffcc00',{r:0});b(1.6,3.0,-8.1,3,3.5,.2,'#4a5564');G.add(sign('DOCK 2',1.6,4.98,-5.5,{h:.36}));
-    b(9.6,2.6,-6.9,5.2,5.2,3,'#eef1f5');b(9.6,5.3,-6.9,5.5,.3,3.3,'#1f3a63');b(8.6,1.12,-5.37,1.15,2.24,.06,'#15803d',{m:'g',r:.02});b(8.6,1.05,-5.32,.86,.08,.06,'#dfe5ec',{m:'c'});b(8.6,2.6,-5.36,1.1,.34,.05,'#15803d');G.add(sign('FIRE EXIT',8.6,2.6,-5.32,{h:.2}));
+    k.B.on('brick',9.6,0,-6.9,5.2,5.2,3,'#a8532f');k.B.box('con',9.6,5.3,-6.9,5.5,.24,3.3,'#e6dfd0',{ao:0});k.B.win(10.9,1.7,-5.36,1.3,1.2,{s:1});k.B.win(8.2,3.9,-5.36,1.2,1.1,{s:1});k.B.win(10.9,3.9,-5.36,1.2,1.1,{s:1});b(8.6,1.12,-5.37,1.15,2.24,.06,'#15803d',{m:'g',r:.02});b(8.6,1.05,-5.32,.86,.08,.06,'#dfe5ec',{m:'c'});b(8.6,2.6,-5.36,1.1,.34,.05,'#15803d');G.add(sign('FIRE EXIT',8.6,2.6,-5.32,{h:.2}));
     // the workbench, the charger, the fuel pump
     b(-3.1,.94,6.5,3.1,.1,.9,'#c99a5b');for(const x of[-4.5,-1.7])b(x,.46,6.5,.1,.92,.8,'#3a4452');b(-3.1,.3,6.5,2.8,.06,.7,'#8d99a8');
     b(8.7,.09,4.0,2.0,.18,1.5,'#c3cbd5');b(8.7,1.0,4.0,.8,1.7,.6,'#e2362b',{m:'g',r:.06});b(8.7,1.35,4.31,.56,.4,.04,'#16202e');k.add(new T.TorusGeometry(.26,.035,8,20,4),8.24,.95,4.1,'#16202e',{ry:PI/2});G.add(sign('DIESEL',8.7,1.68,4.33,{h:.17}));
     b(5.6,.75,2.5,.7,1.3,.55,'#2f6fc6',{m:'g',r:.05});b(5.6,1.1,2.79,.4,.26,.03,'#16202e');G.add(sign('CHARGER',5.6,1.5,2.5+.3,{h:.12}));
     for(let i=0;i<17;i++)b(-13.2,1,-8.4+i*1.1,.06,2,.06,'#8d99a8',{r:.01});for(const y of[.7,1.4,1.95])b(-13.2,y,.4,.04,.04,17.6,'#8d99a8',{r:0});
     for(let i=0;i<4;i++)bar(-9.6+i*1.1,6.4,.12,3.4,'#ffffff');
-    const m=k.build();m.children.forEach(x=>x.receiveShadow=true);G.add(m);for(const[x,z,h]of[[-15.5,-9,5],[-10,-12,6],[13,-12,5.5],[15,2,5],[4,-12.5,6]]){const t=tree(h,'#5fab46').build();t.position.set(x,0,z);G.add(t)}
+    const m=k.build();m.children.forEach(x=>x.receiveShadow=true);G.add(m);for(const[x,z,h]of[[-15.5,-9,5],[-10,-12,6],[13,-12,5.5],[15,2,5],[4,-12.5,6]]){treeAt(G,x,z,h,GREEN[Math.abs(Math.round(x))%5])}street(G,-60,60,-24);
     this.f={};this.t0=[];for(const id of Object.keys(SPOT))this.make(id,!o.on.includes(id));this.look()}
   // each one, wrong or put right
-  make(id,ok){const G=this.S.w,o=this.f[id];if(o)this.S.drop(o);const g=new T.Group(),k=new Kit(),b=(x,y,z,w,h,d,c,p)=>k.box(x,y,z,w,h,d,c,Object.assign({r:.02},p||{})),who=(x,y,z,ry,v,h)=>{const p=man(v||'#ffcc00',h||'#ffffff');p.position.set(x,y,z);p.rotation.y=ry;p.scale.setScalar(1.12);g.add(p);return p};
+  make(id,ok){const G=this.S.w,o=this.f[id];if(o)this.S.drop(o);const g=new T.Group(),k=new Kit(),b=(x,y,z,w,h,d,c,p)=>k.box(x,y,z,w,h,d,c,Object.assign({r:.02},p||{})),who=(x,y,z,ry,v,h)=>{const p=man(v||'#ffcc00',h||'#ffffff');p.position.set(x,y,z);p.rotation.y=ry;g.add(p);return p};
     ({rev:()=>{const v=veh('box',this.o.col,this.o.name);v.g.position.set(-5.6,0,1.6);v.g.rotation.y=.0;g.add(v.g);v.g.position.x=-5.4;v.g.scale.setScalar(.96);const bl=blob(7.6,3.6,.55);bl.position.set(-2.1,.02,1.6);if(!ok){who(-6.7,0,1.9,1.4,'#59626d','#59626d');for(let i=0;i<3;i++)k.box(-6.2-i*.0,.02,1.2+i*.4,.5,.012,.1,'#ffffff',{r:0,flat:1})}else{for(let i=0;i<5;i++){k.cyl(-8.2+i*1.5,.55,3.55,.05,1.1,'#ffcc00',{n:10});if(i<4)for(const y of[.5,1.0])b(-7.45+i*1.5,y,3.55,1.5,.07,.05,'#ffcc00')}b(-5.2,.012,4.35,6.6,.02,1.3,'#3aa65a',{r:0,flat:1});who(-5.8,0,4.35,-1.5)}},
     dock:()=>{if(!ok){who(2.4,1.2,-4.9,-1.4)}else{for(let i=0;i<8;i++)b(1.6,1.45+i*.42,-4.75,3.3,.38,.07,i%2?'#dfe5ec':'#cfd7e0',{r:.01});b(1.6,1.75,-4.55,3.5,.09,.09,'#ffcc00');for(const x of[-.1,3.3])b(x,1.5,-4.55,.1,.7,.1,'#ffcc00')}},
     top:()=>{const L=new T.Group();g.add(L);const v=veh('flat',this.o.col,this.o.name);v.g.position.set(-11.4,0,-2.9);g.add(v.g);if(!ok)who(-10.2,1.92,-3,1.2,'#e07a1f');else{b(-9.9,1.98,-2.9,3.5,.05,2.0,'#2f6fc6',{r:.02});for(const s of[-1,1])b(-9.9,1.62,-2.9+s*1.01,3.5,.7,.04,'#2f6fc6');who(-8.7,0,-1.2,.2,'#e07a1f')}},

@@ -1,6 +1,7 @@
 // Couple up: a trailer standing on its legs and a unit backing under it. +x is the front. The trailer's back is at x = 0, its nose at 7.4 and its pin at 5.8.
 import * as T from 'three';
-import {Kit,BRAND,WOPT,lorry,cab,chassis,wheel,label,man,tree} from '../idle/models.js';
+import {Kit,BRAND,WOPT,lorry,cab,chassis,wheel,label} from '../idle/models.js';
+import {man,tree} from './look.js';
 import {floor,blob,cone,ease,glow,sign} from './hand.js';
 import {Foot} from './foot.js';
 import {yard,inCab,dusk,lamp} from './place.js';
@@ -57,7 +58,7 @@ export class Couple{
     this.rh=new T.Group();{const p=new Kit();p.box(0,0,.9,.16,.12,2.0,'#e2362b',{m:'g',r:.04});p.cyl(0,0,1.95,.13,.3,'#e2362b',{n:18,m:'g'});this.rh.add(p.build())}this.rh.position.set(.7,-.16,1.2);g.add(this.rh);
     this.cl=new T.Group();{const p=new Kit();p.add(new T.TorusGeometry(.2,.045,10,24),0,0,0,'#ffcc00',{m:'g',ry:PI/2});p.box(0,-.26,0,.07,.2,.12,'#ffcc00',{m:'g',r:.02});this.cl.add(p.build())}this.cl.position.set(.7,-.12,2.42);g.add(this.cl);S.w.add(g)}
   // down on your haunches with a torch: only what the beam falls on can be seen
-  peek(on){const S=this.S;if(!this.tc){const L=this.tc=new T.SpotLight('#fff4d8',0,0,.24,.6,0);L.position.set(1.1,1.15,-154.6);S.w.add(L,L.target);this.ta=V3(.9,-.1,-157.6);this.pe={p:V3(.55,1.35,-154.2),at:V3(.15,.0,-159.6),hf:46,vf:46,near:.1}}if(on){this.bg0=S.s.background;S.s.background=new T.Color('#04070d');this.am0=S.ambT;S.ambT=S.amb=.13;this.tc.intensity=22;this.eye=this.pe;S.shc={x:0,z:-160};this.tk=1;this.ta.set(1.6,-.3,-157.8)}else{S.ambT=S.amb=this.am0??1;this.tc.intensity=0;if(this.bg0)S.s.background=this.bg0;S.shc={x:6,z:0};this.tk=0;this.ft.on()}}
+  peek(on){const S=this.S;if(!this.tc){const L=this.tc=new T.SpotLight('#fff4d8',0,0,.24,.6,0);L.position.set(1.1,1.15,-154.6);S.w.add(L,L.target);this.ta=V3(.9,-.1,-157.6);this.pe={p:V3(.55,1.35,-154.2),at:V3(.15,.0,-159.6),hf:46,vf:46,near:.1}}if(on){/* called again while the torch is on: remember the daylight, not the dark */if(!this.tk){this.bg0=S.s.background;this.am0=S.ambT}S.s.background=new T.Color('#04070d');S.ambT=S.amb=.13;this.tc.intensity=22;this.eye=this.pe;S.shc={x:0,z:-160};this.tk=1;this.ta.set(1.6,-.3,-157.8)}else{S.ambT=S.amb=this.am0??1;this.tc.intensity=0;if(this.bg0)S.s.background=this.bg0;S.shc={x:6,z:0};this.tk=0;this.ft.on()}}
   beam(px,py){const p=this.S.ground(px,py,.05);if(p&&isFinite(p.x)){this.ta.set(Math.max(-3.4,Math.min(3.4,p.x)),0,Math.max(-162.6,Math.min(-156.4,p.z)))}}
   // jaws round the pin or not. gap = the pin is sitting high
   jaws(shut,clip,high){this.jw.forEach((j,i)=>{const s=i?1:-1;j.position.z=shut?0:s*.42;j.rotation.y=shut?0:s*-.35});this.pn.position.y=high?.3:0;this.rh.position.z=shut?1.2:1.75;this.cl.visible=!!clip;if(clip&&!this.S.calm)this.S.tween(.3,k=>{this.cl.position.y=-.12+(1-k)*.7},ease.out)}

@@ -1,13 +1,14 @@
 // Mixed load: two open trailers seen from behind and above, and pallets on the ground to share between them. -z is the front of the trailers
 import * as T from 'three';
-import {Kit,forklift,man,tree} from '../idle/models.js';
+import {Kit,forklift} from '../idle/models.js';
+import {man,tree,shedAt} from './look.js';
 import {floor,blob,cone,ease,pallet,veh} from './hand.js';
 const PI=Math.PI,V3=(x,y,z)=>new T.Vector3(x,y,z),TX=[-1.95,1.95],Z0=-4.6,RZ=1.28;
 export class Mix{
   constructor(S,o){this.S=S;this.o=o;const G=S.w;S.light('out');S.shr=11;S.shc={x:0,z:0};
     G.add(floor('con',-60,60,-40,40,0,{m:5.4,r:.9}));const k=new Kit(),bar=(x,z,w,d,c='#ffcc00')=>k.box(x,.012,z,w,.02,d,c,{r:0,flat:1});
     this.fz=2.35;const nr=Math.ceil(o.L.length/4);for(let i=0;i<nr*4;i++){const p=this.slot(i);for(const[a,b,w,d]of[[0,-.66,1.32,.05],[0,.66,1.32,.05],[-.66,0,.05,1.32],[.66,0,.05,1.32]])bar(p.x+a,p.z+b,w,d,'#f4f7fa')}
-    bar(0,1.15,9.6,.12);for(const x of[-5.2,5.2])for(const z of[-5,2.6])cone(k,x,z,1.05);for(const s of[-1,1]){k.box(s*8,2.2,-2,3,4.4,22,'#e6eaee',{r:.05});k.box(s*6.45,.5,-2,.14,1,22,'#1f3a63',{r:0});for(let i=0;i<4;i++)k.box(s*6.44,1.9,-10+i*5.2,.12,3.4,3.1,'#9aa7b5',{r:.02})}
+    bar(0,1.15,9.6,.12);for(const x of[-5.2,5.2])for(const z of[-5,2.6])cone(k,x,z,1.05);for(const s of[-1,1]){shedAt(G,s*9.5,-2,-s*PI/2,26,12,4.4,{D:[[-7.8,3.1,3.4],[-2.6,3.1,3.4,1],[2.6,3.1,3.4],[7.8,3.1,3.4]]})}
     const m=k.build();m.children.forEach(x=>x.receiveShadow=true);G.add(m);
     // the trailers: floor, low side rails, headboard and cab, no roof or curtains so you can see in
     this.tr=TX.map((x,n)=>{const g=new T.Group(),q=new Kit(),rows=o.rows,len=rows*RZ+.2,z1=Z0+len;q.box(0,.92,(Z0+z1)/2,2.72,.16,len,'#23272e',{r:.02});for(const s of[-1,1]){q.box(s*1.36,1.04,(Z0+z1)/2,.09,.2,len+.1,o.col,{m:'g',r:.02});for(let i=0;i<=rows;i++)q.box(s*1.36,1.5,Z0+.1+i*(len-.2)/rows,.07,.9,.07,'#dfe3e8',{m:'c',r:.01});for(let i=0;i<3;i++)q.cyl(s*1.12,.44,z1-.7-i*.95,.44,.4,'#1b1d21',{rz:PI/2,n:22,flat:1});q.box(s*1.0,.8,z1+.08,.42,.16,.06,'#ff3b30',{m:'e',r:.02,flat:1})}q.box(0,1.75,Z0-.06,2.78,1.5,.12,o.col,{m:'g',r:.03});g.add(q.build());const dk=floor('wood',-1.3,1.3,Z0,z1,1.01,{m:3.4,r:.8});g.add(dk);

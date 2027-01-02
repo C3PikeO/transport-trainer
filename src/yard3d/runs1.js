@@ -1,6 +1,7 @@
 // The rare lorries' own games, the ones on the road: Milk Run, Big Mixer (and its pour), Golden Artic. The rules are in src/job_rg.js; this only draws. Heavy (heavy.js) makes the road, the traffic and the chase camera.
 import * as T from 'three';
-import {Kit,MATS,label,man,tree} from '../idle/models.js';
+import {Kit,MATS,label} from '../idle/models.js';
+import {man,tree,oak,shedAt} from './look.js';
 import {rare} from '../idle/rare.js';
 import {floor,blob,glow,sign,cone,surf,ease} from './hand.js';
 import {Heavy} from './heavy.js';
@@ -8,12 +9,12 @@ const PI=Math.PI,HP=PI/2,V3=(x,y,z)=>new T.Vector3(x,y,z);
 export const churn=(k,x,y,z,s=1)=>{k.cyl(x,y+.36*s,z,.24*s,.72*s,'#d9dee3',{n:16,m:'c'});k.cyl(x,y+.81*s,z,.15*s,.2*s,'#d9dee3',{n:16,m:'c',r2:.13*s});k.cyl(x,y+.94*s,z,.18*s,.07*s,'#eef1f4',{n:16,m:'c'})};
 export const sheep=()=>{const k=new Kit(),w='#f3efe4',b='#2b2a2e';k.sph(0,.72,0,.4,w,{d:2,sy:.85});k.sph(-.28,.74,0,.34,w,{d:2,sy:.88});k.sph(.24,.8,0,.32,w,{d:2,sy:.9});k.box(.58,.92,0,.3,.24,.2,b,{r:.07,rz:-.25});for(const s of[-1,1]){k.box(.48,1.0,s*.15,.1,.05,.16,b,{r:.02});for(const x of[-.34,.24])k.box(x,.2,s*.17,.09,.42,.09,b,{r:.02})}k.sph(.46,1.06,0,.12,w);const g=k.build(),bl=blob(1.5,.9,.45);bl.position.y=.03;g.add(bl);return g};
 // a person who waves
-const person=(G,x,z,ry,v,h)=>{const g=man(v||'#5a7d4a',h||'#8a6a42');g.position.set(x,0,z);g.rotation.y=ry||0;g.scale.setScalar(1.1);G.add(g);return g};
-const barn=(k,p,l,w,h,c,rc,H)=>{k.box(p[0],h/2,p[1],l,h,w,c,{r:0,ry:p[2]});H.roof(k,p,h,l+.6,w+.8,rc)};
+const person=(G,x,z,ry,v,h)=>{const g=man(v||'#5a7d4a',h||'#8a6a42');g.position.set(x,0,z);g.rotation.y=ry||0;G.add(g);return g};
+const barn=(k,p,l,w,h,c,rc)=>k.B.at(p[0],0,p[1],p[2],()=>{const b=k.B;b.on('brick',0,0,0,l,1.2,w,'#9c4a30');b.on('corr',0,1.2,0,l-.1,h-1.2,w-.1,c,{ao:0});b.roof(0,h,0,l,w,w*.26,rc,{k:'roof',gk:'corr',g:c})});
 export class Churn extends Heavy{
   constructor(S,o){const R=o.R;super(S,{...o,rare:'churn',rx:.95,plain:1,gap:(t,sd)=>t==='stand'&&sd<0||t==='sheep',
     dress(H,K,bx,G){const P=(s,c)=>R.pt(s,c);H.st=[];H.ho=[];
-      /* a grassy line down the middle of the lane */for(let s=4;s<R.E-24;s+=3)if(!R.obj.some(b=>Math.abs(b.s-s)<2))bx(s+1.5,Math.sin(s)*.04,.004,3.15,.03,.34,s%2?'#76a34c':'#7dab52',{r:0});
+      /* a grassy line down the middle of the lane */for(let s=4;s<R.E-24;s+=3)if(!R.obj.some(b=>Math.abs(b.s-s)<2))bx(s+1.5,Math.sin(s)*.04,.004,3.15,.03,.34,s%2?'#7f9a4c':'#88a352',{r:0});
       for(const e of R.ev){if(e.k==='stand'){/* a stone stand, a farm track and a barn behind it */const c=-3.05;for(let i=0;i<3;i++)bx(e.s0+.3+i,c,.42,.98,.84,1.15,['#b7aa95','#a99b86','#c2b5a0'][i],{r:.05});bx(e.s0+1.3,c,.88,3.2,.1,1.3,'#d1c6b3',{r:.03});G.add(H.strip(e.s0+5,e.s0+10,()=>-26,()=>-1.9,.004,'grass',{c:'#d9b98a',m:5}));for(const u of[4.4,10.6])bx(e.s0+u,-3.6,.7,.24,1.4,.24,'#8f6a42',{r:.02});
         const q=P(e.s0+7,-24);if(!e.nb){barn(K,q,11,8,4.4,['#a8432f','#7a5a3c','#8c8f86'][R.ev.indexOf(e)%3],'#5d6670',H);bx(e.s0+7,-19.95,1.6,3,3.2,.1,'#5a3a26',{r:0});bx(e.s0+16,-22,2.4,3,4.8,3,'#c9ced4',{r:.6,m:'c'})}
         const g=new T.Group(),k=new Kit();for(let i=0;i<3;i++)churn(k,0+i*.8-.8,.93,0);g.add(k.build());const p=P(e.s0+1.3,c);g.position.set(p[0],0,p[1]);g.rotation.y=p[2];G.add(g);const f=P(e.s0+3.7,-3.2);person(G,f[0],f[1],f[2]+HP,['#5a7d4a','#8a4a3a','#3f6f93'][H.st.length%3]);

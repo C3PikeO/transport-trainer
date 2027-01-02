@@ -1,25 +1,26 @@
 // The Heavyweight's five ways to go: what each one looks like, and the things that turn up on it (a horse, some sheep, a train, roadworks). The road itself is drawn in heavy.js, and all the rules are in src/job_hheavy.js.
 // Real proportions and clean shapes, like the rest of the yard. Nothing with a face.
 import * as T from 'three';
-import {Kit,label,man,MATS} from '../idle/models.js';
+import {Kit,label,MATS} from '../idle/models.js';
+import {man,HAZE} from './look.js';
 import {blob,cone,glow} from './hand.js';
 const PI=Math.PI;
 // sky, fog [from, to], base = the ground, verge = its tint, side = what runs along the edge, tree = how many, tc = their colours, pyl = power lines
 export const TH={
-country:{sky:'#b9dcf6',fog:[85,168],base:['grass','#ffffff'],verge:'#dfe6c0',side:'hedge',tree:.72,tc:['#4f9a3d','#5fab46','#458a3a','#6fb24a'],pyl:1},
-coast:{sky:'#a9dcf8',fog:[95,170],base:['epo','#3a93c8'],land:'#f2f0b8',verge:'#f0ead0',side:'rail',tree:.22,tc:['#6b9a4c','#7ba95a','#5d8c46'],pyl:0},
-moor:{sky:'#cfd6dc',fog:[55,138],base:['grass','#ffb47c'],verge:'#ffcf9c',side:'wall',tree:.07,tc:['#7f8745','#8d8c4a','#6c7a40'],pyl:0},
-town:{sky:'#0d1630',fog:[62,150],base:['con','#59616e'],verge:'#8b929e',side:'none',tree:.05,tc:['#2f5a35','#386640','#294f30'],pyl:0,night:1},
-fens:{sky:'#c2e4f7',fog:[110,170],base:['grass','#fff3a8'],verge:'#f4efb6',side:'none',tree:.09,tc:['#5f9440','#6ea24a','#548838'],pyl:1}};
+country:{sky:'day',fog:[85,168],base:['grass','#ffffff'],verge:'#dfe6c0',side:'hedge',tree:.72,tc:['#4f9a3d','#5fab46','#458a3a','#6fb24a'],pyl:1},
+coast:{sky:'day',fog:[95,170],base:['epo','#5b93ad'],land:'#f2f0b8',verge:'#f0ead0',side:'rail',tree:.22,tc:['#6a8c40','#7a9448','#5b7f3b'],pyl:0},
+moor:{sky:'dull',fog:[55,138],base:['grass','#ffb47c'],verge:'#ffcf9c',side:'wall',tree:.07,tc:['#7f8745','#8d8c4a','#6c7a40'],pyl:0},
+town:{sky:'night',fog:[62,150],base:['con','#59616e'],verge:'#8b929e',side:'none',tree:.05,tc:['#2f5a35','#386640','#294f30'],pyl:0,night:1},
+fens:{sky:'day',fog:[110,170],base:['grass','#fff3a8'],verge:'#f4efb6',side:'none',tree:.09,tc:['#5b7f3b','#6a8c40','#557a43'],pyl:1}};
 const wash=(w,d,c,o)=>{const g=new T.PlaneGeometry(w,d).rotateX(-PI/2),m=new T.Mesh(g,new T.MeshBasicMaterial({map:glow('#fff',1).material.map,color:c,transparent:true,opacity:o,blending:T.AdditiveBlending,depthWrite:false,toneMapped:false}));m.position.y=.05;m.renderOrder=2;return m};
 // how far a point is from the nearest bit of road
 const off=(R,x,z)=>{let m=1e9;for(let i=0;i<R.n;i+=4)m=Math.min(m,Math.hypot(R.X[i]-x,R.Z[i]-z));return m};
 // ---------- before anything else: the light, the sky, and the ground a long way out
-export function wayGround(H,k){const t=H.th=TH[k]||TH.country,S=H.S,R=H.R,G=S.w;S.s.background=new T.Color(t.sky);S.s.fog=new T.Fog(t.sky,t.fog[0],t.fog[1]);
+export function wayGround(H,k){const t=H.th=TH[k]||TH.country,S=H.S,R=H.R,G=S.w;S.sky(t.sky);S.s.fog=new T.Fog(HAZE[t.sky],t.fog[0]+8,t.fog[1]+24);
   if(t.night){S.L={...S.L,si:.75,hi:.62,env:.13,ex:1.12};S.sun.color.set('#a9bdf2');S.hemi.color.set('#7f93cf');S.hemi.groundColor.set('#2b3350')}
   if(k==='moor'){S.L={...S.L,si:1.9,hi:1.15};S.sun.color.set('#ffffff')}
   if(t.land){G.add(H.strip(0,R.n+30,s=>R.eL(s)-80,s=>R.eR(s)+13+Math.sin(s*.05)*1.2,-.1,'grass',{c:t.land,m:11}));G.add(H.strip(0,R.n+30,s=>R.eR(s)+11+Math.sin(s*.05)*1.2,s=>R.eR(s)+20+Math.sin(s*.05+.7)*2,-.09,'epo',{c:'#efd9a0',m:9}));const w=[];for(let s=0;s<R.n+28;s+=2){const f=s=>R.eR(s)+20.3+Math.sin(s*.05+.7)*2+Math.sin(s*.31)*.25,g=s=>f(s)+2.6+Math.sin(s*.17)*.5;w.push([s,s+2.02,f(s),f(s)+.5,f(s+2),f(s+2)+.5]);if(s%14<9)w.push([s,s+2.02,g(s),g(s)+.25,g(s+2),g(s+2)+.25])}const p=H.paint(w,'#ffffff',-.07);p.material.transparent=true;p.material.opacity=.8;G.add(p)}
-  if(k==='fens'){const C=['#e6cd62','#8fc25a','#f0df45','#a8835a','#b9cf63'];let i=0;for(let s=0;s<R.n+20;s+=44)for(const d of[-1,1]){i++;const a=q=>d<0?R.eL(q)-62:R.oR(q)+5.4,b=q=>d<0?R.eL(q)-5.4:R.oR(q)+62;G.add(H.strip(s,Math.min(R.n+30,s+44.5),a,b,-.095+i%5*.003,'epo',{c:C[(i*3+(H.o.seed||0))%5],m:9}))}for(const d of[-1,1])G.add(H.strip(0,R.n+30,q=>d<0?R.eL(q)-5.1:R.oR(q)+3.7,q=>d<0?R.eL(q)-3.7:R.oR(q)+5.1,-.045,'epo',{c:'#4a90b8',m:7}))}
+  if(k==='fens'){const C=['#d8be66','#93a860','#dfc953','#a8835a','#aeb267'];let i=0;for(let s=0;s<R.n+20;s+=44)for(const d of[-1,1]){i++;const a=q=>d<0?R.eL(q)-62:R.oR(q)+5.4,b=q=>d<0?R.eL(q)-5.4:R.oR(q)+62;G.add(H.strip(s,Math.min(R.n+30,s+44.5),a,b,-.095+i%5*.003,'epo',{c:C[(i*3+(H.o.seed||0))%5],m:9}))}for(const d of[-1,1])G.add(H.strip(0,R.n+30,q=>d<0?R.eL(q)-5.1:R.oR(q)+3.7,q=>d<0?R.eL(q)-3.7:R.oR(q)+5.1,-.045,'epo',{c:'#6a98ac',m:7}))}
   if(k==='town')G.add(H.strip(0,R.E-28,s=>R.eL(s)-3.2,s=>R.oR(s)+3.2,-.04,'con',{c:'#a7adb8',m:4}));
   H.spin=[];H.pools=[]}
 // ---------- one metre at a time, along with the hedges and trees. k = the piece being built, bx(s,c,y,l,h,w,colour) puts a box beside the road
