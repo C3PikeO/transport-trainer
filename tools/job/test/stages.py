@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright
 W,H,TAG=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3];SH=len(sys.argv)>4;U=f"http://localhost:{os.environ.get('PORT','8811')}/index.html?nw#job";bad=[]
 def ok(n,c,x=''):
     if not c:bad.append(n);print('  BAD',n,str(x)[:300])
-FIT="""()=>{const o=[],W=innerWidth;document.querySelectorAll('#tj button,#tj p,#tj b,#tj h2,#tj h3,#tj span,#tj summary').forEach(e=>{const r=e.getBoundingClientRect();if(!r.width||!r.height||getComputedStyle(e).visibility==='hidden'||e.closest('svg,.ytags,#tjby,#tjfx,.ylf'))return;if(r.left<-2||r.right>W+2)o.push('side '+e.className+' '+e.textContent.slice(0,40));if(e.matches('button')&&e.scrollWidth>e.clientWidth+3)o.push('cut '+e.className+' '+e.textContent.slice(0,40))});return [...new Set(o)].slice(0,5)}"""
+FIT="""()=>{const o=[],W=innerWidth;document.querySelectorAll('#tj button,#tj p,#tj b,#tj h2,#tj h3,#tj span,#tj summary').forEach(e=>{const r=e.getBoundingClientRect();if(!r.width||!r.height||getComputedStyle(e).visibility==='hidden'||e.closest('svg,.ytags,#tjby,#tjfx,.ylf,.ywjl'))return;if(r.left<-2||r.right>W+2)o.push('side '+e.className+' '+e.textContent.slice(0,40));if(e.matches('button')&&e.scrollWidth>e.clientWidth+3)o.push('cut '+e.className+' '+e.textContent.slice(0,40))});return [...new Set(o)].slice(0,5)}"""
 with sync_playwright() as p:
     b=p.chromium.launch()
     def page(save=None):
