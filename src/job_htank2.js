@@ -1,7 +1,7 @@
 // ===== Tanker delivery, first person (1 Jan 2027): switch off and get down, dip the tanks, carry each hose to where it goes, open the valve and stay with it. What's being delivered, the order, the reasons and the stars are still in job_htank.js, which is also the plain version when there's no 3D =====
 {const A=HGG.tank;
 const B={...A,
-open(g,M){const x=g.x;Object.assign(x,x.S?x:tkDeal(g.lv));const s=hg3("tank",{...x.o,fp:1});if(!s)return A.open.call(A,g,M);
+open(g,M){const x=g.x;Object.assign(x,x.S?x:tkDeal(g.lv));const s=hg3("tank",{...x.o,fp:1,dark:x.S.some(S=>S.k==="dark")});if(!s)return A.open.call(A,g,M);
 /* the jobs that can be done for real are, instead of being asked about */const ph=x.S.some(S=>S.k==="phone");x.S=x.S.filter(S=>S.k!=="phone").map(S=>S.k==="off"?{t:"cab",ph:x.kd==="chem"?ph:1}:S.k==="caps"?{t:"caps"}:S.k==="walk"?{t:"walk"}:S);
 x.i=-1;x.sp=0;x.R=x.K.map(k=>k.safe?k.safe-k.has:0);x.ev=null;x.evc=hgR(0,Math.max(0,x.C.length-1-(x.no||0)));x.evk=hgP(x.kd==="fuel"?["leak","car","smoke"]:x.kd==="chem"?x.fl?["leak","smoke"]:["leak","alarm"]:["leak","alarm","smoke"]);x.dp={};x.id=0;
 M.innerHTML=ftHTML().replace('class="ftp"','class="ftp tkp"')+`<div class="fpg" aria-hidden="true"></div>`;ftCtl(g,M);s.view("foot");/* walking up to it */if(x.S[0].t!=="cab"){s.ft.x=-7.4;s.ft.z=6.6;s.ft.a=.42}hgLoop(d=>this.tick(g,d));this.next(g)},
@@ -28,7 +28,8 @@ if(w==="cap"){if(id==="cab"){x.sh=[];return this.ok(g,S.t==="caps"?"":"All clear
 // ---- the steps that are done differently on foot
 go_cab(g,S){const x=g.x,s=g.s;x.ln=0;x.sw3={eng:0,iso:0,ph:S.ph?0:1};s.view("cab");s.ft.way=null;hgSay(x.i?"You're under the loading bay. <b>Make it safe</b>, then get down.":"You're in the bay, facing the way out. <b>Make it safe</b>, then get down.");this.cabp(g)},
 cabp(g){const x=g.x,w=x.sw3,b=(k,a,c)=>`<button type="button" class="${w[k]?"on":""}" data-tj="hga:sw.${k}"><b></b>${w[k]?c:a}</button>`;this.pan(`<div class="cbs tkcb">${b("eng","Engine running","Engine off")}${b("iso","Battery live","Isolator off")}${x.st.ph?b("ph","Phone in pocket","Phone in the cab"):""}<button type="button" class="go ${w.eng&&w.iso&&w.ph?"rdy":""}" data-tj="hga:dn">${ic("user")}Get down</button></div>`,g)},
-go_card(g,S){g.s.view("foot");A.go_card.call(this,g,S)},
+go_card(g,S){g.s.view("foot");g.x.dk=S.k==="dark";A.go_card.call(this,g,S)},
+ok(g,t,ms){if(g.x.dk){g.x.dk=0;g.s.lit(1)}A.ok.call(this,g,t,ms)},
 go_put(g){const x=g.x;x.ln=0;g.s.view("foot");x.sh=["c0","c1","ex"];x.hs3={};hgSay("Cones either end of the bay, and your extinguisher by the hoses.")},
 go_room(g){const x=g.x;x.rc=0;x.ln=1;g.s.view("foot");const need=new Set(x.C.map(c=>c.pr));x.nd=x.K.map((k,j)=>need.has(k.pr)?j:-1).filter(j=>j>=0);x.sh=x.K.map((_,j)=>"p"+j);hgSay(`You've got ${x.C.map((c,i)=>`${tkL(c.v)} litres of ${TKP[c.pr].n.toLowerCase()}`).join(", ").replace(/, ([^,]*(?:,\d{3})?[^,]*)$/," and $1")}. <b>Dip the tanks it might go in.</b>`)},
 // a dipstick, with the wet mark on it. From level 3 he has to read it himself

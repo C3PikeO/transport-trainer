@@ -4,7 +4,7 @@ import {Kit,man,forklift,tree} from '../idle/models.js';
 import {veh,floor,blob,cone,ease,sign} from './hand.js';
 const PI=Math.PI,V3=(x,y,z)=>new T.Vector3(x,y,z);
 // where each one is, and how close to look: [x, y, z, width of the view, yaw, pitch]
-export const SPOT={rev:[-6.4,1,3.4,6.6,.25,.5],dock:[1.6,1.9,-3.6,5,.1,.34],top:[-7.6,2.6,-2.2,7,.35,.36],exit:[8.3,1.3,-4.9,4.4,-.1,.3],spill:[8.2,.4,4.9,4.6,-.2,.52],cyl:[4.6,.7,-3.5,3.8,-.1,.36],smoke:[8.7,1.2,3.4,4,-.25,.34],forks:[2.5,1.7,-.7,6.2,.2,.36],lead:[3.6,.3,2.2,4.6,.1,.56],rack:[5.9,1.6,-6.2,5,-.05,.24],lift:[1.2,.8,5.3,3.8,.2,.4],grind:[-2.3,1.3,6.3,3.2,.15,.3],bottle:[-3.9,1.2,6.5,3,.1,.34]};
+export const SPOT={rev:[-6.4,1,3.4,6.6,.25,.5],dock:[1.6,1.9,-3.6,5,.5,.34],top:[-7.6,2.6,-2.2,7,.35,.36],exit:[8.3,1.3,-4.9,4.4,-.1,.3],spill:[8.2,.4,4.9,4.6,-.2,.52],cyl:[4.6,.7,-3.5,3.8,.35,.4],smoke:[8.7,1.2,3.4,4,-.25,.34],forks:[2.5,1.7,-.7,6.2,.2,.36],lead:[3.6,.3,2.2,4.6,.1,.56],rack:[5.9,1.6,-6.2,5,.2,.24],lift:[1.2,.8,5.3,3.8,.2,.4],grind:[-2.3,1.3,6.3,3.2,.15,.3],bottle:[-3.9,1.2,6.5,3,.1,.34]};
 const M=(c,o)=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.5},o||{}));
 export class Safe{
   constructor(S,o){this.S=S;this.o=o;const G=S.w;S.light('out');S.shr=14;S.shc={x:0,z:0};

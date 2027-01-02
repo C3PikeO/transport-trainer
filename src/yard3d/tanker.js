@@ -3,7 +3,7 @@
 import * as T from 'three';
 import {Kit,man,tree} from '../idle/models.js';
 import {Foot} from './foot.js';
-import {inCab} from './place.js';
+import {inCab,lamp} from './place.js';
 import {veh,floor,blob,cone,ease,glow,sign,plainCar} from './hand.js';
 const PI=Math.PI,V3=(x,y,z)=>new T.Vector3(x,y,z);
 const OX=[-1.75,-.72,.31,1.34],VX=2.7,OY=.92,OZ=.86,PZ=4.5;// outlets along the tanker, the vapour outlet, and how far out the points are
@@ -33,7 +33,9 @@ export class Tanker{
     if(o.pl)for(const[x,y,z,r]of[[3.05,1.62,.86,0],[5.36,1.5,-1.1,PI/2]]){const p=this.plate(o.pl);p.position.set(x+(r?0:1.0),y,z);p.rotation.y=r;L.add(p)}
     this.me=man(o.suit?'#ffd21f':'#d7f23a',o.suit?'#ffd21f':'#ffffff');this.me.scale.setScalar(1.15);this.me.position.set(-3.2,0,2.7);this.me.rotation.y=.8;G.add(this.me);
     this.hs={};this.dr=[];this.bcn=glow('#ff3b30',2.2);this.bcn.position.set(-5.1,2.55,6.25);this.bcn.visible=false;G.add(this.bcn);const pg=new T.CircleGeometry(1,30).rotateX(-PI/2);this.pd=new T.Mesh(pg,new T.MeshStandardMaterial({color:o.liq||'#b88a2c',roughness:.05,envMapIntensity:2.2,transparent:true,opacity:.8,depthWrite:false}));this.pd.position.set(0,.02,OZ+.7);this.pd.scale.setScalar(.001);this.pd.renderOrder=2;G.add(this.pd);
-    if(!S.calm){L.position.x=17;S.tween(1.7,k=>{L.position.x=17*(1-k)},ease.out,()=>S.puff(4,.2,0,6,{s:.4,c:'#dfe3e7',up:.6,l:.6}))}this.look('all',1);if(o.fp)this.foot(v,st,tm)}
+    if(!S.calm){L.position.x=17;S.tween(1.7,k=>{L.position.x=17*(1-k)},ease.out,()=>S.puff(4,.2,0,6,{s:.4,c:'#dfe3e7',up:.6,l:.6}))}this.look('all',1);if(o.fp)this.foot(v,st,tm);if(o.dark)this.lit(0)}
+  // after dark: the lights over the fill points are out, and then they come back on
+  lit(on){const S=this.S;S.ambT=on?.5:.2;if(!on){S.amb=.2;S.s.background=new T.Color('#1d2b4a');if(S.s.fog)S.s.fog.color=new T.Color('#1d2b4a')}else for(const x of[-5.5,5.5])lamp(S.w,x,6.4,8.6,x*.6,2.6,170,.95)}
   // ---- on foot (job_htank2.js)
   foot(v,st,tm){const S=this.S,G=S.w,o=this.o,k=new Kit(),b=(x,y,z,w,h,d,c,p)=>k.box(x,y,z,w,h,d,c,Object.assign({r:.02},p||{}));this.me.visible=false;/* the other way: a road and some houses, or the rest of the works */if(st){G.add(floor('tar',-70,70,13,20,-.04,{m:8,c:'#c9ced4'}));for(let i=0;i<24;i++)b(-60+i*5,-.02,16.5,2.2,.02,.14,'#ffffff',{r:0,flat:1});for(let i=0;i<9;i++){const x=-44+i*11,c=['#c98a68','#e3d3b8','#b5705a'][i%3];b(x,2.6,28,8.4,5.2,7,c,{r:.05});b(x,5.9,28,8.8,1.5,5,'#5a4a46',{r:.1});for(const d of[-2.3,2.3])for(const y of[1.5,3.9])b(x+d,y,24.46,1.3,1.2,.06,'#9fc3dd',{m:'g',r:.02});b(x,1.1,24.46,1.1,2.1,.06,'#2f4f6f',{r:.02})}}else{b(0,3.4,26,86,6.8,9,'#dfe5ec',{r:.05});b(0,6.6,21.4,86.4,.9,.2,o.col,{r:.02});for(let i=0;i<14;i++)b(-39+i*6,3.4,21.45,3,1.2,.08,'#8fb4d3',{m:'g',r:.02});for(let i=0;i<40;i++)b(-48+i*2.5,1.1,15,.08,2.2,.08,'#8d99a8',{r:0});for(const y of[.6,1.3,2.0])b(0,y,15,100,.05,.05,'#9aa5b1',{r:0})}
     for(const s of[-1,1])for(let i=0;i<3;i++)b(s*(34+i*2),2.4,-10+i*12,9,4.8+i,9,['#dfe5ec','#cfd8e2','#e6e1d6'][i],{r:.06});const m=k.build();m.traverse(x=>{x.receiveShadow=true;x.castShadow=false});G.add(m);
