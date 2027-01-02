@@ -3,8 +3,8 @@
 <style>
 #wel{position:fixed;inset:0;z-index:2000;overflow:hidden;background:linear-gradient(#93a763,#93a763) #22393b;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;font-family:Rubik,-apple-system,system-ui,sans-serif;color:#0d1b38}
 #wel *{box-sizing:border-box}#wel img{position:absolute;display:block;max-width:none;pointer-events:none}
-#wel .wl-sh{position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(9,22,52,.80),rgba(9,22,52,.52) 20%,rgba(9,22,52,0) 40%),linear-gradient(0deg,rgba(9,22,52,.66),rgba(9,22,52,.30) 17%,rgba(9,22,52,0) 33%)}
-#wel.wide .wl-sh{background:linear-gradient(90deg,rgba(9,22,52,.80),rgba(9,22,52,.50) 30%,rgba(9,22,52,0) 56%)}
+#wel .wl-sh{position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(9,22,52,.55),rgba(9,22,52,.18) 12%,rgba(9,22,52,0) 30%),linear-gradient(0deg,rgba(9,22,52,.66),rgba(9,22,52,.30) 17%,rgba(9,22,52,0) 33%)}
+#wel.wide .wl-sh{background:linear-gradient(90deg,rgba(9,22,52,.58),rgba(9,22,52,.34) 30%,rgba(9,22,52,0) 54%)}
 #wel svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
 #wel .wl-mv{animation:wlmv linear infinite}
 #wel.hold :is(.wl-lo,.wl-lg){visibility:hidden}#wel.hold :is(.wl-lo,.wl-lg img){animation-play-state:paused}
@@ -18,7 +18,7 @@
 #wel .wl-nm{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;line-height:1;letter-spacing:.01em;transform-origin:50% 50%;overflow:hidden}
 #wel .wl-pf{position:absolute;border-radius:50%;background:radial-gradient(rgba(255,255,255,.75),rgba(255,255,255,0) 68%);opacity:0;animation:wlpf 1.2s ease-out infinite}
 #wel .wl-lg{position:absolute;left:var(--lx);top:var(--lt);width:0;height:0;pointer-events:none}
-#wel .wl-t0,#wel .wl-t1{animation:wlt1 .55s .1s cubic-bezier(.2,.8,.2,1) both}#wel .wl-t2{animation:wlt2 .55s .2s cubic-bezier(.2,.8,.2,1) both}
+/* the name: a rear number plate (tools/brand/title.py) */#wel .wl-t{border-radius:3.2%/6.9%;box-shadow:0 10px 26px rgba(9,22,52,.34);animation:wlt1 .55s .1s cubic-bezier(.2,.8,.2,1) both}
 #wel .wl-ft{position:absolute;left:var(--lx);bottom:var(--fb);width:min(88vw,380px);transform:translateX(-50%);display:grid;gap:10px;justify-items:center;text-align:center;animation:wlft .5s .75s ease-out both}
 #wel .wl-hi{margin:0;font-size:17px;font-weight:600;line-height:1.3;color:#fff;text-shadow:0 1px 3px rgba(9,22,52,.7)}
 #wel .wl-hi b{font-weight:800}
@@ -38,7 +38,6 @@
 @keyframes wlfl{0%{opacity:1}12%{opacity:.1}26%{opacity:1;transform:scale(1.5)}42%{opacity:.1}60%,100%{opacity:1;transform:scale(1.35)}}
 @keyframes wlpf{0%{opacity:.5;transform:translate3d(0,0,0) scale(.3)}100%{opacity:0;transform:translate3d(var(--px),var(--py),0) scale(1.5)}}
 @keyframes wlt1{from{opacity:0;transform:translateX(-46px)}to{opacity:1;transform:none}}
-@keyframes wlt2{from{opacity:0;transform:translateX(46px)}to{opacity:1;transform:none}}
 @keyframes wlft{from{opacity:0;transform:translateX(-50%) translateY(40px)}to{opacity:1;transform:translateX(-50%)}}
 @keyframes wlgo{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
 @keyframes wlld{to{transform:scaleX(.94)}}
@@ -69,7 +68,7 @@ function lay(first){
  /* ox, oy = the spot on the ground under the middle of the cab. The lorry's own middle goes in the middle of its space */
  var ox=(wide?w*.72:w*.5)+U*2.15,oy=(wide?h*.5:h*.525)+U*2.5,lx=wide?w*.255:w*.5;
  var at=function(t,c,z){return[ox+(f[0]*t+n[0]*c)*U,oy+(f[1]*t+n[1]*c-(z||0)*up)*U]};
- var low=wide&&h<520,lw=low?Math.min(w*.34,h*.66):wide?Math.min(w*.40,h*.72):Math.min(w*.86,h*.46),h1=lw*M.t1[1]/M.t1[0],w0=lw*.36,h0=w0*M.t0[1]/M.t0[0],w2=lw*1.0,h2=w2*M.t2[1]/M.t2[0],gap=lw*.024,lh=h0+h1+gap*2+h2,lt=low?h*.07:wide?h*.40-lh/2:Math.max(22,h*.075),st=W.style;W.classList.toggle("wide",wide);
+ var low=wide&&h<520,lw=low?Math.min(w*.34,h*.72):wide?Math.min(w*.36,h*.64):Math.min(w*.82,h*.42),lh=lw*584/1260,lt=low?h*.07:wide?h*.40-lh/2:Math.max(22,h*.075),st=W.style;W.classList.toggle("wide",wide);
  st.setProperty("--lx",px(lx));st.setProperty("--lt",wide?px(lt):"max("+px(lt)+",calc(env(safe-area-inset-top,0px) + 16px))");st.setProperty("--fb",low?px(h*.02):wide?px(h*.13):"calc(env(safe-area-inset-bottom,0px) + "+px(Math.max(16,h*.035))+")");st.setProperty("--ix",px(w/2));st.setProperty("--iy",px(h*.5));
  var o="",v=9,xl=-60,xr=w+60,ln=function(c){var a=at(0,c),y=function(x){return a[1]+(x-a[0])*sl};return[y(xl),y(xr)]},band=function(c1,c2,col){var a=ln(c1),b=ln(c2);return'<path fill="'+col+'" d="M'+xl+" "+a[0].toFixed(1)+"L"+xr+" "+a[1].toFixed(1)+"L"+xr+" "+b[1].toFixed(1)+"L"+xl+" "+b[0].toFixed(1)+'z"/>'};
  /* t = metres along the road that are on the screen, c = metres across it (0 = our lane, minus = far side) */
@@ -106,11 +105,11 @@ function lay(first){
  o+="</div></div>";
  J.forEach(function(j){if(j[0]>=0)o+=j[1]});
  document.getElementById("wlscn").innerHTML=o;
- Q(".wl-lg").innerHTML='<img class="wl-t0" src="'+IN.t0+'" alt="" style="left:'+px(-w0/2)+";top:0;width:"+px(w0)+'"><img class="wl-t1" src="'+IN.t1+'" alt="" style="left:'+px(-lw/2)+";top:"+px(h0+gap)+";width:"+px(lw)+'"><img class="wl-t2" src="'+IN.t2+'" alt="" style="left:'+px(-w2/2)+";top:"+px(h0+h1+gap*2)+";width:"+px(w2)+'">';
+ Q(".wl-lg").innerHTML='<img class="wl-t" src="'+IN.title+'" alt="" style="left:'+px(-lw/2)+";top:0;width:"+px(lw)+";height:"+px(lh)+'">';
  /* a picture that turns up after the scene is showing comes in the next time round, from off the screen */
  W.querySelectorAll(".nr").forEach(function(i){var on=function(){i.classList.remove("nr")},ok=function(){if(i.naturalWidth&&W.classList.contains("hold"))on();else if(i.naturalWidth)i.addEventListener("animationiteration",on,{once:true})};if(i.complete&&i.naturalWidth)on();else i.addEventListener("load",ok)});
  fit();
- if(!first)W.querySelectorAll(".wl-lo,.wl-t0,.wl-t1,.wl-t2").forEach(function(e){e.style.animation="none"});
+ if(!first)W.querySelectorAll(".wl-lo,.wl-t").forEach(function(e){e.style.animation="none"});
 }
 function fit(){var n=Q(".wl-nm"),s=n&&n.firstChild;if(!s)return;var k=Math.min(n.clientWidth*.97/s.offsetWidth,n.clientHeight/s.offsetHeight);if(k<1)n.style.fontSize=(parseFloat(n.style.fontSize)*k).toFixed(1)+"px"}
 W.classList.add("hold");W.hidden=false;lay(1);

@@ -3,7 +3,7 @@ import json,os,sys,glob
 from PIL import Image,ImageFilter,ImageChops,ImageDraw,ImageFont
 import numpy as np
 I='/tmp/br/w3/';R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../');O=R+'job/wel/';os.makedirs(O,exist_ok=True)
-for f in glob.glob(O+'*'):os.remove(f)
+for f in glob.glob(O+'*.webp'):os.remove(f)
 def L(n):
     a=np.array(Image.open(I+n+'.png').convert('RGBA')).astype(int);al=a[...,3];al=np.where(al<10,0,np.minimum(255,(al-10)*255//245));a[...,3]=al;a[al==0]=0;return Image.fromarray(a.astype('uint8'))
 G=json.load(open(I+'geo.json'));M={'geo':G};tot=0
@@ -36,15 +36,4 @@ def put(im,n,P,cz,cx,q=80):
 for n in('car','car2'):put(L('v_'+n),n,P,.6,.3)
 for n,(w,h,cx,cz,px) in json.load(open('/tmp/br/w4/box.json')).items():
     im=Image.open(f'/tmp/br/w4/{n}.png').convert('RGBA');im=im.resize((im.width//2,im.height//2),Image.LANCZOS);put(im,n,px,cz,cx,{'road':58,'field':50,'van':86,'sign':84}.get(n,74))
-# the name: plain heavy letters, slightly leaning, with a dark edge
-def word(n,t,col,col2,size,track,k):
-    F=ImageFont.truetype('/tmp/br/rubik900.ttf',size);x=0;W=sum(F.getlength(c)+track for c in t);im=Image.new('L',(int(W+size),int(size*1.5)),0);d=ImageDraw.Draw(im);x=size*.3
-    for c in t:d.text((x,size*.12),c,font=F,fill=255);x+=F.getlength(c)+track
-    sh=-.10;im=im.transform(im.size,Image.AFFINE,(1,-sh,sh*im.height*.75,0,1,0),Image.BICUBIC);H=im.height;o=Image.new('RGBA',im.size);e=int(size*.052)
-    g=im.filter(ImageFilter.GaussianBlur(e*.6)).point(lambda v:0 if v<20 else 255 if v>52 else (v-20)*8);g2=g.copy()
-    for i in range(1,int(size*.075)):g2=ImageChops.lighter(g2,ImageChops.offset(g,0,i))
-    o.paste(Image.new('RGBA',im.size,(9,20,44,255)),(0,0),g2);gr=Image.new('RGBA',im.size);dd=ImageDraw.Draw(gr);a,b=[tuple(int(c[i:i+2],16) for i in(1,3,5)) for c in(col,col2)]
-    for y in range(H):u=min(1,max(0,(y/H-.25)/.5));dd.line((0,y,im.width,y),fill=tuple(round(p+(q-p)*u) for p,q in zip(a,b))+(255,))
-    o.paste(gr,(0,0),im);b=o.getbbox();o=o.crop(b);save(o,n,92);M[n]=[o.width,o.height]
-word('t0','IDLE','#ffffff','#e3ebf7',170,8,1);word('t1','TRANSPORT','#ffffff','#e3ebf7',190,5,1);word('t2','MANAGER','#ffd21f','#ffae00',250,5,1)
 json.dump(M,open(R+'src/welcome_man.json','w'));print(tot//1024,'KB in all')
