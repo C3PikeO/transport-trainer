@@ -1,4 +1,4 @@
-# makes job/wel/* and src/welcome_man.json from the renders: python3 welcome_cut.py [quality 0..1 of the size]
+# makes job/wel/* and src/welcome_man.json from the renders (lorry, cars: welcome.py into /tmp/br/w3; town: town.py into /tmp/br/w4): python3 welcome_cut.py [quality 0..1 of the size]
 import json,os,sys,glob
 from PIL import Image,ImageFilter,ImageChops,ImageDraw,ImageFont
 import numpy as np
@@ -30,12 +30,12 @@ for a,z in cut:
     for i,f in enumerate(fr):
         t=f.crop(bb);t.putalpha(ImageChops.multiply(t.split()[3],mk));s.paste(t,(i*w,0))
     save(s,f"wh{len(M['wh'])}",82);M['wh'].append([round(v/P,4) for v in bb])
-# everything else: box in units, then the picture's own size in units (its middle is the thing's spot on the ground, see welcome.py)
-C={'pine':(1.6,.5),'oak':(1.6,.5),'wood':(1.6,.5),'bush':(.4,.2),'lamp':(3.0,.5),'farm':(1.6,2),'depot':(2.4,0),'sign':(1.8,.4),'bales':(.6,.3)}
-def put(f,n,cz,cx):
-    im=L(f);w=im.width/P;h=im.height/P;b=crop(im,n,P,80,.8 if w>14 else 1);M[n]=b+[round(w/2-cx,3),round(h/2+cz*G['up'],3)] # last two = where the foot is
-for n,(cz,cx) in C.items():put('p_'+n,n,cz,cx)
-for n in('car','van','car2'):put('v_'+n,n,.6,.3)
+# the cars, and the town from town.py: box in metres, then the spot in the picture where the thing stands
+def put(im,n,P,cz,cx,q=80):
+    w=im.width/P;h=im.height/P;b=crop(im,n,P,q);M[n]=b+[round(w/2-cx,3),round(h/2+cz*G['up'],3)]
+for n in('car','car2'):put(L('v_'+n),n,P,.6,.3)
+for n,(w,h,cx,cz,px) in json.load(open('/tmp/br/w4/box.json')).items():
+    im=Image.open(f'/tmp/br/w4/{n}.png').convert('RGBA');im=im.resize((im.width//2,im.height//2),Image.LANCZOS);put(im,n,px,cz,cx,{'road':58,'field':50,'van':86,'sign':84}.get(n,74))
 # the name: plain heavy letters, slightly leaning, with a dark edge
 def word(n,t,col,col2,size,track,k):
     F=ImageFont.truetype('/tmp/br/rubik900.ttf',size);x=0;W=sum(F.getlength(c)+track for c in t);im=Image.new('L',(int(W+size),int(size*1.5)),0);d=ImageDraw.Draw(im);x=size*.3

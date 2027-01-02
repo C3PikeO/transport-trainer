@@ -6,7 +6,7 @@ OUT='/tmp/br/w3';os.makedirs(OUT,exist_ok=True)
 EL=math.radians(30);YAW=-P/2+math.radians(45);K=float(sys.argv[2]) if len(sys.argv)>2 else 1;PX=int(120*K);SM=40 if K>.7 else 20;FR=5
 def ocam(cx,cz,w,h):
     c=cam((cx,-60*math.cos(EL),cz+60*math.sin(EL)),(cx,0,cz),50);c.data.type='ORTHO';c.data.ortho_scale=max(w,h);return c
-def go(w,h):start(round(w*PX),round(h*PX),SM);sun((-.75,-.85,1.35),2.75,.12,'#fff0d2');world('#cfe0f7',.62)
+def go(w,h):start(round(w*PX),round(h*PX),SM);sun((-.75,-.85,1.35),2.85,.09,'#ffe4bd');world('#cfe0f7',.62)
 proj=lambda v:(v[0],-(v[2]*math.cos(EL)+v[1]*math.sin(EL)))
 F_=(math.cos(YAW),math.sin(YAW),0);S_=(math.sin(YAW),-math.cos(YAW),0)
 TL=5.3

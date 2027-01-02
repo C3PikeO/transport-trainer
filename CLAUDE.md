@@ -545,3 +545,7 @@
   show.py follows the button and nothing else from start to end of each job: it must finish with no mistakes. It found that Fill the week's solver gave one driver two runs on the same day.
   Load it: fit() only shows as much of the bed as is in use and looks from lower down for an artic, so the lorry's about half as big again. One label a pallet, in the colour of its drop. Short names (Tractor, Trailer, Total, Sides) when the panel is under 206 px.
   Test: tools/job/test/show.py W H levels (G=load,week..., GL=1).
+- **Welcome screen in the town look (2 Jan 2027, Mitchell sent a picture with a see-through van: "Is this right"):** the pictures faded in as they loaded, and a busy phone stopped halfway. **Never fade pictures in on the welcome screen:** everything comes in solid together (`.hold`), and one that's late (`.nr`) joins from off the screen on its next turn.
+  The street is a pattern that comes round every 72 m (ST in welcome.html: lines of [picture, metres along, metres across]); the road and grass are 12 m pictures that join up (road, field, wall, hedge).
+  Pictures: `tools/brand/welcome.py` (lorry and cars, Blender, about 10 minutes, into /tmp/br/w3), `tools/brand/town.py` (houses, trees, road, van, from the yard's own kit, 15 seconds, into /tmp/br/w4), then `welcome_cut.py`, and bump WELV. The lorry has real wheel arches now (rig.py cuts them out of the cab).
+  Test: tools/test/welcome.py, and welcome_late.py W H ms (slow pictures).

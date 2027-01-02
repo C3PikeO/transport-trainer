@@ -92,7 +92,12 @@ def rig(cab='#ffb400',trail='#1b2a4a',accent='#ffb400',tl=7.0,spin=0,lights=1,na
     if not lights:
         for k in('led','led2','amb'):MAT[k].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=.12
     def f():
-        C,B,B2=MAT['cab'],MAT['blk'],MAT['blk2'];skin(C)
+        C,B,B2=MAT['cab'],MAT['blk'],MAT['blk2'];body=skin(C)
+        # the wheel arches are cut out of the cab. The cutters go away again once they've been used
+        lin=mat('liner','#0c0d10',.95);body.data.materials.append(lin);cu=[cyl((-1.18,s*1.18,.54),.66,.86,lin,(P/2,0,0),72,0) for s in(-1,1)]
+        for c in cu:q=body.modifiers.new('cut','BOOLEAN');q.object=c;q.solver='EXACT';q.operation='DIFFERENCE';q.material_mode='TRANSFER'
+        bpy.context.view_layer.update();me=bpy.data.meshes.new_from_object(body.evaluated_get(bpy.context.evaluated_depsgraph_get()));body.modifiers.clear();body.data=me
+        for c in cu:bpy.data.objects.remove(c,do_unlink=True)
         # windscreen, black band above and below it, wipers
         patch([(-1.18,2.06),(1.18,2.06),(1.12,3.10),(-1.12,3.10)],.004,.012,B,.12)
         patch([(-1.10,2.15),(1.10,2.15),(1.05,3.00),(-1.05,3.00)],.014,.012,MAT['glass'],.10)
@@ -121,7 +126,7 @@ def rig(cab='#ffb400',trail='#1b2a4a',accent='#ffb400',tl=7.0,spin=0,lights=1,na
         X=lambda x,z:sx(x,z)
         patch([(X(-.62,2.10),2.10),(X(-1.62,2.10),2.10),(X(-1.62,2.92),2.92),(X(-.86,2.92),2.92)],.004,.012,MAT['glass'],.07,mirror=True)
         for x in(-.50,-1.74):patch([(X(x,.98),.98),(X(x-.018,.98),.98),(X(x-.018,2.98),2.98),(X(x,2.98),2.98)],-.012,.0145,B,.002,.09,0,True)
-        patch([(X(-.50,.98),.98),(X(-1.74,.98),.98),(X(-1.74,.965),.965),(X(-.50,.965),.965)],-.012,.0145,B,.002,.09,0,True)
+        patch([(X(-.50,.98),.98),(X(-.60,.98),.98),(X(-.60,.965),.965),(X(-.50,.965),.965)],-.012,.0145,B,.002,.09,0,True)
         patch([(X(-1.40,1.90),1.90),(X(-1.64,1.90),1.90),(X(-1.64,1.96),1.96),(X(-1.40,1.96),1.96)],.02,.03,B,.02,.05,.01,True)
         # roof fairing in body colour, lamp bar
         if roof:
@@ -141,9 +146,8 @@ def rig(cab='#ffb400',trail='#1b2a4a',accent='#ffb400',tl=7.0,spin=0,lights=1,na
             cyl((-2.55,s*.86,.72),.33,1.05,MAT['steel'],(0,P/2,0),48,.05);[cyl((x,s*.86,.72),.336,.05,B,(0,P/2,0),48,.01) for x in(-2.28,-2.82)]
             box((-3.75,s*1.02,1.10),(1.30,.52,.06),B,.025)
             patch([(X(-.30,.52),.52),(X(-.56,.52),.52),(X(-.70,.98),.98),(X(-.30,.98),.98)],-.02,.028,C,.03,mirror=False) if 0 else None
-            # front wheel arch: black opening with a lip
-            pts=[(-1.18+math.cos(a)*.70,s*1.252,.54+math.sin(a)*.66) for a in[P*(.0+1.0*i/14) for i in range(15)]];curve(pts,.035,B)
-            bm=bmesh.new();q=[bm.verts.new((x,y,z)) for x,y,z in pts];fc=bm.faces.new(q);r=bmesh.ops.extrude_face_region(bm,geom=[fc]);[setattr(v,'co',v.co+Vector((0,s*.004,0))) for v in r['geom'] if isinstance(v,bmesh.types.BMVert)];bmesh.ops.recalc_face_normals(bm,faces=bm.faces);lib._obj(bm,(0,0,0),(0,0,0),B,False,'arch')
+            # front wheel arch: a lip round a real opening, so you see the wheel
+            curve([(-1.18+math.cos(a)*.66,s*1.252,.54+math.sin(a)*.66) for a in[P*(-.04+1.08*i/22) for i in range(23)]],.035,B)
         # trailer
         if tl:
             x1=-2.38;xc=x1-tl/2;box((xc,0,2.62),(tl,2.52,2.76),MAT['tr'],.05,seg=4);box((xc,0,1.20),(tl,2.46,.14),B,.03);box((xc,0,1.34),(tl+.02,2.545,.13),MAT['ac'],.02);box((xc,0,3.98),(tl+.03,2.56,.10),MAT['steel'],.03)

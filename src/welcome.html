@@ -1,14 +1,14 @@
-<!-- Welcome screen: shown when the app opens, on top of the game while it loads. Pictures: tools/brand/welcome.py, then welcome_cut.py. Everything is measured in metres; U = pixels per metre -->
+<!-- Welcome screen: shown when the app opens, on top of the game while it loads. Pictures: tools/brand/welcome.py (lorry, cars) and town.py (the town), then welcome_cut.py. Everything is measured in metres; U = pixels per metre -->
 <div id="wel" hidden>
 <style>
-#wel{position:fixed;inset:0;z-index:2000;overflow:hidden;background:linear-gradient(#86c25b,#86c25b) #22393b;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;font-family:Rubik,-apple-system,system-ui,sans-serif;color:#0d1b38}
+#wel{position:fixed;inset:0;z-index:2000;overflow:hidden;background:linear-gradient(#93a763,#93a763) #22393b;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;font-family:Rubik,-apple-system,system-ui,sans-serif;color:#0d1b38}
 #wel *{box-sizing:border-box}#wel img{position:absolute;display:block;max-width:none;pointer-events:none}
 #wel .wl-sh{position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(9,22,52,.80),rgba(9,22,52,.52) 20%,rgba(9,22,52,0) 40%),linear-gradient(0deg,rgba(9,22,52,.66),rgba(9,22,52,.30) 17%,rgba(9,22,52,0) 33%)}
 #wel.wide .wl-sh{background:linear-gradient(90deg,rgba(9,22,52,.80),rgba(9,22,52,.50) 30%,rgba(9,22,52,0) 56%)}
 #wel svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
 #wel .wl-mv{animation:wlmv linear infinite}
 #wel.hold :is(.wl-lo,.wl-lg){visibility:hidden}#wel.hold :is(.wl-lo,.wl-lg img){animation-play-state:paused}
-#wel .wl-pp{position:absolute;left:0;top:0;opacity:0;transition:opacity .4s;animation:wlpp linear infinite}
+/* never fade these in: a phone that's busy loading stops halfway and shows a see-through van. One that isn't ready waits out of sight (nr) and joins from the edge of the screen */#wel .wl-pp{position:absolute;left:0;top:0;animation:wlpp linear infinite}#wel .nr,#wel.hold :is(.wl-pp,.wl-gr img){visibility:hidden}
 #wel .wl-lo{position:absolute;left:0;top:0;animation:wlin 1.25s cubic-bezier(.16,.84,.3,1) both}
 #wel.out .wl-lo{animation:wlout .75s cubic-bezier(.55,0,.9,.5) both}
 #wel .wl-bo{position:absolute;left:0;top:0;animation:wlbo .34s ease-in-out infinite alternate}
@@ -16,7 +16,7 @@
 #wel .wl-hb{position:absolute;border-radius:50%;background:radial-gradient(rgba(255,250,225,.95),rgba(255,226,140,.45) 28%,rgba(255,214,110,0) 68%);animation:wlhb 2.4s ease-in-out infinite}
 #wel.out .wl-hb{animation:wlfl .5s linear both}
 #wel .wl-nm{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;line-height:1;letter-spacing:.01em;transform-origin:50% 50%;overflow:hidden}
-#wel .wl-pf{position:absolute;border-radius:50%;background:#fff;opacity:0;animation:wlpf 1.2s ease-out infinite}
+#wel .wl-pf{position:absolute;border-radius:50%;background:radial-gradient(rgba(255,255,255,.75),rgba(255,255,255,0) 68%);opacity:0;animation:wlpf 1.2s ease-out infinite}
 #wel .wl-lg{position:absolute;left:var(--lx);top:var(--lt);width:0;height:0;pointer-events:none}
 #wel .wl-t0,#wel .wl-t1{animation:wlt1 .55s .1s cubic-bezier(.2,.8,.2,1) both}#wel .wl-t2{animation:wlt2 .55s .2s cubic-bezier(.2,.8,.2,1) both}
 #wel .wl-ft{position:absolute;left:var(--lx);bottom:var(--fb);width:min(88vw,380px);transform:translateX(-50%);display:grid;gap:10px;justify-items:center;text-align:center;animation:wlft .5s .75s ease-out both}
@@ -77,20 +77,21 @@ function lay(first){
  var T=12,q="",quad=function(t,l,c1,c2,col){return'<path fill="'+col+'" d="M'+[at(t,c1),at(t+l,c1),at(t+l,c2),at(t,c2)].map(function(z){return z[0].toFixed(1)+" "+z[1].toFixed(1)}).join("L")+'z"/>'};
  var blob=function(t,c,r,col){var a=at(t,c);return'<ellipse cx="'+a[0].toFixed(1)+'" cy="'+a[1].toFixed(1)+'" rx="'+(r*U).toFixed(1)+'" ry="'+(r*U*.5).toFixed(1)+'" fill="'+col+'"/>'};
  var a0=Math.floor(T0/T)*T-T,a1=T1+T,t,c,k,i;
- /* fields, then the still road, then the marks on it: the same pattern every 12 metres, slid along for ever */
- for(t=a0;t<a1;t+=T)for(c=Math.floor(C0/7)*7;c<C1+7;c+=7){if(c>-9&&c<7)continue;k=Math.abs(Math.sin(c*12.9)*43758)%1;q+=blob(t+k*9,c+k*3,1.6+k*1.5,"#79b750");q+=blob(t+3+k*7,c+4-k*2,.35,"#a3d67a")+blob(t+8-k*5,c+1+k*4,.25,"#a3d67a")}
- var g0='<svg class="wl-mv" width="'+w+'" height="'+h+'" style="--x:'+px(-f[0]*T*U)+";--y:"+px(-f[1]*T*U)+";animation-duration:"+(T/v).toFixed(3)+'s">';
- o+=g0+q+"</svg>";q="";
- o+='<svg width="'+w+'" height="'+h+'">'+band(-4.6,-2.5,"#93cb66")+band(-2.7,-2.1,"#b9a981")+band(-2.1,5.9,"#4b5363")+band(5.9,6.5,"#b9a981")+band(6.5,8.4,"#93cb66")+band(-1.78,-1.62,"#eef2f7")+band(5.42,5.58,"#eef2f7")+"</svg>";
- for(t=a0;t<a1;t+=T)for(k=0;k<2;k++)q+=quad(t+k*6,3,1.82,1.98,"#ffffff");
- o+=g0+q+"</svg>";
- /* things that go by, nearest last. p = picture, c = metres across, d = place in the queue 0 to 1, s = size, e = extra speed */
- var pr=function(p,c,d,s,e){var m=M[p];s=s||1;var pad=(m[2]-m[0])*s,A=T1+pad,Z=T0-pad,D=(A-Z)/(v+(e||0)),a=at(A,c),b=at(Z,c),mx_=(m[4]-m[0])*s*U,my=(m[5]-m[1])*s*U;return'<img class="wl-pp" onload="this.style.opacity=1" src="'+P+p+".webp"+V+'" alt="" style="width:'+px((m[2]-m[0])*U*s)+";--ax:"+px(a[0]-mx_)+";--ay:"+px(a[1]-my)+";--bx:"+px(b[0]-mx_)+";--by:"+px(b[1]-my)+";animation-duration:"+D.toFixed(2)+"s;animation-delay:-"+(D*d).toFixed(2)+'s">'};
- var J=[];
- /* rows on each side, as many as the screen has room for */
- var far=[["lamp",-3.2,.98,2],["bush",-5.2,.9,2],["pine",-7.2,.8,2],["farm",-15,.72,1],["oak",-10.4,.95,2],["wood",-21,1,2],["depot",-32,.75,1],["bales",-25.5,1,1],["pine",-38,1,2],["wood",-44,1.1,2],["farm",-54,.8,1],["oak",-62,1,2],["wood",-70,1.1,2]],near=[["bush",7.6,.95,2],["oak",11.5,.8,2],["bales",14.6,.9,1],["wood",19,.95,2],["pine",25,1,2],["bush",29,1.1,1],["farm",36,.8,1],["wood",43,1,2]],kk=1;
- far.concat(near).forEach(function(r,ri){var m=M[r[0]],pad=(m[2]-m[0])*r[2];if(r[1]<C0-pad||r[1]>C1+pad)return;var N=r[3]*kk;for(var j=0;j<N;j++)J.push([r[1],pr(r[0],r[1],((j+(ri*.37%1))/N)%1,r[2])])});
- J.push([-3.6,pr("sign",-4.1,.30,.9)]);J.push([3.8,pr("car",3.8,.15,1,9)]);J.push([3.8,pr("van",3.8,.62,1,7.5)]);if(kk>1)J.push([3.8,pr("car2",3.8,.40,1,8.2)]);
+ /* the plain road first, in case the pictures are late. Then 12 metres of real ground at a time, slid along for ever */
+ o+='<svg width="'+w+'" height="'+h+'">'+band(-4.3,7.7,"#c4b9a7")+band(-2.1,5.9,"#686b72")+"</svg>";
+ var mv=function(q){return'<div class="wl-mv wl-gr" style="position:absolute;left:0;top:0;--x:'+px(-f[0]*T*U)+";--y:"+px(-f[1]*T*U)+";animation-duration:"+(T/v).toFixed(3)+'s">'+q+"</div>"},pic=function(p,t,c){var m=M[p],a=at(t,c);return'<img src="'+(IN[p]||P+p+".webp"+V)+'" alt="" style="left:'+px(a[0]-(m[4]-m[0])*U)+";top:"+px(a[1]-(m[5]-m[1])*U)+";width:"+px((m[2]-m[0])*U)+'">'};
+ for(t=a0;t<a1;t+=T)for(c=Math.floor(C0/T)*T;c<C1;c+=T)if(c<-9||c+T>9.6)q+=pic("field",t,c);
+ for(t=a0;t<a1;t+=T)q+=pic("road",t,0);
+ o+=mv(q);
+ var row=function(p,c){var z="";for(var t=a0-T;t<a1+T;t+=T)z+=pic(p,t,c);return mv(z)};
+ /* things that go by. p = picture, c = metres across, A = metres along where it starts, LP = how far until it comes round again, d = how far through that it is, e = extra speed */
+ var pr=function(p,c,A,LP,d,e){var m=M[p],D=LP/(v+(e||0)),a=at(A,c),b=at(A-LP,c),mx_=(m[4]-m[0])*U,my=(m[5]-m[1])*U;return'<img class="wl-pp nr" src="'+P+p+".webp"+V+'" alt="" style="width:'+px((m[2]-m[0])*U)+";--ax:"+px(a[0]-mx_)+";--ay:"+px(a[1]-my)+";--bx:"+px(b[0]-mx_)+";--by:"+px(b[1]-my)+";animation-duration:"+D.toFixed(2)+"s;animation-delay:-"+(D*d).toFixed(2)+'s">'};
+ var J=[],PAD=24,LP=72*Math.ceil((T1-T0+PAD*2)/72);
+ /* a street that comes round again after 72 metres: [picture, metres along, metres across]. Each line keeps its order, so nothing ever runs into the thing next to it */
+ var ST=[[-38,[["wood",8],["rowa",30],["wood",52]]],[-26,[["shed",12],["wood",34],["kiln",52]]],[-9.6,[["rowa",10],["oak",21.5],["rowb",29.5],["oak2",38],["shed",50],["oak",64.5]]],[-2.75,[["lamp",3],["lamp",27],["lamp",51]]],[-3.9,[["sign",41]]],[10.6,[["bush",6],["bush",22],["bush",47]]],[14,[["oak2",14],["oak2",38],["oak",60]]],[23,[["wood",10],["oak",30],["wood",56]]],[34,[["wood",20],["shed",48]]]];
+ ST.forEach(function(r){var c=r[0];if(c<C0-3||c>C1+(c>20?10:8))return;for(var z=0;z<LP;z+=72)r[1].forEach(function(i){var A=T1+PAD;J.push([c,pr(i[0],c,A,LP,((A-(i[1]+z-20))%LP+LP)%LP/LP)])})});
+ J.push([-4.9,row("wall",-4.9)]);J.push([8.5,row("hedge",8.5)]);
+ var tr=function(p,d,e){var A=T1+8;J.push([3.8,pr(p,3.8,A,T1-T0+18,d,e)])};tr("car",.15,9);tr("van",.62,9);if(w>760)tr("car2",.88,9);
  J.sort(function(a,b){return a[0]-b[0]});
  J.forEach(function(j){if(j[0]<0)o+=j[1]});
  /* the lorry */
@@ -106,13 +107,15 @@ function lay(first){
  J.forEach(function(j){if(j[0]>=0)o+=j[1]});
  document.getElementById("wlscn").innerHTML=o;
  Q(".wl-lg").innerHTML='<img class="wl-t0" src="'+IN.t0+'" alt="" style="left:'+px(-w0/2)+";top:0;width:"+px(w0)+'"><img class="wl-t1" src="'+IN.t1+'" alt="" style="left:'+px(-lw/2)+";top:"+px(h0+gap)+";width:"+px(lw)+'"><img class="wl-t2" src="'+IN.t2+'" alt="" style="left:'+px(-w2/2)+";top:"+px(h0+h1+gap*2)+";width:"+px(w2)+'">';
+ /* a picture that turns up after the scene is showing comes in the next time round, from off the screen */
+ W.querySelectorAll(".nr").forEach(function(i){var on=function(){i.classList.remove("nr")},ok=function(){if(i.naturalWidth&&W.classList.contains("hold"))on();else if(i.naturalWidth)i.addEventListener("animationiteration",on,{once:true})};if(i.complete&&i.naturalWidth)on();else i.addEventListener("load",ok)});
  fit();
  if(!first)W.querySelectorAll(".wl-lo,.wl-t0,.wl-t1,.wl-t2").forEach(function(e){e.style.animation="none"});
 }
 function fit(){var n=Q(".wl-nm"),s=n&&n.firstChild;if(!s)return;var k=Math.min(n.clientWidth*.97/s.offsetWidth,n.clientHeight/s.offsetHeight);if(k<1)n.style.fontSize=(parseFloat(n.style.fontSize)*k).toFixed(1)+"px"}
 W.classList.add("hold");W.hidden=false;lay(1);
-/* the lorry and the name only come in once every piece of them is ready to draw */
-(function(){var done=0,go1=function(){if(!done){done=1;W.classList.remove("hold")}},L_=[].slice.call(W.querySelectorAll(".wl-lo img,.wl-lg img"));Promise.all(L_.map(function(i){return i.decode?i.decode().catch(function(){}):0})).then(go1);setTimeout(go1,4000)})();if(document.fonts&&document.fonts.load)document.fonts.load("800 20px Rubik").then(function(){if(window.__wel&&!out)fit()}).catch(function(){});
+/* the lorry, the name and the town come in together, solid, once they're ready to draw: the lorry always, the town if it's here within a second and a half */
+(function(){var done=0,go1=function(){if(!done){done=1;W.classList.remove("hold")}},rd=function(s){return Promise.all([].slice.call(W.querySelectorAll(s)).map(function(i){return i.decode?i.decode().catch(function(){}):0}))};Promise.all([rd(".wl-lo img,.wl-lg img"),Promise.race([rd(".wl-pp,.wl-gr img"),new Promise(function(r){setTimeout(r,1500)})])]).then(go1);setTimeout(go1,4000)})();if(document.fonts&&document.fonts.load)document.fonts.load("800 20px Rubik").then(function(){if(window.__wel&&!out)fit()}).catch(function(){});
 var T9=0,tm9=0,app=null,want="",out=0,rz=0,onR=function(){clearTimeout(rz);rz=setTimeout(function(){if(!out)lay(0)},120)};addEventListener("resize",onR);
 function shut(){W.className="gone";removeEventListener("resize",onR);removeEventListener("keydown",key,true);document.documentElement.style.overflow="";if(W.parentNode)W.parentNode.removeChild(W);window.__wel=null;if(app)app.shown()}
 function go(k){if(out)return;want=k;try{ss&&ss.setItem("tt_wel","1")}catch(e){}/* go in when the yard behind it is drawn, or he'd see a still picture first. Never longer than 5 seconds */if(app&&app.tap)app.tap();if(!app||app.ok&&!app.ok()&&Date.now()-(T9=T9||Date.now())<5000){if(!W.classList.contains("wait")){W.classList.add("wait");Q(".wl-go span").textContent="Loading\u2026"}if(app){clearTimeout(tm9);tm9=setTimeout(function(){go(k)},60)}return}out=1;app.go(k);W.classList.remove("wait","hold");W.classList.add("out");setTimeout(shut,calm?220:1060)}
