@@ -8,8 +8,12 @@ WELV='3'
 gco=re.search(r'GCO=(\[\[.*?\]\]);',r('job_firm.js')).group(1)
 import base64,glob
 # the lorry, its wheels and the name travel inside the page itself, so they can't turn up one at a time on a slow connection
-weli=json.dumps({'title':'data:image/svg+xml;base64,'+base64.b64encode(open(os.path.join(d,'../job/wel/title.svg'),'rb').read()).decode(),**{os.path.basename(f)[:-5]:'data:image/webp;base64,'+base64.b64encode(open(f,'rb').read()).decode() for f in sorted(glob.glob(os.path.join(d,'../job/wel/*.webp'))) if re.match(r'(lorry|wh\d|road|field)\.',os.path.basename(f))}})
+weli=json.dumps({'title':'data:image/svg+xml;base64,'+base64.b64encode(open(os.path.join(d,'../job/wel/title.svg'),'rb').read()).decode(),**{os.path.basename(f)[:-5]:'data:image/webp;base64,'+base64.b64encode(open(f,'rb').read()).decode() for f in sorted(glob.glob(os.path.join(d,'../job/wel/*.webp'))) if re.match(r'(lorry|wh\d|road|field|wall|hedge)\.',os.path.basename(f))}})
 html=html.replace('__WELCOME__',r('welcome.html').replace('__WELM__',r('welcome_man.json').strip()).replace('__WELV__',WELV).replace('__WELI__',weli).replace('__WELC__',json.dumps([c[0] if c[0]!='#ffc400' else '#b97f00' for c in json.loads(gco)])),1)
+# 145 KB of styles used to hold the welcome screen up: now it comes first and they follow
+i=html.index('<style>');j=html.index('</style>',i)+8;css=html[i:j];html=html[:i]+html[j:]
+k=html.index('</script>',html.index('<div id="wel"'))+9;html=html[:k]+'\n'+css+html[k:]
+html=html.replace('__Y3V__',re.search(r'TJVV="(\d+)"',r('job_ui.js')).group(1))
 ver=hashlib.md5(html.encode()).hexdigest()[:10]
 html=html.replace('__VER__',ver)
 open(os.path.join(d,'..','index.html'),'w').write(html)

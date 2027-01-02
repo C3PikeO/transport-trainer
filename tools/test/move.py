@@ -81,8 +81,8 @@ with sync_playwright() as p:
     # brand new device; clipboard not allowed: type it in
     cn,n=dev(None,'new');n.add_init_script("Object.defineProperty(navigator,'clipboard',{value:undefined,configurable:true})");n.reload();n.wait_for_timeout(700)
     n.goto(U+'#progress/data');n.wait_for_timeout(400);press(n,'[data-mvopen]');n.wait_for_selector('[data-mv=copy]:not([disabled])');press(n,'[data-mv=copy]');ok('box with the code',n.input_value('.mvta').startswith('TMC1Z'));press(n,'[data-mv=x]')
-    press(n,'[data-mvopen]');press(n,'[data-mv=paste]');fit(n,'box');n.fill('.mvta',code);n.wait_for_selector('[data-mv=mix]')
-    with n.expect_navigation():press(n,'[data-mv=mix]')
+    press(n,'[data-mvopen]');press(n,'[data-mv=paste]');fit(n,'box');n.fill('.mvta',code);n.wait_for_selector('[data-mv=use]');ok('an empty device: nothing to join',n.locator('[data-mv=mix]').count()==0)
+    with n.expect_navigation():press(n,'[data-mv=use]')
     n.wait_for_selector('.mvsh');nn=J(rd(n),'trt2');ok('new device gets it all',nn['q']==SA['q'] and nn['learn']==SA['learn'] and J(rd(n),'tt_job_firm')['nm']=='Kestrel')
     n.wait_for_timeout(300);press(n,'[data-mv=x]');n.goto(U+'#job');n.wait_for_timeout(1000);ok('game opens on it',n.evaluate("__tj.FD.nm==='Kestrel'&&__tj.FD.stg===3"));n.goto(U+'#today');n.wait_for_timeout(500);ok('home opens',n.evaluate("document.querySelector('#v-today').innerText.length>200"))
     # no room: nothing may change

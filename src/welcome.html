@@ -7,8 +7,8 @@
 #wel.wide .wl-sh{background:linear-gradient(90deg,rgba(9,22,52,.58),rgba(9,22,52,.34) 30%,rgba(9,22,52,0) 54%)}
 #wel svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
 #wel .wl-mv{animation:wlmv linear infinite}
-#wel.hold :is(.wl-lo,.wl-lg){visibility:hidden}#wel.hold :is(.wl-lo,.wl-lg img){animation-play-state:paused}
-/* never fade these in: a phone that's busy loading stops halfway and shows a see-through van. One that isn't ready waits out of sight (nr) and joins from the edge of the screen */#wel .wl-pp{position:absolute;left:0;top:0;animation:wlpp linear infinite}#wel .nr,#wel.hold :is(.wl-pp,.wl-gr img){visibility:hidden}
+#wel.hold .wl-lo{visibility:hidden;animation-play-state:paused}
+/* never fade these in: a phone that's busy loading stops halfway and shows a see-through van. One that isn't ready waits out of sight (nr) and joins from the edge of the screen */#wel .wl-pp{position:absolute;left:0;top:0;animation:wlpp linear infinite}#wel .nr,#wel.hold :is(.wl-pp,.wl-gr img){visibility:hidden}/* iPhones can start a Home Screen app a little shorter than the screen */@media(display-mode:standalone){html.welon,html.welon body{background:#3d4a46!important}}
 #wel .wl-lo{position:absolute;left:0;top:0;animation:wlin 1.25s cubic-bezier(.16,.84,.3,1) both}
 #wel.out .wl-lo{animation:wlout .75s cubic-bezier(.55,0,.9,.5) both}
 #wel .wl-bo{position:absolute;left:0;top:0;animation:wlbo .34s ease-in-out infinite alternate}
@@ -60,7 +60,7 @@ var IN=__WELI__,M=__WELM__,V="?v=__WELV__",G=M.geo,F=null;try{F=JSON.parse(L("tt
 var nm=F&&F.v===2&&F.nm||"",played=F&&F.v===2&&F.qn>0,CO=__WELC__,ink=F&&CO[F.co]||"#1f5fd0",Q=function(s){return W.querySelector(s)},P="job/wel/",calm=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
 var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
 Q(".wl-hi").innerHTML=played?(nm?"Welcome back, <b>"+esc(nm)+"</b>":"Welcome back, boss"):"One lorry. One muddy yard. Go.";
-document.documentElement.style.overflow="hidden";
+document.documentElement.style.overflow="hidden";document.documentElement.classList.add("welon");
 var tc=document.querySelector("meta[name=theme-color]"),bar=function(){if(tc)tc.content="#22355c"};bar();
 function px(v){return v.toFixed(1)+"px"}
 function lay(first){
@@ -106,17 +106,22 @@ function lay(first){
  J.forEach(function(j){if(j[0]>=0)o+=j[1]});
  document.getElementById("wlscn").innerHTML=o;
  Q(".wl-lg").innerHTML='<img class="wl-t" src="'+IN.title+'" alt="" style="left:'+px(-lw/2)+";top:0;width:"+px(lw)+";height:"+px(lh)+'">';
- /* a picture that turns up after the scene is showing comes in the next time round, from off the screen */
- W.querySelectorAll(".nr").forEach(function(i){var on=function(){i.classList.remove("nr")},ok=function(){if(i.naturalWidth&&W.classList.contains("hold"))on();else if(i.naturalWidth)i.addEventListener("animationiteration",on,{once:true})};if(i.complete&&i.naturalWidth)on();else i.addEventListener("load",ok)});
  fit();
  if(!first)W.querySelectorAll(".wl-lo,.wl-t").forEach(function(e){e.style.animation="none"});
 }
 function fit(){var n=Q(".wl-nm"),s=n&&n.firstChild;if(!s)return;var k=Math.min(n.clientWidth*.97/s.offsetWidth,n.clientHeight/s.offsetHeight);if(k<1)n.style.fontSize=(parseFloat(n.style.fontSize)*k).toFixed(1)+"px"}
 W.classList.add("hold");W.hidden=false;lay(1);
-/* the lorry, the name and the town come in together, solid, once they're ready to draw: the lorry always, the town if it's here within a second and a half */
-(function(){var done=0,go1=function(){if(!done){done=1;W.classList.remove("hold")}},rd=function(s){return Promise.all([].slice.call(W.querySelectorAll(s)).map(function(i){return i.decode?i.decode().catch(function(){}):0}))};Promise.all([rd(".wl-lo img,.wl-lg img"),Promise.race([rd(".wl-pp,.wl-gr img"),new Promise(function(r){setTimeout(r,1500)})])]).then(go1);setTimeout(go1,4000)})();if(document.fonts&&document.fonts.load)document.fonts.load("800 20px Rubik").then(function(){if(window.__wel&&!out)fit()}).catch(function(){});
+/* the lorry comes in as soon as its own pieces are ready: they're inside the page, so that's straight away. Everything that's here by then shows with it, solid.
+   A house or a tree that turns up later is only let in while it's off the edge of the screen, so nothing pops up in the middle */
+(function(){var go1=function(){if(W.classList.contains("hold")){late(1);W.classList.remove("hold")}},rd=function(s){return Promise.all([].slice.call(W.querySelectorAll(s)).map(function(i){return i.decode?i.decode().catch(function(){}):0}))};
+Promise.all([rd(".wl-lo img,.wl-gr img"),Promise.race([rd(".wl-pp"),new Promise(function(r){setTimeout(r,120)})])]).then(go1);setTimeout(go1,1200)})();
+function late(all){var w=innerWidth,h=innerHeight;W.querySelectorAll(".nr").forEach(function(i){if(!i.complete||!i.naturalWidth)return;var r=i.getBoundingClientRect();if(all||r.right<0||r.left>w||r.bottom<0||r.top>h)i.classList.remove("nr")})}
+var lt=setInterval(function(){if(!W.parentNode)clearInterval(lt);else if(!W.classList.contains("hold"))late(0)},120);
+/* the yard's 3D file is the next thing he needs: fetch it while the rest of the page is still arriving */
+(function(){var l=document.createElement("link");l.rel="preload";l.as="script";l.href="job/yard3d.js?v=__Y3V__";document.head.appendChild(l)})();
+if(document.fonts&&document.fonts.load)document.fonts.load("800 20px Rubik").then(function(){if(window.__wel&&!out)fit()}).catch(function(){});
 var T9=0,tm9=0,app=null,want="",out=0,rz=0,onR=function(){clearTimeout(rz);rz=setTimeout(function(){if(!out)lay(0)},120)};addEventListener("resize",onR);
-function shut(){W.className="gone";removeEventListener("resize",onR);removeEventListener("keydown",key,true);document.documentElement.style.overflow="";if(W.parentNode)W.parentNode.removeChild(W);window.__wel=null;if(app)app.shown()}
+function shut(){W.className="gone";removeEventListener("resize",onR);removeEventListener("keydown",key,true);document.documentElement.style.overflow="";document.documentElement.classList.remove("welon");if(W.parentNode)W.parentNode.removeChild(W);window.__wel=null;if(app)app.shown()}
 function go(k){if(out)return;want=k;try{ss&&ss.setItem("tt_wel","1")}catch(e){}/* go in when the yard behind it is drawn, or he'd see a still picture first. Never longer than 5 seconds */if(app&&app.tap)app.tap();if(!app||app.ok&&!app.ok()&&Date.now()-(T9=T9||Date.now())<5000){if(!W.classList.contains("wait")){W.classList.add("wait");Q(".wl-go span").textContent="Loading\u2026"}if(app){clearTimeout(tm9);tm9=setTimeout(function(){go(k)},60)}return}out=1;app.go(k);W.classList.remove("wait","hold");W.classList.add("out");setTimeout(shut,calm?220:1060)}
 function key(e){if(/^(Shift|Control|Alt|Meta|Tab)$/.test(e.key)||e.metaKey||e.ctrlKey||e.altKey)return;e.stopPropagation();e.preventDefault();go("game")}
 addEventListener("keydown",key,true);
