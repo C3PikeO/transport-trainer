@@ -28,7 +28,7 @@ const PRWK=[
  ["ws","Windscreen, wipers and washers",147,17,[["Glass clean and undamaged; wipers and washers work.","ok","All fine."],
    ["Crack about 25 cm long right across the driver's view.","fix","Damage across the driver's view, in the area the wipers sweep, isn't allowed. Off the road until it's replaced."],
    ["Stone chip about 8 mm, low on the passenger side, outside the wiper area.","adv","Small damage outside the driver's view is allowed. Report it so it's watched."],
-   ["Washer bottle empty: no fluid when you press the washers.","fix","Washers must work. Fill it before you go, then it's fine."]]],
+   ["The bottle's full, but nothing comes out when you press the washers.","fix","Washers must work. Get it mended before the lorry's used."]]],
  ["cb","In the cab",132,23,[["No warning lights after start-up, tachograph accepts your card, horn and seat belt work.","ok","All fine."],
    ["EBS warning light stays on after start-up.","fix","A brake system warning means a fault in the braking system. Don't drive until it's checked."],
    ["Seat belt is frayed along one edge.","fix","Seat belts must be in good condition. Report it and don't use the lorry until it's replaced."],
@@ -46,7 +46,7 @@ const PRWK=[
  ["sp","Mudflaps and spray suppression",26,49,[["Mudflaps and spray guards secure.","ok","All fine."],
    ["Nearside rear mudflap hanging by one bolt.","fix","Spray suppression must be fitted and secure. A loose flap can also fall off into the road. Fix before use."]]],
  ["rr","Rear lights and number plate",3,39,[["Rear lamps, brake lamps and indicators work; plate clean.","ok","All fine."],
-   ["Number plate caked in mud and unreadable.","fix","The plate must be readable. Clean it before you go; then it's fine."],
+   ["Number plate cracked, with the last letter missing.","fix","The plate must be complete and readable. Fit a new one before the lorry's used."],
    ["Brake lamp on the offside doesn't light.","fix","Brake lamps must work. Don't use the lorry until it's fixed."]]]];
 const PRWS={};
 function prWalkNew(){const want={fix:5,adv:2};const pts=PR2S(PRWK.map((p,i)=>i));const pick={};
@@ -155,7 +155,7 @@ PRX.push({k:"pmi1",t:"Safety inspection",u:2,i:"wrench",d:"Work out a roller bra
 const PRFSCO=["Ridgeway Freight Ltd","Pennine Logistics Ltd","Marsh Lane Haulage Ltd","Kestrel Distribution Ltd","Valley Transport Ltd","Northgate Carriers Ltd"];
 function prFsGen(){const g=v=>"£"+Math.round(v).toLocaleString();
  for(let n=0;n<500;n++){const now=prRi(4,9),want=now+prRi(3,5),ds=["14 Dec","4 Dec","24 Nov","14 Nov","4 Nov","25 Oct","15 Oct","5 Oct","25 Sep","15 Sep"];
-  const bal=ds.map(d=>[d,Math.round(prRi(-4000,26000)/100)*100]);const lo=Math.min(...bal.map(x=>x[1]))-prRi(1500,5000,50);
+  const bal=ds.map(d=>[d,Math.round(prRi(-4000,26000)/100)*100]);const lo=Math.min(-500,Math.min(...bal.map(x=>x[1]))-prRi(1500,3900,50));
   const od=prRi(8,25)*1000,off=prRi(10,30)*1000,cc=prRi(3,8)*1000,sav=prRi(10,40)*1000,inv=prRi(3,9)*1000,lor=now*prRi(40,60)*1000;
   const items=[["od",`Overdraft of ${g(od)}, confirmed in a signed facility letter from the bank`,od,1,"A formal written overdraft facility counts: the unused part is money you can use."],
    ["off",`Letter from the bank offering to raise the overdraft by ${g(off)} 'if needed'`,off,0,"An offer of a facility doesn't count. Only a formal written commitment does."],
