@@ -1,0 +1,10 @@
+# A copy of the app that shouts: it throws BADTEXT when undefined, NaN or [object shows up anywhere, and DUPOPT when two answers say the same. Run the normal tests against it.
+# bash tools/test/snap.sh  then  (cd /tmp/snap && python3 -m http.server 8811)
+cd "$(dirname "$0")/../.." && mkdir -p /tmp/snap && tar cf - --exclude=.git --exclude=tools/tts . | (cd /tmp/snap && tar xf -)
+python3 - <<'P'
+p='/tmp/snap/index.html';s=open(p).read()
+w='''<script>(()=>{const R=/\\bundefined\\b|\\bNaN\\b|\\[object |\\$\\{|Infinity/;const seen=new Set();const ck=t=>{const m=t&&t.match(R);if(!m)return;const i=t.search(R),x=t.slice(Math.max(0,i-50),i+30);if(seen.has(x))return;seen.add(x);setTimeout(()=>{throw new Error('BADTEXT '+x)})};
+const dup=()=>{for(const b of document.querySelectorAll('button')){const P=b.parentElement;if(!P||P.__d===P.innerHTML.length)continue;P.__d=P.innerHTML.length;const K=[...P.children].filter(e=>e.nodeName==='BUTTON'&&e.offsetParent!==null&&e.querySelector('svg,i,canvas,img')===null||e.nodeName==='BUTTON'&&/yan|opt|p3o|pxo/.test(e.className+JSON.stringify(e.dataset))),T=K.map(e=>e.textContent.trim().toLowerCase()).filter(t=>t.length>1);const d=T.find((t,i)=>T.indexOf(t)!==i);if(d&&!/(strap|bar|chain)s?|tap to|^[38] i+$/i.test(P.textContent.slice(0,400))){const x='DUPOPT '+d.slice(0,60)+' | '+P.textContent.slice(0,120);if(!seen.has(x)){seen.add(x);setTimeout(()=>{throw new Error(x)})}}}};let dt=0;new MutationObserver(L=>{if(!dt)dt=setTimeout(()=>{dt=0;try{dup()}catch(e){}},30);for(const m of L){if(m.type==='characterData'){if(!/SCRIPT|STYLE/.test((m.target.parentNode||{}).nodeName||''))ck(m.target.data);continue}for(const n of m.addedNodes){if(n.nodeType===3){if(!/SCRIPT|STYLE/.test((n.parentNode||{}).nodeName||''))ck(n.data)}else if(n.nodeType===1&&!/SCRIPT|STYLE/.test(n.nodeName))ck(n.textContent)}}}).observe(document.documentElement,{childList:true,subtree:true,characterData:true})})()</script>'''
+i=s.index('<body'); j=s.index('>',i)+1
+open(p,'w').write(s[:j]+w+s[j:])
+P

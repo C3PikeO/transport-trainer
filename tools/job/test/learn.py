@@ -14,7 +14,7 @@ with sync_playwright() as p:
     r=J("""()=>{const L=__tj.lrn,o=[];for(const k in L.QL){const x=L.QL[k];if(!__tj.LES[x.k])o.push(k+': no lesson '+x.k);else if(!L.step(x.k,x.s))o.push(k+': no page "'+x.s+'" in '+x.k);if(!x.h||!x.b||k!=='plan'&&!x.r)o.push(k+': empty');const t=JSON.stringify(x);if(/[\\u2014\\u2013]|undefined| {2}/.test(t))o.push(k+': odd text')}
      for(const k in L.QLK)if(!L.QL[L.QLK[k]])o.push('QLK '+k);for(const k in L.QLT)L.QLT[k].forEach(z=>L.QL[z]||o.push('QLT '+k));L.QLY.forEach((z,i)=>z[0]==='*'?L.QL[z.slice(1)]||o.push('QLY '+i+z):__tj.LES[z]||o.push('QLY '+i+z));
      Object.keys(__tj.GJB).forEach(k=>L.QL[k]||o.push('job '+k));Object.keys(L.QSD).forEach(k=>L.QL['s_'+k]||o.push('stop '+k));L.QNS.forEach(z=>L.QLK[z[0]]||o.push('night '+z[0]));Object.keys(__tj.qk.QCAL).forEach(k=>L.QLK[k]||o.push('call '+k));__tj.qk.QKC.concat(__tj.qk.QKX).forEach(x=>L.QLC[x.k]||o.push('check '+x.k));
-     for(const id in L.QLP){const t=id[0]==='y'?L.QLY[+id.slice(1)]:(__tj.Q.find(q=>q.id===id)||{}).t;if(!t||!__tj.LES[t].s.some(s=>s.p.some(p=>p.replace(/\\*\\*/g,'').startsWith(L.QLP[id]))))o.push('QLP '+id)}
+     for(const id in L.QLP){const t=id.startsWith('tx_')?(__tj.hg.rt.TX.find(q=>q.id===id.slice(3))||{}).t:id[0]==='y'?L.QLY[+id.slice(1)]:(__tj.Q.find(q=>q.id===id)||{}).t;if(!t||!__tj.LES[t].s.some(s=>s.p.some(p=>p.replace(/\\*\\*/g,'').startsWith(L.QLP[id]))))o.push('QLP '+id)}
      // questions from the course: is there a paragraph, and does it hold the answer's figures?
      let n=0,no=0,first=[];__tj.Q.filter(q=>__tj.TOP.includes(q.t)).forEach(q=>{n++;const z=L.q(q);if(!z||!z.p){no++;first.push(q.id)}});o.stat=[n,no,first.slice(0,8)];return{o,stat:o.stat}}""")
     bad+=r['o'];print('questions, without a page:',r['stat'])
