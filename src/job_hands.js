@@ -48,7 +48,7 @@ const M=hgMain();if(g.s){if(won||rx&&rx.nw){g.s=hg3("pod",{k:won||g.run,p:rx?rxN
 {const _c=fmClick;fmClick=function(a,v,b){const u=TJ.ui,g=FX.hg,A={
 fhands(){if(!FD.jb.length&&!fmFirst())fmDeskFill();u.ht=v==="r"||!v&&u.over==="fhands"&&u.ht==="r"?"r":"j";u.over="fhands";tjSfx("paper");tjPaint()},
 hgo(){const[k,o]=v.split(".");tjSfx("up");hgOpen(k,0,o?{lor:o}:null)},hgx(){tjSfx("door");hgShut()},hgr(){hgOpen(g.g,g.lv,{rare:g.rare,lor:g.lor,x3:g.x3,yj:g.yj,v:g.v,run:g.run})},hgn(){g.tr?hgOpen(g.g,tgLv(g.g),{tr:g.tr,tt:g.tt}):hgOpen(g.g,g.done>=2?Math.min(g.lv+1,hgS(g.g).lv):g.lv)},
-hgl(){const x=lrnL((g.x.ask||g.x.q1||{}).lk||HGL[g.g]);if(!x)return;/* what he is stuck on comes first */const w=HGR[g.g]&&HGR[g.g](g.x);if(w){const F=w.map(i=>Array.isArray(i)?i:x.r[i]).filter(Boolean);x.r=[...F,...x.r.filter(r=>!F.includes(r))]}x.back="Back to it";FX.lrn=x;FX.lrf=b;tjSfx("paper");lrnPaint()},hga(){const G=HGG[g.g];if(G.act)G.act(g,v,b)}};
+hgl(){const x=g.x.q1&&g.x.q1.tq?lrnQ(g.x.q1.tq):lrnL((g.x.ask||g.x.q1||{}).lk||HGL[g.g]);if(!x)return;/* what he is stuck on comes first */const w=x.r&&HGR[g.g]&&HGR[g.g](g.x);if(w){const F=w.map(i=>Array.isArray(i)?i:x.r[i]).filter(Boolean);x.r=[...F,...x.r.filter(r=>!F.includes(r))]}x.back="Back to it";FX.lrn=x;FX.lrf=b;tjSfx("paper");lrnPaint()},hga(){const G=HGG[g.g];if(G.act)G.act(g,v,b)}};
 if(A[a]&&!(TJ.s&&TJ.s.tut)&&(!/^hg[^o]/.test(a)||g)){tjAc();A[a]();return true}return _c(a,v,b)}}
 {const _b=tjBack;tjBack=function(){if(FX.lrn||FX.sch||!FX.hg)return _b();hgShut()}}
 {const _c=tjClose;tjClose=function(){if(FX.hg){hgStop();hgOff3();FX.hg=null;const e=tjQ("#tjhg");if(e)e.remove()}_c()}}
