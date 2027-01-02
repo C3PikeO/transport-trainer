@@ -4117,6 +4117,27 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 .hg-route .rpn.cf{z-index:2}.hg-route .rpn.cf i{left:-16px;top:-16px;width:32px;height:32px;border-radius:10px;background:#fff;color:#1f5fd0;box-shadow:0 0 0 2px #1f5fd0,0 3px 9px rgba(8,14,32,.28)}.hg-route .rpn.cf b{top:19px;background:rgba(255,255,255,.95);color:#14203a;padding:0 6px;border-radius:8px;font-weight:700;font-size:12.5px;line-height:17px;box-shadow:0 2px 6px rgba(8,14,32,.18)}.hg-route .rpn.cf.on i{background:#1f5fd0;color:#fff;box-shadow:0 0 0 2px #fff,0 3px 9px rgba(8,14,32,.28)}.hg-route .rpn.cf.on b{background:#1f5fd0;color:#fff}.hg-route .rpn.cf.no b{color:#a51d13}.hg-route .rpn.cf::after{left:-24px;top:-22px;width:48px;height:60px;border-radius:12px}
 @media(max-height:640px){.hg-route .rtp.wy{padding:9px 12px;gap:6px}.hg-route .wy ul{display:none}.wyt{font-size:14px;white-space:nowrap}.wyt b{font-size:16px}.wy.ev p{font-size:15px}.wyc{font-size:25px}}
 @media(min-width:1000px) and (min-height:560px),(max-height:500px) and (min-width:640px){.hg-route .rtp.wy{margin:0}}
+
+/* ===== The Job: first light (2 Jan 2027, Mitchell picked look A). White, quiet, and the firm's own colour on the one button that matters. --ac and --act are set in job_yard.js ===== */
+#tj .tjb.pri,#tjby .tjb.pri{background:var(--ac,#1f5fd0)!important;color:var(--act,#fff)!important}#tj .tjb.pri small{color:inherit!important;opacity:.9}#tj .tjb.pri em{color:inherit!important}
+#tj .ycash,#tj .tjhb,#tj .tjclk{background:rgba(255,255,255,.95);color:#1d2433!important;box-shadow:0 2px 12px rgba(30,28,24,.16)}#tj .ycash small,#tj .tjclk small{color:#5d6473}#tj .ycash.stop small{color:#a8480c}#tj .ycash small u.neg{color:#b3261e}#tj .tjhb em,#tj .tjhb[data-tj=fstars] svg{color:#b27700}#tj .tjclk>i:first-child{background:#eef0f4}
+/* the phone's front page: one sheet at the bottom instead of blocks floating over the yard */
+#tj:not(.dk) .ytt.own .ydock{padding:0}
+#tj:not(.dk) .ytt.own .ydk{max-width:none;gap:0;background:#fff;border-radius:26px 26px 0 0;padding:10px 14px calc(8px + max(0px,var(--sb) - 10px));box-shadow:0 -8px 30px rgba(40,34,24,.16)}
+#tj:not(.dk) .ytt.own .ydk>*{max-width:560px;width:100%;margin-left:auto;margin-right:auto}
+#tj:not(.dk) .ytt.own .ygoal{background:none;box-shadow:none;border-radius:14px;padding:2px 0 10px}
+#tj .ytt .ystg{background:var(--ac);color:var(--act)}#tj .ytt .ygoal .ybar u{background:var(--ac)}
+#tj:not(.dk) .ytt.own .tjb.pri{border-radius:17px;min-height:60px}
+#tj .ynav{background:none;box-shadow:none;padding:7px 0 0;gap:2px}#tj .ynav button{background:none;color:#3c4353;font-weight:650}#tj .ynav button svg{color:#1d2433;width:25px;height:25px;stroke-width:1.9}#tj .ynav em{border-color:#fff}
+#tj .ynav button:active{transform:none;background:#eef0f4}
+#tj.dk .ynav{background:#fff;padding:6px;border-radius:20px}
+@media(max-height:480px){#tj:not(.dk) .ytt.own .ydk{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;padding-top:8px}#tj:not(.dk) .ytt.own .ydk>*{max-width:none}#tj:not(.dk) .ytt.own .ygoal{padding-bottom:0}#tj:not(.dk) .ytt.own .tjb.pri{min-height:48px}#tj:not(.dk) .ytt.own .ynav{grid-column:1/-1;padding-top:3px}#tj:not(.dk) .ytt.own .ynav button{height:42px}}
+/* lorries and buildings in the town */
+.yt.up.mini{width:30px;margin:-15px 0 0 -15px}.yt.up.mini b{font-size:12.5px;line-height:20px;padding:0;border-radius:8px;box-shadow:0 1px 6px rgba(20,18,14,.3)}.yt.up.mini b small,.yt.up.mini b i,.yt.up.mini span{display:none}.yt.up.mini:before{left:0;right:0;top:-10px;bottom:-12px}
+.yt.up.mini.ok b{background:var(--gn);color:#fff}.yt.up.plot b i{font-style:normal}.yt.up.plot.mini b{background:rgba(255,255,255,.9)!important;color:#1d2433!important;font-size:16px}.yt.up.plot.mini.ok b{background:var(--gn)!important;color:#fff!important}
+.yt.up:not(.mini){z-index:2}
+.ypn{position:absolute;left:0;top:0;border:0;padding:0;background:none;pointer-events:auto;will-change:transform;font-family:inherit}.ypn>i{display:grid;place-items:center;width:36px;height:36px;margin:-44px 0 0 -18px;border-radius:50%;background:#fff;color:#1d2433;box-shadow:0 2px 10px rgba(20,18,14,.28);position:relative}.ypn>i::after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-6px;border:6px solid transparent;border-top:8px solid #fff;border-bottom:0}.ypn>i svg{width:20px;height:20px}.ypn.job>i{background:var(--ac);color:var(--act)}.ypn.job>i::after{border-top-color:var(--ac)}.ypn::before{content:"";position:absolute;left:-24px;top:-52px;width:48px;height:56px}
+.ypn.on{z-index:3}.ypn b,.ypn span{display:block;transform:translate(-50%,-100%);white-space:nowrap;text-align:center;background:#fff;color:#1d2433}.ypn b{font-size:14.5px;font-weight:800;line-height:20px;padding:6px 14px 0;border-radius:12px 12px 0 0}.ypn span{font-size:13.5px;font-weight:700;line-height:19px;padding:0 14px 7px;border-radius:0 0 12px 12px;color:#1f5fb0;box-shadow:0 4px 14px rgba(20,18,14,.24)}.ypn.on.job span{color:#a8480c}
 </style>
 </head>
 <body>

@@ -61,7 +61,7 @@ with sync_playwright() as p:
         def at():return pg.evaluate("JSON.parse(JSON.stringify(__tj.FD.site))")
         def tap(s):
             if GL:
-                q=pg.evaluate("s=>{const h=__tj.hg.cur().s,[x,z]=typeof s==='string'?[-9.7,h.zOf(+s)]:h.at(s);return h.S.scr(x,.4,z)}",s);M=pg.evaluate("()=>{const r=document.querySelector('#tjhg .siw').getBoundingClientRect();return[r.left,r.top]}");pg.mouse.click(q[0],q[1])
+                q=pg.evaluate("s=>{const h=__tj.hg.cur().s,[x,z]=typeof s==='string'?[h.LA,h.zOf(+s)]:h.at(s);return h.S.scr(x,.4,z)}",s);M=pg.evaluate("()=>{const r=document.querySelector('#tjhg .siw').getBoundingClientRect();return[r.left,r.top]}");pg.mouse.click(q[0],q[1])
             else:pg.click(f'[data-tj="hga:x.{s}"]' if isinstance(s,str) else f'[data-tj="hga:s.{s}"]')
             pg.wait_for_timeout(140)
         q=at();ok('everything placed once',len(set(q['p'].values()))==len(O) and all(0<=v<R*4 for v in q['p'].values()),q)
@@ -83,7 +83,7 @@ with sync_playwright() as p:
     for n in([2,12] if GL else range(1,13)):
         pg=page(save(n));R=pg.evaluate(S+".siR()");pg.evaluate("__tj.fmClick('fsite','')");pg.wait_for_timeout(2200 if GL else 250);c=0
         def tp(s):
-            if GL:q=pg.evaluate("s=>{const h=__tj.hg.cur().s,[x,z]=typeof s==='string'?[-9.7,h.zOf(+s)]:h.at(s);return h.S.scr(x,.4,z)}",s);pg.mouse.click(q[0],q[1])
+            if GL:q=pg.evaluate("s=>{const h=__tj.hg.cur().s,[x,z]=typeof s==='string'?[h.LA,h.zOf(+s)]:h.at(s);return h.S.scr(x,.4,z)}",s);pg.mouse.click(q[0],q[1])
             else:pg.click(f'[data-tj="hga:x.{s}"]' if isinstance(s,str) else f'[data-tj="hga:s.{s}"]')
             pg.wait_for_timeout(500 if GL else 60)
         names=pg.evaluate("Object.fromEntries(Object.entries(__tj.hg.gbd||{}).map(([k,v])=>[k,v.n.toLowerCase()]))")
