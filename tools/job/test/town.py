@@ -42,6 +42,9 @@ with sync_playwright() as p:
         for wx in('','rain','snow','wind'):J("([k,w])=>{const Y=__tj.Y3();Y.site(k);Y.weather(w,__tj.y3St());Y.step(.03);Y.look(.03);Y.draw()}",[k,wx]);shot(k+wx)
     J("()=>{const Y=__tj.Y3();Y.site('day');Y.weather('',__tj.y3St())}")
     import itertools
+    # the depots and the story week still use the old row of bays: going there and back mustn't break anything
+    for k in('brm','flx','gla'):
+        J("k=>{const F=__tj.FD;if(!F.dep.includes(k))F.dep.push(k);__tj.fmClick('fvis',k)}",k);g.wait_for_timeout(900);a=J('()=>[__tj.TJ.ui.dp,!!__tj.Y3().tn]');J("()=>__tj.fmClick('fvok','')");g.wait_for_timeout(700);ok('depot '+k+' and back',a==[k,False] and J('()=>!!__tj.Y3().tn'),a)
     K=ALL['bd']
     for n in range(1,len(K)+1,3):J(SET,dict(ALL,bd=K[:n],tier=min(2,n//5)));g.wait_for_timeout(350)
     # every kind of trouble and every rare lorry can be drawn

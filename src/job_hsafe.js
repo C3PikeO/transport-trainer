@@ -19,7 +19,7 @@ const up=v=>{if(!Pp.has(v.pointerId))return;Pp.delete(v.pointerId);if(!Pp.size&&
 pick(g,id){const x=g.x;if(x.cur)return;if(!id||!x.L.includes(id)||x.f[id]){if(id&&x.f[id])return hgSay("You've sorted that one.","ok");x.mis++;tjSfx("nope");hgSay(id&&!x.L.includes(id)?`That's fine: ${g.s?HSF[id]:esc(HZSAFE[id][3].replace(/: .*$/,"").toLowerCase())}.`:"Nothing wrong just there.","no",2600);return}
 x.cur=id;x.O=tjShuf0([0,1,2]);x.a=null;tjSfx("good");if(g.s)g.s.look(id);this.ask(g)},
 ask(g){const x=g.x,h=HSH[x.cur],d=x.a!==null,ok=x.a===0,q=hgMain().querySelector(".hsq");q.hidden=false;hgMain().querySelector(".hsz").hidden=true;q.innerHTML=`<b>${esc(h.t)}</b>${x.O.map(i=>`<button type="button" class="yan ${d?i===0&&ok?"yes":i===x.a&&!ok?"no":ok?"dim":x.no&&x.no.includes(i)?"no":"":x.no&&x.no.includes(i)?"no":""}" data-tj="${ok?"stay":"hga:o."+i}">${esc(HSO[x.cur][i])}</button>`).join("")}${ok?`<p>${esc(h.why)}</p>`:""}`;hgSay(ok?"That's sorted":"What puts it right?",ok?"ok":"",ok?0:undefined);hgFoot(ok?tjBtn("hga:done",x.L.every(k=>x.f[k])?"See how you did":"Find the next one","pri wide"):"")},
-can:g=>!g.x.cur,help(g){this.act(g,"q")},
+shOk:g=>!g.x.cur,help(g){this.act(g,"q")},
 act(g,v){const x=g.x,[a,b]=v.split(".");if(a==="zi"||a==="zo"){if(g.s&&!x.cur)g.s.zoom(a==="zi"?1.5:.66);return}
 if(a==="q"){if(x.cur)return;const id=x.L.find(k=>!x.f[k]);if(!id)return;if(!g.s){this.pick(g,id);x.help++;return}if(x.hq===id){x.help++;x.hq="";return this.pick(g,id)}x.hq=id;x.help++;const p=TJ3D.Hand&&g.s.scr?g.s:null;if(p){const c=p.constructor.SPOT||{};g.s.zm=Math.max(g.s.zm,2.4);const s=c[id];if(s){g.s.vx=s[0];g.s.vz=s[2]}g.s.pan(0,0)}hgSay("Somewhere round here. Tap <b>Show me</b> again and I'll point at it.");return}
 if(a==="at"){this.pick(g,b);return}

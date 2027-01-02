@@ -72,7 +72,7 @@ go_why(g){const x=g.x,c=x.Q.c,v=["That's what went wrong on the day. Something m
 lay(x){return `<div class="csl">${["i","u","r"].map(k=>`<div class="csr ${k}"><b>${CSL[k][0]}</b><small>${CSL[k][1]}</small>${x.Q.c.map(c=>c[1]===k?`<span>${c[0]}</span>`:"").join("")}</div>`).join("")}</div>`},
 go_fix(g){const f=g.x.Q.f;g.x.ln=5;this.ask(g,"<b>What stops it happening again?</b>",[[f[0],1],[f[1][0],0,f[1][1]],[f[2][0],0,f[2][1]]])},
 go_rep(g){const x=g.x,j=x.inj;x.ln=6;x.no1=[];hgSay("Last thing. <b>Does HSE need to know?</b>");x.L=CSY.map((t,i)=>[t,i===j[2]?1:0,j[3]]);x.pre=this.per(x.v,"n",`<b>${csNm(x.v)}: ${j[0]}</b><span>${csHe(j[1],x.vm)}</span>`);this.pan(g,x.pre+this.btns(x.L))},
-can:g=>!g.x.busy&&!!g.x.st&&g.x.st.t==="look",
+shOk:g=>!g.x.busy&&!!g.x.st&&g.x.st.t==="look",
 // goes up to the next thing that's wrong, or says what to do with the one he's looking at
 help(g){const x=g.x;if(x.at){hgSay(x.Q.bad[x.at]?"That's not how it should be. <b>Photograph it.</b>":"Nothing wrong there. <b>Look elsewhere.</b>","",0);return}const id=x.sp.find(i=>x.Q.bad[i]&&x.dn[i]!==1);if(id){this.see(g,id);hgSay("Look closely at this one.","",0)}},
 act(g,v){const x=g.x,[a,b]=v.split(".");if(x.busy)return;const S=x.st;if(a==="s"&&S.t==="look")return this.see(g,b);if(a==="g")return this.next(g);
