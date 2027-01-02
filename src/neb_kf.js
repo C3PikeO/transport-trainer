@@ -5,7 +5,7 @@ KF.push(
 ["nblaw","Minimum time an improvement notice allows","21 days",["7 days","14 days","28 days"]],
 ["nblaw","Time limit to appeal an enforcement notice","21 days",["14 days","28 days","3 months"]],
 ["nblaw","HSE fee for intervention (from 1 April 2026)","£188 an hour",["£150 an hour","£100 an hour","£250 an hour"]],
-["nbcon","CDM: notifiable if over this many working days (with 20+ workers at once)","30 working days",["20 working days","50 working days","10 working days"]],
+["nbcon","CDM: notifiable if over this many working days (with over 20 workers at once)","30 working days",["20 working days","50 working days","10 working days"]],
 ["nbcon","CDM: notifiable if the work exceeds","500 person days",["200 person days","1,000 person days","100 person days"]],
 ["nbsms","Employees at which a written policy and recorded risk assessment are needed","5 or more",["10 or more","20 or more","50 or more"]],
 ["nbemg","Emergency First Aid at Work course length","1 day",["3 days","Half a day","2 days"]],

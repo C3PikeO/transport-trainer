@@ -42,7 +42,7 @@ hours:{s:[
  {t:"stats",h:"Who's covered",tiles:[["3.5 t","goods vehicles over this, trailer included",1,"blue","truck"],["2.5 t","vans on international hire or reward, from July 2026",2,"amber"],["Exempt","for example Armed Forces vehicles on their own tasks",3,"green","shield"]],
   b:["Most lorries follow the assimilated rules: the EU drivers' hours rules, kept in UK law.","They cover goods vehicles over 3.5 tonnes, including any trailer.","Since July 2026, vans over 2.5 tonnes doing international work for hire or reward are covered too.","Some vehicles are exempt, like Armed Forces vehicles used for their own tasks."]},
  {t:"week",h:"Daily driving",max:11,cap:[9,"9 h",0],days:[["Mon",9,"",0],["Tue",10,"hi",1],["Wed",9,"",0],["Thu",10,"hi",1],["Fri",9,"",0],["Sat",0,"",0],["Sun",0,"",0]],brace:["Fixed week: Mon 00:00 to Sun 24:00",2],
-  b:["The normal daily limit is 9 hours of driving.","Twice a week, it can go up to 10 hours.","That's twice in each fixed week, which runs from midnight on Monday to the end of Sunday."]},
+  b:["The normal daily limit is 9 hours of driving.","Twice a week, it can go up to 10 hours.","That's twice in each fixed week, which runs from the very start of Monday to the end of Sunday."]},
  {t:"quiz",h:"Quick check",q:"10 hours on Monday and 10 on Wednesday. Can the driver do 10 hours on Friday?",o:[["No, only 9",1],["Yes, 10",0]],
   b:["Quick check.","A driver did 10 hours on Monday, and 10 on Wednesday. Can they do 10 hours on Friday?"],
   f:["No. Only two 10-hour days are allowed in a fixed week.","Friday is limited to 9 hours. The count resets next Monday."]},
@@ -62,7 +62,7 @@ hours:{s:[
  {t:"vs",h:"Two different weekly limits",a:["Driving","56 h","maximum driving in a week",1],c:["Working time","60 h","maximum work in a week, driving included",2],
   b:["Don't mix up two different weekly limits.","56 hours is the most driving in a week.","60 hours is the most working time, which includes loading and all other work."]},
  {t:"end",h:"In brief",items:[["9 h a day · 10 h twice in a fixed week",1],["56 h in a week · 90 h over any 2 weeks",2],["Fixed week: Monday 00:00 to Sunday 24:00",3]],btn:4,
-  b:["Quick recap.","9 hours a day, or 10 hours twice in a fixed week.","56 hours in a week, and 90 over any two weeks in a row.","The fixed week runs from midnight on Monday to the end of Sunday.","Now test yourself."]}
+  b:["Quick recap.","9 hours a day, or 10 hours twice in a fixed week.","56 hours in a week, and 90 over any two weeks in a row.","The fixed week runs from the very start of Monday to the end of Sunday.","Now test yourself."]}
 ]},
 
 breaks:{s:[

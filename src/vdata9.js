@@ -60,7 +60,7 @@ nbcon:{s:[
  {t:"vs",h:"Two key documents",a:["Construction phase plan","Written by the principal contractor","How the work will be done safely",1],c:["Health and safety file","Prepared by the principal designer","Information for future work on the building",2],
   b:["Two documents matter.","The principal contractor writes the construction phase plan, setting out how the work will be done safely.","The principal designer prepares the health and safety file, for anyone working on the building in future."]},
  {t:"end",h:"In brief",items:[["Duties are shared, not handed over",1],["Select on competence · control on site",2],["CDM: client, principal designer, principal contractor",3],["F10: over 30 days and 20 workers, or 500 person days",4]],btn:5,
-  b:["Quick recap.","Using contractors shares the duties; it doesn't hand them over.","Select contractors on competence, then control them on site.","Under CDM, the client appoints a principal designer and a principal contractor.","Notify H S E for more than 30 days with 20 workers, or over 500 person days.","Now test yourself."]}
+  b:["Quick recap.","Using contractors shares the duties; it doesn't hand them over.","Select contractors on competence, then control them on site.","Under CDM, the client appoints a principal designer and a principal contractor.","Notify H S E for over 30 days with more than 20 workers, or over 500 person days.","Now test yourself."]}
 ]},
 nbsms:{s:[
  {t:"title",h:"Management systems and policy",sub:"How a business organises safety",chips:[["rev","Plan, Do, Check, Act",1],["doc","The policy",2],["users","Who does what",3],["check","Benefits and limits",4]],

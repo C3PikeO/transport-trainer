@@ -215,9 +215,9 @@ spec:{s:[
  {t:"hbars",h:"STGO weight categories",max:150,rows:[["Category 1",[[50,"var(--green)","50 t"]],"up to",1],["Category 2",[[80,"var(--amber)","80 t"]],"up to",2],["Category 3",[[150,"var(--red)","150 t"]],"up to",3]],
   warn:["Over 150 t, or 16.5 t on one axle: special order",4],
   b:["Abnormal indivisible loads are single items that can't be split, like a transformer. They move under the Special Types General Order, or STGO.","Category 1 goes up to 50 tonnes.","Category 2, up to 80.","Category 3, up to 150.","Anything heavier, or more than 16.5 tonnes on one axle, needs a special order from the government."]},
- {t:"vs",h:"Who needs notice",a:["Heavy loads","Road and bridge authorities","categories 2 and 3: 5 clear working days, plus 2 to the police",1],c:["Wide or long loads","Police","over 3 m wide or 18.75 m long: 2 clear working days",2],
+ {t:"vs",h:"Who needs notice",a:["Heavy loads","Road and bridge authorities","up to 80 t: 2 clear working days. 80 to 150 t: 5, plus 2 to the police",1],c:["Wide or long loads","Police","over 3 m wide or 18.75 m long: 2 clear working days",2],
   notes:[["Clear working days skip weekends and bank holidays",3,"info"]],
-  b:["Abnormal loads need notice in advance.","For heavy loads, the road and bridge authorities need notice, so they can check the route can take the weight. Categories 2 and 3 need 5 clear working days, plus 2 days to the police.","Loads over 3 metres wide, or over 18.75 metres long, need 2 clear working days' notice to the police.","Clear working days don't count weekends or bank holidays."]},
+  b:["Abnormal loads need notice in advance.","For heavy loads, the road and bridge authorities need notice, so they can check the route can take the weight. Up to 80 tonnes, that's 2 clear working days. From 80 to 150 tonnes it's 5, plus 2 days to the police.","Loads over 3 metres wide, or over 18.75 metres long, need 2 clear working days' notice to the police.","Clear working days don't count weekends or bank holidays."]},
  {t:"day",h:"A wide load on Monday",from:0,to:6,ticks:[[0.5,"Wed"],[1.5,"Thu"],[2.5,"Fri"],[3.5,"Sat"],[4.5,"Sun"],[5.5,"Mon"]],
   segs:[[5,6,"drive","Move",0],[1,2,"brk","Clear",1],[2,3,"brk","Clear",1],[3,5,"rest","Weekend",2],[0,1,"work","Notice",3]],nolegend:1,
   b:["Here's an example: a 4.2-metre-wide load moving on Monday.","It needs 2 clear working days' notice to the police: Thursday and Friday.","The weekend doesn't count.","So the notice must go in by Wednesday."]},
@@ -231,8 +231,8 @@ spec:{s:[
  {t:"quiz",h:"Quick check",q:"Which authorisation covers a 10-hour livestock journey?",o:[["Type 1",0],["ATP",0],["Type 2",1]],
   b:["Quick check.","Which authorisation covers a 10-hour livestock journey?"],
   f:["Type 2.","Type 1 covers journeys up to 8 hours. Longer journeys need Type 2."]},
- {t:"end",h:"In brief",items:[["STGO: 50 t · 80 t · 150 t",1],["Police: 2 clear working days · cat 2–3: 5 days to authorities",2],["ATP = food · animals: Type 1 up to 8 h, Type 2 longer",3]],btn:4,
-  b:["Quick recap.","STGO categories go up to 50, 80 and 150 tonnes.","Width and length notice goes to the police, with 2 clear working days. Heavy loads need 5 days to the road and bridge authorities.","ATP is for food. Animals need Type 1 up to 8 hours, and Type 2 beyond.","Now test yourself."]}
+ {t:"end",h:"In brief",items:[["STGO: 50 t · 80 t · 150 t",1],["Police: 2 clear working days · 80 to 150 t: 5 days to authorities",2],["ATP = food · animals: Type 1 up to 8 h, Type 2 longer",3]],btn:4,
+  b:["Quick recap.","STGO categories go up to 50, 80 and 150 tonnes.","Width and length notice goes to the police, with 2 clear working days. Loads of 80 to 150 tonnes need 5 days to the road and bridge authorities.","ATP is for food. Animals need Type 1 up to 8 hours, and Type 2 beyond.","Now test yourself."]}
 ]},
 ins:{s:[
  {t:"title",h:"Insurance and RIDDOR",sub:"The safety net under the business",
